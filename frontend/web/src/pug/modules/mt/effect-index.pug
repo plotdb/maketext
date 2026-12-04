@@ -1,15 +1,41 @@
 //- module
-//- 所有效果的一般連結 ( 首頁與效果獨立頁, /modules/mt/landing.pug ). gallery 由 js 產生且只 render 畫面附近的幾行,
-//- 搜尋引擎從首頁只看得到前面幾個效果的連結; 這裡每個效果都有連結. 對使用者而言與 gallery 重複, 預設收合.
-//- 清單由 tool/maketext/build-effects.ls 產生 ( effect-list.pug )
+//- 所有效果的清單 ( 名稱 + 標籤 ), 可搜尋. 在「More Resources」最後一張卡片 ( /modules/mt/resources.pug ) 下方, 點卡片才展開.
+//- gallery 由 js 產生且只 render 畫面附近的幾行, 搜尋引擎從首頁只看得到前面幾個效果的連結; 這裡每個效果都有一般的連結.
+//- 清單由 tool/maketext/build-effects.ls 產生 ( effect-list.pug ), 標籤是 effect.yaml 的 tags
 include /modules/mt/effect-list.pug
-- var mtEffects = mtEffectList.filter(function(d) { return !d.page; });
-details.mt-effect-index
-  summary browse all #{mtEffects.length} text effects by name
+#all-effects.mt-effect-index.d-none
+  input.form-control.mt-effect-search(type="search",placeholder="search effects, e.g. neon, gold, horror, food ...")
   ul.mt-effect-list
     each d in mtEffectList
-      li
+      li(data-search=(d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase())
         if effect && d.key == effect.key
           b= d.label
         else
-          a(href=d.page || "/effect/" + d.key + "/")= d.label + (d.page ? "" : " Text")
+          a(href=d.page || "/effect/" + d.key + "/",title=d.desc)= d.label
+        if d.tags && d.tags.length
+          span.mt-effect-tags
+            each t in d.tags
+              span= t
+  .mt-effect-empty.text-muted.d-none no effect matches your search.
+script.
+  (function(){
+    var card = document.querySelector(".mt-resource-effects"), root = document.getElementById("all-effects");
+    if (!card || !root) { return; }
+    var input = root.querySelector(".mt-effect-search"), items = Array.from(root.querySelectorAll("li"));
+    var empty = root.querySelector(".mt-effect-empty");
+    card.addEventListener("click", function(e){
+      e.preventDefault();
+      var open = root.classList.toggle("d-none") == false;
+      card.classList.toggle("active", open);
+      if (open) { input.focus({preventScroll: true}); root.scrollIntoView({behavior: "smooth", block: "nearest"}); }
+    });
+    input.addEventListener("input", function(){
+      var q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      items.forEach(function(li){
+        var hit = q.every(function(w){ return li.getAttribute("data-search").indexOf(w) >= 0; });
+        li.classList.toggle("d-none", !hit);
+        if (hit) { n++; }
+      });
+      empty.classList.toggle("d-none", n > 0);
+    });
+  })();

@@ -2,6 +2,7 @@
 # 沒有效果的效果: 只有選的字型, 可加外框. 有自己的獨立頁網址 ( page ), 不編號, 列在 All Effects 最上面
 name: Font to SVG
 desc: "Simply convert your text into SVG of the chosen font."
+tags: [svg, vector, plain]
 page: /font-to-svg/
 code: true
 transparent: true

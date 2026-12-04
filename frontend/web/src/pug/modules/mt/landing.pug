@@ -83,9 +83,6 @@ if !isApi
   #resources: .inner
     include /modules/mt/resources.pug
 br
-if !isApi
-  #effect-index: .inner
-    include /modules/mt/effect-index.pug
 #info: .inner
   if effect && effect.key == "font-to-svg"
     include /modules/mt/font-to-svg.pug

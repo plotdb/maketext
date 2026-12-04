@@ -1,5 +1,6 @@
 # 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
 desc: "Bold letters with a thin inline gap tracing the outline, like vintage signage."
+tags: [retro, vintage, sign]
 no: 90
 font: Shrikhand
 edit:

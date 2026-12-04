@@ -1,5 +1,6 @@
 //- module
 //- 首頁與效果頁 gallery 下方的「More Resources」: 站內其它工具與頁面, 三欄的卡片 ( 左圖右文 ).
+//- 最後一張是所有效果, 點了在卡片下方展開可搜尋的清單 ( /modules/mt/effect-index.pug ).
 //- 截圖由 tool/maketext/build-resource-shots.ls 產生 ( static/assets/img/resources/ ), awesome text makers 用文章的封面
 -
   var mtResources = [
@@ -19,3 +20,10 @@
         div
           b= r.name
           div.text-muted= r.desc
+    include /modules/mt/effect-list.pug
+    a.mt-resource.mt-resource-effects(href="#all-effects")
+      img(src="/assets/img/resources/effects.webp",alt="all text effects",loading="lazy",width="160",height="100")
+      div
+        b All #{mtEffectList.filter(function(d) { return !d.page; }).length} Text Effects
+        div.text-muted search every effect by name or style, like neon, 3d, retro or food.
+  include /modules/mt/effect-index.pug

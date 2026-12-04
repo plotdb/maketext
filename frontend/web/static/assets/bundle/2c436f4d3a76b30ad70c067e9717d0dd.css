@@ -17268,11 +17268,10 @@ h6.tag {
     height: 60px;
   }
 }
-#resources > .inner,
-#effect-index > .inner {
+#resources > .inner {
   margin: 40px auto 0;
   width: 90%;
-  max-width: 1024px;
+  max-width: 1200px;
 }
 #resources > .inner h2 {
   text-align: center;
@@ -17285,31 +17284,35 @@ h6.tag {
 #resources > .inner .mt-resource {
   display: flex;
   align-items: center;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid #e3e6e8;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #fff;
   color: #333;
   text-decoration: none;
-  -ms-transition: box-shadow 0.2s ease-in-out;
-  -moz-transition: box-shadow 0.2s ease-in-out;
-  -webkit-transition: box-shadow 0.2s ease-in-out;
-  -o-transition: box-shadow 0.2s ease-in-out;
-  transition: box-shadow 0.2s ease-in-out;
+  -ms-transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  -moz-transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  -webkit-transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  -o-transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
-#resources > .inner .mt-resource:hover {
+#resources > .inner .mt-resource:hover,
+#resources > .inner .mt-resource.active {
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+#resources > .inner .mt-resource.active {
+  border-color: #333;
 }
 #resources > .inner .mt-resource img {
   flex-grow: 0;
   flex-shrink: 0;
   flex-basis: auto;
-  width: 96px;
-  height: 60px;
+  width: 160px;
+  height: 100px;
   object-fit: cover;
   object-position: top;
   border-radius: 4px;
-  margin-right: 12px;
+  margin-right: 14px;
   border: 1px solid #eee;
 }
 #resources > .inner .mt-resource > div {
@@ -17317,44 +17320,61 @@ h6.tag {
   flex-shrink: 1;
   flex-basis: 0;
   min-width: 0;
-  font-size: 0.85em;
   line-height: 1.35;
 }
-#effect-index > .inner {
-  text-align: center;
+#resources > .inner .mt-resource > div b {
+  display: block;
+  font-size: 1.15em;
+  margin-bottom: 4px;
 }
-#effect-index > .inner .mt-effect-index summary {
-  color: #999;
-  font-size: 0.85em;
-  cursor: pointer;
+#resources > .inner .mt-effect-index {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #e3e6e8;
+  border-radius: 8px;
+  background: #fff;
 }
-#effect-index > .inner .mt-effect-list {
-  text-align: left;
+#resources > .inner .mt-effect-search {
+  margin-bottom: 12px;
+}
+#resources > .inner .mt-effect-list {
   list-style: none;
   padding: 0;
-  margin-top: 16px;
-  columns: 4;
+  margin: 0;
+  columns: 3;
   column-gap: 24px;
-  font-size: 0.85em;
 }
-#effect-index > .inner .mt-effect-list li {
-  padding: 1px 0;
+#resources > .inner .mt-effect-list li {
+  padding: 3px 0;
   break-inside: avoid;
+}
+#resources > .inner .mt-effect-tags span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #f0f2f4;
+  color: #888;
+  font-size: 0.75em;
 }
 @media (max-width: 992px) {
   #resources > .inner .mt-resource-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  #effect-index > .inner .mt-effect-list {
-    columns: 3;
+  #resources > .inner .mt-effect-list {
+    columns: 2;
   }
 }
 @media (max-width: 576px) {
   #resources > .inner .mt-resource-grid {
     grid-template-columns: 1fr;
   }
-  #effect-index > .inner .mt-effect-list {
-    columns: 2;
+  #resources > .inner .mt-resource img {
+    width: 120px;
+    height: 75px;
+  }
+  #resources > .inner .mt-effect-list {
+    columns: 1;
   }
 }
 body.editing {

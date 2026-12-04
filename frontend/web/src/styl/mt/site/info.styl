@@ -62,12 +62,11 @@
     width: 96px
     height: 60px
 
-// gallery 下方: 站內其它資源 ( /modules/mt/resources.pug, 三欄, 左圖右文 ) 與收合的所有效果連結 ( effect-index.pug )
-#resources > .inner, #effect-index > .inner
+// gallery 下方: 站內其它資源 ( /modules/mt/resources.pug, 三欄, 左圖右文 ), 最後一張卡片展開所有效果的清單 ( effect-index.pug )
+#resources > .inner
   margin: 40px auto 0
   width: 90%
-  max-width: 1024px
-#resources > .inner
+  max-width: 1200px
   h2
     text-align: center
   .mt-resource-grid
@@ -77,57 +76,76 @@
   .mt-resource
     display: flex
     align-items: center
-    padding: 8px
+    padding: 10px
     border: 1px solid #e3e6e8
-    border-radius: 6px
+    border-radius: 8px
     background: #fff
     color: #333
     text-decoration: none
-    transition: box-shadow .2s ease-in-out
-    &:hover
+    transition: box-shadow .2s ease-in-out, border-color .2s ease-in-out
+    &:hover, &.active
       box-shadow: 0 4px 12px rgba(0,0,0,.1)
+    &.active
+      border-color: #333
     img
       flex-grow: 0
       flex-shrink: 0
       flex-basis: auto
-      width: 96px
-      height: 60px
+      width: 160px
+      height: 100px
       object-fit: cover
       object-position: top
       border-radius: 4px
-      margin-right: 12px
+      margin-right: 14px
       border: 1px solid #eee
     > div
       flex-grow: 1
       flex-shrink: 1
       flex-basis: 0
       min-width: 0
-      font-size: .85em
       line-height: 1.35
-#effect-index > .inner
-  text-align: center
-  .mt-effect-index summary
-    color: #999
-    font-size: .85em
-    cursor: pointer
+      b
+        display: block
+        font-size: 1.15em
+        margin-bottom: 4px
+  // 所有效果: 搜尋框與清單 ( 名稱 + 標籤 )
+  .mt-effect-index
+    margin-top: 16px
+    padding: 16px
+    border: 1px solid #e3e6e8
+    border-radius: 8px
+    background: #fff
+  .mt-effect-search
+    margin-bottom: 12px
   .mt-effect-list
-    text-align: left
     list-style: none
     padding: 0
-    margin-top: 16px
-    columns: 4
-    column-gap: 24px
-    font-size: .85em
-    li
-      padding: 1px 0
-      break-inside: avoid
-@media(max-width: 992px)
-  #resources > .inner .mt-resource-grid
-    grid-template-columns: repeat(2, 1fr)
-  #effect-index > .inner .mt-effect-list
+    margin: 0
     columns: 3
+    column-gap: 24px
+    li
+      padding: 3px 0
+      break-inside: avoid
+  .mt-effect-tags span
+    display: inline-block
+    margin-left: 4px
+    padding: 0 6px
+    border-radius: 8px
+    background: #f0f2f4
+    color: #888
+    font-size: .75em
+@media(max-width: 992px)
+  #resources > .inner
+    .mt-resource-grid
+      grid-template-columns: repeat(2, 1fr)
+    .mt-effect-list
+      columns: 2
 @media(max-width: 576px)
-  #resources > .inner .mt-resource-grid
-    grid-template-columns: 1fr
-  #effect-index > .inner .mt-effect-list
-    columns: 2
+  #resources > .inner
+    .mt-resource-grid
+      grid-template-columns: 1fr
+    .mt-resource img
+      width: 120px
+      height: 75px
+    .mt-effect-list
+      columns: 1

@@ -1,5 +1,6 @@
 # 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
 desc: "Hand-colored pencil letters with paper grain showing through and a sketchy outline."
+tags: [handwritten, kids, paper]
 no: 76
 font: Caveat Brush
 edit:

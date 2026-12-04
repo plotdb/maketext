@@ -18,6 +18,7 @@ shots =
   templates: ['/templates/', '#templates']
   'font-to-svg': ['/font-to-svg/?edit=1&t=Font%20to%20SVG&font=Pacifico', null]
   fonts: ['/font/', '.mt-font-grid']
+  effects: ['/', '#gallery']
 
 main = ->>
   keys = process.argv.slice(2).filter -> !/\.ls$/.test(it)

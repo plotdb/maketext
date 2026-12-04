@@ -108,7 +108,7 @@ build = ->
   fs.write-file-sync path.join(des, 'meta.json'), JSON.stringify(meta-out)
   # 給 pug 的效果清單 ( 首頁與效果頁的 All Text Effects 連結, /modules/mt/effect-index.pug ).
   # gallery 由 js 產生且只 render 畫面附近的幾行, 這份清單讓每個效果頁都有一般的連結
-  pug-list = [{key: v.key, no: v.no, label: v.label} <<< (if v.page => {page: v.page} else {}) for k, v of meta-out]
+  pug-list = [{key: v.key, no: v.no, label: v.label, desc: v.desc, tags: v.tags} <<< (if v.page => {page: v.page} else {}) for k, v of meta-out]
   fs.write-file-sync pug-list-file, """
   //- module
   //- 由 tool/maketext/build-effects.ls 產生, 不要手動修改
