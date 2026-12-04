@@ -1,0 +1,59 @@
+//- module
+// 頁首主選單 ( src/pug/modules/mt/nav.pug ): 一條細橫列, 左邊 logo, 接著主要頁面的連結. 窄螢幕連結可橫向捲動
+.mt-nav
+  display: flex
+  align-items: center
+  gap: 8px 24px
+  height: 52px
+  padding: 0 20px
+  background: #fff
+  border-bottom: 1px solid #eee
+  position: relative
+  z-index: 11
+  a
+    color: #444
+    text-decoration: none
+    white-space: nowrap
+  .mt-nav-logo
+    display: flex
+    align-items: center
+    flex: none
+    font-family: Abeezee, sans-serif
+    font-weight: bold
+    font-size: 1.1em
+    color: #222
+    img
+      margin-right: 8px
+      border-radius: 6px
+  .mt-nav-links
+    display: flex
+    gap: 4px
+    overflow-x: auto
+    scrollbar-width: none
+    &::-webkit-scrollbar
+      display: none
+    a
+      padding: 5px 12px
+      border-radius: 20px
+      font-size: .9em
+      &:hover
+        background: #f1f3f4
+      &.active
+        background: #343a40
+        color: #fff
+// 首頁的 hero 佔滿一個畫面, 扣掉選單的高度
+.mt-nav + #landing
+  height: calc(100% - 52px)
+
+@media(max-width: 576px)
+  .mt-nav
+    gap: 12px
+    padding: 0 12px
+    height: 48px
+    .mt-nav-logo span
+      display: none
+    .mt-nav-links a
+      padding: 4px 10px
+      font-size: .85em
+  .mt-nav + #landing
+    height: calc(100% - 48px)

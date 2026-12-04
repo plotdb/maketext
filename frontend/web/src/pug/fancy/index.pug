@@ -5,24 +5,29 @@ block vars
   - description = "100+ fancy text styles: turn your text into 𝓯𝓪𝓷𝓬𝔂, 𝕓𝕠𝕝𝕕 and 𝔤𝔬𝔱𝔥𝔦𝔠 letters you can copy and paste into Instagram, TikTok, Discord, X and any app that shows unicode. Free, no sign-up."
   - webapp = "maketext.io Fancy Text Generator"
 block body
-  #landing.text-center.mt-fancy-hero
-    include /modules/mt/carbon.pug
-    .share
-      span.mr-2 share with
-      a.mr-2(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io/fancy/",style="font-size:0.9em;margin-top:-3px",target="_blank") facebook
-      span.mr-2 /
-      a(href="https://x.com/intent/post?url=https://maketext.io/fancy/&text=copy%20%26%20paste%20fancy%20text%20generator",target="_blank") x
-    .inner
-      h1 #[span Fancy Text Generator]
-      .mt-effect-desc #[span#fancy-count 100+] styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy.
+  //- 頂部: 標題與說明靠左, 廣告在右
+  #landing.mt-fancy-hero
+    .mt-fancy-head
+      .mt-fancy-title
+        h1 #[span Fancy Text Generator]
+        .mt-effect-desc #[span#fancy-count 100+] styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy, ★ to keep your favorites.
+        .mt-fancy-share
+          span.mr-2 share with
+          a.mr-2(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io/fancy/",target="_blank") facebook
+          span.mr-2 /
+          a(href="https://x.com/intent/post?url=https://maketext.io/fancy/&text=copy%20%26%20paste%20fancy%20text%20generator",target="_blank") x
+      .cbad.mt-cbad-inline
+        script#_carbonads_js(async,type="text/javascript",src="//cdn.carbonads.com/carbon.js?serve=CK7I453J&placement=maketextio")
   .mt-fancy
     .mt-fancy-bar
       .mt-fancy-row
         input#text-input.form-control(type="text",placeholder="Type your text here, e.g. Fancy Text!",autocomplete="off")
         .btn-group#text-case
-          .btn.btn-sm.btn-outline-dark.active(data-value="off") Aa
-          .btn.btn-sm.btn-outline-dark(data-value="on") AA
+          .btn.btn-outline-dark.active(data-value="off",title="keep case") Aa
+          .btn.btn-outline-dark(data-value="on",title="uppercase") AA
+      //- 類別快捷 ( 收藏有內容時才顯示「Favorites」 )
       #fancy-nav
+        a.d-none(href="#fancy-favorites") ★ Favorites
         a(href="#fancy-letters") Fancy Letters
         a(href="#fancy-bubbles") Bubbles & Boxes
         a(href="#fancy-lookalike") Look-alike Alphabets

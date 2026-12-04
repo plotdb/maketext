@@ -14249,6 +14249,77 @@ h6.tag {
   font-size: 10px;
   opacity: 0.6;
 }
+.mt-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  height: 52px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  z-index: 11;
+}
+.mt-nav a {
+  color: #444;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mt-nav .mt-nav-logo {
+  display: flex;
+  align-items: center;
+  -webkit-flex: none;
+  flex: none;
+  font-family: Abeezee, sans-serif;
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #222;
+}
+.mt-nav .mt-nav-logo img {
+  margin-right: 8px;
+  border-radius: 6px;
+}
+.mt-nav .mt-nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mt-nav .mt-nav-links::-webkit-scrollbar {
+  display: none;
+}
+.mt-nav .mt-nav-links a {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9em;
+}
+.mt-nav .mt-nav-links a:hover {
+  background: #f1f3f4;
+}
+.mt-nav .mt-nav-links a.active {
+  background: #343a40;
+  color: #fff;
+}
+.mt-nav + #landing {
+  height: calc(100% - 52px);
+}
+@media (max-width: 576px) {
+  .mt-nav {
+    gap: 12px;
+    padding: 0 12px;
+    height: 48px;
+  }
+  .mt-nav .mt-nav-logo span {
+    display: none;
+  }
+  .mt-nav .mt-nav-links a {
+    padding: 4px 10px;
+    font-size: 0.85em;
+  }
+  .mt-nav + #landing {
+    height: calc(100% - 48px);
+  }
+}
  {
   width: 100%;
 }
@@ -15830,10 +15901,14 @@ text {
   margin-bottom: 0;
   border-bottom: none;
 }
-#landing.mt-fancy-hero .inner {
-  height: auto;
-  position: relative;
-  padding: 28px 0 12px;
+#landing.mt-fancy-hero .mt-fancy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 16px 20px;
 }
 #landing.mt-fancy-hero h1 {
   font-size: 3em;
@@ -15841,11 +15916,17 @@ text {
 }
 #landing.mt-fancy-hero .mt-effect-desc {
   color: #777;
-  max-width: 640px;
-  margin: 0 auto;
 }
-#landing.mt-fancy-hero .share {
-  font-size: 1em;
+#landing.mt-fancy-hero .mt-fancy-share {
+  margin-top: 6px;
+  font-size: 0.85em;
+  color: #999;
+}
+#landing.mt-fancy-hero .cbad.mt-cbad-inline {
+  -webkit-flex: none;
+  flex: none;
+  width: 330px;
+  margin: 0;
 }
 .mt-fancy {
   position: relative;
@@ -15855,13 +15936,14 @@ text {
   top: 0;
   z-index: 10;
   background: rgba(255,255,255,0.96);
+  border-top: 1px solid #e5e5e5;
   border-bottom: 1px solid #e5e5e5;
-  padding: 12px 16px;
+  padding: 16px;
 }
 .mt-fancy-bar .mt-fancy-row {
   display: flex;
   gap: 12px;
-  align-items: center;
+  align-items: stretch;
   max-width: 1100px;
   margin: auto;
 }
@@ -15882,21 +15964,29 @@ text {
   -webkit-flex: none;
   flex: none;
 }
+.mt-fancy-bar .btn-group .btn {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  font-size: 1.1em;
+}
 #fancy-nav {
   max-width: 1100px;
-  margin: 8px auto 0;
+  margin: 16px auto 0;
+  text-align: center;
   white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   font-size: 0.85em;
+  line-height: 1;
 }
 #fancy-nav::-webkit-scrollbar {
   display: none;
 }
 #fancy-nav a {
   display: inline-block;
-  padding: 2px 12px;
-  margin-right: 6px;
+  padding: 7px 14px;
+  margin: 0 3px;
   border-radius: 20px;
   background: #f1f3f4;
   color: #555;
@@ -15912,7 +16002,7 @@ text {
   padding: 0 16px;
 }
 #fancy-list section {
-  padding-top: 24px;
+  padding-top: 28px;
 }
 #fancy-list h2 {
   font-size: 1.2em;
@@ -15920,21 +16010,21 @@ text {
 }
 .mt-fancy-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
 }
 .mt-fancy-item {
   position: relative;
-  padding: 10px 76px 12px 14px;
+  padding: 10px 84px 12px 16px;
   border-radius: 8px;
   background: #f7f8f9;
   cursor: pointer;
+  outline: none;
   -ms-transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   -moz-transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   -webkit-transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   -o-transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  outline: none;
 }
 .mt-fancy-item:hover,
 .mt-fancy-item:focus {
@@ -15951,19 +16041,15 @@ text {
   font-size: 1.45em;
   line-height: 1.6;
   min-height: 1.6em;
-  word-break: break-word;
-  white-space: pre-wrap;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #222;
 }
 .mt-fancy-copy {
   position: absolute;
   right: 12px;
-  top: 50%;
-  -ms-transform: translateY(-50%);
-  -moz-transform: translateY(-50%);
-  -webkit-transform: translateY(-50%);
-  -o-transform: translateY(-50%);
-  transform: translateY(-50%);
+  bottom: 12px;
   font-size: 13px;
   padding: 3px 10px;
   border-radius: 5px;
@@ -15982,32 +16068,54 @@ text {
 .mt-fancy-item.active .mt-fancy-copy {
   background: #2b4;
   color: #fff;
-}
-.mt-fancy-item.active .mt-fancy-copy:before {
-  content: "✓ Copied";
-}
-.mt-fancy-item.active .mt-fancy-copy {
   font-size: 0;
 }
 .mt-fancy-item.active .mt-fancy-copy:before {
+  content: "✓ Copied";
   font-size: 13px;
 }
-@media (max-width: 576px) {
-  #landing.mt-fancy-hero .inner {
-    padding: 16px 0 4px;
+.mt-fancy-star {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  padding: 2px 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: #ccc;
+}
+.mt-fancy-star:hover {
+  color: #f5b301;
+}
+.mt-fancy-star.on {
+  color: #f5b301;
+}
+@media (max-width: 767px) {
+  .mt-fancy-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
+  #landing.mt-fancy-hero .mt-fancy-head {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 16px 12px;
+  }
+  #landing.mt-fancy-hero .cbad.mt-cbad-inline {
+    width: auto;
+    max-width: 360px;
+  }
+}
+@media (max-width: 576px) {
   #landing.mt-fancy-hero h1 {
     font-size: 2em;
   }
   #landing.mt-fancy-hero .mt-effect-desc {
     font-size: 0.9em;
-    padding: 0 16px;
   }
-  #landing.mt-fancy-hero .share {
+  #landing.mt-fancy-hero .mt-fancy-share {
     display: none;
   }
   .mt-fancy-bar {
-    padding: 8px 12px;
+    padding: 10px 12px;
   }
   .mt-fancy-bar .mt-fancy-row {
     gap: 8px;
@@ -16016,9 +16124,12 @@ text {
     font-size: 1em;
     padding: 6px 10px;
   }
-  .mt-fancy-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .mt-fancy-bar .btn-group .btn {
+    padding: 0 12px;
+    font-size: 1em;
+  }
+  #fancy-nav {
+    margin-top: 10px;
   }
   .mt-fancy-text {
     font-size: 1.25em;

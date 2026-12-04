@@ -1,0 +1,11 @@
+//- module
+//- 頁首主選單 ( base.pug 在 block body 之前 ): 左上角 logo 回首頁, 旁邊是主要的工具 / 資源頁. 目前頁面 ( 依 url ) 標為 active ( pageUrl, 見 base.pug ).
+//- 嵌入用的 editor ( /api/editor/0.1/ ) 設 nav = false 不顯示
+- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}]
+nav.mt-nav
+  a.mt-nav-logo(href="/",title="maketext.io - cool text generator")
+    img(src="/assets/img/favicon.png",width="28",height="28",alt="")
+    span maketext.io
+  .mt-nav-links
+    each n in mtNav
+      a(href=n.href,class=(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : ""))= n.name

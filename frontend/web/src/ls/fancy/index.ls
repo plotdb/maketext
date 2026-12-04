@@ -231,31 +231,65 @@ config = {upper: false}
 input = document.querySelector \#text-input
 list = document.querySelector \#fancy-list
 
-# 產生卡片 ( 每類一個區塊 )
+# 收藏的樣式 ( key ), 存在 localStorage. 收藏過的另外列在最上面的 Favorites 區塊
+stars = try JSON.parse(localStorage.getItem(\mt-fancy-star) or '[]') catch e => []
+if !Array.isArray(stars) => stars = []
+save-stars = -> try localStorage.setItem \mt-fancy-star, JSON.stringify(stars) catch e
+
+# 卡片: 樣式名稱, 轉換後的文字, 收藏與複製
+card = (key, name, fn) ->
+  item = document.createElement \div
+  item.className = \mt-fancy-item
+  item.setAttribute \role, \button
+  item.setAttribute \tabindex, 0
+  item.innerHTML = """<div class='mt-fancy-name'>#name</div><div class='mt-fancy-text'></div>
+  <span class='mt-fancy-star' role='button' title='add to favorites'>☆</span><span class='mt-fancy-copy'>Copy</span>"""
+  item <<< {_key: key, _fn: fn, _text: item.querySelector(\.mt-fancy-text), _star: item.querySelector(\.mt-fancy-star)}
+  items.push item
+  item
+
+section = (id, title) ->
+  n = document.createElement \section
+  n.id = id
+  n.innerHTML = "<h2>#title <small class='text-muted'></small></h2><div class='mt-fancy-grid'></div>"
+  n
+
 items = []
+styles = {}
+fav = section \fancy-favorites, "★ Favorites"
+list.appendChild fav
 for g in groups
-  section = document.createElement \section
-  section.id = "fancy-#{g.key}"
-  section.innerHTML = "<h2>#{g.name} <small class='text-muted'>( #{g.list.length} )</small></h2>"
-  grid = document.createElement \div
-  grid.className = \mt-fancy-grid
+  s = section "fancy-#{g.key}", g.name
+  s.querySelector(\small).textContent = "( #{g.list.length} )"
+  grid = s.querySelector \.mt-fancy-grid
   for [key, name, fn] in g.list
-    item = document.createElement \div
-    item.className = \mt-fancy-item
-    item.setAttribute \role, \button
-    item.setAttribute \tabindex, 0
-    item.innerHTML = "<div class='mt-fancy-name'>#{name}</div><div class='mt-fancy-text'></div><span class='mt-fancy-copy'>Copy</span>"
-    item <<< {_key: key, _fn: fn, _text: item.querySelector(\.mt-fancy-text)}
-    grid.appendChild item
-    items.push item
-  section.appendChild grid
-  list.appendChild section
-document.querySelector \#fancy-count .textContent = items.length
+    styles[key] = {key, name, fn}
+    grid.appendChild card(key, name, fn)
+  list.appendChild s
+document.querySelector \#fancy-count .textContent = Object.keys(styles).length
+
+# 依 stars 重建 Favorites 區塊, 並更新各卡片的星號
+render-fav = ->
+  stars := stars.filter -> styles[it]
+  for d in items.filter(-> it.parentNode and it.parentNode.parentNode == fav) => items.splice items.indexOf(d), 1
+  grid = fav.querySelector \.mt-fancy-grid
+  grid.innerHTML = ''
+  for k in stars => grid.appendChild card(k, styles[k].name, styles[k].fn)
+  fav.classList.toggle \d-none, !stars.length
+  fav.querySelector(\small).textContent = "( #{stars.length} )"
+  document.querySelector('#fancy-nav a[href="#fancy-favorites"]').classList.toggle \d-none, !stars.length
+  for d in items
+    starred = d._key in stars
+    d._star.classList.toggle \on, starred
+    d._star.textContent = if starred => \★ else \☆
+    d._star.setAttribute \title, if starred => 'remove from favorites' else 'add to favorites'
 
 update = ->
   value = input.value or 'Fancy Text!'
   if config.upper => value = value.toUpperCase!
-  items.map (d) -> d._text.textContent = d._value = d._fn value
+  items.map (d) ->
+    d._text.textContent = d._value = d._fn value
+    d._text.setAttribute \title, d._value
 
 input.addEventListener \input, update
 
@@ -284,6 +318,14 @@ copied = (n) ->
 
 list.addEventListener \click, (e) ->
   if !(n = e.target.closest \.mt-fancy-item) => return
+  # 星號: 只切換收藏, 不複製
+  if e.target.closest \.mt-fancy-star =>
+    if n._key in stars => stars := stars.filter(-> it != n._key) else stars.push n._key
+    save-stars!
+    render-fav!
+    update!
+    if typeof(gtag) == \function => gtag \event, \fancy_star, {style: n._key}
+    return
   copy(n._value).then -> copied n
   if typeof(gtag) == \function => gtag \event, \fancy_copy, {style: n._key}
 
@@ -298,4 +340,5 @@ document.querySelector \#fancy-nav .addEventListener \click, (e) ->
   bar = document.querySelector \.mt-fancy-bar .getBoundingClientRect!height
   window.scrollTo {top: n.getBoundingClientRect!top + window.scrollY - bar - 10, behavior: \smooth}
 
+render-fav!
 update!

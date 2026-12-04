@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, md5, noindex, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, md5, mtNav, nav, noindex, pageUrl, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -172,6 +172,7 @@ var description = "Free text PNG generator: type your words, pick one of 90+ coo
 var url = "https://maketext.io/"
 var noindex = false
 var webapp = null
+var nav = true
 pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
@@ -261,6 +262,7 @@ pug_html = pug_html + "\u003Csvg class=\"mt-x-icon\" viewBox=\"0 0 24 24\" width
 };
 title = "Term of Use · maketext.io"
 url = "https://maketext.io/tos"
+var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";
 if (!debug) {
 var gaIds = ["G-9220DQ9M90"]
@@ -312,7 +314,31 @@ pug_mixins["css"]([
       {name: "@xlfont/choose", path: "index.min.css"},
       "/css/mt/index.css"
     ], {pack: true});
-pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E\u003Cdiv class=\"w-1024 rwd mx-auto my-4 typeset\"\u003E\u003Cdiv class=\"text-center my-5\"\u003E\u003Ch5 class=\"font-weight-bold mb-0\"\u003E使用者條款\u003C\u002Fh5\u003E\u003Ch1\u003ETerm of Use\u003C\u002Fh1\u003E\u003Cdiv class=\"small text-muted\"\u003Elast update: 2026\u002F11\u002F12\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-md\"\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-modification\"\u003EModification\u003C\u002Fh2\u003E\u003Cp\u003EWe may modify these terms to reflect changes to laws or this service. When we make a modiciation, we will publish here and a notification of update will be available when you access this website after the update.\u003C\u002Fp\u003E\u003Cp\u003EChanges will become effective no sooner than 14 days after published, unless those changes addressing new functions of thie service, or changes for legal reasons.\u003C\u002Fp\u003E\u003Cp\u003EAdditional terms ( if available ) will control for the conflict, if there is a conflict between these terms and the additional terms.\u003C\u002Fp\u003E\u003Cp\u003EIf it turns out that a particular term is not enforceable, this will not affect any other terms.\u003C\u002Fp\u003E\u003Cp\u003EIf you do not comply with these terms, and we don't take action right away, this doesn't mean that we are giving up any rights that we may have (such as taking action in the future).\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-warranty\"\u003EWarranty &amp; Disclaimer\u003C\u002Fh2\u003E\u003Cp\u003EOTHER THAN AS EXPRESSLY SET OUT IN THESE TERMS OR ADDITIONAL TERMS, NEITHER MAKETEXT.IO NOR ITS SUPPLIERS OR DISTRIBUTORS MAKE ANY SPECIFIC PROMISES ABOUT THE SERVICES. FOR EXAMPLE, WE DON'T MAKE ANY COMMITMENTS ABOUT THE CONTENT WITHIN THE SERVICES, THE SPECIFIC FUNCTIONS OF THE SERVICES, OR THEIR RELIABILITY, AVAILABILITY, OR ABILITY TO MEET YOUR NEEDS. WE PROVIDE THE SERVICES \"AS IS\".\u003C\u002Fp\u003E\u003Cp\u003ESOME JURISDICTIONS PROVIDE FOR CERTAIN WARRANTIES, LIKE THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, WE EXCLUDE ALL WARRANTIES.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-liability\"\u003ELiability\u003C\u002Fh2\u003E\u003Cp\u003EWHEN PERMITTED BY LAW, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE RESPONSIBLE FOR LOST PROFITS, REVENUES, OR DATA, FINANCIAL LOSSES OR INDIRECT, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES.\u003C\u002Fp\u003E\u003Cp\u003ETO THE EXTENT PERMITTED BY LAW, THE TOTAL LIABILITY OF MAKETEXT.IO, AND ITS SUPPLIERS AND DISTRIBUTORS, FOR ANY CLAIMS UNDER THESE TERMS, INCLUDING FOR ANY IMPLIED WARRANTIES, IS LIMITED TO THE AMOUNT YOU PAID US TO USE THE SERVICES (OR, IF WE CHOOSE, TO SUPPLYING YOU THE SERVICES AGAIN).\u003C\u002Fp\u003E\u003Cp\u003EIN ALL CASES, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE THAT IS NOT REASONABLY FORESEEABLE.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-law\"\u003EApplicable Law\u003C\u002Fh2\u003E\u003Cp\u003EThese terms shall be governed by and construed in accordance with the laws of R.O.C (Taiwan) and subject to the exclusive jurisdiction of the courts located in Taipei, Republic of China.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"text-center text-muted\"\u003EEnd of Term of Use \u002F 使用者條款結束\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
+if (nav) {
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}]
+pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"mt-nav-links\"\u003E";
+// iterate mtNav
+;(function(){
+  var $$obj = mtNav;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
+        var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index3 in $$obj) {
+      $$l++;
+      var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"w-1024 rwd mx-auto my-4 typeset\"\u003E\u003Cdiv class=\"text-center my-5\"\u003E\u003Ch5 class=\"font-weight-bold mb-0\"\u003E使用者條款\u003C\u002Fh5\u003E\u003Ch1\u003ETerm of Use\u003C\u002Fh1\u003E\u003Cdiv class=\"small text-muted\"\u003Elast update: 2026\u002F11\u002F12\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-md\"\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-modification\"\u003EModification\u003C\u002Fh2\u003E\u003Cp\u003EWe may modify these terms to reflect changes to laws or this service. When we make a modiciation, we will publish here and a notification of update will be available when you access this website after the update.\u003C\u002Fp\u003E\u003Cp\u003EChanges will become effective no sooner than 14 days after published, unless those changes addressing new functions of thie service, or changes for legal reasons.\u003C\u002Fp\u003E\u003Cp\u003EAdditional terms ( if available ) will control for the conflict, if there is a conflict between these terms and the additional terms.\u003C\u002Fp\u003E\u003Cp\u003EIf it turns out that a particular term is not enforceable, this will not affect any other terms.\u003C\u002Fp\u003E\u003Cp\u003EIf you do not comply with these terms, and we don't take action right away, this doesn't mean that we are giving up any rights that we may have (such as taking action in the future).\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-warranty\"\u003EWarranty &amp; Disclaimer\u003C\u002Fh2\u003E\u003Cp\u003EOTHER THAN AS EXPRESSLY SET OUT IN THESE TERMS OR ADDITIONAL TERMS, NEITHER MAKETEXT.IO NOR ITS SUPPLIERS OR DISTRIBUTORS MAKE ANY SPECIFIC PROMISES ABOUT THE SERVICES. FOR EXAMPLE, WE DON'T MAKE ANY COMMITMENTS ABOUT THE CONTENT WITHIN THE SERVICES, THE SPECIFIC FUNCTIONS OF THE SERVICES, OR THEIR RELIABILITY, AVAILABILITY, OR ABILITY TO MEET YOUR NEEDS. WE PROVIDE THE SERVICES \"AS IS\".\u003C\u002Fp\u003E\u003Cp\u003ESOME JURISDICTIONS PROVIDE FOR CERTAIN WARRANTIES, LIKE THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, WE EXCLUDE ALL WARRANTIES.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-liability\"\u003ELiability\u003C\u002Fh2\u003E\u003Cp\u003EWHEN PERMITTED BY LAW, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE RESPONSIBLE FOR LOST PROFITS, REVENUES, OR DATA, FINANCIAL LOSSES OR INDIRECT, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES.\u003C\u002Fp\u003E\u003Cp\u003ETO THE EXTENT PERMITTED BY LAW, THE TOTAL LIABILITY OF MAKETEXT.IO, AND ITS SUPPLIERS AND DISTRIBUTORS, FOR ANY CLAIMS UNDER THESE TERMS, INCLUDING FOR ANY IMPLIED WARRANTIES, IS LIMITED TO THE AMOUNT YOU PAID US TO USE THE SERVICES (OR, IF WE CHOOSE, TO SUPPLYING YOU THE SERVICES AGAIN).\u003C\u002Fp\u003E\u003Cp\u003EIN ALL CASES, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE THAT IS NOT REASONABLY FORESEEABLE.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-law\"\u003EApplicable Law\u003C\u002Fh2\u003E\u003Cp\u003EThese terms shall be governed by and construed in accordance with the laws of R.O.C (Taiwan) and subject to the exclusive jurisdiction of the courts located in Taipei, Republic of China.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"text-center text-muted\"\u003EEnd of Term of Use \u002F 使用者條款結束\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](3);
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv id=\"footer\"\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm mb-4\"\u003E\u003Ch1\u003EMaketext.io\u003Cspan style=\"vertical-align:top;font-size:14px\"\u003E&copy; 2018 ~ \u003Cspan class=\"mt-year\"\u003E2026\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003ESuper fast, vector-based cool text generator powered by modern web technologies.\u003C\u002Fp\u003E\u003Cp class=\"small\"\u003E\u003Ca class=\"mt-footer-link\" href=\"\u002Ftos\"\u003ETerm of Use\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Fprivacy\"\u003EPrivacy Policy\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ftemplates\u002F\"\u003ETemplates\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ffont\u002F\"\u003EFonts\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Farticles\u002Fawesome-text-makers\u002F\"\u003EAwesome Text Makers\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"mailto:contact@maketext.io\"\u003EContact\u003C\u002Fa\u003E\u003C\u002Fp\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light mr-2 mb-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\" target=\"_blank\"\u003Eshare with facebook \u003Ci class=\"fa fa-facebook\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light text-nowrap\" href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io&amp;text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG\" target=\"_blank\"\u003Eshare with ";
 pug_mixins["x-icon"]();
@@ -383,9 +409,15 @@ pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Csp
         locals_for_with.libLoader :
         typeof libLoader !== 'undefined' ? libLoader : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :
-        typeof md5 !== 'undefined' ? md5 : undefined, "noindex" in locals_for_with ?
+        typeof md5 !== 'undefined' ? md5 : undefined, "mtNav" in locals_for_with ?
+        locals_for_with.mtNav :
+        typeof mtNav !== 'undefined' ? mtNav : undefined, "nav" in locals_for_with ?
+        locals_for_with.nav :
+        typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "scriptLoader" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "pageUrl" in locals_for_with ?
+        locals_for_with.pageUrl :
+        typeof pageUrl !== 'undefined' ? pageUrl : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "thumb" in locals_for_with ?
         locals_for_with.thumb :

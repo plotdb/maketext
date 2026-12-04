@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, md5, noindex, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, md5, mtNav, nav, noindex, pageUrl, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -172,6 +172,7 @@ var description = "Free text PNG generator: type your words, pick one of 90+ coo
 var url = "https://maketext.io/"
 var noindex = false
 var webapp = null
+var nav = true
 pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
@@ -263,6 +264,7 @@ url = "https://maketext.io/fancy/"
 title = "Fancy Text Generator - Copy & Paste Fancy Fonts for Instagram & Discord · maketext.io"
 description = "100+ fancy text styles: turn your text into 𝓯𝓪𝓷𝓬𝔂, 𝕓𝕠𝕝𝕕 and 𝔤𝔬𝔱𝔥𝔦𝔠 letters you can copy and paste into Instagram, TikTok, Discord, X and any app that shows unicode. Free, no sign-up."
 webapp = "maketext.io Fancy Text Generator"
+var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";
 if (!debug) {
 var gaIds = ["G-9220DQ9M90"]
@@ -314,7 +316,31 @@ pug_mixins["css"]([
       {name: "@xlfont/choose", path: "index.min.css"},
       "/css/mt/index.css"
     ], {pack: true});
-pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E\u003Cdiv class=\"text-center mt-fancy-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"share\"\u003E\u003Cspan class=\"mr-2\"\u003Eshare with\u003C\u002Fspan\u003E\u003Ca class=\"mr-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F\" style=\"font-size:0.9em;margin-top:-3px\" target=\"_blank\"\u003Efacebook\u003C\u002Fa\u003E\u003Cspan class=\"mr-2\"\u003E\u002F\u003C\u002Fspan\u003E\u003Ca href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F&amp;text=copy%20%26%20paste%20fancy%20text%20generator\" target=\"_blank\"\u003Ex\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Ch1\u003E\u003Cspan\u003EFancy Text Generator\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E\u003Cspan id=\"fancy-count\"\u003E100+\u003C\u002Fspan\u003E styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy.\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-fancy\"\u003E\u003Cdiv class=\"mt-fancy-bar\"\u003E\u003Cdiv class=\"mt-fancy-row\"\u003E\u003Cinput class=\"form-control\" id=\"text-input\" type=\"text\" placeholder=\"Type your text here, e.g. Fancy Text!\" autocomplete=\"off\"\u003E\u003Cdiv class=\"btn-group\" id=\"text-case\"\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark active\" data-value=\"off\"\u003EAa\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark\" data-value=\"on\"\u003EAA\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-nav\"\u003E\u003Ca href=\"#fancy-letters\"\u003EFancy Letters\u003C\u002Fa\u003E\u003Ca href=\"#fancy-bubbles\"\u003EBubbles & Boxes\u003C\u002Fa\u003E\u003Ca href=\"#fancy-lookalike\"\u003ELook-alike Alphabets\u003C\u002Fa\u003E\u003Ca href=\"#fancy-marks\"\u003ELines & Marks\u003C\u002Fa\u003E\u003Ca href=\"#fancy-decorated\"\u003EDecorated\u003C\u002Fa\u003E\u003Ca href=\"#fancy-combos\"\u003ECombos\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-list\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
+if (nav) {
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}]
+pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"mt-nav-links\"\u003E";
+// iterate mtNav
+;(function(){
+  var $$obj = mtNav;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
+        var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index3 in $$obj) {
+      $$l++;
+      var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"mt-fancy-hero\" id=\"landing\"\u003E\u003Cdiv class=\"mt-fancy-head\"\u003E\u003Cdiv class=\"mt-fancy-title\"\u003E\u003Ch1\u003E\u003Cspan\u003EFancy Text Generator\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E\u003Cspan id=\"fancy-count\"\u003E100+\u003C\u002Fspan\u003E styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy, ★ to keep your favorites.\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-fancy-share\"\u003E\u003Cspan class=\"mr-2\"\u003Eshare with\u003C\u002Fspan\u003E\u003Ca class=\"mr-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F\" target=\"_blank\"\u003Efacebook\u003C\u002Fa\u003E\u003Cspan class=\"mr-2\"\u003E\u002F\u003C\u002Fspan\u003E\u003Ca href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F&amp;text=copy%20%26%20paste%20fancy%20text%20generator\" target=\"_blank\"\u003Ex\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"cbad mt-cbad-inline\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-fancy\"\u003E\u003Cdiv class=\"mt-fancy-bar\"\u003E\u003Cdiv class=\"mt-fancy-row\"\u003E\u003Cinput class=\"form-control\" id=\"text-input\" type=\"text\" placeholder=\"Type your text here, e.g. Fancy Text!\" autocomplete=\"off\"\u003E\u003Cdiv class=\"btn-group\" id=\"text-case\"\u003E\u003Cdiv class=\"btn btn-outline-dark active\" data-value=\"off\" title=\"keep case\"\u003EAa\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-value=\"on\" title=\"uppercase\"\u003EAA\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-nav\"\u003E\u003Ca class=\"d-none\" href=\"#fancy-favorites\"\u003E★ Favorites\u003C\u002Fa\u003E\u003Ca href=\"#fancy-letters\"\u003EFancy Letters\u003C\u002Fa\u003E\u003Ca href=\"#fancy-bubbles\"\u003EBubbles & Boxes\u003C\u002Fa\u003E\u003Ca href=\"#fancy-lookalike\"\u003ELook-alike Alphabets\u003C\u002Fa\u003E\u003Ca href=\"#fancy-marks\"\u003ELines & Marks\u003C\u002Fa\u003E\u003Ca href=\"#fancy-decorated\"\u003EDecorated\u003C\u002Fa\u003E\u003Ca href=\"#fancy-combos\"\u003ECombos\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-list\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](3);
 pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cbig\u003E\u003Ca href=\"\u002F\"\u003E\u003Cdiv\u003Eneed cool text in images?\u003C\u002Fdiv\u003E\u003Cdiv\u003Echeck out the cool text generator!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003C\u002Fbig\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"text-center\"\u003E\u003Cspan class=\"green\"\u003Eabout this tool\u003C\u002Fspan\u003E\u003Ch1\u003EMake Text Fancy! Fancy Text Generator\u003C\u002Fh1\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sep huge-gap\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003EWanna bomb your friends with 𝖙𝖊𝖝𝖙 𝖑𝖎𝖐𝖊 𝖙𝖍𝖎𝖘? You need fancy text generator! maketext.io's fancy text generator is dedicated to generate stylish text in \u003Cspan class=\"green\"\u003Ecopyable, pure text format\u003C\u002Fspan\u003E. \u003C\u002Fp\u003E\u003Cbr\u003E\u003Ch3\u003EImage v.s Text\u003C\u002Fh3\u003E\u003Cp\u003EYou've probably tried our \u003Ca href=\"\u002F\"\u003ECool Text Generator\u003C\u002Fa\u003E, an on-the-fly stylish text generator shipped with SVG \u002F PNG format. While cool text is cool, it's in image formats so we can only use them like an image.\u003C\u002Fp\u003E\u003Cp\u003EWhile images are not able to copy \u002F paste in places like Facebook posts, messengers or other chat apps, \"text\" can. Fancy text generator converts your texts to similar unicode characters with different styles, and all of them are copy\u002Fpaste-able in any places that support unicode with these characters.\u003C\u002Fp\u003E\u003Cbr\u003E\u003Cp\u003EThe coolest part of fancy text is it actually might be used in cool text image generator:\u003C\u002Fp\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffancy\u002Ffancy.jpg\" style=\"border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.3);max-width:90%;margin:auto;display:block\"\u003E";
 pug_mixins["nbr"](3);
@@ -393,9 +419,15 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.libLoader :
         typeof libLoader !== 'undefined' ? libLoader : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :
-        typeof md5 !== 'undefined' ? md5 : undefined, "noindex" in locals_for_with ?
+        typeof md5 !== 'undefined' ? md5 : undefined, "mtNav" in locals_for_with ?
+        locals_for_with.mtNav :
+        typeof mtNav !== 'undefined' ? mtNav : undefined, "nav" in locals_for_with ?
+        locals_for_with.nav :
+        typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "scriptLoader" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "pageUrl" in locals_for_with ?
+        locals_for_with.pageUrl :
+        typeof pageUrl !== 'undefined' ? pageUrl : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "thumb" in locals_for_with ?
         locals_for_with.thumb :

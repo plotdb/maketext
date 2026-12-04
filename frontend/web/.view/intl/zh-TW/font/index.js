@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, category, categoryTitle, cssLoader, debug, decache, defStyle, defer, description, effects, encodeURI, encodeURIComponent, escape, favicon, font, fontLinks, fontParam, gaIds, hashfile, isDef, langs, libLoader, lic, licenses, md5, noindex, scriptLoader, similar, styleName, styleUrl, thumb, thumbnail, title, url, version, webapp, year) {
+    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, category, categoryTitle, cssLoader, debug, decache, defStyle, defer, description, effects, encodeURI, encodeURIComponent, escape, favicon, font, fontLinks, fontParam, gaIds, hashfile, isDef, langs, libLoader, lic, licenses, md5, mtNav, nav, noindex, pageUrl, scriptLoader, similar, styleName, styleUrl, thumb, thumbnail, title, url, version, webapp, year) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -172,6 +172,7 @@ var description = "Free text PNG generator: type your words, pick one of 90+ coo
 var url = "https://maketext.io/"
 var noindex = false
 var webapp = null
+var nav = true
 pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
@@ -281,6 +282,7 @@ title = font.name + " Font Generator - Type & Download " + font.name + " Text as
 description = "Type in " + font.name + ", a free " + category + " font" + (font.designer ? " by " + font.designer : "") + ", and download your text as a transparent PNG or SVG. Try it with 90+ text effects. Free, no sign-up, no install.";
 url = "https://maketext.io/font/" + font.slug + "/";
 webapp = "maketext.io " + font.name + " Font Generator";
+var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";
 if (!debug) {
 var gaIds = ["G-9220DQ9M90"]
@@ -332,7 +334,31 @@ pug_mixins["css"]([
       {name: "@xlfont/choose", path: "index.min.css"},
       "/css/mt/index.css"
     ], {pack: true});
-pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face { font-family: \"mt-font-preview\"; src: url(\"" + (pug_escape(null == (pug_interp = styleUrl(defStyle)) ? "" : pug_interp)) + "\") format(\"truetype\"); font-display: swap; }\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E\u003Cdiv class=\"text-center mt-effect-hero mt-font-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Efree " + (pug_escape(null == (pug_interp = category) ? "" : pug_interp)) + " font\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + " Font Generator\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003Etype your text to preview it in " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + ", then download it as a transparent PNG or SVG.\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-font-sample\""+pug_attr("data-default", font.name, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"widget\"\u003E\u003Cdiv class=\"input-group\"\u003E\u003Cinput class=\"form-control input-lg\" id=\"mt-font-input\" type=\"text\" placeholder=\"type your text here\" maxlength=\"80\"\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Ca" + (" class=\"btn btn-action btn-block\""+" id=\"mt-font-png\""+pug_attr("href", "/font-to-svg/?edit=1&t=" + encodeURIComponent(font.name) + "&font=" + encodeURIComponent(fontParam), true, true)) + "\u003EPNG \u002F SVG\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Ca" + (" id=\"mt-font-effects\""+pug_attr("href", "/?font=" + encodeURIComponent(fontParam), true, true)) + "\u003Eor, see your text in " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + " with 90+ cool text effects\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-font-info\"\u003E\u003Ch2\u003EAbout " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E is a free " + (pug_escape(null == (pug_interp = category) ? "" : pug_interp)) + " font";
+pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face { font-family: \"mt-font-preview\"; src: url(\"" + (pug_escape(null == (pug_interp = styleUrl(defStyle)) ? "" : pug_interp)) + "\") format(\"truetype\"); font-display: swap; }\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
+if (nav) {
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}]
+pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"mt-nav-links\"\u003E";
+// iterate mtNav
+;(function(){
+  var $$obj = mtNav;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
+        var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index3 in $$obj) {
+      $$l++;
+      var n = $$obj[pug_index3];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-font-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Efree " + (pug_escape(null == (pug_interp = category) ? "" : pug_interp)) + " font\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + " Font Generator\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003Etype your text to preview it in " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + ", then download it as a transparent PNG or SVG.\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-font-sample\""+pug_attr("data-default", font.name, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"widget\"\u003E\u003Cdiv class=\"input-group\"\u003E\u003Cinput class=\"form-control input-lg\" id=\"mt-font-input\" type=\"text\" placeholder=\"type your text here\" maxlength=\"80\"\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Ca" + (" class=\"btn btn-action btn-block\""+" id=\"mt-font-png\""+pug_attr("href", "/font-to-svg/?edit=1&t=" + encodeURIComponent(font.name) + "&font=" + encodeURIComponent(fontParam), true, true)) + "\u003EPNG \u002F SVG\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Ca" + (" id=\"mt-font-effects\""+pug_attr("href", "/?font=" + encodeURIComponent(fontParam), true, true)) + "\u003Eor, see your text in " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + " with 90+ cool text effects\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-font-info\"\u003E\u003Ch2\u003EAbout " + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = font.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E is a free " + (pug_escape(null == (pug_interp = category) ? "" : pug_interp)) + " font";
 if (font.designer) {
 pug_html = pug_html + (" designed by " + (pug_escape(null == (pug_interp = font.designer) ? "" : pug_interp)));
 }
@@ -357,15 +383,15 @@ pug_html = pug_html + "\u003Ch2\u003ECharacters\u003C\u002Fh2\u003E\u003Cdiv cla
 ;(function(){
   var $$obj = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?&@#$%.,;:'\"()".split("");
   if ('number' == typeof $$obj.length) {
-      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
-        var c = $$obj[pug_index3];
+      for (var pug_index4 = 0, $$l = $$obj.length; pug_index4 < $$l; pug_index4++) {
+        var c = $$obj[pug_index4];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index3 in $$obj) {
+    for (var pug_index4 in $$obj) {
       $$l++;
-      var c = $$obj[pug_index3];
+      var c = $$obj[pug_index4];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
     }
   }
@@ -378,15 +404,15 @@ pug_html = pug_html + "\u003Ch2\u003ESizes\u003C\u002Fh2\u003E\u003Cdiv class=\"
 ;(function(){
   var $$obj = [16, 24, 36, 56];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index4 = 0, $$l = $$obj.length; pug_index4 < $$l; pug_index4++) {
-        var sz = $$obj[pug_index4];
+      for (var pug_index5 = 0, $$l = $$obj.length; pug_index5 < $$l; pug_index5++) {
+        var sz = $$obj[pug_index5];
 pug_html = pug_html + "\u003Cdiv class=\"mt-font-size-sample\"\u003E\u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = sz) ? "" : pug_interp)) + "px\u003C\u002Fsmall\u003E\u003Cdiv" + (pug_attr("style", pug_style("font-size:" + sz + "px"), true, true)) + "\u003EThe quick brown fox jumps over the lazy dog\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index4 in $$obj) {
+    for (var pug_index5 in $$obj) {
       $$l++;
-      var sz = $$obj[pug_index4];
+      var sz = $$obj[pug_index5];
 pug_html = pug_html + "\u003Cdiv class=\"mt-font-size-sample\"\u003E\u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = sz) ? "" : pug_interp)) + "px\u003C\u002Fsmall\u003E\u003Cdiv" + (pug_attr("style", pug_style("font-size:" + sz + "px"), true, true)) + "\u003EThe quick brown fox jumps over the lazy dog\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
     }
   }
@@ -399,15 +425,15 @@ pug_html = pug_html + "\u003Ch2\u003EText Effects Using " + (pug_escape(null == 
 ;(function(){
   var $$obj = effects;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index5 = 0, $$l = $$obj.length; pug_index5 < $$l; pug_index5++) {
-        var e = $$obj[pug_index5];
+      for (var pug_index6 = 0, $$l = $$obj.length; pug_index6 < $$l; pug_index6++) {
+        var e = $$obj[pug_index6];
 pug_html = pug_html + "\u003Ca" + (pug_attr("href", "/effect/" + e.key + "/", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/thumb/" + e.key + ".webp", true, true)+pug_attr("alt", e.label + " text effect in " + font.name, true, true)+" loading=\"lazy\" width=\"250\" height=\"75\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = e.label) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E#" + (pug_escape(null == (pug_interp = e.no) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index5 in $$obj) {
+    for (var pug_index6 in $$obj) {
       $$l++;
-      var e = $$obj[pug_index5];
+      var e = $$obj[pug_index6];
 pug_html = pug_html + "\u003Ca" + (pug_attr("href", "/effect/" + e.key + "/", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/thumb/" + e.key + ".webp", true, true)+pug_attr("alt", e.label + " text effect in " + font.name, true, true)+" loading=\"lazy\" width=\"250\" height=\"75\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = e.label) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E#" + (pug_escape(null == (pug_interp = e.no) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -432,15 +458,15 @@ pug_html = pug_html + "\u003Ch2\u003ESimilar " + (pug_escape(null == (pug_interp
 ;(function(){
   var $$obj = similar;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index6 = 0, $$l = $$obj.length; pug_index6 < $$l; pug_index6++) {
-        var f = $$obj[pug_index6];
+      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
+        var f = $$obj[pug_index7];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("background-position:center -" + (f.i * 50) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index6 in $$obj) {
+    for (var pug_index7 in $$obj) {
       $$l++;
-      var f = $$obj[pug_index6];
+      var f = $$obj[pug_index7];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("background-position:center -" + (f.i * 50) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -543,9 +569,15 @@ pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Csp
         locals_for_with.licenses :
         typeof licenses !== 'undefined' ? licenses : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :
-        typeof md5 !== 'undefined' ? md5 : undefined, "noindex" in locals_for_with ?
+        typeof md5 !== 'undefined' ? md5 : undefined, "mtNav" in locals_for_with ?
+        locals_for_with.mtNav :
+        typeof mtNav !== 'undefined' ? mtNav : undefined, "nav" in locals_for_with ?
+        locals_for_with.nav :
+        typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "scriptLoader" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "pageUrl" in locals_for_with ?
+        locals_for_with.pageUrl :
+        typeof pageUrl !== 'undefined' ? pageUrl : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "similar" in locals_for_with ?
         locals_for_with.similar :

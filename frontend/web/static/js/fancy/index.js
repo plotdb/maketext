@@ -1,4 +1,4 @@
-var abc, cp, math, chars, range, maps, charsOf, map, mark, each, between, wrap, pipe, regional, flipPunct, flipMap, flip, mirror, zalgo, m, groups, config, input, list, items, i$, len$, g, section, grid, j$, ref$, len1$, ref1$, key, name, fn, item, update, copy, copied;
+var abc, cp, math, chars, range, maps, charsOf, map, mark, each, between, wrap, pipe, regional, flipPunct, flipMap, flip, mirror, zalgo, m, groups, config, input, list, stars, e, saveStars, card, section, items, styles, fav, i$, len$, g, s, grid, j$, ref$, len1$, ref1$, key, name, fn, renderFav, update, copy, copied;
 abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 cp = function(it){
   return String.fromCodePoint(it);
@@ -274,31 +274,97 @@ config = {
 };
 input = document.querySelector('#text-input');
 list = document.querySelector('#fancy-list');
+stars = (function(){
+  try {
+    return JSON.parse(localStorage.getItem('mt-fancy-star') || '[]');
+  } catch (e$) {
+    e = e$;
+    return [];
+  }
+}());
+if (!Array.isArray(stars)) {
+  stars = [];
+}
+saveStars = function(){
+  var e;
+  try {
+    return localStorage.setItem('mt-fancy-star', JSON.stringify(stars));
+  } catch (e$) {
+    return e = e$;
+  }
+};
+card = function(key, name, fn){
+  var item;
+  item = document.createElement('div');
+  item.className = 'mt-fancy-item';
+  item.setAttribute('role', 'button');
+  item.setAttribute('tabindex', 0);
+  item.innerHTML = "<div class='mt-fancy-name'>" + name + "</div><div class='mt-fancy-text'></div>\n<span class='mt-fancy-star' role='button' title='add to favorites'>☆</span><span class='mt-fancy-copy'>Copy</span>";
+  item._key = key;
+  item._fn = fn;
+  item._text = item.querySelector('.mt-fancy-text');
+  item._star = item.querySelector('.mt-fancy-star');
+  items.push(item);
+  return item;
+};
+section = function(id, title){
+  var n;
+  n = document.createElement('section');
+  n.id = id;
+  n.innerHTML = "<h2>" + title + " <small class='text-muted'></small></h2><div class='mt-fancy-grid'></div>";
+  return n;
+};
 items = [];
+styles = {};
+fav = section('fancy-favorites', "★ Favorites");
+list.appendChild(fav);
 for (i$ = 0, len$ = groups.length; i$ < len$; ++i$) {
   g = groups[i$];
-  section = document.createElement('section');
-  section.id = "fancy-" + g.key;
-  section.innerHTML = "<h2>" + g.name + " <small class='text-muted'>( " + g.list.length + " )</small></h2>";
-  grid = document.createElement('div');
-  grid.className = 'mt-fancy-grid';
+  s = section("fancy-" + g.key, g.name);
+  s.querySelector('small').textContent = "( " + g.list.length + " )";
+  grid = s.querySelector('.mt-fancy-grid');
   for (j$ = 0, len1$ = (ref$ = g.list).length; j$ < len1$; ++j$) {
     ref1$ = ref$[j$], key = ref1$[0], name = ref1$[1], fn = ref1$[2];
-    item = document.createElement('div');
-    item.className = 'mt-fancy-item';
-    item.setAttribute('role', 'button');
-    item.setAttribute('tabindex', 0);
-    item.innerHTML = "<div class='mt-fancy-name'>" + name + "</div><div class='mt-fancy-text'></div><span class='mt-fancy-copy'>Copy</span>";
-    item._key = key;
-    item._fn = fn;
-    item._text = item.querySelector('.mt-fancy-text');
-    grid.appendChild(item);
-    items.push(item);
+    styles[key] = {
+      key: key,
+      name: name,
+      fn: fn
+    };
+    grid.appendChild(card(key, name, fn));
   }
-  section.appendChild(grid);
-  list.appendChild(section);
+  list.appendChild(s);
 }
-document.querySelector('#fancy-count').textContent = items.length;
+document.querySelector('#fancy-count').textContent = Object.keys(styles).length;
+renderFav = function(){
+  var i$, ref$, len$, d, grid, k, starred, results$ = [];
+  stars = stars.filter(function(it){
+    return styles[it];
+  });
+  for (i$ = 0, len$ = (ref$ = items.filter(fn$)).length; i$ < len$; ++i$) {
+    d = ref$[i$];
+    items.splice(items.indexOf(d), 1);
+  }
+  grid = fav.querySelector('.mt-fancy-grid');
+  grid.innerHTML = '';
+  for (i$ = 0, len$ = stars.length; i$ < len$; ++i$) {
+    k = stars[i$];
+    grid.appendChild(card(k, styles[k].name, styles[k].fn));
+  }
+  fav.classList.toggle('d-none', !stars.length);
+  fav.querySelector('small').textContent = "( " + stars.length + " )";
+  document.querySelector('#fancy-nav a[href="#fancy-favorites"]').classList.toggle('d-none', !stars.length);
+  for (i$ = 0, len$ = (ref$ = items).length; i$ < len$; ++i$) {
+    d = ref$[i$];
+    starred = in$(d._key, stars);
+    d._star.classList.toggle('on', starred);
+    d._star.textContent = starred ? '★' : '☆';
+    results$.push(d._star.setAttribute('title', starred ? 'remove from favorites' : 'add to favorites'));
+  }
+  return results$;
+  function fn$(it){
+    return it.parentNode && it.parentNode.parentNode === fav;
+  }
+};
 update = function(){
   var value;
   value = input.value || 'Fancy Text!';
@@ -306,7 +372,8 @@ update = function(){
     value = value.toUpperCase();
   }
   return items.map(function(d){
-    return d._text.textContent = d._value = d._fn(value);
+    d._text.textContent = d._value = d._fn(value);
+    return d._text.setAttribute('title', d._value);
   });
 };
 input.addEventListener('input', update);
@@ -358,6 +425,24 @@ list.addEventListener('click', function(e){
   if (!(n = e.target.closest('.mt-fancy-item'))) {
     return;
   }
+  if (e.target.closest('.mt-fancy-star')) {
+    if (in$(n._key, stars)) {
+      stars = stars.filter(function(it){
+        return it !== n._key;
+      });
+    } else {
+      stars.push(n._key);
+    }
+    saveStars();
+    renderFav();
+    update();
+    if (typeof gtag === 'function') {
+      gtag('event', 'fancy_star', {
+        style: n._key
+      });
+    }
+    return;
+  }
   copy(n._value).then(function(){
     return copied(n);
   });
@@ -389,9 +474,15 @@ document.querySelector('#fancy-nav').addEventListener('click', function(e){
     behavior: 'smooth'
   });
 });
+renderFav();
 update();
 function import$(obj, src){
   var own = {}.hasOwnProperty;
   for (var key in src) if (own.call(src, key)) obj[key] = src[key];
   return obj;
+}
+function in$(x, xs){
+  var i = -1, l = xs.length >>> 0;
+  while (++i < l) if (x === xs[i]) return true;
+  return false;
 }

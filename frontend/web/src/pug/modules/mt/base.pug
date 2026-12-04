@@ -15,10 +15,14 @@ doctype html
 - var noindex = false
 //- 工具頁 ( 首頁 / 效果頁 / fancy ) 設為工具名稱, 輸出 WebApplication 的結構化資料 ( schema.org )
 - var webapp = null
+//- 頁首主選單 ( /modules/mt/nav.pug )
+- var nav = true
 html(lang="en")
   include @/@loadingio/bootstrap.ext/index.pug
   include /modules/mt/mixins.pug
   block vars
+  //- 頁面網址另存一份: +script / +css ( @loadingio/bootstrap.ext ) 會蓋掉 url
+  - var pageUrl = url
   head(prefix="og: http://ogp.me/ns#")
     if !debug
       include /modules/mt/ga.pug
@@ -70,6 +74,8 @@ html(lang="en")
       }
     block head
   body
+    if nav
+      include /modules/mt/nav.pug
     block body
     //- 套件放在內容之後: 這包約 175KB 且不能 defer ( 後面各頁的 block script 依賴它, 也是同步載入 ),
     //- 放在 body 開頭會擋住第一次繪製, 手機上 LCP 因此超過 2.5 秒.
