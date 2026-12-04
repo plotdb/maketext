@@ -32,8 +32,10 @@ window.mt-frame = frame = do
     svg.appendChild g
     # 效果原本的 viewBox ( 通常 0 0 500 150 ), 預覽高度依匯出範圍延伸時以它為準 ( fit )
     svg.dataset.vb = svg.getAttribute(\viewBox) or '0 0 500 150'
-    crop = document.createElementNS SVGNS, \rect
+    # 虛線框: 深色實線上疊白色虛線, 任何背景都看得到 ( css: .mt-crop )
+    crop = document.createElementNS SVGNS, \g
     crop.setAttribute \class, \mt-crop
+    crop.innerHTML = '<rect class="under"/><rect class="over"/>'
     svg.appendChild crop
     @offset = {x: 0, y: 0}
     @apply!
@@ -63,11 +65,13 @@ window.mt-frame = frame = do
     clearTimeout @_timer
     @_timer = setTimeout (~>
       if !((svg = @svg!) and crop = svg.querySelector \.mt-crop) => return
-      if !(b = @box svg) => return crop.setAttribute \width, 0
-      for k,v of b => crop.setAttribute k, v
+      rects = Array.from(crop.children)
+      if !(b = @box svg) => return rects.map -> it.setAttribute \width, 0
+      for r in rects => for k,v of b => r.setAttribute k, v
       @fit svg, b
       # 多張圖的按鈕對齊虛線框 ( frames.ls )
       window.mt-frames?place!
+      window.mt-frames?touch!
     ), 60
   # 預覽的高度: 匯出範圍 ( padding 大 / 多行文字 / 固定尺寸 ) 超出效果原本的畫面時, 延伸 viewBox 與 #cooltext 的高度,
   # 縮放比例不變 ( 預設高度 170px 對應 viewBox 的 150 單位 ). 左右也超出 ( 例: 長文字 ) 時整個縮小.

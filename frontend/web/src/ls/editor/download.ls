@@ -25,10 +25,12 @@ load-font = ->
       .join ' '
 
 window.convert = do
-  prepare: -> new Promise (res, rej) ->
+  # fit: {width, height}, 匯出範圍以原本的中心改成這個大小 ( 多張圖統一大小, 見 frames )
+  prepare: (fit) -> new Promise (res, rej) ->
     # 匯出範圍與倍率 ( layout.ls ): 文字外框加 padding, 拖曳的位移在範圍內移動文字
     live = document.querySelector '#cooltext svg'
     box = mt-frame.box(live) or {x: 0, y: 0, width: 500, height: 150}
+    if fit and !mt-frame.size! => box = {x: box.x + (box.width - fit.width) / 2, y: box.y + (box.height - fit.height) / 2} <<< fit{width, height}
     scale = +mt-frame.opt.scale or 1
     svg = live.cloneNode true
     # 效果裡的 xlink:href 要有 namespace 宣告, 序列化後才是合法的 svg
@@ -110,6 +112,7 @@ window.convert = do
     res {svg, text: text-value, width, height}
 
   download: (option = {}) ->
+    busy null
     $(\#download).modal \show
 
     if option.blob => blob = that
@@ -230,12 +233,10 @@ window.convert = do
   animated: (format) ->
     mt-track \download, {format, effect: editor.effects.type, animated: true}
     fmt = ANIMATED[format]
-    hint = document.querySelector '#download small'
-    hint-text = hint.textContent
-    progress = (t) -> hint.textContent = t
+    progress = busy
     $(\#download).modal \show
     document.querySelector('#download img').removeAttribute \src
-    progress "rendering ..."
+    progress "rendering ...", 0
     local = {}
     Promise.all [@prepare!, decode-frames(mt-pattern.cur.url)]
       .then ([{svg, text, width, height}, frames]) ->
@@ -254,7 +255,7 @@ window.convert = do
         fmt.sink(width, height).then (sink) ->
           render = (i) ->
             if i >= frames.length => return
-            progress "rendering frame #{i + 1} / #{frames.length} ..."
+            progress "rendering frame #{i + 1} / #{frames.length} ...", i / frames.length * 0.9
             image.setAttribute \href, frames[i].url
             smiltool.svg-to-dataurl svg.outerHTML
               .then (url) -> load-image url
@@ -267,55 +268,85 @@ window.convert = do
                 sink.add canvas, frames[i].delay
               .then -> render i + 1
           render(0).then ->
-            progress "encoding ..."
+            progress "encoding ...", 0.95
             sink.finish!
       .then (blob) ->
         if !blob => return Promise.reject new Error "#format is not supported by this browser"
         if fmt.video => return {blob, dataurl: null}
         blob-to-dataurl(blob).then (dataurl) -> {blob, dataurl}
       .then ({blob, dataurl}) ~>
-        progress hint-text
+        busy null
         @download {dataurl, blob, name: local.text, postfix: fmt.ext, type: fmt.type, video: fmt.video} <<< local{width, height}
       .catch (e) ->
         console.warn "[maketext] #format:", e
-        progress "failed to render the animated #{format.toUpperCase!}: #{e.message or e}"
+        busy "failed to render the animated #{format.toUpperCase!}: #{e.message or e}", 1, true
 
   # 多張圖 ( frames.ls ): 逐張切換到編輯中再 render. zip: 各張的 png; gif / mp4 / webm: 每張 interval 毫秒, 循環播放.
-  # 動態格式的尺寸以最大的一張為準 ( 依文字大小時各張不同 ), 各張置中, 四周補上該張的背景色. 圖樣填色取第一格
+  # 依文字大小 ( 非固定尺寸 ) 時各張的範圍不同: 先逐張量出範圍, 再都以最大的範圍 ( 各自的中心 ) 畫, 每張一樣大,
+  # 背景也是效果自己畫的 ( 不必補色 ). 有圖樣填色時, 動態格式的每一張在顯示的時間內圖樣照常動 ( zip 取第一格 )
   frames: (format) ->
     fmt = if format == \zip => {type: 'application/zip', ext: \zip} else ANIMATED[format]
     if !fmt => return
     list = mt-frames.all!
     back = mt-frames.idx
+    # 逐張切換時不要更新縮圖 ( frames.ls 的 touch )
+    mt-frames.busy = true
     delay = +mt-frame.opt.interval or 1000
     mt-track \download, {format, effect: editor.effects.type, frames: list.length}
-    hint = document.querySelector '#download small'
-    hint-text = hint.textContent
-    progress = (t) -> hint.textContent = t
+    progress = busy
     $(\#download).modal \show
     document.querySelector('#download img').removeAttribute \src
     shots = []
+    fit = null
+    measure = (i, acc) ->
+      if mt-frame.size! => return null
+      if i >= list.length => return acc
+      progress "measuring frame #{i + 1} / #{list.length} ...", i / list.length * 0.1
+      mt-frames.show(i).then ->
+        b = mt-frame.box! or {width: 0, height: 0}
+        measure i + 1, {width: Math.max(acc.width, b.width), height: Math.max(acc.height, b.height)}
     step = (i) ~>
       if i >= list.length => return
-      progress "rendering frame #{i + 1} / #{list.length} ..."
+      progress "rendering frame #{i + 1} / #{list.length} ...", 0.1 + i / list.length * 0.5
       mt-frames.show i
-        .then ~> @prepare!
+        .then ~> @prepare fit
         .then ({svg, text, width, height}) ->
           bk = background-of!
-          smiltool.svg-to-dataurl svg.outerHTML
-            .then (url) -> load-image url
-            .then (img) ->
-              svg.remove!
-              canvas = document.createElement \canvas
-              canvas <<< {width, height}
-              canvas.getContext(\2d).drawImage img, 0, 0, width, height
-              shots.push {canvas, text, width, height, bk}
+          image = svg.querySelector 'pattern image'
+          # 圖樣填色 ( 動態格式 ): 這一張顯示的時間內照圖樣 gif 的節奏換格 ( 最多 50 格 ); 否則一格
+          pat = if format != \zip and image and mt-pattern.cur and window.ImageDecoder => mt-pattern.cur.url else null
+          (if pat => (pattern-frames[pat] or (pattern-frames[pat] = decode-frames(pat))) else Promise.resolve(null))
+            .catch -> null
+            .then (pf) ->
+              subs = []
+              if pf and pf.length > 1 =>
+                t = 0
+                while t < delay and subs.length < 50
+                  f = pf[subs.length % pf.length]
+                  subs.push [f.url, Math.min(f.delay, delay - t)]
+                  t += f.delay
+              else subs.push [null, delay]
+              render = (k) ->
+                if k >= subs.length => return
+                if subs[k].0 => image.setAttribute \href, subs[k].0
+                smiltool.svg-to-dataurl svg.outerHTML
+                  .then (url) -> load-image url
+                  .then (img) ->
+                    canvas = document.createElement \canvas
+                    canvas <<< {width, height}
+                    canvas.getContext(\2d).drawImage img, 0, 0, width, height
+                    shots.push {canvas, text, width, height, bk, delay: subs[k].1, frame: i}
+                    render k + 1
+              render 0
+            .then -> svg.remove!
         .then -> step i + 1
     name = ''
     Promise.resolve!
-      .then -> step 0
+      .then -> measure 0, {width: 0, height: 0}
+      .then (f) -> fit := (if f and f.width and f.height => f else null); step 0
       # 回到原本編輯的那一張 ( 失敗時也是 )
       .then (-> mt-frames.show back), (e) -> mt-frames.show(back).then -> Promise.reject e
+      .finally -> mt-frames.busy = false
       .then ->
         name := safe-name shots.0.text
         if format == \zip =>
@@ -330,7 +361,9 @@ window.convert = do
         if fmt.video => [w, h] = [w, h].map -> Math.ceil(it / 2) * 2
         seq = shots
         # 影片不會自己循環播放, 重複到至少 3 秒
-        if fmt.video => seq = [0 til Math.max(1, Math.ceil(3000 / (delay * shots.length)))].reduce ((a) -> a ++ shots), []
+        if fmt.video =>
+          total = shots.reduce ((a, s) -> a + s.delay), 0
+          seq = [0 til Math.max(1, Math.ceil(3000 / total))].reduce ((a) -> a ++ shots), []
         canvas = document.createElement \canvas
         canvas <<< {width: w, height: h}
         ctx = canvas.getContext \2d
@@ -343,10 +376,11 @@ window.convert = do
               ctx.fillStyle = s.bk or '#fff'
               ctx.fillRect 0, 0, w, h
             ctx.drawImage s.canvas, Math.round((w - s.width) / 2), Math.round((h - s.height) / 2)
-            Promise.resolve(sink.add canvas, delay).then -> add i + 1
+            progress "encoding frame #{i + 1} / #{seq.length} ...", 0.6 + i / seq.length * 0.35
+            Promise.resolve(sink.add canvas, s.delay).then -> add i + 1
           add(0)
             .then ->
-              progress "encoding ..."
+              progress "encoding ...", 0.97
               sink.finish!
             .then (blob) ->
               if !blob => return Promise.reject new Error "#format is not supported by this browser"
@@ -355,11 +389,11 @@ window.convert = do
         if fmt.video or format == \zip => return ret
         blob-to-dataurl(ret.blob).then (dataurl) -> ret <<< {dataurl}
       .then (ret) ~>
-        progress hint-text
+        busy null
         @download {name, postfix: fmt.ext, type: fmt.type, video: fmt.video} <<< ret{blob, dataurl, preview, width, height}
       .catch (e) ->
         console.warn "[maketext] frames #format:", e
-        progress "failed to render the frames: #{e.message or e}"
+        busy "failed to render the frames: #{e.message or e}", 1, true
 
 # 檔名去掉路徑不允許的字元 ( 文字可能有 / 或換行 )
 safe-name = (s) -> "#s".replace(/[\\\/:*?"<>|\r\n]+/g, ' ').trim!substring(0, 40).trim! or \output
@@ -393,6 +427,18 @@ zip-blob = (files) ->
   n = files.length
   end = new Uint8Array([0x50, 0x4b, 0x05, 0x06] ++ u16(0) ++ u16(0) ++ u16(n) ++ u16(n) ++ u32(cd-size) ++ u32(offset) ++ u16(0))
   new Blob parts ++ central ++ [end], {type: 'application/zip'}
+
+# 產生中 ( 動態格式 / 多張圖 ): 下載對話框顯示進度條與目前的步驟, 結果與下載按鈕先藏起來 ( css: #download .card.busy ).
+# text 為 null 時結束; failed: 進度條變紅, 留著訊息
+busy = (text, ratio = 0, failed) ->
+  root = document.querySelector '#download .card'
+  root.classList.toggle \busy, text?
+  if !text? => return
+  bar = root.querySelector \.progress-bar
+  bar.style.width = "#{Math.round(ratio * 100)}%"
+  bar.classList.toggle \bg-danger, !!failed
+  bar.classList.toggle \progress-bar-animated, !failed
+  root.querySelector(\.mt-download-progress-text).textContent = text
 
 to-file = (f) -> new File [f.blob], f.name, {type: f.type}
 can-copy = (type) -> !!(navigator.clipboard and navigator.clipboard.write and window.ClipboardItem) and type == 'image/png'
@@ -456,6 +502,8 @@ inline-images = (svg) ->
         else img.setAttributeNS \http://www.w3.org/1999/xlink, \href, url
   )
 
+# 多張圖匯出時解碼過的圖樣 ( convert.frames ), 依網址
+pattern-frames = {}
 # 動態 gif ( 或其它圖片 ) 逐格解碼成 png data url 與每格的時間 ( ms ). 最多 60 格
 decode-frames = (url) ->
   # 整個檔案讀完再解碼: 給 stream 的話 frameCount 會是當下已收到的格數

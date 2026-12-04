@@ -187,7 +187,7 @@ $(document).ready(function(){
     textInput = document.querySelector('#text-input');
     value = node.value || 'Hello World!';
     gallery.set('text', value);
-    Array.from(document.querySelectorAll('#cooltext text')).map(function(it){
+    Array.from(document.querySelectorAll('#cooltext svg:not(.mt-frames-ghost) text')).map(function(it){
       return mtSetText(it, value);
     });
     if (textInput.value !== value && node !== textInput) {
@@ -814,7 +814,7 @@ window.mtFont = mtFont = {
     });
   },
   apply: function(node, font){
-    return Array.from(node.querySelectorAll('svg text')).map(function(it){
+    return Array.from(node.querySelectorAll('svg:not(.mt-frames-ghost) text')).map(function(it){
       return it.style.fontFamily = "\"" + font.cssName + "\"";
     });
   },
@@ -951,8 +951,9 @@ window.mtFrame = frame = {
     }
     svg.appendChild(g);
     svg.dataset.vb = svg.getAttribute('viewBox') || '0 0 500 150';
-    crop = document.createElementNS(SVGNS, 'rect');
+    crop = document.createElementNS(SVGNS, 'g');
     crop.setAttribute('class', 'mt-crop');
+    crop.innerHTML = '<rect class="under"/><rect class="over"/>';
     svg.appendChild(crop);
     this.offset = {
       x: 0,
@@ -1032,19 +1033,28 @@ window.mtFrame = frame = {
     var this$ = this;
     clearTimeout(this._timer);
     return this._timer = setTimeout(function(){
-      var svg, crop, b, k, v, ref$;
+      var svg, crop, rects, b, i$, len$, r, k, v, ref$, ref1$;
       if (!((svg = this$.svg()) && (crop = svg.querySelector('.mt-crop')))) {
         return;
       }
+      rects = Array.from(crop.children);
       if (!(b = this$.box(svg))) {
-        return crop.setAttribute('width', 0);
+        return rects.map(function(it){
+          return it.setAttribute('width', 0);
+        });
       }
-      for (k in b) {
-        v = b[k];
-        crop.setAttribute(k, v);
+      for (i$ = 0, len$ = rects.length; i$ < len$; ++i$) {
+        r = rects[i$];
+        for (k in b) {
+          v = b[k];
+          r.setAttribute(k, v);
+        }
       }
       this$.fit(svg, b);
-      return (ref$ = window.mtFrames) != null ? ref$.place() : void 8;
+      if ((ref$ = window.mtFrames) != null) {
+        ref$.place();
+      }
+      return (ref1$ = window.mtFrames) != null ? ref1$.touch() : void 8;
     }, 60);
   },
   fit: function(svg, b){
@@ -1728,7 +1738,7 @@ function import$(obj, src){
   for (var key in src) if (own.call(src, key)) obj[key] = src[key];
   return obj;
 }
-var loadFont, safeName, crcTable, crc32, zipBlob, toFile, canCopy, canShare, RASTER, backgroundColor, backgroundOf, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
+var loadFont, safeName, crcTable, crc32, zipBlob, busy, toFile, canCopy, canShare, RASTER, backgroundColor, backgroundOf, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, patternFrames, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
 loadFont = function(){
   return mtFont.of(editor.effects.type).then(function(f){
     return f.getotf();
@@ -1766,9 +1776,9 @@ loadFont = function(){
   });
 };
 window.convert = {
-  prepare: function(){
+  prepare: function(fit){
     return new Promise(function(res, rej){
-      var live, box, scale, svg, n, svgWidth, feImages, style, node;
+      var live, box, ref$, scale, svg, n, svgWidth, feImages, style, node;
       live = document.querySelector('#cooltext svg');
       box = mtFrame.box(live) || {
         x: 0,
@@ -1776,6 +1786,12 @@ window.convert = {
         width: 500,
         height: 150
       };
+      if (fit && !mtFrame.size()) {
+        box = (ref$ = {
+          x: box.x + (box.width - fit.width) / 2,
+          y: box.y + (box.height - fit.height) / 2
+        }, ref$.width = fit.width, ref$.height = fit.height, ref$);
+      }
       scale = +mtFrame.opt.scale || 1;
       svg = live.cloneNode(true);
       svg.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', 'http://www.w3.org/1999/xlink');
@@ -1869,6 +1885,7 @@ window.convert = {
   download: function(option){
     var that, blob, url, img, video, filename, x$, root, ref$;
     option == null && (option = {});
+    busy(null);
     $('#download').modal('show');
     if (that = option.blob) {
       blob = that;
@@ -2082,21 +2099,17 @@ window.convert = {
     }
   },
   animated: function(format){
-    var fmt, hint, hintText, progress, local, this$ = this;
+    var fmt, progress, local, this$ = this;
     mtTrack('download', {
       format: format,
       effect: editor.effects.type,
       animated: true
     });
     fmt = ANIMATED[format];
-    hint = document.querySelector('#download small');
-    hintText = hint.textContent;
-    progress = function(t){
-      return hint.textContent = t;
-    };
+    progress = busy;
     $('#download').modal('show');
     document.querySelector('#download img').removeAttribute('src');
-    progress("rendering ...");
+    progress("rendering ...", 0);
     local = {};
     return Promise.all([this.prepare(), decodeFrames(mtPattern.cur.url)]).then(function(arg$){
       var ref$, svg, text, width, height, frames, total, canvas, ctx, bk, image;
@@ -2135,7 +2148,7 @@ window.convert = {
           if (i >= frames.length) {
             return;
           }
-          progress("rendering frame " + (i + 1) + " / " + frames.length + " ...");
+          progress("rendering frame " + (i + 1) + " / " + frames.length + " ...", i / frames.length * 0.9);
           image.setAttribute('href', frames[i].url);
           return smiltool.svgToDataurl(svg.outerHTML).then(function(url){
             return loadImage(url);
@@ -2152,7 +2165,7 @@ window.convert = {
           });
         };
         return render(0).then(function(){
-          progress("encoding ...");
+          progress("encoding ...", 0.95);
           return sink.finish();
         });
       });
@@ -2175,7 +2188,7 @@ window.convert = {
     }).then(function(arg$){
       var blob, dataurl, ref$;
       blob = arg$.blob, dataurl = arg$.dataurl;
-      progress(hintText);
+      busy(null);
       return this$.download((ref$ = {
         dataurl: dataurl,
         blob: blob,
@@ -2186,11 +2199,11 @@ window.convert = {
       }, ref$.width = local.width, ref$.height = local.height, ref$));
     })['catch'](function(e){
       console.warn("[maketext] " + format + ":", e);
-      return progress("failed to render the animated " + format.toUpperCase() + ": " + (e.message || e));
+      return busy("failed to render the animated " + format.toUpperCase() + ": " + (e.message || e), 1, true);
     });
   },
   frames: function(format){
-    var fmt, list, back, delay, hint, hintText, progress, shots, step, name, this$ = this;
+    var fmt, list, back, delay, progress, shots, fit, measure, step, name, this$ = this;
     fmt = format === 'zip'
       ? {
         type: 'application/zip',
@@ -2202,47 +2215,98 @@ window.convert = {
     }
     list = mtFrames.all();
     back = mtFrames.idx;
+    mtFrames.busy = true;
     delay = +mtFrame.opt.interval || 1000;
     mtTrack('download', {
       format: format,
       effect: editor.effects.type,
       frames: list.length
     });
-    hint = document.querySelector('#download small');
-    hintText = hint.textContent;
-    progress = function(t){
-      return hint.textContent = t;
-    };
+    progress = busy;
     $('#download').modal('show');
     document.querySelector('#download img').removeAttribute('src');
     shots = [];
+    fit = null;
+    measure = function(i, acc){
+      if (mtFrame.size()) {
+        return null;
+      }
+      if (i >= list.length) {
+        return acc;
+      }
+      progress("measuring frame " + (i + 1) + " / " + list.length + " ...", i / list.length * 0.1);
+      return mtFrames.show(i).then(function(){
+        var b;
+        b = mtFrame.box() || {
+          width: 0,
+          height: 0
+        };
+        return measure(i + 1, {
+          width: Math.max(acc.width, b.width),
+          height: Math.max(acc.height, b.height)
+        });
+      });
+    };
     step = function(i){
       if (i >= list.length) {
         return;
       }
-      progress("rendering frame " + (i + 1) + " / " + list.length + " ...");
+      progress("rendering frame " + (i + 1) + " / " + list.length + " ...", 0.1 + i / list.length * 0.5);
       return mtFrames.show(i).then(function(){
-        return this$.prepare();
+        return this$.prepare(fit);
       }).then(function(arg$){
-        var svg, text, width, height, bk;
+        var svg, text, width, height, bk, image, pat;
         svg = arg$.svg, text = arg$.text, width = arg$.width, height = arg$.height;
         bk = backgroundOf();
-        return smiltool.svgToDataurl(svg.outerHTML).then(function(url){
-          return loadImage(url);
-        }).then(function(img){
-          var canvas;
-          svg.remove();
-          canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-          return shots.push({
-            canvas: canvas,
-            text: text,
-            width: width,
-            height: height,
-            bk: bk
-          });
+        image = svg.querySelector('pattern image');
+        pat = format !== 'zip' && image && mtPattern.cur && window.ImageDecoder ? mtPattern.cur.url : null;
+        return (pat
+          ? patternFrames[pat] || (patternFrames[pat] = decodeFrames(pat))
+          : Promise.resolve(null))['catch'](function(){
+          return null;
+        }).then(function(pf){
+          var subs, t, f, render;
+          subs = [];
+          if (pf && pf.length > 1) {
+            t = 0;
+            while (t < delay && subs.length < 50) {
+              f = pf[subs.length % pf.length];
+              subs.push([f.url, Math.min(f.delay, delay - t)]);
+              t += f.delay;
+            }
+          } else {
+            subs.push([null, delay]);
+          }
+          render = function(k){
+            if (k >= subs.length) {
+              return;
+            }
+            if (subs[k][0]) {
+              image.setAttribute('href', subs[k][0]);
+            }
+            return smiltool.svgToDataurl(svg.outerHTML).then(function(url){
+              return loadImage(url);
+            }).then(function(img){
+              var canvas;
+              canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+              shots.push({
+                canvas: canvas,
+                text: text,
+                width: width,
+                height: height,
+                bk: bk,
+                delay: subs[k][1],
+                frame: i
+              });
+              return render(k + 1);
+            });
+          };
+          return render(0);
+        }).then(function(){
+          return svg.remove();
         });
       }).then(function(){
         return step(i + 1);
@@ -2250,6 +2314,12 @@ window.convert = {
     };
     name = '';
     return Promise.resolve().then(function(){
+      return measure(0, {
+        width: 0,
+        height: 0
+      });
+    }).then(function(f){
+      fit = f && f.width && f.height ? f : null;
       return step(0);
     }).then(function(){
       return mtFrames.show(back);
@@ -2257,8 +2327,10 @@ window.convert = {
       return mtFrames.show(back).then(function(){
         return Promise.reject(e);
       });
+    })['finally'](function(){
+      return mtFrames.busy = false;
     }).then(function(){
-      var ref$, w, h, seq, canvas, ctx;
+      var ref$, w, h, seq, total, canvas, ctx;
       name = safeName(shots[0].text);
       if (format === 'zip') {
         return Promise.all(shots.map(function(s, i){
@@ -2298,9 +2370,12 @@ window.convert = {
       }
       seq = shots;
       if (fmt.video) {
+        total = shots.reduce(function(a, s){
+          return a + s.delay;
+        }, 0);
         seq = (function(){
           var i$, to$, results$ = [];
-          for (i$ = 0, to$ = Math.max(1, Math.ceil(3000 / (delay * shots.length))); i$ < to$; ++i$) {
+          for (i$ = 0, to$ = Math.max(1, Math.ceil(3000 / total)); i$ < to$; ++i$) {
             results$.push(i$);
           }
           return results$;
@@ -2326,12 +2401,13 @@ window.convert = {
             ctx.fillRect(0, 0, w, h);
           }
           ctx.drawImage(s.canvas, Math.round((w - s.width) / 2), Math.round((h - s.height) / 2));
-          return Promise.resolve(sink.add(canvas, delay)).then(function(){
+          progress("encoding frame " + (i + 1) + " / " + seq.length + " ...", 0.6 + i / seq.length * 0.35);
+          return Promise.resolve(sink.add(canvas, s.delay)).then(function(){
             return add(i + 1);
           });
         };
         return add(0).then(function(){
-          progress("encoding ...");
+          progress("encoding ...", 0.97);
           return sink.finish();
         }).then(function(blob){
           if (!blob) {
@@ -2353,7 +2429,7 @@ window.convert = {
       });
     }).then(function(ret){
       var ref$;
-      progress(hintText);
+      busy(null);
       return this$.download((ref$ = {
         name: name,
         postfix: fmt.ext,
@@ -2362,7 +2438,7 @@ window.convert = {
       }, ref$.blob = ret.blob, ref$.dataurl = ret.dataurl, ref$.preview = ret.preview, ref$.width = ret.width, ref$.height = ret.height, ref$));
     })['catch'](function(e){
       console.warn("[maketext] frames " + format + ":", e);
-      return progress("failed to render the frames: " + (e.message || e));
+      return busy("failed to render the frames: " + (e.message || e), 1, true);
     });
   }
 };
@@ -2418,6 +2494,20 @@ zipBlob = function(files){
   return new Blob(parts.concat(central, [end]), {
     type: 'application/zip'
   });
+};
+busy = function(text, ratio, failed){
+  var root, bar;
+  ratio == null && (ratio = 0);
+  root = document.querySelector('#download .card');
+  root.classList.toggle('busy', text != null);
+  if (text == null) {
+    return;
+  }
+  bar = root.querySelector('.progress-bar');
+  bar.style.width = Math.round(ratio * 100) + "%";
+  bar.classList.toggle('bg-danger', !!failed);
+  bar.classList.toggle('progress-bar-animated', !failed);
+  return root.querySelector('.mt-download-progress-text').textContent = text;
 };
 toFile = function(f){
   return new File([f.blob], f.name, {
@@ -2541,6 +2631,7 @@ inlineImages = function(svg){
     });
   }));
 };
+patternFrames = {};
 decodeFrames = function(url){
   return fetch(url).then(function(r){
     return r.blob();

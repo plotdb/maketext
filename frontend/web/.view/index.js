@@ -431,11 +431,30 @@ pug_html = pug_html + "\u003Cdiv class=\"ldcv default-size\" id=\"palette-picker
 pug_mixins["ldpp"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ldcv\" id=\"pattern-picker\"\u003E\u003Cdiv class=\"base\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"p-4\"\u003E\u003Ch5 class=\"mb-1\"\u003EPattern Fill\u003C\u002Fh5\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Efill the text with an animated pattern. download as GIF to keep the animation.\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-pattern-grid\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-3 d-flex align-items-center\"\u003E\u003Clabel class=\"btn btn-sm btn-outline-dark mb-0\"\u003Eupload a GIF ...\u003Cinput class=\"d-none\" type=\"file\" accept=\"image\u002Fgif,image\u002Fpng,image\u002Fjpeg,image\u002Fwebp\"\u003E\u003C\u002Flabel\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary\" data-ldcv-set=\"\"\u003Eclose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ldcv\" id=\"share-panel\"\u003E\u003Cdiv class=\"base\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"p-4\"\u003E\u003Ch5 class=\"mb-1\"\u003EShare\u003C\u002Fh5\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Ethis link opens the editor with the current effect, text and settings.\u003C\u002Fdiv\u003E\u003Cdiv class=\"d-flex\"\u003E\u003Cinput" + (" class=\"form-control form-control-sm\""+pug_attr("readonly", true, true, true)) + "\u003E\u003Cdiv class=\"btn btn-sm btn-dark ml-2 mt-share-copy has-tips manual\"\u003ECopy\u003Cdiv class=\"hover-tip tip-sm tip-fit top\"\u003Ecopied!\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-3 d-flex align-items-center\"\u003E\u003Ca class=\"btn btn-sm btn-outline-dark mr-2 mt-share-x\" target=\"_blank\" rel=\"noopener\"\u003E";
 pug_mixins["x-icon"]();
-pug_html = pug_html + "\u003C\u002Fa\u003E\u003Ca class=\"btn btn-sm btn-outline-dark mt-share-fb\" target=\"_blank\" rel=\"noopener\"\u003E\u003Ci class=\"fa fa-facebook\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary\" data-ldcv-set=\"\"\u003Eclose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ldcv\" id=\"svg-code-panel\"\u003E\u003Cdiv class=\"base\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"p-4\"\u003E\u003Ch5 class=\"mb-1\"\u003ESVG Code\u003C\u002Fh5\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Ethe text is converted into paths. paste it into your html, or save it as an .svg file.\u003C\u002Fdiv\u003E\u003Ctextarea" + (" class=\"form-control form-control-sm mt-svg-code\""+pug_attr("readonly", true, true, true)+" rows=\"8\" spellcheck=\"false\"") + "\u003E\u003C\u002Ftextarea\u003E\u003Cdiv class=\"mt-3 d-flex align-items-center\"\u003E\u003Cdiv class=\"btn btn-sm btn-dark mt-svg-code-copy has-tips manual\" onclick=\"convert.codeCopy()\"\u003ECopy\u003Cdiv class=\"hover-tip tip-sm tip-fit top\"\u003Ecopied!\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary\" data-ldcv-set=\"\"\u003Eclose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"modal\" id=\"download\"\u003E\u003Cdiv class=\"card\"\u003E\u003Cdiv class=\"card-body\"\u003E\u003Ch4\u003EGenerated Image\u003C\u002Fh4\u003E\u003Csmall class=\"gray\"\u003Eclick the download button to download\u003C\u002Fsmall\u003E\u003Cdiv class=\"result\"\u003E\u003Cimg\u003E\u003Cvideo" + (" class=\"d-none\""+pug_attr("autoplay", true, true, true)+pug_attr("loop", true, true, true)+pug_attr("muted", true, true, true)+pug_attr("playsinline", true, true, true)+pug_attr("controls", true, true, true)) + "\u003E\u003C\u002Fvideo\u003E\u003C\u002Fdiv\u003E\u003Chr\u003E\u003Cdiv class=\"mt-download-btns\"\u003E\u003Ca class=\"btn btn-lg btn-outline-success mt-download-save\" href=\"#\" download=\"\"\u003EDownload\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-lg btn-outline-dark mt-download-copy d-none has-tips manual\" onclick=\"convert.copy()\"\u003E\u003Ci class=\"fa fa-clipboard\"\u003E\u003C\u002Fi\u003E Copy Image\u003Cdiv class=\"hover-tip tip-sm tip-fit top\"\u003Ecopied!\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-lg btn-outline-dark mt-download-share d-none\" onclick=\"convert.share()\"\u003E\u003Ci class=\"fa fa-share-square-o\"\u003E\u003C\u002Fi\u003E Share Image\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-lg btn-outline-secondary\" onclick=\"$('#download').modal('hide')\"\u003EClose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-download-anim small text-muted mt-3\"\u003Ewant it animated? try the \u003Ca href=\"https:\u002F\u002Floading.io\u002Fanimation\u002Ftext\u002F\" target=\"_blank\" rel=\"noopener\"\u003Eanimated text maker on loading.io\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"editor-option-sample\" style=\"display:none\"\u003E\u003Cdiv class=\"col-sm col-4\" id=\"editor-option-sample-color\"\u003E\u003Clabel\u003EColor\u003C\u002Flabel\u003E";
+pug_html = pug_html + "\u003C\u002Fa\u003E\u003Ca class=\"btn btn-sm btn-outline-dark mt-share-fb\" target=\"_blank\" rel=\"noopener\"\u003E\u003Ci class=\"fa fa-facebook\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary\" data-ldcv-set=\"\"\u003Eclose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ldcv\" id=\"svg-code-panel\"\u003E\u003Cdiv class=\"base\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"p-4\"\u003E\u003Ch5 class=\"mb-1\"\u003ESVG Code\u003C\u002Fh5\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Ethe text is converted into paths. paste it into your html, or save it as an .svg file.\u003C\u002Fdiv\u003E\u003Ctextarea" + (" class=\"form-control form-control-sm mt-svg-code\""+pug_attr("readonly", true, true, true)+" rows=\"8\" spellcheck=\"false\"") + "\u003E\u003C\u002Ftextarea\u003E\u003Cdiv class=\"mt-3 d-flex align-items-center\"\u003E\u003Cdiv class=\"btn btn-sm btn-dark mt-svg-code-copy has-tips manual\" onclick=\"convert.codeCopy()\"\u003ECopy\u003Cdiv class=\"hover-tip tip-sm tip-fit top\"\u003Ecopied!\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary\" data-ldcv-set=\"\"\u003Eclose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ldcv\" id=\"frames-panel\"\u003E\u003Cdiv class=\"base\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"p-4\"\u003E\u003Ch5 class=\"mb-1\"\u003EAnimation\u003C\u002Fh5\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Eeach frame is shown for the time below, then the animation loops.\u003C\u002Fdiv\u003E\u003Cdiv class=\"small mb-1\"\u003Eseconds per frame\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-frames-intervals btn-group d-flex mb-2\"\u003E";
+// iterate [0.3, 0.5, 0.8, 1, 1.5, 2, 3]
+;(function(){
+  var $$obj = [0.3, 0.5, 0.8, 1, 1.5, 2, 3];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
+        var t = $$obj[pug_index7];
+pug_html = pug_html + "\u003Cdiv" + (" class=\"btn btn-sm btn-outline-dark\""+pug_attr("data-ms", t * 1000, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index7 in $$obj) {
+      $$l++;
+      var t = $$obj[pug_index7];
+pug_html = pug_html + "\u003Cdiv" + (" class=\"btn btn-sm btn-outline-dark\""+pug_attr("data-ms", t * 1000, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"small text-muted mb-3\"\u003Etotal \u003Cspan class=\"mt-frames-total\"\u003E\u003C\u002Fspan\u003E for \u003Cspan class=\"mt-frames-count\"\u003E\u003C\u002Fspan\u003E frames\u003C\u002Fdiv\u003E\u003Cdiv class=\"d-flex align-items-center\"\u003E\u003Cdiv class=\"btn btn-dark mt-frames-go\"\u003ECreate\u003C\u002Fdiv\u003E\u003Cdiv style=\"flex:1 1 auto\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-secondary\" data-ldcv-set=\"\"\u003Ecancel\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"modal\" id=\"download\"\u003E\u003Cdiv class=\"card\"\u003E\u003Cdiv class=\"card-body\"\u003E\u003Ch4\u003EGenerated Image\u003C\u002Fh4\u003E\u003Csmall class=\"gray\"\u003Eclick the download button to download\u003C\u002Fsmall\u003E\u003Cdiv class=\"mt-download-progress\"\u003E\u003Cdiv class=\"progress\"\u003E\u003Cdiv class=\"progress-bar progress-bar-striped progress-bar-animated\" style=\"width:0%\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"small text-muted mt-2 mt-download-progress-text\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"result\"\u003E\u003Cimg\u003E\u003Cvideo" + (" class=\"d-none\""+pug_attr("autoplay", true, true, true)+pug_attr("loop", true, true, true)+pug_attr("muted", true, true, true)+pug_attr("playsinline", true, true, true)+pug_attr("controls", true, true, true)) + "\u003E\u003C\u002Fvideo\u003E\u003C\u002Fdiv\u003E\u003Chr\u003E\u003Cdiv class=\"mt-download-btns\"\u003E\u003Ca class=\"btn btn-lg btn-outline-success mt-download-save\" href=\"#\" download=\"\"\u003EDownload\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-lg btn-outline-dark mt-download-copy d-none has-tips manual\" onclick=\"convert.copy()\"\u003E\u003Ci class=\"fa fa-clipboard\"\u003E\u003C\u002Fi\u003E Copy Image\u003Cdiv class=\"hover-tip tip-sm tip-fit top\"\u003Ecopied!\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-lg btn-outline-dark mt-download-share d-none\" onclick=\"convert.share()\"\u003E\u003Ci class=\"fa fa-share-square-o\"\u003E\u003C\u002Fi\u003E Share Image\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-lg btn-outline-secondary\" onclick=\"$('#download').modal('hide')\"\u003EClose\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-download-anim small text-muted mt-3\"\u003Ewant it animated? try the \u003Ca href=\"https:\u002F\u002Floading.io\u002Fanimation\u002Ftext\u002F\" target=\"_blank\" rel=\"noopener\"\u003Eanimated text maker on loading.io\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"editor-option-sample\" style=\"display:none\"\u003E\u003Cdiv class=\"col-sm col-4\" id=\"editor-option-sample-color\"\u003E\u003Clabel\u003EColor\u003C\u002Flabel\u003E";
 pug_mixins["color-input"]('color');
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm col-4\" id=\"editor-option-sample-number\"\u003E\u003Clabel\u003ENumber\u003C\u002Flabel\u003E";
 pug_mixins["slider"]();
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"editor\"\u003E\u003Cdiv class=\"config\"\u003E\u003Cdiv class=\"row\" style=\"max-width:1024px;margin:auto\"\u003E\u003Cdiv class=\"col-6 col-sm-3\"\u003E\u003Clabel\u003EText\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-text-box\"\u003E\u003Ctextarea class=\"form-control form-control-sm\" id=\"text-input\" rows=\"1\" spellcheck=\"false\"\u003EHello World!\u003C\u002Ftextarea\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-6 col-sm-3\"\u003E\u003Clabel\u003EFont\u003C\u002Flabel\u003E\u003Cdiv class=\"d-flex\"\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark text-truncate\" onclick=\"chooseFont()\" style=\"flex:1 1 auto;min-width:0\"\u003E\u003Cspan id=\"font-name\"\u003EChoose ...\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark ml-1 d-none\" id=\"font-reset\" onclick=\"resetFont()\" title=\"use each effect's own font\"\u003E&#x21ba;\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-4 col-sm-2\" id=\"font-size-slider\"\u003E\u003Clabel\u003EFont Size\u003C\u002Flabel\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"editor\"\u003E\u003Ca class=\"mt-editor-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\" onclick=\"if(location.pathname=='\u002F'){editor.toggle(false);window.scrollTo({top:0,behavior:'smooth'});return false;}\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Flogo.png\" width=\"32\" height=\"32\" alt=\"maketext.io\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"config\"\u003E\u003Cdiv class=\"row\" style=\"max-width:1024px;margin:auto\"\u003E\u003Cdiv class=\"col-6 col-sm-3\"\u003E\u003Clabel\u003EText\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-text-box\"\u003E\u003Ctextarea class=\"form-control form-control-sm\" id=\"text-input\" rows=\"1\" spellcheck=\"false\"\u003EHello World!\u003C\u002Ftextarea\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-6 col-sm-3\"\u003E\u003Clabel\u003EFont\u003C\u002Flabel\u003E\u003Cdiv class=\"d-flex\"\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark text-truncate\" onclick=\"chooseFont()\" style=\"flex:1 1 auto;min-width:0\"\u003E\u003Cspan id=\"font-name\"\u003EChoose ...\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-dark ml-1 d-none\" id=\"font-reset\" onclick=\"resetFont()\" title=\"use each effect's own font\"\u003E&#x21ba;\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-4 col-sm-2\" id=\"font-size-slider\"\u003E\u003Clabel\u003EFont Size\u003C\u002Flabel\u003E";
 pug_mixins["slider"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-4 col-sm-2\" id=\"line-height-slider\"\u003E\u003Clabel\u003ELine Height\u003C\u002Flabel\u003E";
 pug_mixins["slider"]();
@@ -448,15 +467,15 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-6 col-sm-2 adv
 ;(function(){
   var $$obj = ['#f00','#0f0','#00f','#0ff'];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
-        var i = $$obj[pug_index7];
+      for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
+        var i = $$obj[pug_index8];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"color\""+pug_attr("style", pug_style("background:" + i), true, true)) + "\u003E\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index7 in $$obj) {
+    for (var pug_index8 in $$obj) {
       $$l++;
-      var i = $$obj[pug_index7];
+      var i = $$obj[pug_index8];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"color\""+pug_attr("style", pug_style("background:" + i), true, true)) + "\u003E\u003C\u002Fdiv\u003E";
     }
   }
@@ -480,40 +499,21 @@ pug_html = pug_html + "\u003Cdiv class=\"inline-block text-left mr-3 mt-export-o
 ;(function(){
   var $$obj = mtSizes;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
-        var s = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index8 in $$obj) {
-      $$l++;
-      var s = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block text-left mr-2 mt-export-opt mt-export-scale\"\u003E\u003Clabel\u003EScale\u003C\u002Flabel\u003E\u003Cselect class=\"form-control\" id=\"export-scale\"\u003E\u003Coption value=\"1\"\u003E1x\u003C\u002Foption\u003E\u003Coption value=\"2\"\u003E2x\u003C\u002Foption\u003E\u003Coption value=\"3\"\u003E3x\u003C\u002Foption\u003E\u003C\u002Fselect\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block text-left mr-3\" id=\"editor-frames-export\" style=\"display:none\"\u003E\u003Clabel\u003EAll \u003Cspan class=\"mt-frames-count\"\u003E\u003C\u002Fspan\u003E Frames\u003C\u002Flabel\u003E\u003Cdiv class=\"d-flex\"\u003E\u003Cselect class=\"form-control mr-2\" id=\"frames-interval\" title=\"time per frame\" style=\"width:80px\"\u003E";
-// iterate [0.2, 0.3, 0.5, 0.8, 1, 1.5, 2, 3, 5]
-;(function(){
-  var $$obj = [0.2, 0.3, 0.5, 0.8, 1, 1.5, 2, 3, 5];
-  if ('number' == typeof $$obj.length) {
       for (var pug_index9 = 0, $$l = $$obj.length; pug_index9 < $$l; pug_index9++) {
-        var t = $$obj[pug_index9];
-pug_html = pug_html + "\u003Coption" + (pug_attr("value", t * 1000, true, true)+pug_attr("selected", (t == 1), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+        var s = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index9 in $$obj) {
       $$l++;
-      var t = $$obj[pug_index9];
-pug_html = pug_html + "\u003Coption" + (pug_attr("value", t * 1000, true, true)+pug_attr("selected", (t == 1), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+      var s = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fselect\u003E\u003Cdiv class=\"btn-group dropup\"\u003E\u003Cdiv class=\"btn btn-outline-dark\" onclick=\"convert.frames('gif')\" title=\"animated GIF, loops forever\"\u003EGIF\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark\" onclick=\"convert.frames('mp4')\" title=\"MP4 video\"\u003EMP4\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark dropdown-toggle dropdown-toggle-split\" data-toggle=\"dropdown\" style=\"flex-grow:0\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Ca class=\"dropdown-item\" href=\"#\" onclick=\"convert.frames('zip');return false\"\u003EPNG ( all frames in a zip )\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"#\" onclick=\"convert.frames('webm');return false\"\u003EWEBM ( transparent video )\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block text-left\"\u003E\u003Clabel\u003EDownload As ...\u003C\u002Flabel\u003E\u003Cdiv class=\"block mr-2\" style=\"display:inline-block;width:300px\"\u003E\u003C!-- NOTE: editor-download-btn will be queried with API users--\u003E\u003Cdiv class=\"btn-group dropup\" id=\"editor-download-btn\"\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-type=\"svg\" onclick=\"convert.svg()\"\u003ESVG\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-type=\"png\" onclick=\"convert.png()\"\u003EPNG\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark dropdown-toggle dropdown-toggle-split\" data-toggle=\"dropdown\" style=\"flex-grow:0\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block text-left mr-2 mt-export-opt mt-export-scale\"\u003E\u003Clabel\u003EScale\u003C\u002Flabel\u003E\u003Cselect class=\"form-control\" id=\"export-scale\"\u003E\u003Coption value=\"1\"\u003E1x\u003C\u002Foption\u003E\u003Coption value=\"2\"\u003E2x\u003C\u002Foption\u003E\u003Coption value=\"3\"\u003E3x\u003C\u002Foption\u003E\u003C\u002Fselect\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block text-left\"\u003E\u003Clabel\u003EDownload As ...\u003C\u002Flabel\u003E\u003Cdiv class=\"block mr-2\" style=\"display:inline-block\"\u003E\u003C!-- NOTE: editor-download-btn will be queried with API users--\u003E\u003Cdiv class=\"btn-group dropup\" id=\"editor-download-btn\"\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-type=\"svg\" onclick=\"convert.svg()\"\u003ESVG\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-type=\"png\" onclick=\"convert.png()\"\u003EPNG\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark dropdown-toggle dropdown-toggle-split\" data-toggle=\"dropdown\" style=\"flex-grow:0\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Ch6 class=\"dropdown-header mt-frames-menu\" style=\"display:none\"\u003EThis frame ( \u003Cspan class=\"mt-frames-cur\"\u003E\u003C\u002Fspan\u003E )\u003C\u002Fh6\u003E";
 // iterate ["png", "jpg", "webp", "gif"]
 ;(function(){
   var $$obj = ["png", "jpg", "webp", "gif"];
@@ -550,7 +550,26 @@ pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item d-none\""+" href=\"#\
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block\"\u003E\u003Clabel\u003E&nbsp;\u003C\u002Flabel\u003E\u003Cbr\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2 d-none\" id=\"editor-reset-offset\" onclick=\"mtFrame.reset()\" title=\"reset text position\"\u003E&#x21ba; Position\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2\" onclick=\"editor.toggle(false)\"\u003E\u003Cbig style=\"line-height:1em\"\u003E&times;\u003C\u002Fbig\u003E Close\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2\" onclick=\"mtShare.open()\"\u003E\u003Ci class=\"fa fa-share-alt\"\u003E\u003C\u002Fi\u003E Share\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2 d-none\" id=\"editor-svg-code-btn\" onclick=\"convert.code()\"\u003E&lt;\u002F&gt; SVG Code\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-drag-hint\"\u003Edrag the text to adjust its position\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Csvg style=\"height:0;display:inline;display:none\"\u003E\u003Cdefs\u003E\u003Cfilter id=\"cool\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"\u003E\u003CfeGaussianBlur in=\"SourceGraphic\" stdDeviation=\"6\"\u003E\u003C\u002FfeGaussianBlur\u003E\u003CfeComponentTransfer\u003E\u003CfeFuncA type=\"linear\" slope=\"30\" intercept=\"-2\"\u003E\u003C\u002FfeFuncA\u003E\u003C\u002FfeComponentTransfer\u003E\u003CfeComposite operator=\"out\" in2=\"SourceAlpha\"\u003E\u003C\u002FfeComposite\u003E\u003C\u002Ffilter\u003E\u003Cfilter id=\"landing-h1\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"\u003E\u003CfeMorphology operator=\"dilate\" radius=\"1\" result=\"dilate\"\u003E\u003C\u002FfeMorphology\u003E\u003CfeComposite operator=\"out\" in=\"dilate\" in2=\"SourceAlpha\" result=\"border\"\u003E\u003C\u002FfeComposite\u003E\u003CfeOffset dx=\"-3\" dy=\"-2\" result=\"offset\"\u003E\u003C\u002FfeOffset\u003E\u003CfeMerge\u003E\u003CfeMergeNode in=\"SourceGraphic\"\u003E\u003C\u002FfeMergeNode\u003E\u003CfeMergeNode in=\"offset\"\u003E\u003C\u002FfeMergeNode\u003E\u003C\u002FfeMerge\u003E\u003C\u002Ffilter\u003E\u003C\u002Fdefs\u003E\u003C\u002Fsvg\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-frames-menu\" style=\"display:none\"\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ch6 class=\"dropdown-header\"\u003EAll \u003Cspan class=\"mt-frames-count\"\u003E\u003C\u002Fspan\u003E frames\u003C\u002Fh6\u003E";
+// iterate [["gif", "GIF animation"], ["webp", "WebP animation"], ["mp4", "MP4 video"], ["webm", "WebM video ( transparent )"], ["zip", "PNG images ( zip )"]]
+;(function(){
+  var $$obj = [["gif", "GIF animation"], ["webp", "WebP animation"], ["mp4", "MP4 video"], ["webm", "WebM video ( transparent )"], ["zip", "PNG images ( zip )"]];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index12 = 0, $$l = $$obj.length; pug_index12 < $$l; pug_index12++) {
+        var f = $$obj[pug_index12];
+pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item mt-frames-item-all\""+" href=\"#\""+pug_attr("data-type", f[0], true, true)+pug_attr("onclick", "mtFrames.export('" + f[0] + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f[1]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index12 in $$obj) {
+      $$l++;
+      var f = $$obj[pug_index12];
+pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item mt-frames-item-all\""+" href=\"#\""+pug_attr("data-type", f[0], true, true)+pug_attr("onclick", "mtFrames.export('" + f[0] + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f[1]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inline-block\"\u003E\u003Clabel\u003E&nbsp;\u003C\u002Flabel\u003E\u003Cbr\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2 d-none\" id=\"editor-reset-offset\" onclick=\"mtFrame.reset()\" title=\"reset text position\"\u003E&#x21ba; Position\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2\" onclick=\"editor.toggle(false)\"\u003E\u003Cbig style=\"line-height:1em\"\u003E&times;\u003C\u002Fbig\u003E Close\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2\" onclick=\"mtShare.open()\"\u003E\u003Ci class=\"fa fa-share-alt\"\u003E\u003C\u002Fi\u003E Share\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark mr-2 d-none\" id=\"editor-svg-code-btn\" onclick=\"convert.code()\"\u003E&lt;\u002F&gt; SVG Code\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-drag-hint\"\u003Edrag the text to adjust its position\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Csvg style=\"height:0;display:inline;display:none\"\u003E\u003Cdefs\u003E\u003Cfilter id=\"cool\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"\u003E\u003CfeGaussianBlur in=\"SourceGraphic\" stdDeviation=\"6\"\u003E\u003C\u002FfeGaussianBlur\u003E\u003CfeComponentTransfer\u003E\u003CfeFuncA type=\"linear\" slope=\"30\" intercept=\"-2\"\u003E\u003C\u002FfeFuncA\u003E\u003C\u002FfeComponentTransfer\u003E\u003CfeComposite operator=\"out\" in2=\"SourceAlpha\"\u003E\u003C\u002FfeComposite\u003E\u003C\u002Ffilter\u003E\u003Cfilter id=\"landing-h1\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"\u003E\u003CfeMorphology operator=\"dilate\" radius=\"1\" result=\"dilate\"\u003E\u003C\u002FfeMorphology\u003E\u003CfeComposite operator=\"out\" in=\"dilate\" in2=\"SourceAlpha\" result=\"border\"\u003E\u003C\u002FfeComposite\u003E\u003CfeOffset dx=\"-3\" dy=\"-2\" result=\"offset\"\u003E\u003C\u002FfeOffset\u003E\u003CfeMerge\u003E\u003CfeMergeNode in=\"SourceGraphic\"\u003E\u003C\u002FfeMergeNode\u003E\u003CfeMergeNode in=\"offset\"\u003E\u003C\u002FfeMergeNode\u003E\u003C\u002FfeMerge\u003E\u003C\u002Ffilter\u003E\u003C\u002Fdefs\u003E\u003C\u002Fsvg\u003E";
 if (effect) {
 pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E";
 if (effect.page) {
@@ -601,15 +620,15 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-resources\"\u003E\u003Ch2\u003EMore 
 ;(function(){
   var $$obj = mtResources;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index12 = 0, $$l = $$obj.length; pug_index12 < $$l; pug_index12++) {
-        var r = $$obj[pug_index12];
+      for (var pug_index13 = 0, $$l = $$obj.length; pug_index13 < $$l; pug_index13++) {
+        var r = $$obj[pug_index13];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index12 in $$obj) {
+    for (var pug_index13 in $$obj) {
       $$l++;
-      var r = $$obj[pug_index12];
+      var r = $$obj[pug_index13];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -623,44 +642,8 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-effect-index d-none\" id=\"all-effec
 ;(function(){
   var $$obj = mtEffectList;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index13 = 0, $$l = $$obj.length; pug_index13 < $$l; pug_index13++) {
-        var d = $$obj[pug_index13];
-pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
-if (effect && d.key == effect.key) {
-pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
-}
-else {
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)+pug_attr("title", d.desc, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
-}
-if (d.tags && d.tags.length) {
-pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
-// iterate d.tags
-;(function(){
-  var $$obj = d.tags;
-  if ('number' == typeof $$obj.length) {
       for (var pug_index14 = 0, $$l = $$obj.length; pug_index14 < $$l; pug_index14++) {
-        var t = $$obj[pug_index14];
-pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index14 in $$obj) {
-      $$l++;
-      var t = $$obj[pug_index14];
-pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003C\u002Fli\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index13 in $$obj) {
-      $$l++;
-      var d = $$obj[pug_index13];
+        var d = $$obj[pug_index14];
 pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
 if (effect && d.key == effect.key) {
 pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
@@ -683,6 +666,42 @@ pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) 
     for (var pug_index15 in $$obj) {
       $$l++;
       var t = $$obj[pug_index15];
+pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fli\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index14 in $$obj) {
+      $$l++;
+      var d = $$obj[pug_index14];
+pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
+if (effect && d.key == effect.key) {
+pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
+}
+else {
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)+pug_attr("title", d.desc, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+if (d.tags && d.tags.length) {
+pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
+// iterate d.tags
+;(function(){
+  var $$obj = d.tags;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index16 = 0, $$l = $$obj.length; pug_index16 < $$l; pug_index16++) {
+        var t = $$obj[pug_index16];
+pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index16 in $$obj) {
+      $$l++;
+      var t = $$obj[pug_index16];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
     }
   }

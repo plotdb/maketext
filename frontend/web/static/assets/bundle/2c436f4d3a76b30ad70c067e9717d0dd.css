@@ -17547,6 +17547,33 @@ body.editing {
   white-space: nowrap;
   overflow: hidden;
 }
+#editor .mt-editor-logo {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 1;
+  display: none;
+  -ms-transition: transform 0.2s;
+  -moz-transition: transform 0.2s;
+  -webkit-transition: transform 0.2s;
+  -o-transition: transform 0.2s;
+  transition: transform 0.2s;
+}
+#editor .mt-editor-logo img {
+  display: block;
+}
+#editor .mt-editor-logo:hover {
+  -ms-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -webkit-transform: scale(1.1);
+  -o-transform: scale(1.1);
+  transform: scale(1.1);
+}
+@media (min-width: 1120px) {
+  #editor .mt-editor-logo {
+    display: block;
+  }
+}
 #editor .config {
   padding: 10px 0 0;
   border-bottom: 1px solid #ccc;
@@ -17567,11 +17594,11 @@ body.editing {
   -o-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
 }
-#editor .footer .btn-group {
-  width: 300px;
-}
 #editor .footer .btn-group .btn {
-  flex-grow: 1;
+  min-width: 64px;
+}
+#editor .footer .btn-group .btn.dropdown-toggle-split {
+  min-width: 0;
 }
 #editor label {
   margin-bottom: 0;
@@ -17683,6 +17710,36 @@ body.editing #cooltext {
   justify-content: center;
   gap: 8px;
 }
+#download.modal .card .mt-download-progress {
+  display: none;
+  max-width: 420px;
+  margin: 2em auto;
+}
+#download.modal .card .mt-download-progress .progress {
+  height: 10px;
+  border-radius: 5px;
+}
+#download.modal .card .mt-download-progress .progress-bar {
+  background-color: #1d976c;
+  -ms-transition: width 0.3s;
+  -moz-transition: width 0.3s;
+  -webkit-transition: width 0.3s;
+  -o-transition: width 0.3s;
+  transition: width 0.3s;
+}
+#download.modal .card .mt-download-progress .progress-bar.bg-danger {
+  background-color: #dc3545;
+}
+#download.modal .card.busy .mt-download-progress {
+  display: block;
+}
+#download.modal .card.busy .result,
+#download.modal .card.busy .gray,
+#download.modal .card.busy .mt-download-save,
+#download.modal .card.busy .mt-download-copy,
+#download.modal .card.busy .mt-download-share {
+  display: none !important;
+}
 #download.modal .card .mt-download-copy .hover-tip {
   left: 50%;
   -ms-transform: translateX(-50%);
@@ -17744,12 +17801,20 @@ body.editing #cooltext.dragging {
   overflow: visible;
 }
 #cooltext .mt-crop {
+  pointer-events: none;
+}
+#cooltext .mt-crop rect {
   fill: none;
-  stroke: #2f9bff;
+  vector-effect: non-scaling-stroke;
+}
+#cooltext .mt-crop .under {
+  stroke: rgba(0,0,0,0.55);
+  stroke-width: 3;
+}
+#cooltext .mt-crop .over {
+  stroke: #fff;
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
 }
 #editor .mt-fill {
   display: flex;
@@ -17982,53 +18047,138 @@ body.editing #cooltext .mt-frames {
   -o-transform: scale(1.1);
   transform: scale(1.1);
 }
-.mt-frames .mt-frames-btn.add {
-  font-size: 26px;
-  line-height: 38px;
-  background: #2f9bff;
-  color: #fff;
-}
-.mt-frames .mt-frames-bar {
+.mt-frames:not(.multi) .mt-frames-btn {
   display: none;
+}
+.mt-frames .mt-frames-strip {
   position: absolute;
   -ms-transform: translateX(-50%);
   -moz-transform: translateX(-50%);
   -webkit-transform: translateX(-50%);
   -o-transform: translateX(-50%);
   transform: translateX(-50%);
-  white-space: nowrap;
-  background: rgba(255,255,255,0.9);
-  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-  border-radius: 14px;
-  padding: 2px 6px;
-  font-size: 12px;
-  line-height: 22px;
-  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
-.mt-frames.multi .mt-frames-bar {
+.mt-frames .mt-frames-list {
+  display: flex;
+  gap: 8px;
+}
+.mt-frames .mt-frames-list:empty {
+  display: none;
+}
+.mt-frames .mt-frames-item {
+  position: relative;
+  -webkit-flex: none;
+  flex: none;
+  height: 44px;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.06);
+  cursor: pointer;
+  opacity: 0.7;
+  -ms-transition: opacity 0.2s, box-shadow 0.2s;
+  -moz-transition: opacity 0.2s, box-shadow 0.2s;
+  -webkit-transition: opacity 0.2s, box-shadow 0.2s;
+  -o-transition: opacity 0.2s, box-shadow 0.2s;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+.mt-frames .mt-frames-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.mt-frames .mt-frames-item:hover {
+  opacity: 1;
+}
+.mt-frames .mt-frames-item.active {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #2f9bff;
+}
+.mt-frames .mt-frames-no {
+  position: absolute;
+  left: 3px;
+  bottom: 2px;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 7px;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+.mt-frames .mt-frames-item.active .mt-frames-no {
+  background: #2f9bff;
+}
+.mt-frames .mt-frames-del {
+  display: none;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c33;
+  color: #fff;
+  font-size: 13px;
+  line-height: 17px;
+  text-align: center;
+}
+.mt-frames .mt-frames-item:hover .mt-frames-del {
   display: block;
 }
-.mt-frames .mt-frames-dot,
-.mt-frames .mt-frames-del {
-  display: inline-block;
-  min-width: 22px;
+.mt-frames .mt-frames-add {
+  -webkit-flex: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 2px dashed #2f9bff;
+  color: #2f9bff;
+  font-size: 26px;
+  line-height: 38px;
   text-align: center;
-  border-radius: 11px;
   cursor: pointer;
-  color: #666;
+  -ms-transition: background 0.2s;
+  -moz-transition: background 0.2s;
+  -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
+  transition: background 0.2s;
 }
-.mt-frames .mt-frames-dot:hover,
-.mt-frames .mt-frames-del:hover {
-  background: rgba(0,0,0,0.08);
+.mt-frames .mt-frames-add:hover {
+  background: rgba(47,155,255,0.12);
 }
-.mt-frames .mt-frames-dot.active {
+#editor-download-btn .dropdown-toggle.mt-has-frames {
+  position: relative;
+}
+#editor-download-btn .dropdown-toggle.mt-has-frames:before {
+  content: attr(data-frames);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
   background: #2f9bff;
   color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
 }
-.mt-frames .mt-frames-del {
-  margin-left: 4px;
-  font-size: 15px;
-  color: #c33;
+#frames-panel .mt-frames-intervals .btn.active {
+  background: #343a40;
+  color: #fff;
 }
 .gallery {
   max-width: 1024px;

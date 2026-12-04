@@ -79,7 +79,7 @@ update-text = (node) ->
   text-input = document.querySelector('#text-input')
   value = node.value or 'Hello World!'
   gallery.set \text, value
-  Array.from(document.querySelectorAll('#cooltext text')).map -> mt-set-text it, value
+  Array.from(document.querySelectorAll('#cooltext svg:not(.mt-frames-ghost) text')).map -> mt-set-text it, value
   # 正在打字的就是這個欄位時不要回寫 ( 會把游標移到最後 )
   if text-input.value != value and node != text-input => text-input.value = value
   mt-frame.refresh!

@@ -28,6 +28,21 @@ body.editing
   overflow: hidden
   box-shadow: 0 1px 2px rgba(0,0,0,.2)
   transition: all 0.3s ease-in-out
+  // 左上角的 logo ( src/pug/modules/mt/editor.pug ). 選項列最寬 1024px 置中, 兩側有空間時才顯示
+  .mt-editor-logo
+    position: absolute
+    top: 14px
+    left: 16px
+    z-index: 1
+    display: none
+    transition: transform .2s
+    img
+      display: block
+    &:hover
+      transform: scale(1.1)
+  @media(min-width: 1120px)
+    .mt-editor-logo
+      display: block
   .config
     padding: 10px 0 0
     border-bottom: 1px solid #ccc
@@ -42,10 +57,11 @@ body.editing
     width: 100%
     bottom: -100px
     transition: all 0.3s ease-in-out
-    .btn-group
-      width: 300px
-      .btn
-        flex-grow: 1
+    // 下載按鈕依內容寬度 ( 原本固定 300px, 多出空白 )
+    .btn-group .btn
+      min-width: 64px
+      &.dropdown-toggle-split
+        min-width: 0
   // label 與輸入框之間不留行距 ( 根字級 18px, 預設 1.5 行高會空出一截 )
   label
     margin-bottom: 0
@@ -144,6 +160,24 @@ body.editing
     flex-wrap: wrap
     justify-content: center
     gap: 8px
+  // 產生中 ( download.ls 的 busy ): 進度條, 結果與下載 / 複製 / 分享先藏起來 ( 留著關閉 )
+  .mt-download-progress
+    display: none
+    max-width: 420px
+    margin: 2em auto
+    .progress
+      height: 10px
+      border-radius: 5px
+    .progress-bar
+      background-color: #1d976c
+      transition: width .3s
+      &.bg-danger
+        background-color: #dc3545
+  &.busy
+    .mt-download-progress
+      display: block
+    .result, .gray, .mt-download-save, .mt-download-copy, .mt-download-share
+      display: none !important
   .mt-download-copy .hover-tip
     left: 50%
     transform: translateX(-50%)
@@ -195,14 +229,20 @@ body.editing #cooltext
 // 匯出範圍 ( 與放大後的字 ) 可能超出預覽的高度, 照樣畫出來
 #cooltext svg
   overflow: visible
+// 深淺背景都要看得到: 半透明的深色實線 ( 淺底時看得到 ) 上疊白色虛線 ( 深底時看得到 ).
+// 用 mix-blend-mode: difference 的話中間調 ( 灰 / 飽和度中等的顏色 ) 反相後差不多, 仍會看不清楚
 #cooltext .mt-crop
-  fill: none
-  // 深淺背景都要看得到
-  stroke: #2f9bff
-  stroke-width: 1.5
-  stroke-dasharray: 6 4
-  vector-effect: non-scaling-stroke
   pointer-events: none
+  rect
+    fill: none
+    vector-effect: non-scaling-stroke
+  .under
+    stroke: rgba(0,0,0,.55)
+    stroke-width: 3
+  .over
+    stroke: #fff
+    stroke-width: 1.5
+    stroke-dasharray: 6 4
 
 // 圖樣填色 ( src/ls/editor/pattern.ls ): fill 顏色欄位與右邊的圖樣按鈕並排 ( .mt-fill ).
 // 有圖樣時 ( .on ) 圖樣按鈕展開顯示圖樣, 顏色縮成一小塊 ( 點它回到顏色 )
@@ -360,7 +400,7 @@ body.editing #cooltext
     left: 50%
     transform: translateX(-50%)
 
-// 多張圖 ( src/ls/editor/frames.ls ): 預覽上的左右箭頭 ( 最後一張右邊是 + ) 與下方的頁碼.
+// 多張圖 ( src/ls/editor/frames.ls ): 同 Finder / 相片的圖庫模式, 大圖左右的箭頭, 虛線框下方一列縮圖 ( 目前這張加框 ) 與 +.
 // 位置由 js 對齊匯出範圍的虛線框 ( place )
 #cooltext .mt-frames
   display: none
@@ -385,38 +425,108 @@ body.editing #cooltext .mt-frames
     transition: transform .15s
     &:hover
       transform: scale(1.1)
-    &.add
-      font-size: 26px
-      line-height: 38px
-      background: #2f9bff
-      color: #fff
-  .mt-frames-bar
+  // 只有一張時沒有箭頭, 縮圖列只有 +
+  &:not(.multi) .mt-frames-btn
     display: none
+  .mt-frames-strip
     position: absolute
     transform: translateX(-50%)
-    white-space: nowrap
-    background: rgba(255,255,255,.9)
-    box-shadow: 0 1px 4px rgba(0,0,0,.25)
-    border-radius: 14px
-    padding: 2px 6px
-    font-size: 12px
-    line-height: 22px
-    user-select: none
-  &.multi .mt-frames-bar
-    display: block
-  .mt-frames-dot, .mt-frames-del
-    display: inline-block
-    min-width: 22px
-    text-align: center
-    border-radius: 11px
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 6px
+    overflow-x: auto
+    scrollbar-width: thin
+    background: rgba(255,255,255,.85)
+    backdrop-filter: blur(6px)
+    border-radius: 12px
+    box-shadow: 0 2px 10px rgba(0,0,0,.2)
+  .mt-frames-list
+    display: flex
+    gap: 8px
+    &:empty
+      display: none
+  .mt-frames-item
+    position: relative
+    flex: none
+    height: 44px
+    border-radius: 6px
+    background: rgba(0,0,0,.06)
     cursor: pointer
-    color: #666
+    opacity: .7
+    transition: opacity .2s, box-shadow .2s
+    img
+      display: block
+      width: 100%
+      height: 100%
+      object-fit: contain
+      border-radius: 6px
     &:hover
-      background: rgba(0,0,0,.08)
-  .mt-frames-dot.active
+      opacity: 1
+    &.active
+      opacity: 1
+      box-shadow: 0 0 0 2px #2f9bff
+  .mt-frames-no
+    position: absolute
+    left: 3px
+    bottom: 2px
+    min-width: 15px
+    padding: 0 3px
+    border-radius: 7px
+    background: rgba(0,0,0,.55)
+    color: #fff
+    font-size: 10px
+    line-height: 14px
+    text-align: center
+  .mt-frames-item.active .mt-frames-no
+    background: #2f9bff
+  .mt-frames-del
+    display: none
+    position: absolute
+    top: -6px
+    right: -6px
+    width: 18px
+    height: 18px
+    border-radius: 50%
+    background: #c33
+    color: #fff
+    font-size: 13px
+    line-height: 17px
+    text-align: center
+  .mt-frames-item:hover .mt-frames-del
+    display: block
+  .mt-frames-add
+    flex: none
+    width: 44px
+    height: 44px
+    border-radius: 6px
+    border: 2px dashed #2f9bff
+    color: #2f9bff
+    font-size: 26px
+    line-height: 38px
+    text-align: center
+    cursor: pointer
+    transition: background .2s
+    &:hover
+      background: rgba(47,155,255,.12)
+// 下載選單的箭頭: 有多張圖時加上張數 ( 選單裡有「All N frames」, frames.ls )
+#editor-download-btn .dropdown-toggle.mt-has-frames
+  position: relative
+  &:before
+    content: attr(data-frames)
+    position: absolute
+    top: -8px
+    right: -8px
+    min-width: 18px
+    height: 18px
+    padding: 0 4px
+    border-radius: 9px
     background: #2f9bff
     color: #fff
-  .mt-frames-del
-    margin-left: 4px
-    font-size: 15px
-    color: #c33
+    font-size: 11px
+    line-height: 18px
+    text-align: center
+// 每張的時間 ( #frames-panel )
+#frames-panel .mt-frames-intervals .btn.active
+  background: #343a40
+  color: #fff

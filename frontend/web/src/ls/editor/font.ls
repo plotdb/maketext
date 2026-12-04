@@ -29,7 +29,7 @@ window.mt-font = mt-font = do
     document.fonts.load("64px \"#{f.cssName}\"").then -> f
   # 套到容器內 svg 的文字. 用 inline style: 要蓋過效果寫在 text 上的 font-family 屬性 ( 例: halftone )
   apply: (node, font) ->
-    Array.from(node.querySelectorAll 'svg text').map -> it.style.fontFamily = "\"#{font.cssName}\""
+    Array.from(node.querySelectorAll 'svg:not(.mt-frames-ghost) text').map -> it.style.fontFamily = "\"#{font.cssName}\""
   set-override: (font) ->
     @override = font
     document.querySelector(\#font-name).textContent = if font => font.cssName else 'Choose ...'

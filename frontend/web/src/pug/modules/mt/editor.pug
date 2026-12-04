@@ -49,11 +49,30 @@ include @/ldpalettepicker/ldpp.pug
       div(style="flex:1 1 auto")
       .btn.btn-sm.btn-outline-secondary(data-ldcv-set="") close
 
+//- 多張圖匯出成動態格式前: 每張的時間 ( src/ls/editor/frames.ls 的 export )
+#frames-panel.ldcv: .base: .inner
+  .p-4
+    h5.mb-1 Animation
+    .small.text-muted.mb-3 each frame is shown for the time below, then the animation loops.
+    .small.mb-1 seconds per frame
+    .mt-frames-intervals.btn-group.d-flex.mb-2
+      each t in [0.3, 0.5, 0.8, 1, 1.5, 2, 3]
+        .btn.btn-sm.btn-outline-dark(data-ms=t * 1000)= t + "s"
+    .small.text-muted.mb-3 total #[span.mt-frames-total] for #[span.mt-frames-count] frames
+    .d-flex.align-items-center
+      .btn.btn-dark.mt-frames-go Create
+      div(style="flex:1 1 auto")
+      .btn.btn-outline-secondary(data-ldcv-set="") cancel
+
 #download.modal
   .card
     .card-body
       h4 Generated Image
       small.gray click the download button to download
+      //- 動態格式 / 多張圖產生中 ( download.ls 的 busy ): 進度條, 結果與下載按鈕先藏起來
+      .mt-download-progress
+        .progress: .progress-bar.progress-bar-striped.progress-bar-animated(style="width:0%")
+        .small.text-muted.mt-2.mt-download-progress-text
       .result
         img
         video.d-none(autoplay,loop,muted,playsinline,controls)
@@ -79,6 +98,9 @@ include @/ldpalettepicker/ldpp.pug
     +slider
 
 #editor
+  //- 左上角的 logo: 回到首頁 ( 在首頁時關掉 editor 捲回最上面, 不重新載入 ). 寬螢幕才有空間 ( css: .mt-editor-logo )
+  a.mt-editor-logo(href="/",title="maketext.io - cool text generator",onclick="if(location.pathname=='/'){editor.toggle(false);window.scrollTo({top:0,behavior:'smooth'});return false;}")
+    img(src="/assets/img/logo.png",width="32",height="32",alt="maketext.io")
   .config
     .row(style="max-width:1024px;margin:auto")
       .col-6.col-sm-3
@@ -135,23 +157,9 @@ include @/ldpalettepicker/ldpp.pug
         option(value="1") 1x
         option(value="2") 2x
         option(value="3") 3x
-    //- 多張圖 ( 預覽右邊的 +, src/ls/editor/frames.ls ): 兩張以上時出現. 每張的時間與下載全部
-    .inline-block.text-left.mr-3#editor-frames-export(style="display:none")
-      label All #[span.mt-frames-count] Frames
-      .d-flex
-        select#frames-interval.form-control.mr-2(title="time per frame",style="width:80px")
-          each t in [0.2, 0.3, 0.5, 0.8, 1, 1.5, 2, 3, 5]
-            option(value=t * 1000,selected=(t == 1))= t + "s"
-        .btn-group.dropup
-          .btn.btn-outline-dark(onclick="convert.frames('gif')",title="animated GIF, loops forever") GIF
-          .btn.btn-outline-dark(onclick="convert.frames('mp4')",title="MP4 video") MP4
-          .btn.btn-outline-dark.dropdown-toggle.dropdown-toggle-split(data-toggle="dropdown",style="flex-grow:0")
-          .dropdown-menu.dropdown-menu-right
-            a.dropdown-item(href="#",onclick="convert.frames('zip');return false") PNG ( all frames in a zip )
-            a.dropdown-item(href="#",onclick="convert.frames('webm');return false") WEBM ( transparent video )
     .inline-block.text-left
       label Download As ...
-      .block.mr-2(style="display:inline-block;width:300px")
+      .block.mr-2(style="display:inline-block")
         // NOTE: editor-download-btn will be queried with API users
         //- 點陣格式由 dropup 選 ( 預設 PNG ), 見 src/ls/editor/download.ls 的 raster
         #editor-download-btn.btn-group.dropup
@@ -159,11 +167,19 @@ include @/ldpalettepicker/ldpp.pug
           .btn.btn-outline-dark(data-type="png", onclick="convert.png()") PNG
           .btn.btn-outline-dark.dropdown-toggle.dropdown-toggle-split(data-toggle="dropdown",style="flex-grow:0")
           .dropdown-menu.dropdown-menu-right
+            //- 多張圖時標明上面這些是目前這一張 ( frames.ls )
+            h6.dropdown-header.mt-frames-menu(style="display:none") This frame ( #[span.mt-frames-cur] )
             each f in ["png", "jpg", "webp", "gif"]
               a.dropdown-item(href="#",data-type=f,onclick="convert.raster('" + f + "');return false")= f.toUpperCase()
             //- 影片只在有圖樣填色 ( 動態 ) 時出現, 見 src/ls/editor/pattern.ls
             each f in ["mp4", "webm"]
               a.dropdown-item.d-none(href="#",data-type=f,data-anim="",onclick="convert.video('" + f + "');return false")= f.toUpperCase()
+            //- 多張圖 ( 預覽右邊的 +, src/ls/editor/frames.ls ): 兩張以上時出現. 動態格式先問每張的時間 ( #frames-panel )
+            .mt-frames-menu(style="display:none")
+              .dropdown-divider
+              h6.dropdown-header All #[span.mt-frames-count] frames
+              each f in [["gif", "GIF animation"], ["webp", "WebP animation"], ["mp4", "MP4 video"], ["webm", "WebM video ( transparent )"], ["zip", "PNG images ( zip )"]]
+                a.dropdown-item.mt-frames-item-all(href="#",data-type=f[0],onclick="mtFrames.export('" + f[0] + "');return false")= f[1]
     .inline-block
       //- 空白的標題: 按鈕與左邊各欄的輸入框對齊
       label &nbsp;

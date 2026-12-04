@@ -39,7 +39,7 @@ window.mtFont = mtFont = {
     });
   },
   apply: function(node, font){
-    return Array.from(node.querySelectorAll('svg text')).map(function(it){
+    return Array.from(node.querySelectorAll('svg:not(.mt-frames-ghost) text')).map(function(it){
       return it.style.fontFamily = "\"" + font.cssName + "\"";
     });
   },

@@ -1,9 +1,119 @@
+// 登入面板 ( @servebase/auth 的 authpanel ) 改成本站的主視覺: 只覆寫樣式, 不改 markup ( 上游更新時不必跟著改 ).
+// - 左邊: 首頁標題的漸層 ( 紫 -> 藍 -> 綠 ) 加上斜線底紋, 上方是 logo 與站名
+// - 右邊: 登入 / 註冊切換做成膠囊 ( 同主選單的 active ), 送出用首頁的綠色漸層按鈕 ( .btn-action ), 圓角輸入框
 // selectors doubled to win over the stock styles of @servebase/auth
-// narrower than the stock 825px
+$grad = linear-gradient(135deg, #9400f0 0%, #3799ff 55%, #00d68f 100%)
+$green = linear-gradient(to right, #93F9B9, #1D976C)
+
+// ldcover 外層的 .inner 自帶白底與較小的圓角, 會在面板的圓角外露出白角. 改成透明, 圓角與面板一致
+.base > .inner.inner
+  background: transparent
+  border: 0
+  border-radius: 18px
+  box-shadow: none
+@media (max-width: 768px)
+  .base > .inner.inner
+    border-radius: 0
+  // 窄螢幕時面板佔滿畫面 ( 上游樣式 ), 不要圓角
+  .auth-base.auth-base
+    border-radius: 0 !important
+
 .auth-base.auth-base
-  width: 680px
+  // narrower than the stock 825px
+  width: 720px
   font-size: 16px
+  border-radius: 18px !important
+  overflow: hidden
+  box-shadow: 0 20px 60px rgba(20,10,60,.35) !important
   // the panel uses `.flex-grow-1`, which bootstrap 4.0.0 ( the editor pages ) does not have yet.
   // without it "service powered by" does not sit at the bottom, and login / signup do not span the form
   .flex-grow-1
     flex-grow: 1 !important
+
+.auth-info.auth-info
+  position: relative
+  background: $grad !important
+  // 斜線底紋 ( 同首頁 hero 的底 )
+  &:before
+    content: ""
+    position: absolute
+    inset: 0
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 12px)
+    pointer-events: none
+  // logo 與站名
+  & > div:before
+    content: "maketext.io"
+    display: block
+    padding-left: 40px
+    font-family: Abeezee, sans-serif
+    font-weight: bold
+    font-size: 1.15em
+    line-height: 32px
+    color: #fff
+    // background 簡寫裡的 `/ 32px` 會被 stylus 當成除法, 分開寫
+    // block 的 css 網址以 block 的位置 ( /modules/block/authpanel/ ) 為準, 退回網站根目錄
+    background-image: url(../../../assets/img/logo.png)
+    background-repeat: no-repeat
+    background-position: left center
+    background-size: 32px 32px
+  h3, h2
+    font-family: Abeezee, sans-serif
+    font-size: 2.2em
+    text-shadow: 0 3px 10px rgba(0,0,0,.25)
+  p, li
+    color: rgba(255,255,255,.92)
+  a
+    color: #fff
+    text-decoration: underline
+  // service powered by ...
+  .justify-content-end
+    font-size: .8em
+    opacity: .75
+
+.auth-form.auth-form
+  background: #fff
+  // 登入 / 註冊: 膠囊切換
+  .btn-group
+    background: #f1f3f4
+    border-radius: 999px
+    padding: 4px
+  [ld~="switch"]
+    border: none !important
+    border-radius: 999px !important
+    background: transparent
+    color: #555
+    box-shadow: none !important
+    &.btn-primary
+      background: #343a40
+      color: #fff
+  .form-group > span
+    display: block
+    margin-bottom: 4px
+    font-size: .85em
+    color: #666
+  .form-control
+    border-radius: 10px
+    border-color: #dfe3e6
+    height: 44px
+    &:focus
+      border-color: #3799ff
+      box-shadow: 0 0 0 3px rgba(55,153,255,.15)
+  // 送出: 首頁的綠色漸層
+  [ld~="submit"]
+    background: $green
+    border: none
+    border-radius: 10px
+    padding: 10px
+    font-size: 1.05em
+    color: #fff
+    box-shadow: 0 7px 12px -4px rgba(29,151,108,.5)
+    &:hover
+      background: linear-gradient(to right, #4ea06d, #0a5037)
+  a
+    color: #1d976c
+  [ld~="oauth"]
+    border-radius: 10px
+    padding: 8px 14px
+  [ld~="oauth"][data-name="facebook"]
+    background: #1877f2
+    border-color: #1877f2

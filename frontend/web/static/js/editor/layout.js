@@ -47,8 +47,9 @@ window.mtFrame = frame = {
     }
     svg.appendChild(g);
     svg.dataset.vb = svg.getAttribute('viewBox') || '0 0 500 150';
-    crop = document.createElementNS(SVGNS, 'rect');
+    crop = document.createElementNS(SVGNS, 'g');
     crop.setAttribute('class', 'mt-crop');
+    crop.innerHTML = '<rect class="under"/><rect class="over"/>';
     svg.appendChild(crop);
     this.offset = {
       x: 0,
@@ -128,19 +129,28 @@ window.mtFrame = frame = {
     var this$ = this;
     clearTimeout(this._timer);
     return this._timer = setTimeout(function(){
-      var svg, crop, b, k, v, ref$;
+      var svg, crop, rects, b, i$, len$, r, k, v, ref$, ref1$;
       if (!((svg = this$.svg()) && (crop = svg.querySelector('.mt-crop')))) {
         return;
       }
+      rects = Array.from(crop.children);
       if (!(b = this$.box(svg))) {
-        return crop.setAttribute('width', 0);
+        return rects.map(function(it){
+          return it.setAttribute('width', 0);
+        });
       }
-      for (k in b) {
-        v = b[k];
-        crop.setAttribute(k, v);
+      for (i$ = 0, len$ = rects.length; i$ < len$; ++i$) {
+        r = rects[i$];
+        for (k in b) {
+          v = b[k];
+          r.setAttribute(k, v);
+        }
       }
       this$.fit(svg, b);
-      return (ref$ = window.mtFrames) != null ? ref$.place() : void 8;
+      if ((ref$ = window.mtFrames) != null) {
+        ref$.place();
+      }
+      return (ref1$ = window.mtFrames) != null ? ref1$.touch() : void 8;
     }, 60);
   },
   fit: function(svg, b){

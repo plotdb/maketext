@@ -133,7 +133,7 @@ $(document).ready(function(){
     textInput = document.querySelector('#text-input');
     value = node.value || 'Hello World!';
     gallery.set('text', value);
-    Array.from(document.querySelectorAll('#cooltext text')).map(function(it){
+    Array.from(document.querySelectorAll('#cooltext svg:not(.mt-frames-ghost) text')).map(function(it){
       return mtSetText(it, value);
     });
     if (textInput.value !== value && node !== textInput) {
