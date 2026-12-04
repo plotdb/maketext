@@ -68,3 +68,12 @@ window.choose-font = ->
   get-chooser!overlay.classList.remove \mt-xfc-hidden
 
 idle (-> get-chooser!), 2000
+
+# 網址的 ?font=<名稱> ( 例: 字型頁的「90+ text effects」連結 ): 所有效果改用這個字型.
+# 分享的網址 ( d / edit, share.ls ) 自己會套用字型, 這裡略過. 在 index.ls 的 ready 之後執行 ( 需要 editor.gallery )
+$ ->
+  m = /[?&]font=([^&]+)/.exec location.search
+  if !m or /[?&](d|edit)=/.test(location.search) => return
+  load decodeURIComponent(m.1)
+    .then (f) -> mt-font.set-override f
+    .catch (e) -> console.warn "[maketext] font:", e

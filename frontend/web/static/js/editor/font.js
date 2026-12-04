@@ -107,6 +107,18 @@ window.chooseFont = function(){
 idle(function(){
   return getChooser();
 }, 2000);
+$(function(){
+  var m;
+  m = /[?&]font=([^&]+)/.exec(location.search);
+  if (!m || /[?&](d|edit)=/.test(location.search)) {
+    return;
+  }
+  return load(decodeURIComponent(m[1])).then(function(f){
+    return mtFont.setOverride(f);
+  })['catch'](function(e){
+    return console.warn("[maketext] font:", e);
+  });
+});
 function in$(x, xs){
   var i = -1, l = xs.length >>> 0;
   while (++i < l) if (x === xs[i]) return true;

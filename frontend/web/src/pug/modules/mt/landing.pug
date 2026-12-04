@@ -51,7 +51,7 @@ else
       span.mr-2 share with
       a.mr-2(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io",style="font-size:0.9em;margin-top:-3px",target="_blank") facebook
       span.mr-2 /
-      a(href="https://x.com/intent/post?url=https://maketext.io&text=super-fast%20cool%20text%20generator%20for%20modern%20age",target="_blank") x
+      a(href="https://x.com/intent/post?url=https://maketext.io&text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG",target="_blank") x
     .inner
       .subtitle Let's make text cool again
       h1 #[span Cool Text] #[span Generator]#[img(src="/assets/img/landing/cool.png")]
@@ -79,22 +79,9 @@ if !isApi
 +nbr(2)
 #gallery.gallery
 +nbr(2)
-.text-center: big
-  a(href="/fancy/")
-    div need 𝔉𝔞𝔫𝔠𝔶 𝔗𝔢𝔵𝔱 in plain text?
-    div check out the fancy text generator!
-  br
-  a(href="/templates/")
-    div making a thumbnail, story or sticker?
-    div start from a text template in the right size!
-  br
-  a(href="/font-to-svg/")
-    div just need the letters as vector shapes?
-    div convert fonts to SVG paths!
-  br
-  a(href="/articles/awesome-text-makers/")
-    div looking for more?
-    div see our list of awesome text makers!
+if !isApi
+  #resources: .inner
+    include /modules/mt/resources.pug
 br
 if !isApi
   #effect-index: .inner
@@ -104,7 +91,7 @@ if !isApi
     include /modules/mt/font-to-svg.pug
   .text-center
     span.green about this tool
-    h1 Cool Text Generator for Modern Age
+    h1 Quick-Browse Cool Text Generator
   .sep.huge-gap
   if isApi
     p Sometimes we just need a decent stylish text in 10 minutes. We don't have Photoshop, we don't have good design in mind. What if there is a web service for us to browse-and-pick a nice effect, then we just customize → download → use it? And yes, maketext.io is born for this purpose.

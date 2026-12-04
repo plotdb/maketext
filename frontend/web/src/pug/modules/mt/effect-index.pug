@@ -1,28 +1,11 @@
 //- module
 //- 所有效果的一般連結 ( 首頁與效果獨立頁, /modules/mt/landing.pug ). gallery 由 js 產生且只 render 畫面附近的幾行,
-//- 搜尋引擎從首頁只看得到前面幾個效果的連結; 這裡每個效果都有連結.
-//- 效果頁 ( 有 effect ) 另外在上面放幾個相鄰效果的縮圖. 清單由 tool/maketext/build-effects.ls 產生 ( effect-list.pug )
+//- 搜尋引擎從首頁只看得到前面幾個效果的連結; 這裡每個效果都有連結. 對使用者而言與 gallery 重複, 預設收合.
+//- 清單由 tool/maketext/build-effects.ls 產生 ( effect-list.pug )
 include /modules/mt/effect-list.pug
--
-  var mtEffects = mtEffectList.filter(function(d) { return !d.page; });
-  var mtMore = [];
-  if (effect && !effect.page) {
-    var mtIdx = mtEffects.findIndex(function(d) { return d.key == effect.key; });
-    for (var i = 1; i <= 8 && i < mtEffects.length; i++) { mtMore.push(mtEffects[(mtIdx + i) % mtEffects.length]); }
-  }
-.mt-effect-index
-  if mtMore.length
-    h2 More Text Effects
-    .sep
-    .mt-effect-more
-      each d in mtMore
-        a(href="/effect/" + d.key + "/")
-          img(src="/assets/thumb/" + d.key + ".webp",alt=d.label + " text effect",loading="lazy",width="250",height="75")
-          span #{d.label} #[small.text-muted ##{d.no}]
-    +nbr(2)
-  h2 All #{mtEffects.length} Text Effects
-  .sep
-  p.text-muted every effect can be customized with your own text, fonts and colors, and downloaded as a transparent PNG, SVG, JPG, WEBP or GIF.
+- var mtEffects = mtEffectList.filter(function(d) { return !d.page; });
+details.mt-effect-index
+  summary browse all #{mtEffects.length} text effects by name
   ul.mt-effect-list
     each d in mtEffectList
       li

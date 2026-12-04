@@ -1,0 +1,144 @@
+//- view
+//- 單一字型的頁面 /font/<slug>/ ( backend/maketext/index.ls ).
+//- locals: font ( static/js/fonts/meta.json 的一筆, tool/maketext/build-fonts.ls ), similar ( 同分類的其它字型 ),
+//- effects ( 以這個字型為預設字型的效果 ). 預覽直接以 @font-face 從 xlfont 載入字型, 不需要 editor;
+//- 下載 PNG / SVG 交給 font to svg ( 以網址參數帶入文字與字型 ), 套效果則到首頁 ( ?font= 換掉所有效果的字型 )
+extends /modules/mt/base.pug
+block vars
+  -
+    var fontLinks = "https://xlfont.maketext.io/links/";
+    var isDef = function(s) { return s.style == "normal" && s.weight == "400"; };
+    var defStyle = font.styles.find(isDef) || font.styles.find(function(s) { return s.style == "normal"; }) || font.styles[0];
+    var styleUrl = function(s) { return fontLinks + encodeURI(font.name + "/" + s.style + "/" + s.weight + ".ttf"); };
+    //- editor 的字型參數 ( src/ls/editor/font.ls 的 font-path ): 名稱, 或 名稱/style/weight.ttf
+    var fontParam = isDef(defStyle) ? font.name : font.name + "/" + defStyle.style + "/" + defStyle.weight + ".ttf";
+    var styleName = function(s) { return s.weight + (s.style == "italic" ? " italic" : ""); };
+    var category = {"sans serif": "sans serif", "serif": "serif", "display": "display", "handwriting": "handwriting / script", "monospace": "monospace"}[font.category] || font.category;
+    var licenses = {
+      OFL: {name: "SIL Open Font License 1.1", text: "You can use it for free in personal and commercial projects, including logos, products, printed matter and websites. The only things you can't do are selling the font file by itself or reusing its reserved name for a modified version."},
+      APACHE2: {name: "Apache License 2.0", text: "You can use it for free in personal and commercial projects, including logos, products, printed matter and websites, and even modify and redistribute it as long as you keep the license notice."},
+      UFL: {name: "Ubuntu Font Licence 1.0", text: "You can use it for free in personal and commercial projects. Modified versions must be renamed and distributed under the same licence."}
+    };
+    //- 標題用 ( 每個字首大寫 )
+    var categoryTitle = category.replace(/\b[a-z]/g, function(c) { return c.toUpperCase(); });
+    var lic = licenses[font.license];
+    var year = font.added ? font.added.substring(0, 4) : "";
+    var langs = font.subsets.filter(function(s) { return !/-ext$/.test(s); });
+    title = font.name + " Font Generator - Type & Download " + font.name + " Text as PNG or SVG · maketext.io";
+    description = "Type in " + font.name + ", a free " + category + " font" + (font.designer ? " by " + font.designer : "") + ", and download your text as a transparent PNG or SVG. Try it with 90+ text effects. Free, no sign-up, no install.";
+    url = "https://maketext.io/font/" + font.slug + "/";
+    webapp = "maketext.io " + font.name + " Font Generator";
+block head
+  style(type="text/css").
+    @font-face { font-family: "mt-font-preview"; src: url("#{styleUrl(defStyle)}") format("truetype"); font-display: swap; }
+block body
+  #landing.text-center.mt-effect-hero.mt-font-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle free #{category} font
+      h1 #{font.name} Font Generator
+      .mt-effect-desc type your text to preview it in #{font.name}, then download it as a transparent PNG or SVG.
+      .mt-font-sample(data-default=font.name)= font.name
+      .widget
+        .input-group
+          input.form-control.input-lg#mt-font-input(type="text",placeholder="type your text here",maxlength="80")
+          .input-group-append
+            a.btn.btn-action.btn-block#mt-font-png(href="/font-to-svg/?edit=1&t=" + encodeURIComponent(font.name) + "&font=" + encodeURIComponent(fontParam)) PNG / SVG
+        br
+        a#mt-font-effects(href="/?font=" + encodeURIComponent(fontParam)) or, see your text in #{font.name} with 90+ cool text effects
+  #info: .inner.mt-font-info
+    h2 About #{font.name}
+    .sep
+    p
+      | #[b= font.name] is a free #{category} font
+      if font.designer
+        |  designed by #{font.designer}
+      if year
+        | , published on Google Fonts in #{year}
+      | . It comes in #{font.styles.length} style#{font.styles.length > 1 ? "s" : ""} and supports #{langs.length} writing system#{langs.length > 1 ? "s" : ""}.
+    table.table.table-sm.mt-font-facts
+      tr
+        th Category
+        td= category
+      if font.designer
+        tr
+          th Designer
+          td= font.designer
+      if lic
+        tr
+          th License
+          td= lic.name
+      tr
+        th Styles
+        td= font.styles.map(styleName).join(", ")
+      tr
+        th Languages
+        td= font.subsets.join(", ")
+      if year
+        tr
+          th Added to Google Fonts
+          td= year
+    +nbr(2)
+    h2 Characters
+    .sep
+    .mt-font-glyphs
+      each c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?&@#$%.,;:'\"()".split("")
+        span= c
+    +nbr(2)
+    h2 Sizes
+    .sep
+    each sz in [16, 24, 36, 56]
+      .mt-font-size-sample
+        small.text-muted #{sz}px
+        div(style="font-size:" + sz + "px") The quick brown fox jumps over the lazy dog
+    if effects.length
+      +nbr(2)
+      h2 Text Effects Using #{font.name}
+      .sep
+      p these effects use #{font.name} by default:
+      .mt-effect-more
+        each e in effects
+          a(href="/effect/" + e.key + "/")
+            img(src="/assets/thumb/" + e.key + ".webp",alt=e.label + " text effect in " + font.name,loading="lazy",width="250",height="75")
+            span #{e.label} #[small.text-muted ##{e.no}]
+    +nbr(2)
+    h2 How to Make #{font.name} Text as a PNG
+    .sep
+    ol
+      li Type your text in the box at the top of this page.
+      li Click #[b PNG / SVG]. The text opens in the editor, already set in #{font.name}.
+      li Adjust the size, color, outline and padding, then download a transparent PNG or an SVG, or copy and share the image.
+    p Want something fancier? #[a(href="/?font=" + encodeURIComponent(fontParam)) Try #{font.name} with 90+ text effects] such as neon, 3D, metal and glitch, or #[a(href="/templates/") start from a template] for thumbnails, stories and stickers.
+    +nbr(2)
+    h2 Is #{font.name} Free for Commercial Use?
+    .sep
+    if lic
+      p Yes. #{font.name} is released under the #{lic.name}. #{lic.text}
+    else
+      p #{font.name} is an open font, but check its license before using it in commercial projects.
+    p Images you make here are yours to use. They contain the letter shapes as an image ( PNG ) or as paths ( SVG ), so you don't need to install or embed the font file.
+    +nbr(2)
+    h2 Similar #{categoryTitle} Fonts
+    .sep
+    .mt-font-grid
+      each f in similar
+        a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="background-position:center -" + (f.i * 50) + "px")
+          span.sr-only= f.name
+    p.mt-3: a(href="/font/") browse all fonts
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script.
+    (function(){
+      var input = document.getElementById("mt-font-input"), sample = document.querySelector(".mt-font-sample");
+      var png = document.getElementById("mt-font-png"), fx = document.getElementById("mt-font-effects");
+      var name = sample.getAttribute("data-default");
+      var nodes = Array.from(document.querySelectorAll(".mt-font-size-sample div"));
+      input.addEventListener("input", function(){
+        var t = input.value || name;
+        sample.textContent = t;
+        nodes.forEach(function(n){ n.textContent = input.value || "The quick brown fox jumps over the lazy dog"; });
+        png.href = png.href.replace(/([?&]t=)[^&]*/, "$1" + encodeURIComponent(t));
+        fx.href = fx.href.replace(/&t=[^&]*/, "") + (input.value ? "&t=" + encodeURIComponent(input.value) : "");
+      });
+      input.addEventListener("keydown", function(e){ if (e.keyCode == 13 && !e.isComposing) { png.click(); } });
+    })();

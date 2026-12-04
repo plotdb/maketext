@@ -62,42 +62,72 @@
     width: 96px
     height: 60px
 
-// 所有效果的連結 ( /modules/mt/effect-index.pug ), 在 #info 之前. 效果頁另有相鄰效果的縮圖 ( .mt-effect-more )
-#effect-index > .inner
+// gallery 下方: 站內其它資源 ( /modules/mt/resources.pug, 三欄, 左圖右文 ) 與收合的所有效果連結 ( effect-index.pug )
+#resources > .inner, #effect-index > .inner
   margin: 40px auto 0
   width: 90%
   max-width: 1024px
+#resources > .inner
   h2
     text-align: center
-  .mt-effect-more
+  .mt-resource-grid
     display: grid
-    grid-template-columns: repeat(4, 1fr)
+    grid-template-columns: repeat(3, 1fr)
     gap: 16px
-    a
-      display: block
-      text-align: center
-      color: #333
+  .mt-resource
+    display: flex
+    align-items: center
+    padding: 8px
+    border: 1px solid #e3e6e8
+    border-radius: 6px
+    background: #fff
+    color: #333
+    text-decoration: none
+    transition: box-shadow .2s ease-in-out
+    &:hover
+      box-shadow: 0 4px 12px rgba(0,0,0,.1)
     img
-      display: block
-      width: 100%
-      height: auto
-      margin-bottom: 4px
+      flex-grow: 0
+      flex-shrink: 0
+      flex-basis: auto
+      width: 96px
+      height: 60px
+      object-fit: cover
+      object-position: top
       border-radius: 4px
-      box-shadow: 0 1px 4px rgba(0,0,0,.15)
+      margin-right: 12px
+      border: 1px solid #eee
+    > div
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+      font-size: .85em
+      line-height: 1.35
+#effect-index > .inner
+  text-align: center
+  .mt-effect-index summary
+    color: #999
+    font-size: .85em
+    cursor: pointer
   .mt-effect-list
+    text-align: left
     list-style: none
     padding: 0
+    margin-top: 16px
     columns: 4
     column-gap: 24px
+    font-size: .85em
     li
-      padding: 2px 0
+      padding: 1px 0
       break-inside: avoid
 @media(max-width: 992px)
+  #resources > .inner .mt-resource-grid
+    grid-template-columns: repeat(2, 1fr)
   #effect-index > .inner .mt-effect-list
     columns: 3
 @media(max-width: 576px)
-  #effect-index > .inner
-    .mt-effect-more
-      grid-template-columns: repeat(2, 1fr)
-    .mt-effect-list
-      columns: 2
+  #resources > .inner .mt-resource-grid
+    grid-template-columns: 1fr
+  #effect-index > .inner .mt-effect-list
+    columns: 2

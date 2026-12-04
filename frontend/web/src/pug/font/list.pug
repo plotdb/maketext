@@ -1,0 +1,37 @@
+//- view
+//- 所有字型頁的列表 /font/ ( backend/maketext/index.ls ), 依分類. locals: fonts ( static/js/fonts/meta.json, 依清單順序 ).
+//- 字型名稱以 names.webp ( tool/maketext/build-fonts.ls 裁出的預覽圖 ) 顯示, 不必載入每個字型
+extends /modules/mt/base.pug
+block vars
+  -
+    title = "Free Font Generator - " + fonts.length + " Fonts to Make Text PNG & SVG · maketext.io";
+    description = "Preview " + fonts.length + " free fonts with your own text and download it as a transparent PNG or SVG: bold display fonts, script and handwriting, serif, sans serif and monospace. No sign-up.";
+    url = "https://maketext.io/font/";
+    var groups = [
+      {key: "display", name: "Display Fonts"},
+      {key: "handwriting", name: "Script & Handwriting Fonts"},
+      {key: "sans serif", name: "Sans Serif Fonts"},
+      {key: "serif", name: "Serif Fonts"},
+      {key: "monospace", name: "Monospace Fonts"}
+    ];
+block body
+  #landing.text-center.mt-effect-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle font generator
+      h1 Free Fonts for Text Images
+      .mt-effect-desc #{fonts.length} free fonts to preview with your own text and download as a transparent PNG or SVG. All of them can be used in commercial projects.
+  #info: .inner.mt-font-info
+    each g in groups
+      - var list = fonts.filter(function(f) { return f.category == g.key; })
+      if list.length
+        h2 #{g.name} #[small.text-muted ( #{list.length} )]
+        .sep
+        .mt-font-grid
+          each f in list
+            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="background-position:center -" + (f.i * 50) + "px")
+              span.sr-only= f.name
+        +nbr(2)
+    p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 800+ fonts in the font chooser.
+  +nbr(5)
+  include /modules/mt/footer.pug
