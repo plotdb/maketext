@@ -22,25 +22,11 @@ star = window.mt-star = do
     # 收藏頁裡取消到一個不剩時顯示空的提示 ( 不跳回全部 )
     if @filter == \starred => @show \starred
   fetch: -> ld$.fetch \/api/star, {method: \GET}, {type: \json} .then (list = []) ~> @set list
-  # servebase core, 第一次用到時才載入
-  core: ->
-    if @_core => return that
-    @_core = new Promise (res, rej) ->
-      s = document.createElement \script
-      s.src = tpl.content.querySelector(\script).getAttribute \src
-      s.onload = res
-      s.onerror = rej
-      document.body.appendChild s
-    .then -> new Promise (res, rej) ->
-      ldc.register <[core]>, ({core}) -> core.init!then -> res core
-      # ldc 平常在 DOMContentLoaded 時初始化, 這裡是之後才載入的, 要自己呼叫
-      ldc.init!
-    .catch (e) ~>
-      @_core = null
-      Promise.reject e
+  # servebase core ( 與登入面板的預載 ) 由 src/ls/user.ls 載入, 主選單的登入也用它
+  core: -> mt-core.load!
   # 登入面板要串連載入多層 html / js / css; 事先建好 ( 不顯示, 已登入略過 ), 按收藏時就能馬上跳出.
   # 由 @servebase/auth 的 preload 處理 ( 從 bundle 一次載入, 見 src/ls/site.ls 的 auth.bundle )
-  preload: -> @core!then((core) -> core.auth.preload!).catch (e) -> console.warn "[maketext] authpanel preload:", e
+  preload: -> mt-core.preload!
   toggle: (name) ->
     @core!
       .then (core) -> core.auth.ensure!
@@ -81,7 +67,17 @@ if tpl =>
       e.prevent-default!
       star.show n.dataset.star-filter
 
-  idle (-> star.fetch!catch (e) -> console.warn "[maketext] star:", e), 1000
+  # 主選單的「Starred Effects」( /?starred=1 ): 取得清單後只顯示收藏, 捲到效果列表
+  idle (->
+    star.fetch!
+      .then ->
+        if !/[?&]starred=1/.test(location.search) => return
+        star.show \starred
+        document.querySelector(\.mt-star-filter-wrap)?scrollIntoView!
+      .catch (e) -> console.warn "[maketext] star:", e
+  ), 1000
+  # 由主選單登入 / 登出 ( src/ls/user.ls ) 後重新取得收藏
+  document.addEventListener \mt-user, -> star.fetch!catch (e) -> console.warn "[maketext] star:", e
   # 預載登入面板: 閒置時, 或游標移到收藏 / 篩選上時 ( 比閒置早就提前開始 )
   idle (-> star.preload!), 4000
   document.addEventListener \pointerover, (e) ->

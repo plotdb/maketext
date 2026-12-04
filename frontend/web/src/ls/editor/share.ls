@@ -94,13 +94,7 @@ window.mt-share = share = do
       $(n).data(\ionRangeSlider)?update {from: +q.s}
       editor.update \fontSize, +q.s
     if q.bg => set-color \background, q.bg
-    for k, v of q when /^p\./.exec(k) =>
-      name = k.substring 2
-      if document.querySelector("\#editor-custom-options input[name=\"#name\"][data-toggle=colorpicker]") => set-color name, v
-      else if (n = document.querySelector "\#editor-custom-options .irs-input input[data-name=\"#name\"]") =>
-        $(n).data(\ionRangeSlider)?update {from: +v}
-        editor.update name, +v
-      else editor.update name, v
+    for k, v of q when /^p\./.exec(k) => set-param k.substring(2), v
     if q.pad? =>
       mt-frame.set-opt \padding, +q.pad
       $(document.querySelector '#export-padding-slider .irs-input input').data(\ionRangeSlider)?update {from: +q.pad}
@@ -116,12 +110,23 @@ window.mt-share = share = do
     if q.pat => mt-pattern.load-list!then (list) -> if (p = list.find -> it.name == q.pat) => mt-pattern.set p
     if q.font => mt-font.load(q.font).then((f) -> mt-font.set-override f).catch (e) -> console.warn "[maketext] share font:", e
 
+# 效果參數 ( 顏色 / 滑桿 ): 更新欄位並通知 editor. 多張圖 ( frames.ls ) 換圖時也用
+# 滑桿的 data-name 在 .irs-input 上 ( index.ls 的 init-slider )
+set-param = (name, v) ->
+  if document.querySelector("\#editor-custom-options input[name=\"#name\"][data-toggle=colorpicker]") => set-color name, v
+  else if (n = document.querySelector "\#editor-custom-options .irs-input[data-name=\"#name\"]") =>
+    $(n).data(\ionRangeSlider)?update {from: +v}
+    editor.update name, +v
+  else editor.update name, v
+share.set-param = set-param
+
 # 顏色欄位: 設定 ldcolorpicker ( 也更新色塊 ) 並通知 editor
 set-color = (name, value) ->
   if (n = document.querySelector "\#editor input[name=\"#name\"][data-toggle=colorpicker]") and ldcp = n.getColorPicker! =>
     ldcp.setColor value
     if (inner = n.parentNode.querySelector \.inner) => inner.style.background = value
   editor.update name, value
+share.set-color = set-color
 
 <- document.addEventListener \DOMContentLoaded, _
 if !(root = share.root = document.querySelector \#share-panel) => return

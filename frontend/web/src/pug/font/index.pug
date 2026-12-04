@@ -32,20 +32,26 @@ block head
   style(type="text/css").
     @font-face { font-family: "mt-font-preview"; src: url("#{styleUrl(defStyle)}") format("truetype"); font-display: swap; }
 block body
+  //- 主體是預覽: 標題縮小, 預覽框起來置中, 右邊直接下載 PNG / SVG ( 以 xlfont 的字形外框產生, 見下方 script )
   #landing.text-center.mt-effect-hero.mt-font-hero
     include /modules/mt/carbon.pug
     .inner
       .subtitle free #{category} font
-      h1 #{font.name} Font Generator
+      h1.mt-font-title #{font.name} Font Generator
       .mt-effect-desc type your text to preview it in #{font.name}, then download it as a transparent PNG or SVG.
-      .mt-font-sample(data-default=font.name)= font.name
+      .mt-font-stage
+        .mt-font-box
+          .mt-font-sample(data-default=font.name,data-font=styleUrl(defStyle),data-name=font.name)= font.name
+        .mt-font-actions
+          .btn.btn-dark.mt-font-dl(data-type="png") #[i.fa.fa-download] PNG
+          .btn.btn-outline-dark.mt-font-dl(data-type="svg") #[i.fa.fa-download] SVG
+          label.mt-font-color(title="text color")
+            input#mt-font-color(type="color",value="#222222")
+            span color
+          a.small#mt-font-edit(href="/font-to-svg/?edit=1&t=" + encodeURIComponent(font.name) + "&font=" + encodeURIComponent(fontParam)) more options in the editor
       .widget
-        .input-group
-          input.form-control.input-lg#mt-font-input(type="text",placeholder="type your text here",maxlength="80")
-          .input-group-append
-            a.btn.btn-action.btn-block#mt-font-png(href="/font-to-svg/?edit=1&t=" + encodeURIComponent(font.name) + "&font=" + encodeURIComponent(fontParam)) PNG / SVG
-        br
-        a#mt-font-effects(href="/?font=" + encodeURIComponent(fontParam)) or, see your text in #{font.name} with 90+ cool text effects
+        input.form-control.input-lg#mt-font-input(type="text",placeholder="type your text here",maxlength="80")
+        a.d-inline-block.mt-3#mt-font-effects(href="/?font=" + encodeURIComponent(fontParam)) or, see your text in #{font.name} with 110+ cool text effects
   #info: .inner.mt-font-info
     h2 About #{font.name}
     .sep
@@ -122,7 +128,7 @@ block body
     .sep
     .mt-font-grid
       each f in similar
-        a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="background-position:center -" + (f.i * 50) + "px")
+        a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="--y:-" + (f.i * 50) + "px")
           span.sr-only= f.name
     p.mt-3: a(href="/font/") browse all fonts
   +nbr(5)
@@ -130,15 +136,68 @@ block body
   script.
     (function(){
       var input = document.getElementById("mt-font-input"), sample = document.querySelector(".mt-font-sample");
-      var png = document.getElementById("mt-font-png"), fx = document.getElementById("mt-font-effects");
+      var edit = document.getElementById("mt-font-edit"), fx = document.getElementById("mt-font-effects");
+      var color = document.getElementById("mt-font-color");
       var name = sample.getAttribute("data-default");
       var nodes = Array.from(document.querySelectorAll(".mt-font-size-sample div"));
+      var text = function(){ return input.value.trim() ? input.value : name; };
+      // 長的文字縮小, 盡量一行放得下
+      var fit = function(){
+        var big = window.innerWidth > 576 ? 110 : 56, n = text().length;
+        sample.style.fontSize = Math.max(big * 0.4, Math.min(big, big * 14 / Math.max(n, 1))) + "px";
+      };
       input.addEventListener("input", function(){
-        var t = input.value || name;
+        var t = text();
         sample.textContent = t;
+        fit();
         nodes.forEach(function(n){ n.textContent = input.value || "The quick brown fox jumps over the lazy dog"; });
-        png.href = png.href.replace(/([?&]t=)[^&]*/, "$1" + encodeURIComponent(t));
+        edit.href = edit.href.replace(/([?&]t=)[^&]*/, "$1" + encodeURIComponent(t));
         fx.href = fx.href.replace(/&t=[^&]*/, "") + (input.value ? "&t=" + encodeURIComponent(input.value) : "");
       });
-      input.addEventListener("keydown", function(e){ if (e.keyCode == 13 && !e.isComposing) { png.click(); } });
+      input.addEventListener("keydown", function(e){ if (e.keyCode == 13 && !e.isComposing) { download("png"); } });
+      color.addEventListener("input", function(){ sample.style.color = color.value; });
+      fit();
+      // 下載: 字形外框 ( opentype, 由 xlfont 載入 ) 轉成 path. svg 直接輸出, png 以 canvas 畫 2 倍大, 都是透明底
+      var otf = null;
+      var getOtf = function(){
+        return otf || (otf = xfl.load({path: sample.getAttribute("data-font"), name: sample.getAttribute("data-name")})
+          .then(function(f){ return f.getotf(); })
+          .catch(function(e){ otf = null; return Promise.reject(e); }));
+      };
+      var build = function(){
+        return getOtf().then(function(o){
+          var p = o.getPath(text(), 0, 0, 120), b = p.getBoundingBox(), pad = 12;
+          if (!(b.x2 > b.x1)) { p = o.getPath(name, 0, 0, 120); b = p.getBoundingBox(); }
+          var x = Math.floor(b.x1 - pad), y = Math.floor(b.y1 - pad), w = Math.ceil(b.x2 + pad) - x, h = Math.ceil(b.y2 + pad) - y;
+          return {d: p.toPathData(2), x: x, y: y, w: w, h: h};
+        });
+      };
+      var save = function(blob, ext){
+        var a = document.createElement("a"), url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = (text().replace(/[\\\/:*?"<>|\r\n]+/g, " ").trim().substring(0, 40) || name) + "." + ext;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+      };
+      var download = function(type){
+        if (window.gtag) { gtag("event", "download", {format: type, from: "font_page", font: name}); }
+        build().then(function(r){
+          if (type == "svg") {
+            var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + r.w + '" height="' + r.h + '" viewBox="' + [r.x, r.y, r.w, r.h].join(" ") + '"><path d="' + r.d + '" fill="' + color.value + '"/></svg>';
+            return save(new Blob([svg], {type: "image/svg+xml"}), "svg");
+          }
+          var c = document.createElement("canvas"), ctx = c.getContext("2d");
+          c.width = r.w * 2; c.height = r.h * 2;
+          ctx.scale(2, 2);
+          ctx.translate(-r.x, -r.y);
+          ctx.fillStyle = color.value;
+          ctx.fill(new Path2D(r.d));
+          c.toBlob(function(b){ save(b, "png"); }, "image/png");
+        }).catch(function(e){ console.warn("[maketext] font download:", e); location.href = edit.href; });
+      };
+      Array.from(document.querySelectorAll(".mt-font-dl")).forEach(function(n){
+        n.addEventListener("click", function(){ download(n.getAttribute("data-type")); });
+      });
     })();

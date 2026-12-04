@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=07b677f9d654",
+    "url": "/css/mt/index.css?v=807f72908593",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=2a1b67d6dd68",
+    "url": "/css/mt/index.min.css?v=17e194b18931",
     "refs": [],
     "generations": []
   },
@@ -22,32 +22,32 @@
     "generations": []
   },
   "/js/editor/download.js": {
-    "url": "/js/editor/download.js?v=20f4538eb70f",
+    "url": "/js/editor/download.js?v=b34048043dad",
     "refs": [],
     "generations": []
   },
   "/js/editor/download.min.js": {
-    "url": "/js/editor/download.min.js?v=8a0a9a081b28",
+    "url": "/js/editor/download.min.js?v=d611b3a83667",
     "refs": [],
     "generations": []
   },
   "/js/editor/font.js": {
-    "url": "/js/editor/font.js?v=4032d4ef53fb",
+    "url": "/js/editor/font.js?v=7dee4d0a5802",
     "refs": [],
     "generations": []
   },
   "/js/editor/font.min.js": {
-    "url": "/js/editor/font.min.js?v=9c6a3b273038",
+    "url": "/js/editor/font.min.js?v=7d220136711f",
     "refs": [],
     "generations": []
   },
   "/js/editor/index.js": {
-    "url": "/js/editor/index.js?v=e51da62f8b9e",
+    "url": "/js/editor/index.js?v=e83888a35593",
     "refs": [],
     "generations": []
   },
   "/js/editor/index.min.js": {
-    "url": "/js/editor/index.min.js?v=94b58e599d2f",
+    "url": "/js/editor/index.min.js?v=8e9fb65838de",
     "refs": [],
     "generations": []
   },
@@ -62,12 +62,12 @@
     "generations": []
   },
   "/js/editor/star.js": {
-    "url": "/js/editor/star.js?v=450620c8bb35",
+    "url": "/js/editor/star.js?v=693edda0a6bf",
     "refs": [],
     "generations": []
   },
   "/js/editor/star.min.js": {
-    "url": "/js/editor/star.min.js?v=ae7e19867173",
+    "url": "/js/editor/star.min.js?v=69c18b7e2852",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=52c23fa41ceb",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=a45e61069bff",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=111dbf1c2fc6",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=a7b75245b94f",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -200,7 +200,19 @@
     "url": "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.min.js?v=65feaf5c784c",
     "refs": [
       "frontend/web/src/pug/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug",
+      "frontend/web/src/pug/fancy/index.pug",
+      "frontend/web/src/pug/tos/index.pug",
+      "frontend/web/src/pug/privacy/index.pug",
+      "frontend/web/src/pug/articles/awesome-text-makers/index.pug",
+      "frontend/web/src/pug/err/404.pug",
+      "frontend/web/src/pug/templates/index.pug",
+      "frontend/web/src/pug/templates/youtube-thumbnail/index.pug",
+      "frontend/web/src/pug/templates/instagram-post/index.pug",
+      "frontend/web/src/pug/templates/story/index.pug",
+      "frontend/web/src/pug/templates/x-header/index.pug",
+      "frontend/web/src/pug/templates/twitch-banner/index.pug",
+      "frontend/web/src/pug/templates/sticker/index.pug"
     ],
     "generations": []
   },
@@ -215,32 +227,32 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=4fe32275fd98",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=5134260aa4b1",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=7bda565cc174",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=23a1231ee9bb",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js": {
-    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js?v=6df970e52eab",
+    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js?v=269cee3217e4",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js": {
-    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js?v=eb1609dc70ed",
+    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js?v=43b677e90c3d",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js": {
-    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js?v=37d5db615f37",
+    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js?v=a8f81296afda",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js": {
-    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js?v=720b4f323710",
+    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js?v=3b42c6a99a9b",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -248,12 +260,12 @@
     "generations": []
   },
   "/assets/bundle/d733ec846614e70279bf8b803b72f660.js": {
-    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.js?v=1a5713608a6c",
+    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.js?v=d496e5958ef8",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js": {
-    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js?v=57c72af59f7a",
+    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js?v=d7ea77b27ae1",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
@@ -455,24 +467,24 @@
     ]
   },
   "/js/editor/layout.js": {
-    "url": "/js/editor/layout.js?v=f70ae06a85f2",
+    "url": "/js/editor/layout.js?v=a0e354765794",
     "refs": [],
     "generations": []
   },
   "/js/editor/layout.min.js": {
-    "url": "/js/editor/layout.min.js?v=3237bd3a524b",
+    "url": "/js/editor/layout.min.js?v=8e21d2a320c2",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js": {
-    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js?v=0b0e1057b885",
+    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js?v=bc52899ac4eb",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js": {
-    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js?v=34c284a19208",
+    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js?v=4c691a73ec00",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -480,34 +492,34 @@
     "generations": []
   },
   "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js": {
-    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js?v=93aa3204924a",
+    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js?v=f2b01d174394",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js": {
-    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js?v=28b6b9ea21e9",
+    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js?v=4e5e30dbe905",
     "refs": [],
     "generations": []
   },
   "/js/editor/pattern.js": {
-    "url": "/js/editor/pattern.js?v=799a2fe217ea",
+    "url": "/js/editor/pattern.js?v=40a630a32259",
     "refs": [],
     "generations": []
   },
   "/js/editor/pattern.min.js": {
-    "url": "/js/editor/pattern.min.js?v=617f8dde2e0d",
+    "url": "/js/editor/pattern.min.js?v=460767f4619c",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js": {
-    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js?v=087bb77d6b18",
+    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js?v=1fdbe6ec3550",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js": {
-    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js?v=5fc23761c466",
+    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js?v=e094fc970b61",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -515,34 +527,34 @@
     "generations": []
   },
   "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js": {
-    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js?v=a65029f4af3c",
+    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js?v=42d88b2c0da6",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/68a0587ca442d67d5714724de10ef366.js": {
-    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.js?v=77a35f9657dc",
+    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.js?v=be3b1580fb03",
     "refs": [],
     "generations": []
   },
   "/js/editor/share.js": {
-    "url": "/js/editor/share.js?v=6171333c0ada",
+    "url": "/js/editor/share.js?v=f66219f9d88f",
     "refs": [],
     "generations": []
   },
   "/js/editor/share.min.js": {
-    "url": "/js/editor/share.min.js?v=8b0d806f5f41",
+    "url": "/js/editor/share.min.js?v=a53633e582cc",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js": {
-    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js?v=2746c73731ac",
+    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js?v=0ee719efc70f",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js": {
-    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js?v=cc4dcbc76fa6",
+    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js?v=b6b0fa2f39ae",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -550,12 +562,12 @@
     "generations": []
   },
   "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js": {
-    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js?v=c871f3993edf",
+    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js?v=6c4c186b19b7",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js": {
-    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js?v=471c759e0739",
+    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js?v=f269a12661e9",
     "refs": [],
     "generations": []
   },
@@ -566,6 +578,53 @@
   },
   "/assets/bundle/auth.min.html": {
     "url": "/assets/bundle/auth.min.html?v=78f0a113694e",
+    "refs": [],
+    "generations": []
+  },
+  "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.min.js": {
+    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.min.js?v=dd0096de3b79",
+    "refs": [
+      "frontend/web/src/pug/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
+    ],
+    "generations": []
+  },
+  "/js/editor/frames.js": {
+    "url": "/js/editor/frames.js?v=ee0ad9601a2e",
+    "refs": [],
+    "generations": []
+  },
+  "/js/editor/frames.min.js": {
+    "url": "/js/editor/frames.min.js?v=81624b699376",
+    "refs": [],
+    "generations": []
+  },
+  "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.js": {
+    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.js?v=574240cdd1a7",
+    "refs": [],
+    "generations": []
+  },
+  "/js/user.js": {
+    "url": "/js/user.js?v=71348f8720bd",
+    "refs": [
+      "frontend/web/src/pug/fancy/index.pug",
+      "frontend/web/src/pug/tos/index.pug",
+      "frontend/web/src/pug/privacy/index.pug",
+      "frontend/web/src/pug/index.pug",
+      "frontend/web/src/pug/articles/awesome-text-makers/index.pug",
+      "frontend/web/src/pug/err/404.pug",
+      "frontend/web/src/pug/templates/index.pug",
+      "frontend/web/src/pug/templates/youtube-thumbnail/index.pug",
+      "frontend/web/src/pug/templates/instagram-post/index.pug",
+      "frontend/web/src/pug/templates/story/index.pug",
+      "frontend/web/src/pug/templates/x-header/index.pug",
+      "frontend/web/src/pug/templates/twitch-banner/index.pug",
+      "frontend/web/src/pug/templates/sticker/index.pug"
+    ],
+    "generations": []
+  },
+  "/js/user.min.js": {
+    "url": "/js/user.min.js?v=89ee6a091ec5",
     "refs": [],
     "generations": []
   }

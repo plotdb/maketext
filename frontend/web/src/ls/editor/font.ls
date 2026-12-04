@@ -59,7 +59,10 @@ get-chooser = ->
   chooser.xfc.on \choose, (font) ->
     hide!
     if font => mt-font.set-override font
-  chooser.rendered = chooser.xfc.init!then -> chooser.xfc.render!
+  # 數學符號字型 ( jsMath cm* ) 沒有一般字母, 預覽是空白的, 不列出
+  chooser.rendered = chooser.xfc.init!then ->
+    chooser.xfc.meta.family = chooser.xfc.meta.family.filter -> !/^jsMath /.test(it.n)
+    chooser.xfc.render!
   chooser.rendered.catch (e) -> console.warn "[maketext] font chooser:", e
   chooser
 

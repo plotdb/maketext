@@ -108,4 +108,7 @@ html(lang="en")
       "/js/effects/index.js"
     ], {pack: true})
     include /modules/mt/cookie.pug
+    //- 主選單的登入 ( 與 servebase core 的載入 )
+    if nav
+      +script("/js/user.js")
     block script

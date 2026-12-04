@@ -264,6 +264,8 @@ open-effect = (type, e) ->
     if (n = document.querySelector '#editor input[name=background]') =>
       n.value = 'transparent'
       n.parentNode.querySelector(\.inner).style.background = ''
+  # 多張圖 ( frames.ls ) 回到一張
+  window.mt-frames?reset!
 
 
 

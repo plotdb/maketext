@@ -86,6 +86,10 @@ build-sprite = (indexes) ->>
           canvas.height = h * indexes.length
           ctx = canvas.getContext '2d'
           indexes.forEach (i, j) -> ctx.drawImage img, (i % cols) * w, Math.floor(i / cols) * h, w, h, 0, j * h, w, h
+          # sprite 的空白處 alpha 是 1 ( 不是 0 ), 以 mask 顯示時會看到淡淡的方框, 清成全透明
+          px = ctx.getImageData 0, 0, canvas.width, canvas.height
+          for k from 3 til px.data.length by 4 => if px.data[k] < 8 => px.data[k] = 0
+          ctx.putImageData px, 0, 0
           res canvas.toDataURL('image/webp', 0.9)
         img.src = src
     ), "data:image/webp;base64,#{buf.toString \base64}", indexes, CELL-W, CELL-H, COLS

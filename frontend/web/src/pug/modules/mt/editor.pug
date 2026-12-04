@@ -121,16 +121,34 @@ include @/ldpalettepicker/ldpp.pug
     include /modules/mt/sizes.pug
     .inline-block.text-left.mr-3.mt-export-opt.mt-export-size
       label Size
-      select#export-size.form-control
-        option(value="") Fit to text
-        each s in mtSizes
-          option(value=s.key,data-w=s.w,data-h=s.h) #{s.name} ( #{s.w}×#{s.h} )
+      //- dropup ( 同下載按鈕 ), 選項的 data-value 是尺寸的 key
+      #export-size.dropup
+        .btn.btn-outline-dark.dropdown-toggle.text-truncate(data-toggle="dropdown") Fit to text
+        .dropdown-menu
+          a.dropdown-item(href="#",data-value="",data-name="Fit to text") Fit to text
+          .dropdown-divider
+          each s in mtSizes
+            a.dropdown-item(href="#",data-value=s.key,data-name=s.name,data-w=s.w,data-h=s.h) #{s.name} #[small.text-muted #{s.w}×#{s.h}]
     .inline-block.text-left.mr-2.mt-export-opt.mt-export-scale
       label Scale
       select#export-scale.form-control
         option(value="1") 1x
         option(value="2") 2x
         option(value="3") 3x
+    //- 多張圖 ( 預覽右邊的 +, src/ls/editor/frames.ls ): 兩張以上時出現. 每張的時間與下載全部
+    .inline-block.text-left.mr-3#editor-frames-export(style="display:none")
+      label All #[span.mt-frames-count] Frames
+      .d-flex
+        select#frames-interval.form-control.mr-2(title="time per frame",style="width:80px")
+          each t in [0.2, 0.3, 0.5, 0.8, 1, 1.5, 2, 3, 5]
+            option(value=t * 1000,selected=(t == 1))= t + "s"
+        .btn-group.dropup
+          .btn.btn-outline-dark(onclick="convert.frames('gif')",title="animated GIF, loops forever") GIF
+          .btn.btn-outline-dark(onclick="convert.frames('mp4')",title="MP4 video") MP4
+          .btn.btn-outline-dark.dropdown-toggle.dropdown-toggle-split(data-toggle="dropdown",style="flex-grow:0")
+          .dropdown-menu.dropdown-menu-right
+            a.dropdown-item(href="#",onclick="convert.frames('zip');return false") PNG ( all frames in a zip )
+            a.dropdown-item(href="#",onclick="convert.frames('webm');return false") WEBM ( transparent video )
     .inline-block.text-left
       label Download As ...
       .block.mr-2(style="display:inline-block;width:300px")

@@ -161,8 +161,21 @@ body.editing
     vertical-align: top
   .mt-export-opt .form-control
     width: 90px
-  .mt-export-size .form-control
-    width: 150px
+  .mt-export-size .dropdown-toggle
+    width: 170px
+    text-align: left
+    // 箭頭靠右
+    position: relative
+    padding-right: 24px
+    &:after
+      position: absolute
+      right: 10px
+      top: 50%
+  // Size 與下載的 dropup 選單加一點陰影, 跟後面的預覽分開
+  .dropup .dropdown-menu
+    box-shadow: 0 2px 8px rgba(0,0,0,.18)
+  .mt-export-size .dropdown-item small
+    margin-left: 4px
   // 選了固定尺寸時倍率不作用 ( src/ls/editor/layout.ls )
   .mt-export-scale.disabled
     opacity: .4
@@ -346,3 +359,64 @@ body.editing #cooltext
   .mt-svg-code-copy .hover-tip
     left: 50%
     transform: translateX(-50%)
+
+// 多張圖 ( src/ls/editor/frames.ls ): 預覽上的左右箭頭 ( 最後一張右邊是 + ) 與下方的頁碼.
+// 位置由 js 對齊匯出範圍的虛線框 ( place )
+#cooltext .mt-frames
+  display: none
+body.editing #cooltext .mt-frames
+  display: block
+.mt-frames
+  cursor: default
+  .mt-frames-btn
+    position: absolute
+    width: 40px
+    height: 40px
+    margin-top: -20px
+    border-radius: 50%
+    background: rgba(255,255,255,.9)
+    color: #333
+    box-shadow: 0 1px 4px rgba(0,0,0,.3)
+    font-size: 28px
+    line-height: 36px
+    text-align: center
+    cursor: pointer
+    user-select: none
+    transition: transform .15s
+    &:hover
+      transform: scale(1.1)
+    &.add
+      font-size: 26px
+      line-height: 38px
+      background: #2f9bff
+      color: #fff
+  .mt-frames-bar
+    display: none
+    position: absolute
+    transform: translateX(-50%)
+    white-space: nowrap
+    background: rgba(255,255,255,.9)
+    box-shadow: 0 1px 4px rgba(0,0,0,.25)
+    border-radius: 14px
+    padding: 2px 6px
+    font-size: 12px
+    line-height: 22px
+    user-select: none
+  &.multi .mt-frames-bar
+    display: block
+  .mt-frames-dot, .mt-frames-del
+    display: inline-block
+    min-width: 22px
+    text-align: center
+    border-radius: 11px
+    cursor: pointer
+    color: #666
+    &:hover
+      background: rgba(0,0,0,.08)
+  .mt-frames-dot.active
+    background: #2f9bff
+    color: #fff
+  .mt-frames-del
+    margin-left: 4px
+    font-size: 15px
+    color: #c33

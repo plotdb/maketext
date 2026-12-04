@@ -123,7 +123,8 @@ window.convert = do
     video.classList.toggle \d-none, !option.video
     if option.video => video.src = url else
       video.removeAttribute \src
-      img.setAttribute \src, url
+      # 沒有預覽的檔案 ( 例: 多張圖的 zip ) 以第一張當預覽
+      img.setAttribute \src, (option.preview or url)
     filename = "#{option.name or 'output'}.#{option.postfix or 'png'}"
     document.querySelector('#download .mt-download-save')
       ..setAttribute \href, url
@@ -279,6 +280,120 @@ window.convert = do
         console.warn "[maketext] #format:", e
         progress "failed to render the animated #{format.toUpperCase!}: #{e.message or e}"
 
+  # 多張圖 ( frames.ls ): 逐張切換到編輯中再 render. zip: 各張的 png; gif / mp4 / webm: 每張 interval 毫秒, 循環播放.
+  # 動態格式的尺寸以最大的一張為準 ( 依文字大小時各張不同 ), 各張置中, 四周補上該張的背景色. 圖樣填色取第一格
+  frames: (format) ->
+    fmt = if format == \zip => {type: 'application/zip', ext: \zip} else ANIMATED[format]
+    if !fmt => return
+    list = mt-frames.all!
+    back = mt-frames.idx
+    delay = +mt-frame.opt.interval or 1000
+    mt-track \download, {format, effect: editor.effects.type, frames: list.length}
+    hint = document.querySelector '#download small'
+    hint-text = hint.textContent
+    progress = (t) -> hint.textContent = t
+    $(\#download).modal \show
+    document.querySelector('#download img').removeAttribute \src
+    shots = []
+    step = (i) ~>
+      if i >= list.length => return
+      progress "rendering frame #{i + 1} / #{list.length} ..."
+      mt-frames.show i
+        .then ~> @prepare!
+        .then ({svg, text, width, height}) ->
+          bk = background-of!
+          smiltool.svg-to-dataurl svg.outerHTML
+            .then (url) -> load-image url
+            .then (img) ->
+              svg.remove!
+              canvas = document.createElement \canvas
+              canvas <<< {width, height}
+              canvas.getContext(\2d).drawImage img, 0, 0, width, height
+              shots.push {canvas, text, width, height, bk}
+        .then -> step i + 1
+    name = ''
+    Promise.resolve!
+      .then -> step 0
+      # 回到原本編輯的那一張 ( 失敗時也是 )
+      .then (-> mt-frames.show back), (e) -> mt-frames.show(back).then -> Promise.reject e
+      .then ->
+        name := safe-name shots.0.text
+        if format == \zip =>
+          return Promise.all(shots.map (s, i) ->
+            new Promise (res) -> s.canvas.toBlob res, 'image/png'
+              .then (b) -> b.arrayBuffer!
+              .then (buf) -> {name: "#name-#{i + 1}.png", data: new Uint8Array(buf), blob: new Blob([buf], {type: 'image/png'})}
+          ).then (files) ->
+            {blob: zip-blob(files), preview: URL.createObjectURL(files.0.blob), width: shots.0.width, height: shots.0.height}
+        [w, h] = [Math.max(...shots.map (.width)), Math.max(...shots.map (.height))]
+        # h.264 / vp9 的尺寸要是偶數
+        if fmt.video => [w, h] = [w, h].map -> Math.ceil(it / 2) * 2
+        seq = shots
+        # 影片不會自己循環播放, 重複到至少 3 秒
+        if fmt.video => seq = [0 til Math.max(1, Math.ceil(3000 / (delay * shots.length)))].reduce ((a) -> a ++ shots), []
+        canvas = document.createElement \canvas
+        canvas <<< {width: w, height: h}
+        ctx = canvas.getContext \2d
+        fmt.sink(w, h).then (sink) ->
+          add = (i) ->
+            if i >= seq.length => return
+            s = seq[i]
+            ctx.clearRect 0, 0, w, h
+            if s.bk or fmt.opaque =>
+              ctx.fillStyle = s.bk or '#fff'
+              ctx.fillRect 0, 0, w, h
+            ctx.drawImage s.canvas, Math.round((w - s.width) / 2), Math.round((h - s.height) / 2)
+            Promise.resolve(sink.add canvas, delay).then -> add i + 1
+          add(0)
+            .then ->
+              progress "encoding ..."
+              sink.finish!
+            .then (blob) ->
+              if !blob => return Promise.reject new Error "#format is not supported by this browser"
+              {blob, width: w, height: h}
+      .then (ret) ->
+        if fmt.video or format == \zip => return ret
+        blob-to-dataurl(ret.blob).then (dataurl) -> ret <<< {dataurl}
+      .then (ret) ~>
+        progress hint-text
+        @download {name, postfix: fmt.ext, type: fmt.type, video: fmt.video} <<< ret{blob, dataurl, preview, width, height}
+      .catch (e) ->
+        console.warn "[maketext] frames #format:", e
+        progress "failed to render the frames: #{e.message or e}"
+
+# 檔名去掉路徑不允許的字元 ( 文字可能有 / 或換行 )
+safe-name = (s) -> "#s".replace(/[\\\/:*?"<>|\r\n]+/g, ' ').trim!substring(0, 40).trim! or \output
+
+# 多張圖 ( frames.ls ) 的 png 打包: 不壓縮 ( png 本身已壓縮 ) 的 zip. 格式見 APPNOTE.TXT
+crc-table = null
+crc32 = (d) ->
+  if !crc-table =>
+    crc-table := [0 til 256].map (n) ->
+      c = n
+      for k from 0 til 8 => c = if c .&. 1 => 0xEDB88320 .^. (c .>>>. 1) else c .>>>. 1
+      c
+  c = -1
+  for i from 0 til d.length => c = crc-table[(c .^. d[i]) .&. 255] .^. (c .>>>. 8)
+  (c .^. -1) .>>>. 0
+zip-blob = (files) ->
+  u16 = (v) -> [v .&. 255, (v .>>>. 8) .&. 255]
+  u32 = (v) -> [v .&. 255, (v .>>>. 8) .&. 255, (v .>>>. 16) .&. 255, (v .>>>. 24) .&. 255]
+  [parts, central, offset, cd-size] = [[], [], 0, 0]
+  for f in files
+    name = new TextEncoder!encode f.name
+    [crc, size] = [crc32(f.data), f.data.length]
+    # version 2.0, flag 0x0800 ( 檔名是 utf-8 ), 不壓縮, 時間 0 / 日期 1980-01-01
+    common = u16(0x0800) ++ u16(0) ++ u16(0) ++ u16(0x21) ++ u32(crc) ++ u32(size) ++ u32(size) ++ u16(name.length) ++ u16(0)
+    head = new Uint8Array([0x50, 0x4b, 0x03, 0x04] ++ u16(20) ++ common)
+    cd = new Uint8Array([0x50, 0x4b, 0x01, 0x02] ++ u16(20) ++ u16(20) ++ common ++ u16(0) ++ u16(0) ++ u16(0) ++ u32(0) ++ u32(offset))
+    parts.push head, name, f.data
+    central.push cd, name
+    offset += head.length + name.length + size
+    cd-size += cd.length + name.length
+  n = files.length
+  end = new Uint8Array([0x50, 0x4b, 0x05, 0x06] ++ u16(0) ++ u16(0) ++ u16(n) ++ u16(n) ++ u32(cd-size) ++ u32(offset) ++ u16(0))
+  new Blob parts ++ central ++ [end], {type: 'application/zip'}
+
 to-file = (f) -> new File [f.blob], f.name, {type: f.type}
 can-copy = (type) -> !!(navigator.clipboard and navigator.clipboard.write and window.ClipboardItem) and type == 'image/png'
 can-share = (f) ->
@@ -292,9 +407,11 @@ RASTER =
   gif: {type: 'image/gif', ext: \gif, opaque: true}
 
 # 匯出時的底色: editor 設定的背景, 沒有 ( 透明 ) 時用白色
-background-color = ->
+background-color = -> background-of! or '#fff'
+# editor 設定的背景, 透明時為 null
+background-of = ->
   c = getComputedStyle(document.querySelector '#cooltext svg').backgroundColor
-  if !c or c == \transparent or /rgba\(.*,\s*0\)$/.exec(c) => '#fff' else c
+  if !c or c == \transparent or /rgba\(.*,\s*0\)$/.exec(c) => null else c
 
 blob-to-dataurl = (blob) -> new Promise (res, rej) ->
   fr = new FileReader!

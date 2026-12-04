@@ -336,7 +336,30 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pa
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
+pug_mixins["script"]([
+    {name: "i18next", path: "dist/umd/i18next.min.js"},
+    {name: "i18next-browser-languagedetector", path: "/dist/umd/i18nextBrowserLanguageDetector.min.js"},
+    {name: "zmgr"},
+    {name: "@plotdb/httputil"},
+    {name: "@plotdb/semver"},
+    {name: "@plotdb/rescope"},
+    {name: "@plotdb/csscope"},
+    {name: "@plotdb/block"},
+    {name: "ldform"},
+    {name: "curegex", path: "curegex.min.js"},
+    {name: "lderror"},
+    {name: "ldnotify"},
+    {name: "ldcvmgr"},
+    {name: "@loadingio/ldc"},
+    {name: "@servebase/auth"},
+    {name: "@servebase/consent"},
+    {name: "@servebase/captcha"},
+    {name: "@servebase/erratum"},
+    {name: "@servebase/core"},
+    "/js/site.min.js"
+  ], {pack: true});
+pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
 pug_html = pug_html + "\u003Cdiv class=\"w-1024 rwd mx-auto my-4 typeset\"\u003E\u003Cdiv class=\"text-center my-5\"\u003E\u003Ch5 class=\"font-weight-bold mb-0\"\u003E使用者條款\u003C\u002Fh5\u003E\u003Ch1\u003ETerm of Use\u003C\u002Fh1\u003E\u003Cdiv class=\"small text-muted\"\u003Elast update: 2026\u002F11\u002F12\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-md\"\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-modification\"\u003EModification\u003C\u002Fh2\u003E\u003Cp\u003EWe may modify these terms to reflect changes to laws or this service. When we make a modiciation, we will publish here and a notification of update will be available when you access this website after the update.\u003C\u002Fp\u003E\u003Cp\u003EChanges will become effective no sooner than 14 days after published, unless those changes addressing new functions of thie service, or changes for legal reasons.\u003C\u002Fp\u003E\u003Cp\u003EAdditional terms ( if available ) will control for the conflict, if there is a conflict between these terms and the additional terms.\u003C\u002Fp\u003E\u003Cp\u003EIf it turns out that a particular term is not enforceable, this will not affect any other terms.\u003C\u002Fp\u003E\u003Cp\u003EIf you do not comply with these terms, and we don't take action right away, this doesn't mean that we are giving up any rights that we may have (such as taking action in the future).\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-warranty\"\u003EWarranty &amp; Disclaimer\u003C\u002Fh2\u003E\u003Cp\u003EOTHER THAN AS EXPRESSLY SET OUT IN THESE TERMS OR ADDITIONAL TERMS, NEITHER MAKETEXT.IO NOR ITS SUPPLIERS OR DISTRIBUTORS MAKE ANY SPECIFIC PROMISES ABOUT THE SERVICES. FOR EXAMPLE, WE DON'T MAKE ANY COMMITMENTS ABOUT THE CONTENT WITHIN THE SERVICES, THE SPECIFIC FUNCTIONS OF THE SERVICES, OR THEIR RELIABILITY, AVAILABILITY, OR ABILITY TO MEET YOUR NEEDS. WE PROVIDE THE SERVICES \"AS IS\".\u003C\u002Fp\u003E\u003Cp\u003ESOME JURISDICTIONS PROVIDE FOR CERTAIN WARRANTIES, LIKE THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, WE EXCLUDE ALL WARRANTIES.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-liability\"\u003ELiability\u003C\u002Fh2\u003E\u003Cp\u003EWHEN PERMITTED BY LAW, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE RESPONSIBLE FOR LOST PROFITS, REVENUES, OR DATA, FINANCIAL LOSSES OR INDIRECT, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES.\u003C\u002Fp\u003E\u003Cp\u003ETO THE EXTENT PERMITTED BY LAW, THE TOTAL LIABILITY OF MAKETEXT.IO, AND ITS SUPPLIERS AND DISTRIBUTORS, FOR ANY CLAIMS UNDER THESE TERMS, INCLUDING FOR ANY IMPLIED WARRANTIES, IS LIMITED TO THE AMOUNT YOU PAID US TO USE THE SERVICES (OR, IF WE CHOOSE, TO SUPPLYING YOU THE SERVICES AGAIN).\u003C\u002Fp\u003E\u003Cp\u003EIN ALL CASES, MAKETEXT.IO AND ITS SUPPLIERS AND DISTRIBUTORS, WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE THAT IS NOT REASONABLY FORESEEABLE.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sect\"\u003E\u003Ch2 id=\"tos-law\"\u003EApplicable Law\u003C\u002Fh2\u003E\u003Cp\u003EThese terms shall be governed by and construed in accordance with the laws of R.O.C (Taiwan) and subject to the exclusive jurisdiction of the courts located in Taipei, Republic of China.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"my-5\"\u003E\u003Chr\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"text-center text-muted\"\u003EEnd of Term of Use \u002F 使用者條款結束\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](3);
@@ -372,7 +395,11 @@ pug_mixins["script"]([
       {name: "@xlfont/choose"},
       "/js/effects/index.js"
     ], {pack: true});
-pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E";
+if (nav) {
+pug_mixins["script"]("/js/user.js");
+}
+pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
     }.call(this, "Array" in locals_for_with ?
         locals_for_with.Array :
         typeof Array !== 'undefined' ? Array : undefined, "JSON" in locals_for_with ?

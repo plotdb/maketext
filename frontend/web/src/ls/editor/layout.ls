@@ -18,10 +18,10 @@ load-opt = ->
 
 window.mt-frame = frame = do
   offset: {x: 0, y: 0}
-  opt: {padding: 20, scale: 1, size: ''} <<< load-opt!
+  opt: {padding: 20, scale: 1, size: '', interval: 1000} <<< load-opt!
   # 目前選的固定尺寸 {key, w, h}, 沒有 ( 依文字大小 ) 時為 null. 尺寸由 Size 選單的 option 讀出
   size: ->
-    if !(@opt.size and o = document.querySelector "\#export-size option[value=\"#{@opt.size}\"]") => return null
+    if !(@opt.size and o = document.querySelector "\#export-size [data-value=\"#{@opt.size}\"]") => return null
     {key: @opt.size, w: +o.dataset.w, h: +o.dataset.h}
   svg: -> document.querySelector '#cooltext svg'
   # 打開效果時 ( index.ls 的 open-effect ) 呼叫: 把圖形包進 g.mt-offset, 位置歸零
@@ -66,6 +66,8 @@ window.mt-frame = frame = do
       if !(b = @box svg) => return crop.setAttribute \width, 0
       for k,v of b => crop.setAttribute k, v
       @fit svg, b
+      # 多張圖的按鈕對齊虛線框 ( frames.ls )
+      window.mt-frames?place!
     ), 60
   # 預覽的高度: 匯出範圍 ( padding 大 / 多行文字 / 固定尺寸 ) 超出效果原本的畫面時, 延伸 viewBox 與 #cooltext 的高度,
   # 縮放比例不變 ( 預設高度 170px 對應 viewBox 的 150 單位 ). 左右也超出 ( 例: 長文字 ) 時整個縮小.
@@ -91,6 +93,8 @@ drag = null
 if (cooltext = document.querySelector \#cooltext) =>
   cooltext.addEventListener \pointerdown, (e) ->
     if !(document.body.classList.contains(\editing) and (svg = frame.svg!) and ctm = svg.getScreenCTM!) => return
+    # 多張圖的按鈕 ( frames.ls ) 不拖曳: pointer capture 會讓 click 落在 #cooltext 上
+    if e.target.closest \.mt-frames => return
     drag := {x: e.clientX, y: e.clientY, o: {} <<< frame.offset, s: ctm.a}
     cooltext.setPointerCapture e.pointerId
     cooltext.classList.add \dragging
@@ -120,16 +124,22 @@ if (n = document.querySelector \#export-scale) =>
   n.value = "#{frame.opt.scale}"
   n.addEventListener \change, -> frame.set-opt \scale, +n.value or 1
 if (n = document.querySelector \#export-size) =>
+  item = (v) -> n.querySelector "[data-value=\"#v\"]"
   # 網址指定的尺寸 ( ?sz=<key> ) 優先
-  if (m = /[?&]sz=([^&]+)/.exec location.search) and n.querySelector("option[value=\"#{decodeURIComponent m.1}\"]") =>
+  if (m = /[?&]sz=([^&]+)/.exec location.search) and item(decodeURIComponent m.1) =>
     frame.opt.size = decodeURIComponent m.1
-  if !n.querySelector("option[value=\"#{frame.opt.size}\"]") => frame.opt.size = ''
+  if !item(frame.opt.size) => frame.opt.size = ''
+  # 按鈕顯示目前的尺寸, 選單標出選中的項目
   size-changed = ->
-    n.value = frame.opt.size
+    cur = item(frame.opt.size) or item("")
+    n.querySelector(\.dropdown-toggle).textContent = cur.dataset.name
+    Array.from(n.querySelectorAll \.dropdown-item).map -> it.classList.toggle \active, it == cur
     if (s = document.querySelector \.mt-export-scale) => s.classList.toggle \disabled, !!frame.opt.size
   size-changed!
-  n.addEventListener \change, ->
-    frame.set-opt \size, n.value
+  n.addEventListener \click, (e) ->
+    if !(d = e.target.closest \.dropdown-item) => return
+    e.preventDefault!
+    frame.set-opt \size, d.dataset.value
     size-changed!
-    mt-track \export_size, {size: n.value or \fit, effect: editor.effects.type}
+    mt-track \export_size, {size: d.dataset.value or \fit, effect: editor.effects.type}
   frame.on-size = size-changed

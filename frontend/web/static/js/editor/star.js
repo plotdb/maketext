@@ -33,40 +33,10 @@ star = window.mtStar = {
     });
   },
   core: function(){
-    var that;
-    if (that = this._core) {
-      return that;
-    }
-    return this._core = new Promise(function(res, rej){
-      var s;
-      s = document.createElement('script');
-      s.src = tpl.content.querySelector('script').getAttribute('src');
-      s.onload = res;
-      s.onerror = rej;
-      return document.body.appendChild(s);
-    }).then(function(){
-      var this$ = this;
-      return new Promise(function(res, rej){
-        ldc.register(['core'], function(arg$){
-          var core;
-          core = arg$.core;
-          return core.init().then(function(){
-            return res(core);
-          });
-        });
-        return ldc.init();
-      })['catch'](function(e){
-        this$._core = null;
-        return Promise.reject(e);
-      });
-    });
+    return mtCore.load();
   },
   preload: function(){
-    return this.core().then(function(core){
-      return core.auth.preload();
-    })['catch'](function(e){
-      return console.warn("[maketext] authpanel preload:", e);
-    });
+    return mtCore.preload();
   },
   toggle: function(name){
     var this$ = this;
@@ -144,10 +114,22 @@ if (tpl) {
     }
   });
   idle(function(){
-    return star.fetch()['catch'](function(e){
+    return star.fetch().then(function(){
+      var ref$;
+      if (!/[?&]starred=1/.test(location.search)) {
+        return;
+      }
+      star.show('starred');
+      return (ref$ = document.querySelector('.mt-star-filter-wrap')) != null ? ref$.scrollIntoView() : void 8;
+    })['catch'](function(e){
       return console.warn("[maketext] star:", e);
     });
   }, 1000);
+  document.addEventListener('mt-user', function(){
+    return star.fetch()['catch'](function(e){
+      return console.warn("[maketext] star:", e);
+    });
+  });
   idle(function(){
     return star.preload();
   }, 4000);

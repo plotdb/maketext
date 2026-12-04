@@ -487,9 +487,10 @@ $(document).ready(function(){
       editor.update('background', '');
       if (n = document.querySelector('#editor input[name=background]')) {
         n.value = 'transparent';
-        return n.parentNode.querySelector('.inner').style.background = '';
+        n.parentNode.querySelector('.inner').style.background = '';
       }
     }
+    return (ref$ = window.mtFrames) != null ? ref$.reset() : void 8;
   };
   gallery.curCols = gallery.cols();
   clusterize = new Clusterize({
@@ -867,6 +868,9 @@ getChooser = function(){
     }
   });
   chooser.rendered = chooser.xfc.init().then(function(){
+    chooser.xfc.meta.family = chooser.xfc.meta.family.filter(function(it){
+      return !/^jsMath /.test(it.n);
+    });
     return chooser.xfc.render();
   });
   chooser.rendered['catch'](function(e){
@@ -918,11 +922,12 @@ window.mtFrame = frame = {
   opt: import$({
     padding: 20,
     scale: 1,
-    size: ''
+    size: '',
+    interval: 1000
   }, loadOpt()),
   size: function(){
     var o;
-    if (!(this.opt.size && (o = document.querySelector("#export-size option[value=\"" + this.opt.size + "\"]")))) {
+    if (!(this.opt.size && (o = document.querySelector("#export-size [data-value=\"" + this.opt.size + "\"]")))) {
       return null;
     }
     return {
@@ -1027,7 +1032,7 @@ window.mtFrame = frame = {
     var this$ = this;
     clearTimeout(this._timer);
     return this._timer = setTimeout(function(){
-      var svg, crop, b, k, v;
+      var svg, crop, b, k, v, ref$;
       if (!((svg = this$.svg()) && (crop = svg.querySelector('.mt-crop')))) {
         return;
       }
@@ -1038,7 +1043,8 @@ window.mtFrame = frame = {
         v = b[k];
         crop.setAttribute(k, v);
       }
-      return this$.fit(svg, b);
+      this$.fit(svg, b);
+      return (ref$ = window.mtFrames) != null ? ref$.place() : void 8;
     }, 60);
   },
   fit: function(svg, b){
@@ -1077,11 +1083,14 @@ window.mtFrame = frame = {
 };
 drag = null;
 document.addEventListener('DOMContentLoaded', function(){
-  var cooltext, end, n, x$, m, sizeChanged;
+  var cooltext, end, n, x$, item, m, sizeChanged;
   if (cooltext = document.querySelector('#cooltext')) {
     cooltext.addEventListener('pointerdown', function(e){
       var svg, ctm;
       if (!(document.body.classList.contains('editing') && (svg = frame.svg()) && (ctm = svg.getScreenCTM()))) {
+        return;
+      }
+      if (e.target.closest('.mt-frames')) {
         return;
       }
       drag = {
@@ -1141,25 +1150,37 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
   if (n = document.querySelector('#export-size')) {
-    if ((m = /[?&]sz=([^&]+)/.exec(location.search)) && n.querySelector("option[value=\"" + decodeURIComponent(m[1]) + "\"]")) {
+    item = function(v){
+      return n.querySelector("[data-value=\"" + v + "\"]");
+    };
+    if ((m = /[?&]sz=([^&]+)/.exec(location.search)) && item(decodeURIComponent(m[1]))) {
       frame.opt.size = decodeURIComponent(m[1]);
     }
-    if (!n.querySelector("option[value=\"" + frame.opt.size + "\"]")) {
+    if (!item(frame.opt.size)) {
       frame.opt.size = '';
     }
     sizeChanged = function(){
-      var s;
-      n.value = frame.opt.size;
+      var cur, s;
+      cur = item(frame.opt.size) || item("");
+      n.querySelector('.dropdown-toggle').textContent = cur.dataset.name;
+      Array.from(n.querySelectorAll('.dropdown-item')).map(function(it){
+        return it.classList.toggle('active', it === cur);
+      });
       if (s = document.querySelector('.mt-export-scale')) {
         return s.classList.toggle('disabled', !!frame.opt.size);
       }
     };
     sizeChanged();
-    n.addEventListener('change', function(){
-      frame.setOpt('size', n.value);
+    n.addEventListener('click', function(e){
+      var d;
+      if (!(d = e.target.closest('.dropdown-item'))) {
+        return;
+      }
+      e.preventDefault();
+      frame.setOpt('size', d.dataset.value);
       sizeChanged();
       return mtTrack('export_size', {
-        size: n.value || 'fit',
+        size: d.dataset.value || 'fit',
         effect: editor.effects.type
       });
     });
@@ -1253,12 +1274,12 @@ window.mtPattern = pattern = {
     }
     return results$;
   },
-  set: function(cur){
+  set: function(cur, silent){
     var this$ = this;
     this.cur = cur;
     this.apply();
     this.animate();
-    if (cur) {
+    if (cur && !silent) {
       mtTrack('pattern', {
         pattern: cur.name,
         effect: editor.effects.type
@@ -1446,7 +1467,7 @@ document.addEventListener('DOMContentLoaded', function(){
     return this.value = '';
   });
 });
-var loadFont, toFile, canCopy, canShare, RASTER, backgroundColor, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
+var loadFont, safeName, crcTable, crc32, zipBlob, toFile, canCopy, canShare, RASTER, backgroundColor, backgroundOf, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
 loadFont = function(){
   return mtFont.of(editor.effects.type).then(function(f){
     return f.getotf();
@@ -1606,7 +1627,7 @@ window.convert = {
       video.src = url;
     } else {
       video.removeAttribute('src');
-      img.setAttribute('src', url);
+      img.setAttribute('src', option.preview || url);
     }
     filename = (option.name || 'output') + "." + (option.postfix || 'png');
     x$ = document.querySelector('#download .mt-download-save');
@@ -1906,7 +1927,236 @@ window.convert = {
       console.warn("[maketext] " + format + ":", e);
       return progress("failed to render the animated " + format.toUpperCase() + ": " + (e.message || e));
     });
+  },
+  frames: function(format){
+    var fmt, list, back, delay, hint, hintText, progress, shots, step, name, this$ = this;
+    fmt = format === 'zip'
+      ? {
+        type: 'application/zip',
+        ext: 'zip'
+      }
+      : ANIMATED[format];
+    if (!fmt) {
+      return;
+    }
+    list = mtFrames.all();
+    back = mtFrames.idx;
+    delay = +mtFrame.opt.interval || 1000;
+    mtTrack('download', {
+      format: format,
+      effect: editor.effects.type,
+      frames: list.length
+    });
+    hint = document.querySelector('#download small');
+    hintText = hint.textContent;
+    progress = function(t){
+      return hint.textContent = t;
+    };
+    $('#download').modal('show');
+    document.querySelector('#download img').removeAttribute('src');
+    shots = [];
+    step = function(i){
+      if (i >= list.length) {
+        return;
+      }
+      progress("rendering frame " + (i + 1) + " / " + list.length + " ...");
+      return mtFrames.show(i).then(function(){
+        return this$.prepare();
+      }).then(function(arg$){
+        var svg, text, width, height, bk;
+        svg = arg$.svg, text = arg$.text, width = arg$.width, height = arg$.height;
+        bk = backgroundOf();
+        return smiltool.svgToDataurl(svg.outerHTML).then(function(url){
+          return loadImage(url);
+        }).then(function(img){
+          var canvas;
+          svg.remove();
+          canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          return shots.push({
+            canvas: canvas,
+            text: text,
+            width: width,
+            height: height,
+            bk: bk
+          });
+        });
+      }).then(function(){
+        return step(i + 1);
+      });
+    };
+    name = '';
+    return Promise.resolve().then(function(){
+      return step(0);
+    }).then(function(){
+      return mtFrames.show(back);
+    }, function(e){
+      return mtFrames.show(back).then(function(){
+        return Promise.reject(e);
+      });
+    }).then(function(){
+      var ref$, w, h, seq, canvas, ctx;
+      name = safeName(shots[0].text);
+      if (format === 'zip') {
+        return Promise.all(shots.map(function(s, i){
+          return new Promise(function(res){
+            return s.canvas.toBlob(res, 'image/png');
+          }).then(function(b){
+            return b.arrayBuffer();
+          }).then(function(buf){
+            return {
+              name: name + "-" + (i + 1) + ".png",
+              data: new Uint8Array(buf),
+              blob: new Blob([buf], {
+                type: 'image/png'
+              })
+            };
+          });
+        })).then(function(files){
+          return {
+            blob: zipBlob(files),
+            preview: URL.createObjectURL(files[0].blob),
+            width: shots[0].width,
+            height: shots[0].height
+          };
+        });
+      }
+      ref$ = [
+        Math.max.apply(Math, shots.map(function(it){
+          return it.width;
+        })), Math.max.apply(Math, shots.map(function(it){
+          return it.height;
+        }))
+      ], w = ref$[0], h = ref$[1];
+      if (fmt.video) {
+        ref$ = [w, h].map(function(it){
+          return Math.ceil(it / 2) * 2;
+        }), w = ref$[0], h = ref$[1];
+      }
+      seq = shots;
+      if (fmt.video) {
+        seq = (function(){
+          var i$, to$, results$ = [];
+          for (i$ = 0, to$ = Math.max(1, Math.ceil(3000 / (delay * shots.length))); i$ < to$; ++i$) {
+            results$.push(i$);
+          }
+          return results$;
+        }()).reduce(function(a){
+          return a.concat(shots);
+        }, []);
+      }
+      canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      ctx = canvas.getContext('2d');
+      return fmt.sink(w, h).then(function(sink){
+        var add;
+        add = function(i){
+          var s;
+          if (i >= seq.length) {
+            return;
+          }
+          s = seq[i];
+          ctx.clearRect(0, 0, w, h);
+          if (s.bk || fmt.opaque) {
+            ctx.fillStyle = s.bk || '#fff';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.drawImage(s.canvas, Math.round((w - s.width) / 2), Math.round((h - s.height) / 2));
+          return Promise.resolve(sink.add(canvas, delay)).then(function(){
+            return add(i + 1);
+          });
+        };
+        return add(0).then(function(){
+          progress("encoding ...");
+          return sink.finish();
+        }).then(function(blob){
+          if (!blob) {
+            return Promise.reject(new Error(format + " is not supported by this browser"));
+          }
+          return {
+            blob: blob,
+            width: w,
+            height: h
+          };
+        });
+      });
+    }).then(function(ret){
+      if (fmt.video || format === 'zip') {
+        return ret;
+      }
+      return blobToDataurl(ret.blob).then(function(dataurl){
+        return ret.dataurl = dataurl, ret;
+      });
+    }).then(function(ret){
+      var ref$;
+      progress(hintText);
+      return this$.download((ref$ = {
+        name: name,
+        postfix: fmt.ext,
+        type: fmt.type,
+        video: fmt.video
+      }, ref$.blob = ret.blob, ref$.dataurl = ret.dataurl, ref$.preview = ret.preview, ref$.width = ret.width, ref$.height = ret.height, ref$));
+    })['catch'](function(e){
+      console.warn("[maketext] frames " + format + ":", e);
+      return progress("failed to render the frames: " + (e.message || e));
+    });
   }
+};
+safeName = function(s){
+  return (s + "").replace(/[\\\/:*?"<>|\r\n]+/g, ' ').trim().substring(0, 40).trim() || 'output';
+};
+crcTable = null;
+crc32 = function(d){
+  var c, i$, to$, i;
+  if (!crcTable) {
+    crcTable = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255].map(function(n){
+      var c, i$, k;
+      c = n;
+      for (i$ = 0; i$ < 8; ++i$) {
+        k = i$;
+        c = c & 1
+          ? 0xEDB88320 ^ c >>> 1
+          : c >>> 1;
+      }
+      return c;
+    });
+  }
+  c = -1;
+  for (i$ = 0, to$ = d.length; i$ < to$; ++i$) {
+    i = i$;
+    c = crcTable[(c ^ d[i]) & 255] ^ c >>> 8;
+  }
+  return (c ^ -1) >>> 0;
+};
+zipBlob = function(files){
+  var u16, u32, ref$, parts, central, offset, cdSize, i$, len$, f, name, crc, size, common, head, cd, n, end;
+  u16 = function(v){
+    return [v & 255, v >>> 8 & 255];
+  };
+  u32 = function(v){
+    return [v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255];
+  };
+  ref$ = [[], [], 0, 0], parts = ref$[0], central = ref$[1], offset = ref$[2], cdSize = ref$[3];
+  for (i$ = 0, len$ = files.length; i$ < len$; ++i$) {
+    f = files[i$];
+    name = new TextEncoder().encode(f.name);
+    ref$ = [crc32(f.data), f.data.length], crc = ref$[0], size = ref$[1];
+    common = u16(0x0800).concat(u16(0), u16(0), u16(0x21), u32(crc), u32(size), u32(size), u16(name.length), u16(0));
+    head = new Uint8Array([0x50, 0x4b, 0x03, 0x04].concat(u16(20), common));
+    cd = new Uint8Array([0x50, 0x4b, 0x01, 0x02].concat(u16(20), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(offset)));
+    parts.push(head, name, f.data);
+    central.push(cd, name);
+    offset += head.length + name.length + size;
+    cdSize += cd.length + name.length;
+  }
+  n = files.length;
+  end = new Uint8Array([0x50, 0x4b, 0x05, 0x06].concat(u16(0), u16(0), u16(n), u16(n), u32(cdSize), u32(offset), u16(0)));
+  return new Blob(parts.concat(central, [end]), {
+    type: 'application/zip'
+  });
 };
 toFile = function(f){
   return new File([f.blob], f.name, {
@@ -1951,10 +2201,13 @@ RASTER = {
   }
 };
 backgroundColor = function(){
+  return backgroundOf() || '#fff';
+};
+backgroundOf = function(){
   var c;
   c = getComputedStyle(document.querySelector('#cooltext svg')).backgroundColor;
   if (!c || c === 'transparent' || /rgba\(.*,\s*0\)$/.exec(c)) {
-    return '#fff';
+    return null;
   } else {
     return c;
   }
@@ -2316,40 +2569,10 @@ star = window.mtStar = {
     });
   },
   core: function(){
-    var that;
-    if (that = this._core) {
-      return that;
-    }
-    return this._core = new Promise(function(res, rej){
-      var s;
-      s = document.createElement('script');
-      s.src = tpl.content.querySelector('script').getAttribute('src');
-      s.onload = res;
-      s.onerror = rej;
-      return document.body.appendChild(s);
-    }).then(function(){
-      var this$ = this;
-      return new Promise(function(res, rej){
-        ldc.register(['core'], function(arg$){
-          var core;
-          core = arg$.core;
-          return core.init().then(function(){
-            return res(core);
-          });
-        });
-        return ldc.init();
-      })['catch'](function(e){
-        this$._core = null;
-        return Promise.reject(e);
-      });
-    });
+    return mtCore.load();
   },
   preload: function(){
-    return this.core().then(function(core){
-      return core.auth.preload();
-    })['catch'](function(e){
-      return console.warn("[maketext] authpanel preload:", e);
-    });
+    return mtCore.preload();
   },
   toggle: function(name){
     var this$ = this;
@@ -2427,10 +2650,22 @@ if (tpl) {
     }
   });
   idle(function(){
-    return star.fetch()['catch'](function(e){
+    return star.fetch().then(function(){
+      var ref$;
+      if (!/[?&]starred=1/.test(location.search)) {
+        return;
+      }
+      star.show('starred');
+      return (ref$ = document.querySelector('.mt-star-filter-wrap')) != null ? ref$.scrollIntoView() : void 8;
+    })['catch'](function(e){
       return console.warn("[maketext] star:", e);
     });
   }, 1000);
+  document.addEventListener('mt-user', function(){
+    return star.fetch()['catch'](function(e){
+      return console.warn("[maketext] star:", e);
+    });
+  });
   idle(function(){
     return star.preload();
   }, 4000);

@@ -75,12 +75,12 @@ window.mtPattern = pattern = {
     }
     return results$;
   },
-  set: function(cur){
+  set: function(cur, silent){
     var this$ = this;
     this.cur = cur;
     this.apply();
     this.animate();
-    if (cur) {
+    if (cur && !silent) {
       mtTrack('pattern', {
         pattern: cur.name,
         effect: editor.effects.type

@@ -3,8 +3,7 @@
 //- 需先設定 isApi; 效果獨立頁另有 effect ( static/js/effects/meta.json 的一筆 ), 頂部改為該效果的介紹
 
 include /modules/mt/editor.pug
-if !isApi
-  include /modules/mt/core.pug
+//- servebase core ( 登入 ) 的 script 在主選單 ( nav.pug ), /api/editor/0.1/ 沒有主選單也就沒有登入 / 收藏
 svg(style="height:0;display:inline;display:none")
   defs
     filter#cool(x="-100%",y="-100%",width="300%",height="300%")

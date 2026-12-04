@@ -93,6 +93,9 @@ getChooser = function(){
     }
   });
   chooser.rendered = chooser.xfc.init().then(function(){
+    chooser.xfc.meta.family = chooser.xfc.meta.family.filter(function(it){
+      return !/^jsMath /.test(it.n);
+    });
     return chooser.xfc.render();
   });
   chooser.rendered['catch'](function(e){

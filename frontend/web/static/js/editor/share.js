@@ -1,4 +1,4 @@
-var b64url, unb64url, pipe, shareEncode, shareDecode, settings, shareUrl, share, setColor;
+var b64url, unb64url, pipe, shareEncode, shareDecode, settings, shareUrl, share, setParam, setColor;
 b64url = function(bytes){
   var s, i$, to$, i;
   s = '';
@@ -145,7 +145,7 @@ window.mtShare = share = {
     }
   },
   apply: function(q, fromD){
-    var n, ref$, k, v, name, ref1$, ref2$, i$, ref3$, len$, ref4$, id;
+    var n, ref$, k, v, ref1$, i$, ref2$, len$, ref3$, name, id;
     if (fromD && q.t != null) {
       maketext.editor.input(q.t + "");
     }
@@ -163,25 +163,13 @@ window.mtShare = share = {
     for (k in q) {
       v = q[k];
       if (/^p\./.exec(k)) {
-        name = k.substring(2);
-        if (document.querySelector("#editor-custom-options input[name=\"" + name + "\"][data-toggle=colorpicker]")) {
-          setColor(name, v);
-        } else if (n = document.querySelector("#editor-custom-options .irs-input input[data-name=\"" + name + "\"]")) {
-          if ((ref1$ = $(n).data('ionRangeSlider')) != null) {
-            ref1$.update({
-              from: +v
-            });
-          }
-          editor.update(name, +v);
-        } else {
-          editor.update(name, v);
-        }
+        setParam(k.substring(2), v);
       }
     }
     if (q.pad != null) {
       mtFrame.setOpt('padding', +q.pad);
-      if ((ref2$ = $(document.querySelector('#export-padding-slider .irs-input input')).data('ionRangeSlider')) != null) {
-        ref2$.update({
+      if ((ref1$ = $(document.querySelector('#export-padding-slider .irs-input input')).data('ionRangeSlider')) != null) {
+        ref1$.update({
           from: +q.pad
         });
       }
@@ -190,11 +178,11 @@ window.mtShare = share = {
     if (typeof mtFrame.onSize == 'function') {
       mtFrame.onSize();
     }
-    for (i$ = 0, len$ = (ref3$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
-      ref4$ = ref3$[i$], k = ref4$[0], name = ref4$[1], id = ref4$[2];
+    for (i$ = 0, len$ = (ref2$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
+      ref3$ = ref2$[i$], k = ref3$[0], name = ref3$[1], id = ref3$[2];
       if (q[k] != null) {
-        if ((ref4$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
-          ref4$.update({
+        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
+          ref3$.update({
             from: +q[k]
           });
         }
@@ -227,6 +215,22 @@ window.mtShare = share = {
     }
   }
 };
+setParam = function(name, v){
+  var n, ref$;
+  if (document.querySelector("#editor-custom-options input[name=\"" + name + "\"][data-toggle=colorpicker]")) {
+    return setColor(name, v);
+  } else if (n = document.querySelector("#editor-custom-options .irs-input[data-name=\"" + name + "\"]")) {
+    if ((ref$ = $(n).data('ionRangeSlider')) != null) {
+      ref$.update({
+        from: +v
+      });
+    }
+    return editor.update(name, +v);
+  } else {
+    return editor.update(name, v);
+  }
+};
+share.setParam = setParam;
 setColor = function(name, value){
   var n, ldcp, inner;
   if ((n = document.querySelector("#editor input[name=\"" + name + "\"][data-toggle=colorpicker]")) && (ldcp = n.getColorPicker())) {
@@ -237,6 +241,7 @@ setColor = function(name, value){
   }
   return editor.update(name, value);
 };
+share.setColor = setColor;
 document.addEventListener('DOMContentLoaded', function(){
   var root;
   if (!(root = share.root = document.querySelector('#share-panel'))) {

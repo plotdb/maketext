@@ -9,3 +9,15 @@ nav.mt-nav
   .mt-nav-links
     each n in mtNav
       a(href=n.href,class=(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : ""))= n.name
+  //- 右上角: 未登入是登入按鈕, 登入後是名稱與下拉選單 ( src/ls/user.ls )
+  .mt-nav-user
+    a.mt-nav-login(href="#") #[i.fa.fa-user-circle-o] #[span Log in]
+    .dropdown.mt-nav-me.d-none
+      a.mt-nav-me-btn.dropdown-toggle(href="#",data-toggle="dropdown") #[i.fa.fa-user-circle] #[span.mt-nav-name]
+      .dropdown-menu.dropdown-menu-right
+        .dropdown-header.mt-nav-email
+        a.dropdown-item(href="/?starred=1") #[span.mt-nav-star &#9733;] Starred Effects
+        a.dropdown-item(href="/me/settings") Settings
+        .dropdown-divider
+        a.dropdown-item.text-danger.mt-nav-logout(href="#") Log out
+include /modules/mt/core.pug

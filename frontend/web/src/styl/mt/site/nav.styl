@@ -56,3 +56,38 @@
       font-size: .85em
   .mt-nav + #landing
     height: calc(100% - 48px)
+
+// 右上角的登入 / 使用者選單 ( src/ls/user.ls )
+.mt-nav-user
+  margin-left: auto
+  flex: none
+  font-size: .9em
+  .mt-nav-login, .mt-nav-me-btn
+    display: flex
+    align-items: center
+    gap: 6px
+    padding: 5px 12px
+    border-radius: 20px
+    &:hover
+      background: #f1f3f4
+  .mt-nav-login
+    border: 1px solid #ccc
+  .fa
+    font-size: 1.3em
+  .mt-nav-name
+    max-width: 160px
+    overflow: hidden
+    text-overflow: ellipsis
+  .dropdown-menu
+    box-shadow: 0 2px 8px rgba(0,0,0,.15)
+  .mt-nav-email:empty
+    display: none
+  .mt-nav-star
+    color: #f5b301
+@media(max-width: 576px)
+  .mt-nav-user
+    .mt-nav-login span, .mt-nav-name
+      display: none
+    .mt-nav-login
+      border: none
+      padding: 4px 6px

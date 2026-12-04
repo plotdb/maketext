@@ -433,9 +433,10 @@ $(document).ready(function(){
       editor.update('background', '');
       if (n = document.querySelector('#editor input[name=background]')) {
         n.value = 'transparent';
-        return n.parentNode.querySelector('.inner').style.background = '';
+        n.parentNode.querySelector('.inner').style.background = '';
       }
     }
+    return (ref$ = window.mtFrames) != null ? ref$.reset() : void 8;
   };
   gallery.curCols = gallery.cols();
   clusterize = new Clusterize({

@@ -338,7 +338,30 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pa
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
+pug_mixins["script"]([
+    {name: "i18next", path: "dist/umd/i18next.min.js"},
+    {name: "i18next-browser-languagedetector", path: "/dist/umd/i18nextBrowserLanguageDetector.min.js"},
+    {name: "zmgr"},
+    {name: "@plotdb/httputil"},
+    {name: "@plotdb/semver"},
+    {name: "@plotdb/rescope"},
+    {name: "@plotdb/csscope"},
+    {name: "@plotdb/block"},
+    {name: "ldform"},
+    {name: "curegex", path: "curegex.min.js"},
+    {name: "lderror"},
+    {name: "ldnotify"},
+    {name: "ldcvmgr"},
+    {name: "@loadingio/ldc"},
+    {name: "@servebase/auth"},
+    {name: "@servebase/consent"},
+    {name: "@servebase/captcha"},
+    {name: "@servebase/erratum"},
+    {name: "@servebase/core"},
+    "/js/site.min.js"
+  ], {pack: true});
+pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
 pug_html = pug_html + "\u003Cdiv class=\"mt-fancy-hero\" id=\"landing\"\u003E\u003Cdiv class=\"mt-fancy-head\"\u003E\u003Cdiv class=\"mt-fancy-title\"\u003E\u003Ch1\u003E\u003Cspan\u003EFancy Text Generator\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E\u003Cspan id=\"fancy-count\"\u003E100+\u003C\u002Fspan\u003E styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy, ★ to keep your favorites.\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-fancy-share\"\u003E\u003Cspan class=\"mr-2\"\u003Eshare with\u003C\u002Fspan\u003E\u003Ca class=\"mr-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F\" target=\"_blank\"\u003Efacebook\u003C\u002Fa\u003E\u003Cspan class=\"mr-2\"\u003E\u002F\u003C\u002Fspan\u003E\u003Ca href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io\u002Ffancy\u002F&amp;text=copy%20%26%20paste%20fancy%20text%20generator\" target=\"_blank\"\u003Ex\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"cbad mt-cbad-inline\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-fancy\"\u003E\u003Cdiv class=\"mt-fancy-bar\"\u003E\u003Cdiv class=\"mt-fancy-row\"\u003E\u003Cinput class=\"form-control\" id=\"text-input\" type=\"text\" placeholder=\"Type your text here, e.g. Fancy Text!\" autocomplete=\"off\"\u003E\u003Cdiv class=\"btn-group\" id=\"text-case\"\u003E\u003Cdiv class=\"btn btn-outline-dark active\" data-value=\"off\" title=\"keep case\"\u003EAa\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-outline-dark\" data-value=\"on\" title=\"uppercase\"\u003EAA\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-nav\"\u003E\u003Ca class=\"d-none\" href=\"#fancy-favorites\"\u003E★ Favorites\u003C\u002Fa\u003E\u003Ca href=\"#fancy-letters\"\u003EFancy Letters\u003C\u002Fa\u003E\u003Ca href=\"#fancy-bubbles\"\u003EBubbles & Boxes\u003C\u002Fa\u003E\u003Ca href=\"#fancy-lookalike\"\u003ELook-alike Alphabets\u003C\u002Fa\u003E\u003Ca href=\"#fancy-marks\"\u003ELines & Marks\u003C\u002Fa\u003E\u003Ca href=\"#fancy-decorated\"\u003EDecorated\u003C\u002Fa\u003E\u003Ca href=\"#fancy-combos\"\u003ECombos\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"fancy-list\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](3);
@@ -381,6 +404,9 @@ pug_mixins["script"]([
       "/js/effects/index.js"
     ], {pack: true});
 pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E";
+if (nav) {
+pug_mixins["script"]("/js/user.js");
+}
 pug_mixins["script"]("/js/fancy/index.js");
 pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
     }.call(this, "Array" in locals_for_with ?

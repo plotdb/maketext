@@ -18,11 +18,12 @@ window.mtFrame = frame = {
   opt: import$({
     padding: 20,
     scale: 1,
-    size: ''
+    size: '',
+    interval: 1000
   }, loadOpt()),
   size: function(){
     var o;
-    if (!(this.opt.size && (o = document.querySelector("#export-size option[value=\"" + this.opt.size + "\"]")))) {
+    if (!(this.opt.size && (o = document.querySelector("#export-size [data-value=\"" + this.opt.size + "\"]")))) {
       return null;
     }
     return {
@@ -127,7 +128,7 @@ window.mtFrame = frame = {
     var this$ = this;
     clearTimeout(this._timer);
     return this._timer = setTimeout(function(){
-      var svg, crop, b, k, v;
+      var svg, crop, b, k, v, ref$;
       if (!((svg = this$.svg()) && (crop = svg.querySelector('.mt-crop')))) {
         return;
       }
@@ -138,7 +139,8 @@ window.mtFrame = frame = {
         v = b[k];
         crop.setAttribute(k, v);
       }
-      return this$.fit(svg, b);
+      this$.fit(svg, b);
+      return (ref$ = window.mtFrames) != null ? ref$.place() : void 8;
     }, 60);
   },
   fit: function(svg, b){
@@ -177,11 +179,14 @@ window.mtFrame = frame = {
 };
 drag = null;
 document.addEventListener('DOMContentLoaded', function(){
-  var cooltext, end, n, x$, m, sizeChanged;
+  var cooltext, end, n, x$, item, m, sizeChanged;
   if (cooltext = document.querySelector('#cooltext')) {
     cooltext.addEventListener('pointerdown', function(e){
       var svg, ctm;
       if (!(document.body.classList.contains('editing') && (svg = frame.svg()) && (ctm = svg.getScreenCTM()))) {
+        return;
+      }
+      if (e.target.closest('.mt-frames')) {
         return;
       }
       drag = {
@@ -241,25 +246,37 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
   if (n = document.querySelector('#export-size')) {
-    if ((m = /[?&]sz=([^&]+)/.exec(location.search)) && n.querySelector("option[value=\"" + decodeURIComponent(m[1]) + "\"]")) {
+    item = function(v){
+      return n.querySelector("[data-value=\"" + v + "\"]");
+    };
+    if ((m = /[?&]sz=([^&]+)/.exec(location.search)) && item(decodeURIComponent(m[1]))) {
       frame.opt.size = decodeURIComponent(m[1]);
     }
-    if (!n.querySelector("option[value=\"" + frame.opt.size + "\"]")) {
+    if (!item(frame.opt.size)) {
       frame.opt.size = '';
     }
     sizeChanged = function(){
-      var s;
-      n.value = frame.opt.size;
+      var cur, s;
+      cur = item(frame.opt.size) || item("");
+      n.querySelector('.dropdown-toggle').textContent = cur.dataset.name;
+      Array.from(n.querySelectorAll('.dropdown-item')).map(function(it){
+        return it.classList.toggle('active', it === cur);
+      });
       if (s = document.querySelector('.mt-export-scale')) {
         return s.classList.toggle('disabled', !!frame.opt.size);
       }
     };
     sizeChanged();
-    n.addEventListener('change', function(){
-      frame.setOpt('size', n.value);
+    n.addEventListener('click', function(e){
+      var d;
+      if (!(d = e.target.closest('.dropdown-item'))) {
+        return;
+      }
+      e.preventDefault();
+      frame.setOpt('size', d.dataset.value);
       sizeChanged();
       return mtTrack('export_size', {
-        size: n.value || 'fit',
+        size: d.dataset.value || 'fit',
         effect: editor.effects.type
       });
     });

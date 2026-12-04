@@ -56,11 +56,12 @@ window.mt-pattern = pattern = do
     for t in texts when t.hasAttribute(\data-mt-pattern) or (fill and t.getAttribute(\fill) == fill) =>
       t.setAttribute \data-mt-pattern, 1
       t.setAttribute \fill, "url(\##ID)"
-  set: (cur) ->
+  # silent: 不記 GA 事件 ( 多張圖 frames.ls 換圖時 )
+  set: (cur, silent) ->
     @cur = cur
     @apply!
     @animate!
-    if cur => mt-track \pattern, {pattern: cur.name, effect: editor.effects.type}
+    if cur and !silent => mt-track \pattern, {pattern: cur.name, effect: editor.effects.type}
     @render-btn!
     # 動態格式 ( mp4 / webm ) 只在有圖樣時出現 ( src/pug/modules/mt/editor.pug 的下載選單 )
     Array.from(document.querySelectorAll '#editor-download-btn [data-anim]').map ~> it.classList.toggle \d-none, !@cur
