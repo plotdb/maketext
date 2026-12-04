@@ -18322,7 +18322,7 @@ text {
 .mt-font-info .mt-font-name {
   display: block;
   height: 62px;
-  background: #fff url("/assets/fonts/names.webp") no-repeat;
+  background: #fff url("/assets/img/fonts/names.webp") no-repeat;
   border: 1px solid #e3e6e8;
   border-radius: 4px;
   background-origin: content-box;

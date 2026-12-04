@@ -9,7 +9,7 @@
 #    ../xlfont/collection/files/google ): 設計師, 授權, 加入的日期. 沒有這個目錄時這些欄位留空
 #  - 效果 ( static/js/effects/meta.json ): 以該字型為預設字型的效果
 # 輸出到 frontend/web/static/js/fonts/meta.json ( 依清單順序 ), 以及字型名稱的預覽圖
-# frontend/web/static/assets/fonts/names.webp: 從 xlfont 字型選擇器用的 sprite 裁出這些字型, 依清單順序排成一欄,
+# frontend/web/static/assets/img/fonts/names.webp ( 不放 /assets/fonts/: 正式機的 nginx 暫時把它導到 v1 的目錄 ): 從 xlfont 字型選擇器用的 sprite 裁出這些字型, 依清單順序排成一欄,
 # 每格 CELL-W x CELL-H ( /font/ 等頁面以 background-position 顯示 ). 裁圖用 puppeteer ( tool/maketext/package.json )
 require! <[fs path js-yaml puppeteer]>
 
@@ -89,7 +89,7 @@ build-sprite = (indexes) ->>
           res canvas.toDataURL('image/webp', 0.9)
         img.src = src
     ), "data:image/webp;base64,#{buf.toString \base64}", indexes, CELL-W, CELL-H, COLS
-    fs.mkdir-sync (d = path.join web, 'static/assets/fonts'), {recursive: true}
+    fs.mkdir-sync (d = path.join web, 'static/assets/img/fonts'), {recursive: true}
     fs.write-file-sync path.join(d, 'names.webp'), Buffer.from(data.split(',').1, \base64)
   finally
     await browser.close!
