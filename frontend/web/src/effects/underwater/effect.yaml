@@ -1,0 +1,11 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Underwater
+desc: "Wobbly aqua letters glowing under the sea with rising air bubbles."
+tags: [water, ocean, sea, bubbles, summer]
+no: 100
+font: Chewy
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#aef6ff'

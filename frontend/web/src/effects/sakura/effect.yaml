@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Sakura
+desc: "Elegant brush letters among drifting pink cherry blossom petals."
+tags: [spring, flower, japanese, pink, romantic]
+no: 99
+font: Kaushan Script
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#c9184a'
+  petal:
+    name: petal
+    type: color
+    default: '#ff9fb8'

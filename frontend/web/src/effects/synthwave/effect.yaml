@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Synthwave Grid
+desc: "Retro 80s chrome letters glowing over a neon perspective grid at the horizon."
+tags: [80s, retro, synthwave, neon, grid, outrun]
+no: 105
+font: Audiowide
+edit:
+  grid:
+    name: grid
+    type: color
+    default: '#ff2bd6'
+  glow:
+    name: glow
+    type: color
+    default: '#ff2bd6'

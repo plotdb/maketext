@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Lovely Hearts
+desc: "Sweet glossy pink letters with a white outline on a field of floating hearts."
+tags: [love, valentine, heart, cute, pink, wedding]
+no: 96
+font: Lobster
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#ff2e63'
+  heart:
+    name: heart
+    type: color
+    default: '#ff7aa2'

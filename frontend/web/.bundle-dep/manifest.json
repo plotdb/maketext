@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=2b2e97f7317f",
+    "url": "/css/mt/index.css?v=07b677f9d654",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=1fedfe36954e",
+    "url": "/css/mt/index.min.css?v=2a1b67d6dd68",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=2af3c4348a31",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=52c23fa41ceb",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=4dabdfec2926",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=111dbf1c2fc6",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -144,12 +144,12 @@
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=c3bf43baf092",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=04743a031c88",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=47a3ddc74273",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=cd94109d04b0",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -215,12 +215,12 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=39bbd885bf50",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=4fe32275fd98",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=2acd90023179",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=7bda565cc174",
     "refs": [],
     "generations": []
   },

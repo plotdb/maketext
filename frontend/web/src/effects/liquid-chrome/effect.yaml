@@ -1,0 +1,11 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Liquid Chrome
+desc: "Puffy Y2K liquid chrome letters with warped mirror reflections."
+tags: [y2k, chrome, metal, liquid, silver, 3d]
+no: 106
+font: Coiny
+edit:
+  rim:
+    name: rim
+    type: color
+    default: '#3a4466'

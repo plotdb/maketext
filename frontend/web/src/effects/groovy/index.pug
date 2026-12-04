@@ -1,0 +1,18 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#f7e6c4")
+  defs
+    filter#groovy(x="-20%",y="-60%",width="140%",height="220%")
+      //- 整組一起以低頻雜訊扭成波浪
+      feTurbulence(type="fractalNoise",baseFrequency="0.012 0.02",numOctaves="1",seed="3",result="wave")
+      feDisplacementMap(in="SourceGraphic",in2="wave",scale="22",xChannelSelector="R",yChannelSelector="G",result="wavy")
+      feColorMatrix(in="wavy",type="matrix",values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",result="mask")
+      feGaussianBlur(in="mask",stdDeviation="3",result="shadow-blur")
+      feOffset(in="shadow-blur",dx="3",dy="6",result="shadow-shape")
+      feFlood(flood-color="#5a2a10",flood-opacity="0.35",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="wavy")
+  g(filter="url(#groovy)")
+    text.outer(x="250",y="75",fill="#7a3b1e",stroke="#7a3b1e",stroke-width="20",stroke-linejoin="round") Hello World!
+    text.ring(x="250",y="75",fill="#ff7a1a",stroke="#ff7a1a",stroke-width="11",stroke-linejoin="round") Hello World!
+    text.face(x="250",y="75",fill="#ffd23f",stroke="#7a3b1e",stroke-width="1.5") Hello World!

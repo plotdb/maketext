@@ -1,0 +1,11 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Galaxy
+desc: "Letters filled with a swirling purple nebula and tiny stars, glowing in deep space."
+tags: [space, galaxy, stars, cosmic, purple]
+no: 97
+font: Righteous
+edit:
+  glow:
+    name: glow
+    type: color
+    default: '#9b5cff'

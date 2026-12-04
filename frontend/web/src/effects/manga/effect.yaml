@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Manga Burst
+desc: "Comic letters bursting out of radiating manga speed lines."
+tags: [comic, manga, anime, action, lines]
+no: 94
+font: Bangers
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#ff2d2d'
+  lines:
+    name: lines
+    type: color
+    default: '#111111'

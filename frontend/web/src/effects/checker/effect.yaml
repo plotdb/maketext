@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Checkerboard
+desc: "Y2K style letters filled with a black and white checkerboard and a bold pink offset shadow."
+tags: [y2k, retro, checker, skate, pattern]
+no: 104
+font: Russo One
+edit:
+  shadow:
+    name: shadow
+    type: color
+    default: '#ff4fa3'
+  dark:
+    name: dark
+    type: color
+    default: '#111111'

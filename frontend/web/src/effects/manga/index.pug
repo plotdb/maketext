@@ -1,0 +1,26 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#ffffff")
+  defs
+    filter#manga(x="-20%",y="-50%",width="140%",height="200%")
+      //- 字外圍一圈白, 蓋住後面的集中線; 再加一層實心的黑影
+      feMorphology(in="SourceAlpha",operator="dilate",radius="7",result="halo-shape")
+      feFlood(flood-color="#ffffff",result="halo-color")
+      feComposite(in="halo-color",in2="halo-shape",operator="in",result="halo")
+      feOffset(in="SourceAlpha",dx="4",dy="5",result="drop-shape")
+      feFlood(flood-color="#111111",result="drop-color")
+      feComposite(in="drop-color",in2="drop-shape",operator="in",result="drop")
+      feMerge
+        feMergeNode(in="halo")
+        feMergeNode(in="drop")
+        feMergeNode(in="SourceGraphic")
+  //- 集中線: 由中心往外的細長三角形, 內緣離中心遠近不一. 橢圓分布 ( 橫向拉長 ), 字變長時大多仍在線的內圈
+  -
+    var rays = [];
+    var pt = function(r, t) { return (250 + Math.cos(t) * r * 2.6).toFixed(1) + "," + (75 + Math.sin(t) * r).toFixed(1); };
+    for (var i = 0; i < 140; i++) {
+      var a = i * Math.PI * 2 / 140 + ((i * 53) % 7) * 0.004;
+      var w = 0.006 + ((i * 31) % 5) * 0.003;
+      var r0 = 70 + ((i * 37) % 9) * 9;
+      rays.push("M" + pt(r0, a) + "L" + pt(1800, a - w) + "L" + pt(1800, a + w) + "Z");
+    }
+  path.rays(d=rays.join(""),fill="#111111")
+  text(x="250",y="75",fill="#ff2d2d",stroke="#111111",stroke-width="3",stroke-linejoin="round",paint-order="stroke",filter="url(#manga)") Hello World!

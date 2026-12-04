@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Pumpkin Night
+desc: "Glowing ribbed pumpkin-orange letters under a night sky full of bats."
+tags: [halloween, pumpkin, spooky, autumn, orange]
+no: 111
+font: Griffy
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#ff7b1c'
+  glow:
+    name: glow
+    type: color
+    default: '#ff9a3c'

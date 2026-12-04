@@ -1,0 +1,38 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#fdf0e2")
+  defs
+    pattern#sprinkles-bits(width="36",height="36",patternUnits="userSpaceOnUse")
+      rect(x="3",y="5",width="7",height="2.4",rx="1.2",fill="#ffffff",transform="rotate(35 6 6)")
+      rect(x="18",y="3",width="7",height="2.4",rx="1.2",fill="#4cc9f0",transform="rotate(-25 21 4)")
+      rect(x="27",y="15",width="7",height="2.4",rx="1.2",fill="#ffd166",transform="rotate(80 30 16)")
+      rect(x="8",y="19",width="7",height="2.4",rx="1.2",fill="#7b2cbf",transform="rotate(-60 11 20)")
+      rect(x="17",y="27",width="7",height="2.4",rx="1.2",fill="#06d6a0",transform="rotate(10 20 28)")
+      rect(x="1",y="30",width="7",height="2.4",rx="1.2",fill="#ef476f",transform="rotate(50 4 31)")
+      rect(x="28",y="30",width="6",height="2.4",rx="1.2",fill="#ffffff",transform="rotate(-40 31 31)")
+    filter#sprinkles-dough(x="-20%",y="-50%",width="140%",height="200%")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="3",result="height")
+      feSpecularLighting(in="height",surfaceScale="4",specularConstant="0.6",specularExponent="14",lighting-color="#fff3e0",result="spec")
+        fePointLight(x="200",y="-100",z="140")
+      feComposite(in="spec",in2="SourceAlpha",operator="in",result="shine")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="4",result="shadow-blur")
+      feOffset(in="shadow-blur",dy="6",result="shadow-shape")
+      feFlood(flood-color="#7f4f24",flood-opacity="0.35",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="SourceGraphic")
+        feMergeNode(in="shine")
+    filter#sprinkles-icing(x="-20%",y="-50%",width="140%",height="200%")
+      //- 糖霜邊緣微微起伏
+      feTurbulence(type="fractalNoise",baseFrequency="0.06",numOctaves="1",seed="5",result="noise")
+      feDisplacementMap(in="SourceGraphic",in2="noise",scale="2",xChannelSelector="R",yChannelSelector="G",result="wavy")
+      feGaussianBlur(in="wavy",stdDeviation="2",result="height")
+      feSpecularLighting(in="height",surfaceScale="3",specularConstant="1",specularExponent="24",lighting-color="#ffffff",result="spec")
+        fePointLight(x="200",y="-100",z="140")
+      feComposite(in="spec",in2="wavy",operator="in",result="shine")
+      feMerge
+        feMergeNode(in="wavy")
+        feMergeNode(in="shine")
+  //- 三層: 麵包體 ( 粗外框 ), 糖霜, 糖粒
+  text.dough(x="250",y="75",fill="#e0a15e",stroke="#e0a15e",stroke-width="13",stroke-linejoin="round",filter="url(#sprinkles-dough)") Hello World!
+  text.icing(x="250",y="75",fill="#ff8fb1",stroke="#ff8fb1",stroke-width="4",stroke-linejoin="round",filter="url(#sprinkles-icing)") Hello World!
+  text.bits(x="250",y="75",fill="url(#sprinkles-bits)") Hello World!

@@ -1,0 +1,18 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#ffe14d")
+  defs
+    pattern#checker-tiles(width="14",height="14",patternUnits="userSpaceOnUse")
+      rect.dark(width="14",height="14",fill="#111111")
+      rect(width="7",height="7",fill="#ffffff")
+      rect(x="7",y="7",width="7",height="7",fill="#ffffff")
+    filter#checker(x="-10%",y="-30%",width="130%",height="170%")
+      feOffset(in="SourceAlpha",dx="6",dy="6",result="drop-shape")
+      feFlood(flood-color="#ff4fa3",result="drop-color")
+      feComposite(in="drop-color",in2="drop-shape",operator="in",result="drop")
+      feMorphology(in="drop-shape",operator="dilate",radius="1.5",result="drop-edge-shape")
+      feFlood(flood-color="#111111",result="edge-color")
+      feComposite(in="edge-color",in2="drop-edge-shape",operator="in",result="drop-edge")
+      feMerge
+        feMergeNode(in="drop-edge")
+        feMergeNode(in="drop")
+        feMergeNode(in="SourceGraphic")
+  text(x="250",y="75",fill="url(#checker-tiles)",stroke="#111111",stroke-width="3",stroke-linejoin="round",paint-order="stroke",filter="url(#checker)") Hello World!

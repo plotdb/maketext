@@ -1,0 +1,29 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#f6eee4")
+  defs
+    //- 豹紋: 中間較深的底色, 外圍幾段不連續的黑弧
+    -
+      var spots = [[12,12,7],[42,8,6],[30,34,8],[58,30,5.5],[10,44,6],[50,52,6.5]];
+      var arc = function(cx, cy, r, a1, a2) {
+        var p = function(a) { return (cx + Math.cos(a) * r).toFixed(1) + "," + (cy + Math.sin(a) * r).toFixed(1); };
+        return "M" + p(a1) + "A" + r + "," + r + " 0 0 1 " + p(a2);
+      };
+    pattern#leopard-print(width="64",height="60",patternUnits="userSpaceOnUse")
+      rect.base(width="64",height="60",fill="#e9b65d")
+      each s in spots
+        ellipse(cx=s[0],cy=s[1],rx=s[2] - 1.5,ry=s[2] - 2.5,fill="#b06a28")
+      g.spot(fill="none",stroke="#2a170b",stroke-width="3",stroke-linecap="round")
+        each s, i in spots
+          path(d=arc(s[0], s[1], s[2], 3.4 + i, 5.2 + i) + arc(s[0], s[1], s[2], 0.2 + i, 1.7 + i) + arc(s[0], s[1], s[2], 2.1 + i, 2.7 + i))
+      g.spot-dot(fill="#2a170b")
+        circle(cx="24",cy="20",r="1.8")
+        circle(cx="56",cy="44",r="1.5")
+        circle(cx="36",cy="54",r="1.6")
+    filter#leopard(x="-10%",y="-30%",width="120%",height="160%")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="3",result="shadow-blur")
+      feOffset(in="shadow-blur",dx="2",dy="5",result="shadow-shape")
+      feFlood(flood-color="#000000",flood-opacity="0.35",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="SourceGraphic")
+  text(x="250",y="75",fill="url(#leopard-print)",stroke="#2a170b",stroke-width="3",stroke-linejoin="round",paint-order="stroke",filter="url(#leopard)") Hello World!

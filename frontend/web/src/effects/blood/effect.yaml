@@ -1,0 +1,11 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Blood Drip
+desc: "Horror letters dripping thin streaks of glossy dark red blood."
+tags: [horror, halloween, blood, drip, scary]
+no: 108
+font: Butcherman
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#a4001d'

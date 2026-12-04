@@ -1,0 +1,38 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#1a0533")
+  defs
+    linearGradient#synthwave-sky(gradientUnits="userSpaceOnUse",x1="0",y1="-80",x2="0",y2="82")
+      stop(offset="0",stop-color="#120326")
+      stop(offset="1",stop-color="#8a1f7a")
+    linearGradient#synthwave-face(x1="0",y1="0",x2="0",y2="1")
+      stop(offset="0",stop-color="#ffffff")
+      stop(offset="0.48",stop-color="#7cf6ff")
+      stop(offset="0.52",stop-color="#ff5ed8")
+      stop(offset="1",stop-color="#ffd6f5")
+    filter#synthwave-glow(x="-10%",y="-10%",width="120%",height="120%")
+      feGaussianBlur(in="SourceGraphic",stdDeviation="1.5",result="blur")
+      feMerge
+        feMergeNode(in="blur")
+        feMergeNode(in="SourceGraphic")
+    filter#synthwave(x="-20%",y="-50%",width="140%",height="200%")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="6",result="glow-blur")
+      feFlood(flood-color="#ff2bd6",result="glow-color")
+      feComposite(in="glow-color",in2="glow-blur",operator="in",result="glow")
+      feMerge
+        feMergeNode(in="glow")
+        feMergeNode(in="glow")
+        feMergeNode(in="SourceGraphic")
+  //- 地平線在 y = 82 ( 字的下半部 ), 往下是透視的網格: 直線匯聚到地平線中央, 橫線愈遠愈密
+  -
+    var H = 82, grid = [];
+    for (var xb = -6000; xb <= 6500; xb += 160) {
+      grid.push("M" + (250 + (xb - 250) * 4 / 518).toFixed(1) + "," + (H + 4) + "L" + xb + ",600");
+    }
+    for (var k = 0; k < 9; k++) {
+      var y = (H + 7 * Math.pow(1.7, k)).toFixed(1);
+      grid.push("M-3000," + y + "H3500");
+    }
+  rect(x="-3000",y="-1500",width="6500",height="1582",fill="url(#synthwave-sky)")
+  rect(x="-3000",y="82",width="6500",height="1500",fill="#14021f")
+  g.grid(fill="none",stroke="#ff2bd6",stroke-opacity="0.6",stroke-width="1.2",filter="url(#synthwave-glow)")
+    path(d=grid.join(""))
+  text(x="250",y="75",fill="url(#synthwave-face)",stroke="#2b0a3d",stroke-width="1",filter="url(#synthwave)") Hello World!

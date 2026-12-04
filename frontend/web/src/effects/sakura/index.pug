@@ -1,0 +1,26 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#fff1f4")
+  defs
+    //- 花瓣 ( 尖端有缺口 ), 大小角度不一
+    -
+      var petal = "M0,0C-5,-5 -4,-13 0,-15L1.4,-12.6L3,-14.6C6,-12 4.5,-5 0,0Z";
+      var petals = [[14,16,1,-30],[60,8,0.7,40],[96,34,1.1,15],[34,48,0.8,-70],[74,62,0.9,100],[10,78,0.6,60],[112,84,0.75,-20],[50,92,0.55,150]];
+    pattern#sakura-petals(width="124",height="104",patternUnits="userSpaceOnUse")
+      g.petals(fill="#ff9fb8",fill-opacity="0.8")
+        each p in petals
+          path(d=petal,transform="translate(" + p[0] + " " + p[1] + ") rotate(" + p[3] + ") scale(" + p[2] + ")")
+    filter#sakura(x="-20%",y="-50%",width="140%",height="200%")
+      feMorphology(in="SourceAlpha",operator="dilate",radius="3",result="halo-shape")
+      feGaussianBlur(in="halo-shape",stdDeviation="4",result="halo-blur")
+      feFlood(flood-color="#ffffff",result="halo-color")
+      feComposite(in="halo-color",in2="halo-blur",operator="in",result="halo")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="2",result="shadow-blur")
+      feOffset(in="shadow-blur",dy="3",result="shadow-shape")
+      feFlood(flood-color="#800f2f",flood-opacity="0.3",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="halo")
+        feMergeNode(in="halo")
+        feMergeNode(in="shadow")
+        feMergeNode(in="SourceGraphic")
+  rect(x="-3000",y="-1500",width="6500",height="3150",fill="url(#sakura-petals)")
+  text(x="250",y="75",fill="#c9184a",filter="url(#sakura)") Hello World!

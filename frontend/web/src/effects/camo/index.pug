@@ -1,0 +1,21 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#cfc8a8")
+  defs
+    filter#camo(x="-10%",y="-30%",width="120%",height="160%")
+      //- 雜訊拉高對比後分成四階, 每階對應一個迷彩色
+      feTurbulence(type="fractalNoise",baseFrequency="0.035",numOctaves="2",seed="8",result="noise")
+      feColorMatrix(in="noise",type="matrix",values="2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  2.6 0 0 0 -0.8  0 0 0 0 1",result="gray")
+      feComponentTransfer(in="gray",result="tones")
+        feFuncR(type="discrete",tableValues="0.16 0.4 0.47 0.7")
+        feFuncG(type="discrete",tableValues="0.2 0.46 0.35 0.64")
+        feFuncB(type="discrete",tableValues="0.12 0.22 0.22 0.47")
+      feMorphology(in="SourceAlpha",operator="erode",radius="1.5",result="inner")
+      feComposite(in="tones",in2="inner",operator="in",result="print")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="2",result="shadow-blur")
+      feOffset(in="shadow-blur",dx="2",dy="4",result="shadow-shape")
+      feFlood(flood-color="#000000",flood-opacity="0.4",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="SourceGraphic")
+        feMergeNode(in="print")
+  text(x="250",y="75",fill="#26261a",filter="url(#camo)") Hello World!

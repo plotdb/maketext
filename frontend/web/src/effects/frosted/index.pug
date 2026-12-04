@@ -1,0 +1,35 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#f1ecfb")
+  defs
+    filter#frosted-blob(x="-50%",y="-50%",width="200%",height="200%")
+      feGaussianBlur(stdDeviation="26")
+    filter#frosted(x="-20%",y="-50%",width="140%",height="200%")
+      //- 細雜訊的霧面
+      feTurbulence(type="fractalNoise",baseFrequency="0.8",numOctaves="1",seed="4",result="noise")
+      feColorMatrix(in="noise",type="matrix",values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.6 0 0 0 -0.1",result="frost-all")
+      feComposite(in="frost-all",in2="SourceAlpha",operator="in",result="frost")
+      feMorphology(in="SourceAlpha",operator="erode",radius="1.5",result="inner")
+      feComposite(in="SourceAlpha",in2="inner",operator="out",result="edge-shape")
+      feFlood(flood-color="#ffffff",flood-opacity="0.95",result="edge-color")
+      feComposite(in="edge-color",in2="edge-shape",operator="in",result="edge")
+      feOffset(in="SourceAlpha",dx="1",dy="2",result="lower")
+      feComposite(in="SourceAlpha",in2="lower",operator="out",result="top-shape")
+      feFlood(flood-color="#ffffff",result="top-color")
+      feComposite(in="top-color",in2="top-shape",operator="in",result="top")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="5",result="shadow-blur")
+      feOffset(in="shadow-blur",dx="0",dy="6",result="shadow-shape")
+      feFlood(flood-color="#3b2a6b",flood-opacity="0.35",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="SourceGraphic")
+        feMergeNode(in="frost")
+        feMergeNode(in="edge")
+        feMergeNode(in="top")
+  //- 背景: 一排模糊的彩色圓
+  -
+    var colors = ["#ff3fb4", "#3fa9ff", "#ffbf2e", "#7d4dff", "#2fe0a0"], blobs = [];
+    for (var i = 0; i < 12; i++) { blobs.push({x: -700 + i * 190, y: (i % 2) ? 120 : 30, r: 70 + (i * 37 % 4) * 12, c: colors[i % colors.length]}); }
+  g(filter="url(#frosted-blob)",opacity="0.85")
+    each b in blobs
+      circle(cx=b.x,cy=b.y,r=b.r,fill=b.c)
+  text(x="250",y="75",fill="#ffffff",fill-opacity="0.55",filter="url(#frosted)") Hello World!

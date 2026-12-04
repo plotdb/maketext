@@ -1,0 +1,15 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Rainy Day
+desc: "Cool blue letters beaded with water drops in the falling rain."
+tags: [rain, water, weather, drops, blue]
+no: 95
+font: Grandstander
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#bfe3ff'
+  rain:
+    name: rain
+    type: color
+    default: '#ffffff'

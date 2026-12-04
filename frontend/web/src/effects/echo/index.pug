@@ -1,0 +1,6 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#fff4e0")
+  //- 後面幾層只有外框, 往右下錯開且愈來愈淡
+  g.echoes(fill="none",stroke="#ff3b6b",stroke-width="1.6",stroke-linejoin="round")
+    each i in [6, 5, 4, 3, 2, 1]
+      text(x="250",y="75",transform="translate(" + (i * 6) + " " + (i * 5) + ")",stroke-opacity=(1 - i * 0.13).toFixed(2)) Hello World!
+  text.face(x="250",y="75",fill="#ff3b6b") Hello World!

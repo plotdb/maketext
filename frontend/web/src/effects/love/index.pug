@@ -1,0 +1,30 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#ffe4ec")
+  defs
+    //- 大小、角度不一的愛心
+    -
+      var heart = "M0,-4C-3,-10 -13,-8 -12,-1C-11,5 -3,9 0,12C3,9 11,5 12,-1C13,-8 3,-10 0,-4Z";
+      var hearts = [[12,14,0.9,-15],[58,10,0.6,20],[90,42,1.2,-8],[32,52,0.5,12],[66,74,0.8,-22],[8,82,0.7,18],[104,86,0.45,5]];
+    pattern#love-hearts(width="116",height="100",patternUnits="userSpaceOnUse")
+      g.hearts(fill="#ff7aa2",fill-opacity="0.45")
+        each h in hearts
+          path(d=heart,transform="translate(" + h[0] + " " + h[1] + ") rotate(" + h[3] + ") scale(" + h[2] + ")")
+    filter#love(x="-20%",y="-50%",width="140%",height="200%")
+      feMorphology(in="SourceAlpha",operator="dilate",radius="5",result="rim-shape")
+      feFlood(flood-color="#ffffff",result="rim-color")
+      feComposite(in="rim-color",in2="rim-shape",operator="in",result="rim")
+      feGaussianBlur(in="rim-shape",stdDeviation="5",result="shadow-blur")
+      feOffset(in="shadow-blur",dy="6",result="shadow-shape")
+      feFlood(flood-color="#c9184a",flood-opacity="0.35",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      //- 上方的亮光
+      feGaussianBlur(in="SourceAlpha",stdDeviation="3",result="height")
+      feSpecularLighting(in="height",surfaceScale="5",specularConstant="0.9",specularExponent="20",lighting-color="#ffffff",result="spec")
+        fePointLight(x="200",y="-100",z="140")
+      feComposite(in="spec",in2="SourceAlpha",operator="in",result="shine")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="rim")
+        feMergeNode(in="SourceGraphic")
+        feMergeNode(in="shine")
+  rect(x="-3000",y="-1500",width="6500",height="3150",fill="url(#love-hearts)")
+  text(x="250",y="75",fill="#ff2e63",filter="url(#love)") Hello World!

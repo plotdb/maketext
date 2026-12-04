@@ -1,0 +1,19 @@
+# 效果描述 ( 名稱 / 排序 / 參數等 ), 欄位說明見 tool/maketext/build-effects.ls
+name: Groovy 70s
+desc: "Wavy psychedelic 70s letters with warm stacked outlines."
+tags: [70s, retro, groovy, hippie, psychedelic]
+no: 110
+font: Shrikhand
+edit:
+  fill:
+    name: fill
+    type: color
+    default: '#ffd23f'
+  ring:
+    name: ring
+    type: color
+    default: '#ff7a1a'
+  outer:
+    name: outer
+    type: color
+    default: '#7a3b1e'

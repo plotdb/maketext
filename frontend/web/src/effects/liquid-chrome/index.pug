@@ -1,0 +1,39 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#cfd8ff")
+  defs
+    //- 鏡面: 上方天空、中間一道暗的地平線、下方反光
+    linearGradient#liquid-chrome-face(x1="0",y1="0",x2="0",y2="1")
+      stop(offset="0",stop-color="#ffffff")
+      stop(offset="0.3",stop-color="#b8c4e0")
+      stop(offset="0.46",stop-color="#2a3150")
+      stop(offset="0.5",stop-color="#1a1f36")
+      stop(offset="0.56",stop-color="#f4f6ff")
+      stop(offset="0.72",stop-color="#7c88b0")
+      stop(offset="0.86",stop-color="#e8ecff")
+      stop(offset="1",stop-color="#9aa6c8")
+    filter#liquid-chrome(x="-20%",y="-50%",width="140%",height="200%")
+      //- 低頻雜訊扭曲, 反光像流動的液態金屬
+      feTurbulence(type="fractalNoise",baseFrequency="0.012 0.03",numOctaves="2",seed="11",result="flow")
+      feDisplacementMap(in="SourceGraphic",in2="flow",scale="10",xChannelSelector="R",yChannelSelector="G",result="liquid")
+      feGaussianBlur(in="liquid",stdDeviation="4",result="height-src")
+      feColorMatrix(in="height-src",type="matrix",values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",result="height")
+      feSpecularLighting(in="height",surfaceScale="9",specularConstant="1.8",specularExponent="40",lighting-color="#ffffff",result="spec")
+        fePointLight(x="160",y="-80",z="120")
+      feComposite(in="spec",in2="liquid",operator="in",result="shine")
+      //- 字緣的暗邊
+      feColorMatrix(in="liquid",type="matrix",values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0",result="mask")
+      feMorphology(in="mask",operator="erode",radius="3",result="inner")
+      feGaussianBlur(in="inner",stdDeviation="3",result="inner-blur")
+      feComposite(in="mask",in2="inner-blur",operator="out",result="rim-shape")
+      feFlood(flood-color="#3a4466",flood-opacity="0.7",result="rim-color")
+      feComposite(in="rim-color",in2="rim-shape",operator="in",result="rim")
+      feGaussianBlur(in="mask",stdDeviation="6",result="shadow-blur")
+      feOffset(in="shadow-blur",dy="10",result="shadow-shape")
+      feFlood(flood-color="#28305a",flood-opacity="0.3",result="shadow-color")
+      feComposite(in="shadow-color",in2="shadow-shape",operator="in",result="shadow")
+      feMerge
+        feMergeNode(in="shadow")
+        feMergeNode(in="liquid")
+        feMergeNode(in="rim")
+        feMergeNode(in="shine")
+  //- 同樣以漸層畫粗的圓角外框, 字變得圓胖
+  text(x="250",y="75",fill="url(#liquid-chrome-face)",stroke="url(#liquid-chrome-face)",stroke-width="6",stroke-linejoin="round",filter="url(#liquid-chrome)") Hello World!

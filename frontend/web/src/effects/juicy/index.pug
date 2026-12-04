@@ -1,0 +1,18 @@
+svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 500 150",style="background:#7bdff2")
+  defs
+    linearGradient#juicy-face(x1="0",y1="0",x2="0",y2="1")
+      stop.top(offset="0.15",stop-color="#ffe14d")
+      stop.bottom(offset="0.9",stop-color="#ff8a00")
+    filter#juicy(x="-20%",y="-50%",width="140%",height="200%")
+      feGaussianBlur(in="SourceAlpha",stdDeviation="2.5",result="height")
+      feSpecularLighting(in="height",surfaceScale="5",specularConstant="1.1",specularExponent="22",lighting-color="#ffffff",result="spec")
+        fePointLight(x="180",y="-80",z="110")
+      feComposite(in="spec",in2="SourceAlpha",operator="in",result="shine")
+      feMerge
+        feMergeNode(in="SourceGraphic")
+        feMergeNode(in="shine")
+  //- 三層: 往下錯開的深色底座 ( 立體 ), 白色外框, 漸層的字面
+  text.base(x="250",y="75",transform="translate(0 7)",fill="#3b1f5c",stroke="#3b1f5c",stroke-width="20",stroke-linejoin="round") Hello World!
+  text.rim(x="250",y="75",fill="#3b1f5c",stroke="#3b1f5c",stroke-width="20",stroke-linejoin="round") Hello World!
+  text(x="250",y="75",fill="#ffffff",stroke="#ffffff",stroke-width="11",stroke-linejoin="round") Hello World!
+  text(x="250",y="75",fill="url(#juicy-face)",filter="url(#juicy)") Hello World!
