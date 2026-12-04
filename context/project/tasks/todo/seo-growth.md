@@ -51,7 +51,8 @@
 ## 6. 其它
 
  - [ ] 正式機 nginx 有暫時規則把 `/assets/fonts/` 等導到 v1 的目錄 ( 預計 2026-12 移除, 見 nginx 設定的註解 ). 站內新的檔案不要放在這些路徑下 ( 字型預覽圖因此放 `/assets/img/fonts/` )
- - [ ] servebase 上游 `@plotdb/srcbuild` ^0.1.12 -> ^0.1.13 ( view engine 重新編譯後第一次 render 缺 md5 / i18n, 部署後第一個請求 490 ). 已改好檔案交給 servebase agent, 尚未 commit. maketext 已更新 lockfile 並部署. 其它有 lockfile 的 servebase 專案需 `npm update @plotdb/srcbuild`
+ - [x] servebase 上游 `@plotdb/srcbuild` ^0.1.12 -> ^0.1.13 ( view engine 重新編譯後第一次 render 缺 md5 / i18n, 部署後第一個請求 490 ). servebase 0674f41 ( 2026-12-04 ); maketext 已更新 lockfile 並部署 ( 59d38747 )
+ - [ ] 其它有 lockfile 的 servebase 專案 ( makechart、makecolor 等 ) 需 `npm update @plotdb/srcbuild` 才會拿到修正
  - [ ] GitHub Dependabot 回報 plotdb/maketext 有 50 個依賴漏洞 ( critical 3 / high 26 )
 
 
