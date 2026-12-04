@@ -2,58 +2,10 @@ extends /modules/mt/base.pug
 block vars
   - url = "https://maketext.io/fancy/"
   - title = "Fancy Text Generator - Copy & Paste Fancy Fonts for Instagram & Discord · maketext.io"
-  - description = "Turn your text into 𝓯𝓪𝓷𝓬𝔂, 𝕓𝕠𝕝𝕕 and 𝔤𝔬𝔱𝔥𝔦𝔠 letters you can copy and paste into Instagram, TikTok, Discord, X and any app that shows unicode. Free, no sign-up."
+  - description = "100+ fancy text styles: turn your text into 𝓯𝓪𝓷𝓬𝔂, 𝕓𝕠𝕝𝕕 and 𝔤𝔬𝔱𝔥𝔦𝔠 letters you can copy and paste into Instagram, TikTok, Discord, X and any app that shows unicode. Free, no sign-up."
   - webapp = "maketext.io Fancy Text Generator"
-block head
-  style(type="text/css").
-    .line .item {
-      height: 120px;
-      position: relative;
-    }
-    .line .item:after, .line .item:before {
-      display: block;
-      content: "Copy";
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 70px;
-      text-align: center;
-      height: 29px;
-      line-height: 22px;
-      font-size: 16px;
-      background: #eee;
-      border-radius: 5px;
-      padding: 3px 7px;
-      transition: opacity 0.2s ease-in-out;
-      opacity: 0;
-    }
-    .line .item:hover:after {
-      opacity: 1;
-    }
-    .line .item.active:before {
-      opacity: 1;
-    }
-    .line .item:before {
-      content: "Copied";
-      background: #2b4;
-      color: #fff;
-      z-index: 1;
-    }
-  script(src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js")
 block body
-  #editor
-    .config
-      .row(style="max-width:1024px;margin:auto")
-        .col-12.col-sm-6
-          label Text
-          input#text-input.form-control.form-control-sm(value="Fancy Text!")
-        .col-12.col-sm-6
-          label UpperCase
-          .btn-group#text-case
-            .btn.btn-sm.btn-outline-dark(data-value="on") On
-            .btn.btn-sm.btn-outline-dark.active(data-value="off") Off
-
-  #landing.text-center
+  #landing.text-center.mt-fancy-hero
     include /modules/mt/carbon.pug
     .share
       span.mr-2 share with
@@ -61,27 +13,24 @@ block body
       span.mr-2 /
       a(href="https://x.com/intent/post?url=https://maketext.io/fancy/&text=copy%20%26%20paste%20fancy%20text%20generator",target="_blank") x
     .inner
-      .subtitle Let's make text fancy again
       h1 #[span Fancy Text Generator]
-      +nbr(2)
-      .widget
-        big First, type some texts to start with:
-        +nbr(2)
-        .input-group
-          input.form-control.input-lg(type="text", placeholder="for example, 'Fancy Text!'")
-          .input-group-append
-            .btn.btn-action.btn-block(onclick="scrollto('#top')") Make Fancy Text
-        br
-        a(href="/") or, style your text into cool text images #[i.fa.fa-arrow-right]
-  #top(style="transform:translate(0,-80px)")
-  .text-center: .big Then, click the fancy text effect you'd like to use
-  +nbr(2)
-  #gallery.gallery(style="text-align:center;font-size:32px;line-height:120px")
-    each i in [1,2,3,4,5,6,7,8]
-      .line
-        .item 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!
-        .item 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!
-  +nbr(2)
+      .mt-effect-desc #[span#fancy-count 100+] styles of 𝓯𝓪𝓷𝓬𝔂 letters to copy & paste. Type below, tap any style to copy.
+  .mt-fancy
+    .mt-fancy-bar
+      .mt-fancy-row
+        input#text-input.form-control(type="text",placeholder="Type your text here, e.g. Fancy Text!",autocomplete="off")
+        .btn-group#text-case
+          .btn.btn-sm.btn-outline-dark.active(data-value="off") Aa
+          .btn.btn-sm.btn-outline-dark(data-value="on") AA
+      #fancy-nav
+        a(href="#fancy-letters") Fancy Letters
+        a(href="#fancy-bubbles") Bubbles & Boxes
+        a(href="#fancy-lookalike") Look-alike Alphabets
+        a(href="#fancy-marks") Lines & Marks
+        a(href="#fancy-decorated") Decorated
+        a(href="#fancy-combos") Combos
+    #fancy-list
+  +nbr(3)
   .text-center: big: a(href="/")
     div need cool text in images?
     div check out the cool text generator!
@@ -105,7 +54,7 @@ block body
     .sep
     ol
       li Type or paste your text in the box at the top.
-      li Scroll through the styles: 𝓼𝓬𝓻𝓲𝓹𝓽, 𝔤𝔬𝔱𝔥𝔦𝔠, 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜, 𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤, 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎, ⓑⓤⓑⓑⓛⓔ, 🆂🆀🆄🅰🆁🅴, ꜱᴍᴀʟʟ ᴄᴀᴘꜱ and more.
+      li Scroll through 100+ styles: 𝓼𝓬𝓻𝓲𝓹𝓽, 𝔤𝔬𝔱𝔥𝔦𝔠, 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜, 𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤, 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎, ⓑⓤⓑⓑⓛⓔ, 🆂🆀🆄🅰🆁🅴, ꜱᴍᴀʟʟ ᴄᴀᴘꜱ and more.
       li Tap the one you like to copy it, then paste it anywhere.
     br
     h3 Where can I paste fancy text?

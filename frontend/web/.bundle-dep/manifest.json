@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=787ace141d01",
+    "url": "/css/mt/index.css?v=db8d85b51689",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=a00957489408",
+    "url": "/css/mt/index.min.css?v=12d997c3631f",
     "refs": [],
     "generations": []
   },
@@ -82,14 +82,14 @@
     "generations": []
   },
   "/js/fancy/index.js": {
-    "url": "/js/fancy/index.js?v=2dff04a94581",
+    "url": "/js/fancy/index.js?v=b1aef0444a01",
     "refs": [
       "frontend/web/src/pug/fancy/index.pug"
     ],
     "generations": []
   },
   "/js/fancy/index.min.js": {
-    "url": "/js/fancy/index.min.js?v=28e15df9de5d",
+    "url": "/js/fancy/index.min.js?v=605fdcc3e589",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=ae25c2ee771a",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=82f8e32f4555",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=0a4b91e27c86",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=3440c52e1ccc",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -215,12 +215,12 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=47ace87a5089",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=fa3d77d88702",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=1b0f2ce363e6",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=fc9a9b8ab54a",
     "refs": [],
     "generations": []
   },

@@ -14,7 +14,7 @@ MAKETEXT = process.env.MAKETEXT or 'https://maketext.test'
 
 # key: [網址, 捲到哪個元素 ( 沒有則在頁首 )]
 shots =
-  fancy: ['/fancy/', '#gallery']
+  fancy: ['/fancy/', null]
   templates: ['/templates/', '#templates']
   'font-to-svg': ['/font-to-svg/?edit=1&t=Font%20to%20SVG&font=Pacifico', null]
   fonts: ['/font/', '.mt-font-grid']

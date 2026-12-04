@@ -551,7 +551,7 @@ if (!isApi) {
 pug_html = pug_html + "\u003Cdiv id=\"resources\"\u003E\u003Cdiv class=\"inner\"\u003E";
 var mtResources = [
   {url: "/templates/", img: "/assets/img/resources/templates.webp", name: "Text Templates", desc: "thumbnails, posts, stories, headers and stickers, ready in the right size."},
-  {url: "/fancy/", img: "/assets/img/resources/fancy.webp", name: "Fancy Text Generator", desc: "copy & paste 𝔣𝔞𝔫𝔠𝔶 unicode letters into Instagram, Discord and chats."},
+  {url: "/fancy/", img: "/assets/img/resources/fancy.webp", name: "Fancy Text Generator", desc: "100+ 𝔣𝔞𝔫𝔠𝔶 unicode letter styles to copy & paste into Instagram, Discord and chats."},
   {url: "/font/", img: "/assets/img/resources/fonts.webp", name: "Free Fonts", desc: "preview 100 free fonts with your words and download them as PNG."},
   {url: "/font-to-svg/", img: "/assets/img/resources/font-to-svg.webp", name: "Font to SVG", desc: "turn letters into vector paths for Cricut, Figma and the web."},
   {url: "/articles/awesome-text-makers/", img: "/assets/img/articles/awesome-text-makers/cover.webp", name: "Awesome Text Makers", desc: "our hand-picked list of other great text tools."}

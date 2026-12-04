@@ -1,0 +1,42 @@
+//- module
+// fancy text generator ( /fancy/, src/pug/fancy/index.pug, src/ls/fancy/index.ls ): 精簡的頂部, 黏在上方的輸入列, 各樣式的卡片
+#landing.mt-fancy-hero { height: auto; margin-bottom: 0; border-bottom: none; }
+#landing.mt-fancy-hero .inner { height: auto; position: relative; padding: 28px 0 12px; }
+#landing.mt-fancy-hero h1 { font-size: 3em; margin-bottom: 4px; }
+#landing.mt-fancy-hero .mt-effect-desc { color: #777; max-width: 640px; margin: 0 auto; }
+#landing.mt-fancy-hero .share { font-size: 1em; }
+.mt-fancy { position: relative; }
+.mt-fancy-bar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid #e5e5e5; padding: 12px 16px; }
+.mt-fancy-bar .mt-fancy-row { display: flex; gap: 12px; align-items: center; max-width: 1100px; margin: auto; }
+.mt-fancy-bar input { flex: 1; font-size: 1.2em; height: auto; padding: 8px 14px; border: 1px solid #93f9b9; box-shadow: 0 4px 10px -2px rgba(144,240,180,.5); }
+.mt-fancy-bar input:focus { box-shadow: 0 4px 10px -2px rgba(144,240,180,.8); border-color: #1d976c; }
+.mt-fancy-bar .btn-group { flex: none; }
+#fancy-nav { max-width: 1100px; margin: 8px auto 0; white-space: nowrap; overflow-x: auto; scrollbar-width: none; font-size: .85em; }
+#fancy-nav::-webkit-scrollbar { display: none; }
+#fancy-nav a { display: inline-block; padding: 2px 12px; margin-right: 6px; border-radius: 20px; background: #f1f3f4; color: #555; text-decoration: none; }
+#fancy-nav a:hover { background: #343a40; color: #fff; }
+#fancy-list { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+#fancy-list section { padding-top: 24px; }
+#fancy-list h2 { font-size: 1.2em; margin-bottom: 12px; }
+.mt-fancy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.mt-fancy-item { position: relative; padding: 10px 76px 12px 14px; border-radius: 8px; background: #f7f8f9; cursor: pointer; transition: background .15s ease-in-out, box-shadow .15s ease-in-out; outline: none; }
+.mt-fancy-item:hover, .mt-fancy-item:focus { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.mt-fancy-name { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+.mt-fancy-text { font-size: 1.45em; line-height: 1.6; min-height: 1.6em; word-break: break-word; white-space: pre-wrap; color: #222; }
+.mt-fancy-copy { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; padding: 3px 10px; border-radius: 5px; background: #e6e8ea; color: #555; transition: all .15s ease-in-out; }
+.mt-fancy-item:hover .mt-fancy-copy { background: #343a40; color: #fff; }
+.mt-fancy-item.active .mt-fancy-copy { background: #2b4; color: #fff; }
+.mt-fancy-item.active .mt-fancy-copy:before { content: "✓ Copied"; }
+.mt-fancy-item.active .mt-fancy-copy { font-size: 0; }
+.mt-fancy-item.active .mt-fancy-copy:before { font-size: 13px; }
+@media (max-width: 576px) {
+  #landing.mt-fancy-hero .inner { padding: 16px 0 4px; }
+  #landing.mt-fancy-hero h1 { font-size: 2em; }
+  #landing.mt-fancy-hero .mt-effect-desc { font-size: .9em; padding: 0 16px; }
+  #landing.mt-fancy-hero .share { display: none; }
+  .mt-fancy-bar { padding: 8px 12px; }
+  .mt-fancy-bar .mt-fancy-row { gap: 8px; }
+  .mt-fancy-bar input { font-size: 1em; padding: 6px 10px; }
+  .mt-fancy-grid { grid-template-columns: 1fr; gap: 8px; }
+  .mt-fancy-text { font-size: 1.25em; }
+}

@@ -1,75 +1,397 @@
-var index, maps, fancify, editor, items, update, clipboard, scrollto;
-index = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-maps = [['𝓐', '𝓑', '𝓒', '𝓓', '𝓔', '𝓕', '𝓖', '𝓗', '𝓘', '𝓙', '𝓚', '𝓛', '𝓜', '𝓝', '𝓞', '𝓟', '𝓠', '𝓡', '𝓢', '𝓣', '𝓤', '𝓥', '𝓦', '𝓧', '𝓨', '𝓩', '𝓪', '𝓫', '𝓬', '𝓭', '𝓮', '𝓯', '𝓰', '𝓱', '𝓲', '𝓳', '𝓴', '𝓵', '𝓶', '𝓷', '𝓸', '𝓹', '𝓺', '𝓻', '𝓼', '𝓽', '𝓾', '𝓿', '𝔀', '𝔁', '𝔂', '𝔃'], ['𝔄', '𝔅', 'ℭ', '𝔇', '𝔈', '𝔉', '𝔊', 'ℌ', 'ℑ', '𝔍', '𝔎', '𝔏', '𝔐', '𝔑', '𝔒', '𝔓', '𝔔', 'ℜ', '𝔖', '𝔗', '𝔘', '𝔙', '𝔚', '𝔛', '𝔜', 'ℨ', '𝔞', '𝔟', '𝔠', '𝔡', '𝔢', '𝔣', '𝔤', '𝔥', '𝔦', '𝔧', '𝔨', '𝔩', '𝔪', '𝔫', '𝔬', '𝔭', '𝔮', '𝔯', '𝔰', '𝔱', '𝔲', '𝔳', '𝔴', '𝔵', '𝔶', '𝔷'], ['𝕬', '𝕭', '𝕮', '𝕯', '𝕰', '𝕱', '𝕲', '𝕳', '𝕴', '𝕵', '𝕶', '𝕷', '𝕸', '𝕹', '𝕺', '𝕻', '𝕼', '𝕽', '𝕾', '𝕿', '𝖀', '𝖁', '𝖂', '𝖃', '𝖄', '𝖅', '𝖆', '𝖇', '𝖈', '𝖉', '𝖊', '𝖋', '𝖌', '𝖍', '𝖎', '𝖏', '𝖐', '𝖑', '𝖒', '𝖓', '𝖔', '𝖕', '𝖖', '𝖗', '𝖘', '𝖙', '𝖚', '𝖛', '𝖜', '𝖝', '𝖞', '𝖟'], ['𝒜', '𝐵', '𝒞', '𝒟', '𝐸', '𝐹', '𝒢', '𝐻', '𝐼', '𝒥', '𝒦', '𝐿', '𝑀', '𝒩', '𝒪', '𝒫', '𝒬', '𝑅', '𝒮', '𝒯', '𝒰', '𝒱', '𝒲', '𝒳', '𝒴', '𝒵', '𝒶', '𝒷', '𝒸', '𝒹', '𝑒', '𝒻', '𝑔', '𝒽', '𝒾', '𝒿', '𝓀', '𝓁', '𝓂', '𝓃', '𝑜', '𝓅', '𝓆', '𝓇', '𝓈', '𝓉', '𝓊', '𝓋', '𝓌', '𝓍', '𝓎', '𝓏'], ['𝔸', '𝔹', 'ℂ', '𝔻', '𝔼', '𝔽', '𝔾', 'ℍ', '𝕀', '𝕁', '𝕂', '𝕃', '𝕄', 'ℕ', '𝕆', 'ℙ', 'ℚ', 'ℝ', '𝕊', '𝕋', '𝕌', '𝕍', '𝕎', '𝕏', '𝕐', 'ℤ', '𝕒', '𝕓', '𝕔', '𝕕', '𝕖', '𝕗', '𝕘', '𝕙', '𝕚', '𝕛', '𝕜', '𝕝', '𝕞', '𝕟', '𝕠', '𝕡', '𝕢', '𝕣', '𝕤', '𝕥', '𝕦', '𝕧', '𝕨', '𝕩', '𝕪', '𝕫', '𝟘', '𝟙', '𝟚', '𝟛', '𝟜', '𝟝', '𝟞', '𝟟', '𝟠', '𝟡'], ['Ａ', 'Ｂ', 'Ｃ', 'Ｄ', 'Ｅ', 'Ｆ', 'Ｇ', 'Ｈ', 'Ｉ', 'Ｊ', 'Ｋ', 'Ｌ', 'Ｍ', 'Ｎ', 'Ｏ', 'Ｐ', 'Ｑ', 'Ｒ', 'Ｓ', 'Ｔ', 'Ｕ', 'Ｖ', 'Ｗ', 'Ｘ', 'Ｙ', 'Ｚ', 'ａ', 'ｂ', 'ｃ', 'ｄ', 'ｅ', 'ｆ', 'ｇ', 'ｈ', 'ｉ', 'ｊ', 'ｋ', 'ｌ', 'ｍ', 'ｎ', 'ｏ', 'ｐ', 'ｑ', 'ｒ', 'ｓ', 'ｔ', 'ｕ', 'ｖ', 'ｗ', 'ｘ', 'ｙ', 'ｚ', '０', '１', '２', '３', '４', '５', '６', '７', '８', '９'], ['🅰', '🅱', '🅲', '🅳', '🅴', '🅵', '🅶', '🅷', '🅸', '🅹', '🅺', '🅻', '🅼', '🅽', '🅾', '🅿', '🆀', '🆁', '🆂', '🆃', '🆄', '🆅', '🆆', '🆇', '🆈', '🆉', '🅰', '🅱', '🅲', '🅳', '🅴', '🅵', '🅶', '🅷', '🅸', '🅹', '🅺', '🅻', '🅼', '🅽', '🅾', '🅿', '🆀', '🆁', '🆂', '🆃', '🆄', '🆅', '🆆', '🆇', '🆈', '🆉'], ['🄰', '🄱', '🄲', '🄳', '🄴', '🄵', '🄶', '🄷', '🄸', '🄹', '🄺', '🄻', '🄼', '🄽', '🄾', '🄿', '🅀', '🅁', '🅂', '🅃', '🅄', '🅅', '🅆', '🅇', '🅈', '🅉', '🄰', '🄱', '🄲', '🄳', '🄴', '🄵', '🄶', '🄷', '🄸', '🄹', '🄺', '🄻', '🄼', '🄽', '🄾', '🄿', '🅀', '🅁', '🅂', '🅃', '🅄', '🅅', '🅆', '🅇', '🅈', '🅉'], ['Ⓐ', 'Ⓑ', 'Ⓒ', 'Ⓓ', 'Ⓔ', 'Ⓕ', 'Ⓖ', 'Ⓗ', 'Ⓘ', 'Ⓙ', 'Ⓚ', 'Ⓛ', 'Ⓜ', 'Ⓝ', 'Ⓞ', 'Ⓟ', 'Ⓠ', 'Ⓡ', 'Ⓢ', 'Ⓣ', 'Ⓤ', 'Ⓥ', 'Ⓦ', 'Ⓧ', 'Ⓨ', 'Ⓩ', 'ⓐ', 'ⓑ', 'ⓒ', 'ⓓ', 'ⓔ', 'ⓕ', 'ⓖ', 'ⓗ', 'ⓘ', 'ⓙ', 'ⓚ', 'ⓛ', 'ⓜ', 'ⓝ', 'ⓞ', 'ⓟ', 'ⓠ', 'ⓡ', 'ⓢ', 'ⓣ', 'ⓤ', 'ⓥ', 'ⓦ', 'ⓧ', 'ⓨ', 'ⓩ', '⓪', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'], ['🅐', '🅑', '🅒', '🅓', '🅔', '🅕', '🅖', '🅗', '🅘', '🅙', '🅚', '🅛', '🅜', '🅝', '🅞', '🅟', '🅠', '🅡', '🅢', '🅣', '🅤', '🅥', '🅦', '🅧', '🅨', '🅩', '🅐', '🅑', '🅒', '🅓', '🅔', '🅕', '🅖', '🅗', '🅘', '🅙', '🅚', '🅛', '🅜', '🅝', '🅞', '🅟', '🅠', '🅡', '🅢', '🅣', '🅤', '🅥', '🅦', '🅧', '🅨', '🅩'], ['⒜', '⒝', '⒞', '⒟', '⒠', '⒡', '⒢', '⒣', '⒤', '⒥', '⒦', '⒧', '⒨', '⒩', '⒪', '⒫', '⒬', '⒭', '⒮', '⒯', '⒰', '⒱', '⒲', '⒳', '⒴', '⒵', '⒜', '⒝', '⒞', '⒟', '⒠', '⒡', '⒢', '⒣', '⒤', '⒥', '⒦', '⒧', '⒨', '⒩', '⒪', '⒫', '⒬', '⒭', '⒮', '⒯', '⒰', '⒱', '⒲', '⒳', '⒴', '⒵', '⑴', '⑵', '⑶', '⑷', '⑸', '⑹', '⑺', '⑻', '⑼'], ['🄐', '🄑', '🄒', '🄓', '🄔', '🄕', '🄖', '🄗', '🄘', '🄙', '🄚', '🄛', '🄜', '🄝', '🄞', '🄟', '🄠', '🄡', '🄢', '🄣', '🄤', '🄥', '🄦', '🄧', '🄨', '🄩', '🄐', '🄑', '🄒', '🄓', '🄔', '🄕', '🄖', '🄗', '🄘', '🄙', '🄚', '🄛', '🄜', '🄝', '🄞', '🄟', '🄠', '🄡', '🄢', '🄣', '🄤', '🄥', '🄦', '🄧', '🄨', '🄩'], ['𝐀', '𝐁', '𝐂', '𝐃', '𝐄', '𝐅', '𝐆', '𝐇', '𝐈', '𝐉', '𝐊', '𝐋', '𝐌', '𝐍', '𝐎', '𝐏', '𝐐', '𝐑', '𝐒', '𝐓', '𝐔', '𝐕', '𝐖', '𝐗', '𝐘', '𝐙', '𝐚', '𝐛', '𝐜', '𝐝', '𝐞', '𝐟', '𝐠', '𝐡', '𝐢', '𝐣', '𝐤', '𝐥', '𝐦', '𝐧', '𝐨', '𝐩', '𝐪', '𝐫', '𝐬', '𝐭', '𝐮', '𝐯', '𝐰', '𝐱', '𝐲', '𝐳', '𝟎', '𝟏', '𝟐', '𝟑', '𝟒', '𝟓', '𝟔', '𝟕', '𝟖', '𝟗'], ['𝘈', '𝘉', '𝘊', '𝘋', '𝘌', '𝘍', '𝘎', '𝘏', '𝘐', '𝘑', '𝘒', '𝘓', '𝘔', '𝘕', '𝘖', '𝘗', '𝘘', '𝘙', '𝘚', '𝘛', '𝘜', '𝘝', '𝘞', '𝘟', '𝘠', '𝘡', '𝘢', '𝘣', '𝘤', '𝘥', '𝘦', '𝘧', '𝘨', '𝘩', '𝘪', '𝘫', '𝘬', '𝘭', '𝘮', '𝘯', '𝘰', '𝘱', '𝘲', '𝘳', '𝘴', '𝘵', '𝘶', '𝘷', '𝘸', '𝘹', '𝘺', '𝘻'], ['𝘼', '𝘽', '𝘾', '𝘿', '𝙀', '𝙁', '𝙂', '𝙃', '𝙄', '𝙅', '𝙆', '𝙇', '𝙈', '𝙉', '𝙊', '𝙋', '𝙌', '𝙍', '𝙎', '𝙏', '𝙐', '𝙑', '𝙒', '𝙓', '𝙔', '𝙕', '𝙖', '𝙗', '𝙘', '𝙙', '𝙚', '𝙛', '𝙜', '𝙝', '𝙞', '𝙟', '𝙠', '𝙡', '𝙢', '𝙣', '𝙤', '𝙥', '𝙦', '𝙧', '𝙨', '𝙩', '𝙪', '𝙫', '𝙬', '𝙭', '𝙮', '𝙯'], ['𝙰', '𝙱', '𝙲', '𝙳', '𝙴', '𝙵', '𝙶', '𝙷', '𝙸', '𝙹', '𝙺', '𝙻', '𝙼', '𝙽', '𝙾', '𝙿', '𝚀', '𝚁', '𝚂', '𝚃', '𝚄', '𝚅', '𝚆', '𝚇', '𝚈', '𝚉', '𝚊', '𝚋', '𝚌', '𝚍', '𝚎', '𝚏', '𝚐', '𝚑', '𝚒', '𝚓', '𝚔', '𝚕', '𝚖', '𝚗', '𝚘', '𝚙', '𝚚', '𝚛', '𝚜', '𝚝', '𝚞', '𝚟', '𝚠', '𝚡', '𝚢', '𝚣', '𝟶', '𝟷', '𝟸', '𝟹', '𝟺', '𝟻', '𝟼', '𝟽', '𝟾', '𝟿'], ['ᴀ', 'ʙ', 'ᴄ', 'ᴅ', 'ᴇ', 'ꜰ', 'ɢ', 'ʜ', 'ɪ', 'ᴊ', 'ᴋ', 'ʟ', 'ᴍ', 'ɴ', 'ᴏ', 'ᴘ', 'Q', 'ʀ', 'ꜱ', 'ᴛ', 'ᴜ', 'ᴠ', 'ᴡ', 'x', 'ʏ', 'ᴢ', 'ᴀ', 'ʙ', 'ᴄ', 'ᴅ', 'ᴇ', 'ꜰ', 'ɢ', 'ʜ', 'ɪ', 'ᴊ', 'ᴋ', 'ʟ', 'ᴍ', 'ɴ', 'ᴏ', 'ᴘ', 'Q', 'ʀ', 'ꜱ', 'ᴛ', 'ᴜ', 'ᴠ', 'ᴡ', 'x', 'ʏ', 'ᴢ']];
-fancify = function(input, idx){
-  var ret, i$, len$, c;
-  ret = [];
-  for (i$ = 0, len$ = input.length; i$ < len$; ++i$) {
-    c = input[i$];
-    ret.push(!~index.indexOf(c)
-      ? c
-      : maps[idx][index.indexOf(c)]);
-  }
-  return ret.join('');
+var abc, cp, math, chars, range, maps, charsOf, map, mark, each, between, wrap, pipe, regional, flipPunct, flipMap, flip, mirror, zalgo, m, groups, config, input, list, items, i$, len$, g, section, grid, j$, ref$, len1$, ref1$, key, name, fn, item, update, copy, copied;
+abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+cp = function(it){
+  return String.fromCodePoint(it);
 };
-editor = {
-  config: {}
+math = function(up, digit, holes){
+  var m, i$, i;
+  holes == null && (holes = {});
+  m = {};
+  for (i$ = 0; i$ < 52; ++i$) {
+    i = i$;
+    m[abc[i]] = cp(up + i);
+  }
+  if (digit) {
+    for (i$ = 0; i$ < 10; ++i$) {
+      i = i$;
+      m[abc[52 + i]] = cp(digit + i);
+    }
+  }
+  return import$(m, holes);
 };
-items = Array.from(document.querySelectorAll('#gallery .item'));
-update = function(input){
-  if (!input) {
-    input = document.querySelector('#text-input').value;
+chars = function(upper, lower, digits){
+  var ref$, u, l, d, m, i$, i;
+  ref$ = [upper, lower || upper, digits].map(function(it){
+    if (it) {
+      return Array.from(it);
+    } else {
+      return null;
+    }
+  }), u = ref$[0], l = ref$[1], d = ref$[2];
+  m = {};
+  for (i$ = 0; i$ < 26; ++i$) {
+    i = i$;
+    m[abc[i]] = u[i];
+    m[abc[26 + i]] = l[i];
   }
-  if (!input) {
-    input = 'Fancy Text!';
+  if (d) {
+    for (i$ = 0; i$ < 10; ++i$) {
+      i = i$;
+      m[abc[52 + i]] = d[i];
+    }
   }
-  if (editor.config.uppercase) {
-    input = input.toUpperCase();
+  return m;
+};
+range = function(up, low, digits){
+  var m, i$, i;
+  m = {};
+  for (i$ = 0; i$ < 26; ++i$) {
+    i = i$;
+    m[abc[i]] = cp(up + i);
+    m[abc[26 + i]] = cp((low || up) + i);
   }
-  return items.map(function(d, i){
-    var text;
-    d.innerHTML = text = fancify(input, i);
-    return d.setAttribute('data-clipboard-text', text);
+  if (digits) {
+    Array.from(digits).map(function(d, i){
+      return m[abc[52 + i]] = d;
+    });
+  }
+  return m;
+};
+maps = {
+  bold: math(0x1D400, 0x1D7CE),
+  italic: math(0x1D434, null, {
+    h: 'ℎ'
+  }),
+  "bold-italic": math(0x1D468),
+  script: math(0x1D49C, null, {
+    B: 'ℬ',
+    E: 'ℰ',
+    F: 'ℱ',
+    H: 'ℋ',
+    I: 'ℐ',
+    L: 'ℒ',
+    M: 'ℳ',
+    R: 'ℛ',
+    e: 'ℯ',
+    g: 'ℊ',
+    o: 'ℴ'
+  }),
+  "bold-script": math(0x1D4D0),
+  fraktur: math(0x1D504, null, {
+    C: 'ℭ',
+    H: 'ℌ',
+    I: 'ℑ',
+    R: 'ℜ',
+    Z: 'ℨ'
+  }),
+  "bold-fraktur": math(0x1D56C),
+  double: math(0x1D538, 0x1D7D8, {
+    C: 'ℂ',
+    H: 'ℍ',
+    N: 'ℕ',
+    P: 'ℙ',
+    Q: 'ℚ',
+    R: 'ℝ',
+    Z: 'ℤ'
+  }),
+  sans: math(0x1D5A0, 0x1D7E2),
+  "sans-bold": math(0x1D5D4, 0x1D7EC),
+  "sans-italic": math(0x1D608),
+  "sans-bold-italic": math(0x1D63C),
+  mono: math(0x1D670, 0x1D7F6),
+  wide: range(0xFF21, 0xFF41, "０１２３４５６７８９"),
+  circled: range(0x24B6, 0x24D0, "⓪①②③④⑤⑥⑦⑧⑨"),
+  "circled-dark": range(0x1F150, null, "⓿❶❷❸❹❺❻❼❽❾"),
+  squared: range(0x1F130),
+  "squared-dark": range(0x1F170),
+  paren: range(0x1F110, 0x249C, "0⑴⑵⑶⑷⑸⑹⑺⑻⑼"),
+  "small-caps": chars("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"),
+  'super': chars("ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻ", "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ", "⁰¹²³⁴⁵⁶⁷⁸⁹"),
+  sub: chars("ₐbcdₑfgₕᵢⱼₖₗₘₙₒₚqᵣₛₜᵤᵥwₓyz", null, "₀₁₂₃₄₅₆₇₈₉"),
+  flip: chars("∀ᙠƆᗡƎℲ⅁HIſꓘ˥WNOԀΌᴚS⊥∩ΛMX⅄Z", "ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz", "0ƖᄅƐㄣϛ9ㄥ86"),
+  mirror: chars("AᙠƆᗡƎꟻᎮHIႱꓘ⅃MИOꟼỌЯƧTUVWXYZ", "ɒdɔbɘʇϱʜiįʞlmnoqpɿƨƚuvwxγz"),
+  asian: chars("卂乃匚刀乇下厶卄工丁长乚从𠘨口尸㔿尺丂丅凵リ山乂丫乙"),
+  currency: chars("₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ"),
+  greek: chars("ΛBᄃDΣFGΉIJKᄂMПӨPQЯƧƬЦVЩXYZ"),
+  "greek-lower": chars("αв¢∂єƒgнιנкℓмησρqяѕтυνωχуz"),
+  cyrillic: chars("ДБҀↁЄFБНІЈЌLМИФРQЯЅГЦVЩЖЧZ"),
+  ethiopic: chars("ልጌርዕቿቻኗዘጎጋጕረጠክዐየዒዪነፕሁሀሠሸሃጊ"),
+  yi: chars("ꍏꌃꏳꀷꏂꎇꁅꀍꀤ꒻ꀘ꒒ꎭꈤꂦᖘꆰꋪꌚ꓄ꀎ꒦ꅐꉧꌩꁴ"),
+  cherokee: chars("ᎪᏴᏟᎠᎬҒᏀᎻᏆᎫᏦᏞᎷΝᎾᏢϘᎡՏͲႮᏙᎳХᎽᏃ"),
+  cherokee2: chars("ᏗᏰፈᎴᏋᎦᎶᏂᎥᏠᏦᏝᎷᏁᎧᎮᎤᏒᏕᏖᏬᏉᏇጀᎩፚ"),
+  canadian: chars("ᗩᗷᑕᗪEᖴGᕼIᒍKᒪᗰᑎOᑭᑫᖇᔕTᑌᐯᗯ᙭Yᘔ"),
+  canadian2: chars("ᗅᗷᑕᗞᗴᖴᏀᕼᏆᒍᏦᏞᗰᑎᝪᑭᑫᖇᔑᎢᑌᐯᗯ᙭ᎩᏃ"),
+  thai: chars("ค๒ς๔єŦﻮђเןкɭ๓ภ๏קợгรՇยשฬאץչ"),
+  hook: chars("ąცƈɖɛʄɠɧıʝƙƖɱŋơ℘զཞʂɬų۷ῳҳყʑ"),
+  armenian: chars("ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ"),
+  latin: chars("ÄßÇÐÈ£GHÌJKLMñÖþQR§†ÚVW×¥Z", "äßçðèfghìjklmñöþqr§†úvw×ÿz"),
+  slashed: chars("ȺɃȻĐɆFǤĦƗɈꝀŁMNØⱣꝖɌSŦᵾVWXɎƵ", "ⱥƀȼđɇfǥħɨɉꝁłmnøᵽꝗɍsŧᵾvwxɏƶ"),
+  "tai-viet": chars("ꪖ᥇ᥴᦔꫀᠻᧁꫝ꠸꠹ᛕꪶꪑꪀꪮρꪇ᥅𝘴𝓽ꪊꪜ᭙᥊ꪗɀ"),
+  rune: chars("ᚨᛒᏟᛞᛖᚠᏀᚺᛁᛃᛕᛚᛗᚾᛟᚹᛩᚱᛊᛏᚢᛉᚹᚷᛦZ")
+};
+charsOf = function(from, to){
+  var o;
+  o = {};
+  Array.from(to).map(function(c, i){
+    return o[Array.from(from)[i]] = c;
+  });
+  return o;
+};
+map = function(m){
+  return function(t){
+    return Array.from(t).map(function(it){
+      return m[it] || it;
+    }).join('');
+  };
+};
+mark = function(){
+  var codes, res$, i$, to$;
+  res$ = [];
+  for (i$ = 0, to$ = arguments.length; i$ < to$; ++i$) {
+    res$.push(arguments[i$]);
+  }
+  codes = res$;
+  return function(t){
+    return Array.from(t).map(function(it){
+      if (/\s/.test(it)) {
+        return it;
+      } else {
+        return it + codes.map(cp).join('');
+      }
+    }).join('');
+  };
+};
+each = function(l, r){
+  return function(t){
+    return Array.from(t).map(function(it){
+      if (/\s/.test(it)) {
+        return it;
+      } else {
+        return l + it + r;
+      }
+    }).join('');
+  };
+};
+between = function(s){
+  return function(t){
+    return t.split(' ').map(function(it){
+      return Array.from(it).join(s);
+    }).join(s === ' ' ? '   ' : ' ');
+  };
+};
+wrap = function(l, r){
+  return function(t){
+    return l + t + r;
+  };
+};
+pipe = function(){
+  var fs, res$, i$, to$;
+  res$ = [];
+  for (i$ = 0, to$ = arguments.length; i$ < to$; ++i$) {
+    res$.push(arguments[i$]);
+  }
+  fs = res$;
+  return function(t){
+    return fs.reduce(function(a, f){
+      return f(a);
+    }, t);
+  };
+};
+regional = function(t){
+  return Array.from(t).map(function(it){
+    var i;
+    i = abc.indexOf(it);
+    if (i < 0 || i >= 52) {
+      return it;
+    } else {
+      return cp(0x1F1E6 + i % 26) + cp(0x200B);
+    }
+  }).join('');
+};
+flipPunct = charsOf("!?.,'\"()[]{}<>", "¡¿˙',„)(][}{><");
+flipMap = import$(import$({}, maps.flip), flipPunct);
+flip = function(t){
+  return Array.from(map(flipMap)(t)).reverse().join('');
+};
+mirror = function(t){
+  return Array.from(map(maps.mirror)(t)).reverse().join('');
+};
+zalgo = function(t){
+  var up, down, pick;
+  up = [0x030D, 0x030E, 0x0304, 0x0305, 0x033F, 0x0311, 0x0306, 0x0310, 0x0352, 0x0357, 0x0351, 0x0307, 0x0308, 0x030A, 0x0342, 0x0343, 0x0344, 0x034A, 0x034B, 0x034C];
+  down = [0x0316, 0x0317, 0x0318, 0x0319, 0x031C, 0x031D, 0x031E, 0x031F, 0x0320, 0x0324, 0x0325, 0x0326, 0x0329, 0x032A, 0x032B, 0x032C, 0x032D, 0x032E, 0x032F, 0x0330];
+  pick = function(list, n){
+    var i;
+    return (function(){
+      var i$, to$, results$ = [];
+      for (i$ = 0, to$ = n; i$ < to$; ++i$) {
+        i = i$;
+        results$.push(cp(list[Math.floor(Math.random() * list.length)]));
+      }
+      return results$;
+    }()).join('');
+  };
+  return Array.from(t).map(function(it){
+    if (/\s/.test(it)) {
+      return it;
+    } else {
+      return it + pick(up, 1 + Math.floor(Math.random() * 3)) + pick(down, 1 + Math.floor(Math.random() * 3));
+    }
+  }).join('');
+};
+m = function(k){
+  return map(maps[k]);
+};
+groups = [
+  {
+    key: 'letters',
+    name: "Fancy Letters",
+    list: [['bold', "Bold", m('bold')], ['italic', "Italic", m('italic')], ['bold-italic', "Bold Italic", m('bold-italic')], ['script', "Script", m('script')], ['bold-script', "Bold Script", m('bold-script')], ['fraktur', "Gothic", m('fraktur')], ['bold-fraktur', "Bold Gothic", m('bold-fraktur')], ['double', "Double Struck", m('double')], ['sans', "Sans", m('sans')], ['sans-bold', "Sans Bold", m('sans-bold')], ['sans-italic', "Sans Italic", m('sans-italic')], ['sans-bold-italic', "Sans Bold Italic", m('sans-bold-italic')], ['mono', "Monospace", m('mono')], ['wide', "Fullwidth", m('wide')], ['aesthetic', "Aesthetic", pipe(m('wide'), between(' '))], ['small-caps', "Small Caps", m('small-caps')], ['super', "Superscript", m('super')], ['sub', "Subscript", m('sub')], ['flip', "Upside Down", flip], ['mirror', "Mirrored", mirror]]
+  }, {
+    key: 'bubbles',
+    name: "Bubbles & Boxes",
+    list: [['circled', "Bubble", m('circled')], ['circled-dark', "Black Bubble", m('circled-dark')], ['squared', "Square", m('squared')], ['squared-dark', "Black Square", m('squared-dark')], ['paren', "Parenthesized", m('paren')], ['regional', "Letter Tiles", regional], ['brackets', "Brackets", each('【', '】')], ['corner', "Corner Brackets", each('『', '』')], ['lenticular', "Lenticular", each('〖', '〗')], ['boxed', "Boxed", each('[̲̅', ']')], ['angle', "Angle", each('⟦', '⟧')], ['curly', "Curly", each('⦃', '⦄')], ['chevron', "Chevrons", each('⟨', '⟩')], ['quote', "Quote Brackets", each('「', '」')], ['shell', "Tortoise Shell", each('〔', '〕')], ['paren-each', "Round", each('(', ')')]]
+  }, {
+    key: 'lookalike',
+    name: "Look-alike Alphabets",
+    list: [['asian', "Asian Style", m('asian')], ['currency', "Currency", m('currency')], ['greek', "Greek Style", m('greek')], ['greek-lower', "Greek Lowercase", m('greek-lower')], ['cyrillic', "Russian Style", m('cyrillic')], ['ethiopic', "Ethiopic", m('ethiopic')], ['yi', "Yi Script", m('yi')], ['cherokee', "Cherokee", m('cherokee')], ['cherokee2', "Cherokee Lowercase", m('cherokee2')], ['canadian', "Canadian Aboriginal", m('canadian')], ['canadian2', "Canadian Bold", m('canadian2')], ['thai', "Thai Style", m('thai')], ['hook', "Hooked", m('hook')], ['armenian', "Armenian Style", m('armenian')], ['latin', "Accented", m('latin')], ['slashed', "Slashed", m('slashed')], ['tai-viet', "Cute Curly", m('tai-viet')], ['rune', "Runic", m('rune')]]
+  }, {
+    key: 'marks',
+    name: "Lines & Marks",
+    list: [['strike', "Strikethrough", mark(0x0336)], ['slash', "Slash Through", mark(0x0338)], ['short-slash', "Short Slash", mark(0x0337)], ['wave', "Tilde Through", mark(0x0334)], ['underline', "Underline", mark(0x0332)], ['double-underline', "Double Underline", mark(0x0333)], ['overline', "Overline", mark(0x0305)], ['over-under', "Over & Underline", mark(0x0305, 0x0332)], ['cross-above', "Cross Above", mark(0x033D)], ['dots-below', "Dots Below", mark(0x0324)], ['arrow-below', "Arrow Below", mark(0x034E)], ['seagull', "Seagull Below", mark(0x033C)], ['bridge', "Bridge", mark(0x0346)], ['x-below', "X Below", mark(0x0353)], ['diaeresis', "Diaeresis", mark(0x0308)], ['zalgo', "Glitch ( Zalgo )", zalgo], ['spaced', "Spaced", between(' ')], ['dots', "Dotted", between('·')], ['stars-between', "Stars", between('☆')], ['hearts-between', "Hearts", between('♡')], ['sparkles-between', "Sparkles", between('✧')], ['tilde-between', "Wavy", between('~')]]
+  }, {
+    key: 'decorated',
+    name: "Decorated",
+    list: [['fancy-wings', "Royal", wrap('꧁༺ ', ' ༻꧂')], ['star-wave', "Star Wave", wrap('★彡 ', ' 彡★')], ['sparkle', "Sparkle", wrap('✧･ﾟ: *✧･ﾟ:* ', ' *:･ﾟ✧*:･ﾟ✧')], ['heart', "Hearts", wrap('♡ ', ' ♡')], ['heart-hug', "Heart Hug", wrap('(っ◔◡◔)っ ♥ ', ' ♥')], ['music', "Music", wrap('·.¸¸.·♩♪♫ ', ' ♫♪♩·.¸¸.·')], ['flourish', "Flourish", wrap('•°¯`•• ', ' ••´¯°•')], ['wave-line', "Wave", wrap('¸„.-•~¹°”ˆ˜¨ ', ' ¨˜ˆ”°¹~•-.„¸')], ['bars', "Equalizer", wrap('▁ ▂ ▄ ▅ ▆ ▇ █ ', ' █ ▇ ▆ ▅ ▄ ▂ ▁')], ['blocks', "Pixel", wrap('▀▄▀▄▀▄ ', ' ▄▀▄▀▄▀')], ['flowers', "Flowers", wrap('✿ ', ' ✿')], ['stars', "Stars", wrap('☆ﾟ.*･｡ﾟ ', ' ﾟ｡･*.ﾟ☆')], ['fire', "Fire", wrap('🔥 ', ' 🔥')], ['lightning', "Lightning", wrap('⚡ ', ' ⚡')], ['arrows', "Arrows", wrap('➶➶➶➶➶ ', ' ➷➷➷➷➷')], ['guillemets', "Double Angle", wrap('« ', ' »')], ['tribal', "Tribal", wrap('⫷ ', ' ⫸')], ['banner', "Banner", wrap('▶ ', ' ◀')], ['diamond', "Diamond", wrap('◆◇ ', ' ◇◆')], ['bow', "Ribbon", wrap('୨୧ ', ' ୨୧')], ['crown', "Crown", wrap('♛ ', ' ♛')], ['skull', "Skull", wrap('☠ ', ' ☠')]]
+  }, {
+    key: 'combos',
+    name: "Combos",
+    list: [['royal-script', "Royal Script", pipe(m('bold-script'), wrap('꧁༺ ', ' ༻꧂'))], ['star-gothic', "Star Gothic", pipe(m('bold-fraktur'), wrap('★彡 ', ' 彡★'))], ['cute-bubble', "Cute Bubble", pipe(m('circled'), wrap('ʚ ', ' ɞ'))], ['aesthetic-sparkle', "Aesthetic Sparkle", pipe(m('wide'), between(' '), wrap('✧ ', ' ✧'))], ['heart-script', "Heart Script", pipe(m('script'), wrap('♡ ', ' ♡'))], ['gamer', "Gamer Tag", pipe(m('squared-dark'), wrap('꧁', '꧂'))], ['dark-gothic', "Dark Gothic", pipe(m('bold-fraktur'), wrap('†', '†'))], ['strike-mono', "Strike Mono", pipe(m('mono'), mark(0x0336))], ['underline-bold', "Bold Underline", pipe(m('bold'), mark(0x0332))], ['tiny-stars', "Tiny Stars", pipe(m('small-caps'), between('⋆'))], ['flower-italic', "Flower Italic", pipe(m('sans-italic'), wrap('❀ ', ' ❀'))], ['japanese', "Japanese Style", pipe(m('asian'), wrap('【', '】'))], ['vaporwave', "Vaporwave", pipe(m('wide'), wrap('▁ ▂ ▄ ', ' ▄ ▂ ▁'))], ['cursed', "Cursed", pipe(m('bold-fraktur'), zalgo)]]
+  }
+];
+config = {
+  upper: false
+};
+input = document.querySelector('#text-input');
+list = document.querySelector('#fancy-list');
+items = [];
+for (i$ = 0, len$ = groups.length; i$ < len$; ++i$) {
+  g = groups[i$];
+  section = document.createElement('section');
+  section.id = "fancy-" + g.key;
+  section.innerHTML = "<h2>" + g.name + " <small class='text-muted'>( " + g.list.length + " )</small></h2>";
+  grid = document.createElement('div');
+  grid.className = 'mt-fancy-grid';
+  for (j$ = 0, len1$ = (ref$ = g.list).length; j$ < len1$; ++j$) {
+    ref1$ = ref$[j$], key = ref1$[0], name = ref1$[1], fn = ref1$[2];
+    item = document.createElement('div');
+    item.className = 'mt-fancy-item';
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', 0);
+    item.innerHTML = "<div class='mt-fancy-name'>" + name + "</div><div class='mt-fancy-text'></div><span class='mt-fancy-copy'>Copy</span>";
+    item._key = key;
+    item._fn = fn;
+    item._text = item.querySelector('.mt-fancy-text');
+    grid.appendChild(item);
+    items.push(item);
+  }
+  section.appendChild(grid);
+  list.appendChild(section);
+}
+document.querySelector('#fancy-count').textContent = items.length;
+update = function(){
+  var value;
+  value = input.value || 'Fancy Text!';
+  if (config.upper) {
+    value = value.toUpperCase();
+  }
+  return items.map(function(d){
+    return d._text.textContent = d._value = d._fn(value);
   });
 };
-document.querySelector('#landing input').addEventListener('keyup', function(){
-  document.querySelector('#text-input').value = this.value;
-  return update(this.value);
-});
-document.querySelector('#text-input').addEventListener('keyup', function(){
-  return update(this.value);
-});
+input.addEventListener('input', update);
 document.querySelector('#text-case').addEventListener('click', function(e){
-  var value;
-  value = e.target.getAttribute('data-value');
-  editor.config.uppercase = value === 'on' ? true : false;
+  var btn;
+  if (!(btn = e.target.closest('.btn'))) {
+    return;
+  }
+  config.upper = btn.getAttribute('data-value') === 'on';
+  Array.from(this.querySelectorAll('.btn')).map(function(it){
+    return it.classList.toggle('active', it === btn);
+  });
   return update();
 });
-document.addEventListener('scroll', function(e){
-  var scrolltop, editor;
-  scrolltop = document.scrollingElement.scrollTop;
-  editor = document.querySelector('#editor');
-  if (scrolltop > 200) {
-    return editor.classList.add('on');
-  } else {
-    return editor.classList.remove('on');
+copy = function(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
   }
-});
-update();
-clipboard = new ClipboardJS('#gallery .item');
-clipboard.on('success', function(e){
-  var n;
-  n = e.trigger;
+  return new Promise(function(res, rej){
+    var ta, ref$, ok;
+    ta = document.createElement('textarea');
+    ta.value = text;
+    ref$ = ta.style;
+    ref$.position = 'fixed';
+    ref$.top = 0;
+    ref$.opacity = 0;
+    document.body.appendChild(ta);
+    ta.select();
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) {
+      return res();
+    } else {
+      return rej();
+    }
+  });
+};
+copied = function(n){
   n.classList.add('active');
-  if (n.handle) {
-    clearTimeout(n.handle);
+  if (n._handle) {
+    clearTimeout(n._handle);
   }
-  return n.handle = setTimeout(function(){
+  return n._handle = setTimeout(function(){
     return n.classList.remove('active');
   }, 1000);
-});
-window.scrollto = scrollto = function(node){
-  return $('html,body').animate({
-    scrollTop: $(node).offset().top
-  }, 300);
 };
+list.addEventListener('click', function(e){
+  var n;
+  if (!(n = e.target.closest('.mt-fancy-item'))) {
+    return;
+  }
+  copy(n._value).then(function(){
+    return copied(n);
+  });
+  if (typeof gtag === 'function') {
+    return gtag('event', 'fancy_copy', {
+      style: n._key
+    });
+  }
+});
+list.addEventListener('keydown', function(e){
+  var ref$, n;
+  if (((ref$ = e.key) === 'Enter' || ref$ === ' ') && (n = e.target.closest('.mt-fancy-item'))) {
+    e.preventDefault();
+    return n.click();
+  }
+});
+document.querySelector('#fancy-nav').addEventListener('click', function(e){
+  var a, n, bar;
+  if (!(a = e.target.closest('a'))) {
+    return;
+  }
+  e.preventDefault();
+  if (!(n = document.querySelector(a.getAttribute('href')))) {
+    return;
+  }
+  bar = document.querySelector('.mt-fancy-bar').getBoundingClientRect().height;
+  return window.scrollTo({
+    top: n.getBoundingClientRect().top + window.scrollY - bar - 10,
+    behavior: 'smooth'
+  });
+});
+update();
+function import$(obj, src){
+  var own = {}.hasOwnProperty;
+  for (var key in src) if (own.call(src, key)) obj[key] = src[key];
+  return obj;
+}
