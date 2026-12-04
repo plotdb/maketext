@@ -1,6 +1,6 @@
 history.scrollRestoration = 'manual';
 $(document).ready(function(){
-  var svgHtml, editor, gallery, updateText, scrollto, hasStar, galleryRows, initSlider, initColorpicker, openEffect, clusterize, maketext, queries, i$, ref$, len$, ref1$, id, name, opt, d;
+  var svgHtml, editor, gallery, updateText, scrollto, landingInput, hasStar, galleryRows, initSlider, initColorpicker, openEffect, clusterize, onScroll, scrollPending, maketext, queries, i$, ref$, len$, ref1$, id, name, opt, d;
   svgHtml = function(e){
     return e.html.replace("<svg", "<svg width='100%' height='100%'");
   };
@@ -146,10 +146,13 @@ $(document).ready(function(){
       scrollTop: $(node).offset().top
     }, 300);
   };
-  document.querySelector('#landing input').addEventListener('keyup', function(e){
+  landingInput = document.querySelector('#landing input');
+  landingInput.addEventListener('input', function(){
+    return updateText(this);
+  });
+  landingInput.addEventListener('keydown', function(e){
     var btn;
-    updateText(this);
-    if (e.keyCode !== 13) {
+    if (e.keyCode !== 13 || e.isComposing) {
       return;
     }
     if (btn = document.querySelector('#landing.mt-effect-hero .btn-action')) {
@@ -442,8 +445,8 @@ $(document).ready(function(){
     rows_in_block: 10,
     no_data_text: ''
   });
-  document.addEventListener('scroll', function(e){
-    var scrolltop, editor, height;
+  onScroll = function(){
+    var scrolltop, editor, height, lines, boxes;
     scrolltop = document.scrollingElement.scrollTop;
     editor = document.querySelector('#editor');
     if (scrolltop > 200) {
@@ -452,9 +455,13 @@ $(document).ready(function(){
       editor.classList.remove('on');
     }
     height = window.innerHeight;
-    return Array.from(document.querySelectorAll('.gallery .line')).map(function(d, i){
+    lines = Array.from(document.querySelectorAll('.gallery .line'));
+    boxes = lines.map(function(it){
+      return it.getBoundingClientRect();
+    });
+    return lines.map(function(d, i){
       var box;
-      box = d.getBoundingClientRect();
+      box = boxes[i];
       if (box.y + box.height < 0 || box.y > height) {
         d.style.visibility = 'hidden';
       } else {
@@ -469,6 +476,19 @@ $(document).ready(function(){
         return d.style.transform = "scale(1)";
       }
     });
+  };
+  scrollPending = false;
+  document.addEventListener('scroll', function(){
+    if (scrollPending) {
+      return;
+    }
+    scrollPending = true;
+    return requestAnimationFrame(function(){
+      scrollPending = false;
+      return onScroll();
+    });
+  }, {
+    passive: true
   });
   /*
   # API Functionality

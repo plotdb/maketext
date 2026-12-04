@@ -87,9 +87,11 @@ update-text = (node) ->
 window.scrollto = scrollto = (node) ->
   $('html,body').animate({ scrollTop: $(node).offset().top }, 300)
 
-document.querySelector('#landing input').addEventListener \keyup, (e) ->
-  update-text @
-  if e.keyCode != 13 => return
+# 用 input 而不是 keyup: 手機的輸入法 ( 選字 / 自動完成 ) 常常不送 keyup, 或 keyCode 是 229
+landing-input = document.querySelector('#landing input')
+landing-input.addEventListener \input, -> update-text @
+landing-input.addEventListener \keydown, (e) ->
+  if e.keyCode != 13 or e.isComposing => return
   # 效果頁 ( hero 有 Customize / Convert 按鈕 ): enter 等同按下按鈕, 打開 editor; 首頁則捲到效果列表
   if (btn = document.querySelector '#landing.mt-effect-hero .btn-action') => btn.click!
   else scrollto \#top
@@ -274,14 +276,18 @@ clusterize = new Clusterize do
   # 沒有項目 ( 收藏是空的 ) 時不顯示 clusterize 預設的 "No data", 由篩選列下的提示說明 ( star.ls )
   no_data_text: ''
 
-document.addEventListener \scroll, (e) ->
+# 捲動時: 收合的編輯列, 以及 gallery 各行的顯示 / 淡入與補上過期的項目.
+# 每個 frame 最多跑一次 ( 手機上 scroll 事件很密 ), 且先量完所有行的位置再一起改樣式, 避免每行都觸發一次 layout
+on-scroll = ->
   scrolltop = document.scrollingElement.scrollTop
   editor = document.querySelector('#editor')
   if scrolltop > 200 => editor.classList.add \on
   else editor.classList.remove \on
   height = window.innerHeight
-  Array.from(document.querySelectorAll('.gallery .line')).map (d,i) ->
-    box = d.getBoundingClientRect!
+  lines = Array.from(document.querySelectorAll('.gallery .line'))
+  boxes = lines.map -> it.getBoundingClientRect!
+  lines.map (d,i) ->
+    box = boxes[i]
     if box.y + box.height < 0 or box.y > height => d.style.visibility = \hidden
     else
       d.style.visibility = \visible
@@ -293,10 +299,14 @@ document.addEventListener \scroll, (e) ->
     else
       d.style.opacity = 1
       d.style.transform = "scale(1)"
-      #delta = Math.abs((box.y + box.height * 0.5) / height - 0.5)
-      #delta = delta * 50
       #Array.from(d.querySelectorAll 'svg').map ->
       #  it.setAttribute \viewBox, [-delta - 10, -delta - 10, 520 + delta * 2, 170 + delta * 2].join(' ')
+scroll-pending = false
+document.addEventListener \scroll, (->
+  if scroll-pending => return
+  scroll-pending := true
+  requestAnimationFrame -> scroll-pending := false; on-scroll!
+), {passive: true}
 
 
 /*

@@ -108,7 +108,7 @@
   pointer-events: none
 
 // 全部 / 收藏的篩選 ( landing.pug ): 捲過時 ( .fixed, src/ls/editor/star.ls ) 固定在收合的編輯列
-// ( #editor.on, 高 84px; 窄螢幕 150px ) 下方. body 的高度是視窗高, position: sticky 黏不住
+// ( #editor.on, 高 84px ) 下方. body 的高度是視窗高, position: sticky 黏不住
 .mt-star-filter-wrap
   height: 51px
   margin-top: 12px
@@ -133,9 +133,6 @@
     margin-left: 4px
     opacity: .55
     font-size: .85em
-@media(max-width: 576px)
-  .mt-star-filter.fixed
-    top: 150px
 .mt-star-empty
   margin-top: 24px
 

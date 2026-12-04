@@ -28,11 +28,14 @@
 #    清單很小, 隨頁面載入; gallery 一開始只顯示縮圖 ( build-thumbs.ls ), 不需要效果本體
 #  - <name>.js: 效果本體 ( svg 與 watch ), 第一次需要即時 render 時才以 mteffect.load(name) 載入
 #  - meta.json: 給後端的效果資料 ( 獨立頁 /effect/<name>/, 見 backend/maketext/index.ls ), 依列表順序
+#
+# 另外輸出 frontend/web/src/pug/modules/mt/effect-list.pug: 給 pug 的效果清單 ( mtEffectList, 見 effect-index.pug )
 require! <[fs path crypto pug livescript js-yaml chokidar]>
 
 root = path.resolve __dirname, '../../frontend/web'
 src = path.join root, 'src/effects'
 des = path.join root, 'static/js/effects'
+pug-list-file = path.join root, 'src/pug/modules/mt/effect-list.pug'
 DEFAULT-FONT = 'Sansita One'
 # 舊站原有的效果數. 編號大於它的是之後新增的效果
 LEGACY = 36
@@ -103,6 +106,15 @@ build = ->
   # 清掉已移除或改為 debug 的效果
   for f in fs.readdir-sync(des) => if !(f in <[index.js meta.json]>) and !index[f.replace(/\.js$/, '')] => fs.unlink-sync path.join(des, f)
   fs.write-file-sync path.join(des, 'meta.json'), JSON.stringify(meta-out)
+  # 給 pug 的效果清單 ( 首頁與效果頁的 All Text Effects 連結, /modules/mt/effect-index.pug ).
+  # gallery 由 js 產生且只 render 畫面附近的幾行, 這份清單讓每個效果頁都有一般的連結
+  pug-list = [{key: v.key, no: v.no, label: v.label} <<< (if v.page => {page: v.page} else {}) for k, v of meta-out]
+  fs.write-file-sync pug-list-file, """
+  //- module
+  //- 由 tool/maketext/build-effects.ls 產生, 不要手動修改
+  - var mtEffectList = #{JSON.stringify pug-list}
+
+  """
   fs.write-file-sync path.join(des, 'index.js'), "var effects = #{JSON.stringify index};\n#loader"
   console.log "[build-effects] #{list.length} effects -> #{path.relative process.cwd!, des}"
 

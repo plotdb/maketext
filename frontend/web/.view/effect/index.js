@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, isApi, libLoader, md5, noindex, scriptLoader, thumb, thumbnail, title, url, version) {
+    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, i, isApi, libLoader, md5, mtEffectList, mtEffects, mtIdx, mtMore, noindex, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -167,10 +167,11 @@ var debug = false
 var thumbnail = "https://maketext.io/assets/img/thumbnail.png"
 var thumb = {type: "image/png", width: "1200", height: "630"}
 var favicon = "/assets/img/favicon.png"
-var title = "Cool Text Generator & Text PNG Maker - 90+ Effects x 800+ Fonts · maketext.io"
-var description = "An awesome text maker: style your words and logos with 90+ customizable effects and 800+ fonts, then download them as transparent PNG, SVG or GIF within seconds."
+var title = "Text PNG Generator - Cool Text & Font PNG Maker, 90+ Effects · maketext.io"
+var description = "Free text PNG generator: type your words, pick one of 90+ cool text effects and 800+ fonts, and download a transparent PNG, SVG or GIF in seconds. No sign-up needed."
 var url = "https://maketext.io/"
 var noindex = false
+var webapp = null
 pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
@@ -261,9 +262,11 @@ pug_html = pug_html + "\u003Csvg class=\"mt-x-icon\" viewBox=\"0 0 24 24\" width
 title = effect.label + " Text Effect #" + effect.no + " - Free Online Generator in SVG / PNG · maketext.io";
 description = (effect.desc ? effect.desc + " " : "") + "Make " + effect.label.toLowerCase() + " text effect online, customize colors and fonts, and download it as SVG, PNG, JPG, WEBP or GIF.";
 url = "https://maketext.io/effect/" + effect.key + "/";
+webapp = "maketext.io " + effect.label + " Text Effect Generator";
 //- 有自己網址的效果 ( effect.yaml 的 page )
 if (effect.key == "font-to-svg") {
   title = "Font to SVG Converter - Turn Text into SVG Paths with 800+ Fonts · maketext.io";
+  webapp = "maketext.io Font to SVG Converter";
   description = "Convert text in any of 800+ free fonts into SVG paths online. Pick a font, type your text and download an SVG ( or transparent PNG ) with an optional outline, ready for Figma, Illustrator, Cricut or the web.";
 }
 if (effect.page) { url = "https://maketext.io" + effect.page; }
@@ -299,7 +302,11 @@ pug_html = pug_html + "\u003Cmeta name=\"robots\" content=\"noindex\"\u003E";
 else {
 pug_html = pug_html + "\u003Clink" + (" rel=\"canonical\""+pug_attr("href", url, true, true)) + "\u003E";
 }
-pug_html = pug_html + "\u003Cmeta property=\"og:locale\" content=\"en_US\"\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E\u003Clink rel=\"preconnect\" href=\"https:\u002F\u002Fxlfont.maketext.io\"\u003E";
+pug_html = pug_html + "\u003Cmeta property=\"og:locale\" content=\"en_US\"\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E";
+if (webapp && !noindex) {
+pug_html = pug_html + "\u003Cscript type=\"application\u002Fld+json\"\u003E" + (null == (pug_interp = JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")) ? "" : pug_interp) + "\u003C\u002Fscript\u003E";
+}
+pug_html = pug_html + "\u003Clink rel=\"preconnect\" href=\"https:\u002F\u002Fxlfont.maketext.io\"\u003E";
 pug_mixins["css"]([
       "/assets/vendor/bootstrap/4.0.0/css/bootstrap.min.css",
       "/assets/vendor/fontawesome/4.7.0/css/font-awesome.min.css",
@@ -317,33 +324,6 @@ pug_mixins["css"]([
       "/css/mt/index.css"
     ], {pack: true});
 pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
-pug_mixins["script"]([
-      "/assets/vendor/jquery/1.10.2/jquery.min.js",
-      "/assets/vendor/popper/1.12.5/index.js",
-      "/assets/vendor/bootstrap/4.0.0/js/bootstrap.min.js",
-      "/assets/vendor/clusterize/0.18.1/clusterize.min.js",
-      "/assets/vendor/ion-rangeslider/2.1.7/js/ion.rangeSlider.min.js",
-      "/assets/vendor/smiltool/latest/index.js",
-      "/assets/vendor/d3/d3-color/1.2.3/d3-color.min.js",
-      "/assets/vendor/palettes.js",
-      {name: "@loadingio/ldquery"},
-      {name: "@loadingio/debounce.js"},
-      {name: "proxise"},
-      {name: "ldcover"},
-      {name: "ldcolor"},
-      {name: "ldslider"},
-      {name: "@loadingio/ldcolorpicker"},
-      {name: "@loadingio/paginate"},
-      {name: "ldpalettepicker", path: "ldp.min.js"},
-      {name: "ldpalettepicker"},
-      {name: "ldview"},
-      {name: "ldloader"},
-      {name: "@loadingio/vscroll"},
-      {name: "@plotdb/opentype.js", path: "dist/opentype.min.js"},
-      {name: "@xlfont/load"},
-      {name: "@xlfont/choose"},
-      "/js/effects/index.js"
-    ], {pack: true});
 var isApi = false
 pug_mixins["xfc"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
@@ -549,9 +529,78 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-star-filter-wrap\"\u003E\u003Cdiv cl
 pug_mixins["nbr"](2);
 pug_html = pug_html + "\u003Cdiv class=\"gallery\" id=\"gallery\"\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
-pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cbig\u003E\u003Ca href=\"\u002Ffancy\u002F\"\u003E\u003Cdiv\u003Eneed 𝔉𝔞𝔫𝔠𝔶 𝔗𝔢𝔵𝔱 in plain text?\u003C\u002Fdiv\u003E\u003Cdiv\u003Echeck out the fancy text generator!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003Cbr\u003E\u003Ca href=\"\u002Ffont-to-svg\u002F\"\u003E\u003Cdiv\u003Ejust need the letters as vector shapes?\u003C\u002Fdiv\u003E\u003Cdiv\u003Econvert fonts to SVG paths!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003Cbr\u003E\u003Ca href=\"\u002Farticles\u002Fawesome-text-makers\u002F\"\u003E\u003Cdiv\u003Elooking for more?\u003C\u002Fdiv\u003E\u003Cdiv\u003Esee our list of awesome text makers!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003C\u002Fbig\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cbig\u003E\u003Ca href=\"\u002Ffancy\u002F\"\u003E\u003Cdiv\u003Eneed 𝔉𝔞𝔫𝔠𝔶 𝔗𝔢𝔵𝔱 in plain text?\u003C\u002Fdiv\u003E\u003Cdiv\u003Echeck out the fancy text generator!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003Cbr\u003E\u003Ca href=\"\u002Ffont-to-svg\u002F\"\u003E\u003Cdiv\u003Ejust need the letters as vector shapes?\u003C\u002Fdiv\u003E\u003Cdiv\u003Econvert fonts to SVG paths!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003Cbr\u003E\u003Ca href=\"\u002Farticles\u002Fawesome-text-makers\u002F\"\u003E\u003Cdiv\u003Elooking for more?\u003C\u002Fdiv\u003E\u003Cdiv\u003Esee our list of awesome text makers!\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E\u003C\u002Fbig\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E";
+if (!isApi) {
+pug_html = pug_html + "\u003Cdiv id=\"effect-index\"\u003E\u003Cdiv class=\"inner\"\u003E";
+var mtEffectList = [{"key":"font-to-svg","label":"Font to SVG","page":"/font-to-svg/"},{"key":"leather","no":93,"label":"Leather"},{"key":"ghost","no":92,"label":"Ghost"},{"key":"pearl","no":91,"label":"Pearl"},{"key":"inline","no":90,"label":"Inline"},{"key":"sunset","no":89,"label":"Sunset"},{"key":"tape","no":88,"label":"Tape"},{"key":"brushed","no":87,"label":"Brushed"},{"key":"marker","no":86,"label":"Marker"},{"key":"chocolate","no":85,"label":"Chocolate"},{"key":"terminal","no":84,"label":"Terminal"},{"key":"hazard","no":83,"label":"Hazard"},{"key":"honey","no":82,"label":"Honey"},{"key":"wood","no":81,"label":"Wood"},{"key":"vaporwave","no":80,"label":"Vaporwave"},{"key":"ink","no":79,"label":"Ink"},{"key":"moss","no":78,"label":"Moss"},{"key":"denim","no":77,"label":"Denim"},{"key":"pencil","no":76,"label":"Pencil"},{"key":"stone","no":75,"label":"Stone"},{"key":"balloon","no":74,"label":"Balloon"},{"key":"rust","no":73,"label":"Rust"},{"key":"spray","no":72,"label":"Spray"},{"key":"papercut","no":71,"label":"Papercut"},{"key":"electric","no":70,"label":"Electric"},{"key":"glitter","no":69,"label":"Glitter"},{"key":"fuzzy","no":68,"label":"Fuzzy"},{"key":"mosaic","no":67,"label":"Mosaic"},{"key":"smoke","no":66,"label":"Smoke"},{"key":"hatch","no":65,"label":"Hatch"},{"key":"blueprint","no":64,"label":"Blueprint"},{"key":"led","no":63,"label":"Led"},{"key":"lava","no":62,"label":"Lava"},{"key":"cookie","no":61,"label":"Cookie"},{"key":"glass","no":60,"label":"Glass"},{"key":"typewriter","no":59,"label":"Typewriter"},{"key":"slime","no":58,"label":"Slime"},{"key":"snow","no":57,"label":"Snow"},{"key":"hologram","no":56,"label":"Hologram"},{"key":"embroidery","no":55,"label":"Embroidery"},{"key":"gummy","no":54,"label":"Gummy"},{"key":"speed","no":53,"label":"Speed"},{"key":"watercolor","no":52,"label":"Watercolor"},{"key":"candy-stripe","no":51,"label":"Candy Stripe"},{"key":"letterpress","no":50,"label":"Letterpress"},{"key":"pixel","no":49,"label":"Pixel"},{"key":"chalk","no":48,"label":"Chalk"},{"key":"ice","no":47,"label":"Ice"},{"key":"outline-rings","no":46,"label":"Outline Rings"},{"key":"pop-stack","no":45,"label":"Pop Stack"},{"key":"stamp","no":44,"label":"Stamp"},{"key":"flame","no":43,"label":"Flame"},{"key":"sketch","no":42,"label":"Sketch"},{"key":"long-shadow","no":41,"label":"Long Shadow"},{"key":"bubble","no":40,"label":"Bubble"},{"key":"glitch","no":39,"label":"Glitch"},{"key":"retro-chrome","no":38,"label":"Retro Chrome"},{"key":"comic","no":37,"label":"Comic"},{"key":"extrude-glow","no":1,"label":"Extrude Glow"},{"key":"hover","no":2,"label":"Hover"},{"key":"shiny","no":3,"label":"Shiny"},{"key":"extrusion","no":4,"label":"Extrusion"},{"key":"vr","no":5,"label":"Vr"},{"key":"stripes","no":6,"label":"Stripes"},{"key":"hole","no":7,"label":"Hole"},{"key":"jagged","no":8,"label":"Jagged"},{"key":"vintage","no":9,"label":"Vintage"},{"key":"outline","no":10,"label":"Outline"},{"key":"stripe-bk","no":11,"label":"Stripe Bk"},{"key":"sticker","no":12,"label":"Sticker"},{"key":"reflect","no":13,"label":"Reflect"},{"key":"raise","no":14,"label":"Raise"},{"key":"offset","no":15,"label":"Offset"},{"key":"goldstamp","no":16,"label":"Goldstamp"},{"key":"halftone","no":17,"label":"Halftone"},{"key":"crystal","no":18,"label":"Crystal"},{"key":"golden","no":19,"label":"Golden"},{"key":"liquid","no":20,"label":"Liquid"},{"key":"scratch","no":21,"label":"Scratch"},{"key":"neon","no":22,"label":"Neon"},{"key":"metal-beveled","no":23,"label":"Metal Beveled"},{"key":"stain","no":24,"label":"Stain"},{"key":"metal","no":25,"label":"Metal"},{"key":"marble","no":26,"label":"Marble"},{"key":"incredible","no":27,"label":"Incredible"},{"key":"rainbow","no":28,"label":"Rainbow"},{"key":"lego","no":29,"label":"Lego"},{"key":"shadow","no":30,"label":"Shadow"},{"key":"gradow","no":31,"label":"Gradow"},{"key":"gradient","no":32,"label":"Gradient"},{"key":"glowing","no":33,"label":"Glowing"},{"key":"crack","no":34,"label":"Crack"},{"key":"christmas","no":35,"label":"Christmas"},{"key":"cake","no":36,"label":"Cake"}]
+var mtEffects = mtEffectList.filter(function(d) { return !d.page; });
+var mtMore = [];
+if (effect && !effect.page) {
+  var mtIdx = mtEffects.findIndex(function(d) { return d.key == effect.key; });
+  for (var i = 1; i <= 8 && i < mtEffects.length; i++) { mtMore.push(mtEffects[(mtIdx + i) % mtEffects.length]); }
+}
+pug_html = pug_html + "\u003Cdiv class=\"mt-effect-index\"\u003E";
+if (mtMore.length) {
+pug_html = pug_html + "\u003Ch2\u003EMore Text Effects\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-effect-more\"\u003E";
+// iterate mtMore
+;(function(){
+  var $$obj = mtMore;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index9 = 0, $$l = $$obj.length; pug_index9 < $$l; pug_index9++) {
+        var d = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "/effect/" + d.key + "/", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/thumb/" + d.key + ".webp", true, true)+pug_attr("alt", d.label + " text effect", true, true)+" loading=\"lazy\" width=\"250\" height=\"75\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E#" + (pug_escape(null == (pug_interp = d.no) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index9 in $$obj) {
+      $$l++;
+      var d = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "/effect/" + d.key + "/", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/thumb/" + d.key + ".webp", true, true)+pug_attr("alt", d.label + " text effect", true, true)+" loading=\"lazy\" width=\"250\" height=\"75\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E#" + (pug_escape(null == (pug_interp = d.no) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+pug_mixins["nbr"](2);
+}
+pug_html = pug_html + "\u003Ch2\u003EAll " + (pug_escape(null == (pug_interp = mtEffects.length) ? "" : pug_interp)) + " Text Effects\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp class=\"text-muted\"\u003Eevery effect can be customized with your own text, fonts and colors, and downloaded as a transparent PNG, SVG, JPG, WEBP or GIF.\u003C\u002Fp\u003E\u003Cul class=\"mt-effect-list\"\u003E";
+// iterate mtEffectList
+;(function(){
+  var $$obj = mtEffectList;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index10 = 0, $$l = $$obj.length; pug_index10 < $$l; pug_index10++) {
+        var d = $$obj[pug_index10];
+pug_html = pug_html + "\u003Cli\u003E";
+if (effect && d.key == effect.key) {
+pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
+}
+else {
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label + (d.page ? "" : " Text")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fli\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index10 in $$obj) {
+      $$l++;
+      var d = $$obj[pug_index10];
+pug_html = pug_html + "\u003Cli\u003E";
+if (effect && d.key == effect.key) {
+pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
+}
+else {
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label + (d.page ? "" : " Text")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fli\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Ful\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+}
+pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner\"\u003E";
 if (effect && effect.key == "font-to-svg") {
-pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cspan class=\"green\"\u003Efont to svg\u003C\u002Fspan\u003E\u003Ch1\u003EConvert Fonts to SVG Online\u003C\u002Fh1\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sep huge-gap\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003EThis font to SVG converter turns your text into \u003Cspan class=\"green\"\u003ESVG paths\u003C\u002Fspan\u003E: every letter becomes a vector shape, so the result looks the same everywhere without installing or embedding the font. Choose from 800+ open-font-licensed fonts, type your text and download the SVG.\u003C\u002Fp\u003E\u003Cbr\u003E\u003Ch3\u003EWhat can I use it for?\u003C\u002Fh3\u003E\u003Cul\u003E\u003Cli\u003ELogos and headings in Figma, Illustrator, Inkscape or any vector editor\u003C\u002Fli\u003E\u003Cli\u003ECutting machines and laser engravers ( Cricut, Silhouette, Glowforge ) - set fill opacity to 0 to keep only the outline\u003C\u002Fli\u003E\u003Cli\u003EIcons and titles on websites, as inline SVG ( use the SVG Code button to copy it ) or an image\u003C\u002Fli\u003E\u003Cli\u003EA transparent PNG of your text, at any size\u003C\u002Fli\u003E\u003C\u002Ful\u003E\u003Cbr\u003E\u003Ch3\u003EPaths, not text\u003C\u002Fh3\u003E\u003Cp\u003EThe downloaded SVG contains outlines instead of a \u003Ccode\u003E&lt;text&gt;\u003C\u002Fcode\u003E element, so the words can't be edited or searched after export. Keep the original text if you need to change it later, and add an \u003Ccode\u003Ealt\u003C\u002Fcode\u003E text when you use it as an image.\u003C\u002Fp\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cspan class=\"green\"\u003Efont to svg\u003C\u002Fspan\u003E\u003Ch1\u003EConvert Fonts to SVG Online\u003C\u002Fh1\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sep huge-gap\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003EThis font to SVG converter turns your text into \u003Cspan class=\"green\"\u003ESVG paths\u003C\u002Fspan\u003E: every letter becomes a vector shape, so the result looks the same everywhere without installing or embedding the font. Choose from 800+ open-font-licensed fonts, type your text and download the SVG.\u003C\u002Fp\u003E\u003Cbr\u003E\u003Ch3\u003EWhat can I use it for?\u003C\u002Fh3\u003E\u003Cul\u003E\u003Cli\u003ELogos and headings in Figma, Illustrator, Inkscape or any vector editor\u003C\u002Fli\u003E\u003Cli\u003ECutting machines and laser engravers ( Cricut, Silhouette, Glowforge ) - set fill opacity to 0 to keep only the outline\u003C\u002Fli\u003E\u003Cli\u003EIcons and titles on websites, as inline SVG ( use the SVG Code button to copy it ) or an image\u003C\u002Fli\u003E\u003Cli\u003EA transparent PNG of your text, at any size\u003C\u002Fli\u003E\u003C\u002Ful\u003E\u003Cbr\u003E\u003Ch3\u003EHow to convert a font to SVG\u003C\u002Fh3\u003E\u003Col\u003E\u003Cli\u003EType your text in the box at the top and click \u003Cb\u003EConvert\u003C\u002Fb\u003E.\u003C\u002Fli\u003E\u003Cli\u003EClick \u003Cb\u003EChoose ...\u003C\u002Fb\u003E next to Font and pick one of the 800+ fonts; the preview updates right away.\u003C\u002Fli\u003E\u003Cli\u003EAdjust the size, line height, letter spacing, fill and outline.\u003C\u002Fli\u003E\u003Cli\u003EDownload as \u003Cb\u003ESVG\u003C\u002Fb\u003E, copy the markup with \u003Cb\u003ESVG Code\u003C\u002Fb\u003E, or download a transparent \u003Cb\u003EPNG\u003C\u002Fb\u003E.\u003C\u002Fli\u003E\u003C\u002Fol\u003E\u003Cbr\u003E\u003Ch3\u003EPaths, not text\u003C\u002Fh3\u003E\u003Cp\u003EThe downloaded SVG contains outlines instead of a \u003Ccode\u003E&lt;text&gt;\u003C\u002Fcode\u003E element, so the words can't be edited or searched after export. Keep the original text if you need to change it later, and add an \u003Ccode\u003Ealt\u003C\u002Fcode\u003E text when you use it as an image.\u003C\u002Fp\u003E\u003Cbr\u003E\u003Ch3\u003ECan I use the result commercially?\u003C\u002Fh3\u003E\u003Cp\u003EThe fonts here are open source ( mostly under the SIL Open Font License ), which generally allows using the shapes in logos, prints and products, including commercial ones. Licenses differ by font, so check the license of the font you choose for important projects.\u003C\u002Fp\u003E\u003Cbr\u003E\u003Ch3\u003ESVG for Cricut, Silhouette and laser cutters\u003C\u002Fh3\u003E\u003Cp\u003ESet the fill opacity to 0 and give the text an outline to get a clean cut line, then upload the SVG to Cricut Design Space, Silhouette Studio, LightBurn or Inkscape. Script fonts whose letters overlap may need to be welded in your cutting software so they cut as one piece.\u003C\u002Fp\u003E";
 pug_mixins["nbr"](4);
 }
 pug_html = pug_html + "\u003Cdiv class=\"text-center\"\u003E\u003Cspan class=\"green\"\u003Eabout this tool\u003C\u002Fspan\u003E\u003Ch1\u003ECool Text Generator for Modern Age\u003C\u002Fh1\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"sep huge-gap\"\u003E\u003C\u002Fdiv\u003E";
@@ -577,7 +626,35 @@ pug_html = pug_html + "\u003Cdiv id=\"footer\"\u003E\u003Cdiv class=\"row\"\u003
 pug_mixins["x-icon"]();
 pug_html = pug_html + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ch1\u003E\u003Csmall\u003EPartner Sites\u003C\u002Fsmall\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Floading.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E loading.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Floader\u002Fcloudy.gif\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Eanimated icons and spinner service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2 d-none\"\u003E\u003Ca href=\"https:\u002F\u002Fmakeweb.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makeweb.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakeweb.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ereal-time collaborative web design service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakechart.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makechart.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Frose.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Emake chart online for free\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakecolor.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makecolor.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakecolor.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ecolor palette generator with 3000+ free palettes\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmemelab.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E memelab.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmemelab.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ememe generator with 200+ popular templates\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E";
+pug_mixins["script"]([
+      "/assets/vendor/jquery/1.10.2/jquery.min.js",
+      "/assets/vendor/popper/1.12.5/index.js",
+      "/assets/vendor/bootstrap/4.0.0/js/bootstrap.min.js",
+      "/assets/vendor/clusterize/0.18.1/clusterize.min.js",
+      "/assets/vendor/ion-rangeslider/2.1.7/js/ion.rangeSlider.min.js",
+      "/assets/vendor/smiltool/latest/index.js",
+      "/assets/vendor/d3/d3-color/1.2.3/d3-color.min.js",
+      "/assets/vendor/palettes.js",
+      {name: "@loadingio/ldquery"},
+      {name: "@loadingio/debounce.js"},
+      {name: "proxise"},
+      {name: "ldcover"},
+      {name: "ldcolor"},
+      {name: "ldslider"},
+      {name: "@loadingio/ldcolorpicker"},
+      {name: "@loadingio/paginate"},
+      {name: "ldpalettepicker", path: "ldp.min.js"},
+      {name: "ldpalettepicker"},
+      {name: "ldview"},
+      {name: "ldloader"},
+      {name: "@loadingio/vscroll"},
+      {name: "@plotdb/opentype.js", path: "dist/opentype.min.js"},
+      {name: "@xlfont/load"},
+      {name: "@xlfont/choose"},
+      "/js/effects/index.js"
+    ], {pack: true});
+pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E";
 pug_mixins["script"]([
     "/js/editor/util.js",
     "/js/editor/index.js",
@@ -624,13 +701,23 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.gaIds :
         typeof gaIds !== 'undefined' ? gaIds : undefined, "hashfile" in locals_for_with ?
         locals_for_with.hashfile :
-        typeof hashfile !== 'undefined' ? hashfile : undefined, "isApi" in locals_for_with ?
+        typeof hashfile !== 'undefined' ? hashfile : undefined, "i" in locals_for_with ?
+        locals_for_with.i :
+        typeof i !== 'undefined' ? i : undefined, "isApi" in locals_for_with ?
         locals_for_with.isApi :
         typeof isApi !== 'undefined' ? isApi : undefined, "libLoader" in locals_for_with ?
         locals_for_with.libLoader :
         typeof libLoader !== 'undefined' ? libLoader : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :
-        typeof md5 !== 'undefined' ? md5 : undefined, "noindex" in locals_for_with ?
+        typeof md5 !== 'undefined' ? md5 : undefined, "mtEffectList" in locals_for_with ?
+        locals_for_with.mtEffectList :
+        typeof mtEffectList !== 'undefined' ? mtEffectList : undefined, "mtEffects" in locals_for_with ?
+        locals_for_with.mtEffects :
+        typeof mtEffects !== 'undefined' ? mtEffects : undefined, "mtIdx" in locals_for_with ?
+        locals_for_with.mtIdx :
+        typeof mtIdx !== 'undefined' ? mtIdx : undefined, "mtMore" in locals_for_with ?
+        locals_for_with.mtMore :
+        typeof mtMore !== 'undefined' ? mtMore : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
         typeof noindex !== 'undefined' ? noindex : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
@@ -644,5 +731,7 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.url :
         typeof url !== 'undefined' ? url : undefined, "version" in locals_for_with ?
         locals_for_with.version :
-        typeof version !== 'undefined' ? version : undefined));
+        typeof version !== 'undefined' ? version : undefined, "webapp" in locals_for_with ?
+        locals_for_with.webapp :
+        typeof webapp !== 'undefined' ? webapp : undefined));
     ;;return pug_html;}; module.exports = template; })() 

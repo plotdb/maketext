@@ -1,12 +1,15 @@
 @import 'vars'
 @import 'basic'
 
+// font-display: swap: 字型 ( 從 xlfont 載入的 ttf ) 還沒到時先用替代字型顯示, 不讓標題 ( 手機的 LCP ) 空白等字型
 @font-face
   font-family: Abel
+  font-display: swap
   src: url("https://xlfont.maketext.io/links/Abel/normal/400.ttf")
 
 @font-face
   font-family: Abeezee
+  font-display: swap
   src: url("https://xlfont.maketext.io/links/ABeeZee/normal/400.ttf")
 
 html,body

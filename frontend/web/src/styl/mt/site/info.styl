@@ -61,3 +61,43 @@
   .mt-awesome .mt-awesome-thumb img
     width: 96px
     height: 60px
+
+// 所有效果的連結 ( /modules/mt/effect-index.pug ), 在 #info 之前. 效果頁另有相鄰效果的縮圖 ( .mt-effect-more )
+#effect-index > .inner
+  margin: 40px auto 0
+  width: 90%
+  max-width: 1024px
+  h2
+    text-align: center
+  .mt-effect-more
+    display: grid
+    grid-template-columns: repeat(4, 1fr)
+    gap: 16px
+    a
+      display: block
+      text-align: center
+      color: #333
+    img
+      display: block
+      width: 100%
+      height: auto
+      margin-bottom: 4px
+      border-radius: 4px
+      box-shadow: 0 1px 4px rgba(0,0,0,.15)
+  .mt-effect-list
+    list-style: none
+    padding: 0
+    columns: 4
+    column-gap: 24px
+    li
+      padding: 2px 0
+      break-inside: avoid
+@media(max-width: 992px)
+  #effect-index > .inner .mt-effect-list
+    columns: 3
+@media(max-width: 576px)
+  #effect-index > .inner
+    .mt-effect-more
+      grid-template-columns: repeat(2, 1fr)
+    .mt-effect-list
+      columns: 2

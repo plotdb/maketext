@@ -92,6 +92,9 @@ if !isApi
     div looking for more?
     div see our list of awesome text makers!
 br
+if !isApi
+  #effect-index: .inner
+    include /modules/mt/effect-index.pug
 #info: .inner
   if effect && effect.key == "font-to-svg"
     include /modules/mt/font-to-svg.pug

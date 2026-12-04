@@ -1,4 +1,6 @@
 extends /modules/mt/base.pug
+block vars
+  - webapp = "maketext.io Cool Text Generator"
 block body
   - var isApi = false
   include /modules/mt/landing.pug

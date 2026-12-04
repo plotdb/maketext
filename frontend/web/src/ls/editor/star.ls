@@ -63,11 +63,16 @@ star = window.mt-star = do
 
 if tpl =>
   if (n = document.querySelector '[data-star-filter=all] .mt-count') => n.textContent = [k for k, v of effects when !v.page].length
-  # 篩選列捲過收合的編輯列 ( 84px, 窄螢幕 150px, 同 gallery.styl ) 時固定在它下方
+  # 篩選列捲過收合的編輯列 ( 84px, 同 gallery.styl ) 時固定在它下方; gallery 捲完後放開, 不蓋住下面的內容
   if (wrap = document.querySelector \.mt-star-filter-wrap) =>
     bar = wrap.querySelector \.mt-star-filter
-    document.addEventListener \scroll, ->
-      bar.classList.toggle \fixed, wrap.getBoundingClientRect!top < (if window.innerWidth <= 576 => 150 else 84)
+    gallery = document.querySelector \#gallery
+    document.addEventListener \scroll, (->
+      bar.classList.toggle \fixed, (
+        wrap.getBoundingClientRect!top < 84 and
+        (!gallery or gallery.getBoundingClientRect!bottom > 84 + wrap.offsetHeight)
+      )
+    ), {passive: true}
   document.addEventListener \click, (e) ->
     if (n = e.target.closest '[data-star]') =>
       e.prevent-default!

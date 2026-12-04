@@ -1,4 +1,4 @@
-var tpl, style, star, n, k, v, wrap, bar;
+var tpl, style, star, n, k, v, wrap, bar, gallery;
 tpl = document.querySelector('#mt-core-scripts');
 style = document.createElement('style');
 document.head.appendChild(style);
@@ -125,8 +125,11 @@ if (tpl) {
   }
   if (wrap = document.querySelector('.mt-star-filter-wrap')) {
     bar = wrap.querySelector('.mt-star-filter');
+    gallery = document.querySelector('#gallery');
     document.addEventListener('scroll', function(){
-      return bar.classList.toggle('fixed', wrap.getBoundingClientRect().top < (window.innerWidth <= 576 ? 150 : 84));
+      return bar.classList.toggle('fixed', wrap.getBoundingClientRect().top < 84 && (!gallery || gallery.getBoundingClientRect().bottom > 84 + wrap.offsetHeight));
+    }, {
+      passive: true
     });
   }
   document.addEventListener('click', function(e){

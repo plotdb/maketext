@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, img, libLoader, md5, no, noindex, scriptLoader, sections, thumb, thumbnail, title, total, updated, url, version) {
+    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, img, libLoader, md5, no, noindex, scriptLoader, sections, thumb, thumbnail, title, total, updated, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -167,10 +167,11 @@ var debug = false
 var thumbnail = "https://maketext.io/assets/img/thumbnail.png"
 var thumb = {type: "image/png", width: "1200", height: "630"}
 var favicon = "/assets/img/favicon.png"
-var title = "Cool Text Generator & Text PNG Maker - 90+ Effects x 800+ Fonts · maketext.io"
-var description = "An awesome text maker: style your words and logos with 90+ customizable effects and 800+ fonts, then download them as transparent PNG, SVG or GIF within seconds."
+var title = "Text PNG Generator - Cool Text & Font PNG Maker, 90+ Effects · maketext.io"
+var description = "Free text PNG generator: type your words, pick one of 90+ cool text effects and 800+ fonts, and download a transparent PNG, SVG or GIF in seconds. No sign-up needed."
 var url = "https://maketext.io/"
 var noindex = false
+var webapp = null
 pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
@@ -329,7 +330,11 @@ pug_html = pug_html + "\u003Cmeta name=\"robots\" content=\"noindex\"\u003E";
 else {
 pug_html = pug_html + "\u003Clink" + (" rel=\"canonical\""+pug_attr("href", url, true, true)) + "\u003E";
 }
-pug_html = pug_html + "\u003Cmeta property=\"og:locale\" content=\"en_US\"\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E\u003Clink rel=\"preconnect\" href=\"https:\u002F\u002Fxlfont.maketext.io\"\u003E";
+pug_html = pug_html + "\u003Cmeta property=\"og:locale\" content=\"en_US\"\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E";
+if (webapp && !noindex) {
+pug_html = pug_html + "\u003Cscript type=\"application\u002Fld+json\"\u003E" + (null == (pug_interp = JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")) ? "" : pug_interp) + "\u003C\u002Fscript\u003E";
+}
+pug_html = pug_html + "\u003Clink rel=\"preconnect\" href=\"https:\u002F\u002Fxlfont.maketext.io\"\u003E";
 pug_mixins["css"]([
       "/assets/vendor/bootstrap/4.0.0/css/bootstrap.min.css",
       "/assets/vendor/fontawesome/4.7.0/css/font-awesome.min.css",
@@ -346,35 +351,7 @@ pug_mixins["css"]([
       {name: "@xlfont/choose", path: "index.min.css"},
       "/css/mt/index.css"
     ], {pack: true});
-pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
-pug_mixins["script"]([
-      "/assets/vendor/jquery/1.10.2/jquery.min.js",
-      "/assets/vendor/popper/1.12.5/index.js",
-      "/assets/vendor/bootstrap/4.0.0/js/bootstrap.min.js",
-      "/assets/vendor/clusterize/0.18.1/clusterize.min.js",
-      "/assets/vendor/ion-rangeslider/2.1.7/js/ion.rangeSlider.min.js",
-      "/assets/vendor/smiltool/latest/index.js",
-      "/assets/vendor/d3/d3-color/1.2.3/d3-color.min.js",
-      "/assets/vendor/palettes.js",
-      {name: "@loadingio/ldquery"},
-      {name: "@loadingio/debounce.js"},
-      {name: "proxise"},
-      {name: "ldcover"},
-      {name: "ldcolor"},
-      {name: "ldslider"},
-      {name: "@loadingio/ldcolorpicker"},
-      {name: "@loadingio/paginate"},
-      {name: "ldpalettepicker", path: "ldp.min.js"},
-      {name: "ldpalettepicker"},
-      {name: "ldview"},
-      {name: "ldloader"},
-      {name: "@loadingio/vscroll"},
-      {name: "@plotdb/opentype.js", path: "dist/opentype.min.js"},
-      {name: "@xlfont/load"},
-      {name: "@xlfont/choose"},
-      "/js/effects/index.js"
-    ], {pack: true});
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero\" id=\"landing\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Ea curated list\u003C\u002Fdiv\u003E\u003Ch1\u003E\u003Cspan\u003EAwesome Text Makers\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = total) ? "" : pug_interp)) + " text effect websites you won't want to miss. updated " + (pug_escape(null == (pug_interp = updated) ? "" : pug_interp)) + ".\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-cbad-inline-wrap\"\u003E\u003Cdiv class=\"cbad mt-cbad-inline\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-awesome\" id=\"info\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cimg" + (" class=\"mt-awesome-cover\""+pug_attr("src", img + "cover.webp", true, true)+" alt=\"screenshots of awesome text maker websites\" width=\"1200\" height=\"630\"") + "\u003E\u003Cp\u003ENeed stylish text fast? Here is our hand-picked list of awesome text makers on the web, grouped by what you want to make: text effect images, SVG from fonts, animated text, copyable fancy text and full design tools. Know a great tool we missed? Mail us at \u003Cb\u003Econtact@maketext.io\u003C\u002Fb\u003E.\u003C\u002Fp\u003E";
+pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E\u003Cdiv class=\"text-center mt-effect-hero\" id=\"landing\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Ea curated list\u003C\u002Fdiv\u003E\u003Ch1\u003E\u003Cspan\u003EAwesome Text Makers\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = total) ? "" : pug_interp)) + " text effect websites you won't want to miss. updated " + (pug_escape(null == (pug_interp = updated) ? "" : pug_interp)) + ".\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-cbad-inline-wrap\"\u003E\u003Cdiv class=\"cbad mt-cbad-inline\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-awesome\" id=\"info\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cimg" + (" class=\"mt-awesome-cover\""+pug_attr("src", img + "cover.webp", true, true)+" alt=\"screenshots of awesome text maker websites\" width=\"1200\" height=\"630\"") + "\u003E\u003Cp\u003ENeed stylish text fast? Here is our hand-picked list of awesome text makers on the web, grouped by what you want to make: text effect images, SVG from fonts, animated text, copyable fancy text and full design tools. Know a great tool we missed? Mail us at \u003Cb\u003Econtact@maketext.io\u003C\u002Fb\u003E.\u003C\u002Fp\u003E";
 var no = 0
 // iterate sections
 ;(function(){
@@ -443,7 +420,35 @@ pug_html = pug_html + "\u003Cdiv id=\"footer\"\u003E\u003Cdiv class=\"row\"\u003
 pug_mixins["x-icon"]();
 pug_html = pug_html + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ch1\u003E\u003Csmall\u003EPartner Sites\u003C\u002Fsmall\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Floading.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E loading.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Floader\u002Fcloudy.gif\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Eanimated icons and spinner service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2 d-none\"\u003E\u003Ca href=\"https:\u002F\u002Fmakeweb.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makeweb.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakeweb.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ereal-time collaborative web design service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakechart.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makechart.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Frose.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Emake chart online for free\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakecolor.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makecolor.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakecolor.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ecolor palette generator with 3000+ free palettes\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmemelab.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E memelab.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmemelab.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ememe generator with 200+ popular templates\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E";
+pug_mixins["script"]([
+      "/assets/vendor/jquery/1.10.2/jquery.min.js",
+      "/assets/vendor/popper/1.12.5/index.js",
+      "/assets/vendor/bootstrap/4.0.0/js/bootstrap.min.js",
+      "/assets/vendor/clusterize/0.18.1/clusterize.min.js",
+      "/assets/vendor/ion-rangeslider/2.1.7/js/ion.rangeSlider.min.js",
+      "/assets/vendor/smiltool/latest/index.js",
+      "/assets/vendor/d3/d3-color/1.2.3/d3-color.min.js",
+      "/assets/vendor/palettes.js",
+      {name: "@loadingio/ldquery"},
+      {name: "@loadingio/debounce.js"},
+      {name: "proxise"},
+      {name: "ldcover"},
+      {name: "ldcolor"},
+      {name: "ldslider"},
+      {name: "@loadingio/ldcolorpicker"},
+      {name: "@loadingio/paginate"},
+      {name: "ldpalettepicker", path: "ldp.min.js"},
+      {name: "ldpalettepicker"},
+      {name: "ldview"},
+      {name: "ldloader"},
+      {name: "@loadingio/vscroll"},
+      {name: "@plotdb/opentype.js", path: "dist/opentype.min.js"},
+      {name: "@xlfont/load"},
+      {name: "@xlfont/choose"},
+      "/js/effects/index.js"
+    ], {pack: true});
+pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Cspan class=\"mr-2\"\u003EBy continuing to browse, you agree to our use of cookies.\u003C\u002Fspan\u003E\u003Ca class=\"btn btn-sm btn-outline-light mr-2\" href=\"\u002Fprivacy\"\u003EDetails\u003C\u002Fa\u003E\u003Cdiv class=\"btn btn-sm btn-light\"\u003EOK\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var k = \"mt-cookie-consent\", n = document.getElementById(\"mt-cookie\");\n  try { if (localStorage.getItem(k)) return; } catch (e) {}\n  n.classList.remove(\"d-none\");\n  n.querySelector(\".btn-light\").addEventListener(\"click\", function(){\n    try { localStorage.setItem(k, Date.now()); } catch (e) {}\n    n.parentNode.removeChild(n);\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
     }.call(this, "Array" in locals_for_with ?
         locals_for_with.Array :
         typeof Array !== 'undefined' ? Array : undefined, "JSON" in locals_for_with ?
@@ -504,5 +509,7 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(documen
         locals_for_with.url :
         typeof url !== 'undefined' ? url : undefined, "version" in locals_for_with ?
         locals_for_with.version :
-        typeof version !== 'undefined' ? version : undefined));
+        typeof version !== 'undefined' ? version : undefined, "webapp" in locals_for_with ?
+        locals_for_with.webapp :
+        typeof webapp !== 'undefined' ? webapp : undefined));
     ;;return pug_html;}; module.exports = template; })() 

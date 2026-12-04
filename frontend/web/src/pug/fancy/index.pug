@@ -1,6 +1,9 @@
 extends /modules/mt/base.pug
 block vars
   - url = "https://maketext.io/fancy/"
+  - title = "Fancy Text Generator - Copy & Paste Fancy Fonts for Instagram & Discord · maketext.io"
+  - description = "Turn your text into 𝓯𝓪𝓷𝓬𝔂, 𝕓𝕠𝕝𝕕 and 𝔤𝔬𝔱𝔥𝔦𝔠 letters you can copy and paste into Instagram, TikTok, Discord, X and any app that shows unicode. Free, no sign-up."
+  - webapp = "maketext.io Fancy Text Generator"
 block head
   style(type="text/css").
     .line .item {
@@ -97,6 +100,25 @@ block body
     p The coolest part of fancy text is it actually might be used in cool text image generator:
     img(src="/assets/img/fancy/fancy.jpg",
     style="border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.3);max-width:90%;margin:auto;display:block")
+    +nbr(3)
+    h2 How to Use the Fancy Text Generator
+    .sep
+    ol
+      li Type or paste your text in the box at the top.
+      li Scroll through the styles: 𝓼𝓬𝓻𝓲𝓹𝓽, 𝔤𝔬𝔱𝔥𝔦𝔠, 𝕕𝕠𝕦𝕓𝕝𝕖-𝕤𝕥𝕣𝕦𝕔𝕜, 𝐛𝐨𝐥𝐝, 𝘪𝘵𝘢𝘭𝘪𝘤, 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎, ⓑⓤⓑⓑⓛⓔ, 🆂🆀🆄🅰🆁🅴, ꜱᴍᴀʟʟ ᴄᴀᴘꜱ and more.
+      li Tap the one you like to copy it, then paste it anywhere.
+    br
+    h3 Where can I paste fancy text?
+    p Anywhere that accepts unicode text: Instagram bios and captions, TikTok and YouTube names, Discord nicknames and messages, X ( Twitter ) posts, Facebook, WhatsApp, Telegram, game usernames and even plain documents. No app or font installation is needed, because these are real characters instead of a font.
+    br
+    h3 Why do some letters show up as boxes?
+    p Fancy letters come from the unicode math and enclosed alphanumeric blocks. Most phones and computers support them, but older devices or some apps may lack the glyphs and show an empty box ( ☐ ) instead. If that happens, try a different style; bold, italic and script are the most widely supported.
+    br
+    h3 Are fancy fonts good for SEO and accessibility?
+    p Use them for decoration, not for important content. Screen readers may read each fancy letter by its unicode name, and search engines don't treat 𝐟𝐚𝐧𝐜𝐲 letters as normal words. Keep names, links and key information in normal text, and spice up the rest.
+    br
+    h3 Need it as an image instead?
+    p For logos, thumbnails and titles, try the #[a(href="/") cool text generator]: pick one of 90+ text effects, choose from 800+ fonts and download a transparent PNG, or turn letters into vector paths with the #[a(href="/font-to-svg/") font to SVG converter].
     +nbr(3)
     h2 Contact
     .sep

@@ -6,11 +6,15 @@ doctype html
 - var thumbnail = "https://maketext.io/assets/img/thumbnail.png"
 - var thumb = {type: "image/png", width: "1200", height: "630"}
 - var favicon = "/assets/img/favicon.png"
-- var title = "Cool Text Generator & Text PNG Maker - 90+ Effects x 800+ Fonts · maketext.io"
-- var description = "An awesome text maker: style your words and logos with 90+ customizable effects and 800+ fonts, then download them as transparent PNG, SVG or GIF within seconds."
+//- 首頁的 title / description. 主要的搜尋字是 text png generator / text png maker / font png generator 這類,
+//- 重要的字放前面 ( 搜尋結果約只顯示前 60 字元 )
+- var title = "Text PNG Generator - Cool Text & Font PNG Maker, 90+ Effects · maketext.io"
+- var description = "Free text PNG generator: type your words, pick one of 90+ cool text effects and 800+ fonts, and download a transparent PNG, SVG or GIF in seconds. No sign-up needed."
 - var url = "https://maketext.io/"
 //- 不給搜尋引擎索引的頁面 ( 例: 嵌入用的 editor, 錯誤頁 ) 設為 true. 這類頁面不輸出 canonical
 - var noindex = false
+//- 工具頁 ( 首頁 / 效果頁 / fancy ) 設為工具名稱, 輸出 WebApplication 的結構化資料 ( schema.org )
+- var webapp = null
 html(lang="en")
   include @/@loadingio/bootstrap.ext/index.pug
   include /modules/mt/mixins.pug
@@ -40,6 +44,8 @@ html(lang="en")
     meta(name="twitter:description", content=description)
     meta(name="twitter:image", content=thumbnail)
     link(rel="icon", type="image/x-icon", href=favicon)
+    if webapp && !noindex
+      script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")
     link(rel="preconnect", href="https://xlfont.maketext.io")
     +css([
       "/assets/vendor/bootstrap/4.0.0/css/bootstrap.min.css",
@@ -64,6 +70,10 @@ html(lang="en")
       }
     block head
   body
+    block body
+    //- 套件放在內容之後: 這包約 175KB 且不能 defer ( 後面各頁的 block script 依賴它, 也是同步載入 ),
+    //- 放在 body 開頭會擋住第一次繪製, 手機上 LCP 因此超過 2.5 秒.
+    //- 內容裡的 inline script ( footer / cookie ) 不依賴這些套件; /modules/mt/core.pug 的 +script 在 template 內, 不會執行
     +script([
       "/assets/vendor/jquery/1.10.2/jquery.min.js",
       "/assets/vendor/popper/1.12.5/index.js",
@@ -91,6 +101,5 @@ html(lang="en")
       {name: "@xlfont/choose"},
       "/js/effects/index.js"
     ], {pack: true})
-    block body
     include /modules/mt/cookie.pug
     block script

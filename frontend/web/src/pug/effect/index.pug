@@ -7,9 +7,11 @@ block vars
     title = effect.label + " Text Effect #" + effect.no + " - Free Online Generator in SVG / PNG · maketext.io";
     description = (effect.desc ? effect.desc + " " : "") + "Make " + effect.label.toLowerCase() + " text effect online, customize colors and fonts, and download it as SVG, PNG, JPG, WEBP or GIF.";
     url = "https://maketext.io/effect/" + effect.key + "/";
+    webapp = "maketext.io " + effect.label + " Text Effect Generator";
     //- 有自己網址的效果 ( effect.yaml 的 page )
     if (effect.key == "font-to-svg") {
       title = "Font to SVG Converter - Turn Text into SVG Paths with 800+ Fonts · maketext.io";
+      webapp = "maketext.io Font to SVG Converter";
       description = "Convert text in any of 800+ free fonts into SVG paths online. Pick a font, type your text and download an SVG ( or transparent PNG ) with an optional outline, ready for Figma, Illustrator, Cricut or the web.";
     }
     if (effect.page) { url = "https://maketext.io" + effect.page; }

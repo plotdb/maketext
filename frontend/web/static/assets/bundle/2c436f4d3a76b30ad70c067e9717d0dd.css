@@ -14808,10 +14808,12 @@ input.ldrs {
 }
 @font-face {
   font-family: Abel;
+  font-display: swap;
   src: url("https://xlfont.maketext.io/links/Abel/normal/400.ttf");
 }
 @font-face {
   font-family: Abeezee;
+  font-display: swap;
   src: url("https://xlfont.maketext.io/links/ABeeZee/normal/400.ttf");
 }
 html,
@@ -16835,7 +16837,6 @@ h6.tag {
 }
 @-webkit-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16844,7 +16845,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16853,7 +16853,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -16864,7 +16863,6 @@ h6.tag {
 }
 @-webkit-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16873,7 +16871,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16882,7 +16879,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -16893,7 +16889,6 @@ h6.tag {
 }
 @-moz-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16902,7 +16897,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16911,7 +16905,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -16922,7 +16915,6 @@ h6.tag {
 }
 @-ms-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16931,7 +16923,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16940,7 +16931,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -16951,7 +16941,6 @@ h6.tag {
 }
 @-moz-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16960,7 +16949,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16969,7 +16957,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -16980,7 +16967,6 @@ h6.tag {
 }
 @-webkit-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -16989,7 +16975,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -16998,7 +16983,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -17009,7 +16993,6 @@ h6.tag {
 }
 @-o-keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -17018,7 +17001,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -17027,7 +17009,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -17038,7 +17019,6 @@ h6.tag {
 }
 @keyframes popup {
   0% {
-    opacity: 0;
     -ms-transform: translate(0, 90px) scale(0.9);
     -moz-transform: translate(0, 90px) scale(0.9);
     -webkit-transform: translate(0, 90px) scale(0.9);
@@ -17047,7 +17027,6 @@ h6.tag {
     animation-timing-function: ease-in;
   }
   50% {
-    opaicty: 1;
     -ms-transform: translate(0, 30px) scale(0.93);
     -moz-transform: translate(0, 30px) scale(0.93);
     -webkit-transform: translate(0, 30px) scale(0.93);
@@ -17056,7 +17035,6 @@ h6.tag {
     animation-timing-function: ease-out;
   }
   100% {
-    opaicty: 1;
     -ms-transform: translate(0, 0) scale(1);
     -moz-transform: translate(0, 0) scale(1);
     -webkit-transform: translate(0, 0) scale(1);
@@ -17514,6 +17492,55 @@ h6.tag {
     height: 60px;
   }
 }
+#effect-index > .inner {
+  margin: 40px auto 0;
+  width: 90%;
+  max-width: 1024px;
+}
+#effect-index > .inner h2 {
+  text-align: center;
+}
+#effect-index > .inner .mt-effect-more {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+#effect-index > .inner .mt-effect-more a {
+  display: block;
+  text-align: center;
+  color: #333;
+}
+#effect-index > .inner .mt-effect-more img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+#effect-index > .inner .mt-effect-list {
+  list-style: none;
+  padding: 0;
+  columns: 4;
+  column-gap: 24px;
+}
+#effect-index > .inner .mt-effect-list li {
+  padding: 2px 0;
+  break-inside: avoid;
+}
+@media (max-width: 992px) {
+  #effect-index > .inner .mt-effect-list {
+    columns: 3;
+  }
+}
+@media (max-width: 576px) {
+  #effect-index > .inner .mt-effect-more {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #effect-index > .inner .mt-effect-list {
+    columns: 2;
+  }
+}
 body.editing {
   overflow: hidden;
 }
@@ -17592,12 +17619,6 @@ body.editing {
   content: "no custom options";
   display: table-cell;
   vertical-align: middle;
-}
-@media (max-width: 576px) {
-  #editor {
-    top: -150px;
-    height: 150px;
-  }
 }
 #cooltext {
   width: 100%;
@@ -18066,11 +18087,6 @@ body.editing #cooltext.dragging {
   opacity: 0.55;
   font-size: 0.85em;
 }
-@media (max-width: 576px) {
-  .mt-star-filter.fixed {
-    top: 150px;
-  }
-}
 .mt-star-empty {
   margin-top: 24px;
 }
@@ -18255,6 +18271,29 @@ text {
   padding-top: 0;
   padding-bottom: 0;
   margin: 4px 0;
+}
+@media (max-width: 576px) {
+  #mt-cookie {
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: left;
+  }
+  #mt-cookie span {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+  }
+  #mt-cookie .btn {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+  }
+  body.editing #mt-cookie {
+    display: none;
+  }
 }
 .line {
   display: -webkit-flex;

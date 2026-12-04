@@ -1,15 +1,13 @@
 //- module
+// 只動位置與大小, 不淡入: 標題是手機的 LCP 元素, 從 opacity 0 開始會讓 LCP 等到動畫跑完才算
 +keyframes(popup)
   0%
-    opacity: 0
     transform: translate(0,90px) scale(0.9)
     animation-timing-function: ease-in
   50%
-    opaicty: 1
     transform: translate(0,30px) scale(0.93)
     animation-timing-function: ease-out
   100%
-    opaicty: 1
     transform: translate(0,0) scale(1)
     animation-timing-function: linear
 
