@@ -886,7 +886,7 @@ function in$(x, xs){
   while (++i < l) if (x === xs[i]) return true;
   return false;
 }
-var loadFont, RASTER, backgroundColor, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
+var loadFont, toFile, canCopy, canShare, RASTER, backgroundColor, blobToDataurl, gifenc, gifencLoad, gifBlob, loadImage, dataurlCache, inlineImages, decodeFrames, ANIMATED, mediabunny, mediabunnyLoad, videoSink, webpAnimate;
 loadFont = function(){
   return mtFont.of(editor.effects.type).then(function(f){
     return f.getotf();
@@ -1023,7 +1023,7 @@ window.convert = {
     });
   },
   download: function(option){
-    var that, blob, url, img, video, x$, ref$;
+    var that, blob, url, img, video, filename, x$, root, ref$;
     option == null && (option = {});
     $('#download').modal('show');
     if (that = option.blob) {
@@ -1046,12 +1046,57 @@ window.convert = {
       video.removeAttribute('src');
       img.setAttribute('src', url);
     }
-    x$ = document.querySelector('#download .btn');
+    filename = (option.name || 'output') + "." + (option.postfix || 'png');
+    x$ = document.querySelector('#download .mt-download-save');
     x$.setAttribute('href', url);
-    x$.setAttribute('download', (option.name || 'output') + "." + (option.postfix || 'png'));
+    x$.setAttribute('download', filename);
+    this._file = {
+      blob: blob,
+      type: blob.type || option.type,
+      name: filename.replace(/[\\\/:*?"<>|\r\n]+/g, ' ').trim() || "output.png"
+    };
+    root = document.querySelector('#download');
+    root.querySelector('.mt-download-copy').classList.toggle('d-none', !canCopy(this._file.type));
+    root.querySelector('.mt-download-share').classList.toggle('d-none', !canShare(this._file));
     return maketext.editor.fire('image.ready', (ref$ = {
       url: url
     }, ref$.name = option.name, ref$.type = option.type, ref$.dataurl = option.dataurl, ref$));
+  },
+  copy: function(){
+    var f, btn, ref$;
+    if (!(f = this._file)) {
+      return;
+    }
+    mtTrack('copy_image', {
+      effect: editor.effects.type,
+      type: f.type
+    });
+    btn = document.querySelector('#download .mt-download-copy');
+    return navigator.clipboard.write([new ClipboardItem((ref$ = {}, ref$[f.type + ""] = f.blob, ref$))]).then(function(){
+      btn.classList.add('tip-on');
+      return setTimeout(function(){
+        return btn.classList.remove('tip-on');
+      }, 1200);
+    })['catch'](function(e){
+      return console.warn("[maketext] copy:", e);
+    });
+  },
+  share: function(){
+    var f;
+    if (!(f = this._file)) {
+      return;
+    }
+    mtTrack('share_image', {
+      effect: editor.effects.type,
+      type: f.type
+    });
+    return navigator.share({
+      files: [toFile(f)]
+    })['catch'](function(e){
+      if (e && e.name !== 'AbortError') {
+        return console.warn("[maketext] share:", e);
+      }
+    });
   },
   svg: function(){
     var local, this$ = this;
@@ -1299,6 +1344,28 @@ window.convert = {
       console.warn("[maketext] " + format + ":", e);
       return progress("failed to render the animated " + format.toUpperCase() + ": " + (e.message || e));
     });
+  }
+};
+toFile = function(f){
+  return new File([f.blob], f.name, {
+    type: f.type
+  });
+};
+canCopy = function(type){
+  return !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) && type === 'image/png';
+};
+canShare = function(f){
+  var e;
+  if (!(navigator.share && navigator.canShare)) {
+    return false;
+  }
+  try {
+    return navigator.canShare({
+      files: [toFile(f)]
+    });
+  } catch (e$) {
+    e = e$;
+    return false;
   }
 };
 RASTER = {

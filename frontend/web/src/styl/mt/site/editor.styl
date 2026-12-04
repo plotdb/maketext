@@ -138,6 +138,20 @@ body.editing
       max-width: 100%
       max-height: 50vh
       box-shadow: 0 1px 3px rgba(0,0,0,.2)
+  // 下載 / 複製 / 分享 / 關閉. 窄螢幕時換行, 每個按鈕撐滿半行
+  .mt-download-btns
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: 8px
+  .mt-download-copy .hover-tip
+    left: 50%
+    transform: translateX(-50%)
+@media(max-width: 576px)
+  #download.modal .card .mt-download-btns .btn
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 40%
 
 
 // 匯出設定 ( src/ls/editor/layout.ls ): padding 與倍率, 放在下載按鈕左邊

@@ -58,8 +58,17 @@ include @/ldpalettepicker/ldpp.pug
         img
         video.d-none(autoplay,loop,muted,playsinline,controls)
       hr
-      a.btn.btn-lg.btn-outline-success.mr-2(href="#",download="") Download
-      .btn.btn-lg.btn-outline-secondary(onclick="$('#download').modal('hide')") Close
+      //- 複製圖片 / 分享 ( 手機的分享選單 ) 只在瀏覽器支援時出現, 見 src/ls/editor/download.ls 的 convert.copy / convert.share
+      .mt-download-btns
+        a.btn.btn-lg.btn-outline-success.mt-download-save(href="#",download="") Download
+        .btn.btn-lg.btn-outline-dark.mt-download-copy.d-none.has-tips.manual(onclick="convert.copy()")
+          | #[i.fa.fa-clipboard] Copy Image
+          .hover-tip.tip-sm.tip-fit.top copied!
+        .btn.btn-lg.btn-outline-dark.mt-download-share.d-none(onclick="convert.share()") #[i.fa.fa-share-square-o] Share Image
+        .btn.btn-lg.btn-outline-secondary(onclick="$('#download').modal('hide')") Close
+      //- 動態的文字交給 loading.io ( 本站以靜態的圖為主 )
+      .mt-download-anim.small.text-muted.mt-3
+        | want it animated? try the #[a(href="https://loading.io/animation/text/",target="_blank",rel="noopener") animated text maker on loading.io]
 
 #editor-option-sample(style="display:none")
   #editor-option-sample-color.col-sm.col-4

@@ -123,10 +123,33 @@ window.convert = do
     if option.video => video.src = url else
       video.removeAttribute \src
       img.setAttribute \src, url
-    document.querySelector('#download .btn')
+    filename = "#{option.name or 'output'}.#{option.postfix or 'png'}"
+    document.querySelector('#download .mt-download-save')
       ..setAttribute \href, url
-      ..setAttribute \download, "#{option.name or 'output'}.#{option.postfix or 'png'}"
+      ..setAttribute \download, filename
+    # 複製 / 分享用的檔案. 檔名去掉路徑不允許的字元 ( 文字可能有 / 或換行 )
+    @_file = {blob, type: blob.type or option.type, name: filename.replace(/[\\\/:*?"<>|\r\n]+/g, ' ').trim! or "output.png"}
+    root = document.querySelector \#download
+    root.querySelector(\.mt-download-copy).classList.toggle \d-none, !can-copy(@_file.type)
+    root.querySelector(\.mt-download-share).classList.toggle \d-none, !can-share(@_file)
     maketext.editor.fire \image.ready, {url} <<< option{name, type, dataurl}
+
+  # 複製圖片到剪貼簿 ( 下載對話框 ). 剪貼簿普遍只收 png, 其它格式不顯示這個按鈕 ( can-copy )
+  copy: ->
+    if !(f = @_file) => return
+    mt-track \copy_image, {effect: editor.effects.type, type: f.type}
+    btn = document.querySelector '#download .mt-download-copy'
+    navigator.clipboard.write [new ClipboardItem {"#{f.type}": f.blob}]
+      .then ->
+        btn.classList.add \tip-on
+        setTimeout (-> btn.classList.remove \tip-on), 1200
+      .catch (e) -> console.warn "[maketext] copy:", e
+  # 以系統的分享選單分享檔案 ( 手機: 直接傳到 IG / LINE / Discord 等 ). 使用者取消時不算錯誤
+  share: ->
+    if !(f = @_file) => return
+    mt-track \share_image, {effect: editor.effects.type, type: f.type}
+    navigator.share {files: [to-file f]}
+      .catch (e) -> if e and e.name != \AbortError => console.warn "[maketext] share:", e
 
   svg: ->
     mt-track \download, {format: \svg, effect: editor.effects.type}
@@ -254,6 +277,12 @@ window.convert = do
       .catch (e) ->
         console.warn "[maketext] #format:", e
         progress "failed to render the animated #{format.toUpperCase!}: #{e.message or e}"
+
+to-file = (f) -> new File [f.blob], f.name, {type: f.type}
+can-copy = (type) -> !!(navigator.clipboard and navigator.clipboard.write and window.ClipboardItem) and type == 'image/png'
+can-share = (f) ->
+  if !(navigator.share and navigator.canShare) => return false
+  try navigator.canShare {files: [to-file f]} catch e => false
 
 RASTER =
   png: {type: 'image/png', ext: \png}

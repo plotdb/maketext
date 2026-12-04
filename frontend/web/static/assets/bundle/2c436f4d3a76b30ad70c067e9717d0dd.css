@@ -17703,6 +17703,28 @@ body.editing #cooltext {
   max-height: 50vh;
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
+#download.modal .card .mt-download-btns {
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#download.modal .card .mt-download-copy .hover-tip {
+  left: 50%;
+  -ms-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+  -o-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+@media (max-width: 576px) {
+  #download.modal .card .mt-download-btns .btn {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 40%;
+  }
+}
 #editor .footer .inline-block {
   vertical-align: top;
 }
