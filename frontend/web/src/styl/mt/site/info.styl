@@ -66,55 +66,59 @@
 #resources > .inner
   margin: 40px auto 0
   width: 90%
-  max-width: 1200px
+  max-width: 1100px
+  font-size: 1.2em
   h2
     text-align: center
+    margin-bottom: 24px
+  // 一排兩張, 沒有框線, 左邊大圖右邊文字
   .mt-resource-grid
     display: grid
-    grid-template-columns: repeat(3, 1fr)
-    gap: 16px
+    grid-template-columns: repeat(2, 1fr)
+    gap: 28px 40px
   .mt-resource
     display: flex
     align-items: center
-    padding: 10px
-    border: 1px solid #e3e6e8
-    border-radius: 8px
-    background: #fff
     color: #333
     text-decoration: none
-    transition: box-shadow .2s ease-in-out, border-color .2s ease-in-out
-    &:hover, &.active
-      box-shadow: 0 4px 12px rgba(0,0,0,.1)
-    &.active
-      border-color: #333
     img
       flex-grow: 0
       flex-shrink: 0
       flex-basis: auto
-      width: 160px
-      height: 100px
+      width: 240px
+      height: 150px
       object-fit: cover
       object-position: top
-      border-radius: 4px
-      margin-right: 14px
-      border: 1px solid #eee
+      border-radius: 8px
+      margin-right: 20px
+      box-shadow: 0 2px 8px rgba(0,0,0,.12)
+      transition: transform .2s ease-in-out, box-shadow .2s ease-in-out
+    &:hover img, &.active img
+      transform: translateY(-2px)
+      box-shadow: 0 8px 20px rgba(0,0,0,.16)
+    &:hover b, &.active b
+      color: #1d976c
     > div
       flex-grow: 1
       flex-shrink: 1
       flex-basis: 0
       min-width: 0
-      line-height: 1.35
+      line-height: 1.4
       b
         display: block
-        font-size: 1.15em
-        margin-bottom: 4px
+        font-family: Abeezee, Serif
+        font-size: 1.45em
+        line-height: 1.2
+        margin-bottom: 6px
+        transition: color .2s ease-in-out
+      .text-muted
+        font-size: .95em
   // 所有效果: 搜尋框與清單 ( 名稱 + 標籤 )
   .mt-effect-index
-    margin-top: 16px
-    padding: 16px
-    border: 1px solid #e3e6e8
+    margin-top: 28px
+    padding: 20px
     border-radius: 8px
-    background: #fff
+    background: #f5f7f8
   .mt-effect-search
     margin-bottom: 12px
   .mt-effect-list
@@ -136,16 +140,20 @@
     font-size: .75em
 @media(max-width: 992px)
   #resources > .inner
-    .mt-resource-grid
-      grid-template-columns: repeat(2, 1fr)
+    .mt-resource img
+      width: 180px
+      height: 112px
     .mt-effect-list
       columns: 2
+@media(max-width: 768px)
+  #resources > .inner .mt-resource-grid
+    grid-template-columns: 1fr
 @media(max-width: 576px)
   #resources > .inner
-    .mt-resource-grid
-      grid-template-columns: 1fr
+    font-size: 1em
     .mt-resource img
-      width: 120px
-      height: 75px
+      width: 136px
+      height: 85px
+      margin-right: 14px
     .mt-effect-list
       columns: 1

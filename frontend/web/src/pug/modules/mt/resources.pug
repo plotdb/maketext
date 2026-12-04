@@ -1,5 +1,5 @@
 //- module
-//- 首頁與效果頁 gallery 下方的「More Resources」: 站內其它工具與頁面, 三欄的卡片 ( 左圖右文 ).
+//- 首頁與效果頁 gallery 下方的「More Resources」: 站內其它工具與頁面, 一排兩張的卡片 ( 左圖右文 ).
 //- 最後一張是所有效果, 點了在卡片下方展開可搜尋的清單 ( /modules/mt/effect-index.pug ).
 //- 截圖由 tool/maketext/build-resource-shots.ls 產生 ( static/assets/img/resources/ ), awesome text makers 用文章的封面
 -
@@ -12,7 +12,6 @@
   ];
 .mt-resources
   h2 More Resources
-  .sep
   .mt-resource-grid
     each r in mtResources
       a.mt-resource(href=r.url)

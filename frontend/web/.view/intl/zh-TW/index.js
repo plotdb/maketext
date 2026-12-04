@@ -556,7 +556,7 @@ var mtResources = [
   {url: "/font-to-svg/", img: "/assets/img/resources/font-to-svg.webp", name: "Font to SVG", desc: "turn letters into vector paths for Cricut, Figma and the web."},
   {url: "/articles/awesome-text-makers/", img: "/assets/img/articles/awesome-text-makers/cover.webp", name: "Awesome Text Makers", desc: "our hand-picked list of other great text tools."}
 ];
-pug_html = pug_html + "\u003Cdiv class=\"mt-resources\"\u003E\u003Ch2\u003EMore Resources\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-resource-grid\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-resources\"\u003E\u003Ch2\u003EMore Resources\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-resource-grid\"\u003E";
 // iterate mtResources
 ;(function(){
   var $$obj = mtResources;
