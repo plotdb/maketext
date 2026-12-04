@@ -1,0 +1,15 @@
+//- module
+//- 匯出尺寸 ( editor 的 Size, src/ls/editor/layout.ls ). 選了尺寸時匯出的圖固定是 w x h, 文字 ( 含 padding ) 置中放進去.
+//- page: 有樣版入口頁 ( /templates/<key>/, 見 src/templates.yaml 與 tool/maketext/build-templates.ls )
+//- key 也用在網址參數 ?sz=<key> 與分享的設定 ( src/ls/editor/share.ls ), 改名會讓舊連結失效
+-
+  var mtSizes = [
+    {key: "youtube-thumbnail", name: "YouTube Thumbnail", w: 1280, h: 720, page: true},
+    {key: "instagram-post", name: "Instagram Post", w: 1080, h: 1080, page: true},
+    {key: "instagram-portrait", name: "Instagram Portrait", w: 1080, h: 1350},
+    {key: "story", name: "Story / Reels", w: 1080, h: 1920, page: true},
+    {key: "x-header", name: "X ( Twitter ) Header", w: 1500, h: 500, page: true},
+    {key: "facebook-cover", name: "Facebook Cover", w: 851, h: 315},
+    {key: "twitch-banner", name: "Twitch Banner", w: 1200, h: 480, page: true},
+    {key: "sticker", name: "Sticker", w: 512, h: 512, page: true}
+  ];

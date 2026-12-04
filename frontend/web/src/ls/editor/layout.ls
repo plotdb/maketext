@@ -5,7 +5,10 @@
 #   換效果時歸零.
 # - 匯出範圍 ( download.ls 的 prepare ): 以文字的外框為準, 四周加上 padding.
 #   範圍跟著「拖曳前」的文字走, 拖曳就是在範圍內移動文字. 預覽上以虛線框標出.
-# - 匯出設定 ( padding / 倍率 ) 記在 localStorage.
+# - 匯出尺寸 ( size ): 選了固定尺寸 ( 例: YouTube 縮圖 1280 x 720, 清單見 src/pug/modules/mt/sizes.pug ) 時,
+#   範圍以文字 ( 含 padding ) 為中心往外補到該比例, 匯出的圖就是那個尺寸 ( 不用倍率 ).
+#   網址的 ?sz=<key> 會選好尺寸 ( 例: 樣版的連結 )
+# - 匯出設定 ( padding / 倍率 / 尺寸 ) 記在 localStorage.
 SVGNS = \http://www.w3.org/2000/svg
 # 這些不是圖形, 不包進 g.mt-offset
 NON-GRAPHIC = <[defs style filter linearGradient radialGradient pattern mask clipPath symbol title desc metadata script]>
@@ -15,7 +18,11 @@ load-opt = ->
 
 window.mt-frame = frame = do
   offset: {x: 0, y: 0}
-  opt: {padding: 20, scale: 1} <<< load-opt!
+  opt: {padding: 20, scale: 1, size: ''} <<< load-opt!
+  # 目前選的固定尺寸 {key, w, h}, 沒有 ( 依文字大小 ) 時為 null. 尺寸由 Size 選單的 option 讀出
+  size: ->
+    if !(@opt.size and o = document.querySelector "\#export-size option[value=\"#{@opt.size}\"]") => return null
+    {key: @opt.size, w: +o.dataset.w, h: +o.dataset.h}
   svg: -> document.querySelector '#cooltext svg'
   # 打開效果時 ( index.ls 的 open-effect ) 呼叫: 把圖形包進 g.mt-offset, 位置歸零
   init: (svg) ->
@@ -40,7 +47,12 @@ window.mt-frame = frame = do
     [x1, x2] = [x1, x2].map -> (it - ctm.e) / ctm.a
     [y1, y2] = [y1, y2].map -> (it - ctm.f) / ctm.d
     p = +@opt.padding or 0
-    {x: x1 - p - @offset.x, y: y1 - p - @offset.y, width: x2 - x1 + 2 * p, height: y2 - y1 + 2 * p}
+    b = {x: x1 - p - @offset.x, y: y1 - p - @offset.y, width: x2 - x1 + 2 * p, height: y2 - y1 + 2 * p}
+    if !(s = @size!) => return b
+    # 固定尺寸: 以中心為準, 較短的一邊補到 s.w : s.h
+    [cx, cy, r] = [b.x + b.width / 2, b.y + b.height / 2, s.w / s.h]
+    [w, h] = if b.width / b.height < r => [b.height * r, b.height] else [b.width, b.width / r]
+    {x: cx - w / 2, y: cy - h / 2, width: w, height: h}
   apply: ->
     if !(svg = @svg!) => return
     if (g = svg.querySelector \.mt-offset) => g.setAttribute \transform, "translate(#{@offset.x},#{@offset.y})"
@@ -55,14 +67,18 @@ window.mt-frame = frame = do
       for k,v of b => crop.setAttribute k, v
       @fit svg, b
     ), 60
-  # 預覽的高度: 匯出範圍 ( padding 大 / 多行文字 ) 超出效果原本的畫面時, 上下延伸 viewBox 與 #cooltext 的高度,
-  # 縮放比例不變 ( 預設高度 170px 對應 viewBox 的 150 單位 )
+  # 預覽的高度: 匯出範圍 ( padding 大 / 多行文字 / 固定尺寸 ) 超出效果原本的畫面時, 延伸 viewBox 與 #cooltext 的高度,
+  # 縮放比例不變 ( 預設高度 170px 對應 viewBox 的 150 單位 ). 左右也超出 ( 例: 長文字 ) 時整個縮小.
+  # 高度最多到視窗的一半 ( 例: 直式的 story ), 超過時 svg 以 meet 縮小放進去
   fit: (svg, b) ->
     [x, y, w, h] = svg.dataset.vb.split(/[\s,]+/).map(-> +it)
+    x1 = Math.min(x, b.x - 10)
+    x2 = Math.max(x + w, b.x + b.width + 10)
     y1 = Math.min(y, b.y - 10)
     y2 = Math.max(y + h, b.y + b.height + 10)
-    svg.setAttribute \viewBox, [x, y1, w, y2 - y1].join(' ')
-    if (n = document.querySelector \#cooltext) => n.style.height = "#{Math.round(170 * (y2 - y1) / h)}px"
+    svg.setAttribute \viewBox, [x1, y1, x2 - x1, y2 - y1].join(' ')
+    height = 170 * (y2 - y1) / h * Math.min(1, w / (x2 - x1))
+    if (n = document.querySelector \#cooltext) => n.style.height = "#{Math.round Math.min(height, Math.max(170, window.innerHeight * 0.5))}px"
   reset: -> @offset = {x: 0, y: 0}; @apply!
   set-opt: (k, v) ->
     @opt[k] = v
@@ -103,3 +119,17 @@ if (n = document.querySelector '#export-padding-slider .irs-input input') =>
 if (n = document.querySelector \#export-scale) =>
   n.value = "#{frame.opt.scale}"
   n.addEventListener \change, -> frame.set-opt \scale, +n.value or 1
+if (n = document.querySelector \#export-size) =>
+  # 網址指定的尺寸 ( ?sz=<key> ) 優先
+  if (m = /[?&]sz=([^&]+)/.exec location.search) and n.querySelector("option[value=\"#{decodeURIComponent m.1}\"]") =>
+    frame.opt.size = decodeURIComponent m.1
+  if !n.querySelector("option[value=\"#{frame.opt.size}\"]") => frame.opt.size = ''
+  size-changed = ->
+    n.value = frame.opt.size
+    if (s = document.querySelector \.mt-export-scale) => s.classList.toggle \disabled, !!frame.opt.size
+  size-changed!
+  n.addEventListener \change, ->
+    frame.set-opt \size, n.value
+    size-changed!
+    mt-track \export_size, {size: n.value or \fit, effect: editor.effects.type}
+  frame.on-size = size-changed

@@ -161,6 +161,12 @@ body.editing
     vertical-align: top
   .mt-export-opt .form-control
     width: 90px
+  .mt-export-size .form-control
+    width: 150px
+  // 選了固定尺寸時倍率不作用 ( src/ls/editor/layout.ls )
+  .mt-export-scale.disabled
+    opacity: .4
+    pointer-events: none
   #export-padding-slider
     width: 180px
   .mt-drag-hint

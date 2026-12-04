@@ -44,7 +44,7 @@ shareDecode = function(d){
   });
 };
 settings = function(){
-  var cur, o, f, p, e, k;
+  var cur, o, f, p, that, e, k;
   cur = editor.config.cur;
   o = {
     t: document.querySelector('#text-input').value,
@@ -62,6 +62,9 @@ settings = function(){
     o.pat = p.name;
   }
   o.pad = mtFrame.opt.padding;
+  if (that = mtFrame.opt.size) {
+    o.sz = that;
+  }
   if (cur.lineHeight != null && +cur.lineHeight !== 1.2) {
     o.lh = cur.lineHeight;
   }
@@ -142,7 +145,7 @@ window.mtShare = share = {
     }
   },
   apply: function(q, fromD){
-    var n, ref$, k, v, name, ref1$, i$, ref2$, len$, ref3$, id;
+    var n, ref$, k, v, name, ref1$, ref2$, i$, ref3$, len$, ref4$, id;
     if (fromD && q.t != null) {
       maketext.editor.input(q.t + "");
     }
@@ -177,12 +180,21 @@ window.mtShare = share = {
     }
     if (q.pad != null) {
       mtFrame.setOpt('padding', +q.pad);
+      if ((ref2$ = $(document.querySelector('#export-padding-slider .irs-input input')).data('ionRangeSlider')) != null) {
+        ref2$.update({
+          from: +q.pad
+        });
+      }
     }
-    for (i$ = 0, len$ = (ref2$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
-      ref3$ = ref2$[i$], k = ref3$[0], name = ref3$[1], id = ref3$[2];
+    mtFrame.setOpt('size', q.sz || '');
+    if (typeof mtFrame.onSize == 'function') {
+      mtFrame.onSize();
+    }
+    for (i$ = 0, len$ = (ref3$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
+      ref4$ = ref3$[i$], k = ref4$[0], name = ref4$[1], id = ref4$[2];
       if (q[k] != null) {
-        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
-          ref3$.update({
+        if ((ref4$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
+          ref4$.update({
             from: +q[k]
           });
         }

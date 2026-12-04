@@ -905,8 +905,20 @@ window.mtFrame = frame = {
   },
   opt: import$({
     padding: 20,
-    scale: 1
+    scale: 1,
+    size: ''
   }, loadOpt()),
+  size: function(){
+    var o;
+    if (!(this.opt.size && (o = document.querySelector("#export-size option[value=\"" + this.opt.size + "\"]")))) {
+      return null;
+    }
+    return {
+      key: this.opt.size,
+      w: +o.dataset.w,
+      h: +o.dataset.h
+    };
+  },
   svg: function(){
     return document.querySelector('#cooltext svg');
   },
@@ -932,7 +944,7 @@ window.mtFrame = frame = {
     return this.apply();
   },
   box: function(svg){
-    var ctm, rs, ref$, x1, y1, x2, y2, p;
+    var ctm, rs, ref$, x1, y1, x2, y2, p, b, s, cx, cy, r, w, h;
     svg == null && (svg = this.svg());
     if (!(svg && (ctm = svg.getScreenCTM()))) {
       return null;
@@ -966,11 +978,24 @@ window.mtFrame = frame = {
       return (it - ctm.f) / ctm.d;
     }), y1 = ref$[0], y2 = ref$[1];
     p = +this.opt.padding || 0;
-    return {
+    b = {
       x: x1 - p - this.offset.x,
       y: y1 - p - this.offset.y,
       width: x2 - x1 + 2 * p,
       height: y2 - y1 + 2 * p
+    };
+    if (!(s = this.size())) {
+      return b;
+    }
+    ref$ = [b.x + b.width / 2, b.y + b.height / 2, s.w / s.h], cx = ref$[0], cy = ref$[1], r = ref$[2];
+    ref$ = b.width / b.height < r
+      ? [b.height * r, b.height]
+      : [b.width, b.width / r], w = ref$[0], h = ref$[1];
+    return {
+      x: cx - w / 2,
+      y: cy - h / 2,
+      width: w,
+      height: h
     };
   },
   apply: function(){
@@ -1005,15 +1030,18 @@ window.mtFrame = frame = {
     }, 60);
   },
   fit: function(svg, b){
-    var ref$, x, y, w, h, y1, y2, n;
+    var ref$, x, y, w, h, x1, x2, y1, y2, height, n;
     ref$ = svg.dataset.vb.split(/[\s,]+/).map(function(it){
       return +it;
     }), x = ref$[0], y = ref$[1], w = ref$[2], h = ref$[3];
+    x1 = Math.min(x, b.x - 10);
+    x2 = Math.max(x + w, b.x + b.width + 10);
     y1 = Math.min(y, b.y - 10);
     y2 = Math.max(y + h, b.y + b.height + 10);
-    svg.setAttribute('viewBox', [x, y1, w, y2 - y1].join(' '));
+    svg.setAttribute('viewBox', [x1, y1, x2 - x1, y2 - y1].join(' '));
+    height = 170 * (y2 - y1) / h * Math.min(1, w / (x2 - x1));
     if (n = document.querySelector('#cooltext')) {
-      return n.style.height = Math.round(170 * (y2 - y1) / h) + "px";
+      return n.style.height = Math.round(Math.min(height, Math.max(170, window.innerHeight * 0.5))) + "px";
     }
   },
   reset: function(){
@@ -1037,7 +1065,7 @@ window.mtFrame = frame = {
 };
 drag = null;
 document.addEventListener('DOMContentLoaded', function(){
-  var cooltext, end, n, x$;
+  var cooltext, end, n, x$, m, sizeChanged;
   if (cooltext = document.querySelector('#cooltext')) {
     cooltext.addEventListener('pointerdown', function(e){
       var svg, ctm;
@@ -1096,9 +1124,34 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   if (n = document.querySelector('#export-scale')) {
     n.value = frame.opt.scale + "";
-    return n.addEventListener('change', function(){
+    n.addEventListener('change', function(){
       return frame.setOpt('scale', +n.value) || 1;
     });
+  }
+  if (n = document.querySelector('#export-size')) {
+    if ((m = /[?&]sz=([^&]+)/.exec(location.search)) && n.querySelector("option[value=\"" + decodeURIComponent(m[1]) + "\"]")) {
+      frame.opt.size = decodeURIComponent(m[1]);
+    }
+    if (!n.querySelector("option[value=\"" + frame.opt.size + "\"]")) {
+      frame.opt.size = '';
+    }
+    sizeChanged = function(){
+      var s;
+      n.value = frame.opt.size;
+      if (s = document.querySelector('.mt-export-scale')) {
+        return s.classList.toggle('disabled', !!frame.opt.size);
+      }
+    };
+    sizeChanged();
+    n.addEventListener('change', function(){
+      frame.setOpt('size', n.value);
+      sizeChanged();
+      return mtTrack('export_size', {
+        size: n.value || 'fit',
+        effect: editor.effects.type
+      });
+    });
+    return frame.onSize = sizeChanged;
   }
 });
 function import$(obj, src){
@@ -1230,9 +1283,11 @@ window.convert = {
           x = -path.getBBox().width * 0.5 - path.getBBox().x + textbox.width * 0.5 + textbox.x;
           y = -path.getBBox().height * 0.5 - path.getBBox().y + textbox.height * 0.5 + textbox.y;
           g2.setAttribute("transform", "translate(" + x + ", " + y + ")");
-          ref$ = [box.width, box.height].map(function(it){
-            return Math.round(it * scale);
-          }), width = ref$[0], height = ref$[1];
+          ref$ = (that = mtFrame.size())
+            ? [that.w, that.h]
+            : [box.width, box.height].map(function(it){
+              return Math.round(it * scale);
+            }), width = ref$[0], height = ref$[1];
           svg.setAttribute('viewBox', [box.x, box.y, box.width, box.height].join(' '));
           svg.setAttribute('preserveAspectRatio', 'xMidYMid');
           svg.setAttribute('width', width + "px");

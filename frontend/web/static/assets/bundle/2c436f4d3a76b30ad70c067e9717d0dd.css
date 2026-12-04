@@ -17731,6 +17731,13 @@ body.editing #cooltext {
 #editor .footer .mt-export-opt .form-control {
   width: 90px;
 }
+#editor .footer .mt-export-size .form-control {
+  width: 150px;
+}
+#editor .footer .mt-export-scale.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
 #editor .footer #export-padding-slider {
   width: 180px;
 }
@@ -18315,6 +18322,82 @@ text {
   }
   body.editing #mt-cookie {
     display: none;
+  }
+}
+#templates > .inner {
+  width: 90%;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  font-size: 1.2em;
+}
+#templates > .inner h2 {
+  text-align: center;
+}
+#templates > .inner .mt-tpl-nav {
+  margin-bottom: 24px;
+}
+#templates > .inner .mt-tpl-nav .btn {
+  margin: 0 4px 8px;
+}
+#templates > .inner .mt-tpl-grid {
+  columns: 4;
+  column-gap: 16px;
+}
+#templates > .inner .mt-tpl-card {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  color: #333;
+  text-decoration: none;
+}
+#templates > .inner .mt-tpl-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  -ms-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  -moz-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  -webkit-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  -o-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+#templates > .inner .mt-tpl-card:hover img {
+  -ms-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -webkit-transform: translateY(-2px);
+  -o-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+#templates > .inner .mt-tpl-card .mt-tpl-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 2px 0;
+  font-size: 0.85em;
+}
+#templates > .inner .mt-tpl-card .mt-tpl-meta span {
+  font-size: 0.85em;
+}
+@media (max-width: 992px) {
+  #templates > .inner .mt-tpl-grid {
+    columns: 3;
+  }
+}
+@media (max-width: 576px) {
+  #templates > .inner {
+    font-size: 1em;
+  }
+  #templates > .inner .mt-tpl-grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+  #templates > .inner .mt-tpl-card .mt-tpl-meta {
+    display: block;
+  }
+  #templates > .inner .mt-tpl-card .mt-tpl-meta span {
+    display: block;
   }
 }
 .line {

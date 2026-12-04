@@ -101,7 +101,8 @@ window.convert = do
     y = -path.getBBox!height * 0.5 - path.getBBox!y + textbox.height * 0.5 + textbox.y
 
     g2.setAttribute("transform", "translate(#x, #y)")
-    [width, height] = [box.width, box.height].map -> Math.round(it * scale)
+    # 固定尺寸 ( layout.ls 的 size ) 時就是該尺寸, 否則依範圍乘上倍率
+    [width, height] = if mt-frame.size! => [that.w, that.h] else [box.width, box.height].map -> Math.round(it * scale)
     svg.setAttribute \viewBox, [box.x, box.y, box.width, box.height].join(' ')
     svg.setAttribute \preserveAspectRatio, \xMidYMid
     svg.setAttribute \width, "#{width}px"

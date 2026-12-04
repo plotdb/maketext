@@ -1,0 +1,11 @@
+extends /modules/mt/base.pug
+//- 樣版: 全部 ( 拼貼 ). 內容見 /modules/mt/templates.pug, 各尺寸的入口頁在 templates/<size>/
+block vars
+  - var tplKey = null
+  - url = "https://maketext.io/templates/"
+  - title = "Text Templates for YouTube Thumbnails, Instagram, Stories & Stickers · maketext.io"
+  - description = "Free text templates in the right size: YouTube thumbnails, Instagram posts, stories and reels, X headers, Twitch banners and stickers. Pick one, type your words, download a PNG."
+block body
+  include /modules/mt/templates.pug
+  +nbr(5)
+  include /modules/mt/footer.pug

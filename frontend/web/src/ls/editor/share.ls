@@ -2,11 +2,11 @@
 #
 #   /effect/<name>/?d=<編碼後的設定>
 #
-# 設定是 {t: 文字, s: 字級, bg: 背景, font: 字型, pat: 圖樣, pad: padding, ox, oy, lh: 行距, ls: 字距, p: {參數: 值}} 的 JSON,
+# 設定是 {t: 文字, s: 字級, bg: 背景, font: 字型, pat: 圖樣, pad: padding, sz: 尺寸, ox, oy, lh: 行距, ls: 字距, p: {參數: 值}} 的 JSON,
 # 壓縮 ( deflate-raw ) 後以 base64url 編碼, 第一個字元是格式: 1 = 壓縮, 0 = 未壓縮 ( 沒有 CompressionStream 時 ).
 # 舊格式 ( 明碼 ) 仍可開啟:
 #
-#   /effect/<name>/?edit=1&t=<文字>&s=<字級>&bg=..&font=..&pat=..&pad=..&ox=..&oy=..&p.<參數>=<值>
+#   /effect/<name>/?edit=1&t=<文字>&s=<字級>&bg=..&font=..&pat=..&pad=..&sz=..&ox=..&oy=..&p.<參數>=<值>
 #
 # t / s 也是舊的 API 參數 ( index.ls, 不需要 edit ), 其餘只在 edit=1 或 d 時套用.
 # 上傳的圖樣 ( data url ) 放不進網址, 不分享.
@@ -41,6 +41,7 @@ settings = ->
     o.font = if (f.style or \normal) == \normal and "#{f.weight or 400}" == \400 => f.name else "#{f.name}/#{f.style}/#{f.weight}.ttf"
   if (p = mt-pattern.cur) and p.name != \upload => o.pat = p.name
   o.pad = mt-frame.opt.padding
+  if mt-frame.opt.size => o.sz = that
   if cur.lineHeight? and +cur.lineHeight != 1.2 => o.lh = cur.lineHeight
   if +cur.letterSpacing => o.ls = cur.letterSpacing
   if mt-frame.offset.x or mt-frame.offset.y => o <<< ox: Math.round(mt-frame.offset.x), oy: Math.round(mt-frame.offset.y)
@@ -100,7 +101,12 @@ window.mt-share = share = do
         $(n).data(\ionRangeSlider)?update {from: +v}
         editor.update name, +v
       else editor.update name, v
-    if q.pad? => mt-frame.set-opt \padding, +q.pad
+    if q.pad? =>
+      mt-frame.set-opt \padding, +q.pad
+      $(document.querySelector '#export-padding-slider .irs-input input').data(\ionRangeSlider)?update {from: +q.pad}
+    # 尺寸: 沒有 sz 的連結 ( 包括加入尺寸前分享的 ) 是依文字大小
+    mt-frame.set-opt \size, (q.sz or '')
+    mt-frame.on-size?!
     for [k, name, id] in [[\lh, \lineHeight, \line-height-slider], [\ls, \letterSpacing, \letter-spacing-slider]] when q[k]? =>
       $(document.querySelector "\##id .up.irs-input").data(\ionRangeSlider)?update {from: +q[k]}
       editor.update name, +q[k]

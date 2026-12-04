@@ -1005,9 +1005,11 @@ window.convert = {
           x = -path.getBBox().width * 0.5 - path.getBBox().x + textbox.width * 0.5 + textbox.x;
           y = -path.getBBox().height * 0.5 - path.getBBox().y + textbox.height * 0.5 + textbox.y;
           g2.setAttribute("transform", "translate(" + x + ", " + y + ")");
-          ref$ = [box.width, box.height].map(function(it){
-            return Math.round(it * scale);
-          }), width = ref$[0], height = ref$[1];
+          ref$ = (that = mtFrame.size())
+            ? [that.w, that.h]
+            : [box.width, box.height].map(function(it){
+              return Math.round(it * scale);
+            }), width = ref$[0], height = ref$[1];
           svg.setAttribute('viewBox', [box.x, box.y, box.width, box.height].join(' '));
           svg.setAttribute('preserveAspectRatio', 'xMidYMid');
           svg.setAttribute('width', width + "px");

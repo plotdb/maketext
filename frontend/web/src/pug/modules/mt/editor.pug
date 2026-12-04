@@ -117,7 +117,15 @@ include @/ldpalettepicker/ldpp.pug
     .inline-block.text-left.mr-3.mt-export-opt#export-padding-slider
       label Padding
       +slider
-    .inline-block.text-left.mr-2.mt-export-opt
+    //- 匯出尺寸 ( 依文字大小, 或固定的社群尺寸 ), 選了固定尺寸時不用倍率. 清單見 /modules/mt/sizes.pug
+    include /modules/mt/sizes.pug
+    .inline-block.text-left.mr-3.mt-export-opt.mt-export-size
+      label Size
+      select#export-size.form-control
+        option(value="") Fit to text
+        each s in mtSizes
+          option(value=s.key,data-w=s.w,data-h=s.h) #{s.name} ( #{s.w}×#{s.h} )
+    .inline-block.text-left.mr-2.mt-export-opt.mt-export-scale
       label Scale
       select#export-scale.form-control
         option(value="1") 1x

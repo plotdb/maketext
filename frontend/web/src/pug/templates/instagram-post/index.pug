@@ -1,0 +1,12 @@
+extends /modules/mt/base.pug
+//- 樣版的尺寸入口頁 ( instagram-post ). 文案在 src/templates.yaml 的 pages, 內容見 /modules/mt/templates.pug
+block vars
+  include /modules/mt/template-list.pug
+  - var tplKey = "instagram-post"
+  - url = "https://maketext.io/templates/instagram-post/"
+  - title = mtTemplatePages[tplKey].title
+  - description = mtTemplatePages[tplKey].description
+block body
+  include /modules/mt/templates.pug
+  +nbr(5)
+  include /modules/mt/footer.pug

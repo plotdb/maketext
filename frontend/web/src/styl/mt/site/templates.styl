@@ -1,0 +1,53 @@
+//- module
+// 樣版頁 ( /templates/, /templates/<size>/, src/pug/modules/mt/templates.pug ): 尺寸篩選與拼貼 ( masonry, css columns )
+#templates > .inner
+  width: 90%
+  max-width: 1200px
+  margin: 24px auto 0
+  font-size: 1.2em
+  h2
+    text-align: center
+  .mt-tpl-nav
+    margin-bottom: 24px
+    .btn
+      margin: 0 4px 8px
+  .mt-tpl-grid
+    columns: 4
+    column-gap: 16px
+  .mt-tpl-card
+    display: block
+    break-inside: avoid
+    margin-bottom: 16px
+    color: #333
+    text-decoration: none
+    img
+      display: block
+      width: 100%
+      height: auto
+      border-radius: 6px
+      box-shadow: 0 1px 4px rgba(0,0,0,.15)
+      transition: transform .2s ease-in-out, box-shadow .2s ease-in-out
+    &:hover img
+      transform: translateY(-2px)
+      box-shadow: 0 6px 16px rgba(0,0,0,.18)
+    .mt-tpl-meta
+      display: flex
+      justify-content: space-between
+      align-items: baseline
+      padding: 6px 2px 0
+      font-size: .85em
+      span
+        font-size: .85em
+@media(max-width: 992px)
+  #templates > .inner .mt-tpl-grid
+    columns: 3
+@media(max-width: 576px)
+  #templates > .inner
+    font-size: 1em
+    .mt-tpl-grid
+      columns: 2
+      column-gap: 10px
+    .mt-tpl-card .mt-tpl-meta
+      display: block
+      span
+        display: block

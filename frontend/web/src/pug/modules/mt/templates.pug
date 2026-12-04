@@ -1,0 +1,66 @@
+//- module
+//- 樣版頁的內容: /templates/ ( 全部, tplKey 為 null ) 與各尺寸的入口頁 /templates/<size>/ ( tplKey 為尺寸的 key ).
+//- 樣版 ( mtTemplates ) 與入口頁的文案 ( mtTemplatePages ) 由 tool/maketext/build-templates.ls 依 src/templates.yaml 產生.
+//- 每張卡片連到該效果的頁面, 以網址參數帶入文字 / 字型 / 尺寸並打開 editor ( src/ls/editor/share.ls 的明碼格式 )
+include /modules/mt/sizes.pug
+include /modules/mt/template-list.pug
+-
+  var tplSize = function(k) { return mtSizes.find(function(s) { return s.key == k; }); };
+  var tplPage = tplKey ? mtTemplatePages[tplKey] : null;
+  var tplList = mtTemplates.filter(function(t) { return !tplKey || t.size == tplKey; });
+  var tplLink = function(t) {
+    return "/effect/" + t.effect + "/?edit=1&t=" + encodeURIComponent(t.text) + "&sz=" + t.size + "&pad=20" +
+      (t.font ? "&font=" + encodeURIComponent(t.font) : "");
+  };
+#landing.text-center.mt-effect-hero
+  .inner
+    .subtitle= tplKey ? tplSize(tplKey).w + " × " + tplSize(tplKey).h + " templates" : "text templates"
+    h1= tplPage ? tplPage.h1 : "Text Templates"
+    .mt-effect-desc= tplPage ? tplPage.intro : "Ready-made text for YouTube thumbnails, Instagram posts, stories, headers, banners and stickers. Pick one, type your own words and download it in the right size."
+.mt-cbad-inline-wrap
+  .cbad.mt-cbad-inline
+    script#_carbonads_js(async,type="text/javascript",src="//cdn.carbonads.com/carbon.js?serve=CK7I453J&placement=maketextio")
+#templates: .inner
+  //- 尺寸的篩選: 連到各入口頁
+  .mt-tpl-nav.text-center
+    a.btn.btn-sm(href="/templates/",class=tplKey ? "btn-outline-dark" : "btn-dark") All
+    each s in mtSizes.filter(function(s) { return s.page; })
+      a.btn.btn-sm(href="/templates/" + s.key + "/",class=tplKey == s.key ? "btn-dark" : "btn-outline-dark")= s.name
+  .mt-tpl-grid
+    each t in tplList
+      a.mt-tpl-card(href=tplLink(t))
+        img(src="/assets/templates/" + t.key + ".webp",alt=t.name + " text template",loading="lazy",width="400",height=Math.round(400 * t.h / t.w))
+        .mt-tpl-meta
+          b= t.name
+          span.text-muted #{tplSize(t.size).name} · #{t.w}×#{t.h}
+  p.text-center.text-muted.mt-4
+    if tplKey
+      | or #[a(href="/?sz=" + tplKey) start from any of the 90+ text effects] in #{tplSize(tplKey).w}×#{tplSize(tplKey).h}
+    else
+      | or #[a(href="/") start from any of the 90+ text effects] and choose a size in the editor
+  if tplPage
+    +nbr(2)
+    h2 Tips
+    .sep
+    ul
+      each tip in tplPage.tips
+        li= tip
+  +nbr(2)
+  h2 How to Use a Template
+  .sep
+  ol
+    li Click a template. It opens in the editor with its text, font and size.
+    li Type your own words in the Text box ( press Enter for a new line ) and adjust the colors, font and padding.
+    li Click PNG to generate the image, then download it, copy it, or share it straight from your phone.
+  if !tplKey
+    +nbr(2)
+    h2 Sizes
+    .sep
+    ul
+      each s in mtSizes
+        li
+          if s.page
+            a(href="/templates/" + s.key + "/")= s.name
+          else
+            = s.name
+          |  - #{s.w} × #{s.h} px

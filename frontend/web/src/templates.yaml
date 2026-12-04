@@ -1,0 +1,110 @@
+# 樣版: 效果 + 文字 ( + 字型 ) + 尺寸. 列在 /templates/ ( 全部, 拼貼 ) 與各尺寸的入口頁 /templates/<size>/.
+# 改完執行 `lsc tool/maketext/build-templates.ls` 產生縮圖 ( static/assets/templates/<key>.webp )
+# 與給 pug 的清單 ( src/pug/modules/mt/template-list.pug ).
+#
+# pages: 各尺寸入口頁的文案, key 是 src/pug/modules/mt/sizes.pug 的 key ( 有 page: true 的 )
+#   - title / description: <title> 與 meta description
+#   - h1, intro: 頁面頂部
+#   - tips: 頁面下方「Tips」的條列
+# templates: 依出現順序
+#   - key: 唯一, 也是縮圖的檔名
+#   - size: sizes.pug 的 key
+#   - effect: 效果 ( src/effects/<name> )
+#   - text: 文字, 可多行
+#   - font: 選用, xlfont 上的字型名稱. 沒寫則用效果的預設字型
+#   - name: 卡片上的名稱
+
+pages:
+  youtube-thumbnail:
+    title: YouTube Thumbnail Text Maker - Bold Title Text in 1280×720 · maketext.io
+    description: Make eye-catching YouTube thumbnail text online. Pick a template or one of 90+ text effects, type your title and download a 1280×720 PNG. Free, no sign-up.
+    h1: YouTube Thumbnail Text
+    intro: Bold, readable titles for your next video. Pick a template, type your own words and download a 1280×720 PNG, ready to drop onto your thumbnail.
+    tips:
+      - Keep it short. Three to five words are readable even at the small size people see in search and suggestions.
+      - Use high contrast. Bright text with a dark outline or shadow stays readable over any background photo.
+      - Leave room for your face or subject. Set a larger padding to make the text smaller in the frame, or drag it to one side.
+      - Set the Background color to match your thumbnail, then place the PNG over your screenshot in any photo editor.
+  instagram-post:
+    title: Instagram Post Text Maker - Square 1080×1080 Text Images · maketext.io
+    description: Create square 1080×1080 text images for Instagram posts. Quotes, sales, announcements - pick a template, change the words and download a PNG in seconds.
+    h1: Instagram Post Text
+    intro: Square text images for quotes, sales and announcements. Pick a template, change the words and download a 1080×1080 PNG for your feed.
+    tips:
+      - Two short lines fill a square better than one long line. Press Enter in the text box to break lines.
+      - Choose a background color that matches your feed, or keep the effect's own background.
+      - Need a taller post? Choose Instagram Portrait ( 1080×1350 ) in the Size menu.
+  story:
+    title: Instagram Story & Reels Text Maker - 1080×1920 Vertical Text · maketext.io
+    description: Make vertical 1080×1920 text images for Instagram Stories, Reels and TikTok. Pick a template, type your words and download a PNG or share it right from your phone.
+    h1: Story & Reels Text
+    intro: Vertical 1080×1920 text for Instagram Stories, Reels, TikTok and YouTube Shorts. Pick a template, type a few words and share it straight from your phone.
+    tips:
+      - Stack words on separate lines; a narrow column reads better on a tall screen.
+      - Keep text away from the top and bottom edges, where the app shows your name and the reply bar.
+      - On a phone, use Share Image after generating to post it directly without saving first.
+  x-header:
+    title: X ( Twitter ) Header Text Maker - 1500×500 Banner Text · maketext.io
+    description: Make a 1500×500 header for your X ( Twitter ) profile with stylish text. Pick a template or any of 90+ text effects, type your name or tagline and download a PNG.
+    h1: X ( Twitter ) Header Text
+    intro: A wide 1500×500 banner with your name, brand or tagline. Pick a template, type your words and download a PNG ready to upload.
+    tips:
+      - Your profile picture covers the lower left corner on most screens; keep the text centered or to the right.
+      - One short line works best on a 3:1 banner.
+      - The same text looks great as a Facebook Cover too; choose it in the Size menu.
+  twitch-banner:
+    title: Twitch Banner Text Maker - Profile Banner Text 1200×480 · maketext.io
+    description: Make a Twitch profile banner with gaming text effects like neon, glitch and electric. Type your channel name and download a 1200×480 PNG. Free, no sign-up.
+    h1: Twitch Banner Text
+    intro: Gaming-style text for your channel banner. Pick a template, type your channel name or schedule and download a 1200×480 PNG.
+    tips:
+      - Neon, glitch and electric effects suit gaming channels; try them with your own channel name.
+      - Add your stream schedule as a second line, for example "MON / WED / FRI 8PM".
+      - Need panels or an offline screen? Choose YouTube Thumbnail ( 16:9 ) in the Size menu for a 1280×720 image.
+  sticker:
+    title: Text Sticker Maker - 512×512 Stickers for WhatsApp & Telegram · maketext.io
+    description: Turn words into 512×512 text stickers for WhatsApp, Telegram and Discord. Pick a template, type your word and download a PNG, or share it straight from your phone.
+    h1: Text Sticker Maker
+    intro: Short words as 512×512 stickers for WhatsApp, Telegram, Signal and Discord. Pick a template, type your word and share it from your phone.
+    tips:
+      - One or two short words make the best stickers; they are shown small in chats.
+      - Bold effects with a thick outline, like comic or stamp, stay readable on both light and dark chat themes.
+      - WhatsApp and Telegram sticker packs need 512×512 images, which is exactly what this size downloads.
+
+templates:
+  # youtube thumbnail
+  - {key: yt-top10, size: youtube-thumbnail, effect: comic, text: "TOP 10\nFACTS", name: Top 10 List}
+  - {key: yt-gaming, size: youtube-thumbnail, effect: glitch, text: "GAME OVER", name: Gaming}
+  - {key: yt-vlog, size: youtube-thumbnail, effect: watercolor, text: "my day vlog", name: Vlog}
+  - {key: yt-howto, size: youtube-thumbnail, effect: hazard, text: "HOW TO\nFIX IT", name: How-To}
+  - {key: yt-reaction, size: youtube-thumbnail, effect: neon, text: "WAIT WHAT?!", name: Reaction}
+  # instagram post
+  - {key: ig-sale, size: instagram-post, effect: golden, text: "SALE\n50% OFF", name: Sale}
+  - {key: ig-quote, size: instagram-post, effect: letterpress, text: "stay\ncurious", name: Quote}
+  - {key: ig-party, size: instagram-post, effect: balloon, text: "IT'S A\nPARTY!", name: Party}
+  - {key: ig-coffee, size: instagram-post, effect: chocolate, text: "COFFEE\nTIME", name: Cafe}
+  - {key: ig-drop, size: instagram-post, effect: neon, text: "NEW\nDROP", name: New Drop}
+  # story / reels
+  - {key: st-poll, size: story, effect: bubble, text: "THIS\nOR\nTHAT?", name: Poll}
+  - {key: st-sunday, size: story, effect: sunset, text: "SUNDAY\nMOOD", name: Weekend}
+  - {key: st-link, size: story, effect: sticker, text: "LINK\nIN\nBIO", name: Link in Bio}
+  - {key: st-bday, size: story, effect: candy-stripe, text: "HAPPY\nBIRTH\nDAY", name: Birthday}
+  - {key: st-ooo, size: story, effect: ink, text: "out of\noffice", name: Out of Office}
+  # x header
+  - {key: x-dev, size: x-header, effect: terminal, text: "> building in public_", name: Developer}
+  - {key: x-art, size: x-header, effect: watercolor, text: "art & doodles", name: Artist}
+  - {key: x-retro, size: x-header, effect: retro-chrome, text: "RETRO WAVE", name: Retro}
+  - {key: x-pixel, size: x-header, effect: pixel, text: "PLAYER ONE", name: Pixel}
+  - {key: x-loud, size: x-header, effect: metal, text: "MAKE IT LOUD", name: Brand}
+  # twitch banner
+  - {key: tw-live, size: twitch-banner, effect: neon, text: "LIVE NOW", name: Live}
+  - {key: tw-gg, size: twitch-banner, effect: glitch, text: "GG EZ", name: GG}
+  - {key: tw-stream, size: twitch-banner, effect: electric, text: "STREAM ON", name: Electric}
+  - {key: tw-spooky, size: twitch-banner, effect: slime, text: "SPOOKY\nSTREAMS", name: Spooky}
+  - {key: tw-speed, size: twitch-banner, effect: speed, text: "SPEEDRUN", name: Speedrun}
+  # sticker
+  - {key: stk-lol, size: sticker, effect: comic, text: "LOL", name: LOL}
+  - {key: stk-omg, size: sticker, effect: balloon, text: "OMG", name: OMG}
+  - {key: stk-thanks, size: sticker, effect: gummy, text: "THANK\nYOU", name: Thank You}
+  - {key: stk-yes, size: sticker, effect: stamp, text: "YES!", name: "Yes!"}
+  - {key: stk-hi, size: sticker, effect: cookie, text: "Hi!", name: Hi}
