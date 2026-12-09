@@ -152,7 +152,9 @@ mixin symGroup(g, level, prefix)
     .mt-sym-grid(class=g.layout == "list" ? "mt-sym-list" : null)
       each it in list
         - var n = t(it.n)
-        button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=S.q(it, g),title=(n ? n + " · " : "") + it.cp,class=it.inv ? "is-inv" : null)
+        //- 寬的組合符號 ( 去掉組合用的附加符號與變體選擇字元後仍有 3 個字以上 ) 佔 2 ~ 3 格, 不被裁掉
+        - var w = it.inv ? 0 : Array.from(String(it.c).replace(/[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u200d\ufe0e\ufe0f\u20d0-\u20ff]/g, "")).length
+        button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=S.q(it, g),title=(n ? n + " · " : "") + it.cp,class=[it.inv ? "is-inv" : null, g.layout != "list" && w > 5 ? "is-w3" : g.layout != "list" && w > 2 ? "is-w2" : null])
           if it.inv
             span.mt-sym-c: span.mt-sym-w= it.c
           else

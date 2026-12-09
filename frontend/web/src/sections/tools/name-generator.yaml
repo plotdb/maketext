@@ -5,6 +5,8 @@
 #   surname: single ( 一個姓 ) / spanish ( 父姓 + 母姓 ) / 不寫 ( 沒有姓氏資料, 只產生名字 ); middle: true 有中間名資料 ( 芬蘭 )
 #   about: 命名習慣 ( 段落陣列 ); data: 用了哪些資料 ( 一段 ); sources: [{name, url, license, licenseUrl}], credit: 授權要求的標示文字
 # ui: 介面文字 ( pug 與 js 共用, js 由 #ng-i18n 取得 ); faq: 主頁的常見問題 ( 也輸出 FAQPage 結構化資料 )
+# 美國的資料是 1990 年人口普查 ( ssa.gov 擋下載 ), 還沒在瀏覽器驗證: 先不列出 ( 網址仍可開 )
+hidden: true
 langs: [zh-tw, ja]
 order: 30
 name: {en: Name Generator, zh-tw: 姓名產生器, ja: 名前ジェネレーター}

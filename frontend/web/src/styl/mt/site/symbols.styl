@@ -116,6 +116,7 @@
 .mt-sym-grid
   display: grid
   grid-template-columns: repeat(auto-fill, minmax(56px, 1fr))
+  grid-auto-flow: row dense
   gap: 6px
 .mt-sym
   position: relative
@@ -147,6 +148,13 @@
     max-width: 100%
     overflow: hidden
     white-space: pre
+  // 寬的組合符號佔 2 ~ 3 格 ( _mixins.pug 依字數判斷 ), 字也小一點
+  &.is-w2
+    grid-column: span 2
+  &.is-w3
+    grid-column: span 3
+  &.is-w2 .mt-sym-c, &.is-w3 .mt-sym-c
+    font-size: 22px
   .mt-sym-n
     margin-top: 2px
     font-size: 13px
@@ -276,9 +284,15 @@
   &.on
     opacity: 1
     transform: translate(-50%, 0)
+  // 很長的字串 ( 組合符號、顏文字 ) 以 ... 結尾, 不撐開提示框
   .mt-sym-toast-c
+    flex-shrink: 1
+    min-width: 0
+    max-width: 60vw
+    overflow: hidden
+    text-overflow: ellipsis
     font-size: 28px
-    line-height: 1
+    line-height: 1.1
     white-space: pre
   small
     color: #aaa

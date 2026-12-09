@@ -1,0 +1,13 @@
+// 符號 / 工具 / 占卜區 ( backend/maketext/sections.ls ) 的樣式, 只在這三區載入 ( base.pug, locals.section ),
+// 不放進全站共用的 index.css ( 首頁等其它頁面用不到, 約 70KB )
+@import 'vars'
+@import 'basic'
+
+@import 'site/symbols.styl'
+@import 'site/symbols-extra.styl'
+@import 'site/symbols-local.styl'
+@import 'site/tools-code.styl'
+@import 'site/tools-names.styl'
+@import 'site/fortune-tw.styl'
+@import 'site/fortune-tarot.styl'
+@import 'site/fortune-iching.styl'

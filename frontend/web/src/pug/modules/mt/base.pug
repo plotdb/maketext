@@ -88,6 +88,9 @@ html(lang=lngTag[lng] || "en")
       {name: "@xlfont/choose", path: "index.min.css"},
       "/css/mt/index.css"
     ], {pack: true})
+    //- 符號 / 工具 / 占卜區另外的樣式 ( src/styl/mt/sections.styl )
+    if locals.section
+      link(rel="stylesheet", href="/css/mt/sections.min.css")
     style(type="text/css").
       @font-face {
         font-family: 'ldi';
