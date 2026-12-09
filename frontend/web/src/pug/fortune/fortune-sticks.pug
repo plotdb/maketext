@@ -45,7 +45,7 @@ block vars
       var S = {
         lng: lng, url: url, R: R,
         tones: {"0": t(page.tones["0"]), "1": t(page.tones["1"]), "2": t(page.tones["2"])},
-        poems: poems.map(function(p) { return {n: p.n, gz: p.gz, poem: p.poem, tone: p.tone, no: noName(p), name: fullName(p), text: expl(p), en: lng == "en" ? p.en.lines : null, href: "https://maketext.io" + subUrl(p.n)}; }),
+        poems: poems.map(function(p) { return {n: p.n, gz: p.gz, poem: p.poem, tone: p.tone, no: noName(p), name: fullName(p), text: expl(p), en: lng == "en" ? p.en.lines : null, href: "https://maketext.io" + subUrl(p.n), path: subUrl(p.n)}; }),
         shake: T("Shake the cup", "搖籤筒", "籤筒を振る"),
         shakeAgain: T("Put it back & shake again", "放回重新搖籤", "戻してもう一度振る"),
         shaking: T("Shaking…", "搖籤中…", "振っています…"),
@@ -157,7 +157,7 @@ block body
     +nbr(5)
     include /modules/mt/footer.pug
     -
-      var sd = {lng: lng, url: url, name: fullName(P), no: noName(P), gz: P.gz, tone: toneName(P), poem: P.poem, text: expl(P), en: lng == "en" ? P.en.lines : null,
+      var sd = {lng: lng, url: "https://maketext.io" + subUrl(P.n), name: fullName(P), no: noName(P), gz: P.gz, tone: toneName(P), poem: P.poem, text: expl(P), en: lng == "en" ? P.en.lines : null,
         meaning: T("Meaning", "白話", "解説"), cardTitle: T("60 Jiazi Fortune Poem", "六十甲子籤", "六十甲子籤"), shareTitle: fullName(P),
         copied: T("Copied", "已複製", "コピーしました"), linkCopied: T("Text & link copied", "已複製文字與連結", "テキストとリンクをコピーしました"),
         foot: T("For fun and reflection only", "僅供娛樂與參考", "エンターテインメントとしてお楽しみください"), file: T("fortune-stick-" + P.n, "六十甲子籤-第" + cn(P.n) + "籤", "六十甲子籤-第" + P.n + "籤")};

@@ -7142,6 +7142,7 @@ body:has(.mt-dv-tool) .mt-sym-toast small {
 }
 #landing.fw-hero.fw-sub h1 {
   margin-bottom: 20px;
+  word-break: keep-all;
 }
 #landing.fw-hero.fw-sub .fw-pager {
   display: flex;
