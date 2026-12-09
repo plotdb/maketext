@@ -2020,7 +2020,7 @@ styles:
     category: element
     tags: [nature]
     desc: Letters built from little forest mushrooms on a mossy floor. Charming for fairy tales, cottagecore and autumn posts.
-    prompt: Typographic artwork of the exact word "{text}" formed by clusters of small {color} mushrooms growing in the shape of each letter, tiny caps and stems, a bit of moss and fallen leaves, magical soft light, shallow depth of field, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    prompt: Typographic artwork of the exact word "{text}" written in thick bold letters, each letter densely packed with clusters of small {color} mushrooms so the letter shapes stay clear, tiny caps and stems, a bit of moss and fallen leaves, magical soft light, shallow depth of field, {background} background, centered, crisp legible lettering, no additional words, no watermark.
     params:
       color:
         label: Mushrooms
@@ -2432,7 +2432,7 @@ styles:
     name: Matte Pastel 3D Text
     category: 3d
     desc: Soft matte 3D letters in pastel colors with gentle shadows. Calm and modern for branding, wellness and social graphics.
-    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, smooth matte 3D rendered letters in {color} pastel colors, soft clay-like material without texture, gentle long shadows, a few floating simple geometric shapes, {background} background, soft light, centered, crisp legible lettering, no additional words, no watermark.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, smooth matte 3D rendered letters in {color} pastel colors, soft clay-like material without texture, gentle long shadows, nothing else around the letters, {background} background, soft light, centered, crisp legible lettering, no additional words, no watermark.
     params:
       font:
         label: Font style
@@ -2568,7 +2568,7 @@ styles:
       - text: DUEL
         color: red
         background: smoky dark
-      - text: JEDI
+      - text: EPIC
         color: green
         font: wide techno sans-serif
     related: [laser, lightning, galaxy]
@@ -2628,7 +2628,7 @@ styles:
     name: Terminal Text
     category: light
     desc: Glowing phosphor letters on an old computer terminal screen. Nerdy for hacker themes, coding and retro tech.
-    prompt: Typographic artwork of the exact word "{text}" in a large blocky monospace pixel font, glowing {color} phosphor letters on an old CRT computer terminal screen, scanlines, slight screen curvature and glow bloom, a blinking cursor block after the word, {background}, centered, crisp legible lettering, no additional words, no watermark.
+    prompt: Typographic artwork of the exact word "{text}" in a large blocky monospace pixel font, glowing {color} phosphor letters on an old CRT computer terminal screen, scanlines, slight screen curvature and glow bloom, {background}, centered, crisp legible lettering, no additional words, no watermark.
     params:
       color:
         label: Phosphor
@@ -2686,7 +2686,7 @@ styles:
         options: [dark wooden wall, night sky, dark cozy room]
     examples:
       - text: Cozy
-      - text: Merry
+      - text: Dream
         color: multicolor
         background: dark cozy room
       - text: Love
@@ -2902,7 +2902,7 @@ styles:
       - text: CITY
         color: sunset orange and pink
         background: brick building
-      - text: LOCAL
+      - text: PLAZA
         color: teal and mustard
         background: blue painted wall
     related: [graffiti, oil-paint, mosaic]
@@ -2998,7 +2998,7 @@ styles:
         color: sour neon
         coating: sour sugar dusted
         background: light blue
-      - text: CHEWY
+      - text: CANDY
         coating: coated in sugar crystals
         background: pastel pink
     related: [candy, jelly, frosting]
@@ -3042,6 +3042,7 @@ styles:
         options: [white plate, wooden table, light blue plate]
     examples:
       - text: BRUNCH
+        seed: 11
       - text: SUNDAY
         topping: fresh berries
         background: wooden table
@@ -3460,7 +3461,7 @@ styles:
         label: Background
         options: [soft blue sky, pastel pink, white]
     examples:
-      - text: EASTER
+      - text: BUNNY
       - text: HOPPY
         color: pastel yellow
         background: white
@@ -3640,6 +3641,7 @@ styles:
       - text: LIGHTS
         color: royal blue and silver
         background: white
+        seed: 5
       - text: PEACE
         color: gold
         background: night sky
@@ -3700,7 +3702,7 @@ styles:
     category: holiday
     tags: [nature]
     desc: Letters covered in pink sakura blossoms with drifting petals. Soft and dreamy for spring, Japan travel and beauty brands.
-    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of dense {color} cherry blossom flowers and small branches, petals drifting through the air, soft spring sunlight, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, thick bold letters densely filled with {color} cherry blossom flowers, each letter shape clearly outlined, petals drifting through the air, soft spring sunlight, {background} background, centered, crisp legible lettering, no additional words, no watermark.
     params:
       font:
         label: Font style
