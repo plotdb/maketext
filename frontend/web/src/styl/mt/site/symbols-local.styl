@@ -32,3 +32,20 @@
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))
     .mt-art-c
       font-size: 14px
+
+// S3 各頁 ( symbols/_s3.pug, ptt.pug 的 .mt-s3 ): list 卡片裡的顏文字 / 整串注音可能比卡片寬, 換行而不是裁切
+.mt-s3 .mt-sym-grid.mt-sym-list
+  .mt-sym-c
+    white-space: pre-wrap
+    overflow-wrap: anywhere
+    line-height: 1.2
+    text-align: center
+// 整串複製 ( 注音 all ): 字縮小, 卡片放寬
+.mt-s3 #g-all .mt-sym-grid.mt-sym-list
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  .mt-sym-c
+    font-size: 20px
+    letter-spacing: 1px
+@media(max-width: 576px)
+  .mt-s3 #g-all .mt-sym-grid.mt-sym-list
+    grid-template-columns: 1fr

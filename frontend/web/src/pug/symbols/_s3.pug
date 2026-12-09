@@ -1,0 +1,16 @@
+//- module
+//- 符號區 S3 ( 各地特有符號 ) 的頁面骨架: 同 +symPage(), 但 #info 內多一個 .mt-s3 class,
+//- 讓 styl/mt/site/symbols-local.styl 只對這幾頁調整 ( 例: 顏文字、整串注音這類較長的內容在 list 卡片裡換行, 不被裁切 ).
+//- 用法: view 只寫一行 extends /symbols/_s3.pug ( bopomofo / taiwan-emoticons / japanese / korean / thai )
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  +symHero()
+  #info: .inner.mt-sym-info.mt-s3
+    +symBar()
+    +symGroups()
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()

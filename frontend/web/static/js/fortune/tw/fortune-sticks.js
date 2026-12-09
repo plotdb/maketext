@@ -141,7 +141,7 @@ function start(mountJiaobei) {
       '<div class="fw-poem-lines" lang="zh-Hant">' + p.poem.map(esc).join('<br>') + '</div>' +
       (p.en ? '<p class="fw-poem-en">' + p.en.map(esc).join('<br>') + '</p>' : '') +
       '<p class="fw-poem-plain">' + esc(p.text) + '</p>' +
-      '<p class="fw-poem-plain mt-2"><a href="' + esc(p.href) + '">' + esc(S.more) + ' &rarr;</a></p></div>';
+      '<p class="fw-poem-plain mt-2"><a href="' + esc(p.path) + '">' + esc(S.more) + ' &rarr;</a></p></div>';
   }
   function act() {
     if(st.step == 0 || st.step == 4) { shake(); } else if(st.step == 2) { toss(); }

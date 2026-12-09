@@ -7,6 +7,9 @@
 (->
   cfg = JSON.parse document.getElementById(\ic-cfg).textContent
   ui = cfg.ui
+  # 標籤後的冒號與列舉的頓號: 英文用半形
+  cl = if cfg.lng == \en => ': ' else '：'
+  sep = if cfg.lng == \en => ', ' else '、'
   root = document.getElementById \ic-cast
   if !root => return
   $ = -> document.querySelector it
@@ -172,7 +175,7 @@
     head = "<div class=\"ic-res-hex\"><a href=\"#{hurl P}\">#{fig(r.pri, chg)}<span>#{ui.primary}</span><b>#{esc hname P}</b></a>"
     if k => head += "<i class=\"fa fa-long-arrow-right ic-res-arrow\"></i><a href=\"#{hurl R}\">#{fig(r.rel)}<span>#{ui.relating}</span><b>#{esc hname R}</b></a>"
     head += "</div>"
-    lines = if k => chg.map(-> ui.pos-label[it]).join('、') else ui.none
+    lines = if k => chg.map(-> ui.pos-label[it]).join(sep) else ui.none
     pas = (p) ->
       """<div class="ic-pas#{if p.main => ' main' else ''}">
       <div class="ic-pas-label">#{esc p.label}#{if p.main and r.passages.length > 1 => " <em>#{ui.main}</em>" else ''}</div>
@@ -184,9 +187,9 @@
     more = hs.map((h) -> "<a href=\"#{hurl h}\">#{fmt(ui.more, {n: h.n})} &rarr;</a>").join(' ')
     $('#ic-result').innerHTML = """
       <h2>#{ui.heading}</h2>
-      #{if q => "<p class=\"ic-res-q\">#{esc ui.question}：#{esc q}</p>" else ''}
+      #{if q => "<p class=\"ic-res-q\">#{esc ui.question}#cl#{esc q}</p>" else ''}
       #{head}
-      <p class="ic-res-meta">#{ui.coins}：#{vals.join(' ')} · #{ui.changing}：#{esc lines}</p>
+      <p class="ic-res-meta">#{ui.coins}#cl#{vals.join(' ')} · #{ui.changing}#cl#{esc lines}</p>
       <h3>#{ui.read}</h3>
       <p class="ic-res-rule">#{esc ui.rule[k]} <span class="text-muted">#{esc ui.rule-src}</span></p>
       #{body}
@@ -205,12 +208,12 @@
     {P, R, k, chg} = r
     q = $('#ic-q').value.trim!
     ret = ["#{ui.heading} — maketext.io"]
-    if q => ret.push "#{ui.question}：#q"
-    ret.push "#{ui.coins}：#{vals.join(' ')}"
-    ret.push "#{ui.primary}：#{hname P}"
+    if q => ret.push "#{ui.question}#cl#q"
+    ret.push "#{ui.coins}#cl#{vals.join(' ')}"
+    ret.push "#{ui.primary}#cl#{hname P}"
     if k =>
-      ret.push "#{ui.changing}：#{chg.map(-> ui.pos-label[it]).join('、')}"
-      ret.push "#{ui.relating}：#{hname R}"
+      ret.push "#{ui.changing}#cl#{chg.map(-> ui.pos-label[it]).join(sep)}"
+      ret.push "#{ui.relating}#cl#{hname R}"
     ret.push '', ui.rule[k]
     for p in r.passages
       ret.push '', "【#{p.label}】", p.orig
@@ -260,7 +263,7 @@
       lines = wrap text, font, W - pad * 2
       blocks.push {lines, font, color, lh: size * 1.45, gap}
     q = $('#ic-q').value.trim!
-    if q => add-block "#{ui.question}：#q", "500 30px #sans", '#555', 30, 18
+    if q => add-block "#{ui.question}#cl#q", "500 30px #sans", '#555', 30, 18
     add-block ui.rule[r.k], "26px #sans", '#666', 26, 26
     for p in r.passages
       add-block p.label, "bold 24px #sans", '#a0522d', 24, 6

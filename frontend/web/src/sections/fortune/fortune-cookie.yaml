@@ -1,0 +1,370 @@
+# 幸運餅乾 /fortune/fortune-cookie/ ( 欄位見 backend/maketext/sections.ls, view: src/pug/fortune/fortune-cookie.pug )
+# fortunes: 本站原創籤語 ( en / zh-tw / ja )
+# quotes: 公有領域的名言 ( 古典原文或 1928 年以前出版的英文 ), by 為出處; 中文古籍的英 / 日譯為本站所譯 ( 論語數句用 Legge 1861 年譯文 ),
+#   塞內卡 / 愛比克泰德的英譯為本站依拉丁 / 希臘原文所譯, 奧理略兩句用 George Long 1862 年譯文
+# chars: 每日一字 ( c 字, pinyin, 各語言的意思; zh-tw 為含該字的詞 )
+# colors: 幸運色 ( hex 與各語言名稱; 都與米色紙 #fdf6e3 有 4.5 以上的對比 )
+langs: [zh-tw, ja]
+order: 60
+name: {en: Fortune Cookie, zh-tw: 幸運餅乾, ja: フォーチュンクッキー}
+title: {en: "Fortune Cookie Online - Crack Open a Free Fortune & Lucky Numbers · maketext.io", zh-tw: "線上幸運餅乾 - 掰開餅乾看籤語、幸運數字與幸運色 · maketext.io", ja: "フォーチュンクッキー占い（無料）- 割ってメッセージとラッキーナンバー · maketext.io"}
+desc: {en: "Crack open a virtual fortune cookie: get a fortune or a classic quote, six lucky numbers, a lucky color and a Chinese character to learn. Free, no sign-up; copy, share or save it as an image.", zh-tw: "線上掰開一顆幸運餅乾：抽一張籤語或經典名言，附六個幸運數字、幸運色和今日一字。免費、免註冊，可複製、分享或存成圖片。", ja: "クリックでフォーチュンクッキーを割って、メッセージや古典の名言、ラッキーナンバー6つ、ラッキーカラー、今日の漢字を受け取ろう。無料・登録不要。コピー、シェア、画像保存もできます。"}
+fortunes:
+  - {"en": "A small kindness you gave last week is on its way back to you.", "zh-tw": "你上週給出的小小善意，正在回來找你。", "ja": "先週のささやかな親切が、あなたに戻ってきます。"}
+  - {"en": "Someone will laugh at your joke harder than you expected.", "zh-tw": "有人會被你的笑話逗得比你預期還開心。", "ja": "誰かがあなたの冗談に、思った以上に笑ってくれます。"}
+  - {"en": "Your next cup of coffee will taste exactly right.", "zh-tw": "你的下一杯咖啡，會剛剛好。", "ja": "次の一杯のコーヒーは、ちょうどいい味です。"}
+  - {"en": "A door you thought was closed is only resting.", "zh-tw": "你以為關上的門，其實只是在休息。", "ja": "閉じたと思った扉は、ひと休みしているだけ。"}
+  - {"en": "An old friend is thinking of you right now.", "zh-tw": "有位老朋友，此刻正想起你。", "ja": "古い友人が、今あなたを思い出しています。"}
+  - {"en": "Good news will arrive on an ordinary day.", "zh-tw": "好消息會在平凡的某一天抵達。", "ja": "良い知らせは、何気ない日にやってきます。"}
+  - {"en": "You will find something you lost, and something you did not know you were missing.", "zh-tw": "你會找回遺失的東西，還有一樣你沒發現自己缺少的東西。", "ja": "なくした物と、なくしたと気づかなかった物が見つかります。"}
+  - {"en": "The idea you scribbled down will turn out to be a good one.", "zh-tw": "你隨手寫下的點子，其實是個好點子。", "ja": "走り書きしたアイデアが、実はいいアイデアです。"}
+  - {"en": "Tomorrow's weather will suit your plans.", "zh-tw": "明天的天氣會配合你的計畫。", "ja": "明日の天気は、あなたの予定に味方します。"}
+  - {"en": "A stranger's smile will brighten your afternoon.", "zh-tw": "陌生人的一個微笑，會點亮你的午後。", "ja": "見知らぬ人の笑顔が、午後を明るくします。"}
+  - {"en": "Your patience is about to pay off.", "zh-tw": "你的耐心，即將有回報。", "ja": "その辛抱、もうすぐ報われます。"}
+  - {"en": "You will soon learn something that makes you smile for days.", "zh-tw": "你很快會知道一件讓你開心好幾天的事。", "ja": "何日も笑顔になれることを、もうすぐ知ります。"}
+  - {"en": "A new hobby will find you before you go looking for it.", "zh-tw": "新嗜好會在你開始找之前，就先找上你。", "ja": "探す前に、新しい趣味のほうからやってきます。"}
+  - {"en": "Your hard work has been noticed by the right person.", "zh-tw": "你的努力，已經被對的人看見了。", "ja": "あなたの頑張りは、ちゃんと見てくれる人がいます。"}
+  - {"en": "A long-awaited message will finally arrive.", "zh-tw": "等了很久的訊息，終於要來了。", "ja": "待ちわびた連絡が、ついに届きます。"}
+  - {"en": "This week holds a quiet victory with your name on it.", "zh-tw": "這週有一場屬於你的小小勝利。", "ja": "今週、あなたの名前入りの小さな勝利があります。"}
+  - {"en": "You will be in the right place at exactly the right time.", "zh-tw": "你會在剛好的時間，出現在剛好的地方。", "ja": "ちょうどいい時に、ちょうどいい場所にいるでしょう。"}
+  - {"en": "Someone will thank you for advice you have already forgotten giving.", "zh-tw": "有人會感謝你一句你早已忘記說過的話。", "ja": "自分では忘れた助言に、誰かがお礼を言いに来ます。"}
+  - {"en": "A good book will cross your path soon.", "zh-tw": "一本好書即將來到你身邊。", "ja": "もうすぐ、いい本に出会います。"}
+  - {"en": "Your favourite song will play when you need it most.", "zh-tw": "你最喜歡的歌，會在你最需要時響起。", "ja": "一番必要な時に、好きな曲が流れます。"}
+  - {"en": "The road ahead is smoother than it looks from here.", "zh-tw": "前方的路，比從這裡看起來更平坦。", "ja": "この先の道は、見た目より平らです。"}
+  - {"en": "Your next adventure begins with a simple yes.", "zh-tw": "你的下一場冒險，從一聲「好」開始。", "ja": "次の冒険は、「いいよ」のひと言から始まります。"}
+  - {"en": "You will make a new friend in an unexpected place.", "zh-tw": "你會在意想不到的地方交到新朋友。", "ja": "思いがけない場所で、新しい友達ができます。"}
+  - {"en": "A plan you set aside will come back at a better time.", "zh-tw": "被你擱置的計畫，會在更好的時機回來。", "ja": "寝かせておいた計画が、いい時期に戻ってきます。"}
+  - {"en": "Before the month ends, you will be proud of yourself.", "zh-tw": "這個月結束前，你會為自己感到驕傲。", "ja": "今月が終わる前に、自分を誇らしく思えます。"}
+  - {"en": "A delicious meal is in your near future.", "zh-tw": "一頓美味的餐點，就在不遠的前方。", "ja": "近いうちに、おいしいご飯にありつけます。"}
+  - {"en": "Your kindness will be the highlight of someone's day.", "zh-tw": "你的善意，會成為某人今天最美好的片刻。", "ja": "あなたの優しさが、誰かの今日のハイライトになります。"}
+  - {"en": "Something you have been waiting for is closer than you think.", "zh-tw": "你一直在等的事，比你想的更近。", "ja": "待っていたものは、思ったより近くにあります。"}
+  - {"en": "You will soon have a reason to celebrate.", "zh-tw": "你很快就會有值得慶祝的理由。", "ja": "もうすぐ、お祝いする理由ができます。"}
+  - {"en": "A creative spark will strike while you are doing the dishes.", "zh-tw": "靈感會在你洗碗時突然降臨。", "ja": "皿洗いの最中に、ひらめきが降りてきます。"}
+  - {"en": "Your phone will bring you good news this week.", "zh-tw": "這週，你的手機會帶來好消息。", "ja": "今週、スマホが良い知らせを運んできます。"}
+  - {"en": "A question that puzzles you will answer itself.", "zh-tw": "困擾你的問題，會自己找到答案。", "ja": "悩んでいた問いが、自然と解けます。"}
+  - {"en": "You are about to discover a talent you did not know you had.", "zh-tw": "你即將發現自己原來還有這項才能。", "ja": "自分でも知らなかった才能に、もうすぐ気づきます。"}
+  - {"en": "The next person you help will remember it for years.", "zh-tw": "你接下來幫助的人，會記得這件事好多年。", "ja": "次に助ける人は、そのことを何年も覚えています。"}
+  - {"en": "Luck is quietly rearranging things in your favour.", "zh-tw": "好運正悄悄地為你重新安排一切。", "ja": "幸運が、そっとあなたに有利な配置をしています。"}
+  - {"en": "A small trip will leave a big memory.", "zh-tw": "一趟小旅行，會留下大大的回憶。", "ja": "小さな旅が、大きな思い出になります。"}
+  - {"en": "You will hear the words you have been hoping to hear.", "zh-tw": "你會聽到你一直期待聽到的那句話。", "ja": "ずっと聞きたかった言葉が聞けます。"}
+  - {"en": "The garden of your efforts is about to bloom.", "zh-tw": "你努力耕耘的花園，就要開花了。", "ja": "育ててきた努力の庭に、もうすぐ花が咲きます。"}
+  - {"en": "An invitation is heading your way. Say yes.", "zh-tw": "有個邀請正朝你而來，答應它吧。", "ja": "招待が届きます。ぜひ行ってみて。"}
+  - {"en": "Soon you will look back on today and grin.", "zh-tw": "不久之後，你會回頭看今天，然後會心一笑。", "ja": "いつか今日を振り返って、にやりとするでしょう。"}
+  - {"en": "Your next mistake will teach you something wonderful.", "zh-tw": "你的下一個失誤，會教你一件很棒的事。", "ja": "次の失敗が、すてきなことを教えてくれます。"}
+  - {"en": "A friendly animal will choose you as its favourite human.", "zh-tw": "會有一隻友善的動物，把你當成牠最喜歡的人。", "ja": "人懐っこい動物が、あなたをお気に入りに選びます。"}
+  - {"en": "Someone admires you more than they have said.", "zh-tw": "有人欣賞你的程度，比他說出口的還多。", "ja": "口に出す以上に、あなたを尊敬している人がいます。"}
+  - {"en": "The answer you need will appear in a conversation.", "zh-tw": "你需要的答案，會在一場對話中出現。", "ja": "必要な答えは、会話の中に現れます。"}
+  - {"en": "You will finish something you started long ago.", "zh-tw": "你會完成一件很久以前開始的事。", "ja": "ずっと前に始めたことを、やり遂げます。"}
+  - {"en": "Sunshine follows you more often than you notice.", "zh-tw": "陽光跟著你的次數，比你注意到的更多。", "ja": "気づかないだけで、日差しはよくあなたについてきます。"}
+  - {"en": "Your words will encourage someone who needed them.", "zh-tw": "你的話，會鼓舞一個正需要它的人。", "ja": "あなたの言葉が、必要としていた誰かを励まします。"}
+  - {"en": "A happy coincidence will make you believe in good timing.", "zh-tw": "一個美好的巧合，會讓你相信時機。", "ja": "うれしい偶然に、タイミングを信じたくなります。"}
+  - {"en": "Your to-do list is about to get much shorter.", "zh-tw": "你的待辦清單，就要變短很多了。", "ja": "やることリストが、ぐっと短くなります。"}
+  - {"en": "Tonight you will sleep well and wake up with a good idea.", "zh-tw": "今晚你會睡得好，醒來還帶著一個好點子。", "ja": "今夜はよく眠れて、いい考えと一緒に目覚めます。"}
+  - {"en": "A compliment from an unlikely source is coming.", "zh-tw": "一句來自意想不到之人的稱讚，正在路上。", "ja": "意外な人から、ほめ言葉が届きます。"}
+  - {"en": "You will taste something new and love it.", "zh-tw": "你會嘗到新的味道，而且愛上它。", "ja": "新しい味に出会って、好きになります。"}
+  - {"en": "The seeds you planted quietly are starting to sprout.", "zh-tw": "你默默種下的種子，開始發芽了。", "ja": "こっそりまいた種が、芽を出し始めています。"}
+  - {"en": "A cheerful letter or card will find its way to you.", "zh-tw": "一封令人開心的信或卡片，會找到你。", "ja": "うれしい手紙かカードが、あなたのもとへ届きます。"}
+  - {"en": "Your next weekend will be better than your last.", "zh-tw": "你的下個週末，會比上個更好。", "ja": "次の週末は、前の週末より楽しくなります。"}
+  - {"en": "Someone will remember your birthday in a special way.", "zh-tw": "會有人用特別的方式記得你的生日。", "ja": "誰かが特別なかたちで、あなたの誕生日を祝ってくれます。"}
+  - {"en": "Your curiosity will lead you somewhere delightful.", "zh-tw": "你的好奇心，會帶你到一個令人開心的地方。", "ja": "好奇心が、すてきな場所へ連れていってくれます。"}
+  - {"en": "A tiny change you make today will matter a lot next year.", "zh-tw": "你今天做的小改變，明年會很重要。", "ja": "今日の小さな変化が、来年大きな意味を持ちます。"}
+  - {"en": "You will soon get the chance to show what you can do.", "zh-tw": "你很快就有機會展現實力。", "ja": "実力を見せるチャンスが、もうすぐ来ます。"}
+  - {"en": "A warm conversation will turn an ordinary day golden.", "zh-tw": "一段溫暖的對話，會讓平凡的一天閃閃發亮。", "ja": "あたたかい会話が、ふつうの日を特別にします。"}
+  - {"en": "You will win a small contest. Enjoy the bragging rights.", "zh-tw": "你會贏得一場小比賽，盡情炫耀吧。", "ja": "ちょっとした勝負に勝ちます。自慢していいですよ。"}
+  - {"en": "Your home will soon be filled with laughter.", "zh-tw": "你的家很快會充滿笑聲。", "ja": "もうすぐ、家が笑い声でいっぱいになります。"}
+  - {"en": "The next green light is yours.", "zh-tw": "下一個綠燈，是你的。", "ja": "次の青信号は、あなたのものです。"}
+  - {"en": "A long line will move surprisingly fast for you.", "zh-tw": "一條長長的隊伍，會為你出奇地快速前進。", "ja": "長い行列が、驚くほどすいすい進みます。"}
+  - {"en": "Someone will share their umbrella, their snack, or their wisdom.", "zh-tw": "有人會跟你分享雨傘、零食，或是智慧。", "ja": "誰かが傘か、おやつか、知恵を分けてくれます。"}
+  - {"en": "You will find a coin, a ticket stub, or a memory in an old pocket.", "zh-tw": "你會在舊口袋裡找到一枚硬幣、一張票根，或一段回憶。", "ja": "古いポケットから、小銭か半券か思い出が出てきます。"}
+  - {"en": "The universe is preparing a pleasant plot twist for you.", "zh-tw": "宇宙正在為你準備一個愉快的劇情轉折。", "ja": "宇宙があなたのために、うれしいどんでん返しを用意中です。"}
+  - {"en": "Good company will find you this weekend.", "zh-tw": "這個週末，好夥伴會找上你。", "ja": "今週末、いい仲間に恵まれます。"}
+  - {"en": "You are one conversation away from a great opportunity.", "zh-tw": "你距離一個好機會，只差一場對話。", "ja": "大きなチャンスまで、あと一回の会話です。"}
+  - {"en": "A smile you give today will travel farther than you can see.", "zh-tw": "你今天給出的微笑，會傳得比你看得到的更遠。", "ja": "今日の笑顔は、見えないほど遠くまで届きます。"}
+  - {"en": "A rainy day will turn out to be the cosy kind.", "zh-tw": "下雨天會變成舒適愜意的那種。", "ja": "雨の日は、ぬくぬくした良い日になります。"}
+  - {"en": "Your skills are about to be needed, and appreciated.", "zh-tw": "你的本事即將派上用場，而且備受感謝。", "ja": "あなたの腕が必要とされ、感謝されます。"}
+  - {"en": "Someone is going to make you a cup of something warm.", "zh-tw": "有人會為你泡一杯熱熱的飲料。", "ja": "誰かがあたたかい飲み物を入れてくれます。"}
+  - {"en": "You will soon see a sky worth photographing.", "zh-tw": "你很快會看到一片值得拍下的天空。", "ja": "写真に撮りたくなる空に、もうすぐ出会います。"}
+  - {"en": "The project you worry about will come together nicely.", "zh-tw": "你擔心的那個專案，會順利收尾。", "ja": "心配していた仕事は、きれいにまとまります。"}
+  - {"en": "A child will say something wise that you will quote for years.", "zh-tw": "會有個孩子說出一句你會引用好多年的話。", "ja": "子どもが、何年も口にしたくなる名言を言います。"}
+  - {"en": "You will be pleasantly surprised by your own courage.", "zh-tw": "你會被自己的勇氣嚇一跳，是好的那種。", "ja": "自分の勇気に、うれしい驚きを感じます。"}
+  - {"en": "An unexpected free afternoon is coming your way.", "zh-tw": "一個意外空出來的下午，正朝你而來。", "ja": "思いがけない、のんびりした午後がやってきます。"}
+  - {"en": "A lucky number will appear three times this week.", "zh-tw": "這週，某個幸運數字會出現三次。", "ja": "今週、ラッキーナンバーが三回現れます。"}
+  - {"en": "The best part of this year has not happened yet.", "zh-tw": "今年最棒的部分，還沒有發生。", "ja": "今年いちばんの出来事は、まだこれからです。"}
+  - {"en": "A gift you did not ask for will be exactly what you wanted.", "zh-tw": "一份你沒開口要的禮物，正是你想要的。", "ja": "頼んでいない贈り物が、まさに欲しかった物です。"}
+  - {"en": "Your name will be mentioned kindly in a room you are not in.", "zh-tw": "在你不在場的地方，有人正親切地提起你。", "ja": "あなたのいない場所で、あなたの名前が好意的に語られます。"}
+  - {"en": "Soon you will teach someone something you love.", "zh-tw": "你很快會把自己熱愛的事教給別人。", "ja": "好きなことを、誰かに教える日が近づいています。"}
+  - {"en": "A fresh start is hiding in the next Monday.", "zh-tw": "新的開始，就藏在下一個星期一。", "ja": "次の月曜日に、新しいスタートが隠れています。"}
+  - {"en": "A plan made over dinner will become a fine memory.", "zh-tw": "在晚餐桌上訂下的計畫，會成為美好的回憶。", "ja": "夕食の席で決めた計画が、いい思い出になります。"}
+  - {"en": "You will receive help just before you need to ask for it.", "zh-tw": "在你開口求助前，幫助就會先到。", "ja": "頼む前に、助けがやってきます。"}
+  - {"en": "Your inner compass is pointing the right way.", "zh-tw": "你內心的指南針，指著正確的方向。", "ja": "心の羅針盤は、正しい方向を指しています。"}
+  - {"en": "A message from far away will make you feel close.", "zh-tw": "一則來自遠方的訊息，會讓你覺得很親近。", "ja": "遠くからの便りが、距離を縮めてくれます。"}
+  - {"en": "Your next step will be easier because of the last one.", "zh-tw": "因為上一步，你的下一步會更輕鬆。", "ja": "前の一歩のおかげで、次の一歩は軽くなります。"}
+  - {"en": "What you practise this month will become your strength.", "zh-tw": "你這個月練習的事，將成為你的強項。", "ja": "今月練習したことが、あなたの強みになります。"}
+  - {"en": "Expect a happy reunion before the season changes.", "zh-tw": "換季之前，會有一場愉快的重逢。", "ja": "季節が変わる前に、うれしい再会があります。"}
+  - {"en": "A clever solution will come to you in the shower.", "zh-tw": "聰明的解法，會在你洗澡時冒出來。", "ja": "シャワー中に、名案が浮かびます。"}
+  - {"en": "Your table will soon have one more happy guest.", "zh-tw": "你的餐桌，很快會多一位開心的客人。", "ja": "もうすぐ食卓に、うれしいお客がひとり増えます。"}
+  - {"en": "A lovely coincidence will connect two parts of your life.", "zh-tw": "一個美妙的巧合，會連起你生活中的兩個部分。", "ja": "すてきな偶然が、人生の二つの場面をつなげます。"}
+  - {"en": "You will soon laugh until your cheeks hurt.", "zh-tw": "你很快會笑到臉頰發痠。", "ja": "もうすぐ、ほっぺが痛くなるほど笑います。"}
+  - {"en": "The calm you are looking for is on its way.", "zh-tw": "你在尋找的平靜，正在路上。", "ja": "探していた穏やかさが、近づいています。"}
+  - {"en": "A favour you did quietly will be repaid loudly.", "zh-tw": "你默默幫過的忙，會被熱熱鬧鬧地回報。", "ja": "そっとした手助けが、にぎやかに返ってきます。"}
+  - {"en": "You will soon wear something that makes you feel wonderful.", "zh-tw": "你很快會穿上一件讓你感覺超好的衣服。", "ja": "着るだけで気分が上がる服に、もうすぐ出会います。"}
+  - {"en": "Your efforts today will make tomorrow lighter.", "zh-tw": "你今天的努力，會讓明天輕鬆一些。", "ja": "今日の頑張りが、明日を軽くします。"}
+  - {"en": "An open window will bring you a fresh idea.", "zh-tw": "一扇打開的窗，會為你帶來新鮮的點子。", "ja": "開けた窓から、新しい発想が入ってきます。"}
+  - {"en": "You are about to have a very good hair day.", "zh-tw": "你即將迎來頭髮超聽話的一天。", "ja": "髪型がばっちり決まる日が、もうすぐ来ます。"}
+  - {"en": "Someone will save you the last slice.", "zh-tw": "有人會把最後一片留給你。", "ja": "誰かが最後のひと切れを残しておいてくれます。"}
+  - {"en": "A star will shine tonight just for you.", "zh-tw": "今晚會有一顆星，只為你亮起。", "ja": "今夜、あなたのために星がひとつ輝きます。"}
+  - {"en": "Your next week is full of small good things.", "zh-tw": "你的下週，充滿了小小的好事。", "ja": "来週は、小さな良いことでいっぱいです。"}
+  - {"en": "What you will gain is bigger than what you fear.", "zh-tw": "你將得到的，比你害怕的還大。", "ja": "怖いものより、得るもののほうが大きいです。"}
+  - {"en": "Soon someone will ask for your recipe, your playlist, or your secret.", "zh-tw": "很快就會有人來問你的食譜、歌單，或是祕訣。", "ja": "もうすぐ誰かに、レシピかプレイリストか秘訣を聞かれます。"}
+  - {"en": "A good day is coming disguised as a busy one.", "zh-tw": "好日子正偽裝成忙碌的一天朝你走來。", "ja": "忙しそうな顔をして、いい日がやってきます。"}
+  - {"en": "You will be the reason someone keeps going.", "zh-tw": "你會成為某人繼續前進的理由。", "ja": "あなたが、誰かが前に進む理由になります。"}
+  - {"en": "The next page you turn will be a good one.", "zh-tw": "你翻開的下一頁，會是好的一頁。", "ja": "次にめくるページは、いいページです。"}
+  - {"en": "A pleasant scent will remind you of a happy time.", "zh-tw": "一股好聞的氣味，會讓你想起快樂的時光。", "ja": "いい香りが、幸せだった頃を思い出させます。"}
+  - {"en": "Your luck this month is as good as this cookie is crunchy.", "zh-tw": "你這個月的運氣，就像這塊餅乾一樣酥脆。", "ja": "今月の運気は、このクッキーくらいサクサク好調です。"}
+  - {"en": "A walk you almost skipped will be the best part of your day.", "zh-tw": "你差點不想去的散步，會是今天最棒的時光。", "ja": "やめかけた散歩が、今日いちばんの時間になります。"}
+  - {"en": "You will find the perfect words at the perfect moment.", "zh-tw": "你會在最好的時刻，找到最好的話。", "ja": "ぴったりの瞬間に、ぴったりの言葉が出てきます。"}
+  - {"en": "Someone you inspired will tell you so.", "zh-tw": "被你啟發的人，會親口告訴你。", "ja": "あなたに刺激を受けた人が、そう伝えに来ます。"}
+  - {"en": "Leave a little room in your plans for magic.", "zh-tw": "在計畫裡留一點空間給奇蹟。", "ja": "予定には、魔法の入る余白を。"}
+  - {"en": "Ask the question. Even a no is an answer.", "zh-tw": "開口問吧，就算是「不」也是個答案。", "ja": "聞いてみよう。「いいえ」だって答えです。"}
+  - {"en": "Rest is not a reward; it is part of the work.", "zh-tw": "休息不是獎勵，而是工作的一部分。", "ja": "休むことはご褒美ではなく、仕事の一部です。"}
+  - {"en": "Begin before you feel ready.", "zh-tw": "在覺得準備好之前，就開始吧。", "ja": "準備ができたと思う前に、始めよう。"}
+  - {"en": "Water the plant, call your friend, open the curtains.", "zh-tw": "澆澆花、打給朋友、拉開窗簾。", "ja": "花に水をやり、友に電話し、カーテンを開けよう。"}
+  - {"en": "A slow step forward is still a step forward.", "zh-tw": "慢慢往前，也是往前。", "ja": "ゆっくりでも、前進は前進。"}
+  - {"en": "Say thank you twice today and mean it both times.", "zh-tw": "今天說兩次謝謝，而且兩次都真心。", "ja": "今日は二回「ありがとう」を。どちらも心をこめて。"}
+  - {"en": "Open a window and let the day in.", "zh-tw": "打開窗，讓今天進來。", "ja": "窓を開けて、今日を迎え入れよう。"}
+  - {"en": "Be the person your younger self would want to meet.", "zh-tw": "成為小時候的你會想認識的那個人。", "ja": "子どもの頃の自分が会いたがる人になろう。"}
+  - {"en": "Write it down; your future self is forgetful.", "zh-tw": "寫下來吧，未來的你很健忘。", "ja": "メモしよう。未来の自分は忘れっぽいから。"}
+  - {"en": "You do not have to finish today. You only have to begin.", "zh-tw": "你不必今天完成，只需要今天開始。", "ja": "今日終わらせなくていい。始めるだけでいい。"}
+  - {"en": "Choose the kind word. It costs nothing and travels far.", "zh-tw": "選擇說好話，它不花錢，卻能走很遠。", "ja": "やさしい言葉を選ぼう。タダで、遠くまで届く。"}
+  - {"en": "Listen twice as long as you speak.", "zh-tw": "傾聽的時間，是說話的兩倍。", "ja": "話す二倍、耳を傾けよう。"}
+  - {"en": "Small habits build big houses.", "zh-tw": "小習慣，蓋起大房子。", "ja": "小さな習慣が、大きな家を建てる。"}
+  - {"en": "When in doubt, take the scenic route.", "zh-tw": "猶豫不決時，就走風景好的那條路。", "ja": "迷ったら、景色のいい道を。"}
+  - {"en": "Your pace is your own. Keep it.", "zh-tw": "你的步調是你自己的，好好守住。", "ja": "自分のペースは自分のもの。守っていこう。"}
+  - {"en": "Make something today, even if it is only a sandwich.", "zh-tw": "今天做點什麼吧，就算只是一份三明治。", "ja": "今日は何か作ろう。サンドイッチでもいい。"}
+  - {"en": "Forgive yourself as quickly as you forgive your friends.", "zh-tw": "原諒自己，要像原諒朋友一樣快。", "ja": "友達を許すのと同じ速さで、自分も許そう。"}
+  - {"en": "Curiosity is a better guide than worry.", "zh-tw": "好奇心是比擔心更好的嚮導。", "ja": "心配より、好奇心のほうが良い道案内。"}
+  - {"en": "Do the thing you keep postponing. It is smaller than it looks.", "zh-tw": "去做那件你一直拖延的事吧，它比看起來小。", "ja": "先延ばしにしていることをやろう。見た目より小さいから。"}
+  - {"en": "Celebrate small wins; they are big ones in disguise.", "zh-tw": "為小小的勝利慶祝吧，那其實是喬裝過的大勝利。", "ja": "小さな勝利を祝おう。それは変装した大勝利。"}
+  - {"en": "Plant something you may not see bloom.", "zh-tw": "種下一些你也許看不到開花的東西。", "ja": "咲くのを見られないかもしれない種も、まいてみよう。"}
+  - {"en": "The right question is worth more than a quick answer.", "zh-tw": "好問題，比快答案更有價值。", "ja": "正しい問いは、早い答えより価値がある。"}
+  - {"en": "Be gentle with beginnings; they are fragile.", "zh-tw": "剛起步的事很脆弱，對它溫柔一點。", "ja": "始まりにはやさしく。壊れやすいから。"}
+  - {"en": "Share the credit and keep the lesson.", "zh-tw": "功勞分出去，教訓留下來。", "ja": "手柄は分けて、教訓は持ち帰ろう。"}
+  - {"en": "A good apology is short and sincere.", "zh-tw": "好的道歉，簡短而真誠。", "ja": "いい謝罪は、短くて誠実。"}
+  - {"en": "Look up from the screen; the sky has updates too.", "zh-tw": "從螢幕上抬起頭吧，天空也有更新。", "ja": "画面から顔を上げて。空にも更新があるよ。"}
+  - {"en": "Every expert was once a beginner who did not quit.", "zh-tw": "每個高手，都曾是沒放棄的新手。", "ja": "どんな達人も、やめなかった初心者だった。"}
+  - {"en": "Keep one promise to yourself today.", "zh-tw": "今天，對自己守一個承諾。", "ja": "今日は自分との約束をひとつ守ろう。"}
+  - {"en": "You can be a work in progress and a masterpiece at the same time.", "zh-tw": "你可以同時是未完成的作品，也是傑作。", "ja": "制作途中でも、あなたはもう傑作。"}
+  - {"en": "Wonder is free. Spend it generously.", "zh-tw": "驚奇是免費的，盡情揮霍吧。", "ja": "ワクワクはタダ。気前よく使おう。"}
+  - {"en": "Not every hill must be climbed today.", "zh-tw": "不是每座山，都要今天爬。", "ja": "すべての坂を、今日登らなくていい。"}
+  - {"en": "Trade one complaint for one compliment.", "zh-tw": "用一句稱讚，換掉一句抱怨。", "ja": "愚痴をひとつ、ほめ言葉に交換しよう。"}
+  - {"en": "The quiet voice inside you deserves a hearing.", "zh-tw": "你內心那個小小的聲音，值得被聽見。", "ja": "心の中の小さな声にも、耳を貸そう。"}
+  - {"en": "Good things grow at the speed of patience.", "zh-tw": "美好的事物，以耐心的速度成長。", "ja": "良いものは、辛抱の速さで育つ。"}
+  - {"en": "Make room for an afternoon with no plans.", "zh-tw": "留一個沒有計畫的下午給自己。", "ja": "予定のない午後を、ひとつ作ろう。"}
+  - {"en": "If the map ends, draw more map.", "zh-tw": "如果地圖到了盡頭，就自己畫下去。", "ja": "地図が終わったら、続きを描けばいい。"}
+  - {"en": "Kindness is the one thing you can give away and still keep.", "zh-tw": "善意是唯一送出去，還能留在身邊的東西。", "ja": "優しさは、あげても手元に残る唯一のもの。"}
+  - {"en": "Ask for help; it lets others be generous.", "zh-tw": "開口求助吧，這讓別人有機會慷慨。", "ja": "助けを求めよう。誰かが親切になれるチャンスだから。"}
+  - {"en": "A simple plan that starts beats a perfect plan that waits.", "zh-tw": "開始了的簡單計畫，勝過還在等的完美計畫。", "ja": "待っている完璧な計画より、動き出したシンプルな計画。"}
+  - {"en": "Today, notice three beautiful things.", "zh-tw": "今天，留意三件美麗的事物。", "ja": "今日は、きれいなものを三つ見つけよう。"}
+  - {"en": "Let the small stuff stay small.", "zh-tw": "讓小事，維持小事。", "ja": "小さなことは、小さいままにしておこう。"}
+  - {"en": "Your story is still being written. Pick a good next line.", "zh-tw": "你的故事還在寫，挑一句好的下一行吧。", "ja": "あなたの物語は執筆中。次の一行は良いものを。"}
+  - {"en": "Try the thing you think you will be bad at.", "zh-tw": "試試看你覺得自己會做不好的事。", "ja": "苦手だと思うことに、挑戦してみよう。"}
+  - {"en": "Sometimes the best move is a short walk.", "zh-tw": "有時候，最好的一步是出去走走。", "ja": "時には、ちょっと散歩するのが最善の一手。"}
+  - {"en": "A thank-you note is a tiny gift with a long life.", "zh-tw": "一張謝卡，是壽命很長的小禮物。", "ja": "お礼のメモは、長生きする小さな贈り物。"}
+  - {"en": "Measure your day by what you noticed, not only what you finished.", "zh-tw": "用你注意到的事衡量今天，而不只是完成了什麼。", "ja": "一日は、終えたことだけでなく、気づいたことで測ろう。"}
+  - {"en": "Keep your promises small and your follow-through big.", "zh-tw": "承諾小小的，實踐大大的。", "ja": "約束は小さく、実行は大きく。"}
+  - {"en": "Learn one new word today and use it twice.", "zh-tw": "今天學一個新詞，並用上兩次。", "ja": "今日、新しい言葉をひとつ覚えて二回使おう。"}
+  - {"en": "Sometimes the bravest words are: I do not know yet.", "zh-tw": "有時候最勇敢的話是：我還不知道。", "ja": "時に一番勇敢な言葉は「まだわからない」。"}
+  - {"en": "Fix one small thing that has been bothering you.", "zh-tw": "修好一件讓你在意很久的小東西。", "ja": "気になっていた小さな物を、ひとつ直そう。"}
+  - {"en": "Tell someone what you appreciate about them.", "zh-tw": "告訴某個人，你欣賞他什麼。", "ja": "誰かに、その人の好きなところを伝えよう。"}
+  - {"en": "Your best ideas need room to wander.", "zh-tw": "你最好的點子，需要空間閒晃。", "ja": "一番いいアイデアには、ぶらつく余白が必要。"}
+  - {"en": "Be curious about people; everyone knows something you don't.", "zh-tw": "對人保持好奇，每個人都知道一些你不知道的事。", "ja": "人に興味を。誰もが、あなたの知らないことを知っている。"}
+  - {"en": "Progress likes a routine.", "zh-tw": "進步喜歡規律。", "ja": "進歩は、習慣が好き。"}
+  - {"en": "Pack light, travel far, smile often.", "zh-tw": "輕裝、遠行、常微笑。", "ja": "身軽に、遠くへ、笑顔多めに。"}
+  - {"en": "A good friend is worth an early alarm.", "zh-tw": "好朋友，值得你早起。", "ja": "いい友達のためなら、早起きの価値あり。"}
+  - {"en": "Do one thing slowly and well today.", "zh-tw": "今天，慢慢地把一件事做好。", "ja": "今日はひとつのことを、ゆっくり丁寧に。"}
+  - {"en": "Turn 'I have to' into 'I get to'.", "zh-tw": "把「我必須」換成「我可以」。", "ja": "「やらなきゃ」を「やれるんだ」に。"}
+  - {"en": "Send the message you have been drafting in your head.", "zh-tw": "把你在腦中打了很久的訊息送出去吧。", "ja": "頭の中で下書きしていたメッセージ、送ってみよう。"}
+  - {"en": "Generosity looks good on you.", "zh-tw": "慷慨很適合你。", "ja": "気前の良さが、よく似合っています。"}
+  - {"en": "Even the moon has phases. Be patient with yours.", "zh-tw": "連月亮都有陰晴圓缺，對自己的起伏也耐心點。", "ja": "月にも満ち欠けがある。自分の波にも気長に。"}
+  - {"en": "Your attention is a gift. Give it to what matters.", "zh-tw": "你的專注是一份禮物，送給重要的事吧。", "ja": "あなたの注意は贈り物。大切なものに向けよう。"}
+  - {"en": "Keep a little wonder in your pocket for rainy days.", "zh-tw": "口袋裡留一點驚奇，留給下雨天。", "ja": "雨の日のために、ポケットに少しのワクワクを。"}
+  - {"en": "Simple is not the same as easy, but it is a good start.", "zh-tw": "簡單不等於容易，但是個好開始。", "ja": "シンプルは簡単とは違うけど、いいスタート。"}
+  - {"en": "When you cannot decide, choose the kinder option.", "zh-tw": "無法決定時，就選比較溫柔的那個。", "ja": "決められないときは、優しいほうを選ぼう。"}
+  - {"en": "Hum while you work; the work will not mind.", "zh-tw": "工作時哼哼歌，工作不會介意的。", "ja": "作業中は鼻歌を。作業は気にしないから。"}
+  - {"en": "Today is a good day to learn someone's story.", "zh-tw": "今天很適合聽聽某個人的故事。", "ja": "今日は誰かの物語を聞くのにいい日。"}
+  - {"en": "A deep breath is a tiny holiday.", "zh-tw": "深呼吸，是一次迷你假期。", "ja": "深呼吸は、小さな休暇。"}
+  - {"en": "Courage is often just one more try.", "zh-tw": "勇氣，常常只是再試一次。", "ja": "勇気とは、もう一回やってみることだったりする。"}
+  - {"en": "Your odd idea might be your best idea.", "zh-tw": "你那個怪點子，可能是你最好的點子。", "ja": "変なアイデアこそ、最高のアイデアかも。"}
+  - {"en": "Treat your future self like a dear friend.", "zh-tw": "把未來的自己，當成好朋友來對待。", "ja": "未来の自分を、大切な友達のように扱おう。"}
+  - {"en": "Waste a little time on purpose.", "zh-tw": "刻意浪費一點時間吧。", "ja": "わざと、少しだけ時間を無駄にしよう。"}
+  - {"en": "You are allowed to change your mind, and your hairstyle.", "zh-tw": "你可以改變主意，也可以改變髮型。", "ja": "考えも髪型も、変えていいんです。"}
+  - {"en": "Ordinary days are where good lives are built.", "zh-tw": "美好人生，是在平凡日子裡蓋起來的。", "ja": "良い人生は、ふつうの日に建てられる。"}
+  - {"en": "Notice who makes you laugh, and keep them close.", "zh-tw": "留意是誰讓你笑，把那些人留在身邊。", "ja": "笑わせてくれる人を、そばに置いておこう。"}
+  - {"en": "A clear no makes room for a happy yes.", "zh-tw": "清楚的拒絕，為開心的答應騰出空間。", "ja": "はっきりした「いいえ」が、うれしい「はい」の場所を作る。"}
+  - {"en": "Start the day with something you enjoy.", "zh-tw": "用一件你喜歡的事展開一天。", "ja": "一日を、好きなことから始めよう。"}
+  - {"en": "This cookie was baked with care and a slightly burnt sense of humour.", "zh-tw": "這塊餅乾用心烤成，只是幽默感有點烤焦。", "ja": "このクッキーは心をこめて焼きました。ユーモアは少し焦げ気味です。"}
+  - {"en": "You just cracked open your luck. Please do not eat the paper.", "zh-tw": "你剛剛敲開了好運，請不要吃掉這張紙。", "ja": "幸運を割りました。紙は食べないでね。"}
+  - {"en": "Your fortune is being processed. Please hold.", "zh-tw": "您的運勢正在處理中，請稍候。", "ja": "ただいま運勢を処理中です。少々お待ちください。"}
+  - {"en": "Error 404: bad luck not found.", "zh-tw": "錯誤 404：找不到壞運氣。", "ja": "エラー404：悪運が見つかりません。"}
+  - {"en": "The cookie believes in you. The crumbs are still deciding.", "zh-tw": "餅乾相信你，碎屑還在考慮中。", "ja": "クッキーはあなたを信じています。かけらはまだ検討中。"}
+  - {"en": "This slip of paper is the most optimistic thing in the room.", "zh-tw": "這張小紙條，是這個房間裡最樂觀的東西。", "ja": "この紙切れが、この部屋でいちばんの楽天家です。"}
+  - {"en": "You will read this fortune. Nailed it.", "zh-tw": "你會讀到這張籤。看吧，準吧。", "ja": "あなたはこのおみくじを読むでしょう。ほら、当たった。"}
+  - {"en": "Ask again later. The cookie is on its tea break.", "zh-tw": "稍後再問吧，餅乾正在喝下午茶。", "ja": "また後で聞いて。クッキーはお茶休憩中です。"}
+  - {"en": "Congratulations, you have unlocked one extra good day.", "zh-tw": "恭喜你，已解鎖：額外一天好日子。", "ja": "おめでとう！「いい日」が一日追加されました。"}
+  - {"en": "Some wise cookies say nothing at all. This one could not resist.", "zh-tw": "有些聰明的餅乾什麼都不說，但我忍不住。", "ja": "賢いクッキーは黙っているもの。でも私は言わずにいられません。"}
+  - {"en": "Lucky numbers: whichever ones you like best.", "zh-tw": "幸運數字：你最喜歡的那幾個。", "ja": "ラッキーナンバー：あなたの好きな数字全部。"}
+  - {"en": "You are reading this with a smile. If not, try now.", "zh-tw": "你正帶著微笑讀這張籤，還沒笑的話，現在試試。", "ja": "笑顔で読んでいますね。まだなら、今どうぞ。"}
+  - {"en": "This fortune intentionally left optimistic.", "zh-tw": "本籤刻意保持樂觀。", "ja": "このおみくじは、意図的に前向きです。"}
+  - {"en": "Your future is so sunny it may need sunscreen.", "zh-tw": "你的未來陽光太充足，可能需要擦防曬。", "ja": "未来が晴れすぎて、日焼け止めが必要かも。"}
+  - {"en": "The cookie has spoken. Mostly it said 'crunch'.", "zh-tw": "餅乾說話了，主要是說「喀滋」。", "ja": "クッキーは語った。主に「サクッ」と。"}
+  - {"en": "Good news: you are not a cookie. Better news: you have one.", "zh-tw": "好消息：你不是餅乾。更好的消息：你有一塊。", "ja": "朗報：あなたはクッキーじゃない。もっと朗報：クッキーを持っている。"}
+  - {"en": "The secret to happiness is in another cookie. Just kidding, it is in you.", "zh-tw": "幸福的祕密在另一塊餅乾裡。開玩笑的，在你心裡。", "ja": "幸せの秘訣は別のクッキーに。うそです、あなたの中にあります。"}
+  - {"en": "If found, please return this good luck to its owner: you.", "zh-tw": "若撿到這份好運，請歸還失主：就是你。", "ja": "この幸運を拾った方は、持ち主（あなた）へお返しください。"}
+  - {"en": "Fortune loading... 99%... there it is: a great week.", "zh-tw": "運勢載入中……99%……來了：很棒的一週。", "ja": "運勢読み込み中…99%…出ました：最高の一週間。"}
+  - {"en": "This cookie is certified 100% free of bad omens.", "zh-tw": "本餅乾經認證，百分之百不含壞兆頭。", "ja": "本クッキーは、悪い予兆ゼロ認証済みです。"}
+  - {"en": "You will soon want another cookie. This prophecy rarely fails.", "zh-tw": "你很快會想再吃一塊餅乾，這預言很少失準。", "ja": "もうすぐ、もう一枚食べたくなります。この予言はほぼ当たります。"}
+  - {"en": "Plot twist: you were the lucky charm all along.", "zh-tw": "劇情反轉：原來你一直就是幸運符。", "ja": "どんでん返し：ずっとあなたがお守りだった。"}
+  - {"en": "The stars are aligned. They would also like a snack.", "zh-tw": "星星都排好隊了，它們也想吃點心。", "ja": "星がそろいました。星もおやつが欲しいそうです。"}
+  - {"en": "This message will self-destruct the moment you lose it in a pocket.", "zh-tw": "本訊息將在你把它塞進口袋弄丟時自動銷毀。", "ja": "このメッセージは、ポケットで行方不明になると自動消滅します。"}
+  - {"en": "The cookie wanted to write a novel, but the paper was too small.", "zh-tw": "餅乾本來想寫小說，可惜紙條太小。", "ja": "クッキーは小説を書きたかったが、紙が小さすぎた。"}
+  - {"en": "Somewhere, a cookie is reading your fortune and smiling.", "zh-tw": "在某處，有塊餅乾正讀著你的運勢微笑。", "ja": "どこかで、クッキーがあなたの運勢を読んでほほえんでいます。"}
+  - {"en": "Warning: excessive cheerfulness detected in your near future.", "zh-tw": "警告：偵測到你近期將有過量的好心情。", "ja": "警告：近い未来に、ご機嫌すぎる兆候を検知。"}
+  - {"en": "Your aura today is roughly golden-brown and crispy.", "zh-tw": "你今天的氣場，大約是金黃酥脆色。", "ja": "今日のオーラは、だいたいこんがりきつね色。"}
+  - {"en": "The cookie predicts you will show this to someone. Go on.", "zh-tw": "餅乾預言你會把這張拿給別人看，去吧。", "ja": "クッキーの予言：これを誰かに見せたくなる。どうぞ。"}
+  - {"en": "No fortune today, just a free compliment: you have great taste.", "zh-tw": "今天沒有籤，只送你一句稱讚：你品味很好。", "ja": "今日は運勢なし。代わりにほめ言葉：センスがいいですね。"}
+  - {"en": "This little paper has waited its whole life to meet you.", "zh-tw": "這張紙條等了一輩子，就為了遇見你。", "ja": "この紙は、一生をかけてあなたを待っていました。"}
+  - {"en": "Statistically, today is one of your better days. Trust the cookie math.", "zh-tw": "根據統計，今天是你比較好的日子之一，相信餅乾數學。", "ja": "統計的に、今日はいい日のほう。クッキー算を信じて。"}
+  - {"en": "You have excellent cookie-opening technique. Truly gifted.", "zh-tw": "你的開餅乾技術一流，真有天分。", "ja": "クッキーの割り方が見事です。才能ですね。"}
+  - {"en": "Your fortune is on the back of this paper. Kidding. It is here: good things ahead.", "zh-tw": "你的籤在紙的背面。開玩笑的，就在這：前方都是好事。", "ja": "運勢は裏面に…うそです。ここにあります：この先、いいことばかり。"}
+  - {"en": "Today's forecast: 90% chance of good vibes, scattered showers of luck.", "zh-tw": "今日預報：好心情機率九成，局部有零星好運。", "ja": "今日の予報：いい気分90%、ところにより幸運がぱらつくでしょう。"}
+quotes:
+  - {"en": "When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it: this is knowledge.", "zh-tw": "知之為知之，不知為不知，是知也。", "ja": "知っていることは知っているとし、知らないことは知らないとする。それが知るということだ。", "by": {"en": "Confucius, Analects 2.17", "zh-tw": "孔子《論語·為政》", "ja": "孔子『論語』為政篇"}}
+  - {"en": "Is it not pleasant to learn and to practise what one has learned? Is it not delightful to have friends coming from distant quarters?", "zh-tw": "學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？", "ja": "学んで折にふれ復習する、なんと喜ばしいことか。友が遠くから訪ねてくる、なんと楽しいことか。", "by": {"en": "Confucius, Analects 1.1", "zh-tw": "孔子《論語·學而》", "ja": "孔子『論語』学而篇"}}
+  - {"en": "What you do not want done to yourself, do not do to others.", "zh-tw": "己所不欲，勿施於人。", "ja": "自分がされたくないことは、人にしてはならない。", "by": {"en": "Confucius, Analects 15.24", "zh-tw": "孔子《論語·衛靈公》", "ja": "孔子『論語』衛霊公篇"}}
+  - {"en": "When three of us walk together, there is surely one who can be my teacher.", "zh-tw": "三人行，必有我師焉。", "ja": "三人で歩けば、必ずそこに自分の師がいる。", "by": {"en": "Confucius, Analects 7.22", "zh-tw": "孔子《論語·述而》", "ja": "孔子『論語』述而篇"}}
+  - {"en": "One who reviews the old and so learns the new is fit to be a teacher.", "zh-tw": "溫故而知新，可以為師矣。", "ja": "古きを温めて新しきを知れば、人の師となれる。", "by": {"en": "Confucius, Analects 2.11", "zh-tw": "孔子《論語·為政》", "ja": "孔子『論語』為政篇"}}
+  - {"en": "Only when the year grows cold do we see that the pine and cypress are the last to fade.", "zh-tw": "歲寒，然後知松柏之後彫也。", "ja": "寒い季節になって初めて、松や柏が最後までしぼまないと分かる。", "by": {"en": "Confucius, Analects 9.28", "zh-tw": "孔子《論語·子罕》", "ja": "孔子『論語』子罕篇"}}
+  - {"en": "Virtue is never left to stand alone. It is sure to have neighbours.", "zh-tw": "德不孤，必有鄰。", "ja": "徳のある人は孤立しない。必ず仲間ができる。", "by": {"en": "Confucius, Analects 4.25", "zh-tw": "孔子《論語·里仁》", "ja": "孔子『論語』里仁篇"}}
+  - {"en": "Those who know it are not equal to those who love it, and those who love it are not equal to those who delight in it.", "zh-tw": "知之者不如好之者，好之者不如樂之者。", "ja": "知る者は好む者に及ばず、好む者は楽しむ者に及ばない。", "by": {"en": "Confucius, Analects 6.20", "zh-tw": "孔子《論語·雍也》", "ja": "孔子『論語』雍也篇"}}
+  - {"en": "The craftsman who wishes to do his work well must first sharpen his tools.", "zh-tw": "工欲善其事，必先利其器。", "ja": "良い仕事をしたい職人は、まず道具を研ぐ。", "by": {"en": "Confucius, Analects 15.10", "zh-tw": "孔子《論語·衛靈公》", "ja": "孔子『論語』衛霊公篇"}}
+  - {"en": "Learning without thought is labour lost; thought without learning is perilous.", "zh-tw": "學而不思則罔，思而不學則殆。", "ja": "学んでも考えなければ身につかず、考えても学ばなければ危うい。", "by": {"en": "Confucius, Analects 2.15", "zh-tw": "孔子《論語·為政》", "ja": "孔子『論語』為政篇"}}
+  - {"en": "When we see a person of worth, we should think of becoming their equal; when we see one who is not, we should look within and examine ourselves.", "zh-tw": "見賢思齊焉，見不賢而內自省也。", "ja": "優れた人を見たら並ぼうと思い、そうでない人を見たら自らを省みよ。", "by": {"en": "Confucius, Analects 4.17", "zh-tw": "孔子《論語·里仁》", "ja": "孔子『論語』里仁篇"}}
+  - {"en": "Do not wish for quick results, and do not look for small gains. Haste keeps you from arriving; small gains keep great things from being done.", "zh-tw": "無欲速，無見小利。欲速則不達，見小利則大事不成。", "ja": "急ぐな、小さな利に目を奪われるな。急げば届かず、小利を見れば大事は成らない。", "by": {"en": "Confucius, Analects 13.17", "zh-tw": "孔子《論語·子路》", "ja": "孔子『論語』子路篇"}}
+  - {"en": "A journey of a thousand li begins beneath one's feet.", "zh-tw": "千里之行，始於足下。", "ja": "千里の道も、足元の一歩から始まる。", "by": {"en": "Laozi, Daodejing, Chapter 64", "zh-tw": "老子《道德經》第六十四章", "ja": "老子『道徳経』第六十四章"}}
+  - {"en": "A tree too big to embrace grows from a tiny shoot; a terrace nine storeys high rises from a heap of earth.", "zh-tw": "合抱之木，生於毫末；九層之臺，起於累土。", "ja": "ひと抱えもある大木も小さな芽から育ち、九層の高台も土を積み上げて建つ。", "by": {"en": "Laozi, Daodejing, Chapter 64", "zh-tw": "老子《道德經》第六十四章", "ja": "老子『道徳経』第六十四章"}}
+  - {"en": "One who knows others is wise; one who knows oneself is enlightened.", "zh-tw": "知人者智，自知者明。", "ja": "人を知る者は賢く、己を知る者は聡明である。", "by": {"en": "Laozi, Daodejing, Chapter 33", "zh-tw": "老子《道德經》第三十三章", "ja": "老子『道徳経』第三十三章"}}
+  - {"en": "One who knows contentment is rich.", "zh-tw": "知足者富。", "ja": "足るを知る者は豊かである。", "by": {"en": "Laozi, Daodejing, Chapter 33", "zh-tw": "老子《道德經》第三十三章", "ja": "老子『道徳経』第三十三章"}}
+  - {"en": "The highest good is like water. Water benefits all things and does not contend.", "zh-tw": "上善若水。水善利萬物而不爭。", "ja": "最上の善は水のようなもの。水は万物を潤し、争わない。", "by": {"en": "Laozi, Daodejing, Chapter 8", "zh-tw": "老子《道德經》第八章", "ja": "老子『道徳経』第八章"}}
+  - {"en": "The difficult things of the world must be started while they are easy; the great things of the world must be started while they are small.", "zh-tw": "天下難事，必作於易；天下大事，必作於細。", "ja": "難しいことは易しいうちに、大きなことは小さいうちに手がけよ。", "by": {"en": "Laozi, Daodejing, Chapter 63", "zh-tw": "老子《道德經》第六十三章", "ja": "老子『道徳経』第六十三章"}}
+  - {"en": "Only when people have things they will not do are they able to do great things.", "zh-tw": "人有不為也，而後可以有為。", "ja": "人はしないことを決めてこそ、なすべきことを成し遂げられる。", "by": {"en": "Mencius, Li Lou II (4B.8)", "zh-tw": "孟子《孟子·離婁下》", "ja": "孟子『孟子』離婁下篇"}}
+  - {"en": "Favourable timing is not as good as favourable ground, and favourable ground is not as good as people in harmony.", "zh-tw": "天時不如地利，地利不如人和。", "ja": "天の時は地の利に及ばず、地の利は人の和に及ばない。", "by": {"en": "Mencius, Gongsun Chou II (2B.1)", "zh-tw": "孟子《孟子·公孫丑下》", "ja": "孟子『孟子』公孫丑下篇"}}
+  - {"en": "The friendship of the noble is plain like water; the friendship of the petty is sweet like new wine.", "zh-tw": "君子之交淡若水，小人之交甘若醴。", "ja": "君子の交わりは水のように淡く、小人の交わりは甘酒のように甘い。", "by": {"en": "Zhuangzi, The Mountain Tree (Chapter 20)", "zh-tw": "莊子《莊子·山木》", "ja": "荘子『荘子』山木篇"}}
+  - {"en": "Know the other side and know yourself, and in a hundred battles you will not be in danger.", "zh-tw": "知彼知己，百戰不殆。", "ja": "相手を知り己を知れば、百戦しても危うくない。", "by": {"en": "Sunzi, The Art of War, Chapter 3 (Attack by Stratagem)", "zh-tw": "孫子《孫子兵法·謀攻》", "ja": "孫子『孫子』謀攻篇"}}
+  - {"en": "Without piling up half-steps, there is no way to cover a thousand li; without gathering little streams, there is no way to form rivers and seas.", "zh-tw": "不積跬步，無以至千里；不積小流，無以成江海。", "ja": "半歩を積み重ねなければ千里に至らず、小川を集めなければ大河や海にはならない。", "by": {"en": "Xunzi, Encouraging Learning (Chapter 1)", "zh-tw": "荀子《荀子·勸學》", "ja": "荀子『荀子』勧学篇"}}
+  - {"en": "Blue is taken from the indigo plant, yet it is bluer than indigo.", "zh-tw": "青，取之於藍，而青於藍。", "ja": "青は藍から取れるが、藍よりも青い。", "by": {"en": "Xunzi, Encouraging Learning (Chapter 1)", "zh-tw": "荀子《荀子·勸學》", "ja": "荀子『荀子』勧学篇"}}
+  - {"en": "Wherever there is a human being, there is a chance for a kindness.", "zh-tw": "凡有人之處，皆有行善之機。", "ja": "人のいるところには、どこにでも親切の機会がある。", "by": {"en": "Seneca, On the Happy Life 24", "zh-tw": "塞內卡《論幸福生活》第二十四章", "ja": "セネカ『幸福な生について』第24章"}}
+  - {"en": "People learn while they teach.", "zh-tw": "人在教導他人時，自己也在學習。", "ja": "人は教えながら学ぶ。", "by": {"en": "Seneca, Letters to Lucilius 7", "zh-tw": "塞內卡《致魯基里烏斯書信集》第七封", "ja": "セネカ『ルキリウスへの手紙』第7書簡"}}
+  - {"en": "While we put things off, life speeds by.", "zh-tw": "在我們拖延之際，人生已匆匆流逝。", "ja": "先延ばしにしているうちに、人生は駆け抜けていく。", "by": {"en": "Seneca, Letters to Lucilius 1", "zh-tw": "塞內卡《致魯基里烏斯書信集》第一封", "ja": "セネカ『ルキリウスへの手紙』第1書簡"}}
+  - {"en": "It is not the one who has too little, but the one who craves more, who is poor.", "zh-tw": "貧窮的不是擁有太少的人，而是渴望更多的人。", "ja": "貧しいのは持たない者ではなく、もっと欲しがる者だ。", "by": {"en": "Seneca, Letters to Lucilius 2", "zh-tw": "塞內卡《致魯基里烏斯書信集》第二封", "ja": "セネカ『ルキリウスへの手紙』第2書簡"}}
+  - {"en": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.", "zh-tw": "向內看。善的泉源就在你心中，只要你不斷挖掘，它就會不斷湧出。", "ja": "内を見よ。善の泉は内にあり、掘り続ければいつまでも湧き出る。", "by": {"en": "Marcus Aurelius, Meditations 7.59", "zh-tw": "馬可·奧理略《沉思錄》第七卷第五十九則", "ja": "マルクス・アウレリウス『自省録』第7巻59"}}
+  - {"en": "No longer talk at all about the kind of man that a good man ought to be, but be such.", "zh-tw": "別再談論好人應該是什麼樣子，去成為那樣的人吧。", "ja": "善い人とはどうあるべきかを論じるのはもうやめて、そういう人になれ。", "by": {"en": "Marcus Aurelius, Meditations 10.16", "zh-tw": "馬可·奧理略《沉思錄》第十卷第十六則", "ja": "マルクス・アウレリウス『自省録』第10巻16"}}
+  - {"en": "Some things are within our power, while others are not.", "zh-tw": "有些事在我們掌控之中，有些則不然。", "ja": "物事には、自分の力の及ぶものと及ばないものがある。", "by": {"en": "Epictetus, Enchiridion 1", "zh-tw": "愛比克泰德《手冊》第一章", "ja": "エピクテトス『提要』第1章"}}
+  - {"en": "People are disturbed not by things, but by their opinions about things.", "zh-tw": "困擾人的不是事物本身，而是人對事物的看法。", "ja": "人を悩ませるのは物事そのものではなく、物事についての考えだ。", "by": {"en": "Epictetus, Enchiridion 5", "zh-tw": "愛比克泰德《手冊》第五章", "ja": "エピクテトス『提要』第5章"}}
+  - {"en": "Slow but steady wins the race.", "zh-tw": "慢而穩，終能贏得比賽。", "ja": "ゆっくりでも着実な者が、競走に勝つ。", "by": {"en": "Aesop's Fables, The Hare and the Tortoise", "zh-tw": "《伊索寓言·龜兔賽跑》", "ja": "『イソップ寓話』ウサギとカメ"}}
+  - {"en": "Little friends may prove great friends.", "zh-tw": "小小的朋友，也可能成為了不起的朋友。", "ja": "小さな友が、大きな助けになることもある。", "by": {"en": "Aesop's Fables, The Lion and the Mouse", "zh-tw": "《伊索寓言·獅子與老鼠》", "ja": "『イソップ寓話』ライオンとネズミ"}}
+  - {"en": "Kindness effects more than severity.", "zh-tw": "溫和比嚴厲更有成效。", "ja": "厳しさより、やさしさのほうが多くを成し遂げる。", "by": {"en": "Aesop's Fables, The North Wind and the Sun", "zh-tw": "《伊索寓言·北風與太陽》", "ja": "『イソップ寓話』北風と太陽"}}
+  - {"en": "Well done is better than well said.", "zh-tw": "做得好，勝過說得好。", "ja": "うまく言うより、うまくやるほうがいい。", "by": {"en": "Benjamin Franklin, Poor Richard's Almanack, 1737", "zh-tw": "班傑明·富蘭克林《窮理查年鑑》1737 年", "ja": "ベンジャミン・フランクリン『貧しいリチャードの暦』1737年"}}
+  - {"en": "Lost time is never found again.", "zh-tw": "失去的時間，再也找不回來。", "ja": "失った時間は、二度と見つからない。", "by": {"en": "Benjamin Franklin, Poor Richard's Almanack, 1748", "zh-tw": "班傑明·富蘭克林《窮理查年鑑》1748 年", "ja": "ベンジャミン・フランクリン『貧しいリチャードの暦』1748年"}}
+  - {"en": "Diligence is the mother of good luck.", "zh-tw": "勤勉是好運之母。", "ja": "勤勉は幸運の母。", "by": {"en": "Benjamin Franklin, Poor Richard's Almanack, 1736", "zh-tw": "班傑明·富蘭克林《窮理查年鑑》1736 年", "ja": "ベンジャミン・フランクリン『貧しいリチャードの暦』1736年"}}
+  - {"en": "Little strokes fell great oaks.", "zh-tw": "小小的斧擊，也能砍倒大橡樹。", "ja": "小さな一打ちが、大きな樫の木を倒す。", "by": {"en": "Benjamin Franklin, Poor Richard's Almanack, 1750", "zh-tw": "班傑明·富蘭克林《窮理查年鑑》1750 年", "ja": "ベンジャミン・フランクリン『貧しいリチャードの暦』1750年"}}
+  - {"en": "Write it on your heart that every day is the best day in the year.", "zh-tw": "把這句話刻在心上：每一天都是一年中最好的日子。", "ja": "毎日が一年でいちばん良い日だと、心に刻みなさい。", "by": {"en": "Ralph Waldo Emerson, Society and Solitude, Works and Days", "zh-tw": "愛默生《社會與孤獨·工作與時日》", "ja": "エマソン『社会と孤独』「仕事と日々」"}}
+  - {"en": "Nothing great was ever achieved without enthusiasm.", "zh-tw": "沒有熱情，就從未成就過任何偉大的事。", "ja": "熱意なしに、偉大なことが成し遂げられたためしはない。", "by": {"en": "Ralph Waldo Emerson, Essays: First Series, Circles", "zh-tw": "愛默生《散文集·第一輯·圓》", "ja": "エマソン『エッセイ第一集』「円」"}}
+  - {"en": "The only way to have a friend is to be one.", "zh-tw": "擁有朋友的唯一方法，就是成為別人的朋友。", "ja": "友を得る唯一の方法は、自分が友になることだ。", "by": {"en": "Ralph Waldo Emerson, Essays: First Series, Friendship", "zh-tw": "愛默生《散文集·第一輯·友誼》", "ja": "エマソン『エッセイ第一集』「友情」"}}
+  - {"en": "If one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours.", "zh-tw": "一個人若滿懷信心朝夢想前進，努力過自己想像中的生活，便會在平凡時刻遇見意想不到的成功。", "ja": "夢の方向へ自信をもって進み、思い描いた人生を生きようと努める者は、ふだんは思いもよらない成功に出会う。", "by": {"en": "Henry David Thoreau, Walden, Conclusion", "zh-tw": "梭羅《湖濱散記·結語》", "ja": "ソロー『ウォールデン 森の生活』結び"}}
+  - {"en": "Our life is frittered away by detail. Simplify, simplify.", "zh-tw": "我們的生活被瑣事消磨殆盡。簡化，再簡化。", "ja": "私たちの人生は細事に削られていく。簡素に、簡素に。", "by": {"en": "Henry David Thoreau, Walden, Where I Lived, and What I Lived For", "zh-tw": "梭羅《湖濱散記·我生活的地方，我為何而生活》", "ja": "ソロー『ウォールデン 森の生活』「住んだ場所と住んだ目的」"}}
+chars:
+  - {"c": "福", "pinyin": "fú", "en": "good fortune, blessing", "zh-tw": "福氣", "ja": "幸福・福"}
+  - {"c": "喜", "pinyin": "xǐ", "en": "joy, happiness", "zh-tw": "喜悅", "ja": "喜び"}
+  - {"c": "樂", "pinyin": "lè", "en": "delight, happiness", "zh-tw": "快樂", "ja": "楽しみ"}
+  - {"c": "愛", "pinyin": "ài", "en": "love", "zh-tw": "愛心", "ja": "愛"}
+  - {"c": "和", "pinyin": "hé", "en": "harmony, peace", "zh-tw": "和平", "ja": "和・調和"}
+  - {"c": "安", "pinyin": "ān", "en": "peace, safety", "zh-tw": "平安", "ja": "安らぎ"}
+  - {"c": "康", "pinyin": "kāng", "en": "well-being", "zh-tw": "安康", "ja": "健やか"}
+  - {"c": "壽", "pinyin": "shòu", "en": "long life", "zh-tw": "長壽", "ja": "長寿"}
+  - {"c": "吉", "pinyin": "jí", "en": "auspicious, lucky", "zh-tw": "吉祥", "ja": "吉・めでたい"}
+  - {"c": "祥", "pinyin": "xiáng", "en": "good omen", "zh-tw": "祥和", "ja": "めでたいしるし"}
+  - {"c": "春", "pinyin": "chūn", "en": "spring", "zh-tw": "春天", "ja": "春"}
+  - {"c": "光", "pinyin": "guāng", "en": "light, brightness", "zh-tw": "光明", "ja": "光"}
+  - {"c": "美", "pinyin": "měi", "en": "beauty", "zh-tw": "美好", "ja": "美しさ"}
+  - {"c": "善", "pinyin": "shàn", "en": "goodness, kindness", "zh-tw": "善良", "ja": "善・よい"}
+  - {"c": "夢", "pinyin": "mèng", "en": "dream", "zh-tw": "夢想", "ja": "夢"}
+  - {"c": "笑", "pinyin": "xiào", "en": "smile, laughter", "zh-tw": "笑容", "ja": "笑顔"}
+  - {"c": "心", "pinyin": "xīn", "en": "heart, mind", "zh-tw": "開心", "ja": "心"}
+  - {"c": "星", "pinyin": "xīng", "en": "star", "zh-tw": "星光", "ja": "星"}
+  - {"c": "花", "pinyin": "huā", "en": "flower", "zh-tw": "花朵", "ja": "花"}
+  - {"c": "月", "pinyin": "yuè", "en": "moon", "zh-tw": "月光", "ja": "月"}
+  - {"c": "晴", "pinyin": "qíng", "en": "clear sky, sunny", "zh-tw": "晴天", "ja": "晴れ"}
+  - {"c": "暖", "pinyin": "nuǎn", "en": "warmth", "zh-tw": "溫暖", "ja": "あたたかさ"}
+  - {"c": "甜", "pinyin": "tián", "en": "sweet", "zh-tw": "甜蜜", "ja": "甘さ"}
+  - {"c": "誠", "pinyin": "chéng", "en": "sincerity", "zh-tw": "真誠", "ja": "誠実"}
+  - {"c": "信", "pinyin": "xìn", "en": "trust, faith", "zh-tw": "信任", "ja": "信頼"}
+  - {"c": "勇", "pinyin": "yǒng", "en": "courage", "zh-tw": "勇氣", "ja": "勇気"}
+  - {"c": "智", "pinyin": "zhì", "en": "wisdom", "zh-tw": "智慧", "ja": "知恵"}
+  - {"c": "德", "pinyin": "dé", "en": "virtue", "zh-tw": "品德", "ja": "徳"}
+  - {"c": "恩", "pinyin": "ēn", "en": "grace, kindness", "zh-tw": "感恩", "ja": "恩・感謝"}
+  - {"c": "慧", "pinyin": "huì", "en": "insight, intelligence", "zh-tw": "聰慧", "ja": "聡明さ"}
+  - {"c": "靜", "pinyin": "jìng", "en": "calm, stillness", "zh-tw": "寧靜", "ja": "静けさ"}
+  - {"c": "寧", "pinyin": "níng", "en": "tranquility", "zh-tw": "安寧", "ja": "安らか"}
+  - {"c": "順", "pinyin": "shùn", "en": "smooth, going well", "zh-tw": "順利", "ja": "順調"}
+  - {"c": "興", "pinyin": "xīng", "en": "flourishing, rising", "zh-tw": "興旺", "ja": "盛ん・興る"}
+  - {"c": "旺", "pinyin": "wàng", "en": "thriving", "zh-tw": "旺盛", "ja": "勢いがある"}
+  - {"c": "運", "pinyin": "yùn", "en": "luck, fortune", "zh-tw": "好運", "ja": "運"}
+  - {"c": "緣", "pinyin": "yuán", "en": "fate, connection", "zh-tw": "緣分", "ja": "縁"}
+  - {"c": "圓", "pinyin": "yuán", "en": "round, complete", "zh-tw": "圓滿", "ja": "円満"}
+  - {"c": "滿", "pinyin": "mǎn", "en": "full, fulfilled", "zh-tw": "美滿", "ja": "満ちる"}
+  - {"c": "豐", "pinyin": "fēng", "en": "abundant, plentiful", "zh-tw": "豐收", "ja": "豊か"}
+  - {"c": "新", "pinyin": "xīn", "en": "new, fresh", "zh-tw": "新年", "ja": "新しい"}
+  - {"c": "希", "pinyin": "xī", "en": "hope", "zh-tw": "希望", "ja": "希望"}
+  - {"c": "悅", "pinyin": "yuè", "en": "pleased, joyful", "zh-tw": "愉悅", "ja": "よろこび"}
+  - {"c": "歡", "pinyin": "huān", "en": "glad, cheerful", "zh-tw": "歡迎", "ja": "歓び"}
+  - {"c": "友", "pinyin": "yǒu", "en": "friend", "zh-tw": "友誼", "ja": "友"}
+  - {"c": "家", "pinyin": "jiā", "en": "home, family", "zh-tw": "家庭", "ja": "家"}
+  - {"c": "仁", "pinyin": "rén", "en": "benevolence", "zh-tw": "仁愛", "ja": "仁・思いやり"}
+  - {"c": "雅", "pinyin": "yǎ", "en": "elegance", "zh-tw": "優雅", "ja": "雅やか"}
+  - {"c": "清", "pinyin": "qīng", "en": "clear, pure", "zh-tw": "清新", "ja": "清らか"}
+  - {"c": "朗", "pinyin": "lǎng", "en": "bright, cheerful", "zh-tw": "開朗", "ja": "朗らか"}
+  - {"c": "晨", "pinyin": "chén", "en": "morning", "zh-tw": "清晨", "ja": "朝"}
+  - {"c": "虹", "pinyin": "hóng", "en": "rainbow", "zh-tw": "彩虹", "ja": "虹"}
+  - {"c": "雲", "pinyin": "yún", "en": "cloud", "zh-tw": "白雲", "ja": "雲"}
+  - {"c": "海", "pinyin": "hǎi", "en": "sea", "zh-tw": "海洋", "ja": "海"}
+  - {"c": "竹", "pinyin": "zhú", "en": "bamboo", "zh-tw": "竹林", "ja": "竹"}
+  - {"c": "松", "pinyin": "sōng", "en": "pine", "zh-tw": "松樹", "ja": "松"}
+  - {"c": "梅", "pinyin": "méi", "en": "plum blossom", "zh-tw": "梅花", "ja": "梅"}
+  - {"c": "蘭", "pinyin": "lán", "en": "orchid", "zh-tw": "蘭花", "ja": "蘭"}
+  - {"c": "鶴", "pinyin": "hè", "en": "crane", "zh-tw": "仙鶴", "ja": "鶴"}
+  - {"c": "龍", "pinyin": "lóng", "en": "dragon", "zh-tw": "龍舟", "ja": "竜"}
+colors:
+  - {"hex": "#c8102e", "en": "Lantern Red", "zh-tw": "燈籠紅", "ja": "灯籠の赤"}
+  - {"hex": "#b5371f", "en": "Cinnabar", "zh-tw": "朱砂", "ja": "辰砂の朱"}
+  - {"hex": "#b04a12", "en": "Persimmon", "zh-tw": "柿子橘", "ja": "柿色"}
+  - {"hex": "#a0411d", "en": "Rust", "zh-tw": "鐵鏽", "ja": "錆色"}
+  - {"hex": "#7a4a1e", "en": "Oolong Brown", "zh-tw": "烏龍茶褐", "ja": "烏龍茶色"}
+  - {"hex": "#8a6a0c", "en": "Antique Gold", "zh-tw": "古金", "ja": "古金色"}
+  - {"hex": "#5e6b1f", "en": "Olive", "zh-tw": "橄欖綠", "ja": "オリーブ"}
+  - {"hex": "#4d7c2a", "en": "Bamboo Green", "zh-tw": "竹綠", "ja": "竹の緑"}
+  - {"hex": "#2f5d3a", "en": "Pine Green", "zh-tw": "松綠", "ja": "松葉色"}
+  - {"hex": "#1e7a5a", "en": "Jade", "zh-tw": "翡翠綠", "ja": "翡翠色"}
+  - {"hex": "#0f6e6e", "en": "Lake Teal", "zh-tw": "湖水青", "ja": "湖の青緑"}
+  - {"hex": "#1d6fa5", "en": "Porcelain Blue", "zh-tw": "青花藍", "ja": "染付の青"}
+  - {"hex": "#1f4e79", "en": "Ink Blue", "zh-tw": "墨水藍", "ja": "インクの青"}
+  - {"hex": "#2b3a8c", "en": "Indigo", "zh-tw": "靛藍", "ja": "藍色"}
+  - {"hex": "#4b3c9c", "en": "Iris", "zh-tw": "鳶尾紫", "ja": "アイリス"}
+  - {"hex": "#6a4c9c", "en": "Lavender Dusk", "zh-tw": "薰衣草紫", "ja": "夕暮れのラベンダー"}
+  - {"hex": "#7b2d6b", "en": "Plum", "zh-tw": "梅子紫", "ja": "梅紫"}
+  - {"hex": "#6d2a5a", "en": "Mulberry", "zh-tw": "桑椹紫", "ja": "桑の実色"}
+  - {"hex": "#a8325e", "en": "Lotus Pink", "zh-tw": "蓮花紅", "ja": "蓮の紅"}
+  - {"hex": "#b0306a", "en": "Peony", "zh-tw": "牡丹紅", "ja": "牡丹色"}
+  - {"hex": "#8b1e3f", "en": "Wine Red", "zh-tw": "酒紅", "ja": "ワインレッド"}
+  - {"hex": "#c2452d", "en": "Coral", "zh-tw": "珊瑚紅", "ja": "珊瑚色"}
+  - {"hex": "#3a3a3a", "en": "Charcoal", "zh-tw": "炭灰", "ja": "炭色"}
+  - {"hex": "#1b1b2f", "en": "Midnight Ink", "zh-tw": "夜墨", "ja": "夜の墨"}

@@ -97,7 +97,11 @@ if (!locals.__sym) locals.__sym = (function() {
   // 文字段落: 空行分段
   var paras = function(o) { return t(o).split(/\n\s*\n/).map(function(s) { return s.trim(); }).filter(function(s) { return s; }); };
   var strip = function(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); };
-  return {ui: function(k) { return t(ui[k]); }, items: items, q: q, blocks: blocks, paras: paras, strip: strip, hex: hex};
+  // 短的才列碼位 ( 多行 / 很長的內容, 例: 顏文字、整串字元, 碼位一長串沒有用, 也會撐爆 tooltip ). 同 symbols/index.ls 的 brief
+  var brief = function(it) { return /\n/.test(it.c) || Array.from(it.c).length > 8 ? "" : it.cp; };
+  // tooltip: 名稱 · 碼位 ( 長內容只有名稱 )
+  var tip = function(it, n) { var u = brief(it); return [n, u].filter(function(x) { return x; }).join(" · ") || null; };
+  return {ui: function(k) { return t(ui[k]); }, items: items, q: q, blocks: blocks, paras: paras, strip: strip, hex: hex, brief: brief, tip: tip};
 })();
 
 };
@@ -193,8 +197,7 @@ pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["mt-sym-grid
       for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
         var it = $$obj[pug_index3];
 var n = t(it.n)
-var w = it.inv ? 0 : Array.from(String(it.c).replace(/[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u200d\ufe0e\ufe0f\u20d0-\u20ff]/g, "")).length
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",[it.inv ? "is-inv" : null, g.layout != "list" && w > 5 ? "is-w3" : g.layout != "list" && w > 2 ? "is-w2" : null]], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-q", S.q(it, g), true, true)+pug_attr("title", (n ? n + " · " : "") + it.cp, true, true)) + "\u003E";
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-q", S.q(it, g), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
@@ -202,7 +205,7 @@ else {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 if (g.layout == "list") {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = it.cp) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 else
 if (it.inv) {
@@ -216,8 +219,7 @@ pug_html = pug_html + "\u003C\u002Fbutton\u003E";
       $$l++;
       var it = $$obj[pug_index3];
 var n = t(it.n)
-var w = it.inv ? 0 : Array.from(String(it.c).replace(/[\u0300-\u036f\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u200d\ufe0e\ufe0f\u20d0-\u20ff]/g, "")).length
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",[it.inv ? "is-inv" : null, g.layout != "list" && w > 5 ? "is-w3" : g.layout != "list" && w > 2 ? "is-w2" : null]], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-q", S.q(it, g), true, true)+pug_attr("title", (n ? n + " · " : "") + it.cp, true, true)) + "\u003E";
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-q", S.q(it, g), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
@@ -225,7 +227,7 @@ else {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 if (g.layout == "list") {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = it.cp) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 else
 if (it.inv) {

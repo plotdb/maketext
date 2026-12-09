@@ -372,6 +372,8 @@ $fw-paper = #f6ead2
 #landing.fw-hero.fw-sub
   h1
     margin-bottom: 20px
+    // 中文標題只在空白處換行, 避免干支「甲子」被拆開
+    word-break: keep-all
   .fw-pager
     display: flex
     align-items: center

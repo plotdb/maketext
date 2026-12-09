@@ -405,3 +405,207 @@ ic-gold = #c9a45a
       gap: 10px
       .ic-fig
         width: 70px
+
+// 幸運餅乾 /fortune/fortune-cookie/
+fc-dough = #e7a94f
+fc-dough-d = #b9772a
+fc-paper = #fdf6e3
+.fc-stage
+  position: relative
+  width: 300px
+  max-width: 100%
+  height: 200px
+  margin: 16px auto 0
+  cursor: pointer
+  outline: none
+  -webkit-tap-highlight-color: transparent
+  &:not(.open):hover, &:not(.open):focus-visible
+    animation: fc-wiggle .6s ease-in-out
+  .fc-half
+    position: absolute
+    top: 24px
+    width: 130px
+    height: 162px
+    overflow: visible
+    transition: transform .55s cubic-bezier(.3, 1.4, .5, 1)
+    filter: drop-shadow(0 6px 6px rgba(90, 50, 10, .25))
+  .fc-l
+    left: calc(50% - 129px)
+    transform-origin: 100% 85%
+  .fc-r
+    left: calc(50% - 1px)
+    transform-origin: 0 85%
+  .fc-body
+    fill: fc-dough
+    stroke: fc-dough-d
+    stroke-width: 2
+  .fc-fold
+    fill: none
+    stroke: fc-dough-d
+    stroke-width: 2.5
+    stroke-linecap: round
+    opacity: .7
+  .fc-crack
+    fill: none
+    stroke: fc-dough-d
+    stroke-width: 1.5
+    opacity: 0
+  // 紙條: 掰開後從中間往兩邊拉出
+  .fc-slip-mini
+    position: absolute
+    left: 50%
+    top: 104px
+    width: 260px
+    height: 22px
+    margin-left: -130px
+    background: fc-paper
+    border: 1px solid #e2cfa8
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .12)
+    transform: scaleX(.05)
+    opacity: 0
+    transition: transform .5s .2s ease-out, opacity .2s .2s
+    span
+      display: block
+      margin: 9px 24px 0
+      height: 3px
+      border-top: 2px dotted #c9a45a
+  &.open
+    cursor: default
+    .fc-l
+      transform: translate(-44px, 8px) rotate(-12deg)
+    .fc-r
+      transform: translate(44px, 8px) rotate(12deg)
+    .fc-crack
+      opacity: 1
+    .fc-slip-mini
+      transform: none
+      opacity: 1
+  &.instant
+    .fc-half, .fc-slip-mini
+      transition: none
+  &.open ~ .fc-btns
+    display: none
+@keyframes fc-wiggle
+  0%, 100%
+    transform: rotate(0)
+  25%
+    transform: rotate(-4deg)
+  75%
+    transform: rotate(4deg)
+.fc-btns
+  margin-top: 12px
+.fc-result
+  max-width: 560px
+  margin: 8px auto 0
+  &.fc-in
+    animation: fc-in .4s ease-out
+  .fc-paper
+    background: fc-paper
+    border: 1px solid #e2cfa8
+    box-shadow: 0 4px 14px rgba(90, 50, 10, .15)
+    padding: 24px 28px 14px
+    text-align: left
+    color: #2a1c12
+  .fc-msg
+    font-family: Georgia, "Noto Serif TC", "Noto Serif JP", "Songti TC", "Hiragino Mincho ProN", serif
+    font-size: 1.35em
+    line-height: 1.55
+    text-align: center
+    font-weight: 600
+    margin-bottom: 16px
+  .fc-by
+    text-align: center
+    color: #7a6250
+    font-size: .9em
+    margin: -10px 0 14px
+  .fc-row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 12px
+    border-top: 1px dashed #e2cfa8
+    padding: 10px 0
+  .fc-lab
+    color: #7a6250
+    font-size: .9em
+    flex-shrink: 0
+  .fc-nums
+    display: flex
+    flex-wrap: wrap
+    justify-content: flex-end
+    gap: 6px
+    span
+      display: inline-block
+      min-width: 32px
+      height: 32px
+      line-height: 30px
+      border-radius: 50%
+      border: 1.5px solid ic-red
+      color: ic-red
+      font-weight: bold
+      text-align: center
+      font-size: .95em
+  .fc-color
+    display: flex
+    align-items: center
+    gap: 8px
+    font-weight: 600
+  .fc-sw
+    display: inline-block
+    width: 22px
+    height: 22px
+    border-radius: 4px
+  .fc-char
+    text-align: right
+    .fc-c
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif
+      font-size: 2em
+      font-weight: bold
+      color: ic-red
+      vertical-align: middle
+      margin-right: 6px
+    .fc-py
+      font-weight: 600
+      margin-right: 6px
+    .fc-mean
+      color: #5b4636
+  .fc-acts
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: 8px
+    margin-top: 16px
+@keyframes fc-in
+  from
+    opacity: 0
+    transform: translateY(-10px)
+  to
+    opacity: 1
+    transform: none
+.fc-info
+  .fc-faq-q
+    font-size: 1.1em
+    font-weight: bold
+    margin-top: 18px
+@media(max-width: 576px)
+  // 手機: 掰開的幅度小一點, 避免右半邊超出畫面
+  .fc-stage.open
+    .fc-l
+      transform: translate(-26px, 8px) rotate(-9deg)
+    .fc-r
+      transform: translate(26px, 8px) rotate(9deg)
+  .fc-result
+    .fc-paper
+      padding: 18px 14px 10px
+    .fc-msg
+      font-size: 1.2em
+    .fc-row
+      align-items: flex-start
+    .fc-nums
+      flex-wrap: nowrap
+      gap: 3px
+      span
+        min-width: 26px
+        height: 26px
+        line-height: 24px
+        font-size: .85em
