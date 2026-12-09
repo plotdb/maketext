@@ -31,7 +31,7 @@ block body
     var visible = pages.filter(function(p) { return lng == "en" || (p.langs || []).indexOf(lng) >= 0; });
   +symHero()
   #info: .inner.mt-sym-info.mt-sym-home
-    +symRecent()
+    +symBar()
     .mt-sym-groups
       +symGroup(popular, 2)
     h2= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})

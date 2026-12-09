@@ -2,8 +2,9 @@
 //- 頁首主選單 ( base.pug 在 block body 之前 ): 左上角 logo 回首頁, 旁邊是主要的工具 / 資源頁. 目前頁面 ( 依 url ) 標為 active ( pageUrl, 見 base.pug ).
 //- 嵌入用的 editor ( /api/editor/0.1/ ) 設 nav = false 不顯示
 //- 窄螢幕 ( < 1200px, 見 nav.styl ) 連結收進漢堡選單: .mt-nav-toggle 切換 .mt-nav.is-open, 同步 aria-expanded; Esc / 點外面關閉
+//- 占卜區 ( /fortune/ ) 不放連結: 各頁列在 /tools/ 區首頁 ( backend/maketext/sections.ls 的 MERGE )
 //- 名稱可為 {en, zh-tw, ...} ( 多語的頁面, 見 base.pug 的 t ); 有多語版本的區 ( lang: true ) 連到目前語言的網址
-- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}, {href: "/fortune/", name: {en: "Fortune", "zh-tw": "占卜", ja: "占い", ko: "운세", th: "ดูดวง"}, lang: true}]
+- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
 nav.mt-nav
   a.mt-nav-logo(href="/",title="maketext.io - cool text generator")
     img(src="/assets/img/favicon.png",width="28",height="28",alt="")

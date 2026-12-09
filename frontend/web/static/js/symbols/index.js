@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, load, save, renderRecent, addRecent, input, items, groups, blocks, none, filter, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, load, save, renderRecent, addRecent, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -122,7 +122,7 @@
       return;
     }
     list = load();
-    recent.hidden = !list.length;
+    recent.classList.toggle('is-empty', !list.length);
     box = recent.querySelector('.mt-sym-recent-list');
     box.innerHTML = '';
     for (i$ = 0, len$ = list.length; i$ < len$; ++i$) {
@@ -218,73 +218,106 @@
       });
     }
   });
-  input = bar && bar.querySelector('input[type=search]');
-  items = Array.from(root.querySelectorAll('.mt-sym-groups .mt-sym'));
-  groups = Array.from(root.querySelectorAll('.mt-sym-groups .mt-sym-group'));
-  blocks = Array.from(root.querySelectorAll('.mt-sym-groups .mt-sym-block'));
-  none = root.querySelector('.mt-sym-none');
-  filter = function(){
-    var words, hide, i$, ref$, len$, n, hit, count, g, vis, b;
-    words = input.value.toLowerCase().trim().split(/\s+/).filter(function(it){
-      return it;
+  spy = bar && bar.querySelector('.mt-sym-spy');
+  if (spy) {
+    links = Array.from(spy.querySelectorAll('a[href^="#"]')).filter(function(a){
+      if (document.getElementById(a.getAttribute('href').slice(1))) {
+        return true;
+      }
+      a.remove();
+      return false;
     });
-    hide = Array.from(input.value).filter(function(it){
-      return INV.test(it);
-    });
-    for (i$ = 0, len$ = (ref$ = items).length; i$ < len$; ++i$) {
-      n = ref$[i$];
-      hit = words.length && words.every(fn$);
-      hit = hit || (hide.length && in$(n.dataset.c, hide));
-      n.hidden = (words.length || hide.length) && !hit;
+    if (links.length < 3) {
+      spy.remove();
+      spy = null;
     }
-    count = 0;
-    for (i$ = 0, len$ = (ref$ = groups).length; i$ < len$; ++i$) {
-      g = ref$[i$];
-      vis = Array.from(g.querySelectorAll('.mt-sym')).some(fn1$);
-      g.hidden = !vis;
-      if (vis) {
-        count++;
+  }
+  if (spy) {
+    targets = links.map(function(it){
+      return document.getElementById(it.getAttribute('href').slice(1));
+    });
+    cur = null;
+    setActive = function(i){
+      var a;
+      if (cur === i) {
+        return;
+      }
+      if (cur != null) {
+        links[cur].classList.remove('on');
+        links[cur].removeAttribute('aria-current');
+      }
+      cur = i;
+      a = links[i];
+      a.classList.add('on');
+      a.setAttribute('aria-current', 'true');
+      if (spy.scrollWidth > spy.clientWidth + 1) {
+        return spy.scrollTo({
+          left: a.offsetLeft - (spy.clientWidth - a.offsetWidth) / 2,
+          behavior: 'smooth'
+        });
+      } else if (spy.scrollHeight > spy.clientHeight + 1) {
+        return spy.scrollTo({
+          top: a.offsetTop - (spy.clientHeight - a.offsetHeight) / 2,
+          behavior: 'smooth'
+        });
+      }
+    };
+    seen = new Set();
+    lock = null;
+    unlock = function(){
+      clearTimeout(lock);
+      return lock = null;
+    };
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function(es){
+        var i$, len$, e, i;
+        for (i$ = 0, len$ = es.length; i$ < len$; ++i$) {
+          e = es[i$];
+          if (e.isIntersecting) {
+            seen.add(e.target);
+          } else {
+            seen['delete'](e.target);
+          }
+        }
+        if (lock) {
+          return;
+        }
+        i = targets.findIndex(function(it){
+          return seen.has(it);
+        });
+        if (i >= 0) {
+          return setActive(i);
+        }
+      }, {
+        rootMargin: '-120px 0px -60% 0px'
+      });
+      targets.map(function(it){
+        return io.observe(it);
+      });
+      if ((box = targets[0].closest('.mt-sym-groups')) || (box = targets[0].parentNode)) {
+        new IntersectionObserver(function(es){
+          return spy.classList.toggle('is-off', !es[es.length - 1].isIntersecting);
+        }).observe(box);
       }
     }
-    for (i$ = 0, len$ = (ref$ = blocks).length; i$ < len$; ++i$) {
-      b = ref$[i$];
-      b.hidden = !Array.from(b.querySelectorAll('.mt-sym-group')).some(fn2$);
-    }
-    if (none) {
-      return none.hidden = !!count;
-    }
-    function fn$(w){
-      return (n.dataset.q || '').indexOf(w) >= 0;
-    }
-    function fn1$(it){
-      return !it.hidden;
-    }
-    function fn2$(it){
-      return !it.hidden;
-    }
-  };
-  if (input) {
-    input.addEventListener('input', filter);
-  }
-  if (bar) {
-    bar.querySelector('.mt-sym-chips').addEventListener('click', function(e){
-      var a, n, top;
+    window.addEventListener('scrollend', unlock);
+    spy.addEventListener('click', function(e){
+      var a, i, top;
       if (!(a = e.target.closest('a'))) {
         return;
       }
-      if (!(n = document.getElementById(a.getAttribute('href').slice(1)))) {
+      if ((i = links.indexOf(a)) < 0) {
         return;
       }
       e.preventDefault();
-      if (n.hidden && input) {
-        input.value = '';
-        filter();
-      }
-      top = n.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 12;
+      top = targets[i].getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 12;
+      clearTimeout(lock);
+      lock = setTimeout(unlock, 1500);
       window.scrollTo({
         top: top,
         behavior: 'smooth'
       });
+      setActive(i);
       if (history.replaceState) {
         return history.replaceState(null, '', a.getAttribute('href'));
       }
@@ -363,8 +396,3 @@
     return fitHandle = setTimeout(fit, 200);
   });
 })();
-function in$(x, xs){
-  var i = -1, l = xs.length >>> 0;
-  while (++i < l) if (x === xs[i]) return true;
-  return false;
-}

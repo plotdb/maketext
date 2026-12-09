@@ -9,9 +9,11 @@ require! <[fs path js-yaml]>
 #   其它欄位是該頁自己的資料 ( 例: 符號的分組 )
 # view: frontend/web/src/pug/<section>/<page>.pug, 沒有時用 <section>/default.pug ( 例: 只有資料的符號頁 )
 # view 的 locals: section, page ( 上述 yaml, 加上 key ), sub, lng ( en / zh-tw / ja ... ), pages ( 同區所有頁面, 依 order )
+#   區首頁的 pages 另外加上 MERGE 指定的其它區的頁面 ( 各頁有 section 欄位, 網址不變 ), 例: 占卜各頁也列在 /tools/
 # 翻譯以 t() 取 ( base.pug ), 網址以 lurl() 加語言前綴
 LNGS = <[zh-tw ja ko th]>
 SECTIONS = <[symbols tools fortune]>
+MERGE = tools: <[fortune]>
 
 (backend) <- (->module.exports = it) _
 {app} = backend.route
@@ -35,6 +37,9 @@ pages-of = (section) ->
     .map -> {key: it.replace(/\.yaml$/, '')} <<< load(path.join dir, it)
     .sort (a, b) -> ((a.order ? 100) - (b.order ? 100)) or (if a.key < b.key => -1 else 1)
 
+# 列在區首頁的頁面 ( 不含區首頁本身與 hidden ), 加上所屬的區
+listed = (section) -> pages-of(section).filter(-> !it.hidden and it.key != \index).map(-> it <<< {section})
+
 view-of = (section, page) ->
   if fs.exists-sync path.join(web, \.view, section, "#page.js") => "#section/#page.pug" else "#section/default.pug"
 
@@ -54,7 +59,7 @@ app.get re, (req, res, next) ->
   res.render view-of(section, page), {
     section, sub, lng: lng or \en
     page: {key: page} <<< p
-    pages: pages-of(section).filter(-> !it.hidden and it.key != \index)
+    pages: (if page == \index => [section] ++ (MERGE[section] or []) else [section]).reduce(((a, s) -> a ++ listed s), [])
   }
 
 # sitemap 用: 所有頁面的網址 ( 含語言版本與子頁 )

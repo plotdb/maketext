@@ -1,8 +1,8 @@
 # 符號區頁面的互動 ( 頁面結構見 src/pug/symbols/_mixins.pug )
 #  - 點 .mt-sym ( data-c: 要複製的內容, data-n: 名稱 ) 就複製, 下方顯示提示, 並記入最近複製
 #  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 就只是不顯示
-#  - 搜尋: 比對 data-q ( 字元, 碼位, 各語言名稱與關鍵字 ), 以空白分開的每個字都要出現; 沒有符號的分類一起隱藏
-#  - 分類跳轉: 捲到該分類 ( 扣掉固定在上方的搜尋列 )
+#  - 最近複製與分類選單在 .mt-sym-bar ( 固定在畫面上方 ). 還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示
+#  - 分類選單 ( .mt-sym-spy ): 以 IntersectionObserver 標示目前捲到的分類 ( 不在 scroll 事件裡量位置 ), 點了捲到該分類 ( 扣掉固定的那列 )
 #  - 多行 ( ASCII 圖 ) / 很長的內容: 提示與最近複製改用等寬字型並縮小到放得下, 不列碼位
 #  - 格子 ( +symGroup 的 .mt-sym-c ) 放不下的寬符號 ( ﷽、長顏文字 ): 跨 2~3 格, 再縮小字, 還放不下就換行
 (->
@@ -65,7 +65,7 @@
   render-recent = ->
     if !recent => return
     list = load!
-    recent.hidden = !list.length
+    recent.classList.toggle \is-empty, !list.length
     box = recent.querySelector \.mt-sym-recent-list
     box.innerHTML = ''
     for it in list
@@ -118,39 +118,55 @@
     add-recent c, name
     if typeof(gtag) == \function => gtag \event, \symbol_copy, {page: location.pathname, symbol: c.slice(0, 100)}
 
-  # 搜尋
-  input = bar and bar.querySelector 'input[type=search]'
-  items = Array.from root.querySelectorAll '.mt-sym-groups .mt-sym'
-  groups = Array.from root.querySelectorAll '.mt-sym-groups .mt-sym-group'
-  blocks = Array.from root.querySelectorAll '.mt-sym-groups .mt-sym-block'
-  none = root.querySelector \.mt-sym-none
-  filter = ->
-    words = input.value.toLowerCase!trim!split(/\s+/).filter(-> it)
-    # 貼上的看不見字元 ( 空白也算 ): 找出是哪些字元
-    hide = Array.from(input.value).filter(-> INV.test it)
-    for n in items
-      hit = words.length and words.every((w) -> (n.dataset.q or '').indexOf(w) >= 0)
-      hit = hit or (hide.length and n.dataset.c in hide)
-      n.hidden = (words.length or hide.length) and !hit
-    count = 0
-    for g in groups
-      vis = Array.from(g.querySelectorAll \.mt-sym).some(-> !it.hidden)
-      g.hidden = !vis
-      if vis => count++
-    for b in blocks => b.hidden = !Array.from(b.querySelectorAll \.mt-sym-group).some(-> !it.hidden)
-    if none => none.hidden = !!count
-  if input => input.addEventListener \input, filter
-
-  # 分類跳轉: 捲到該分類, 扣掉固定的搜尋列
-  if bar => bar.querySelector(\.mt-sym-chips).addEventListener \click, (e) ->
-    if !(a = e.target.closest \a) => return
-    if !(n = document.getElementById a.getAttribute(\href).slice(1)) => return
-    e.preventDefault!
-    # 搜尋中跳到被隱藏的分類: 先清掉搜尋
-    if n.hidden and input => input.value = ''; filter!
-    top = n.getBoundingClientRect!top + window.pageYOffset - bar.offsetHeight - 12
-    window.scrollTo {top, behavior: \smooth}
-    if history.replaceState => history.replaceState null, '', a.getAttribute(\href)
+  # 分類選單 ( scrollspy )
+  spy = bar and bar.querySelector \.mt-sym-spy
+  if spy
+    # 頁面上沒有的錨點拿掉 ( 例: emoji 資料裡沒有的大分類 ); 剩不到三個就不顯示
+    links = Array.from(spy.querySelectorAll 'a[href^="#"]').filter (a) ->
+      if document.getElementById(a.getAttribute(\href).slice 1) => return true
+      a.remove!
+      false
+    if links.length < 3 => spy.remove!; spy = null
+  if spy
+    targets = links.map -> document.getElementById it.getAttribute(\href).slice(1)
+    # 目前的分類: 選單裡的連結加 .on, 並捲到選單看得到的地方 ( 只捲選單本身, 不動頁面 )
+    cur = null
+    set-active = (i) ->
+      if cur == i => return
+      if cur? => links[cur].classList.remove \on; links[cur].removeAttribute \aria-current
+      cur := i
+      a = links[i]
+      a.classList.add \on
+      a.setAttribute \aria-current, \true
+      if spy.scrollWidth > spy.clientWidth + 1 => spy.scrollTo {left: a.offsetLeft - (spy.clientWidth - a.offsetWidth) / 2, behavior: \smooth}
+      else if spy.scrollHeight > spy.clientHeight + 1 => spy.scrollTo {top: a.offsetTop - (spy.clientHeight - a.offsetHeight) / 2, behavior: \smooth}
+    # 畫面上方 ( 扣掉固定的那列 ) 到 40% 高度之間有出現的分類, 取第一個. 分類之間的空隙沒有分類時維持原狀
+    seen = new Set!
+    # 點選單捲動時, 途中經過的分類不標示 ( 捲完或 1.5 秒後恢復 )
+    lock = null
+    unlock = -> clearTimeout lock; lock := null
+    if window.IntersectionObserver
+      io = new IntersectionObserver (es) ->
+        for e in es => if e.isIntersecting => seen.add e.target else seen.delete e.target
+        if lock => return
+        i = targets.findIndex -> seen.has it
+        if i >= 0 => set-active i
+      , {rootMargin: '-120px 0px -60% 0px'}
+      targets.map -> io.observe it
+      # 分類區整個捲出畫面 ( 頁尾說明 ) 時, 桌機左側的選單淡出, 不疊到頁尾
+      if (box = targets.0.closest \.mt-sym-groups) or (box = targets.0.parentNode)
+        new IntersectionObserver((es) -> spy.classList.toggle \is-off, !es[* - 1].isIntersecting).observe box
+    window.addEventListener \scrollend, unlock
+    spy.addEventListener \click, (e) ->
+      if !(a = e.target.closest \a) => return
+      if (i = links.indexOf a) < 0 => return
+      e.preventDefault!
+      top = targets[i].getBoundingClientRect!top + window.pageYOffset - bar.offsetHeight - 12
+      clearTimeout lock
+      lock := set-timeout unlock, 1500
+      window.scrollTo {top, behavior: \smooth}
+      set-active i
+      if history.replaceState => history.replaceState null, '', a.getAttribute(\href)
 
   # 格子放不下的寬符號 ( 只處理 +symGroup 的一般格子; list 卡片與其它 view 自己的版面不動 ):
   # 寬很多的跨 2~3 格, 再把字縮小到放得下 ( 最小 13px ), 還是放不下就換行. 視窗寬度改變 ( 手機轉向 ) 時重算

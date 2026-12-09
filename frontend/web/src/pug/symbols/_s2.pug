@@ -1,6 +1,6 @@
 //- module
 //- 符號區 S2 的共用模板 ( 顏文字 / 可愛符號 / 分隔線 / 自介符號 ... ), 建在 symbols/_mixins.pug 之上. 樣式在 styl/mt/site/symbols-extra.styl
-//- 複製 / 最近複製 / 搜尋都沿用 src/ls/symbols/index.ls ( .mt-sym-groups 內的 .mt-sym[data-c][data-n] )
+//- 複製 / 最近複製 / 分類選單都沿用 src/ls/symbols/index.ls ( .mt-sym-groups 內的 .mt-sym[data-c][data-n] )
 //-
 //- groups 多了幾種 layout ( 其它 layout 照 +symGroup 畫 ):
 //-   km: 寬度不一的格子 ( 顏文字 ). 不輸出碼位, 上千個也不會太大
@@ -10,7 +10,6 @@
 //-   - 多行字串 ( yaml 的 | ): 一行一個 ( 可含空白, 不必跳脫; 前後空白會去掉 )
 //-   - 單行字串: 同 S1, 以空白分隔的多個 ( 一個含空白的項目要用 {c} 或多行字串 )
 //-   - 陣列: 每個元素一個 ( 字串, 或 {c, n, tags}; c 可以是多語物件, 例: 模板的範例文字 )
-//- group 也可以有 tags: 整組共用的搜尋關鍵字 ( 字串 / 陣列 / 多語物件 )
 //-
 //- 用法: include /symbols/_mixins.pug 與 /symbols/_s2.pug 後, 以 +s2Groups() 取代 +symGroups(), 或整頁 +s2Page()
 
@@ -19,11 +18,6 @@ mixin s2Init()
   +symInit()
   -
     if (!locals.__s2) locals.__s2 = (function() {
-      var all = function(o) {
-        if (o == null) return [];
-        if (typeof o != "object") return [String(o)];
-        return Array.isArray(o) ? o.reduce(function(a, x) { return a.concat(all(x)); }, []) : Object.keys(o).reduce(function(a, k) { return a.concat(all(o[k])); }, []);
-      };
       var items = function(g) {
         var src = g.items == null ? [] : Array.isArray(g.items) ? g.items : [g.items], ret = [];
         src.forEach(function(it) {
@@ -41,11 +35,7 @@ mixin s2Init()
         });
         return ret;
       };
-      // 搜尋字串: 字元 ( 模板太長不放 ), 名稱 / 關鍵字 ( 各語言 ), 分類名稱與分類關鍵字
-      var q = function(it, g) {
-        return (g.layout == "tpl" ? [] : [it.c]).concat(all(it.n), all(it.tags), all(g.name), all(g.tags)).filter(function(x) { return x; }).join(" ").toLowerCase();
-      };
-      return {all: all, items: items, q: q};
+      return {items: items};
     })();
 
 //- 一組. layout 不是 km / lines / tpl 時交給 +symGroup
@@ -63,20 +53,19 @@ mixin s2Group(g, level)
       .mt-s2-grid(class="mt-s2-" + g.layout)
         each it in X.items(g)
           - var n = t(it.n) || ""
-          button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=X.q(it, g),title=g.layout == "km" ? null : n || null)
+          button.mt-sym(type="button",data-c=it.c,data-n=n,title=g.layout == "km" ? null : n || null)
             span.mt-s2-c= it.c
             if n && g.layout != "km"
               span.mt-sym-n= n
 
-//- yaml 的 groups ( 包在 .mt-sym-groups 內, 才能搜尋 )
+//- yaml 的 groups ( 包在 .mt-sym-groups 內 )
 mixin s2Groups(list)
   +s2Init()
   .mt-sym-groups
     each g in (list || page.groups || [])
       +s2Group(g, 2)
-    p.mt-sym-none.text-muted(hidden)= locals.__sym.ui("none")
 
-//- 整頁: 頂部, 搜尋列, 傳入的 block ( 放在 groups 之前 ), groups, 頁尾. opt.many: 分類很多時分類跳轉改為橫向捲動的一列
+//- 整頁: 頂部, 最近複製與分類選單, 傳入的 block ( 放在 groups 之前 ), groups, 頁尾. opt.many: 分類很多的頁面 ( 加 .mt-s2-many class )
 mixin s2Page(opt)
   - opt = opt || {}
   +symHero()
