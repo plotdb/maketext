@@ -1,0 +1,19 @@
+// 工具區首頁 /tools/ 的頁面卡片 ( pug/tools/default.pug ): 上方縮圖, 下方粗體標題與說明
+.mt-section-list .mt-tools-card
+  padding: 0
+  overflow: hidden
+  img
+    display: block
+    width: 100%
+    height: auto
+    aspect-ratio: 480 / 300
+    background: #f3f5f7
+    border-bottom: 1px solid #eee
+  // 站內字型 Abel 只有一種粗細, 粗體標題改用系統字型
+  b
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif
+    margin: 12px 16px 4px
+    font-weight: 700
+    font-size: 1.1em
+  span
+    margin: 0 16px 14px

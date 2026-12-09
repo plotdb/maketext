@@ -1,8 +1,8 @@
 //- view
 //- emoji /symbols/emoji/ ( S2 ). 資料: symbols/_emoji-data.pug ( EMOJI, 由 tool/maketext/build-emoji.ls 產生 ), 介面文字: src/sections/symbols/emoji.yaml
-//- 全部 emoji 在伺服器端輸出 ( SEO ), 每個是精簡的 button.mt-sym.mt-emo: data-c / data-n ( 目前語言的名稱 ) / data-q ( 搜尋字串: 目前語言與英文的名稱及關鍵字 ),
-//- 有膚色的加 data-sk ( 五種膚色, 空白分隔 ). 大分類是 .mt-sym-group, 小分類也是 ( 巢狀 ), 搜尋時沒有結果的會一起隱藏.
-//- 搜尋 / 複製 / 最近複製沿用 symbols/index.ls; 膚色與複製框在 src/ls/symbols/emoji.ls
+//- 全部 emoji 在伺服器端輸出 ( SEO ), 每個是精簡的 button.mt-sym.mt-emo: data-c / data-n ( 目前語言的名稱 ),
+//- 有膚色的加 data-sk ( 五種膚色, 空白分隔 ). 大分類是 .mt-sym-group#g-<key> ( 列進分類選單 ), 小分類是沒有 id 的 .mt-sym-group ( 巢狀 ).
+//- 複製 / 最近複製 / 分類選單沿用 symbols/index.ls; 膚色與複製框在 src/ls/symbols/emoji.ls
 extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 block body
@@ -52,9 +52,8 @@ block body
                 h3.mt-emo-sname= t(subs[s.s]) || s.s
                 .mt-emo-grid
                   each e in s.list
-                    - var n = e[col] || e[1], q = [e[0], e[col], e[col + 1]].concat(col == 1 ? [] : [e[1], e[2]]).join(" ").toLowerCase()
-                    button.mt-sym.mt-emo(type="button",data-c=e[0],data-n=n,data-q=q,data-sk=e[7] || null)= e[0]
-      p.mt-sym-none.text-muted(hidden)= locals.__sym.ui("none")
+                    - var n = e[col] || e[1]
+                    button.mt-sym.mt-emo(type="button",data-c=e[0],data-n=n,data-sk=e[7] || null)= e[0]
     //- 複製框與膚色: 固定在畫面下方 ( sticky ), 捲過 emoji 區之後回到原位
     .mt-emo-dock(data-copied=locals.__sym.ui("copied"),data-failed=locals.__sym.ui("failed"))
       .mt-emo-tones(role="radiogroup",aria-label=ui(TXT.tone))

@@ -410,80 +410,188 @@ ic-gold = #c9a45a
 fc-dough = #e7a94f
 fc-dough-d = #b9772a
 fc-paper = #fdf6e3
+// 掰開後兩半的 svg 外框 ( 空白處 ) 轉出畫面時不要造成橫向捲動
+.fc-hero
+  overflow-x: hidden
+  overflow-x: clip
 .fc-stage
   position: relative
   width: 300px
   max-width: 100%
-  height: 200px
-  margin: 16px auto 0
+  aspect-ratio: 300 / 210
+  margin: 28px auto 0
   cursor: pointer
   outline: none
   -webkit-tap-highlight-color: transparent
-  &:not(.open):hover, &:not(.open):focus-visible
-    animation: fc-wiggle .6s ease-in-out
-  .fc-half
+  .fc-defs
     position: absolute
-    top: 24px
-    width: 130px
-    height: 162px
+    width: 0
+    height: 0
+    overflow: hidden
+  .fc-whole, .fc-half
+    position: absolute
+    left: 0
+    top: 0
+    width: 100%
+    height: 100%
     overflow: visible
-    transition: transform .55s cubic-bezier(.3, 1.4, .5, 1)
-    filter: drop-shadow(0 6px 6px rgba(90, 50, 10, .25))
+    will-change: transform
+  .fc-whole
+    transform-origin: 50% 80%
+  .fc-half
+    opacity: 0
   .fc-l
-    left: calc(50% - 129px)
-    transform-origin: 100% 85%
+    transform-origin: 50% 84%
   .fc-r
-    left: calc(50% - 1px)
-    transform-origin: 0 85%
-  .fc-body
-    fill: fc-dough
-    stroke: fc-dough-d
-    stroke-width: 2
-  .fc-fold
-    fill: none
-    stroke: fc-dough-d
-    stroke-width: 2.5
-    stroke-linecap: round
-    opacity: .7
+    transform-origin: 50% 84%
   .fc-crack
     fill: none
-    stroke: fc-dough-d
-    stroke-width: 1.5
-    opacity: 0
-  // 紙條: 掰開後從中間往兩邊拉出
+    stroke: #6b360c
+    stroke-width: 2
+    stroke-linejoin: round
+    stroke-dasharray: 1
+    stroke-dashoffset: 1
+  .fc-edge
+    fill: none
+    stroke: #fbe2ad
+    stroke-width: 5
+    stroke-linejoin: round
+  // 底下的影子, 掰開時拉寬變淡
+  .fc-shadow
+    position: absolute
+    left: 10%
+    width: 80%
+    bottom: -2%
+    height: 14%
+    border-radius: 50%
+    background: radial-gradient(closest-side, rgba(90, 50, 10, .32), rgba(90, 50, 10, 0))
+  // 紙條: 藏在餅乾後面, 掰開時從裂縫往上抽出並展開
   .fc-slip-mini
     position: absolute
     left: 50%
-    top: 104px
-    width: 260px
-    height: 22px
-    margin-left: -130px
-    background: fc-paper
+    top: 42%
+    width: 64%
+    height: 11%
+    margin-left: -32%
+    background: linear-gradient(#fffdf6, fc-paper 60%, #f1e4c4)
     border: 1px solid #e2cfa8
-    box-shadow: 0 2px 4px rgba(0, 0, 0, .12)
-    transform: scaleX(.05)
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .14)
+    transform: scaleX(.08)
     opacity: 0
-    transition: transform .5s .2s ease-out, opacity .2s .2s
     span
       display: block
-      margin: 9px 24px 0
+      margin: 0 12%
+      position: relative
+      top: 42%
       height: 3px
       border-top: 2px dotted #c9a45a
+  // 碎屑: 從裂縫上半部噴出, 拋物線落下淡出
+  .fc-crumbs
+    position: absolute
+    left: 50%
+    top: 34%
+    i
+      position: absolute
+      width: var(--s)
+      height: var(--s)
+      margin: calc(var(--s) / -2)
+      border-radius: 40% 60% 50% 30%
+      background: #d9963f
+      opacity: 0
+      &:nth-child(3n)
+        background: #f3c983
+      &:nth-child(4n)
+        background: #b8742c
+  &:not(.open):not(.cracking):hover .fc-whole, &:not(.open):not(.cracking):focus-visible .fc-whole
+    animation: fc-wiggle .6s ease-in-out
+  &.fresh .fc-whole
+    animation: fc-pop .35s ease-out
+  &.cracking
+    cursor: default
+    .fc-whole
+      animation: fc-shake .42s ease-in-out
+    .fc-crack
+      transition: stroke-dashoffset .26s .14s ease-in
+      stroke-dashoffset: 0
   &.open
     cursor: default
+    .fc-whole
+      opacity: 0
+      animation: none
+    .fc-half
+      opacity: 1
+      transition: transform .75s cubic-bezier(.2, .9, .3, 1.15)
     .fc-l
-      transform: translate(-44px, 8px) rotate(-12deg)
+      transform: translate(-38px, 10px) rotate(-16deg)
     .fc-r
-      transform: translate(44px, 8px) rotate(12deg)
-    .fc-crack
-      opacity: 1
+      transform: translate(38px, 10px) rotate(16deg)
+    .fc-shadow
+      transform: scaleX(1.3)
+      opacity: .75
+      transition: transform .75s ease-out, opacity .75s
     .fc-slip-mini
-      transform: none
+      transform: translateY(-330%) rotate(-3deg)
       opacity: 1
+      transition: transform .7s .12s cubic-bezier(.25, .8, .3, 1.05), opacity .15s .1s
+    .fc-crumbs i
+      animation: fc-crumb .85s cubic-bezier(.3, .6, .6, 1) forwards
+      &:nth-child(2n)
+        animation-delay: .04s
   &.instant
-    .fc-half, .fc-slip-mini
+    .fc-half, .fc-slip-mini, .fc-shadow
       transition: none
+    .fc-crumbs i
+      animation: none
   &.open ~ .fc-btns
+    display: none
+@keyframes fc-wiggle
+  0%, 100%
+    transform: rotate(0)
+  25%
+    transform: rotate(-4deg)
+  75%
+    transform: rotate(4deg)
+@keyframes fc-shake
+  0%, 100%
+    transform: none
+  20%
+    transform: rotate(-3deg) scale(1.02)
+  45%
+    transform: rotate(3deg) scale(1.03)
+  70%
+    transform: rotate(-2deg) scale(1.04, .98)
+  90%
+    transform: scale(1.05, .97)
+@keyframes fc-pop
+  from
+    opacity: 0
+    transform: scale(.85) translateY(10px)
+  to
+    opacity: 1
+    transform: none
+@keyframes fc-crumb
+  0%
+    opacity: 1
+    transform: translate(0, 0) rotate(0)
+  45%
+    opacity: 1
+    transform: translate(var(--x), var(--y)) rotate(calc(var(--r) / 2))
+  100%
+    opacity: 0
+    transform: translate(calc(var(--x) * 1.35), var(--f)) rotate(var(--r))
+@media(prefers-reduced-motion: reduce)
+  // 減少動態效果: 不晃動, 不噴碎屑, 兩半與紙條直接淡入到定位
+  .fc-stage
+    .fc-whole
+      animation: none !important
+    .fc-crumbs
+      display: none
+    &.cracking .fc-crack
+      transition: none
+    &.open
+      .fc-half, .fc-slip-mini, .fc-shadow
+        transition: opacity .2s
+.fc-btns
     display: none
 @keyframes fc-wiggle
   0%, 100%
@@ -588,12 +696,14 @@ fc-paper = #fdf6e3
     font-weight: bold
     margin-top: 18px
 @media(max-width: 576px)
-  // 手機: 掰開的幅度小一點, 避免右半邊超出畫面
-  .fc-stage.open
-    .fc-l
-      transform: translate(-26px, 8px) rotate(-9deg)
-    .fc-r
-      transform: translate(26px, 8px) rotate(9deg)
+  // 手機: 掰開的幅度小一點, 避免超出畫面
+  .fc-stage
+    width: 270px
+    &.open
+      .fc-l
+        transform: translate(-28px, 8px) rotate(-14deg)
+      .fc-r
+        transform: translate(28px, 8px) rotate(14deg)
   .fc-result
     .fc-paper
       padding: 18px 14px 10px

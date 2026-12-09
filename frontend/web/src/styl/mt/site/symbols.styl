@@ -23,69 +23,172 @@
     h2
       font-size: 1.4rem
 
-// 搜尋時以 hidden 隱藏 ( .mt-sym 等設了 display, 要蓋過 )
+// 以 hidden 隱藏的元素 ( .mt-sym 等設了 display, 要蓋過 )
 .mt-sym-info [hidden]
   display: none !important
 
-// 搜尋框與分類跳轉: 捲動時固定在上方
+// 最近複製與分類選單: 捲動時固定在畫面上方. 頂部選單 ( .mt-nav ) 不是 sticky, 捲走後這列貼齊畫面頂端;
+// z-index 低於 nav 漢堡選單的展開面板 ( 1000 ) 與複製提示 ( 2000 ), 高於下方的 emoji 複製框 ( 9 )
 .mt-sym-bar
   position: sticky
   top: 0
   z-index: 10
   margin: -8px -12px 12px
-  padding: 10px 12px 8px
+  padding: 8px 12px
   background: rgba(255,255,255,.94)
   backdrop-filter: blur(6px)
   border-radius: 0 0 12px 12px
   box-shadow: 0 4px 14px rgba(0,0,0,.06)
-  .mt-sym-search
-    position: relative
-    .fa
-      position: absolute
-      left: 14px
-      top: 50%
-      transform: translateY(-50%)
-      color: #999
-      font-size: 16px
-    input
-      height: 42px
-      padding-left: 38px
-      border-radius: 21px
-      font-size: 16px
-  .mt-sym-chips
-    display: flex
-    flex-wrap: wrap
-    gap: 6px
-    margin-top: 8px
-    a
-      display: inline-block
-      padding: 2px 12px
-      border: 1px solid #ccc
-      border-radius: 14px
-      background: #fff
-      color: #333
-      font-size: 14px
-      line-height: 22px
-      white-space: nowrap
-      text-decoration: none
-      &:hover
-        border-color: #343a40
-        background: #343a40
-        color: #fff
-// 手機: 分類改為橫向捲動的一列, 不佔太多高度
-@media(max-width: 576px)
-  .mt-sym-bar
-    margin-left: -12px
-    margin-right: -12px
-    .mt-sym-chips
-      flex-wrap: nowrap
-      overflow-x: auto
-      padding-bottom: 4px
-      -webkit-overflow-scrolling: touch
 
-.mt-sym-hint
+// 最近複製: 一列, 放不下時橫向捲動; 還沒複製過 ( .is-empty ) 時只顯示提示
+.mt-sym-recent
+  display: flex
+  align-items: center
+  gap: 10px
+  min-height: 50px
   font-size: 14px
-  margin: 0 0 8px
+  .mt-sym-recent-t
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    color: #555
+  .mt-sym-recent-list
+    display: flex
+    gap: 6px
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+    overflow-x: auto
+    padding: 3px 2px
+    scrollbar-width: thin
+  .mt-sym-recent-empty
+    display: none
+    flex-grow: 1
+    color: #888
+  .mt-sym-clear
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    font-size: 14px
+    padding: 0
+  &.is-empty
+    .mt-sym-recent-list, .mt-sym-clear
+      display: none
+    .mt-sym-recent-empty
+      display: block
+  // 固定大小的格子由左排起; 長字串加寬並截斷, 多行的圖縮成小圖 ( 縮放比例由 symbols/index.ls 設定 )
+  .mt-sym
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    width: 44px
+    height: 44px
+    min-height: 44px
+    overflow: hidden
+    .mt-sym-c
+      font-size: 22px
+    &.is-long
+      width: auto
+      max-width: 200px
+      padding: 4px 10px
+      .mt-sym-c
+        font-size: 16px
+        text-overflow: ellipsis
+    &.is-ml
+      width: auto
+      max-width: 180px
+      padding: 3px 8px
+      .mt-sym-c
+        font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace
+        font-size: 12px
+        line-height: 1.15
+        text-align: left
+        overflow: visible
+    &.is-fw .mt-sym-c
+      font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "MingLiU", sans-serif
+
+// 分類選單 ( scrollspy, 目前的分類加 .on ): 手機 / 平板是固定列下方橫向捲動的一列
+.mt-sym-spy
+  display: flex
+  gap: 6px
+  margin-top: 6px
+  padding-bottom: 2px
+  overflow-x: auto
+  scrollbar-width: none
+  &::-webkit-scrollbar
+    display: none
+  a
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    padding: 2px 12px
+    border: 1px solid #ccc
+    border-radius: 14px
+    background: #fff
+    color: #333
+    font-size: 14px
+    line-height: 22px
+    white-space: nowrap
+    text-decoration: none
+    &:hover
+      border-color: #343a40
+    &.on
+      border-color: #343a40
+      background: #343a40
+      color: #fff
+// 桌機: 內容左邊留一欄, 選單掛在固定列的左側 ( 跟著固定列停在畫面上方 ), 一行一個分類. 捲到頁尾說明時淡出 ( .is-off )
+@media(min-width: 992px)
+  #info > .inner.mt-sym-info:has(> .mt-sym-bar > .mt-sym-spy)
+    padding-left: 200px
+  .mt-sym-spy
+    display: block
+    position: absolute
+    top: 0
+    right: calc(100% + 16px)
+    width: 172px
+    max-height: calc(100vh - 16px)
+    margin: 0
+    padding: 12px 0
+    overflow-x: hidden
+    overflow-y: auto
+    scrollbar-width: thin
+    transition: opacity .2s, visibility .2s
+    &.is-off
+      opacity: 0
+      visibility: hidden
+    a
+      display: block
+      padding: 5px 12px
+      border: 0
+      border-left: 2px solid #e2e5e8
+      border-radius: 0
+      background: none
+      color: #666
+      line-height: 1.35
+      white-space: normal
+      &:hover
+        color: #111
+        border-left-color: #999
+      &.on
+        border-left-color: #343a40
+        background: none
+        color: #111
+        font-weight: bold
+@media(max-width: 576px)
+  .mt-sym-recent
+    gap: 8px
+    font-size: 13px
+    min-height: 46px
+    // 手機的捲軸不佔高度
+    .mt-sym-recent-list
+      scrollbar-width: none
+      &::-webkit-scrollbar
+        display: none
+    .mt-sym
+      width: 40px
+      height: 40px
+      min-height: 40px
 
 // 分類與符號格子
 .mt-sym-group, .mt-sym-block
@@ -212,61 +315,6 @@
       padding: 6px 4px
     .mt-sym-n
       font-size: 12px
-
-// 最近複製
-.mt-sym-recent
-  margin-bottom: 16px
-  padding: 10px 12px
-  border-radius: 10px
-  background: rgba(255,255,255,.7)
-  border: 1px dashed #ccc
-  .mt-sym-recent-head
-    display: flex
-    align-items: center
-    justify-content: space-between
-    margin-bottom: 6px
-    font-size: 15px
-  .mt-sym-clear
-    font-size: 14px
-    padding: 0
-  // 固定大小的格子由左排起; 長字串加寬並截斷, 多行的圖縮成小圖 ( 縮放比例由 symbols/index.ls 設定 )
-  .mt-sym-grid
-    display: flex
-    flex-wrap: wrap
-  .mt-sym
-    flex-grow: 0
-    flex-shrink: 0
-    flex-basis: auto
-    width: 44px
-    height: 44px
-    min-height: 44px
-    overflow: hidden
-    .mt-sym-c
-      font-size: 22px
-    &.is-long
-      width: auto
-      max-width: 200px
-      padding: 4px 10px
-      .mt-sym-c
-        font-size: 16px
-        text-overflow: ellipsis
-    &.is-ml
-      width: auto
-      max-width: 180px
-      padding: 3px 8px
-      .mt-sym-c
-        font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace
-        font-size: 12px
-        line-height: 1.15
-        text-align: left
-        overflow: visible
-    &.is-fw .mt-sym-c
-      font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "MingLiU", sans-serif
-
-.mt-sym-none
-  font-size: .9em
-  text-align: center
-  padding: 24px 0
 
 // 頁尾說明
 .mt-sym-seo
@@ -410,6 +458,7 @@
   margin-bottom: 20px
 .mt-sym-card
   display: block
+  min-width: 0
   padding: 14px 16px
   background: #fff
   border-radius: 10px
@@ -426,6 +475,11 @@
     box-shadow: 0 8px 18px rgba(0,0,0,.14)
   b, span
     display: block
+  // 卡片標題 ( 符號頁名稱 )
+  b
+    font-weight: 700
+    font-size: 1.05em
+    color: #222
   .mt-sym-card-s
     font-size: 1.5em
     letter-spacing: .1em
@@ -442,7 +496,7 @@
     overflow: hidden
 @media(max-width: 576px)
   .mt-sym-cards
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
     gap: 10px
   .mt-sym-card
     padding: 10px 12px

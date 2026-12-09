@@ -1,8 +1,8 @@
 //- view
 //- 名字裝飾產生器 /symbols/stylish-name/ ( S2, 資料: src/sections/symbols/stylish-name.yaml ). 產生器在 src/ls/symbols/stylish-name.ls:
 //- 輸入名字, 選字型 ( 英數字的 unicode 對照, 由 script 產生按鈕 ), 每個裝飾 ( yaml 的 decos ) 一張卡片, 點了複製.
-//- 卡片是 .mt-sym[data-c] ( 複製 / 最近複製由 symbols/index.ls 處理 ), 放在 .mt-sym-groups 外, 不參與搜尋.
-//- 下方的裝飾符號 ( groups ) 照一般符號格子畫, 不放搜尋列 ( 只有 +symRecent )
+//- 卡片是 .mt-sym[data-c] ( 複製 / 最近複製由 symbols/index.ls 處理 ), 放在 .mt-sym-groups 外.
+//- 下方的裝飾符號 ( groups ) 照一般符號格子畫. 最近複製 ( +symBar ) 放在最上面, 複製名字時也看得到
 extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 include /symbols/_s2.pug
@@ -37,6 +37,7 @@ block body
     ];
   +symHero()
   #info: .inner.mt-sym-info
+    +symBar()
     section.mt-nm-tool(data-sample=t(TXT.sample),data-decos=JSON.stringify(page.decos || []))
       label.mt-nm-label(for="mt-nm-input")= t(TXT.label)
       input#mt-nm-input.form-control(type="text",maxlength="40",placeholder=t(TXT.ph),autocomplete="off")
@@ -53,7 +54,6 @@ block body
         - var s = d.replace("%s", t(TXT.sample))
         button.mt-sym.mt-nm-card(type="button",data-c=s,data-n="")
           span.mt-s2-c= s
-    +symRecent()
     h2.mt-nm-h= t(TXT.symbols)
     p.mt-sym-hint.text-muted= t(TXT.hint)
     +s2Groups()

@@ -1,13 +1,6 @@
 //- module
 // 顏文字 / emoji / 分隔線 / 名字裝飾等 ( S2 ): src/pug/symbols/_s2.pug 與各頁的 view. 共用的格子樣式在 symbols.styl
 
-// 分類很多的頁面 ( 顏文字 ): 分類跳轉固定為一列橫向捲動, 搜尋列不會太高
-.mt-s2-many .mt-sym-bar .mt-sym-chips
-  flex-wrap: nowrap
-  overflow-x: auto
-  padding-bottom: 4px
-  scrollbar-width: thin
-
 // 寬度不一的格子 ( layout: km / lines / tpl )
 .mt-s2-grid
   display: flex
@@ -82,9 +75,6 @@
 
 // emoji ( pug/symbols/emoji.pug ): 精簡的格子. 小分類在畫面外時不排版 ( content-visibility ), 上千個 emoji 捲動也順
 .mt-emo-page
-  // symBar 的一般提示換成 emoji 自己的 ( 多了複製框說明 )
-  > .mt-sym-hint:not(.mt-emo-hint)
-    display: none
   .mt-emo-count
     margin-left: 6px
     color: #aaa
