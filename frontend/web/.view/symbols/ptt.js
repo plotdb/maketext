@@ -1009,7 +1009,7 @@ pug_mixins["script"]([
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
 pug_mixins["symHero"]();
-pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info\"\u003E";
+pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info mt-s3\"\u003E";
 pug_mixins["symBar"]();
 pug_html = pug_html + "\u003Cp class=\"mt-art-note text-muted\"\u003E\u003Ci class=\"fa fa-info-circle\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t({en: "Previews use a monospace font. Drawings can shift in other fonts; see the tips at the bottom of the page.", "zh-tw": "預覽使用等寬字型, 貼到其它字型下可能會變形, 說明見頁尾."})) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cdiv class=\"mt-sym-groups\"\u003E";
 // iterate page.groups

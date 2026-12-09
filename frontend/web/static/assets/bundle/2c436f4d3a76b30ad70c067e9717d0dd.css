@@ -20577,6 +20577,24 @@ body:has(.mt-dv-tool) .mt-sym-toast small {
     font-size: 14px;
   }
 }
+.mt-s3 .mt-sym-grid.mt-sym-list .mt-sym-c {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  text-align: center;
+}
+.mt-s3 #g-all .mt-sym-grid.mt-sym-list {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.mt-s3 #g-all .mt-sym-grid.mt-sym-list .mt-sym-c {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+@media (max-width: 576px) {
+  .mt-s3 #g-all .mt-sym-grid.mt-sym-list {
+    grid-template-columns: 1fr;
+  }
+}
 .tc-hero .tc-privacy {
   display: inline-block;
   margin-top: 4px;

@@ -18,7 +18,8 @@ fonts = cached-json path.join(__dirname, '../../frontend/web/static/js/fonts/met
 prompts = cached-json path.join(__dirname, '../../frontend/web/static/js/prompts/meta.json')
 
 # 符號 / 工具 / 占卜區與多語版本 ( 各頁的資料在 frontend/web/src/sections/ )
-sections = require(\./sections) backend
+sections = require(\./sections)
+sections backend
 
 # 單一效果的獨立頁. 不存在的效果交給後面的 404
 # 有自己網址 ( effect.yaml 的 page, 例: /font-to-svg/ ) 的效果轉到該網址
