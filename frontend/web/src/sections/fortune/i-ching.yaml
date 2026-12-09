@@ -11,7 +11,7 @@
 langs:
 - zh-tw
 - ja
-order: 40
+order: 50
 name:
   en: I Ching
   zh-tw: 易經卜卦
@@ -5792,7 +5792,7 @@ hexagrams:
     - Being prepared and settled is fortunate. If your heart turns to other designs, you will find no peace. Stay true to your original commitment.
     - A crane calls from the shade and its young answer. I have a fine cup of wine and will share it with you. Genuine feeling resonates without effort, even unseen.
     - 'Meeting a rival: now beating the drum, now stopping, now weeping, now singing. When your stability depends on others, your moods swing wildly.'
-    - The moon is just past full; the horse leaves its companion. No blame. Let go of partisan ties and stay loyal to what is higher.
+    - The moon is nearly full, yet does not seek to be full; the horse leaves its companion. No blame. Let go of partisan ties and stay loyal to what is higher.
     - Sincerity that binds people closely together. No blame. Trust at the center holds everything together.
     - The cockerel's cry tries to rise to heaven. Persisting is unfortunate. Words and claims that outrun reality cannot last.
   zh-tw:
@@ -5810,14 +5810,14 @@ hexagrams:
     - 安守本心有所準備，吉祥；若另有他意，就不得安寧。
     - 鶴在山陰鳴叫，牠的小鶴應和著；我有好酒，願與你共飲。
     - 遇到對手，有時擊鼓進攻，有時罷休，有時哭泣，有時歌唱。
-    - 月亮已過圓滿，馬匹失去了同伴，沒有過錯。
+    - 月亮將近圓滿而不求全滿，馬匹失去了同伴，沒有過錯。
     - 以誠信緊密地聯繫眾人，沒有過錯。
     - 雞鳴聲想要高飛上天，固執下去有凶險。
     lines:
     - 安於本心、做好準備，吉祥。若心思搖擺、另有所圖，就無法安定。守住最初的承諾。
     - 鶴在暗處鳴叫，小鶴就應和；我有好酒，願與你分享。真誠的心意不必張揚，自然會引起共鳴，在感情與合作上都很好。
     - 面對對手，時而進攻時而退縮，時而哭時而笑。心不自主、受外界左右，情緒就起伏不定。
-    - 像月亮過了滿月、馬離開同伴，放下私人的結黨關係，專心忠於更高的目標，沒有過錯。
+    - 像月亮將滿而不求滿、馬離開同伴，放下私人的結黨關係，專心忠於更高的目標，沒有過錯。
     - 以誠信把大家緊緊聯繫在一起，沒有過錯。位居中心的人最需要真誠。
     - 雞想飛上天，聲音高而實力不足，名不副實。固執下去有凶險。
   ja:
@@ -5835,7 +5835,7 @@ hexagrams:
     - 備えて心を定めていれば吉です。ほかに心が移ると安らぎを得られません。初めの約束に忠実でありましょう。
     - 鶴が木陰で鳴くと、その子が応えます。良い酒があるので、あなたと分かち合いたい。本物の思いは、目立たなくても自然に響き合います。
     - 相手に出会い、太鼓を打ったりやめたり、泣いたり歌ったりします。自分の軸が他人次第だと、気持ちが大きく揺れ動きます。
-    - 月は満月を過ぎ、馬は連れを失います。咎めはありません。私的な仲間意識を手放し、より高いものに忠実でありましょう。
+    - 月は満ちる一歩手前でとどまり、馬は連れを失います。咎めはありません。私的な仲間意識を手放し、より高いものに忠実でありましょう。
     - 誠実さで人々を固く結びつけます。咎めはありません。中心にいる人の信頼がすべてをまとめます。
     - 鶏の鳴き声が天に昇ろうとします。固執すれば凶です。実力を超えた言葉や主張は長続きしません。
 - n: 62

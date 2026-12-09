@@ -1,7 +1,9 @@
 (function(){
-  var cfg, ui, root, $, fmt, esc, reduceMotion, data, dataP, byLines, load, randBit, vals, busy, coins, rot, fig, renderBuild, animate, tally, add, toss, tossAll, reset, reading, hname, hurl, passage, r, show, renderResult, shareUrl, asText, flash, copy, toImage, m;
+  var cfg, ui, cl, sep, root, $, fmt, esc, reduceMotion, data, dataP, byLines, load, randBit, vals, busy, coins, rot, fig, renderBuild, animate, tally, add, toss, tossAll, reset, reading, hname, hurl, passage, r, show, renderResult, shareUrl, asText, flash, copy, toImage, m;
   cfg = JSON.parse(document.getElementById('ic-cfg').textContent);
   ui = cfg.ui;
+  cl = cfg.lng === 'en' ? ': ' : '：';
+  sep = cfg.lng === 'en' ? ', ' : '、';
   root = document.getElementById('ic-cast');
   if (!root) {
     return;
@@ -400,7 +402,7 @@
     lines = k
       ? chg.map(function(it){
         return ui.posLabel[it];
-      }).join('、')
+      }).join(sep)
       : ui.none;
     pas = function(p){
       return "<div class=\"ic-pas" + (p.main ? ' main' : '') + "\">\n<div class=\"ic-pas-label\">" + esc(p.label) + (p.main && r.passages.length > 1 ? " <em>" + ui.main + "</em>" : '') + "</div>\n<div class=\"ic-orig\">" + esc(p.orig) + "</div>\n" + (p.tr ? "<div class=\"ic-tr\"><span class=\"ic-tag\">" + ui.lt + "</span> " + esc(p.tr) + "</div>" : '') + "\n<p>" + esc(p.ex) + "</p></div>";
@@ -414,7 +416,7 @@
         n: h.n
       }) + " &rarr;</a>";
     }).join(' ');
-    $('#ic-result').innerHTML = "<h2>" + ui.heading + "</h2>\n" + (q ? "<p class=\"ic-res-q\">" + esc(ui.question) + "：" + esc(q) + "</p>" : '') + "\n" + head + "\n<p class=\"ic-res-meta\">" + ui.coins + "：" + vals.join(' ') + " · " + ui.changing + "：" + esc(lines) + "</p>\n<h3>" + ui.read + "</h3>\n<p class=\"ic-res-rule\">" + esc(ui.rule[k]) + " <span class=\"text-muted\">" + esc(ui.ruleSrc) + "</span></p>\n" + body + "\n<div class=\"ic-res-more\">" + more + "</div>\n<div class=\"ic-res-btns\">\n  <span class=\"btn btn-dark\" data-act=\"copy\"><i class=\"fa fa-copy\"></i> " + ui.copy + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"share\"><i class=\"fa fa-share-alt\"></i> " + ui.share + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"image\"><i class=\"fa fa-image\"></i> " + ui.image + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"again\"><i class=\"fa fa-refresh\"></i> " + ui.again + "</span>\n</div>";
+    $('#ic-result').innerHTML = "<h2>" + ui.heading + "</h2>\n" + (q ? "<p class=\"ic-res-q\">" + esc(ui.question) + cl + esc(q) + "</p>" : '') + "\n" + head + "\n<p class=\"ic-res-meta\">" + ui.coins + cl + vals.join(' ') + " · " + ui.changing + cl + esc(lines) + "</p>\n<h3>" + ui.read + "</h3>\n<p class=\"ic-res-rule\">" + esc(ui.rule[k]) + " <span class=\"text-muted\">" + esc(ui.ruleSrc) + "</span></p>\n" + body + "\n<div class=\"ic-res-more\">" + more + "</div>\n<div class=\"ic-res-btns\">\n  <span class=\"btn btn-dark\" data-act=\"copy\"><i class=\"fa fa-copy\"></i> " + ui.copy + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"share\"><i class=\"fa fa-share-alt\"></i> " + ui.share + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"image\"><i class=\"fa fa-image\"></i> " + ui.image + "</span>\n  <span class=\"btn btn-outline-dark\" data-act=\"again\"><i class=\"fa fa-refresh\"></i> " + ui.again + "</span>\n</div>";
     if (!reduceMotion) {
       return $('#ic-result').scrollIntoView({
         behavior: 'smooth',
@@ -431,15 +433,15 @@
     q = $('#ic-q').value.trim();
     ret = [ui.heading + " — maketext.io"];
     if (q) {
-      ret.push(ui.question + "：" + q);
+      ret.push(ui.question + "" + cl + q);
     }
-    ret.push(ui.coins + "：" + vals.join(' '));
-    ret.push(ui.primary + "：" + hname(P));
+    ret.push(ui.coins + "" + cl + vals.join(' '));
+    ret.push(ui.primary + "" + cl + hname(P));
     if (k) {
-      ret.push(ui.changing + "：" + chg.map(function(it){
+      ret.push(ui.changing + "" + cl + chg.map(function(it){
         return ui.posLabel[it];
-      }).join('、'));
-      ret.push(ui.relating + "：" + hname(R));
+      }).join(sep));
+      ret.push(ui.relating + "" + cl + hname(R));
     }
     ret.push('', ui.rule[k]);
     for (i$ = 0, len$ = (ref$ = r.passages).length; i$ < len$; ++i$) {
@@ -527,7 +529,7 @@
     };
     q = $('#ic-q').value.trim();
     if (q) {
-      addBlock(ui.question + "：" + q, "500 30px " + sans, '#555', 30, 18);
+      addBlock(ui.question + "" + cl + q, "500 30px " + sans, '#555', 30, 18);
     }
     addBlock(ui.rule[r.k], "26px " + sans, '#666', 26, 26);
     for (i$ = 0, len$ = (ref$ = r.passages).length; i$ < len$; ++i$) {
