@@ -53,13 +53,14 @@ if(S.poems) { initMain(); } else {
 }
 
 function initMain() {
-  // 網址加 ?2d 可強制使用 2D 退化版 ( 測試用 ). 場景模組較大, 主頁才載入
+  // 場景模組較大, 主頁才載入
   import('../webgl/jiaobei/index.js').then(function(m) { start(m.mountJiaobei); });
 }
 
 function start(mountJiaobei) {
   var stageEl = $('#fw-stage'), go = $('#fw-go'), msg = $('#fw-msg'), resEl = $('#fw-result'), histEl = $('#fw-hist'), acts = $('#fw-actions');
   var steps = document.querySelectorAll('#fw-steps li');
+  // 網址加 ?2d 可強制使用 2D 退化版 ( 測試用 )
   var jb = mountJiaobei(stageEl, {tube: true, noWebGL: /[?&]2d\b/.test(location.search)});
   // step: 0 請示 ( 可搖籤 ), 1 搖籤中, 2 抽到籤 ( 待擲筊 ), 3 擲筊中, 4 已得籤詩; fail: 這支不是, 要重搖
   var st = {step: 0, n: 0, got: 0, need: 1, fail: false, hist: [], moved: false};
@@ -94,6 +95,7 @@ function start(mountJiaobei) {
     resEl.innerHTML = '';
     histEl.innerHTML = '';
     st.hist = [];
+    msg.textContent = '';
     stageEl.classList.add('tossed');
     setStep(1);
     jb.shake().then(function() {

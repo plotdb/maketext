@@ -96,7 +96,9 @@ export function makeStage(box, scene, opt) {
 
   /* 按需繪製: 場景在動 ( 物理未靜止 / 動畫中 ) 或相機在移動時才跑迴圈
    掉格偵測: 連續 0.6 秒平均超過 1/40 秒就降低解析度 */
-  var running = false, visible = true, last = 0, slowT = 0, slowN = 0, idle = 0;
+  // inView ( IntersectionObserver ) 與分頁是否顯示分開記, 兩個事件的先後順序不一定
+  var running = false, inView = true, visible = true, last = 0, slowT = 0, slowN = 0, idle = 0;
+  function updVisible() { visible = inView && !document.hidden; if(visible) { kick(); } }
   function frame(now) {
     if(!visible) { running = false; return; }
     var dt = Math.min((now - last) / 1000, .05), raw = (now - last) / 1000;
@@ -131,11 +133,11 @@ export function makeStage(box, scene, opt) {
   if(ro) { ro.observe(box); } else { window.addEventListener('resize', resize); }
   // 捲出畫面或分頁隱藏: 暫停
   var io = window.IntersectionObserver ? new IntersectionObserver(function(es) {
-    visible = es[0].isIntersecting && !document.hidden;
-    if(visible) { kick(); }
+    inView = es[es.length - 1].isIntersecting;
+    updVisible();
   }) : null;
   if(io) { io.observe(box); }
-  function onVis() { visible = !document.hidden; if(visible) { kick(); } }
+  function onVis() { updVisible(); }
   document.addEventListener('visibilitychange', onVis);
   resize();
   kick();

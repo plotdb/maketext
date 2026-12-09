@@ -586,7 +586,8 @@ if (!locals.__s2) locals.__s2 = (function() {
         var s = String(it);
         // 多行模板 ( tpl ) 的字串元素是一整段; 其它情況一行一個
         if (g.layout == "tpl" && Array.isArray(g.items)) ret.push({c: s.replace(/\s+$/, "")});
-        else s.split(/\n/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
+        // 有換行: 一行一個 ( 可含空白 ); 沒有換行: 同 S1, 以空白分隔
+        else s.split(/\n/.test(s) ? /\n/ : /\s+/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
       } else if (it && it.c != null) {
         // c 也可以是多語物件 ( 模板裡的範例文字 )
         var c = typeof it.c == "object" ? t(it.c) : String(it.c);

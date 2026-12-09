@@ -320,6 +320,11 @@ function create(app, opt) {
   }
   world.onSleep = finish;
 
+  // 保險計時: 分頁隱藏時不算 ( 繪製本來就暫停, 回來後會接著動 ), 顯示中逾時才執行 fn
+  function later(fn, ms) {
+    setTimeout(function() { if(document.hidden) { later(fn, ms); } else { fn(); } }, ms);
+  }
+
   // 兩片平面相對合在手中, 從鏡頭前方拋出
   function toss() {
     if(st.throwing) { return Promise.reject(new Error('busy')); }
@@ -341,6 +346,8 @@ function create(app, opt) {
     st.throwing = true;
     st.timer = 0;
     app.kick();
+    var id = st.id = (st.id || 0) + 1;
+    later(function() { if(st.throwing && st.id == id) { world.sleeping = true; finish(); app.kick(); } }, 12000);
     return new Promise(function(res) { st.resolve = res; });
   }
 
@@ -352,6 +359,11 @@ function create(app, opt) {
     if(audio) { audio.ensure(); audio.rattle(1.5); }
     app.cam.goal = tubeCam();
     app.kick();
+    // 保險: 繪製迴圈若被暫停 ( 分頁切換等 ) 而一直沒結束, 時間到直接完成
+    var id = st.id = (st.id || 0) + 1;
+    later(function() {
+      if(st.drawResolve && st.id == id) { var f = st.drawResolve; st.drawResolve = null; st.shake = 0; st.rise = 1; app.kick(); f(); }
+    }, 5000);
     return new Promise(function(res) { st.drawResolve = res; });
   }
   function putBack() {

@@ -586,7 +586,8 @@ if (!locals.__s2) locals.__s2 = (function() {
         var s = String(it);
         // 多行模板 ( tpl ) 的字串元素是一整段; 其它情況一行一個
         if (g.layout == "tpl" && Array.isArray(g.items)) ret.push({c: s.replace(/\s+$/, "")});
-        else s.split(/\n/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
+        // 有換行: 一行一個 ( 可含空白 ); 沒有換行: 同 S1, 以空白分隔
+        else s.split(/\n/.test(s) ? /\n/ : /\s+/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
       } else if (it && it.c != null) {
         // c 也可以是多語物件 ( 模板裡的範例文字 )
         var c = typeof it.c == "object" ? t(it.c) : String(it.c);
@@ -1116,7 +1117,7 @@ var FONTS = [
   ["bold-script", {en: "Script", "zh-tw": "草寫", ja: "筆記体"}],
   ["bold", {en: "Bold", "zh-tw": "粗體", ja: "太字"}],
   ["bold-italic", {en: "Bold Italic", "zh-tw": "粗斜體", ja: "太字斜体"}],
-  ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ゴシック"}],
+  ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ドイツ文字"}],
   ["double", {en: "Outline", "zh-tw": "空心", ja: "白抜き"}],
   ["sans-bold", {en: "Sans Bold", "zh-tw": "無襯線粗", ja: "サンセリフ太字"}],
   ["small-caps", {en: "Small Caps", "zh-tw": "小型大寫", ja: "スモールキャップ"}],
@@ -1148,9 +1149,7 @@ pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-nm-fo
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fsection\u003E";
-pug_mixins["symRecent"]();
-pug_html = pug_html + "\u003Cp class=\"mt-sym-hint text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.result)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cdiv class=\"mt-nm-list\"\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fsection\u003E\u003Cp class=\"mt-sym-hint text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.result)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cdiv class=\"mt-nm-list\"\u003E";
 // iterate (page.decos || [])
 ;(function(){
   var $$obj = (page.decos || []);
@@ -1171,7 +1170,9 @@ pug_html = pug_html + "\u003Cbutton" + (" class=\"mt-sym mt-nm-card\""+" type=\"
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Ch2 class=\"mt-nm-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.symbols)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cp class=\"mt-sym-hint text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.hint)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+pug_mixins["symRecent"]();
+pug_html = pug_html + "\u003Ch2 class=\"mt-nm-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.symbols)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cp class=\"mt-sym-hint text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.hint)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E";
 pug_mixins["s2Groups"]();
 pug_mixins["symSeo"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
