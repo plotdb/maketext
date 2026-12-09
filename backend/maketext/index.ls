@@ -37,7 +37,8 @@ app.get \/font/:slug, (req, res, next) ->
   if !/\/$/.test(req.path) => return res.redirect 301, "/font/#{font.slug}/"
   list = [v for k, v of fonts!]
   # 同分類的其它字型, 從這個字型之後依序取 8 個 ( 每頁不同, 也讓每個字型都被連到 )
-  same = list.filter -> it.category == font.category
+  # 中文字型只和中文字型比
+  same = list.filter -> if font.zh => it.zh else !it.zh and it.category == font.category
   i = same.index-of font
   similar = [same[(i + j) % same.length] for j from 1 til Math.min(9, same.length)]
   res.render \font/index.pug, {font, similar, effects: font.effects.map((k) -> effects![k]).filter(-> it)}

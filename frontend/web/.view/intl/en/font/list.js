@@ -277,13 +277,19 @@ pug_html = pug_html + "\u003Csvg class=\"mt-x-icon\" viewBox=\"0 0 24 24\" width
 title = "Free Font Generator - " + fonts.length + " Fonts to Make Text PNG & SVG · maketext.io";
 description = "Preview " + fonts.length + " free fonts with your own text and download it as a transparent PNG or SVG: bold display fonts, script and handwriting, serif, sans serif and monospace. No sign-up.";
 url = "https://maketext.io/font/";
+//- 中文字型 ( zh ) 另成一區, 其它依分類. id: 區塊的錨點 ( 左側 scrollspy )
 var groups = [
-  {key: "display", name: "Display Fonts"},
-  {key: "handwriting", name: "Script & Handwriting Fonts"},
-  {key: "sans serif", name: "Sans Serif Fonts"},
-  {key: "serif", name: "Serif Fonts"},
-  {key: "monospace", name: "Monospace Fonts"}
+  {key: "display", id: "display", name: "Display Fonts", short: "Display"},
+  {key: "handwriting", id: "handwriting", name: "Script & Handwriting Fonts", short: "Script & Handwriting"},
+  {key: "sans serif", id: "sans-serif", name: "Sans Serif Fonts", short: "Sans Serif"},
+  {key: "serif", id: "serif", name: "Serif Fonts", short: "Serif"},
+  {key: "monospace", id: "monospace", name: "Monospace Fonts", short: "Monospace"},
+  {key: "zh", id: "chinese", name: "Chinese Fonts 中文字型", short: "Chinese 中文"}
 ];
+groups.forEach(function(g) {
+  g.list = fonts.filter(function(f) { return g.key == "zh" ? f.zh : !f.zh && f.category == g.key; });
+});
+groups = groups.filter(function(g) { return g.list.length; });
 var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";
 if (!debug) {
@@ -432,78 +438,99 @@ pug_mixins["script"]([
   ], {pack: true});
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-cbad-mini\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Efree fonts for text images\u003C\u002Fdiv\u003E\u003Ch1\u003EFree Font Generator\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = fonts.length) ? "" : pug_interp)) + " free fonts to preview with your own text and download as a transparent PNG or SVG. All of them can be used in commercial projects.\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-font-info\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-cbad-mini\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003Efree fonts for text images\u003C\u002Fdiv\u003E\u003Ch1\u003EFree Font Generator\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = fonts.length) ? "" : pug_interp)) + " free fonts to preview with your own text and download as a transparent PNG or SVG. All of them can be used in commercial projects.\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-font-info mt-font-list\"\u003E\u003Cnav class=\"mt-font-spy\"\u003E";
 // iterate groups
 ;(function(){
   var $$obj = groups;
   if ('number' == typeof $$obj.length) {
       for (var pug_index6 = 0, $$l = $$obj.length; pug_index6 < $$l; pug_index6++) {
         var g = $$obj[pug_index6];
-var list = fonts.filter(function(f) { return f.category == g.key; })
-if (list.length) {
-pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = g.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E( " + (pug_escape(null == (pug_interp = list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-font-grid\"\u003E";
-// iterate list
-;(function(){
-  var $$obj = list;
-  if ('number' == typeof $$obj.length) {
-      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
-        var f = $$obj[pug_index7];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index7 in $$obj) {
-      $$l++;
-      var f = $$obj[pug_index7];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fdiv\u003E";
-pug_mixins["nbr"](2);
-}
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + g.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = g.short) ? "" : pug_interp)) + " \u003Csmall\u003E( " + (pug_escape(null == (pug_interp = g.list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index6 in $$obj) {
       $$l++;
       var g = $$obj[pug_index6];
-var list = fonts.filter(function(f) { return f.category == g.key; })
-if (list.length) {
-pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = g.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E( " + (pug_escape(null == (pug_interp = list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-font-grid\"\u003E";
-// iterate list
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + g.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = g.short) ? "" : pug_interp)) + " \u003Csmall\u003E( " + (pug_escape(null == (pug_interp = g.list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fnav\u003E\u003Cdiv class=\"mt-font-main\"\u003E";
+// iterate groups
 ;(function(){
-  var $$obj = list;
+  var $$obj = groups;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
+        var g = $$obj[pug_index7];
+pug_html = pug_html + "\u003Ch2" + (pug_attr("id", g.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = g.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E( " + (pug_escape(null == (pug_interp = g.list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
+if (g.key == "zh") {
+pug_html = pug_html + "\u003Cp class=\"mt-font-note\"\u003ETraditional and simplified Chinese fonts, free to use in personal and commercial projects. Type Chinese text on each font's page and download it as PNG or SVG.\u003C\u002Fp\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"mt-font-grid\"\u003E";
+// iterate g.list
+;(function(){
+  var $$obj = g.list;
   if ('number' == typeof $$obj.length) {
       for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
         var f = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + (f.local ? " " + f.local : "") + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.local || f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index8 in $$obj) {
       $$l++;
       var f = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + (f.local ? " " + f.local : "") + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.local || f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
 
 pug_html = pug_html + "\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index7 in $$obj) {
+      $$l++;
+      var g = $$obj[pug_index7];
+pug_html = pug_html + "\u003Ch2" + (pug_attr("id", g.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = g.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E( " + (pug_escape(null == (pug_interp = g.list.length) ? "" : pug_interp)) + " )\u003C\u002Fsmall\u003E\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
+if (g.key == "zh") {
+pug_html = pug_html + "\u003Cp class=\"mt-font-note\"\u003ETraditional and simplified Chinese fonts, free to use in personal and commercial projects. Type Chinese text on each font's page and download it as PNG or SVG.\u003C\u002Fp\u003E";
 }
+pug_html = pug_html + "\u003Cdiv class=\"mt-font-grid\"\u003E";
+// iterate g.list
+;(function(){
+  var $$obj = g.list;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index9 = 0, $$l = $$obj.length; pug_index9 < $$l; pug_index9++) {
+        var f = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + (f.local ? " " + f.local : "") + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.local || f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index9 in $$obj) {
+      $$l++;
+      var f = $$obj[pug_index9];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + (f.local ? " " + f.local : "") + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.local || f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
 
-pug_html = pug_html + "\u003Cp\u003ECan't find the font you want? Open the \u003Ca href=\"\u002Ffont-to-svg\u002F\"\u003Efont to SVG converter\u003C\u002Fa\u003E and pick from all 1,400+ fonts in the font chooser.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+pug_mixins["nbr"](2);
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003Cp\u003ECan't find the font you want? Open the \u003Ca href=\"\u002Ffont-to-svg\u002F\"\u003Efont to SVG converter\u003C\u002Fa\u003E and pick from all 1,400+ fonts in the font chooser.\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](5);
 pug_html = pug_html + "\u003Cdiv id=\"footer\"\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm mb-4\"\u003E\u003Ch1\u003EMaketext.io\u003Cspan style=\"vertical-align:top;font-size:14px\"\u003E&copy; 2018 ~ \u003Cspan class=\"mt-year\"\u003E2026\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003ESuper fast, vector-based cool text generator powered by modern web technologies.\u003C\u002Fp\u003E\u003Cp class=\"small\"\u003E\u003Ca class=\"mt-footer-link\" href=\"\u002Ftos\"\u003ETerm of Use\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Fprivacy\"\u003EPrivacy Policy\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ftemplates\u002F\"\u003ETemplates\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ffont\u002F\"\u003EFonts\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Farticles\u002Fawesome-text-makers\u002F\"\u003EAwesome Text Makers\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"mailto:contact@maketext.io\"\u003EContact\u003C\u002Fa\u003E\u003C\u002Fp\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light mr-2 mb-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\" target=\"_blank\"\u003Eshare with facebook \u003Ci class=\"fa fa-facebook\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light text-nowrap\" href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io&amp;text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG\" target=\"_blank\"\u003Eshare with ";
 pug_mixins["x-icon"]();
 pug_html = pug_html + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ch1\u003E\u003Csmall\u003EPartner Sites\u003C\u002Fsmall\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Floading.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E loading.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Floader\u002Fcloudy.gif\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Eanimated icons and spinner service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2 d-none\"\u003E\u003Ca href=\"https:\u002F\u002Fmakeweb.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makeweb.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakeweb.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ereal-time collaborative web design service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakechart.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makechart.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Frose.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Emake chart online for free\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakecolor.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makecolor.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakecolor.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ecolor palette generator with 3000+ free palettes\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmemelab.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E memelab.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmemelab.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ememe generator with 200+ popular templates\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E\u003Cscript\u003E(function () {\n  var links = Array.from(document.querySelectorAll(\".mt-font-spy a\"));\n  var heads = links.map(function (a) { return document.getElementById(a.getAttribute(\"href\").substring(1)); });\n  \u002F\u002F 目前的區塊: 標題已捲過畫面上方 1\u002F3 的最後一個\n  var spy = function () {\n    var y = window.innerHeight \u002F 3, cur = 0;\n    heads.forEach(function (h, i) { if (h.getBoundingClientRect().top \u003C y) { cur = i; } });\n    links.forEach(function (a, i) { a.classList.toggle(\"active\", i == cur); });\n  };\n  window.addEventListener(\"scroll\", spy, {passive: true});\n  spy();\n})();\u003C\u002Fscript\u003E";
 pug_mixins["script"]([
       "/assets/vendor/jquery/1.10.2/jquery.min.js",
       "/assets/vendor/popper/1.12.5/index.js",

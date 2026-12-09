@@ -7,13 +7,19 @@ block vars
     title = "Free Font Generator - " + fonts.length + " Fonts to Make Text PNG & SVG · maketext.io";
     description = "Preview " + fonts.length + " free fonts with your own text and download it as a transparent PNG or SVG: bold display fonts, script and handwriting, serif, sans serif and monospace. No sign-up.";
     url = "https://maketext.io/font/";
+    //- 中文字型 ( zh ) 另成一區, 其它依分類. id: 區塊的錨點 ( 左側 scrollspy )
     var groups = [
-      {key: "display", name: "Display Fonts"},
-      {key: "handwriting", name: "Script & Handwriting Fonts"},
-      {key: "sans serif", name: "Sans Serif Fonts"},
-      {key: "serif", name: "Serif Fonts"},
-      {key: "monospace", name: "Monospace Fonts"}
+      {key: "display", id: "display", name: "Display Fonts", short: "Display"},
+      {key: "handwriting", id: "handwriting", name: "Script & Handwriting Fonts", short: "Script & Handwriting"},
+      {key: "sans serif", id: "sans-serif", name: "Sans Serif Fonts", short: "Sans Serif"},
+      {key: "serif", id: "serif", name: "Serif Fonts", short: "Serif"},
+      {key: "monospace", id: "monospace", name: "Monospace Fonts", short: "Monospace"},
+      {key: "zh", id: "chinese", name: "Chinese Fonts 中文字型", short: "Chinese 中文"}
     ];
+    groups.forEach(function(g) {
+      g.list = fonts.filter(function(f) { return g.key == "zh" ? f.zh : !f.zh && f.category == g.key; });
+    });
+    groups = groups.filter(function(g) { return g.list.length; });
 block body
   //- 精簡頂部 ( 同 AI 提詞庫, prompts.styl ), 字型列表在第一屏就看得到
   #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
@@ -22,17 +28,35 @@ block body
       .subtitle free fonts for text images
       h1 Free Font Generator
       .mt-effect-desc #{fonts.length} free fonts to preview with your own text and download as a transparent PNG or SVG. All of them can be used in commercial projects.
-  #info: .inner.mt-font-info
-    each g in groups
-      - var list = fonts.filter(function(f) { return f.category == g.key; })
-      if list.length
-        h2 #{g.name} #[small.text-muted ( #{list.length} )]
+  #info: .inner.mt-font-info.mt-font-list
+    //- 左側: 各區的連結, 捲動時標示目前的區塊 ( 見最後的 script )
+    nav.mt-font-spy
+      each g in groups
+        a(href="#" + g.id) #{g.short} #[small ( #{g.list.length} )]
+    .mt-font-main
+      each g in groups
+        h2(id=g.id) #{g.name} #[small.text-muted ( #{g.list.length} )]
         .sep
+        if g.key == "zh"
+          p.mt-font-note Traditional and simplified Chinese fonts, free to use in personal and commercial projects. Type Chinese text on each font's page and download it as PNG or SVG.
         .mt-font-grid
-          each f in list
-            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",class=f.sprite ? "s" + f.sprite : null,style="--y:-" + (f.row * 60) + "px")
-              span.sr-only= f.name
+          each f in g.list
+            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + (f.local ? " " + f.local : "") + " font",class=f.sprite ? "s" + f.sprite : null,style="--y:-" + (f.row * 60) + "px")
+              span.sr-only= f.local || f.name
         +nbr(2)
-    p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 1,400+ fonts in the font chooser.
+      p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 1,400+ fonts in the font chooser.
   +nbr(5)
   include /modules/mt/footer.pug
+  script.
+    (function () {
+      var links = Array.from(document.querySelectorAll(".mt-font-spy a"));
+      var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").substring(1)); });
+      // 目前的區塊: 標題已捲過畫面上方 1/3 的最後一個
+      var spy = function () {
+        var y = window.innerHeight / 3, cur = 0;
+        heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < y) { cur = i; } });
+        links.forEach(function (a, i) { a.classList.toggle("active", i == cur); });
+      };
+      window.addEventListener("scroll", spy, {passive: true});
+      spy();
+    })();

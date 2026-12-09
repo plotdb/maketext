@@ -20,7 +20,7 @@ svg(style="height:0;display:inline;display:none")
         feMergeNode(in="offset")
 
 if effect
-  #landing.text-center.mt-effect-hero
+  #landing.text-center.mt-effect-hero.mt-cbad-mini.mt-cbad-left
     include /modules/mt/carbon.pug
     .inner
       //- 有自己網址的效果 ( effect.yaml 的 page ) 不編號, 不放收藏
@@ -43,7 +43,7 @@ if effect
         br
         a(href="/") or, browse all cool text effects
 else
-  #landing.text-center.mt-cbad-mini
+  #landing.text-center.mt-cbad-mini.mt-cbad-left
     if !isApi
       include /modules/mt/carbon.pug
     .share

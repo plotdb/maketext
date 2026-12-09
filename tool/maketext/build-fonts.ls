@@ -3,7 +3,7 @@
 #
 #   lsc tool/maketext/build-fonts.ls [google fonts 目錄]
 #
-# 讀 frontend/web/src/fonts.yaml 的字型清單, 合併:
+# 讀 frontend/web/src/fonts.yaml 的字型清單 ( fonts, 以及中文字型 chinese: 頁面上另成一區, 字型的 zh 為 true ), 合併:
 #  - xlfont 的 meta ( https://xlfont.maketext.io/meta/meta.json ): 分類, 樣式 ( style / weight ), 語系 ( subset )
 #  - Google Fonts 的 METADATA.pb ( github.com/google/fonts 的 checkout, 預設為 xlfont repo 裡的
 #    ../xlfont/collection/files/google ): 設計師, 授權, 加入的日期. 沒有這個目錄時這些欄位留空
@@ -42,7 +42,11 @@ google-meta = ->
   ret
 
 main = ->>
-  names = js-yaml.load(fs.read-file-sync path.join(web, 'src/fonts.yaml')).fonts
+  cfg = js-yaml.load(fs.read-file-sync path.join(web, 'src/fonts.yaml'))
+  # 中文字型: 名稱或 {name, local}, local 是中文名稱 ( 沒寫時用 xlfont 的 display name )
+  zh = {}
+  for c in (cfg.chinese or []) => zh[c.name or c] = {local: c.local}
+  names = cfg.fonts ++ Object.keys(zh)
   xfl = await (await fetch XFL-META).json!
   idx = xfl.index
   families = {}
@@ -53,7 +57,8 @@ main = ->>
   for name in names =>
     if !(f = families[name]) => throw new Error "#name: not found on xlfont"
     if out[s = slug name] => throw new Error "#name: slug #s is already used by #{out[s].name}"
-    styles = f.fonts.map(-> {style: idx.style[it.s], weight: idx.weight[it.w]})
+    # xl: 分割的字型 ( xlfont 格式, 依文字載入需要的部份 ), 中文字型多半是
+    styles = f.fonts.map(-> {style: idx.style[it.s], weight: idx.weight[it.w]} <<< (if it.x => {xl: true} else {}))
       .sort (a, b) -> (+a.weight - +b.weight) or (if a.style == \italic => 1 else -1)
     g = google[name] or {}
     n = Object.keys(out).length
@@ -67,7 +72,7 @@ main = ->>
       license: g.license or ''
       added: g.added or ''
       effects: [k for k, v of effects when !v.page and v.font.split('/').0 == name]
-    }
+    } <<< (if zh[name] => {zh: true, local: zh[name].local or f.d or ''} else {})
   fs.mkdir-sync des, {recursive: true}
   fs.write-file-sync path.join(des, 'meta.json'), JSON.stringify(out)
   list = names.map(-> out[slug it])
@@ -75,33 +80,31 @@ main = ->>
     await build-sprite list.slice(j * ROWS, (j + 1) * ROWS), (if j => "names-#j.webp" else 'names.webp')
   console.log "[build-fonts] #{names.length} fonts -> #{path.relative process.cwd!, des}"
 
-# 字型名稱用該字型的 400 ( 沒有時用第一個 ) 樣式. xfl 格式 ( 分割的字型 ) 的是目錄, 完整的檔案在 all.ttf
-font-url = (f, x) ->
+# 字型名稱用該字型的 400 ( 沒有時用第一個 ) 樣式, 中文字型寫中文名稱. xfl 格式 ( 分割的字型 ) 的是目錄, 完整的檔案在 all.ttf
+font-url = (f) ->
   s = f.styles.find(-> it.weight == \400 and it.style == \normal) or f.styles.0
-  "#XFL-LINKS/#{encodeURIComponent f.name}/#{s.style}/#{s.weight}#{if x => '/all.ttf' else '.ttf'}"
+  "#XFL-LINKS/#{encodeURIComponent f.name}/#{s.style}/#{s.weight}#{if s.xl => '/all.ttf' else '.ttf'}"
 
-# 在頁面內以 canvas 寫出每個字型的名稱. 字型檔以 base64 傳入 ( FontFace 由 ArrayBuffer 載入, 不受跨網域限制 )
+# 在頁面內以 canvas 寫出每個字型的名稱. 字型檔以 base64 傳入 ( FontFace 由 ArrayBuffer 載入, 不受跨網域限制 ),
+# 中文字型的檔案很大 ( 數十 MB ), 一次傳一個字型
 build-sprite = (fonts, file) ->>
   [w, h] = [CELL-W * SCALE, CELL-H * SCALE]
-  xfl = await (await fetch XFL-META).json!
-  xfont = {}
-  for f in xfl.family when f.x => xfont[f.n] = true
-  files = for f in fonts =>
-    r = await fetch(url = font-url f, xfont[f.name])
-    if !r.ok => throw new Error "#{f.name}: #url #{r.status}"
-    Buffer.from(await r.arrayBuffer!).toString \base64
   browser = await puppeteer.launch!
   try
     page = await browser.new-page!
-    data = await page.evaluate ((names, files, w, h, fsize) ->>
-      canvas = document.createElement 'canvas'
+    await page.evaluate ((n, w, h) ->
+      window.canvas = document.createElement 'canvas'
       canvas.width = w
-      canvas.height = h * names.length
-      ctx = canvas.getContext '2d'
-      ctx.fillStyle = '#000'
-      ctx.textBaseline = 'alphabetic'
-      for name, j in names =>
-        buf = Uint8Array.from(atob(files[j]), -> it.charCodeAt 0).buffer
+      canvas.height = h * n
+    ), fonts.length, w, h
+    for f, j in fonts =>
+      r = await fetch(url = font-url f)
+      if !r.ok => throw new Error "#{f.name}: #url #{r.status}"
+      await page.evaluate ((j, name, file, w, h, fsize) ->>
+        ctx = canvas.getContext '2d'
+        ctx.fillStyle = '#000'
+        ctx.textBaseline = 'alphabetic'
+        buf = Uint8Array.from(atob(file), -> it.charCodeAt 0).buffer
         family = "f#j"
         document.fonts.add(await new FontFace(family, buf).load!)
         ctx.font = "#{fsize}px #family"
@@ -116,8 +119,8 @@ build-sprite = (fonts, file) ->>
           -(m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
           (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2
         ctx.restore!
-      canvas.toDataURL('image/webp', 0.9)
-    ), fonts.map(-> it.name), files, w, h, FSIZE * SCALE
+      ), j, (f.local or f.name), Buffer.from(await r.arrayBuffer!).toString(\base64), w, h, FSIZE * SCALE
+    data = await page.evaluate -> canvas.toDataURL('image/webp', 0.9)
     fs.mkdir-sync (d = path.join web, 'static/assets/img/fonts'), {recursive: true}
     fs.write-file-sync path.join(d, file), Buffer.from(data.split(',').1, \base64)
   finally

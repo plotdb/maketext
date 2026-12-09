@@ -237,4 +237,19 @@ fonts:
   - "Kablammo"
   - "Honk"
   - "Nabla"
-  - "Workbench"
+  - "Workbench"# 中文字型 ( /font/ 上另成一區 ). name 是 xlfont 的 family 名稱, local 是中文名稱 ( 沒寫時用 xlfont 的 display name )
+chinese:
+  - "jf-openhuninn-1-1"
+  - "Taipei Sans TC"
+  - "Noto Sans CJK TC"
+  - "Noto Serif CJK TC"
+  - "JasonHandwriting1"
+  - "NaikaiFont"
+  - "HanaMinA"
+  - {name: "Ma Shan Zheng", local: "马善政毛笔楷书"}
+  - {name: "Zhi Mang Xing", local: "志莽行书"}
+  - {name: "Long Cang", local: "龙藏体"}
+  - {name: "Liu Jian Mao Cao", local: "刘建毛草"}
+  - {name: "ZCOOL KuaiLe", local: "站酷快乐体"}
+  - {name: "ZCOOL XiaoWei", local: "站酷小薇体"}
+  - {name: "ZCOOL QingKe HuangYou", local: "站酷庆科黄油体"}

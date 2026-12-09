@@ -69,6 +69,7 @@
     margin: 0 auto 20px
     text-align: left
   .mt-font-box
+    position: relative
     flex: 1 1 auto
     min-width: 0
     min-height: 280px
@@ -88,6 +89,21 @@
     text-align: center
     max-width: 100%
     word-break: break-word
+  // 字型載入中: 轉圈
+  .mt-font-loader
+    display: none
+    position: absolute
+    left: 50%
+    top: 50%
+    width: 40px
+    height: 40px
+    margin: -20px 0 0 -20px
+    border: 3px solid #e3e6e8
+    border-top-color: #2f9bff
+    border-radius: 50%
+    animation: mt-font-spin .8s linear infinite
+  &.mt-font-wait .mt-font-loader
+    display: block
   .mt-font-actions
     flex: 0 0 150px
     display: flex
@@ -115,6 +131,16 @@
   .widget
     max-width: 640px
     margin: 0 auto
+@keyframes mt-font-spin
+  to
+    transform: rotate(360deg)
+// 字型載入前隱藏用到該字型的文字 ( 保留位置 )
+// ( 字元表的格子留著, 只隱藏字 )
+.mt-font-wait
+  .mt-font-sample, .mt-font-size-sample div
+    visibility: hidden
+  .mt-font-info .mt-font-glyphs span
+    color: transparent
 .mt-font-info
   .mt-font-facts
     max-width: 640px
@@ -158,7 +184,7 @@
       border-radius: 4px
       box-shadow: 0 1px 4px rgba(0,0,0,.15)
   // 字型名稱的預覽圖 ( names.webp, names-1.webp ...: 透明底的黑字, 每格 240 x 60 ( 2 倍解析度 ), 每張 120 格 ).
-  // 第幾張由 pug 以 class ( s1, s2 ... ) 給, 位置以 --y 給 ( -row * 60px )
+  // 第幾張由 pug 以 class ( s1, s2 ... ) 給, 位置以 --y 給 ( -row * 60px ). 多一張時要加對應的 class
   // 以 mask 顯示: 字的顏色就是背景色, 不用框與白底. 滑過時往上浮、放大並換色
   .mt-font-grid
     display: grid
@@ -171,9 +197,13 @@
     -webkit-mask: url(/assets/img/fonts/names.webp) no-repeat center var(--y) / 240px auto
     mask: url(/assets/img/fonts/names.webp) no-repeat center var(--y) / 240px auto
     transition: transform .2s, background-color .2s
+    margin: .5em
     &.s1
       -webkit-mask-image: url(/assets/img/fonts/names-1.webp)
       mask-image: url(/assets/img/fonts/names-1.webp)
+    &.s2
+      -webkit-mask-image: url(/assets/img/fonts/names-2.webp)
+      mask-image: url(/assets/img/fonts/names-2.webp)
     &:hover
       background: #2f9bff
       transform: translateY(-4px) scale(1.08)
@@ -199,3 +229,59 @@
     // 預覽圖不縮放 ( 縮放後 pug 給的位移就對不上 ), 窄螢幕一行兩格放不下時改一格
     .mt-font-grid
       grid-template-columns: repeat(auto-fill, minmax(188px, 1fr))
+
+// 字型列表 /font/: 左側是各區的連結 ( scrollspy ), 右側是字型
+#info > .inner.mt-font-list
+  width: auto
+  max-width: 1320px
+  padding: 0 32px
+  display: flex
+  align-items: flex-start
+  gap: 32px
+  .mt-font-spy
+    position: sticky
+    top: 80px
+    flex-shrink: 0
+    width: 200px
+    font-size: .7em
+    a
+      display: block
+      padding: 6px 12px
+      border-left: 3px solid #e3e6e8
+      white-space: nowrap
+      color: #777
+      text-decoration: none
+      transition: color .2s, border-color .2s
+      &:hover
+        color: #333
+      &.active
+        border-color: #2f9bff
+        color: #222
+        font-weight: bold
+    small
+      color: #aaa
+  .mt-font-main
+    flex: 1 1 auto
+    min-width: 0
+  h2
+    scroll-margin-top: 80px
+  .mt-font-note
+    font-size: .8em
+    color: #777
+@media(max-width: 768px)
+  #info > .inner.mt-font-list
+    display: block
+    padding: 0 16px
+    .mt-font-spy
+      display: none
+// 字型頁最下方: 到字型列表的按鈕
+.mt-font-info .mt-font-more
+  margin-top: 24px
+  text-align: center
+  .btn
+    padding: 8px 24px
+    border-radius: 20px
+    font-size: .8em
+    .fa
+      margin-right: 6px
+

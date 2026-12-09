@@ -12,14 +12,12 @@ include /modules/mt/template-list.pug
     return "/effect/" + t.effect + "/?edit=1&t=" + encodeURIComponent(t.text) + "&sz=" + t.size + "&pad=20" +
       (t.font ? "&font=" + encodeURIComponent(t.font) : "");
   };
-#landing.text-center.mt-effect-hero
+#landing.text-center.mt-effect-hero.mt-cbad-mini.mt-cbad-left
+  include /modules/mt/carbon.pug
   .inner
     .subtitle= tplKey ? tplSize(tplKey).w + " × " + tplSize(tplKey).h + " templates" : "text templates"
     h1= tplPage ? tplPage.h1 : "Text Templates"
     .mt-effect-desc= tplPage ? tplPage.intro : "Ready-made text for YouTube thumbnails, Instagram posts, stories, headers, banners and stickers. Pick one, type your own words and download it in the right size."
-.mt-cbad-inline-wrap
-  .cbad.mt-cbad-inline
-    script#_carbonads_js(async,type="text/javascript",src="//cdn.carbonads.com/carbon.js?serve=CK7I453J&placement=maketextio")
 #templates: .inner
   //- 尺寸的篩選: 連到各入口頁
   .mt-tpl-nav.text-center

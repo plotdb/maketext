@@ -16869,6 +16869,10 @@ h6.tag {
   font-size: 9px;
   opacity: 0.6;
 }
+.mt-cbad-mini.mt-cbad-left .cbad {
+  left: 0;
+  right: auto;
+}
 @media (max-width: 1200px) {
   .mt-cbad-mini .cbad {
     position: relative;
@@ -17109,9 +17113,9 @@ h6.tag {
 #landing .mt-landing-more {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  max-width: 720px;
-  margin: 40px auto 0;
+  gap: 14px;
+  max-width: 600px;
+  margin: 28px auto 0;
 }
 #landing .mt-landing-card {
   width: 50%;
@@ -17129,6 +17133,7 @@ h6.tag {
   -webkit-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
   -o-transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  font-size: 0.9em;
 }
 #landing .mt-landing-card:hover {
   -ms-transform: translateY(-3px);
@@ -17140,7 +17145,7 @@ h6.tag {
 }
 #landing .mt-landing-card b {
   display: block;
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 1.05em;
 }
 #landing .mt-landing-card b .fa {
@@ -17152,7 +17157,7 @@ h6.tag {
   color: #777;
 }
 #landing .mt-landing-show {
-  height: 150px;
+  height: 120px;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -17162,7 +17167,7 @@ h6.tag {
   justify-content: space-around;
   padding: 6px 12px;
   background: linear-gradient(135deg, #f3e8ff, #e0f2ff);
-  font-size: 1.25em;
+  font-size: 1.1em;
 }
 #landing .mt-landing-fancy .mt-landing-show div {
   white-space: nowrap;
@@ -18805,6 +18810,7 @@ text {
   text-align: left;
 }
 #landing.mt-font-hero .mt-font-box {
+  position: relative;
   -webkit-flex: 1;
   flex: 1;
   min-width: 0;
@@ -18826,6 +18832,26 @@ text {
   text-align: center;
   max-width: 100%;
   word-break: break-word;
+}
+#landing.mt-font-hero .mt-font-loader {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid #e3e6e8;
+  border-top-color: #2f9bff;
+  border-radius: 50%;
+  -ms-animation: mt-font-spin 0.8s linear infinite;
+  -moz-animation: mt-font-spin 0.8s linear infinite;
+  -webkit-animation: mt-font-spin 0.8s linear infinite;
+  -o-animation: mt-font-spin 0.8s linear infinite;
+  animation: mt-font-spin 0.8s linear infinite;
+}
+#landing.mt-font-hero.mt-font-wait .mt-font-loader {
+  display: block;
 }
 #landing.mt-font-hero .mt-font-actions {
   -webkit-flex: 0;
@@ -18859,6 +18885,13 @@ text {
 #landing.mt-font-hero .widget {
   max-width: 640px;
   margin: 0 auto;
+}
+.mt-font-wait .mt-font-sample,
+.mt-font-wait .mt-font-size-sample div {
+  visibility: hidden;
+}
+.mt-font-wait .mt-font-info .mt-font-glyphs span {
+  color: transparent;
 }
 .mt-font-info .mt-font-facts {
   max-width: 640px;
@@ -18926,10 +18959,15 @@ text {
   -webkit-transition: transform 0.2s, background-color 0.2s;
   -o-transition: transform 0.2s, background-color 0.2s;
   transition: transform 0.2s, background-color 0.2s;
+  margin: 0.5em;
 }
 .mt-font-info .mt-font-name.s1 {
   -webkit-mask-image: url("/assets/img/fonts/names-1.webp");
   mask-image: url("/assets/img/fonts/names-1.webp");
+}
+.mt-font-info .mt-font-name.s2 {
+  -webkit-mask-image: url("/assets/img/fonts/names-2.webp");
+  mask-image: url("/assets/img/fonts/names-2.webp");
 }
 .mt-font-info .mt-font-name:hover {
   background: #2f9bff;
@@ -18967,6 +19005,114 @@ text {
   }
   .mt-font-info .mt-font-grid {
     grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+  }
+}
+#info > .inner.mt-font-list {
+  width: auto;
+  max-width: 1320px;
+  padding: 0 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+#info > .inner.mt-font-list .mt-font-spy {
+  position: sticky;
+  top: 80px;
+  flex-shrink: 0;
+  width: 200px;
+  font-size: 0.7em;
+}
+#info > .inner.mt-font-list .mt-font-spy a {
+  display: block;
+  padding: 6px 12px;
+  border-left: 3px solid #e3e6e8;
+  white-space: nowrap;
+  color: #777;
+  text-decoration: none;
+  -ms-transition: color 0.2s, border-color 0.2s;
+  -moz-transition: color 0.2s, border-color 0.2s;
+  -webkit-transition: color 0.2s, border-color 0.2s;
+  -o-transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s;
+}
+#info > .inner.mt-font-list .mt-font-spy a:hover {
+  color: #333;
+}
+#info > .inner.mt-font-list .mt-font-spy a.active {
+  border-color: #2f9bff;
+  color: #222;
+  font-weight: bold;
+}
+#info > .inner.mt-font-list .mt-font-spy small {
+  color: #aaa;
+}
+#info > .inner.mt-font-list .mt-font-main {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+}
+#info > .inner.mt-font-list h2 {
+  scroll-margin-top: 80px;
+}
+#info > .inner.mt-font-list .mt-font-note {
+  font-size: 0.8em;
+  color: #777;
+}
+@media (max-width: 768px) {
+  #info > .inner.mt-font-list {
+    display: block;
+    padding: 0 16px;
+  }
+  #info > .inner.mt-font-list .mt-font-spy {
+    display: none;
+  }
+}
+.mt-font-info .mt-font-more {
+  margin-top: 24px;
+  text-align: center;
+}
+.mt-font-info .mt-font-more .btn {
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 0.8em;
+}
+.mt-font-info .mt-font-more .btn .fa {
+  margin-right: 6px;
+}
+@-moz-keyframes mt-font-spin {
+  to {
+    -ms-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes mt-font-spin {
+  to {
+    -ms-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-o-keyframes mt-font-spin {
+  to {
+    -ms-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@keyframes mt-font-spin {
+  to {
+    -ms-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 #landing.mt-prompt-hero {

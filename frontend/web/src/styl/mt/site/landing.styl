@@ -59,7 +59,7 @@
   .inner.mt-landing-inner
     height: 560px
     bottom: 10vh
-  // 廣告在右上角 ( .mt-cbad-mini ), 分享移到右下
+  // 廣告在左上角 ( .mt-cbad-mini.mt-cbad-left ), 分享移到右下
   .share
     top: auto
     bottom: 16px
@@ -67,9 +67,9 @@
   .mt-landing-more
     display: flex
     justify-content: center
-    gap: 16px
-    max-width: 720px
-    margin: 40px auto 0
+    gap: 14px
+    max-width: 600px
+    margin: 28px auto 0
   .mt-landing-card
     width: 50%
     min-width: 0
@@ -85,9 +85,10 @@
     &:hover
       transform: translateY(-3px)
       box-shadow: 0 8px 20px rgba(0,0,0,.14)
+    font-size: .9em
     b
       display: block
-      margin-top: 10px
+      margin-top: 8px
       font-size: 1.05em
       .fa
         margin-left: 2px
@@ -96,7 +97,7 @@
       font-size: .85em
       color: #777
   .mt-landing-show
-    height: 150px
+    height: 120px
     border-radius: 6px
     overflow: hidden
   // fancy: 幾種樣式的範例文字
@@ -106,7 +107,7 @@
     justify-content: space-around
     padding: 6px 12px
     background: linear-gradient(135deg, #f3e8ff, #e0f2ff)
-    font-size: 1.25em
+    font-size: 1.1em
     div
       white-space: nowrap
       overflow: hidden

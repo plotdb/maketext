@@ -75,7 +75,7 @@
     font-size: 10px
     opacity: .6
 
-// 角落的橫式小廣告 ( 圖在左, 文字在右 ), 加在 .cbad 的外層 ( 例: 首頁、提詞頁的 #landing ), 預設在右上角
+// 角落的橫式小廣告 ( 圖在左, 文字在右 ), 加在 .cbad 的外層 ( 例: 首頁、提詞頁的 #landing ), 預設在右上角, 加 .mt-cbad-left 放左上角
 .mt-cbad-mini .cbad
   top: 0
   bottom: auto
@@ -109,6 +109,10 @@
     float: none
     font-size: 9px
     opacity: .6
+// 放左上角 ( 例: 首頁、效果、字型、樣版頁 )
+.mt-cbad-mini.mt-cbad-left .cbad
+  left: 0
+  right: auto
 // 窄一點就放不下角落, 改回內容上方置中
 @media(max-width: 1200px)
   .mt-cbad-mini .cbad

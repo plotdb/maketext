@@ -10,6 +10,14 @@ block vars
     var isDef = function(s) { return s.style == "normal" && s.weight == "400"; };
     var defStyle = font.styles.find(isDef) || font.styles.find(function(s) { return s.style == "normal"; }) || font.styles[0];
     var styleUrl = function(s) { return fontLinks + encodeURI(font.name + "/" + s.style + "/" + s.weight + ".ttf"); };
+    //- 分割的字型 ( xl, 多半是中文字型 ): 是目錄, 以 xfl 依文字載入需要的部份 ( 見下方 script ), 不用 @font-face
+    var xlDir = defStyle.xl ? fontLinks + encodeURI(font.name + "/" + defStyle.style + "/" + defStyle.weight) : null;
+    var label = font.local || font.name;
+    //- 中文字型的範例文字 ( 有簡體字集的用簡體 )
+    var isSc = font.subsets.indexOf("chinese-simplified") >= 0;
+    var zhSample = font.zh ? (isSc ? "我能吞下玻璃而不伤身体" : "我能吞下玻璃而不傷身體") : "";
+    var glyphs = (font.zh ? (isSc ? "永东国酬爱郁灵鹰袋" : "永東國酬愛鬱靈鷹袋") : "") + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?&@#$%.,;:'\"()";
+    var sizeText = (zhSample ? zhSample + " " : "") + "The quick brown fox jumps over the lazy dog";
     //- editor 的字型參數 ( src/ls/editor/font.ls 的 font-path ): 名稱, 或 名稱/style/weight.ttf
     var fontParam = isDef(defStyle) ? font.name : font.name + "/" + defStyle.style + "/" + defStyle.weight + ".ttf";
     var styleName = function(s) { return s.weight + (s.style == "italic" ? " italic" : ""); };
@@ -29,19 +37,22 @@ block vars
     url = "https://maketext.io/font/" + font.slug + "/";
     webapp = "maketext.io " + font.name + " Font Generator";
 block head
-  style(type="text/css").
-    @font-face { font-family: "mt-font-preview"; src: url("#{styleUrl(defStyle)}") format("truetype"); font-display: swap; }
+  if !xlDir
+    style(type="text/css").
+      @font-face { font-family: "mt-font-preview"; src: url("#{styleUrl(defStyle)}") format("truetype"); font-display: swap; }
 block body
   //- 主體是預覽: 標題縮小, 預覽框起來置中, 右邊直接下載 PNG / SVG ( 以 xlfont 的字形外框產生, 見下方 script )
-  #landing.text-center.mt-effect-hero.mt-font-hero
+  //- 字型載入前 ( .mt-font-wait ) 隱藏預覽與範例文字並顯示 loader, 避免先看到預設字型, 見下方 script
+  #landing.text-center.mt-effect-hero.mt-font-hero.mt-cbad-mini.mt-cbad-left.mt-font-wait
     include /modules/mt/carbon.pug
     .inner
-      .subtitle free #{category} font
+      .subtitle= font.zh ? "free chinese font · " + font.local : "free " + category + " font"
       h1.mt-font-title #{font.name} Font Generator
       .mt-effect-desc type your text to preview it in #{font.name}, then download it as a transparent PNG or SVG.
       .mt-font-stage
         .mt-font-box
-          .mt-font-sample(data-default=font.name,data-font=styleUrl(defStyle),data-name=font.name)= font.name
+          .mt-font-loader
+          .mt-font-sample(data-default=label,data-font=styleUrl(defStyle),data-name=font.name,data-xl=xlDir)= label
         .mt-font-actions
           .btn.btn-dark.mt-font-dl(data-type="png") #[i.fa.fa-download] PNG
           .btn.btn-outline-dark.mt-font-dl(data-type="svg") #[i.fa.fa-download] SVG
@@ -52,7 +63,7 @@ block body
       .widget
         input.form-control.input-lg#mt-font-input(type="text",placeholder="type your text here",maxlength="80")
         a.d-inline-block.mt-3#mt-font-effects(href="/?font=" + encodeURIComponent(fontParam)) or, see your text in #{font.name} with 110+ cool text effects
-  #info: .inner.mt-font-info
+  #info.mt-font-wait: .inner.mt-font-info
     h2 About #{font.name}
     .sep
     p
@@ -88,7 +99,7 @@ block body
     h2 Characters
     .sep
     .mt-font-glyphs
-      each c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?&@#$%.,;:'\"()".split("")
+      each c in glyphs.split("")
         span= c
     +nbr(2)
     h2 Sizes
@@ -96,7 +107,7 @@ block body
     each sz in [16, 24, 36, 56]
       .mt-font-size-sample
         small.text-muted #{sz}px
-        div(style="font-size:" + sz + "px") The quick brown fox jumps over the lazy dog
+        div(style="font-size:" + sz + "px")= sizeText
     if effects.length
       +nbr(2)
       h2 Text Effects Using #{font.name}
@@ -130,7 +141,7 @@ block body
       each f in similar
         a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",class=f.sprite ? "s" + f.sprite : null,style="--y:-" + (f.row * 60) + "px")
           span.sr-only= f.name
-    p.mt-3: a(href="/font/") browse all fonts
+    p.mt-font-more: a.btn.btn-outline-dark(href=font.zh ? "/font/#chinese" : "/font/") #[i.fa.fa-th-large] Browse all free fonts
   +nbr(5)
   include /modules/mt/footer.pug
   script.
@@ -150,13 +161,40 @@ block body
         var t = text();
         sample.textContent = t;
         fit();
-        nodes.forEach(function(n){ n.textContent = input.value || "The quick brown fox jumps over the lazy dog"; });
+        nodes.forEach(function(n){ n.textContent = input.value || !{JSON.stringify(sizeText)}; });
+        if (xl) { xl.sync(t).then(xlUse); }
         edit.href = edit.href.replace(/([?&]t=)[^&]*/, "$1" + encodeURIComponent(t));
         fx.href = fx.href.replace(/&t=[^&]*/, "") + (input.value ? "&t=" + encodeURIComponent(input.value) : "");
       });
       input.addEventListener("keydown", function(e){ if (e.keyCode == 13 && !e.isComposing) { download("png"); } });
       color.addEventListener("input", function(){ sample.style.color = color.value; });
       fit();
+      // 字型載入後才顯示 ( 失敗或太久就直接顯示 )
+      var shown = false, show = function(){
+        if (shown) { return; }
+        shown = true;
+        Array.from(document.querySelectorAll(".mt-font-wait")).forEach(function(n){ n.classList.remove("mt-font-wait"); });
+      };
+      // 分割的字型: 以 xfl 載入頁面上用到的字, 輸入時再補
+      var xlDir = sample.getAttribute("data-xl"), xl = null;
+      var xlUse = function(){
+        [sample].concat(nodes, Array.from(document.querySelectorAll(".mt-font-glyphs span"))).forEach(function(n){
+          n.style.fontFamily = '"' + xl.name + '", Helvetica, Arial';
+        });
+      };
+      // xfl 在之後的 bundle 才載入, 等 DOMContentLoaded
+      if (xlDir) {
+        setTimeout(show, 8000);
+        document.addEventListener("DOMContentLoaded", function(){
+          xfl.load({path: xlDir, name: sample.getAttribute("data-name")}).then(function(f){
+            xl = f;
+            return f.sync(name + nodes[0].textContent + document.querySelector(".mt-font-glyphs").textContent);
+          }).then(function(){ xlUse(); return document.fonts.ready; }).then(show, show);
+        });
+      } else if (document.fonts && document.fonts.load) {
+        document.fonts.load('40px "mt-font-preview"', name).then(show, show);
+        setTimeout(show, 8000);
+      } else { show(); }
       // 下載: 字形外框 ( opentype, 由 xlfont 載入 ) 轉成 path. svg 直接輸出, png 以 canvas 畫 2 倍大, 都是透明底
       var otf = null;
       var getOtf = function(){
@@ -183,6 +221,8 @@ block body
       };
       var download = function(type){
         if (window.gtag) { gtag("event", "download", {format: type, from: "font_page", font: name}); }
+        // 分割的字型要下載整個字型檔才能轉成外框, 交給 editor
+        if (xlDir) { location.href = edit.href; return; }
         build().then(function(r){
           if (type == "svg") {
             var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + r.w + '" height="' + r.h + '" viewBox="' + [r.x, r.y, r.w, r.h].join(" ") + '"><path d="' + r.d + '" fill="' + color.value + '"/></svg>';
