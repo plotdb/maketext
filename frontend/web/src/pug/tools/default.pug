@@ -1,11 +1,11 @@
 //- view
 //- /tools/ 區沒有自己 view 的頁面 ( backend/maketext/sections.ls ). 目前只有區首頁: 附縮圖的頁面卡片
 //- pages 含占卜區的頁面 ( sections.ls 的 MERGE, p.section 為所屬的區, 網址仍是 /fortune/... )
-//- 縮圖: static/assets/img/sections/<section>/<page>.webp ( 480x300, 頁面截圖 )
+//- 縮圖: static/assets/img/sections/<section>/<page>.webp ( 480x300, 頁面截圖 ), 外層 .mt-tools-thumb 加暗角
 //- 某頁沒有目前語言的版本時連到 en 版 ( 名稱 t() 也會退回 en )
 extends /modules/mt/base.pug
 block body
-  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-tools-hero
     include /modules/mt/carbon.pug
     .inner
       h1= t(page.name)
@@ -16,7 +16,7 @@ block body
         - var has = lng == "en" || (p.langs || []).indexOf(lng) >= 0
         - var u = "/" + p.section + "/" + p.key + "/"
         a.mt-section-card.mt-tools-card(href=has ? lurl(u) : u,hreflang=has ? null : "en")
-          img(src="/assets/img/sections/" + p.section + "/" + p.key + ".webp",width="480",height="300",alt="",loading="lazy",decoding="async")
+          .mt-tools-thumb: img(src="/assets/img/sections/" + p.section + "/" + p.key + ".webp",width="480",height="300",alt="",loading="lazy",decoding="async")
           b= t(p.name)
           span.text-muted= t(p.desc)
   +nbr(5)

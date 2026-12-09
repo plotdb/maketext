@@ -422,7 +422,7 @@ pug_mixins["script"]([
   ], {pack: true});
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-cbad-mini\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = t(page.name)) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = t(page.desc)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-section-list\"\u003E\u003Cdiv class=\"mt-section-grid mt-tools-grid\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-tools-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = t(page.name)) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = t(page.desc)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-section-list\"\u003E\u003Cdiv class=\"mt-section-grid mt-tools-grid\"\u003E";
 // iterate pages
 ;(function(){
   var $$obj = pages;
@@ -431,7 +431,7 @@ pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-he
         var p = $$obj[pug_index6];
 var has = lng == "en" || (p.langs || []).indexOf(lng) >= 0
 var u = "/" + p.section + "/" + p.key + "/"
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-section-card mt-tools-card\""+pug_attr("href", has ? lurl(u) : u, true, true)+pug_attr("hreflang", has ? null : "en", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/img/sections/" + p.section + "/" + p.key + ".webp", true, true)+" width=\"480\" height=\"300\" alt=\"\" loading=\"lazy\" decoding=\"async\"") + "\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (" class=\"mt-section-card mt-tools-card\""+pug_attr("href", has ? lurl(u) : u, true, true)+pug_attr("hreflang", has ? null : "en", true, true)) + "\u003E\u003Cdiv class=\"mt-tools-thumb\"\u003E\u003Cimg" + (pug_attr("src", "/assets/img/sections/" + p.section + "/" + p.key + ".webp", true, true)+" width=\"480\" height=\"300\" alt=\"\" loading=\"lazy\" decoding=\"async\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
@@ -440,7 +440,7 @@ pug_html = pug_html + "\u003Ca" + (" class=\"mt-section-card mt-tools-card\""+pu
       var p = $$obj[pug_index6];
 var has = lng == "en" || (p.langs || []).indexOf(lng) >= 0
 var u = "/" + p.section + "/" + p.key + "/"
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-section-card mt-tools-card\""+pug_attr("href", has ? lurl(u) : u, true, true)+pug_attr("hreflang", has ? null : "en", true, true)) + "\u003E\u003Cimg" + (pug_attr("src", "/assets/img/sections/" + p.section + "/" + p.key + ".webp", true, true)+" width=\"480\" height=\"300\" alt=\"\" loading=\"lazy\" decoding=\"async\"") + "\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (" class=\"mt-section-card mt-tools-card\""+pug_attr("href", has ? lurl(u) : u, true, true)+pug_attr("hreflang", has ? null : "en", true, true)) + "\u003E\u003Cdiv class=\"mt-tools-thumb\"\u003E\u003Cimg" + (pug_attr("src", "/assets/img/sections/" + p.section + "/" + p.key + ".webp", true, true)+" width=\"480\" height=\"300\" alt=\"\" loading=\"lazy\" decoding=\"async\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
