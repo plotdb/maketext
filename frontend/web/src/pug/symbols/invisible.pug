@@ -1,0 +1,37 @@
+//- view
+//- 空白與隱形字元 /symbols/invisible/: 一般符號頁 ( symbols/_mixins.pug ) 加上「重複複製」: 選字元與個數, 一次複製多個
+//- 複製按鈕是 .mt-sym, data-c 由下方 script 依選擇更新, 複製與最近複製沿用 /js/symbols/index.js
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  - var ui = {title: {en: "Repeat and copy", "zh-tw": "重複複製", ja: "まとめてコピー"}, times: {en: "times", "zh-tw": "個", ja: "個"}, copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"}}
+  - var opts = (page.groups || []).filter(function(g) { return g.key != "spaces"; }).reduce(function(a, g) { return a.concat(g.items); }, [])
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    .mt-sym-repeat
+      b= t(ui.title)
+      select.form-control.form-control-sm#mt-sym-rep-c(aria-label=t(ui.title))
+        each it in opts
+          option(value=it.c)= (it.label ? it.label + " · " : "") + t(it.n)
+      input.form-control.form-control-sm#mt-sym-rep-n(type="number",min="1",max="100",value="3",aria-label=t(ui.times))
+      span= t(ui.times)
+      button.btn.btn-sm.btn-dark.mt-sym#mt-sym-rep(type="button",data-c="",data-n="") #[i.fa.fa-copy] #{t(ui.copy)}
+    +symGroups()
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()
+  script.
+    (function () {
+      var c = document.getElementById("mt-sym-rep-c"), n = document.getElementById("mt-sym-rep-n"), b = document.getElementById("mt-sym-rep");
+      var update = function () {
+        var k = Math.max(1, Math.min(100, parseInt(n.value, 10) || 1));
+        b.dataset.c = new Array(k + 1).join(c.value);
+        b.dataset.n = c.options[c.selectedIndex].text + " × " + k;
+      };
+      c.addEventListener("change", update);
+      n.addEventListener("input", update);
+      update();
+    })();

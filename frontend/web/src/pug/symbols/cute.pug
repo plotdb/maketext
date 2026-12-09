@@ -1,0 +1,9 @@
+//- view
+//- 可愛符號 /symbols/cute/ ( S2, 資料: src/sections/symbols/cute.yaml ). 組合符號寬度不一, groups 用 km layout ( symbols/_s2.pug ), 整頁 +s2Page
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  +s2Page()
+block script
+  +symScript()

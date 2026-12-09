@@ -1,0 +1,352 @@
+//- view
+//- 易經 /fortune/i-ching/ ( 三枚錢幣法起卦 ) 與 64 卦的子頁 /fortune/i-ching/<n>-<拼音>/ ( backend/maketext/sections.ls )
+//- 資料: src/sections/fortune/i-ching.yaml 的 hexagrams ( 原文, Legge 英譯, 各語言解說, 欄位見該檔開頭 ).
+//- 起卦結果用的資料由 tool/maketext/build-iching.ls 另存成 static/js/fortune/i-ching/<lng>.json, 起卦程式在 src/ls/fortune/i-ching/index.ls
+extends /modules/mt/base.pug
+block vars
+  -
+    var H = page.hexagrams || [];
+    var hex = sub ? H.filter(function(h) { return h.key == sub; })[0] : null;
+    var X = hex ? (hex[lng] || hex.en) : null;
+    //- 日文的卦名用新字體 ( 例: 澤 → 沢, 觀 → 観 )
+    var jaMap = {"澤": "沢", "隨": "随", "觀": "観", "剝": "剥", "壯": "壮", "晉": "晋", "歸": "帰", "豐": "豊", "濟": "済", "畜": "畜"};
+    function jaName(s) { return lng == "ja" ? s.replace(/[澤隨觀剝壯晉歸豐濟]/g, function(c) { return jaMap[c]; }) : s; }
+    //- 八卦: 符號, 拼音, 各語言的象
+    var TRI = {
+      "乾": {s: "☰", py: "Qián", en: "Heaven", "zh-tw": "天", ja: "天"},
+      "兌": {s: "☱", py: "Duì", en: "Lake", "zh-tw": "澤", ja: "沢"},
+      "離": {s: "☲", py: "Lí", en: "Fire", "zh-tw": "火", ja: "火"},
+      "震": {s: "☳", py: "Zhèn", en: "Thunder", "zh-tw": "雷", ja: "雷"},
+      "巽": {s: "☴", py: "Xùn", en: "Wind", "zh-tw": "風", ja: "風"},
+      "坎": {s: "☵", py: "Kǎn", en: "Water", "zh-tw": "水", ja: "水"},
+      "艮": {s: "☶", py: "Gèn", en: "Mountain", "zh-tw": "山", ja: "山"},
+      "坤": {s: "☷", py: "Kūn", en: "Earth", "zh-tw": "地", ja: "地"}
+    };
+    //- 爻位的名稱
+    var posName = {en: ["Line 1 (bottom)", "Line 2", "Line 3", "Line 4", "Line 5", "Line 6 (top)", "All lines changing"], "zh-tw": ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻", "六爻皆變"], ja: ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻", "全爻変"]};
+    var base = "/fortune/i-ching/";
+    if (hex) {
+      var nm = jaName(hex.full);
+      title = t({
+        en: "Hexagram " + hex.n + " " + X.pinyin + " (" + X.title + ") - I Ching Meaning & Lines · maketext.io",
+        "zh-tw": "易經第" + hex.n + "卦 " + hex.full + "（" + hex.name + "卦）卦辭爻辭白話解說 · maketext.io",
+        ja: "易経 第" + hex.n + "卦 " + nm + "（" + X.reading + "）の意味と爻辞の解説 · maketext.io"
+      });
+      description = t({
+        en: "I Ching hexagram " + hex.n + ", " + X.pinyin + " (" + X.title + "): " + X.summary + " The judgment, the image and all six lines in Chinese, with James Legge's translation and a plain-English reading.",
+        "zh-tw": "易經第" + hex.n + "卦" + hex.full + "：" + X.summary + "卦辭、彖傳、象傳與六爻爻辭原文，附白話翻譯與解說。",
+        ja: "易経 第" + hex.n + "卦 " + nm + "（" + X.reading + "）：" + X.summary + "卦辞・彖伝・象伝と六爻の爻辞の原文に、現代語の解説付き。"
+      });
+    }
+    //- 起卦程式用的設定與介面文字
+    var UI = {
+      en: {
+        toss: "Toss the coins", tossN: "Toss line {n} of 6", tossAll: "Toss all six", again: "Cast again", reset: "Start over",
+        front: "inscribed", back: "plain", sum: "{a} + {b} + {c} = {s}",
+        names: {6: "old yin · changing", 7: "young yang", 8: "young yin", 9: "old yang · changing"},
+        primary: "Primary hexagram", relating: "Relating hexagram", changing: "Changing lines", none: "none",
+        judgment: "Judgment", line: "Line {n}", useLine: "All lines changing", main: "main", loading: "Loading…",
+        read: "What to read", rule: ["No changing lines: read the judgment of the primary hexagram.", "One changing line: read that line of the primary hexagram.", "Two changing lines: read both lines of the primary hexagram; the upper one carries more weight.", "Three changing lines: read the judgments of both hexagrams; the primary hexagram is the main answer, the relating hexagram shows where things are heading.", "Four changing lines: read the two unchanged lines of the relating hexagram; the lower one carries more weight.", "Five changing lines: read the one unchanged line of the relating hexagram.", "All six lines change: for Qián read “all nines” (用九), for Kūn read “all sixes” (用六); for any other hexagram read the judgment of the relating hexagram."],
+        ruleSrc: "Rule from Zhu Xi, Yixue Qimeng (1186), “Kao Bian Zhan”.",
+        question: "Question", coins: "Coins (bottom to top)", copy: "Copy text", copied: "Copied", share: "Share", image: "Save image", more: "Full text of hexagram {n}",
+        heading: "I Ching reading", lt: "Legge (1882)", ex: "Reading", posLabel: ["Line 1 (bottom)", "Line 2", "Line 3", "Line 4", "Line 5", "Line 6 (top)", "All nines / all sixes"]
+      },
+      "zh-tw": {
+        toss: "擲錢", tossN: "擲第 {n} 爻（共 6 爻）", tossAll: "一次擲完六爻", again: "重新起卦", reset: "重來",
+        front: "字", back: "背", sum: "{a} + {b} + {c} = {s}",
+        names: {6: "老陰（變）", 7: "少陽", 8: "少陰", 9: "老陽（變）"},
+        primary: "本卦", relating: "之卦", changing: "變爻", none: "無",
+        judgment: "卦辭", line: "第 {n} 爻", useLine: "六爻皆變", main: "為主", loading: "載入中…",
+        read: "該看哪一句", rule: ["六爻皆不變：占本卦卦辭。", "一爻變：以本卦變爻的爻辭占。", "二爻變：以本卦兩個變爻的爻辭占，以上爻為主。", "三爻變：占本卦與之卦的卦辭，以本卦為主（貞），之卦為輔（悔）。", "四爻變：以之卦兩個不變爻的爻辭占，以下爻為主。", "五爻變：以之卦唯一不變爻的爻辭占。", "六爻皆變：乾卦占「用九」、坤卦占「用六」，其餘各卦占之卦卦辭。"],
+        ruleSrc: "規則依朱熹《易學啟蒙·考變占》。",
+        question: "所問", coins: "六爻（由下而上）", copy: "複製文字", copied: "已複製", share: "分享", image: "存成圖片", more: "第 {n} 卦全文",
+        heading: "易經卜卦結果", lt: "白話", ex: "解說", posLabel: ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻", "用九／用六"]
+      },
+      ja: {
+        toss: "コインを投げる", tossN: "第{n}爻を投げる（全6回）", tossAll: "6回まとめて投げる", again: "もう一度占う", reset: "やり直す",
+        front: "表（字）", back: "裏", sum: "{a} + {b} + {c} = {s}",
+        names: {6: "老陰（変爻）", 7: "少陽", 8: "少陰", 9: "老陽（変爻）"},
+        primary: "本卦", relating: "之卦", changing: "変爻", none: "なし",
+        judgment: "卦辞", line: "第{n}爻", useLine: "全爻変", main: "主", loading: "読み込み中…",
+        read: "読むべき辞", rule: ["変爻なし：本卦の卦辞を読みます。", "変爻が1つ：本卦のその爻の爻辞を読みます。", "変爻が2つ：本卦の2つの爻辞を読み、上の爻を主とします。", "変爻が3つ：本卦と之卦の卦辞を読み、本卦を主とします。", "変爻が4つ：之卦の変わらない2つの爻の爻辞を読み、下の爻を主とします。", "変爻が5つ：之卦の変わらない1つの爻の爻辞を読みます。", "6爻すべてが変わる：乾は用九、坤は用六、それ以外は之卦の卦辞を読みます。"],
+        ruleSrc: "朱熹『易学啓蒙』考変占の規則によります。",
+        question: "占的", coins: "六爻（下から上へ）", copy: "テキストをコピー", copied: "コピーしました", share: "シェア", image: "画像を保存", more: "第{n}卦の全文",
+        heading: "易経占いの結果", lt: "訳", ex: "解説", posLabel: ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻", "用九・用六"]
+      }
+    }[lng];
+    var cfg = JSON.stringify({lng: lng, data: "/js/fortune/i-ching/" + lng + ".json", base: lurl(base), page: "https://maketext.io" + lurl(base), ui: UI}).replace(/</g, "\\u003c");
+//- 卦象: 六爻由下而上 ( lines 是 "101010" 這樣的字串, 第一個字是初爻 ), 陽爻一條, 陰爻中間斷開
+mixin hexfig(lines, cls)
+  svg.ic-fig(class=cls,viewBox="0 0 100 86",role="img",aria-hidden="true")
+    each i in [5, 4, 3, 2, 1, 0]
+      - var y = (5 - i) * 15
+      if lines[i] == "1"
+        rect(x="0",y=y,width="100",height="11",rx="1.5")
+      else
+        rect(x="0",y=y,width="43",height="11",rx="1.5")
+        rect(x="57",y=y,width="43",height="11",rx="1.5")
+//- 64 卦的子頁
+mixin hexPage()
+  - var prev = H[(hex.n + 62) % 64], next = H[hex.n % 64];
+  - var up = TRI[hex.upper], lo = TRI[hex.lower];
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.ic-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl(base)) #[i.fa.fa-th-large] #{t({en: "I Ching · 64 hexagrams", "zh-tw": "易經 · 六十四卦", ja: "易経 · 六十四卦"})}
+      .ic-hero-head
+        +hexfig(hex.lines, "ic-fig-lg")
+        .ic-hero-text
+          h1
+            if lng == "en"
+              | Hexagram #{hex.n}: #{X.pinyin} (#{X.title})
+            else if lng == "zh-tw"
+              | 第 #{hex.n} 卦 #{hex.full}（#{hex.name}卦）
+            else
+              | 第#{hex.n}卦 #{jaName(hex.full)}（#{X.reading}）
+          .ic-hero-sub
+            span.ic-zh= hex.name
+            span #{t({en: X.title, "zh-tw": X.title, ja: X.title})}
+          .mt-effect-desc= X.summary
+          .ic-tri
+            span #{up.s} #{t({en: "Upper:", "zh-tw": "上卦", ja: "上卦"})} #{t({en: up.en + " (" + up.py + ")", "zh-tw": hex.upper + "（" + up["zh-tw"] + "）", ja: jaName(hex.upper) + "（" + up.ja + "）"})}
+            span #{lo.s} #{t({en: "Lower:", "zh-tw": "下卦", ja: "下卦"})} #{t({en: lo.en + " (" + lo.py + ")", "zh-tw": hex.lower + "（" + lo["zh-tw"] + "）", ja: jaName(hex.lower) + "（" + lo.ja + "）"})}
+          .ic-kw
+            each k in X.keywords
+              span= k
+          a.btn.btn-dark.ic-hero-btn(href=lurl(base)) #[i.fa.fa-circle-o] #{t({en: "Cast your own hexagram", "zh-tw": "擲錢起卦", ja: "コインで占う"})}
+  #info: .inner.mt-prompt-info.ic-info
+    h2 #{t({en: "The Judgment", "zh-tw": "卦辭", ja: "卦辞"})}
+    .sep
+    .ic-orig #{hex.name}：#{hex.judgment}
+    if lng == "en"
+      .ic-tr #[span.ic-tag Legge] #{hex.legge.judgment}
+    else if lng == "zh-tw"
+      .ic-tr #[span.ic-tag 白話] #{X.judgment_plain}
+    p= X.judgment
+    +nbr(1)
+    h2 #{t({en: "The Image", "zh-tw": "大象", ja: "大象"})}
+    .sep
+    .ic-orig #{t({en: "Xiang (The Image): ", "zh-tw": "象曰：", ja: "象に曰く："})}#{hex.daxiang}
+    p= X.image
+    +nbr(1)
+    h2 #{t({en: "The Six Lines", "zh-tw": "六爻爻辭", ja: "六爻の爻辞"})}
+    .sep
+    p.ic-note #{t({en: "Lines are counted from the bottom up. “Nine” marks a solid (yang) line and “six” a broken (yin) line.", "zh-tw": "爻由下往上數，九代表陽爻，六代表陰爻。", ja: "爻は下から数えます。九は陽爻、六は陰爻を表します。"})}
+    each y, i in hex.yao
+      .ic-line(id="line-" + (i + 1))
+        .ic-line-head
+          if i < 6
+            svg.ic-mini(viewBox="0 0 100 86",aria-hidden="true")
+              each j in [5, 4, 3, 2, 1, 0]
+                - var yy = (5 - j) * 15
+                g(class=j == i ? "on" : "")
+                  if hex.lines[j] == "1"
+                    rect(x="0",y=yy,width="100",height="11",rx="1.5")
+                  else
+                    rect(x="0",y=yy,width="43",height="11",rx="1.5")
+                    rect(x="57",y=yy,width="43",height="11",rx="1.5")
+          h3 #{posName[lng][i]} · #{y.split("：")[0]}
+        .ic-orig= y
+        if lng == "en"
+          .ic-tr #[span.ic-tag Legge] #{hex.legge.lines[i]}
+        else if lng == "zh-tw"
+          .ic-tr #[span.ic-tag 白話] #{X.lines_plain[i]}
+        p= X.lines[i]
+        .ic-xx #{t({en: "Small image", "zh-tw": "小象", ja: "小象"})}：#{hex.xiaoxiang[i]}
+    +nbr(1)
+    h2 #{t({en: "Commentary on the Judgment (Tuan)", "zh-tw": "彖傳", ja: "彖伝"})}
+    .sep
+    .ic-orig #{t({en: "", "zh-tw": "彖曰：", ja: "彖に曰く："})}#{hex.tuan}
+    if lng == "en"
+      p.ic-note The Tuan Zhuan is one of the “Ten Wings”, the early commentaries traditionally attributed to Confucius. It is shown here in the original Chinese.
+    +nbr(1)
+    .ic-pager
+      a(href=lurl(base + prev.key + "/")) &larr; #{prev.n}. #{lng == "en" ? (prev.en.pinyin + " " + prev.en.title) : jaName(prev.full)}
+      a(href=lurl(base)) #{t({en: "All 64 hexagrams", "zh-tw": "六十四卦", ja: "六十四卦一覧"})}
+      a(href=lurl(base + next.key + "/")) #{next.n}. #{lng == "en" ? (next.en.pinyin + " " + next.en.title) : jaName(next.full)} &rarr;
+    +nbr(2)
+    +sources()
+
+//- 起卦頁
+mixin castPage()
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.ic-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{t({en: "Fortune", "zh-tw": "占卜", ja: "占い"})}
+      h1 #{t({en: "I Ching Online: Coin Toss Reading", "zh-tw": "易經線上卜卦", ja: "易経占い（コイン占い）"})}
+      .mt-effect-desc #{t({en: "Think of your question, toss three coins six times and get your hexagram, its changing lines and exactly which text to read, with James Legge's translation and a plain reading.", "zh-tw": "心中默想要問的事，擲三枚錢六次，得出本卦、變爻與之卦，並依朱熹的規則告訴你該看哪一句，附原文、白話與解說。", ja: "占いたいことを思い浮かべて3枚のコインを6回投げると、本卦・変爻・之卦と、どの辞を読めばよいかを原文と解説付きでお伝えします。"})}
+      .ic-cast#ic-cast
+        input.form-control.ic-q#ic-q(type="text",maxlength="80",placeholder=t({en: "Your question (optional)", "zh-tw": "想問的事（可不填）", ja: "占いたいこと（任意）"}),aria-label=UI.question)
+        .ic-table
+          .ic-coins
+            each c in [0, 1, 2]
+              .ic-coin: .ic-coin-in
+                .ic-face.ic-front
+                  svg(viewBox="0 0 100 100",aria-hidden="true")
+                    circle(cx="50",cy="50",r="48",class="ic-c-body")
+                    circle(cx="50",cy="50",r="41",class="ic-c-rim")
+                    rect(x="38",y="38",width="24",height="24",class="ic-c-hole-rim")
+                    rect(x="41",y="41",width="18",height="18",class="ic-c-hole")
+                    text(x="50",y="30",class="ic-c-t") 開
+                    text(x="50",y="88",class="ic-c-t") 元
+                    text(x="81",y="59",class="ic-c-t") 通
+                    text(x="19",y="59",class="ic-c-t") 寶
+                .ic-face.ic-back
+                  svg(viewBox="0 0 100 100",aria-hidden="true")
+                    circle(cx="50",cy="50",r="48",class="ic-c-body")
+                    circle(cx="50",cy="50",r="41",class="ic-c-rim")
+                    rect(x="38",y="38",width="24",height="24",class="ic-c-hole-rim")
+                    rect(x="41",y="41",width="18",height="18",class="ic-c-hole")
+          .ic-tally#ic-tally &nbsp;
+        .ic-build#ic-build
+          each i in [5, 4, 3, 2, 1, 0]
+            .ic-row(data-i=i)
+              span.ic-row-pos= UI.posLabel[i]
+              span.ic-row-line
+              span.ic-row-val
+        .ic-btns
+          .btn.btn-dark.btn-lg#ic-toss #{UI.tossN.replace("{n}", 1)}
+          .btn.btn-outline-dark#ic-all= UI.tossAll
+          .btn.btn-link.text-muted#ic-reset(style="display:none")= UI.reset
+        .ic-manual
+          details
+            summary #{t({en: "Tossed real coins? Enter your lines", "zh-tw": "自己擲了錢幣？直接輸入結果", ja: "自分でコインを投げた場合はこちらから入力"})}
+            .ic-manual-btns
+              each v in [6, 7, 8, 9]
+                .btn.btn-sm.btn-outline-dark(data-v=v) #{v} · #{UI.names[v]}
+      .ic-result#ic-result(style="display:none",aria-live="polite")
+  #info: .inner.mt-prompt-info.ic-info
+    h2 #{t({en: "The 64 Hexagrams", "zh-tw": "六十四卦", ja: "六十四卦の一覧"})}
+    .sep
+    .ic-grid
+      each h in H
+        - var x = h[lng] || h.en
+        a.ic-card(href=lurl(base + h.key + "/"))
+          +hexfig(h.lines)
+          span.ic-card-n= h.n
+          b= lng == "en" ? x.pinyin : jaName(h.full)
+          span.text-muted= lng == "en" ? x.title : (lng == "ja" ? x.reading : x.title)
+    +nbr(2)
+    +castSeo()
+    +nbr(2)
+    +sources()
+
+//- 頁尾: 原文與譯文的來源
+mixin sources()
+  .ic-sources
+    if lng == "zh-tw"
+      h2 資料來源
+      .sep
+      p 《周易》經文與彖傳、象傳取自維基文庫（zh.wikisource.org）的《周易》，屬公有領域，我們已核對整理。英文譯文為 James Legge 1882 年的譯本（The Sacred Books of the East 第 16 冊 The Yî King，公有領域），第 1 到 32 卦取自英文維基文庫的校對本，第 33 到 64 卦依 Internet Archive 的原書掃描重新校對。白話翻譯與解說為本站撰寫，參考王弼、孔穎達、程頤《伊川易傳》、朱熹《周易本義》等古注的意思。
+      p 本頁內容僅供參考與娛樂，不構成任何醫療、法律、財務或人生決定的建議。
+    else if lng == "ja"
+      h2 出典
+      .sep
+      p 『周易』の経文・彖伝・象伝はウィキソース（zh.wikisource.org）の『周易』（パブリックドメイン）を校正して使用しています。英訳はジェームズ・レッグ（James Legge）による1882年の翻訳（The Sacred Books of the East 第16巻 The Yî King、パブリックドメイン）です。日本語の解説は王弼・孔穎達・程頤『伊川易伝』・朱熹『周易本義』などの古注をふまえて、当サイトが独自に書き下ろしたものです。
+      p このページの内容は参考・娯楽を目的としたもので、医療・法律・金銭などの判断の根拠にはなりません。
+    else
+      h2 Sources
+      .sep
+      p The Chinese text of the Zhouyi with the Tuan and Xiang commentaries comes from the public-domain edition on Chinese Wikisource (zh.wikisource.org), checked and cleaned up by us. The English translation is James Legge's #[i The Yî King] (Sacred Books of the East, vol. 16, 1882), which is in the public domain: hexagrams 1–32 from the proofread English Wikisource edition, hexagrams 33–64 corrected by us from the scanned book on the Internet Archive. The plain-English readings are our own, based on the classical commentaries of Wang Bi, Cheng Yi and Zhu Xi.
+      p This page is for reflection and entertainment only. It is not medical, legal, financial or any other professional advice.
+
+//- 起卦頁的 SEO 內容: 易經與錢幣起卦法, 規則, FAQ
+mixin castSeo()
+  -
+    var faq = {
+      en: [
+        ["Is this I Ching reading free?", "Yes. Casting, the full text of all 64 hexagrams, copying and saving the image are free and need no sign-up."],
+        ["Are the coin tosses really random?", "Each coin uses your browser's cryptographic random number generator, so every toss is an independent 50/50, just like a real coin. The odds of 6, 7, 8 and 9 come out as 1/8, 3/8, 3/8 and 1/8."],
+        ["Which side of the coin is yin and which is yang?", "We count the inscribed side as 2 and the plain side as 3, following the old Chinese “Huozhulin” method. Some modern books swap them. The probabilities are identical either way, so either convention gives the same kind of reading."],
+        ["What is the relating hexagram?", "Old yin (6) and old yang (9) lines are “changing”: they turn into their opposite. Flip them and you get the relating hexagram (zhi gua), which is usually read as where the situation is going."],
+        ["Can I use my own coins?", "Yes. Toss three real coins six times, then open “Tossed real coins?” and enter each line from the bottom up. The page works out the hexagrams and the text to read."],
+        ["Should I take the answer literally?", "No. The I Ching is best used as a mirror for thinking about a situation. Treat the reading as a prompt for reflection, not as a prediction or as advice for important decisions."]
+      ],
+      "zh-tw": [
+        ["線上卜卦要錢嗎？", "完全免費，起卦、六十四卦全文、複製與存圖都不需要註冊。"],
+        ["線上擲錢是真的隨機嗎？", "每枚錢都用瀏覽器的密碼學亂數產生，正反面各一半機率，和真的錢幣一樣。得到 6、7、8、9 的機率分別是 1/8、3/8、3/8、1/8。"],
+        ["錢幣哪一面是陰、哪一面是陽？", "本站依《火珠林》的傳統，有字的一面算 2，背面算 3：三個背是老陽（9），三個字是老陰（6）。也有書反過來算，但機率完全相同，不影響占法。"],
+        ["什麼是之卦？", "老陰（6）與老陽（9）是會變的爻，陰變陽、陽變陰後得到的卦就是之卦（變卦），一般看作事情發展的方向。"],
+        ["可以用自己的錢幣擲嗎？", "可以。用三枚真的錢幣擲六次，打開「自己擲了錢幣？」由下往上輸入每一爻，本站會算出本卦、之卦與該看的爻辭。"],
+        ["卜出來的結果要當真嗎？", "易經適合用來整理思緒、換個角度看事情。請把結果當作參考與反思的提示，不要當作預言或重大決定的依據。"]
+      ],
+      ja: [
+        ["この易経占いは無料ですか？", "はい。卦を立てる、64卦の全文を読む、結果のコピーや画像保存まで、すべて無料で登録も不要です。"],
+        ["コインは本当にランダムですか？", "ブラウザの暗号用乱数で1枚ずつ表裏を決めるので、本物のコインと同じく毎回1/2の確率です。6・7・8・9が出る確率はそれぞれ1/8・3/8・3/8・1/8になります。"],
+        ["コインのどちらが陰でどちらが陽ですか？", "当サイトでは中国の伝統的な『火珠林』の方法に従い、字のある面を2、字のない面を3と数えます。逆に数える本もありますが、確率は同じなので占いの結果に違いはありません。"],
+        ["之卦とは何ですか？", "老陰（6）と老陽（9）は「変わる爻」で、陰陽を反転させてできる卦が之卦（変卦）です。物事の行き先を表すと読まれます。"],
+        ["自分のコインで占えますか？", "できます。本物のコイン3枚を6回投げ、「自分でコインを投げた場合」を開いて下の爻から順に入力してください。"],
+        ["結果をそのまま信じてよいですか？", "易経は状況を見つめ直すための鏡として使うのがおすすめです。予言や重要な決断の根拠ではなく、考えるヒントとして受け取ってください。"]
+      ]
+    }[lng];
+  if lng == "zh-tw"
+    h2 什麼是易經？
+    .sep
+    p 《易經》（《周易》）是中國最古老的經典之一，以陰（⚋）陽（⚊）兩種爻組成八卦，兩兩相重成為六十四卦。每卦有卦辭說明整體，六爻各有爻辭說明變化的階段，後人又加上彖傳、象傳等「十翼」解釋。幾千年來，人們用它來占問，也用它來思考進退與處世。
+    h2 三枚錢幣起卦法
+    .sep
+    ol
+      li 靜下心來，把想問的事想清楚，問題越具體越好。
+      li 拿三枚錢幣一起擲：有字的一面算 2，背面算 3，三枚加起來會是 6、7、8 或 9。
+      li 6 是老陰（陰爻，會變）、7 是少陽（陽爻）、8 是少陰（陰爻）、9 是老陽（陽爻，會變）。
+      li 共擲六次，由下往上畫出六爻，就得到「本卦」。
+      li 把老陰、老陽變成相反的爻，得到「之卦」。沒有變爻就沒有之卦。
+    h2 該看哪一句？朱熹的變爻規則
+    .sep
+    p 變爻的數量不同，要看的文字也不同。本站依南宋朱熹《易學啟蒙·考變占》的規則：
+    ul
+      each r in UI.rule
+        li= r
+    p.ic-note 原文：「凡卦六爻皆不變，則占本卦彖辭……一爻變，則以本卦變爻辭占；二爻變，則以本卦二變爻辭占，仍以上爻為主；三爻變，則占本卦及之卦之彖辭，而以本卦為貞，之卦為悔……四爻變，則以之卦二不變爻占，仍以下爻為主；五爻變，則以之卦不變爻占；六爻變，則乾坤占二用，餘卦占之卦彖辭。」
+  else if lng == "ja"
+    h2 易経とは
+    .sep
+    p 『易経』（『周易』）は中国最古の古典のひとつで、陰（⚋）と陽（⚊）の爻を3本重ねた八卦を、さらに2つ重ねた六十四卦で物事の移り変わりを表します。各卦には全体を説く卦辞と、6本の爻それぞれの段階を説く爻辞があり、のちに彖伝・象伝などの「十翼」が加えられました。占いとしてだけでなく、身の処し方を考える書としても読まれてきました。
+    h2 3枚のコインで卦を立てる方法
+    .sep
+    ol
+      li 心を落ち着けて、占いたいことをはっきり決めます。具体的な問いほど読みやすくなります。
+      li コイン3枚を同時に投げます。字のある面を2、ない面を3として合計します（6・7・8・9のいずれか）。
+      li 6は老陰（陰爻・変わる）、7は少陽（陽爻）、8は少陰（陰爻）、9は老陽（陽爻・変わる）です。
+      li これを6回繰り返し、下から順に爻を重ねると「本卦」ができます。
+      li 老陰・老陽を反転させると「之卦」ができます。変爻がなければ之卦はありません。
+    h2 どの辞を読むか（朱熹の変爻の規則）
+    .sep
+    p 変爻の数によって読む辞が変わります。当サイトでは南宋の朱熹『易学啓蒙』考変占の規則に従っています。
+    ul
+      each r in UI.rule
+        li= r
+  else
+    h2 What Is the I Ching?
+    .sep
+    p The I Ching (Yijing, the “Book of Changes”) is one of the oldest Chinese classics. Its 64 hexagrams are made of six lines, each either solid (yang ⚊) or broken (yin ⚋). Every hexagram has a judgment about the situation as a whole and a statement for each of its six lines, read as stages of change. Later commentaries, the “Ten Wings”, were added around them. For more than two thousand years people have used it both for divination and as a book of practical wisdom.
+    h2 How the Three-Coin Method Works
+    .sep
+    ol
+      li Settle your mind and frame your question. Specific, open questions (“What should I keep in mind about…?”) work best.
+      li Toss three coins together. The inscribed side counts 2 and the plain side counts 3, so the total is 6, 7, 8 or 9.
+      li 6 is old yin (a broken line that changes), 7 young yang (solid), 8 young yin (broken), 9 old yang (a solid line that changes).
+      li Toss six times and build the hexagram from the bottom up. This is your primary hexagram.
+      li Turn every changing line into its opposite to get the relating hexagram. With no changing lines there is no relating hexagram.
+    h2 Which Text Should You Read?
+    .sep
+    p How many lines change decides what you read. This page follows the rules of the Song-dynasty scholar Zhu Xi in his #[i Yixue Qimeng] (1186), section “Kao Bian Zhan”:
+    ul
+      each r in UI.rule
+        li= r
+  h2 FAQ
+  .sep
+  each q in faq
+    h3.ic-faq-q= q[0]
+    p= q[1]
+  script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(function(q) { return {"@type": "Question", name: q[0], acceptedAnswer: {"@type": "Answer", text: q[1]}}; })}).replace(/</g, "\\u003c")
+
+block body
+  if hex
+    +hexPage()
+  else
+    +castPage()
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script#ic-cfg(type="application/json")!= cfg
+  +script("/js/fortune/i-ching/index.js")

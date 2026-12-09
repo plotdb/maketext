@@ -1,0 +1,484 @@
+//- module
+// QR Code 與條碼的產生 / 辨識 ( T1 ): /tools/qr-code-generator/, qr-code-scanner/, barcode-generator/, barcode-scanner/
+// 頁面 src/pug/tools/<page>.pug ( 共用區塊 code-common.pug ), 互動 src/ls/tools-code/
+
+// 頂部: 隱私標示
+.tc-hero
+  .tc-privacy
+    display: inline-block
+    margin-top: 4px
+    padding: 3px 12px
+    border-radius: 14px
+    background: rgba(255,255,255,.85)
+    color: #1d7a4c
+    font-size: 14px
+    .fa
+      margin-right: 4px
+
+// 主體: 工具本身的字級不跟著 #info 放大
+#info > .inner.tc-page
+  max-width: 1120px
+  font-size: 1.4em
+  h2
+    font-size: 1.9rem
+@media(max-width: 576px)
+  #info > .inner.tc-page
+    width: auto
+    padding: 0 12px
+    font-size: 1.1em
+
+.tc-tool
+  display: flex
+  align-items: flex-start
+  gap: 20px
+  font-size: 15px
+  line-height: 1.45
+  text-align: left
+  .tc-form
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+  .tc-side
+    width: 380px
+    flex-shrink: 0
+    position: sticky
+    top: 12px
+  h3
+    font-size: 15px
+    font-weight: 700
+    margin: 0 0 10px
+    color: #333
+  .form-control
+    border-radius: 8px
+    font-size: 15px
+  textarea.form-control
+    resize: vertical
+.tc-box
+  background: #fff
+  border-radius: 10px
+  padding: 14px 16px
+  margin-bottom: 12px
+  box-shadow: 0 2px 10px rgba(0,0,0,.08)
+.tc-types
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  margin-bottom: 12px
+  .btn
+    border-radius: 16px
+    padding: 4px 12px
+.tc-row
+  display: flex
+  gap: 10px
+  & > *
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+.tc-field
+  display: block
+  margin-bottom: 10px
+  & > span
+    display: block
+    margin-bottom: 2px
+    font-size: 13px
+    color: #666
+.tc-check
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  margin: 0 16px 8px 0
+  font-size: 14px
+  cursor: pointer
+.tc-checks
+  flex-wrap: wrap
+  & > *
+    flex-grow: 0
+    flex-basis: auto
+.tc-hint
+  font-size: 13px
+  color: #888
+.tc-colors
+  display: flex
+  flex-wrap: wrap
+  gap: 8px 18px
+  margin-bottom: 8px
+  label
+    display: inline-flex
+    align-items: center
+    gap: 6px
+    margin: 0
+    font-size: 14px
+    cursor: pointer
+.tc-color
+  width: 36px
+  height: 30px
+  padding: 2px
+  border: 1px solid #ccc
+  border-radius: 6px
+  background: #fff
+  cursor: pointer
+  &:disabled
+    opacity: .35
+    cursor: default
+// 形狀選項
+.tc-shapes
+  display: flex
+  align-items: center
+  gap: 10px
+  margin-top: 8px
+  & > span
+    width: 110px
+    flex-shrink: 0
+    font-size: 13px
+    color: #666
+.tc-opts
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+.tc-opt
+  width: 40px
+  height: 40px
+  padding: 6px
+  border: 2px solid #e2e2e2
+  border-radius: 8px
+  cursor: pointer
+  transition: border-color .15s
+  svg
+    display: block
+    width: 100%
+    height: 100%
+    pointer-events: none
+    fill: #333
+  &:hover
+    border-color: #999
+  &.on
+    border-color: #222
+    background: #f3f4f5
+// logo
+.tc-logo
+  display: flex
+  align-items: center
+  gap: 10px
+  margin-bottom: 8px
+  .tc-logo-thumb
+    width: 40px
+    height: 40px
+    object-fit: contain
+    border: 1px solid #ddd
+    border-radius: 6px
+    background: #fff
+.custom-range
+  display: block
+
+// 預覽: 棋盤格底, 透明背景看得出來
+.tc-preview
+  position: relative
+  background: #fff
+  border-radius: 10px
+  padding: 16px
+  box-shadow: 0 2px 10px rgba(0,0,0,.08)
+  .tc-canvas
+    background-color: #fff
+    background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%), linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%)
+    background-size: 16px 16px
+    background-position: 0 0, 8px 8px
+    svg, img
+      display: block
+      width: 100%
+      height: auto
+  .tc-empty
+    padding: 80px 20px
+    text-align: center
+    color: #888
+.tc-status
+  min-height: 22px
+  margin: 10px 2px
+  font-size: 14px
+  &:before
+    font-family: FontAwesome
+    margin-right: 6px
+  &.checking
+    color: #888
+    &:before
+      content: "\f110"
+  &.ok
+    color: #1d7a4c
+    &:before
+      content: "\f00c"
+  &.warn
+    color: #a86400
+    &:before
+      content: "\f071"
+  &.fail
+    color: #c0392b
+    &:before
+      content: "\f06a"
+.tc-dl
+  display: flex
+  gap: 6px
+  .tc-dl-main
+    flex-grow: 1
+    min-width: 0
+    .btn
+      flex-grow: 1
+      min-width: 0
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
+    select
+      width: 88px
+      flex-shrink: 0
+      flex-grow: 0
+      padding-left: 6px
+      padding-right: 4px
+      border-radius: 0 8px 8px 0
+      font-size: 14px
+  .btn
+    border-radius: 8px
+  .btn-group > .btn:first-child
+    border-radius: 8px 0 0 8px
+.tc-content
+  margin-top: 12px
+  font-size: 13px
+  color: #666
+  summary
+    cursor: pointer
+  pre
+    margin: 6px 0 0
+    padding: 8px 10px
+    max-height: 200px
+    overflow: auto
+    white-space: pre-wrap
+    word-break: break-all
+    background: #f6f7f8
+    border-radius: 6px
+    font-size: 12px
+
+// 掃描頁
+.tc-scan
+  max-width: 760px
+  margin: 0 auto
+  font-size: 15px
+  line-height: 1.45
+  text-align: left
+  .tc-scan-src
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    justify-content: center
+    margin-bottom: 12px
+    .btn
+      border-radius: 20px
+      padding: 8px 18px
+  .tc-cam
+    position: relative
+    background: #111
+    border-radius: 10px
+    overflow: hidden
+    margin-bottom: 12px
+    video
+      display: block
+      width: 100%
+      max-height: 70vh
+      object-fit: contain
+    // 對準框
+    .tc-aim
+      position: absolute
+      left: 50%
+      top: 50%
+      width: 60%
+      max-width: 340px
+      aspect-ratio: 1
+      transform: translate(-50%, -50%)
+      border: 3px solid rgba(255,255,255,.8)
+      border-radius: 14px
+      box-shadow: 0 0 0 4000px rgba(0,0,0,.25)
+      pointer-events: none
+    &.tc-cam-bar .tc-aim
+      aspect-ratio: 2.2
+      width: 80%
+      max-width: 520px
+    .tc-cam-bar-ui
+      position: absolute
+      left: 8px
+      right: 8px
+      bottom: 8px
+      display: flex
+      gap: 8px
+      justify-content: center
+      select
+        max-width: 60%
+        border-radius: 8px
+      .btn
+        border-radius: 8px
+  .tc-drop
+    border: 2px dashed #bbb
+    border-radius: 10px
+    background: rgba(255,255,255,.7)
+    padding: 22px 16px
+    text-align: center
+    color: #666
+    cursor: pointer
+    transition: border-color .15s, background .15s
+    &.over, &:hover
+      border-color: #333
+      background: #fff
+    .fa
+      font-size: 28px
+      display: block
+      margin-bottom: 6px
+  .tc-shot
+    display: block
+    max-width: 100%
+    max-height: 260px
+    margin: 12px auto 0
+    border-radius: 8px
+    box-shadow: 0 2px 10px rgba(0,0,0,.15)
+  .tc-msg
+    margin: 12px 0
+    padding: 10px 14px
+    border-radius: 8px
+    background: #fff4e5
+    color: #8a5300
+    &.err
+      background: #fdecea
+      color: #a12a1f
+    &:empty
+      display: none
+.tc-results-head
+  display: flex
+  align-items: center
+  margin-top: 16px
+  &.d-none
+    display: none
+.tc-results
+  margin-top: 12px
+.tc-result
+  background: #fff
+  border-radius: 10px
+  padding: 12px 14px
+  margin-bottom: 10px
+  box-shadow: 0 2px 10px rgba(0,0,0,.08)
+  animation: tc-in .3s ease-out
+  .tc-r-head
+    display: flex
+    align-items: center
+    gap: 8px
+    margin-bottom: 6px
+    font-size: 13px
+    color: #888
+    .badge
+      font-size: 12px
+      font-weight: 600
+    .tc-r-time
+      margin-left: auto
+  .tc-r-text
+    margin: 0 0 8px
+    padding: 8px 10px
+    background: #f6f7f8
+    border-radius: 6px
+    font-size: 14px
+    white-space: pre-wrap
+    word-break: break-all
+    max-height: 240px
+    overflow: auto
+  .tc-r-kv
+    margin: 0 0 8px
+    font-size: 14px
+    dt
+      float: left
+      clear: left
+      width: 110px
+      color: #888
+      font-weight: 400
+    dd
+      margin: 0 0 2px 110px
+      word-break: break-all
+  .tc-r-url
+    font-size: 13px
+    color: #666
+    margin-bottom: 8px
+    b
+      color: #222
+  .tc-r-act
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    .btn
+      border-radius: 8px
+@keyframes tc-in
+  from
+    opacity: 0
+    transform: translateY(-6px)
+
+// 條碼產生器: 預覽
+.tc-bar-preview
+  text-align: center
+  img
+    max-width: 100%
+    height: auto
+.tc-check-digit
+  font-size: 14px
+  margin-top: -4px
+  margin-bottom: 8px
+  color: #1d7a4c
+  &.err
+    color: #c0392b
+  &:empty
+    display: none
+
+// 頁尾說明
+.tc-seo
+  text-align: left
+  code
+    font-size: .8em
+    color: #a1356b
+    word-break: break-all
+  li
+    margin-bottom: 6px
+  .tc-faq
+    details
+      background: #fff
+      border-radius: 8px
+      padding: 10px 14px
+      margin-bottom: 8px
+      box-shadow: 0 1px 4px rgba(0,0,0,.06)
+      font-size: .8em
+    summary
+      font-weight: 600
+      cursor: pointer
+    details > div
+      margin-top: 6px
+  .tc-related
+    font-size: .9em
+  .tc-credits
+    margin-top: 24px
+    font-size: .65em
+
+@media(max-width: 900px)
+  .tc-tool
+    flex-direction: column-reverse
+    .tc-side
+      position: static
+      width: 100%
+      max-width: 420px
+      margin: 0 auto
+    .tc-form
+      width: 100%
+      flex-basis: auto
+@media(max-width: 576px)
+  .tc-dl .btn
+    padding-left: 8px
+    padding-right: 8px
+  .tc-shapes
+    align-items: flex-start
+    flex-direction: column
+    gap: 4px
+    & > span
+      width: auto
+  .tc-row
+    flex-wrap: wrap
+    & > *
+      flex-basis: 140px

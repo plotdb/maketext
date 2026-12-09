@@ -1,0 +1,101 @@
+# 台灣網路表情 /symbols/taiwan-emoticons/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
+langs: [zh-tw]
+order: 62
+name: {en: "Taiwanese Internet Emoticons", zh-tw: "台灣網路表情"}
+h1: {en: "Taiwanese Internet Emoticons XD QQ 囧 Orz", zh-tw: "台灣網路表情 XD QQ 囧 Orz"}
+title: {en: "Taiwanese Internet Emoticons XD QQ 囧 Orz - Meanings, Copy and Paste · maketext.io", zh-tw: "台灣網路表情 XD、QQ、= =、囧、Orz 意思與複製 · maketext.io"}
+desc: {en: "Emoticons and slang from Taiwanese forums and chats with their meanings: XD, QQ, = =, 囧, Orz, ㄎㄎ, 484, 3Q and PTT-style faces like (́◉◞౪◟◉‵). Click to copy.", zh-tw: "台灣 PTT、Dcard 與聊天常見的表情和網路用語: XD、QQ、= =、囧、Orz、ㄎㄎ、484、3Q, 還有 (́◉◞౪◟◉‵) 這類經典表情, 附意思, 點一下就複製."}
+groups:
+  - key: laugh
+    name: {en: "Laughing", zh-tw: "笑"}
+    layout: list
+    items:
+      - {c: "XD", n: {en: "Laughing face (X eyes, D mouth)", zh-tw: "大笑 ( 瞇眼張嘴 )"}, tags: ["lol", "笑"]}
+      - {c: "XDDD", n: {en: "Laughing hard: more D, more laughter", zh-tw: "笑很大聲, D 越多越好笑"}, tags: ["lol", "笑"]}
+      - {c: "ㄎㄎ", n: {en: "\"keke\", a sly chuckle", zh-tw: "科科, 竊笑"}, tags: ["keke", "科科", "笑"]}
+      - {c: "ㄏㄏ", n: {en: "\"hehe\", often sarcastic", zh-tw: "呵呵, 常帶點冷笑"}, tags: ["hehe", "呵呵", "笑"]}
+      - {c: "ㄘㄘ", n: {en: "\"cici\", a playful snicker", zh-tw: "嗤嗤, 偷笑"}, tags: ["笑"]}
+      - {c: "哈哈哈", n: {en: "Hahaha", zh-tw: "哈哈哈"}, tags: ["haha", "笑"]}
+      - {c: "(́◉◞౪◟◉‵)", n: {en: "The classic smug face from PTT", zh-tw: "經典賤笑臉 ( PTT 常見 )"}, tags: ["ptt", "賤", "笑"]}
+      - {c: "(ﾟ∀ﾟ)", n: {en: "Excited grin", zh-tw: "興奮"}, tags: ["笑", "興奮"]}
+      - {c: "(*´∀`)~♥", n: {en: "Happy with a heart", zh-tw: "開心比愛心"}, tags: ["開心", "愛心"]}
+  - key: sad
+    name: {en: "Crying and Sad", zh-tw: "哭與難過"}
+    layout: list
+    items:
+      - {c: "QQ", n: {en: "Two crying eyes with tears", zh-tw: "哭哭, 兩隻流淚的眼睛"}, tags: ["cry", "哭"]}
+      - {c: "QAQ", n: {en: "Crying with mouth open", zh-tw: "張嘴大哭"}, tags: ["cry", "哭"]}
+      - {c: "QQQ", n: {en: "Really sad", zh-tw: "非常難過"}, tags: ["cry", "哭"]}
+      - {c: "T_T", n: {en: "Tears", zh-tw: "流淚"}, tags: ["cry", "哭"]}
+      - {c: "ಥ_ಥ", n: {en: "Teary eyes", zh-tw: "眼眶泛淚"}, tags: ["cry", "哭"]}
+      - {c: "(〒︿〒)", n: {en: "Bawling", zh-tw: "嚎啕大哭"}, tags: ["cry", "哭"]}
+      - {c: "QQ好可憐", n: {en: "\"QQ so pitiful\"", zh-tw: "QQ好可憐"}, tags: ["哭", "可憐"]}
+  - key: speechless
+    name: {en: "Speechless and Awkward", zh-tw: "無言與傻眼"}
+    layout: list
+    items:
+      - {c: "= =", n: {en: "Flat stare: speechless", zh-tw: "無言、傻眼"}, tags: ["無言", "傻眼"]}
+      - {c: "＝　＝", n: {en: "Speechless, full-width version", zh-tw: "無言 ( 全形 )"}, tags: ["無言"]}
+      - {c: "= =+", n: {en: "Speechless and a bit annoyed", zh-tw: "無言又有點不爽"}, tags: ["無言", "不爽"]}
+      - {c: "-.-", n: {en: "Unimpressed", zh-tw: "不以為然"}, tags: ["無言"]}
+      - {c: "-_-|||", n: {en: "Embarrassed, dark lines on the face", zh-tw: "黑線, 尷尬"}, tags: ["尷尬", "黑線"]}
+      - {c: "......", n: {en: "Silence", zh-tw: "點點點, 無言"}, tags: ["無言"]}
+      - {c: "囧", n: {en: "\"jiong\": a dismayed face drawn by the character itself", zh-tw: "囧 ( ㄐㄩㄥˇ ), 字形像一張苦惱的臉"}, tags: ["jiong", "囧", "尷尬"]}
+      - {c: "(°ロ°)", n: {en: "Shocked", zh-tw: "嚇到"}, tags: ["驚", "傻眼"]}
+      - {c: "(⊙_⊙)", n: {en: "Wide-eyed", zh-tw: "瞪大眼"}, tags: ["驚", "傻眼"]}
+  - key: orz
+    name: {en: "Orz and Friends", zh-tw: "Orz 跪地系列"}
+    desc: {en: "Orz is a person kneeling with their head on the ground (O is the head, r the arms, z the legs). It means defeat, despair or deep admiration.", zh-tw: "Orz 是一個跪在地上的人 ( O 是頭, r 是手, z 是腳 ), 表示被打敗、沮喪, 也可以是「跪拜」佩服."}
+    layout: list
+    items:
+      - {c: "Orz", n: {en: "Kneeling in defeat", zh-tw: "跪地 ( 失意體前屈 )"}, tags: ["orz", "跪", "失意"]}
+      - {c: "orz", n: {en: "Kneeling, small head", zh-tw: "跪地 ( 小頭 )"}, tags: ["orz", "跪"]}
+      - {c: "OTZ", n: {en: "Kneeling, big body", zh-tw: "跪地 ( 大隻 )"}, tags: ["orz", "跪"]}
+      - {c: "OTL", n: {en: "Kneeling, legs stretched", zh-tw: "跪地 ( 腳伸直 )"}, tags: ["orz", "跪"]}
+      - {c: "囧rz", n: {en: "Kneeling with a 囧 face", zh-tw: "囧 臉跪地"}, tags: ["orz", "囧", "跪"]}
+      - {c: "sto", n: {en: "Kneeling the other way", zh-tw: "反方向跪地"}, tags: ["orz", "跪"]}
+      - {c: "_(:3」∠)_", n: {en: "Lying flat, too tired to move", zh-tw: "躺平、累癱"}, tags: ["躺", "累", "廢"]}
+  - key: cute
+    name: {en: "Cute and Flirty", zh-tw: "可愛與撒嬌"}
+    layout: list
+    items:
+      - {c: "啾咪", n: {en: "\"jiu-mi\": a wink and a kiss", zh-tw: "啾咪, 眨眼親親"}, tags: ["wink", "揪咪", "啾咪"]}
+      - {c: "^.<", n: {en: "Wink", zh-tw: "眨眼 ( 啾咪 )"}, tags: ["wink", "揪咪", "啾咪", "眨眼"]}
+      - {c: "(｡•̀ᴗ-)✧", n: {en: "Wink with a sparkle", zh-tw: "眨眼閃亮"}, tags: ["wink", "啾咪", "眨眼"]}
+      - {c: "(*^ω^*)", n: {en: "Blushing smile", zh-tw: "害羞笑"}, tags: ["害羞"]}
+      - {c: "(〃∀〃)", n: {en: "Bashful", zh-tw: "臉紅"}, tags: ["害羞", "臉紅"]}
+      - {c: "ㄅㄅ", n: {en: "\"bye-bye\"", zh-tw: "掰掰"}, tags: ["bye", "掰掰"]}
+      - {c: "(｀・ω・´)", n: {en: "Determined", zh-tw: "認真"}, tags: ["認真"]}
+  - key: angry
+    name: {en: "Angry", zh-tw: "生氣"}
+    layout: list
+    items:
+      - {c: "(╯°Д°)╯ ┻━┻", n: {en: "Table flip", zh-tw: "翻桌"}, tags: ["翻桌", "table flip", "生氣"]}
+      - {c: "┬─┬ ノ( ゜-゜ノ)", n: {en: "Putting the table back", zh-tw: "把桌子擺回去"}, tags: ["翻桌", "table"]}
+      - {c: "(#`皿´)", n: {en: "Furious", zh-tw: "氣炸"}, tags: ["生氣"]}
+      - {c: "(ﾒﾟДﾟ)ﾒ", n: {en: "Ready to fight", zh-tw: "嗆聲"}, tags: ["生氣"]}
+  - key: slang
+    name: {en: "Number and Bopomofo Slang", zh-tw: "數字與注音網路用語"}
+    desc: {en: "Shorthand that sounds like the phrase when read aloud in Mandarin.", zh-tw: "用讀音相近的數字或注音代替的網路用語."}
+    layout: list
+    items:
+      - {c: "484", n: {en: "\"Is it or not?\" (sounds like 是不是)", zh-tw: "是不是"}, tags: ["是不是"]}
+      - {c: "3Q", n: {en: "Thank you (sounds like \"thank you\")", zh-tw: "謝謝 ( thank you )"}, tags: ["thanks", "謝謝"]}
+      - {c: "520", n: {en: "I love you (sounds like 我愛你)", zh-tw: "我愛你"}, tags: ["love", "我愛你"]}
+      - {c: "1314", n: {en: "Forever (sounds like 一生一世)", zh-tw: "一生一世"}, tags: ["forever", "一生一世"]}
+      - {c: "886", n: {en: "Bye-bye (sounds like 拜拜囉)", zh-tw: "拜拜囉"}, tags: ["bye", "掰掰"]}
+      - {c: "+1", n: {en: "Me too / agree", zh-tw: "同意、我也是"}, tags: ["agree", "同意"]}
+      - {c: "母湯", n: {en: "\"No way / not OK\" (Taiwanese 毋通)", zh-tw: "不行 ( 台語「毋通」)"}, tags: ["不行", "毋通"]}
+about:
+  - h: {en: "Where These Come From", zh-tw: "這些表情是怎麼來的"}
+    p:
+      en: "Taiwanese internet culture grew up on BBS forums such as PTT, where everything was plain text. People drew faces with letters and full-width characters: XD is a laughing face turned sideways, QQ is two eyes with tears, and Orz is a person kneeling on the ground.\n\nThe character 囧 (jiǒng) originally means \"bright window\", but because it looks like a face in dismay it became a popular emoticon across the Chinese-speaking internet around 2008. Bopomofo shorthand like ㄎㄎ and number puns like 484 are unique to Taiwan, because most people there type with the Zhuyin keyboard."
+      zh-tw: "台灣的網路用語很多來自 PTT 這類 BBS, 當時只能打純文字, 大家就用英文字母和全形字畫表情: XD 是轉 90 度的大笑臉, QQ 是兩隻掉眼淚的眼睛, Orz 是跪在地上的人.\n\n「囧」本來是「光明」的意思, 因為字形很像一張苦惱的臉, 大約 2008 年起在華文網路流行. 用注音代替的 ㄎㄎ、ㄏㄏ 與數字諧音的 484, 則因為台灣大多用注音輸入而特別常見. 要畫更大的圖, 可以看 <a href=\"../ptt/\">PTT 火柴人與 ASCII 圖</a>."
+faq:
+  - q: {en: "What does QQ mean?", zh-tw: "QQ 是什麼意思?"}
+    a: {en: "It is two crying eyes: sad, touched or disappointed. It has nothing to do with the Chinese messaging app QQ.", zh-tw: "QQ 是兩隻流淚的眼睛, 表示難過、委屈或感動, 跟中國的通訊軟體 QQ 無關."}
+  - q: {en: "What does = = mean?", zh-tw: "= = 是什麼意思?"}
+    a: {en: "Two flat eyes staring blankly: speechless, unimpressed or a bit annoyed.", zh-tw: "兩隻平平的眼睛, 表示無言、傻眼或不以為然. 常寫成全形的 ＝　＝."}
+  - q: {en: "How do I type 囧?", zh-tw: "囧 怎麼打?"}
+    a: {en: "With a Zhuyin keyboard type ㄐㄩㄥˇ and choose 囧, or copy it from this page.", zh-tw: "注音打 ㄐㄩㄥˇ 選「囧」, 或直接在本頁複製."}
+related: [ptt, bopomofo, kaomoji, japanese, korean]

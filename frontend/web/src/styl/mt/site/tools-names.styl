@@ -1,0 +1,206 @@
+//- module
+// 姓名產生器 ( T2 ): src/pug/tools/name-generator.pug, 互動在 src/ls/tools-names/index.ls
+// 頂部沿用 .mt-prompt-hero ( prompts.styl ), 這裡只調整說明的寬度
+#landing.mt-ng-hero
+  .mt-effect-desc
+    max-width: 720px
+    margin-left: auto
+    margin-right: auto
+
+#info > .inner.mt-ng-info
+  max-width: 980px
+  h2
+    font-size: 1.7rem
+  h3
+    font-size: 1.2rem
+    margin-top: 1.2em
+@media(max-width: 576px)
+  #info > .inner.mt-ng-info
+    width: auto
+    padding: 0 12px
+    h2
+      font-size: 1.4rem
+
+.mt-ng-info [hidden]
+  display: none !important
+
+// 產生器: 上方選項, 下方結果
+.mt-ng-tool
+  background: #fff
+  border-radius: 14px
+  box-shadow: 0 4px 18px rgba(0,0,0,.08)
+  padding: 18px 20px 12px
+  margin-bottom: 40px
+.mt-ng-opts
+  display: flex
+  flex-wrap: wrap
+  gap: 12px 20px
+  align-items: flex-end
+.mt-ng-field
+  display: flex
+  flex-direction: column
+  gap: 4px
+  margin: 0
+  > span
+    font-size: 13px
+    color: #888
+  select.form-control
+    width: auto
+    min-width: 96px
+    height: 34px
+    padding: 4px 8px
+    font-size: 15px
+.mt-ng-seg
+  display: flex
+  flex-wrap: wrap
+  .btn
+    border-radius: 0
+    margin-left: -1px
+    height: 34px
+    &:first-child
+      border-radius: 6px 0 0 6px
+      margin-left: 0
+    &:last-child
+      border-radius: 0 6px 6px 0
+.mt-ng-check
+  display: flex
+  align-items: center
+  gap: 6px
+  height: 34px
+  margin: 0
+  cursor: pointer
+  font-size: 15px
+
+.mt-ng-actions
+  display: flex
+  flex-wrap: wrap
+  gap: 10px
+  margin: 18px 0 14px
+  .btn .fa
+    margin-right: 4px
+
+// 結果: 名字的格子, 點一下複製
+.mt-ng-list
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
+  gap: 8px
+  min-height: 48px
+.mt-ng-msg
+  grid-column: 1 / -1
+  margin: 8px 0
+.mt-ng-row
+  display: flex
+  align-items: center
+  gap: 10px
+  padding: 8px 6px 8px 12px
+  border-radius: 8px
+  background: #f6f6f8
+  cursor: pointer
+  transition: background .2s
+  > .fa
+    flex-shrink: 0
+    width: 14px
+    text-align: center
+  &.is-f > .fa
+    color: #d6487e
+  &.is-m > .fa
+    color: #3a7bd5
+  &:hover
+    background: #eceef3
+  &.is-copied
+    background: #d9f2e0
+  .mt-ng-name
+    flex-grow: 1
+    flex-shrink: 1
+    min-width: 0
+    font-size: 18px
+    overflow-wrap: anywhere
+  .mt-ng-copy
+    flex-shrink: 0
+    color: #999
+    padding: 2px 6px
+    &:hover
+      color: #333
+.mt-ng-hint
+  font-size: 13px
+  margin: 10px 0 0
+
+@media(max-width: 576px)
+  .mt-ng-tool
+    padding: 14px 12px 10px
+    border-radius: 10px
+  .mt-ng-opts
+    gap: 10px 14px
+  .mt-ng-list
+    grid-template-columns: 1fr
+
+// 資料來源
+.mt-ng-src
+  margin-bottom: 8px
+  overflow-wrap: anywhere
+.mt-ng-credit
+  font-size: .9em
+
+// 各國卡片
+.mt-ng-cards
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
+  gap: 14px
+  margin-bottom: 24px
+.mt-ng-card
+  position: relative
+  display: block
+  padding: 14px 16px 14px 64px
+  background: #fff
+  border-radius: 10px
+  box-shadow: 0 2px 10px rgba(0,0,0,.08)
+  color: #333
+  text-decoration: none
+  transition: transform .2s, box-shadow .2s
+  &:hover
+    color: #333
+    text-decoration: none
+    transform: translateY(-3px)
+    box-shadow: 0 8px 18px rgba(0,0,0,.14)
+  b, .text-muted
+    display: block
+  b
+    font-size: 15px
+  .text-muted
+    font-size: 13px
+.mt-ng-code
+  position: absolute
+  left: 14px
+  top: 50%
+  transform: translateY(-50%)
+  width: 38px
+  height: 38px
+  line-height: 38px
+  border-radius: 50%
+  background: #222
+  color: #fff
+  text-align: center
+  font-size: 13px
+  font-weight: bold
+  letter-spacing: .5px
+
+// 複製的提示: 頁面下方
+.mt-ng-toast
+  position: fixed
+  left: 50%
+  bottom: 72px
+  z-index: 2000
+  max-width: calc(100vw - 32px)
+  padding: 10px 18px
+  border-radius: 12px
+  background: #222
+  color: #fff
+  font-size: 15px
+  box-shadow: 0 8px 24px rgba(0,0,0,.25)
+  transform: translate(-50%, 20px)
+  opacity: 0
+  pointer-events: none
+  transition: opacity .2s, transform .2s
+  &.on
+    opacity: 1
+    transform: translate(-50%, 0)

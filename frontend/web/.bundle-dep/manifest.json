@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=ba046bdf2856",
+    "url": "/css/mt/index.css?v=ecb04ad0ef71",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=7cabe3da90dc",
+    "url": "/css/mt/index.min.css?v=f040b6606198",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=ef833cd1f1cc",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=3852789378a8",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=010ce9750cb6",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=62ab2c43208b",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -131,7 +131,30 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/moon-blocks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/omikuji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/i-ching.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/name-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/invisible.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -171,7 +194,30 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/moon-blocks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/omikuji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/i-ching.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/name-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/invisible.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -220,7 +266,30 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/moon-blocks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/omikuji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/i-ching.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/name-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/invisible.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -632,12 +701,183 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/moon-blocks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/omikuji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/i-ching.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/name-generator.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/invisible.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
   "/js/user.min.js": {
     "url": "/js/user.min.js?v=89ee6a091ec5",
+    "refs": [],
+    "generations": []
+  },
+  "/js/symbols/index.js": {
+    "url": "/js/symbols/index.js?v=f52b108c810e",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/index.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/invisible.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
+    ],
+    "generations": []
+  },
+  "/js/symbols/index.min.js": {
+    "url": "/js/symbols/index.min.js?v=bfe1e075af14",
+    "refs": [],
+    "generations": []
+  },
+  "/js/tools-code/qr.js": {
+    "url": "/js/tools-code/qr.js?v=fc03c4f6aea2",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug"
+    ],
+    "generations": []
+  },
+  "/js/tools-code/qr.min.js": {
+    "url": "/js/tools-code/qr.min.js?v=5d23cb092129",
+    "refs": [],
+    "generations": []
+  },
+  "/assets/lib/qrcode-generator/main/qrcode.js": {
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-generator.pug"
+    ]
+  },
+  "/js/tarot/index.js": {
+    "url": "/js/tarot/index.js?v=dae17be4c95d",
+    "refs": [],
+    "generations": []
+  },
+  "/js/tarot/index.min.js": {
+    "url": "/js/tarot/index.min.js?v=8363ab1851c9",
+    "refs": [],
+    "generations": []
+  },
+  "/js/tools-code/scan.js": {
+    "url": "/js/tools-code/scan.js?v=c56d4b8c4647",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-scanner.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/qr-code-scanner.pug"
+    ],
+    "generations": []
+  },
+  "/js/tools-code/scan.min.js": {
+    "url": "/js/tools-code/scan.min.js?v=03c49ac60c2d",
+    "refs": [],
+    "generations": []
+  },
+  "/js/omikuji/index.js": {
+    "url": "/js/omikuji/index.js?v=6c07b5851d7f",
+    "refs": [],
+    "generations": []
+  },
+  "/js/omikuji/index.min.js": {
+    "url": "/js/omikuji/index.min.js?v=8b721d277d8d",
+    "refs": [],
+    "generations": []
+  },
+  "/js/fortune/i-ching/index.js": {
+    "url": "/js/fortune/i-ching/index.js?v=727ff27e8132",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/i-ching.pug"
+    ],
+    "generations": []
+  },
+  "/js/fortune/i-ching/index.min.js": {
+    "url": "/js/fortune/i-ching/index.min.js?v=32e4af5d296a",
+    "refs": [],
+    "generations": []
+  },
+  "/js/tools-code/barcode.js": {
+    "url": "/js/tools-code/barcode.js?v=fe410f5926db",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug"
+    ],
+    "generations": []
+  },
+  "/js/tools-code/barcode.min.js": {
+    "url": "/js/tools-code/barcode.min.js?v=0f4bf854dd80",
+    "refs": [],
+    "generations": []
+  },
+  "/js/tools-names/index.js": {
+    "url": "/js/tools-names/index.js?v=6c46c3443c94",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/name-generator.pug"
+    ],
+    "generations": []
+  },
+  "/js/tools-names/index.min.js": {
+    "url": "/js/tools-names/index.min.js?v=038d67ac7e04",
+    "refs": [],
+    "generations": []
+  },
+  "/assets/lib/jsbarcode/main/JsBarcode.all.min.js": {
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/barcode-generator.pug"
+    ]
+  },
+  "/js/symbols/emoji.js": {
+    "url": "/js/symbols/emoji.js?v=e650f1c3bdea",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug"
+    ],
+    "generations": []
+  },
+  "/js/symbols/emoji.min.js": {
+    "url": "/js/symbols/emoji.min.js?v=533ac501c7d9",
+    "refs": [],
+    "generations": []
+  },
+  "/js/symbols/dividers.js": {
+    "url": "/js/symbols/dividers.js?v=1e5137692600",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug"
+    ],
+    "generations": []
+  },
+  "/js/symbols/dividers.min.js": {
+    "url": "/js/symbols/dividers.min.js?v=69742bc004e9",
+    "refs": [],
+    "generations": []
+  },
+  "/js/symbols/stylish-name.js": {
+    "url": "/js/symbols/stylish-name.js?v=8e7018a39c60",
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug"
+    ],
+    "generations": []
+  },
+  "/js/symbols/stylish-name.min.js": {
+    "url": "/js/symbols/stylish-name.min.js?v=3e2bf3754b4e",
     "refs": [],
     "generations": []
   }

@@ -1,0 +1,65 @@
+//- view
+//- 名字裝飾產生器 /symbols/stylish-name/ ( S2, 資料: src/sections/symbols/stylish-name.yaml ). 產生器在 src/ls/symbols/stylish-name.ls:
+//- 輸入名字, 選字型 ( 英數字的 unicode 對照, 由 script 產生按鈕 ), 每個裝飾 ( yaml 的 decos ) 一張卡片, 點了複製.
+//- 卡片是 .mt-sym[data-c] ( 複製 / 最近複製由 symbols/index.ls 處理 ), 放在 .mt-sym-groups 外, 不參與搜尋.
+//- 下方的裝飾符號 ( groups ) 照一般符號格子畫, 不放搜尋列 ( 只有 +symRecent )
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  -
+    var TXT = {
+      label: {en: "Your name", "zh-tw": "輸入名字", ja: "名前を入力"},
+      ph: {en: "Type your name", "zh-tw": "輸入你的名字或暱稱", ja: "名前・ニックネームを入力"},
+      sample: {en: "Name", "zh-tw": "Name", ja: "Name"},
+      font: {en: "Letter style (A-Z, 0-9)", "zh-tw": "英數字體 ( A-Z, 0-9 )", ja: "英数字の書体 (A-Z, 0-9)"},
+      result: {en: "Click a name to copy it", "zh-tw": "點一下就複製", ja: "クリックでコピー"},
+      symbols: {en: "Symbols for Names", "zh-tw": "名字裝飾符號", ja: "名前に使える記号"},
+      hint: {en: "Click a symbol to copy it.", "zh-tw": "點一下符號就會複製.", ja: "記号をクリックするとコピーされます."}
+    };
+    // 字型名稱 ( 對照表在 script; key 與 stylish-name.ls 的 FONTS 相同 )
+    var FONTS = [
+      ["plain", {en: "Normal", "zh-tw": "原樣", ja: "そのまま"}],
+      ["bold-script", {en: "Script", "zh-tw": "草寫", ja: "筆記体"}],
+      ["bold", {en: "Bold", "zh-tw": "粗體", ja: "太字"}],
+      ["bold-italic", {en: "Bold Italic", "zh-tw": "粗斜體", ja: "太字斜体"}],
+      ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ドイツ文字"}],
+      ["double", {en: "Outline", "zh-tw": "空心", ja: "白抜き"}],
+      ["sans-bold", {en: "Sans Bold", "zh-tw": "無襯線粗", ja: "サンセリフ太字"}],
+      ["small-caps", {en: "Small Caps", "zh-tw": "小型大寫", ja: "スモールキャップ"}],
+      ["mono", {en: "Typewriter", "zh-tw": "打字機", ja: "タイプライター"}],
+      ["wide", {en: "Wide", "zh-tw": "全形", ja: "全角"}],
+      ["circled", {en: "Bubbles", "zh-tw": "圓圈", ja: "丸囲み"}],
+      ["squared-dark", {en: "Blocks", "zh-tw": "方塊", ja: "四角"}],
+      ["asian", {en: "Asian Style", "zh-tw": "中文風", ja: "漢字風"}],
+      ["greek-lower", {en: "Greek Style", "zh-tw": "希臘風", ja: "ギリシャ風"}],
+      ["canadian", {en: "Tribal", "zh-tw": "部落風", ja: "トライバル"}]
+    ];
+  +symHero()
+  #info: .inner.mt-sym-info
+    section.mt-nm-tool(data-sample=t(TXT.sample),data-decos=JSON.stringify(page.decos || []))
+      label.mt-nm-label(for="mt-nm-input")= t(TXT.label)
+      input#mt-nm-input.form-control(type="text",maxlength="40",placeholder=t(TXT.ph),autocomplete="off")
+      .mt-nm-flabel= t(TXT.font)
+      .mt-nm-fonts
+        each f, i in FONTS
+          button.mt-nm-font(type="button",data-f=f[0],title=t(f[1]),class=i == 0 ? "on" : null,aria-pressed=i == 0 ? "true" : "false")
+            span.mt-nm-fs Name
+            small= t(f[1])
+    p.mt-sym-hint.text-muted= t(TXT.result)
+    .mt-nm-list
+      //- 沒有 script 時的預設結果 ( 以範例名字 )
+      each d in (page.decos || [])
+        - var s = d.replace("%s", t(TXT.sample))
+        button.mt-sym.mt-nm-card(type="button",data-c=s,data-n="")
+          span.mt-s2-c= s
+    +symRecent()
+    h2.mt-nm-h= t(TXT.symbols)
+    p.mt-sym-hint.text-muted= t(TXT.hint)
+    +s2Groups()
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()
+  +script("/js/symbols/stylish-name.js")

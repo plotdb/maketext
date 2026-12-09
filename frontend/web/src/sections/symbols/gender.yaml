@@ -1,0 +1,77 @@
+# 性別符號 /symbols/gender/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 33
+name: {en: "Gender Symbols", zh-tw: "性別符號", ja: "性別記号"}
+h1: {en: "Gender Symbols ♀ ♂ ⚧", zh-tw: "性別符號 ♀ ♂ ⚧", ja: "性別記号 ♀ ♂ ⚧"}
+title: {en: "Gender Symbols ♀ ♂ ⚧ ⚢ ⚣ Copy and Paste: Male, Female, Transgender · maketext.io", zh-tw: "性別符號 ♀ ♂ ⚧ ⚢ ⚣ 複製貼上: 男、女、跨性別 · maketext.io", ja: "性別記号 ♀ ♂ ⚧ ⚢ ⚣ コピペ: 男性・女性・トランスジェンダー · maketext.io"}
+desc: {en: "Copy and paste gender symbols: female ♀, male ♂, transgender ⚧, intersex ⚥, lesbian ⚢, gay ⚣, non-binary ⚲ and more, plus restroom and pride flag emoji.", zh-tw: "點一下複製性別符號: 女 ♀、男 ♂、跨性別 ⚧、雙性 ⚥、女同志 ⚢、男同志 ⚣、非二元 ⚲ 等, 以及廁所與驕傲旗表情.", ja: "性別記号をワンクリックでコピー: 女性 ♀、男性 ♂、トランスジェンダー ⚧、インターセックス ⚥、レズビアン ⚢、ゲイ ⚣、ノンバイナリー ⚲ など. トイレやプライドフラッグの絵文字も."}
+groups:
+  - key: symbols
+    name: {en: "Gender Symbols", zh-tw: "性別符號", ja: "性別記号"}
+    layout: list
+    items:
+      - {c: "♀", n: {en: "Female Sign", zh-tw: "女性", ja: "女性"}, tags: ["female", "woman", "女", "venus"]}
+      - {c: "♂", n: {en: "Male Sign", zh-tw: "男性", ja: "男性"}, tags: ["male", "man", "男", "mars"]}
+      - {c: "⚧", n: {en: "Male with Stroke and Male and Female Sign", zh-tw: "跨性別", ja: "トランスジェンダー"}, tags: ["transgender", "跨性別"]}
+      - {c: "⚥", n: {en: "Male and Female Sign", zh-tw: "雙性 ( 男女 )", ja: "インターセックス"}, tags: ["intersex", "雙性"]}
+      - {c: "⚢", n: {en: "Doubled Female Sign", zh-tw: "女同志", ja: "レズビアン"}, tags: ["lesbian", "女同志"]}
+      - {c: "⚣", n: {en: "Doubled Male Sign", zh-tw: "男同志", ja: "ゲイ"}, tags: ["gay", "男同志"]}
+      - {c: "⚤", n: {en: "Interlocked Female and Male Sign", zh-tw: "異性戀", ja: "異性愛"}, tags: ["heterosexual", "異性戀"]}
+      - {c: "⚦", n: {en: "Male with Stroke Sign", zh-tw: "帶劃線的男性符號", ja: "斜線付き男性記号"}}
+      - {c: "⚨", n: {en: "Vertical Male with Stroke Sign", zh-tw: "垂直劃線男性符號", ja: "縦線付き男性記号"}}
+      - {c: "⚩", n: {en: "Horizontal Male with Stroke Sign", zh-tw: "水平劃線男性符號", ja: "横線付き男性記号"}}
+      - {c: "⚲", n: {en: "Neuter", zh-tw: "中性 ( 非二元 )", ja: "中性 ( ノンバイナリー )"}, tags: ["neuter", "non-binary", "非二元"]}
+      - {c: "⚪", n: {en: "Medium White Circle", zh-tw: "無性別 ( 圓圈 )", ja: "無性 ( 丸 )"}, tags: ["agender"]}
+      - {c: "☿", n: {en: "Mercury", zh-tw: "水星 ( 雙性 )", ja: "水星 ( 両性 )"}}
+  - key: emoji
+    name: {en: "Gender and Pride Emoji", zh-tw: "性別與驕傲表情", ja: "性別とプライドの絵文字"}
+    items:
+      - {c: "♀️", n: {en: "Female Sign", zh-tw: "女性符號", ja: "女性記号"}}
+      - {c: "♂️", n: {en: "Male Sign", zh-tw: "男性符號", ja: "男性記号"}}
+      - {c: "⚧️", n: {en: "Transgender Symbol", zh-tw: "跨性別符號", ja: "トランスジェンダー記号"}}
+      - {c: "🏳️‍🌈", n: {en: "Rainbow Flag", zh-tw: "彩虹旗", ja: "レインボーフラッグ"}, tags: ["pride", "lgbt", "彩虹"]}
+      - {c: "🏳️‍⚧️", n: {en: "Transgender Flag", zh-tw: "跨性別旗", ja: "トランスジェンダーフラッグ"}}
+      - {c: "🚹", n: {en: "Men's Room", zh-tw: "男廁", ja: "男性用トイレ"}}
+      - {c: "🚺", n: {en: "Women's Room", zh-tw: "女廁", ja: "女性用トイレ"}}
+      - {c: "🚻", n: {en: "Restroom", zh-tw: "洗手間", ja: "トイレ"}}
+      - {c: "🚼", n: {en: "Baby Symbol", zh-tw: "嬰兒符號", ja: "赤ちゃんマーク"}}
+      - {c: "👨", n: {en: "Man", zh-tw: "男人", ja: "男性"}}
+      - {c: "👩", n: {en: "Woman", zh-tw: "女人", ja: "女性"}}
+      - {c: "🧑", n: {en: "Person", zh-tw: "人 ( 不分性別 )", ja: "人 ( 性別なし )"}}
+about:
+  - h:
+      en: "Where the Symbols Come From"
+      zh-tw: "符號的由來"
+      ja: "記号の由来"
+    p:
+      en: "♀ and ♂ began as astronomical symbols for Venus and Mars and were adopted by biologists in the 18th century for female and male. Later combinations built on them: ⚧ joins both with a third stroke for transgender, doubled signs ⚢ ⚣ stand for lesbian and gay, and ⚲ (the neuter sign) is often used for non-binary or agender."
+      zh-tw: "♀ 與 ♂ 原本是金星與火星的天文符號, 18 世紀起被生物學家用來表示雌與雄. 之後發展出各種組合: ⚧ 結合兩者再加一劃代表跨性別, 成對的 ⚢ ⚣ 分別代表女同志與男同志, ⚲ ( 中性符號 ) 則常用來表示非二元或無性別."
+      ja: "♀ と ♂ はもともと金星と火星の天文記号で、18 世紀に生物学で雌と雄を表すのに使われるようになりました. その後さまざまな組み合わせが生まれ、⚧ は両方に線を加えてトランスジェンダーを、二重の ⚢ ⚣ はレズビアンとゲイを表し、⚲ ( 中性の記号 ) はノンバイナリーやアジェンダーを表すのによく使われます."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "With the numeric keypad, <kbd>Alt</kbd> + <kbd>12</kbd> types ♀ and <kbd>Alt</kbd> + <kbd>11</kbd> types ♂. The others can be copied here or found by searching \"gender\" in the <kbd>Win</kbd> + <kbd>.</kbd> panel."
+      zh-tw: "數字鍵盤 <kbd>Alt</kbd> + <kbd>12</kbd> 是 ♀、<kbd>Alt</kbd> + <kbd>11</kbd> 是 ♂. 其他符號從這裡複製, 或在 <kbd>Win</kbd> + <kbd>.</kbd> 面板搜尋 gender. 微軟注音的符號表裡也有 ♀ ♂."
+      ja: "日本語入力で「おす」→ ♂、「めす」→ ♀ に変換できます. テンキーなら <kbd>Alt</kbd> + <kbd>12</kbd> で ♀、<kbd>Alt</kbd> + <kbd>11</kbd> で ♂ です."
+  - h:
+      en: "Mac and Phone"
+      zh-tw: "Mac 與手機"
+      ja: "Mac とスマートフォン"
+    p:
+      en: "Search for \"female\", \"male\" or \"transgender\" in the Mac Character Viewer or the emoji keyboard."
+      zh-tw: "在 Mac 的字元檢視器或手機表情鍵盤搜尋 female、male、transgender."
+      ja: "日本語入力の「おす」「めす」変換か、文字ビューアや絵文字キーボードで female、male、transgender を検索します."
+compat: {en: "♀ ♂ ⚧ ⚢ ⚣ ⚤ ⚥ display on all current systems. ⚦ ⚨ ⚩ ⚲ are in fewer fonts. The transgender flag 🏳️‍⚧️ is a 2020 emoji; older devices show a white flag next to ⚧.", zh-tw: "♀ ♂ ⚧ ⚢ ⚣ ⚤ ⚥ 在目前的系統都能顯示; ⚦ ⚨ ⚩ ⚲ 收錄的字型較少. 跨性別旗 🏳️‍⚧️ 是 2020 年的表情, 舊裝置會顯示成白旗加 ⚧.", ja: "♀ ♂ ⚧ ⚢ ⚣ ⚤ ⚥ は現在の環境で表示できます. ⚦ ⚨ ⚩ ⚲ は対応フォントが少なめです. トランスジェンダーフラッグ 🏳️‍⚧️ は 2020 年の絵文字で、古い端末では白旗と ⚧ が並んで表示されます."}
+faq:
+  - q:
+      en: "Which symbol means non-binary?"
+      zh-tw: "非二元性別用哪個符號?"
+      ja: "ノンバイナリーを表す記号は?"
+    a:
+      en: "There is no single official one. ⚲ (neuter) is the most common choice; some people use ⚪ or the non-binary flag colors instead."
+      zh-tw: "沒有統一的官方符號, 最常見的是 ⚲ ( 中性符號 ), 也有人用 ⚪ 或非二元旗的顏色."
+      ja: "公式に決まった記号はありません. よく使われるのは ⚲ ( 中性の記号 ) で、⚪ や旗の色で表す人もいます."
+related: [zodiac, hearts, shapes]

@@ -1,0 +1,232 @@
+# QR Code 產生器 /tools/qr-code-generator/ ( view: src/pug/tools/qr-code-generator.pug, js: src/ls/tools-code/qr.ls )
+# ui: 介面文字 ( pug 與 js 共用, js 由 #tc-i18n 取得 ); seo: 頁尾說明 ( html ); faq: 常見問題 ( 也輸出 FAQPage 結構化資料 )
+langs: [zh-tw, ja]
+order: 10
+name: {en: QR Code Generator, zh-tw: QR Code 產生器, ja: QRコード作成}
+title:
+  en: "QR Code Generator - Free, Custom Colors, Logo & SVG · maketext.io"
+  zh-tw: "QR Code 產生器 - 免費、自訂顏色、加 Logo、下載 SVG · maketext.io"
+  ja: "QRコード作成 - 無料・色とロゴを自由に・SVG対応 · maketext.io"
+desc:
+  en: "Free QR code generator for links, text, Wi-Fi, contacts, email, SMS and map locations. Pick colors and dot shapes, add a logo and a Scan me frame, then download PNG or SVG. Runs in your browser; nothing is uploaded."
+  zh-tw: "免費 QR Code 產生器：網址、文字、Wi-Fi、聯絡人、Email、簡訊、地圖位置都能做。可改顏色與點的形狀、放 Logo、加「掃我」外框，下載 PNG 或 SVG。全部在瀏覽器執行，不上傳任何資料。"
+  ja: "リンク、テキスト、Wi-Fi、連絡先、メール、SMS、地図の位置を QR コードに。色やドットの形を変えたり、ロゴや「Scan me」枠を付けたりして PNG / SVG で保存できます。処理はすべてブラウザ内で行い、データは送信されません。"
+h1: {en: QR Code Generator, zh-tw: QR Code 產生器, ja: QRコード作成ツール}
+lead:
+  en: "Make a QR code for a link, Wi-Fi, contact card and more. Style it, add your logo, and download PNG or SVG. Every code is test-scanned before you download it."
+  zh-tw: "把網址、Wi-Fi、名片等內容做成 QR Code，自訂樣式、放上 Logo，下載 PNG 或 SVG。每個 QR Code 在下載前都會先自動掃描測試。"
+  ja: "リンクや Wi-Fi、連絡先などを QR コードに。デザインを整えてロゴを入れ、PNG / SVG で保存。ダウンロード前に読み取りテストも自動で行います。"
+ui:
+  t-url: {en: Website, zh-tw: 網址, ja: URL}
+  t-text: {en: Text, zh-tw: 文字, ja: テキスト}
+  t-wifi: {en: Wi-Fi, zh-tw: Wi-Fi, ja: Wi-Fi}
+  t-vcard: {en: Contact, zh-tw: 聯絡人, ja: 連絡先}
+  t-email: {en: Email, zh-tw: Email, ja: メール}
+  t-phone: {en: Phone, zh-tw: 電話, ja: 電話}
+  t-sms: {en: SMS, zh-tw: 簡訊, ja: SMS}
+  t-geo: {en: Location, zh-tw: 地圖位置, ja: 地図の位置}
+  url: {en: Website URL, zh-tw: 網址, ja: URL}
+  text: {en: Text, zh-tw: 文字內容, ja: テキスト}
+  ssid: {en: Network name (SSID), zh-tw: 網路名稱 (SSID), ja: ネットワーク名 (SSID)}
+  pass: {en: Password, zh-tw: 密碼, ja: パスワード}
+  enc: {en: Security, zh-tw: 加密方式, ja: セキュリティ}
+  enc-none: {en: None (open network), zh-tw: 無 (開放網路), ja: なし (オープン)}
+  hidden: {en: Hidden network, zh-tw: 隱藏的網路, ja: ステルス (非公開) ネットワーク}
+  first: {en: First name, zh-tw: 名, ja: 名}
+  last: {en: Last name, zh-tw: 姓, ja: 姓}
+  org: {en: Company, zh-tw: 公司, ja: 会社}
+  job: {en: Job title, zh-tw: 職稱, ja: 役職}
+  tel: {en: Phone, zh-tw: 電話, ja: 電話番号}
+  mail: {en: Email, zh-tw: Email, ja: メールアドレス}
+  site: {en: Website, zh-tw: 網站, ja: Web サイト}
+  addr: {en: Address, zh-tw: 地址, ja: 住所}
+  to: {en: Send to, zh-tw: 收件人, ja: 宛先}
+  subject: {en: Subject, zh-tw: 主旨, ja: 件名}
+  body: {en: Message, zh-tw: 內容, ja: 本文}
+  number: {en: Phone number, zh-tw: 電話號碼, ja: 電話番号}
+  lat: {en: Latitude, zh-tw: 緯度, ja: 緯度}
+  lng: {en: Longitude, zh-tw: 經度, ja: 経度}
+  geo-fmt: {en: Opens as, zh-tw: 開啟方式, ja: 開き方}
+  geo-maps: {en: Google Maps link (all phones), zh-tw: Google 地圖連結 (所有手機), ja: Google マップのリンク (全機種)}
+  geo-uri: {en: "geo: URI (Android map apps)", zh-tw: "geo: URI (Android 地圖 App)", ja: "geo: URI (Android の地図アプリ)"}
+  geo-tip: {en: "Tip: in Google Maps, right-click a place and click the numbers to copy its coordinates.", zh-tw: "小技巧：在 Google 地圖上按右鍵，點一下出現的數字就能複製座標。", ja: "ヒント: Google マップで場所を右クリックし、表示された数字をクリックすると座標をコピーできます。"}
+  design: {en: Design, zh-tw: 樣式, ja: デザイン}
+  fg: {en: Dots, zh-tw: 點的顏色, ja: ドットの色}
+  bg: {en: Background, zh-tw: 背景, ja: 背景}
+  transparent: {en: Transparent, zh-tw: 透明, ja: 透明}
+  eye-color: {en: Eyes, zh-tw: 定位點顏色, ja: 目の色}
+  same: {en: Same as dots, zh-tw: 同點的顏色, ja: ドットと同じ}
+  dots: {en: Dot shape, zh-tw: 點的形狀, ja: ドットの形}
+  d-square: {en: Square, zh-tw: 方形, ja: 四角}
+  d-rounded: {en: Rounded, zh-tw: 圓角, ja: 角丸}
+  d-dots: {en: Dots, zh-tw: 圓點, ja: 丸}
+  d-smooth: {en: Smooth, zh-tw: 平滑相連, ja: なめらか}
+  d-diamond: {en: Diamond, zh-tw: 菱形, ja: ひし形}
+  eye-outer: {en: Eye frame, zh-tw: 定位點外框, ja: 目の外枠}
+  eye-inner: {en: Eye center, zh-tw: 定位點中心, ja: 目の中心}
+  e-square: {en: Square, zh-tw: 方形, ja: 四角}
+  e-rounded: {en: Rounded, zh-tw: 圓角, ja: 角丸}
+  e-circle: {en: Circle, zh-tw: 圓形, ja: 円}
+  e-leaf: {en: Leaf, zh-tw: 葉形, ja: リーフ}
+  logo: {en: Logo, zh-tw: Logo, ja: ロゴ}
+  logo-pick: {en: Add logo image, zh-tw: 選擇 Logo 圖片, ja: ロゴ画像を選ぶ}
+  logo-remove: {en: Remove, zh-tw: 移除, ja: 削除}
+  logo-size: {en: Logo size, zh-tw: Logo 大小, ja: ロゴの大きさ}
+  logo-clear: {en: Clear dots behind logo, zh-tw: 清空 Logo 底下的點, ja: ロゴの下のドットを消す}
+  logo-note: {en: "Your image stays on your device.", zh-tw: 圖片只在你的裝置上處理。, ja: 画像はお使いの端末内だけで処理されます。}
+  frame: {en: Frame, zh-tw: 外框, ja: フレーム}
+  f-none: {en: None, zh-tw: 無, ja: なし}
+  f-below: {en: Text below, zh-tw: 下方文字, ja: 下に文字}
+  f-bottom: {en: Frame + bottom label, zh-tw: 外框 + 下方標籤, ja: 枠 + 下ラベル}
+  f-top: {en: Frame + top label, zh-tw: 外框 + 上方標籤, ja: 枠 + 上ラベル}
+  frame-text: {en: Frame text, zh-tw: 外框文字, ja: フレームの文字}
+  frame-default: {en: SCAN ME, zh-tw: 掃我, ja: 読み取ってね}
+  frame-color: {en: Frame color, zh-tw: 外框顏色, ja: 枠の色}
+  frame-text-color: {en: Label text, zh-tw: 標籤文字顏色, ja: ラベルの文字色}
+  advanced: {en: Advanced, zh-tw: 進階, ja: 詳細設定}
+  ec: {en: Error correction, zh-tw: 容錯等級, ja: 誤り訂正レベル}
+  ec-L: {en: "L · 7%", zh-tw: "L · 7%", ja: "L · 7%"}
+  ec-M: {en: "M · 15%", zh-tw: "M · 15%", ja: "M · 15%"}
+  ec-Q: {en: "Q · 25%", zh-tw: "Q · 25%", ja: "Q · 25%"}
+  ec-H: {en: "H · 30% (best with a logo)", zh-tw: "H · 30% (加 Logo 時建議)", ja: "H · 30% (ロゴ付きに推奨)"}
+  margin: {en: Quiet zone (border), zh-tw: 留白 (邊界), ja: 余白 (クワイエットゾーン)}
+  png-size: {en: PNG size, zh-tw: PNG 尺寸, ja: PNG サイズ}
+  dl-png: {en: Download PNG, zh-tw: 下載 PNG, ja: PNG を保存}
+  dl-svg: {en: SVG, zh-tw: SVG, ja: SVG}
+  copy-img: {en: Copy image, zh-tw: 複製圖片, ja: 画像をコピー}
+  copied: {en: Copied, zh-tw: 已複製, ja: コピーしました}
+  checking: {en: Test scanning…, zh-tw: 掃描測試中…, ja: 読み取りテスト中…}
+  ok: {en: "Scan test passed: the code reads back exactly.", zh-tw: 掃描測試通過：可以正確讀出內容。, ja: 読み取りテスト OK：内容を正しく読み取れました。}
+  inverted: {en: "Only readable as inverted colors (light dots on dark). Many phone cameras can't read that; use darker dots on a lighter background.", zh-tw: 只能以反色 (深底淺點) 讀出，很多手機相機讀不到；請改用淺色背景配深色的點。, ja: 色を反転したとき (暗い背景に明るいドット) しか読めません。読めないスマホも多いので、明るい背景に暗いドットにしてください。}
+  fail: {en: "Scan test failed: this code can't be read back. Raise the contrast, make the logo smaller or use a higher error correction level.", zh-tw: 掃描測試失敗：讀不出這個 QR Code。請提高顏色對比、把 Logo 縮小，或調高容錯等級。, ja: 読み取りテスト失敗：この QR コードは読み取れません。コントラストを上げる、ロゴを小さくする、誤り訂正レベルを上げるなどを試してください。}
+  mismatch: {en: "Scan test read different content than expected. Try a higher error correction level or a smaller logo.", zh-tw: 掃描讀到的內容與預期不同。請調高容錯等級或縮小 Logo。, ja: 読み取った内容が一致しません。誤り訂正レベルを上げるか、ロゴを小さくしてください。}
+  low-contrast: {en: "Low contrast between dots and background: some phones may struggle.", zh-tw: 點與背景的對比偏低，部分手機可能掃不到。, ja: ドットと背景のコントラストが低めです。読み取りにくい端末があるかもしれません。}
+  empty: {en: Fill in the content above to make your QR code., zh-tw: 在上方輸入內容就會產生 QR Code。, ja: 上の欄に内容を入力すると QR コードが作られます。}
+  overflow: {en: "Too much content for one QR code. Shorten it or use a lower error correction level.", zh-tw: 內容太多，放不進一個 QR Code。請縮短內容或降低容錯等級。, ja: 内容が多すぎて 1 つの QR コードに入りません。短くするか、誤り訂正レベルを下げてください。}
+  bad-geo: {en: "Latitude must be between -90 and 90 and longitude between -180 and 180.", zh-tw: 緯度要在 -90 到 90 之間，經度要在 -180 到 180 之間。, ja: 緯度は -90〜90、経度は -180〜180 の範囲で入力してください。}
+  bad-img: {en: "This image can't be read. Try a PNG, JPG or SVG file.", zh-tw: 無法讀取這張圖片，請改用 PNG、JPG 或 SVG。, ja: この画像は読み込めません。PNG、JPG、SVG を使ってください。}
+  info: {en: "{c} characters · version {v} · {n}×{n} modules", zh-tw: "{c} 個字元 · 版本 {v} · {n}×{n} 格", ja: "{c} 文字 · バージョン {v} · {n}×{n} セル"}
+  content: {en: Encoded content, zh-tw: 編碼內容, ja: エンコードされる内容}
+seo:
+  - h: {en: How to Make a QR Code, zh-tw: 如何製作 QR Code, ja: QR コードの作り方}
+    html:
+      en: |
+        <ol>
+        <li>Choose what the code should do: open a website, show text, join a Wi-Fi network, save a contact, start an email, call, send an SMS or open a map location.</li>
+        <li>Fill in the fields. The code updates as you type, and the exact content it stores is shown under the preview.</li>
+        <li>Style it: colors, dot shape, eyes, a logo and a frame with a call to action such as “Scan me”.</li>
+        <li>Wait for the green <b>scan test passed</b> message, then download PNG for screens and documents or SVG for print and design tools.</li>
+        </ol>
+        <p>Everything happens in your browser. Your links, Wi-Fi passwords, contact details and logo are never sent to our server.</p>
+      zh-tw: |
+        <ol>
+        <li>選擇用途：開網頁、顯示文字、連 Wi-Fi、存聯絡人、寄 Email、打電話、傳簡訊或打開地圖位置。</li>
+        <li>填入內容。QR Code 會即時更新，預覽下方會顯示實際編進去的內容。</li>
+        <li>調整樣式：顏色、點的形狀、定位點、Logo，以及寫著「掃我」等文字的外框。</li>
+        <li>看到綠色的<b>掃描測試通過</b>後再下載：螢幕與文件用 PNG，印刷與設計軟體用 SVG。</li>
+        </ol>
+        <p>所有處理都在你的瀏覽器裡完成。網址、Wi-Fi 密碼、聯絡資料與 Logo 都不會傳到我們的伺服器。</p>
+      ja: |
+        <ol>
+        <li>用途を選びます：Web サイトを開く、テキストを表示、Wi-Fi に接続、連絡先を保存、メール・電話・SMS、地図の位置を開く。</li>
+        <li>項目を入力します。QR コードはその場で更新され、実際に埋め込まれる内容はプレビューの下に表示されます。</li>
+        <li>色、ドットの形、目 (位置検出パターン)、ロゴ、「Scan me」などの文字が入ったフレームでデザインします。</li>
+        <li>緑色の<b>読み取りテスト OK</b> を確認してからダウンロード。画面や資料には PNG、印刷やデザインソフトには SVG がおすすめです。</li>
+        </ol>
+        <p>処理はすべてブラウザ内で行われます。URL、Wi-Fi のパスワード、連絡先、ロゴがサーバーに送られることはありません。</p>
+  - h: {en: What Each QR Code Type Contains, zh-tw: 各類型 QR Code 的格式, ja: 種類ごとの QR コードの中身}
+    html:
+      en: |
+        <p>A QR code only stores text. Phones recognize a few standard formats and offer the matching action:</p>
+        <ul>
+        <li><b>Website</b>: the URL itself, e.g. <code>https://maketext.io/</code>. We add <code>https://</code> if you leave it out.</li>
+        <li><b>Wi-Fi</b>: <code>WIFI:T:WPA;S:MyNetwork;P:secret123;;</code>. <code>T</code> is the security (WPA, WEP or nopass), <code>S</code> the network name, <code>P</code> the password and <code>H:true</code> marks a hidden network. The characters <code>\ ; , : "</code> are escaped with a backslash. iPhone and Android cameras both join the network with one tap; WPA2 and WPA3 networks use <code>WPA</code>.</li>
+        <li><b>Contact</b>: a vCard 3.0 block (<code>BEGIN:VCARD</code> … <code>END:VCARD</code>) with name, company, phone, email, website and address. The phone offers to save it as a new contact.</li>
+        <li><b>Email</b>: <code>mailto:name@example.com?subject=Hello&amp;body=…</code>, which opens a new message in the mail app.</li>
+        <li><b>Phone</b>: <code>tel:+15551234567</code>. Use the international format with <code>+</code> and the country code if people may scan it abroad.</li>
+        <li><b>SMS</b>: <code>SMSTO:+15551234567:Your message</code>, which opens the messages app with the text filled in. The person still has to press send.</li>
+        <li><b>Location</b>: either a Google Maps link (<code>https://maps.google.com/?q=25.0339,121.5645</code>), which works on every phone, or a <code>geo:25.0339,121.5645</code> URI, which Android hands to any installed map app.</li>
+        </ul>
+      zh-tw: |
+        <p>QR Code 裡存的其實只是文字。手機認得幾種標準格式，掃到時會提供對應的動作：</p>
+        <ul>
+        <li><b>網址</b>：就是網址本身，例如 <code>https://maketext.io/</code>。沒寫 <code>https://</code> 時會自動補上。</li>
+        <li><b>Wi-Fi</b>：<code>WIFI:T:WPA;S:我的網路;P:secret123;;</code>。<code>T</code> 是加密方式 (WPA、WEP 或 nopass)，<code>S</code> 是網路名稱，<code>P</code> 是密碼，<code>H:true</code> 表示隱藏的網路。內容中的 <code>\ ; , : "</code> 要在前面加反斜線。iPhone 和 Android 的相機掃了都能一鍵連線；WPA2、WPA3 都選 <code>WPA</code>。</li>
+        <li><b>聯絡人</b>：vCard 3.0 格式 (<code>BEGIN:VCARD</code> … <code>END:VCARD</code>)，含姓名、公司、電話、Email、網站與地址，手機會詢問是否存成新聯絡人。</li>
+        <li><b>Email</b>：<code>mailto:name@example.com?subject=你好&amp;body=…</code>，會在郵件 App 開一封新信。</li>
+        <li><b>電話</b>：<code>tel:+886912345678</code>。如果可能在國外被掃，請用 <code>+</code> 加國碼的國際格式。</li>
+        <li><b>簡訊</b>：<code>SMSTO:0912345678:簡訊內容</code>，會打開簡訊 App 並填好內容，仍需由對方按下傳送。</li>
+        <li><b>地圖位置</b>：Google 地圖連結 (<code>https://maps.google.com/?q=25.0339,121.5645</code>) 在所有手機都能開；<code>geo:25.0339,121.5645</code> 則是由 Android 交給已安裝的地圖 App 開啟。</li>
+        </ul>
+      ja: |
+        <p>QR コードに入っているのはテキストだけです。スマホはいくつかの標準形式を認識して、対応する操作を提案します。</p>
+        <ul>
+        <li><b>URL</b>：URL そのもの。例：<code>https://maketext.io/</code>。<code>https://</code> を省略した場合は自動で補います。</li>
+        <li><b>Wi-Fi</b>：<code>WIFI:T:WPA;S:MyNetwork;P:secret123;;</code>。<code>T</code> はセキュリティ (WPA / WEP / nopass)、<code>S</code> はネットワーク名、<code>P</code> はパスワード、<code>H:true</code> はステルスネットワークです。<code>\ ; , : "</code> の前にはバックスラッシュを付けます。iPhone も Android もカメラで読み取ればワンタップで接続できます。WPA2 / WPA3 は <code>WPA</code> を選びます。</li>
+        <li><b>連絡先</b>：vCard 3.0 (<code>BEGIN:VCARD</code> … <code>END:VCARD</code>)。名前、会社、電話、メール、Web サイト、住所を含み、スマホは新しい連絡先として保存するか尋ねます。</li>
+        <li><b>メール</b>：<code>mailto:name@example.com?subject=こんにちは&amp;body=…</code>。メールアプリで新規メッセージが開きます。</li>
+        <li><b>電話</b>：<code>tel:+81312345678</code>。海外で読み取られる可能性があるなら、<code>+</code> と国番号を付けた国際形式にしましょう。</li>
+        <li><b>SMS</b>：<code>SMSTO:09012345678:本文</code>。メッセージアプリが本文入りで開きます (送信は相手が行います)。</li>
+        <li><b>地図の位置</b>：Google マップのリンク (<code>https://maps.google.com/?q=35.6812,139.7671</code>) はどのスマホでも開けます。<code>geo:35.6812,139.7671</code> は Android がインストール済みの地図アプリで開きます。</li>
+        </ul>
+  - h: {en: Design Tips That Keep It Scannable, zh-tw: 好看又掃得到的設計要點, ja: 読み取れるデザインのコツ}
+    html:
+      en: |
+        <ul>
+        <li><b>Dark on light.</b> Keep the dots clearly darker than the background. Light dots on a dark background (inverted) are not read by many phone cameras.</li>
+        <li><b>Logo size.</b> A logo covers part of the code, which error correction has to make up for. Use level H and keep the logo under about a quarter of the width. The scan test tells you when it is too big.</li>
+        <li><b>Quiet zone.</b> Leave an empty border around the code. The standard asks for 4 modules; 2 is usually fine on a plain background.</li>
+        <li><b>Print size.</b> Print it at least 2 cm (0.8 in) wide. A useful rule: the scanning distance is about 10 times the code width, so a poster read from 2 m needs a code about 20 cm wide.</li>
+        <li><b>Keep it short.</b> Less content means bigger dots, which scan faster and from farther away.</li>
+        </ul>
+      zh-tw: |
+        <ul>
+        <li><b>深色的點、淺色的背景。</b>點要明顯比背景深。淺點深底 (反色) 的 QR Code，很多手機相機讀不到。</li>
+        <li><b>Logo 大小。</b>Logo 會蓋住部分資料，要靠容錯補回來。請用 H 等級，Logo 寬度大約不超過四分之一。太大時掃描測試會提醒你。</li>
+        <li><b>留白。</b>QR Code 四周要留空白，標準是 4 格；背景單純時留 2 格通常也沒問題。</li>
+        <li><b>印刷尺寸。</b>至少印 2 公分寬。經驗法則：掃描距離約是 QR Code 寬度的 10 倍，所以從 2 公尺外看的海報，QR Code 大約要 20 公分寬。</li>
+        <li><b>內容越短越好。</b>內容少，點就大，掃得更快也更遠。</li>
+        </ul>
+      ja: |
+        <ul>
+        <li><b>明るい背景に暗いドット。</b>ドットは背景よりはっきり暗くします。暗い背景に明るいドット (反転) は、読めないスマホが多くあります。</li>
+        <li><b>ロゴの大きさ。</b>ロゴはデータの一部を隠すので、誤り訂正で補う必要があります。レベル H にして、ロゴは幅のおよそ 4 分の 1 以下に。大きすぎると読み取りテストが知らせます。</li>
+        <li><b>余白。</b>コードの周りに何もない余白を残します。規格では 4 セル分、背景が無地なら 2 セルでもたいてい大丈夫です。</li>
+        <li><b>印刷サイズ。</b>最低 2 cm 幅で印刷しましょう。目安として、読み取る距離はコード幅の約 10 倍。2 m 離れて見るポスターなら約 20 cm 幅が必要です。</li>
+        <li><b>内容は短く。</b>内容が少ないほどドットが大きくなり、速く、遠くから読めます。</li>
+        </ul>
+faq:
+  - q: {en: Do these QR codes expire?, zh-tw: 這些 QR Code 會過期嗎？, ja: QR コードに有効期限はありますか？}
+    a:
+      en: "No. They are static codes: the content is stored in the pattern itself, not behind a redirect on our server, so they keep working forever with no account or subscription. The flip side is that you can't change the content after printing, so make sure a link will stay online."
+      zh-tw: 不會。這是靜態 QR Code，內容直接存在圖案裡，不經過我們伺服器的轉址，所以不需要帳號或訂閱，可以永久使用。相對地，印出後就不能再改內容，請確認網址會長期有效。
+      ja: ありません。内容を図柄そのものに保存する静的な QR コードで、当サイトのサーバーを経由するリダイレクトではないため、アカウントや契約なしでずっと使えます。そのかわり印刷後に内容は変更できないので、リンク先が長く残るか確認してください。
+  - q: {en: Can I use them commercially?, zh-tw: 可以商業使用嗎？, ja: 商用利用できますか？}
+    a:
+      en: "Yes. The codes you make are yours to use on products, packaging, menus, flyers and ads, free and without attribution. “QR Code” is a registered trademark of DENSO WAVE, but the codes themselves are free to use."
+      zh-tw: 可以。產生的 QR Code 可以用在商品、包裝、菜單、傳單和廣告上，免費且不需標示來源。「QR Code」是 DENSO WAVE 的註冊商標，但 QR Code 本身可以自由使用。
+      ja: はい。作成した QR コードは商品、パッケージ、メニュー、チラシ、広告などに無料で使え、クレジット表記も不要です。「QR コード」はデンソーウェーブの登録商標ですが、コード自体は自由に利用できます。
+  - q: {en: Is my data uploaded anywhere?, zh-tw: 我的資料會被上傳嗎？, ja: データはどこかに送信されますか？}
+    a:
+      en: "No. The code is generated and test-scanned by JavaScript in your browser. Wi-Fi passwords, contact details and logos never leave your device, and the page keeps working offline once it has loaded."
+      zh-tw: 不會。QR Code 的產生與掃描測試都由你瀏覽器裡的 JavaScript 完成，Wi-Fi 密碼、聯絡資料與 Logo 都不會離開你的裝置。頁面載入後即使離線也能使用。
+      ja: いいえ。QR コードの生成も読み取りテストも、ブラウザ内の JavaScript で行います。Wi-Fi のパスワード、連絡先、ロゴが端末の外に出ることはなく、ページを読み込んだ後はオフラインでも使えます。
+  - q: {en: Which error correction level should I choose?, zh-tw: 容錯等級要選哪個？, ja: 誤り訂正レベルはどれを選べばいいですか？}
+    a:
+      en: "Higher levels survive more damage or covering (up to about 30% at H) but make the code denser. M is a good default; use H when you add a logo or the code may get scratched or dirty."
+      zh-tw: 等級越高，能承受越多的污損或遮蓋 (H 約 30%)，但點會更密。一般用 M 即可；加 Logo 或可能被刮傷、弄髒時用 H。
+      ja: レベルが高いほど汚れや欠けに強くなります (H で約 30%) が、コードは細かくなります。普段は M、ロゴを入れるときや傷・汚れが心配な場所では H がおすすめです。
+  - q: {en: PNG or SVG?, zh-tw: 要下載 PNG 還是 SVG？, ja: PNG と SVG のどちらがいいですか？}
+    a:
+      en: "PNG works everywhere: websites, slides, documents and social media. SVG is a vector file that stays sharp at any size, which is best for print, signs and tools such as Illustrator, Figma or Canva."
+      zh-tw: PNG 到處都能用：網站、簡報、文件、社群貼文。SVG 是向量檔，放多大都清晰，適合印刷、招牌，以及 Illustrator、Figma、Canva 等設計工具。
+      ja: PNG は Web、スライド、文書、SNS などどこでも使えます。SVG はベクター形式で、どれだけ拡大してもくっきりしているため、印刷物や看板、Illustrator・Figma・Canva などに向いています。
+  - q: {en: How can I scan a QR code from an image?, zh-tw: 怎麼讀取圖片裡的 QR Code？, ja: 画像の中の QR コードを読み取るには？}
+    a:
+      en: 'Use our <a href="{scanner}">QR code scanner</a>: upload or paste a screenshot, or point your camera at the code.'
+      zh-tw: '請用我們的 <a href="{scanner}">QR Code 掃描器</a>：上傳或貼上截圖，或用相機對準 QR Code。'
+      ja: '<a href="{scanner}">QR コードリーダー</a>をどうぞ。スクリーンショットをアップロード・貼り付けするか、カメラを向けてください。'
+credits:
+  en: 'Made with <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="nofollow noopener" target="_blank">qrcode-generator</a> by Kazuhiko Arase (MIT License) and test-scanned with <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0). QR Code is a registered trademark of DENSO WAVE INCORPORATED.'
+  zh-tw: '使用 Kazuhiko Arase 的 <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="nofollow noopener" target="_blank">qrcode-generator</a> (MIT 授權) 產生，並以 <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0) 做掃描測試。QR Code 是 DENSO WAVE INCORPORATED 的註冊商標。'
+  ja: '生成には Kazuhiko Arase 氏の <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="nofollow noopener" target="_blank">qrcode-generator</a> (MIT License)、読み取りテストには <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0) を使っています。QR コードは株式会社デンソーウェーブの登録商標です。'

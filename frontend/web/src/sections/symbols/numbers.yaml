@@ -1,0 +1,342 @@
+# 數字符號 /symbols/numbers/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 22
+name: {en: "Number Symbols", zh-tw: "數字符號", ja: "数字の記号"}
+h1: {en: "Number Symbols: Circled, Roman, Superscript", zh-tw: "數字符號: 圈圈數字、羅馬數字、上下標", ja: "数字の記号: 丸数字・ローマ数字・上付き"}
+title: {en: "Circled Numbers ① ② ③, Roman Numerals Ⅳ, Superscript ² Copy and Paste · maketext.io", zh-tw: "圈圈數字 ① ② ③、羅馬數字 Ⅳ、上標 ² 下標 ₂ 複製貼上 · maketext.io", ja: "丸数字 ① ② ③・ローマ数字 Ⅳ・上付き ² 下付き ₂ コピペ · maketext.io"}
+desc: {en: "Copy and paste number symbols: circled numbers ① to ㊿, black circled ❶ ❷, parenthesized ⑴, Roman numerals Ⅰ Ⅱ Ⅲ, superscript ⁰ ¹ ² and subscript ₀ ₁ ₂, full-width digits and keycap emoji 1️⃣.", zh-tw: "點一下複製數字符號: 圈圈數字 ① 到 ㊿、黑底圈圈 ❶ ❷、括號數字 ⑴、羅馬數字 Ⅰ Ⅱ Ⅲ、上標 ⁰ ¹ ² 與下標 ₀ ₁ ₂、全形數字和數字鍵表情 1️⃣.", ja: "数字の記号をワンクリックでコピー: 丸数字 ① 〜 ㊿、黒丸数字 ❶ ❷、かっこ数字 ⑴、ローマ数字 Ⅰ Ⅱ Ⅲ、上付き ⁰ ¹ ² と下付き ₀ ₁ ₂、全角数字、キーキャップ絵文字 1️⃣."}
+groups:
+  - key: circled
+    name: {en: "Circled Numbers 0–50", zh-tw: "圈圈數字 0–50", ja: "丸数字 0〜50"}
+    desc: {en: "① to ⑳ work everywhere; ㉑ to ㊿ are in most Chinese, Japanese and Korean fonts.", zh-tw: "① 到 ⑳ 幾乎都能顯示; ㉑ 到 ㊿ 在大部分中日韓字型裡都有.", ja: "① 〜 ⑳ はどこでも表示でき、㉑ 〜 ㊿ もほとんどの日本語フォントにあります."}
+    items:
+      - {c: "⓪", n: {en: "Circled Digit Zero", zh-tw: "圈圈數字 0", ja: "丸数字 0"}}
+      - {c: "①", n: {en: "Circled Digit One", zh-tw: "圈圈數字 1", ja: "丸数字 1"}}
+      - {c: "②", n: {en: "Circled Digit Two", zh-tw: "圈圈數字 2", ja: "丸数字 2"}}
+      - {c: "③", n: {en: "Circled Digit Three", zh-tw: "圈圈數字 3", ja: "丸数字 3"}}
+      - {c: "④", n: {en: "Circled Digit Four", zh-tw: "圈圈數字 4", ja: "丸数字 4"}}
+      - {c: "⑤", n: {en: "Circled Digit Five", zh-tw: "圈圈數字 5", ja: "丸数字 5"}}
+      - {c: "⑥", n: {en: "Circled Digit Six", zh-tw: "圈圈數字 6", ja: "丸数字 6"}}
+      - {c: "⑦", n: {en: "Circled Digit Seven", zh-tw: "圈圈數字 7", ja: "丸数字 7"}}
+      - {c: "⑧", n: {en: "Circled Digit Eight", zh-tw: "圈圈數字 8", ja: "丸数字 8"}}
+      - {c: "⑨", n: {en: "Circled Digit Nine", zh-tw: "圈圈數字 9", ja: "丸数字 9"}}
+      - {c: "⑩", n: {en: "Circled Number Ten", zh-tw: "圈圈數字 10", ja: "丸数字 10"}}
+      - {c: "⑪", n: {en: "Circled Number Eleven", zh-tw: "圈圈數字 11", ja: "丸数字 11"}}
+      - {c: "⑫", n: {en: "Circled Number Twelve", zh-tw: "圈圈數字 12", ja: "丸数字 12"}}
+      - {c: "⑬", n: {en: "Circled Number Thirteen", zh-tw: "圈圈數字 13", ja: "丸数字 13"}}
+      - {c: "⑭", n: {en: "Circled Number Fourteen", zh-tw: "圈圈數字 14", ja: "丸数字 14"}}
+      - {c: "⑮", n: {en: "Circled Number Fifteen", zh-tw: "圈圈數字 15", ja: "丸数字 15"}}
+      - {c: "⑯", n: {en: "Circled Number Sixteen", zh-tw: "圈圈數字 16", ja: "丸数字 16"}}
+      - {c: "⑰", n: {en: "Circled Number Seventeen", zh-tw: "圈圈數字 17", ja: "丸数字 17"}}
+      - {c: "⑱", n: {en: "Circled Number Eighteen", zh-tw: "圈圈數字 18", ja: "丸数字 18"}}
+      - {c: "⑲", n: {en: "Circled Number Nineteen", zh-tw: "圈圈數字 19", ja: "丸数字 19"}}
+      - {c: "⑳", n: {en: "Circled Number Twenty", zh-tw: "圈圈數字 20", ja: "丸数字 20"}}
+      - {c: "㉑", n: {en: "Circled Number Twenty One", zh-tw: "圈圈數字 21", ja: "丸数字 21"}}
+      - {c: "㉒", n: {en: "Circled Number Twenty Two", zh-tw: "圈圈數字 22", ja: "丸数字 22"}}
+      - {c: "㉓", n: {en: "Circled Number Twenty Three", zh-tw: "圈圈數字 23", ja: "丸数字 23"}}
+      - {c: "㉔", n: {en: "Circled Number Twenty Four", zh-tw: "圈圈數字 24", ja: "丸数字 24"}}
+      - {c: "㉕", n: {en: "Circled Number Twenty Five", zh-tw: "圈圈數字 25", ja: "丸数字 25"}}
+      - {c: "㉖", n: {en: "Circled Number Twenty Six", zh-tw: "圈圈數字 26", ja: "丸数字 26"}}
+      - {c: "㉗", n: {en: "Circled Number Twenty Seven", zh-tw: "圈圈數字 27", ja: "丸数字 27"}}
+      - {c: "㉘", n: {en: "Circled Number Twenty Eight", zh-tw: "圈圈數字 28", ja: "丸数字 28"}}
+      - {c: "㉙", n: {en: "Circled Number Twenty Nine", zh-tw: "圈圈數字 29", ja: "丸数字 29"}}
+      - {c: "㉚", n: {en: "Circled Number Thirty", zh-tw: "圈圈數字 30", ja: "丸数字 30"}}
+      - {c: "㉛", n: {en: "Circled Number Thirty One", zh-tw: "圈圈數字 31", ja: "丸数字 31"}}
+      - {c: "㉜", n: {en: "Circled Number Thirty Two", zh-tw: "圈圈數字 32", ja: "丸数字 32"}}
+      - {c: "㉝", n: {en: "Circled Number Thirty Three", zh-tw: "圈圈數字 33", ja: "丸数字 33"}}
+      - {c: "㉞", n: {en: "Circled Number Thirty Four", zh-tw: "圈圈數字 34", ja: "丸数字 34"}}
+      - {c: "㉟", n: {en: "Circled Number Thirty Five", zh-tw: "圈圈數字 35", ja: "丸数字 35"}}
+      - {c: "㊱", n: {en: "Circled Number Thirty Six", zh-tw: "圈圈數字 36", ja: "丸数字 36"}}
+      - {c: "㊲", n: {en: "Circled Number Thirty Seven", zh-tw: "圈圈數字 37", ja: "丸数字 37"}}
+      - {c: "㊳", n: {en: "Circled Number Thirty Eight", zh-tw: "圈圈數字 38", ja: "丸数字 38"}}
+      - {c: "㊴", n: {en: "Circled Number Thirty Nine", zh-tw: "圈圈數字 39", ja: "丸数字 39"}}
+      - {c: "㊵", n: {en: "Circled Number Forty", zh-tw: "圈圈數字 40", ja: "丸数字 40"}}
+      - {c: "㊶", n: {en: "Circled Number Forty One", zh-tw: "圈圈數字 41", ja: "丸数字 41"}}
+      - {c: "㊷", n: {en: "Circled Number Forty Two", zh-tw: "圈圈數字 42", ja: "丸数字 42"}}
+      - {c: "㊸", n: {en: "Circled Number Forty Three", zh-tw: "圈圈數字 43", ja: "丸数字 43"}}
+      - {c: "㊹", n: {en: "Circled Number Forty Four", zh-tw: "圈圈數字 44", ja: "丸数字 44"}}
+      - {c: "㊺", n: {en: "Circled Number Forty Five", zh-tw: "圈圈數字 45", ja: "丸数字 45"}}
+      - {c: "㊻", n: {en: "Circled Number Forty Six", zh-tw: "圈圈數字 46", ja: "丸数字 46"}}
+      - {c: "㊼", n: {en: "Circled Number Forty Seven", zh-tw: "圈圈數字 47", ja: "丸数字 47"}}
+      - {c: "㊽", n: {en: "Circled Number Forty Eight", zh-tw: "圈圈數字 48", ja: "丸数字 48"}}
+      - {c: "㊾", n: {en: "Circled Number Forty Nine", zh-tw: "圈圈數字 49", ja: "丸数字 49"}}
+      - {c: "㊿", n: {en: "Circled Number Fifty", zh-tw: "圈圈數字 50", ja: "丸数字 50"}}
+  - key: negative
+    name: {en: "Black Circled Numbers", zh-tw: "黑底圈圈數字", ja: "黒丸数字"}
+    items:
+      - {c: "⓿", n: {en: "Negative Circled Digit Zero", zh-tw: "黑底圈圈數字 0", ja: "黒丸数字 0"}}
+      - {c: "❶", n: {en: "Dingbat Negative Circled Digit One", zh-tw: "黑底圈圈數字 1", ja: "黒丸数字 1"}}
+      - {c: "❷", n: {en: "Dingbat Negative Circled Digit Two", zh-tw: "黑底圈圈數字 2", ja: "黒丸数字 2"}}
+      - {c: "❸", n: {en: "Dingbat Negative Circled Digit Three", zh-tw: "黑底圈圈數字 3", ja: "黒丸数字 3"}}
+      - {c: "❹", n: {en: "Dingbat Negative Circled Digit Four", zh-tw: "黑底圈圈數字 4", ja: "黒丸数字 4"}}
+      - {c: "❺", n: {en: "Dingbat Negative Circled Digit Five", zh-tw: "黑底圈圈數字 5", ja: "黒丸数字 5"}}
+      - {c: "❻", n: {en: "Dingbat Negative Circled Digit Six", zh-tw: "黑底圈圈數字 6", ja: "黒丸数字 6"}}
+      - {c: "❼", n: {en: "Dingbat Negative Circled Digit Seven", zh-tw: "黑底圈圈數字 7", ja: "黒丸数字 7"}}
+      - {c: "❽", n: {en: "Dingbat Negative Circled Digit Eight", zh-tw: "黑底圈圈數字 8", ja: "黒丸数字 8"}}
+      - {c: "❾", n: {en: "Dingbat Negative Circled Digit Nine", zh-tw: "黑底圈圈數字 9", ja: "黒丸数字 9"}}
+      - {c: "❿", n: {en: "Dingbat Negative Circled Number Ten", zh-tw: "黑底圈圈數字 10", ja: "黒丸数字 10"}}
+      - {c: "⓫", n: {en: "Negative Circled Number Eleven", zh-tw: "黑底圈圈數字 11", ja: "黒丸数字 11"}}
+      - {c: "⓬", n: {en: "Negative Circled Number Twelve", zh-tw: "黑底圈圈數字 12", ja: "黒丸数字 12"}}
+      - {c: "⓭", n: {en: "Negative Circled Number Thirteen", zh-tw: "黑底圈圈數字 13", ja: "黒丸数字 13"}}
+      - {c: "⓮", n: {en: "Negative Circled Number Fourteen", zh-tw: "黑底圈圈數字 14", ja: "黒丸数字 14"}}
+      - {c: "⓯", n: {en: "Negative Circled Number Fifteen", zh-tw: "黑底圈圈數字 15", ja: "黒丸数字 15"}}
+      - {c: "⓰", n: {en: "Negative Circled Number Sixteen", zh-tw: "黑底圈圈數字 16", ja: "黒丸数字 16"}}
+      - {c: "⓱", n: {en: "Negative Circled Number Seventeen", zh-tw: "黑底圈圈數字 17", ja: "黒丸数字 17"}}
+      - {c: "⓲", n: {en: "Negative Circled Number Eighteen", zh-tw: "黑底圈圈數字 18", ja: "黒丸数字 18"}}
+      - {c: "⓳", n: {en: "Negative Circled Number Nineteen", zh-tw: "黑底圈圈數字 19", ja: "黒丸数字 19"}}
+      - {c: "⓴", n: {en: "Negative Circled Number Twenty", zh-tw: "黑底圈圈數字 20", ja: "黒丸数字 20"}}
+  - key: double
+    name: {en: "Double Circled Numbers", zh-tw: "雙圈數字", ja: "二重丸数字"}
+    items:
+      - {c: "⓵", n: {en: "Double Circled Digit One", zh-tw: "雙圈數字 1", ja: "二重丸数字 1"}}
+      - {c: "⓶", n: {en: "Double Circled Digit Two", zh-tw: "雙圈數字 2", ja: "二重丸数字 2"}}
+      - {c: "⓷", n: {en: "Double Circled Digit Three", zh-tw: "雙圈數字 3", ja: "二重丸数字 3"}}
+      - {c: "⓸", n: {en: "Double Circled Digit Four", zh-tw: "雙圈數字 4", ja: "二重丸数字 4"}}
+      - {c: "⓹", n: {en: "Double Circled Digit Five", zh-tw: "雙圈數字 5", ja: "二重丸数字 5"}}
+      - {c: "⓺", n: {en: "Double Circled Digit Six", zh-tw: "雙圈數字 6", ja: "二重丸数字 6"}}
+      - {c: "⓻", n: {en: "Double Circled Digit Seven", zh-tw: "雙圈數字 7", ja: "二重丸数字 7"}}
+      - {c: "⓼", n: {en: "Double Circled Digit Eight", zh-tw: "雙圈數字 8", ja: "二重丸数字 8"}}
+      - {c: "⓽", n: {en: "Double Circled Digit Nine", zh-tw: "雙圈數字 9", ja: "二重丸数字 9"}}
+      - {c: "⓾", n: {en: "Double Circled Number Ten", zh-tw: "雙圈數字 10", ja: "二重丸数字 10"}}
+  - key: sans
+    name: {en: "Sans-Serif Circled Numbers", zh-tw: "細圈數字", ja: "細い丸数字"}
+    items:
+      - {c: "➀", n: {en: "Dingbat Circled Sans-Serif Digit One", zh-tw: "細圈數字 1", ja: "細い丸数字 1"}}
+      - {c: "➁", n: {en: "Dingbat Circled Sans-Serif Digit Two", zh-tw: "細圈數字 2", ja: "細い丸数字 2"}}
+      - {c: "➂", n: {en: "Dingbat Circled Sans-Serif Digit Three", zh-tw: "細圈數字 3", ja: "細い丸数字 3"}}
+      - {c: "➃", n: {en: "Dingbat Circled Sans-Serif Digit Four", zh-tw: "細圈數字 4", ja: "細い丸数字 4"}}
+      - {c: "➄", n: {en: "Dingbat Circled Sans-Serif Digit Five", zh-tw: "細圈數字 5", ja: "細い丸数字 5"}}
+      - {c: "➅", n: {en: "Dingbat Circled Sans-Serif Digit Six", zh-tw: "細圈數字 6", ja: "細い丸数字 6"}}
+      - {c: "➆", n: {en: "Dingbat Circled Sans-Serif Digit Seven", zh-tw: "細圈數字 7", ja: "細い丸数字 7"}}
+      - {c: "➇", n: {en: "Dingbat Circled Sans-Serif Digit Eight", zh-tw: "細圈數字 8", ja: "細い丸数字 8"}}
+      - {c: "➈", n: {en: "Dingbat Circled Sans-Serif Digit Nine", zh-tw: "細圈數字 9", ja: "細い丸数字 9"}}
+      - {c: "➉", n: {en: "Dingbat Circled Sans-Serif Number Ten", zh-tw: "細圈數字 10", ja: "細い丸数字 10"}}
+      - {c: "➊", n: {en: "Dingbat Negative Circled Sans-Serif Digit One", zh-tw: "黑底細圈數字 1", ja: "黒い細丸数字 1"}}
+      - {c: "➋", n: {en: "Dingbat Negative Circled Sans-Serif Digit Two", zh-tw: "黑底細圈數字 2", ja: "黒い細丸数字 2"}}
+      - {c: "➌", n: {en: "Dingbat Negative Circled Sans-Serif Digit Three", zh-tw: "黑底細圈數字 3", ja: "黒い細丸数字 3"}}
+      - {c: "➍", n: {en: "Dingbat Negative Circled Sans-Serif Digit Four", zh-tw: "黑底細圈數字 4", ja: "黒い細丸数字 4"}}
+      - {c: "➎", n: {en: "Dingbat Negative Circled Sans-Serif Digit Five", zh-tw: "黑底細圈數字 5", ja: "黒い細丸数字 5"}}
+      - {c: "➏", n: {en: "Dingbat Negative Circled Sans-Serif Digit Six", zh-tw: "黑底細圈數字 6", ja: "黒い細丸数字 6"}}
+      - {c: "➐", n: {en: "Dingbat Negative Circled Sans-Serif Digit Seven", zh-tw: "黑底細圈數字 7", ja: "黒い細丸数字 7"}}
+      - {c: "➑", n: {en: "Dingbat Negative Circled Sans-Serif Digit Eight", zh-tw: "黑底細圈數字 8", ja: "黒い細丸数字 8"}}
+      - {c: "➒", n: {en: "Dingbat Negative Circled Sans-Serif Digit Nine", zh-tw: "黑底細圈數字 9", ja: "黒い細丸数字 9"}}
+      - {c: "➓", n: {en: "Dingbat Negative Circled Sans-Serif Number Ten", zh-tw: "黑底細圈數字 10", ja: "黒い細丸数字 10"}}
+  - key: paren
+    name: {en: "Parenthesized Numbers", zh-tw: "括號數字", ja: "かっこ数字"}
+    items:
+      - {c: "⑴", n: {en: "Parenthesized Digit One", zh-tw: "括號數字 1", ja: "かっこ数字 1"}}
+      - {c: "⑵", n: {en: "Parenthesized Digit Two", zh-tw: "括號數字 2", ja: "かっこ数字 2"}}
+      - {c: "⑶", n: {en: "Parenthesized Digit Three", zh-tw: "括號數字 3", ja: "かっこ数字 3"}}
+      - {c: "⑷", n: {en: "Parenthesized Digit Four", zh-tw: "括號數字 4", ja: "かっこ数字 4"}}
+      - {c: "⑸", n: {en: "Parenthesized Digit Five", zh-tw: "括號數字 5", ja: "かっこ数字 5"}}
+      - {c: "⑹", n: {en: "Parenthesized Digit Six", zh-tw: "括號數字 6", ja: "かっこ数字 6"}}
+      - {c: "⑺", n: {en: "Parenthesized Digit Seven", zh-tw: "括號數字 7", ja: "かっこ数字 7"}}
+      - {c: "⑻", n: {en: "Parenthesized Digit Eight", zh-tw: "括號數字 8", ja: "かっこ数字 8"}}
+      - {c: "⑼", n: {en: "Parenthesized Digit Nine", zh-tw: "括號數字 9", ja: "かっこ数字 9"}}
+      - {c: "⑽", n: {en: "Parenthesized Number Ten", zh-tw: "括號數字 10", ja: "かっこ数字 10"}}
+      - {c: "⑾", n: {en: "Parenthesized Number Eleven", zh-tw: "括號數字 11", ja: "かっこ数字 11"}}
+      - {c: "⑿", n: {en: "Parenthesized Number Twelve", zh-tw: "括號數字 12", ja: "かっこ数字 12"}}
+      - {c: "⒀", n: {en: "Parenthesized Number Thirteen", zh-tw: "括號數字 13", ja: "かっこ数字 13"}}
+      - {c: "⒁", n: {en: "Parenthesized Number Fourteen", zh-tw: "括號數字 14", ja: "かっこ数字 14"}}
+      - {c: "⒂", n: {en: "Parenthesized Number Fifteen", zh-tw: "括號數字 15", ja: "かっこ数字 15"}}
+      - {c: "⒃", n: {en: "Parenthesized Number Sixteen", zh-tw: "括號數字 16", ja: "かっこ数字 16"}}
+      - {c: "⒄", n: {en: "Parenthesized Number Seventeen", zh-tw: "括號數字 17", ja: "かっこ数字 17"}}
+      - {c: "⒅", n: {en: "Parenthesized Number Eighteen", zh-tw: "括號數字 18", ja: "かっこ数字 18"}}
+      - {c: "⒆", n: {en: "Parenthesized Number Nineteen", zh-tw: "括號數字 19", ja: "かっこ数字 19"}}
+      - {c: "⒇", n: {en: "Parenthesized Number Twenty", zh-tw: "括號數字 20", ja: "かっこ数字 20"}}
+  - key: period
+    name: {en: "Numbers with a Period", zh-tw: "數字加句點", ja: "ピリオド付き数字"}
+    items:
+      - {c: "⒈", n: {en: "Digit One Full Stop", zh-tw: "數字加句點 1", ja: "ピリオド付き数字 1"}}
+      - {c: "⒉", n: {en: "Digit Two Full Stop", zh-tw: "數字加句點 2", ja: "ピリオド付き数字 2"}}
+      - {c: "⒊", n: {en: "Digit Three Full Stop", zh-tw: "數字加句點 3", ja: "ピリオド付き数字 3"}}
+      - {c: "⒋", n: {en: "Digit Four Full Stop", zh-tw: "數字加句點 4", ja: "ピリオド付き数字 4"}}
+      - {c: "⒌", n: {en: "Digit Five Full Stop", zh-tw: "數字加句點 5", ja: "ピリオド付き数字 5"}}
+      - {c: "⒍", n: {en: "Digit Six Full Stop", zh-tw: "數字加句點 6", ja: "ピリオド付き数字 6"}}
+      - {c: "⒎", n: {en: "Digit Seven Full Stop", zh-tw: "數字加句點 7", ja: "ピリオド付き数字 7"}}
+      - {c: "⒏", n: {en: "Digit Eight Full Stop", zh-tw: "數字加句點 8", ja: "ピリオド付き数字 8"}}
+      - {c: "⒐", n: {en: "Digit Nine Full Stop", zh-tw: "數字加句點 9", ja: "ピリオド付き数字 9"}}
+      - {c: "⒑", n: {en: "Number Ten Full Stop", zh-tw: "數字加句點 10", ja: "ピリオド付き数字 10"}}
+      - {c: "⒒", n: {en: "Number Eleven Full Stop", zh-tw: "數字加句點 11", ja: "ピリオド付き数字 11"}}
+      - {c: "⒓", n: {en: "Number Twelve Full Stop", zh-tw: "數字加句點 12", ja: "ピリオド付き数字 12"}}
+      - {c: "⒔", n: {en: "Number Thirteen Full Stop", zh-tw: "數字加句點 13", ja: "ピリオド付き数字 13"}}
+      - {c: "⒕", n: {en: "Number Fourteen Full Stop", zh-tw: "數字加句點 14", ja: "ピリオド付き数字 14"}}
+      - {c: "⒖", n: {en: "Number Fifteen Full Stop", zh-tw: "數字加句點 15", ja: "ピリオド付き数字 15"}}
+      - {c: "⒗", n: {en: "Number Sixteen Full Stop", zh-tw: "數字加句點 16", ja: "ピリオド付き数字 16"}}
+      - {c: "⒘", n: {en: "Number Seventeen Full Stop", zh-tw: "數字加句點 17", ja: "ピリオド付き数字 17"}}
+      - {c: "⒙", n: {en: "Number Eighteen Full Stop", zh-tw: "數字加句點 18", ja: "ピリオド付き数字 18"}}
+      - {c: "⒚", n: {en: "Number Nineteen Full Stop", zh-tw: "數字加句點 19", ja: "ピリオド付き数字 19"}}
+      - {c: "⒛", n: {en: "Number Twenty Full Stop", zh-tw: "數字加句點 20", ja: "ピリオド付き数字 20"}}
+  - key: roman
+    name: {en: "Roman Numerals", zh-tw: "羅馬數字", ja: "ローマ数字"}
+    items:
+      - {c: "Ⅰ", n: {en: "Roman Numeral One", zh-tw: "羅馬數字 1", ja: "ローマ数字 1"}}
+      - {c: "Ⅱ", n: {en: "Roman Numeral Two", zh-tw: "羅馬數字 2", ja: "ローマ数字 2"}}
+      - {c: "Ⅲ", n: {en: "Roman Numeral Three", zh-tw: "羅馬數字 3", ja: "ローマ数字 3"}}
+      - {c: "Ⅳ", n: {en: "Roman Numeral Four", zh-tw: "羅馬數字 4", ja: "ローマ数字 4"}}
+      - {c: "Ⅴ", n: {en: "Roman Numeral Five", zh-tw: "羅馬數字 5", ja: "ローマ数字 5"}}
+      - {c: "Ⅵ", n: {en: "Roman Numeral Six", zh-tw: "羅馬數字 6", ja: "ローマ数字 6"}}
+      - {c: "Ⅶ", n: {en: "Roman Numeral Seven", zh-tw: "羅馬數字 7", ja: "ローマ数字 7"}}
+      - {c: "Ⅷ", n: {en: "Roman Numeral Eight", zh-tw: "羅馬數字 8", ja: "ローマ数字 8"}}
+      - {c: "Ⅸ", n: {en: "Roman Numeral Nine", zh-tw: "羅馬數字 9", ja: "ローマ数字 9"}}
+      - {c: "Ⅹ", n: {en: "Roman Numeral Ten", zh-tw: "羅馬數字 10", ja: "ローマ数字 10"}}
+      - {c: "Ⅺ", n: {en: "Roman Numeral Eleven", zh-tw: "羅馬數字 11", ja: "ローマ数字 11"}}
+      - {c: "Ⅻ", n: {en: "Roman Numeral Twelve", zh-tw: "羅馬數字 12", ja: "ローマ数字 12"}}
+      - {c: "Ⅼ", n: {en: "Roman Numeral Fifty", zh-tw: "羅馬數字 50", ja: "ローマ数字 50"}}
+      - {c: "Ⅽ", n: {en: "Roman Numeral One Hundred", zh-tw: "羅馬數字 100", ja: "ローマ数字 100"}}
+      - {c: "Ⅾ", n: {en: "Roman Numeral Five Hundred", zh-tw: "羅馬數字 500", ja: "ローマ数字 500"}}
+      - {c: "Ⅿ", n: {en: "Roman Numeral One Thousand", zh-tw: "羅馬數字 1000", ja: "ローマ数字 1000"}}
+      - {c: "ⅰ", n: {en: "Small Roman Numeral One", zh-tw: "小寫羅馬數字 1", ja: "小文字ローマ数字 1"}}
+      - {c: "ⅱ", n: {en: "Small Roman Numeral Two", zh-tw: "小寫羅馬數字 2", ja: "小文字ローマ数字 2"}}
+      - {c: "ⅲ", n: {en: "Small Roman Numeral Three", zh-tw: "小寫羅馬數字 3", ja: "小文字ローマ数字 3"}}
+      - {c: "ⅳ", n: {en: "Small Roman Numeral Four", zh-tw: "小寫羅馬數字 4", ja: "小文字ローマ数字 4"}}
+      - {c: "ⅴ", n: {en: "Small Roman Numeral Five", zh-tw: "小寫羅馬數字 5", ja: "小文字ローマ数字 5"}}
+      - {c: "ⅵ", n: {en: "Small Roman Numeral Six", zh-tw: "小寫羅馬數字 6", ja: "小文字ローマ数字 6"}}
+      - {c: "ⅶ", n: {en: "Small Roman Numeral Seven", zh-tw: "小寫羅馬數字 7", ja: "小文字ローマ数字 7"}}
+      - {c: "ⅷ", n: {en: "Small Roman Numeral Eight", zh-tw: "小寫羅馬數字 8", ja: "小文字ローマ数字 8"}}
+      - {c: "ⅸ", n: {en: "Small Roman Numeral Nine", zh-tw: "小寫羅馬數字 9", ja: "小文字ローマ数字 9"}}
+      - {c: "ⅹ", n: {en: "Small Roman Numeral Ten", zh-tw: "小寫羅馬數字 10", ja: "小文字ローマ数字 10"}}
+      - {c: "ⅺ", n: {en: "Small Roman Numeral Eleven", zh-tw: "小寫羅馬數字 11", ja: "小文字ローマ数字 11"}}
+      - {c: "ⅻ", n: {en: "Small Roman Numeral Twelve", zh-tw: "小寫羅馬數字 12", ja: "小文字ローマ数字 12"}}
+  - key: superscript
+    name: {en: "Superscript and Subscript", zh-tw: "上標與下標", ja: "上付き・下付き文字"}
+    desc: {en: "For exponents and chemical formulas in plain text: x², m³, H₂O, CO₂.", zh-tw: "純文字的次方與化學式: x²、m³、H₂O、CO₂.", ja: "テキストだけで指数や化学式を書くときに: x²、m³、H₂O、CO₂."}
+    items:
+      - {c: "⁰", n: {en: "Superscript Zero", zh-tw: "上標 0", ja: "上付き 0"}}
+      - {c: "¹", n: {en: "Superscript One", zh-tw: "上標 1", ja: "上付き 1"}}
+      - {c: "²", n: {en: "Superscript Two", zh-tw: "上標 2", ja: "上付き 2"}}
+      - {c: "³", n: {en: "Superscript Three", zh-tw: "上標 3", ja: "上付き 3"}}
+      - {c: "⁴", n: {en: "Superscript Four", zh-tw: "上標 4", ja: "上付き 4"}}
+      - {c: "⁵", n: {en: "Superscript Five", zh-tw: "上標 5", ja: "上付き 5"}}
+      - {c: "⁶", n: {en: "Superscript Six", zh-tw: "上標 6", ja: "上付き 6"}}
+      - {c: "⁷", n: {en: "Superscript Seven", zh-tw: "上標 7", ja: "上付き 7"}}
+      - {c: "⁸", n: {en: "Superscript Eight", zh-tw: "上標 8", ja: "上付き 8"}}
+      - {c: "⁹", n: {en: "Superscript Nine", zh-tw: "上標 9", ja: "上付き 9"}}
+      - {c: "₀", n: {en: "Subscript Zero", zh-tw: "下標 0", ja: "下付き 0"}}
+      - {c: "₁", n: {en: "Subscript One", zh-tw: "下標 1", ja: "下付き 1"}}
+      - {c: "₂", n: {en: "Subscript Two", zh-tw: "下標 2", ja: "下付き 2"}}
+      - {c: "₃", n: {en: "Subscript Three", zh-tw: "下標 3", ja: "下付き 3"}}
+      - {c: "₄", n: {en: "Subscript Four", zh-tw: "下標 4", ja: "下付き 4"}}
+      - {c: "₅", n: {en: "Subscript Five", zh-tw: "下標 5", ja: "下付き 5"}}
+      - {c: "₆", n: {en: "Subscript Six", zh-tw: "下標 6", ja: "下付き 6"}}
+      - {c: "₇", n: {en: "Subscript Seven", zh-tw: "下標 7", ja: "下付き 7"}}
+      - {c: "₈", n: {en: "Subscript Eight", zh-tw: "下標 8", ja: "下付き 8"}}
+      - {c: "₉", n: {en: "Subscript Nine", zh-tw: "下標 9", ja: "下付き 9"}}
+      - {c: "⁺", n: {en: "Superscript Plus Sign", zh-tw: "上標加號", ja: "上付きプラス"}}
+      - {c: "⁻", n: {en: "Superscript Minus", zh-tw: "上標減號", ja: "上付きマイナス"}}
+      - {c: "⁼", n: {en: "Superscript Equals Sign", zh-tw: "上標等號", ja: "上付きイコール"}}
+      - {c: "⁽", n: {en: "Superscript Left Parenthesis", zh-tw: "上標左括號", ja: "上付き左かっこ"}}
+      - {c: "⁾", n: {en: "Superscript Right Parenthesis", zh-tw: "上標右括號", ja: "上付き右かっこ"}}
+      - {c: "ⁿ", n: {en: "Superscript Latin Small Letter N", zh-tw: "上標 n", ja: "上付き n"}}
+      - {c: "ⁱ", n: {en: "Superscript Latin Small Letter I", zh-tw: "上標 i", ja: "上付き i"}}
+      - {c: "₊", n: {en: "Subscript Plus Sign", zh-tw: "下標加號", ja: "下付きプラス"}}
+      - {c: "₋", n: {en: "Subscript Minus", zh-tw: "下標減號", ja: "下付きマイナス"}}
+      - {c: "₌", n: {en: "Subscript Equals Sign", zh-tw: "下標等號", ja: "下付きイコール"}}
+      - {c: "₍", n: {en: "Subscript Left Parenthesis", zh-tw: "下標左括號", ja: "下付き左かっこ"}}
+      - {c: "₎", n: {en: "Subscript Right Parenthesis", zh-tw: "下標右括號", ja: "下付き右かっこ"}}
+      - {c: "ₓ", n: {en: "Latin Subscript Small Letter X", zh-tw: "下標 x", ja: "下付き x"}}
+  - key: cjk
+    name: {en: "Chinese Numerals in Circles and Brackets", zh-tw: "國字數字", ja: "漢数字の囲み文字"}
+    items:
+      - {c: "㈠", n: {en: "Parenthesized Ideograph One", zh-tw: "括號國字 1", ja: "かっこ漢数字 1"}}
+      - {c: "㈡", n: {en: "Parenthesized Ideograph Two", zh-tw: "括號國字 2", ja: "かっこ漢数字 2"}}
+      - {c: "㈢", n: {en: "Parenthesized Ideograph Three", zh-tw: "括號國字 3", ja: "かっこ漢数字 3"}}
+      - {c: "㈣", n: {en: "Parenthesized Ideograph Four", zh-tw: "括號國字 4", ja: "かっこ漢数字 4"}}
+      - {c: "㈤", n: {en: "Parenthesized Ideograph Five", zh-tw: "括號國字 5", ja: "かっこ漢数字 5"}}
+      - {c: "㈥", n: {en: "Parenthesized Ideograph Six", zh-tw: "括號國字 6", ja: "かっこ漢数字 6"}}
+      - {c: "㈦", n: {en: "Parenthesized Ideograph Seven", zh-tw: "括號國字 7", ja: "かっこ漢数字 7"}}
+      - {c: "㈧", n: {en: "Parenthesized Ideograph Eight", zh-tw: "括號國字 8", ja: "かっこ漢数字 8"}}
+      - {c: "㈨", n: {en: "Parenthesized Ideograph Nine", zh-tw: "括號國字 9", ja: "かっこ漢数字 9"}}
+      - {c: "㈩", n: {en: "Parenthesized Ideograph Ten", zh-tw: "括號國字 10", ja: "かっこ漢数字 10"}}
+      - {c: "㊀", n: {en: "Circled Ideograph One", zh-tw: "圈圈國字 1", ja: "丸漢数字 1"}}
+      - {c: "㊁", n: {en: "Circled Ideograph Two", zh-tw: "圈圈國字 2", ja: "丸漢数字 2"}}
+      - {c: "㊂", n: {en: "Circled Ideograph Three", zh-tw: "圈圈國字 3", ja: "丸漢数字 3"}}
+      - {c: "㊃", n: {en: "Circled Ideograph Four", zh-tw: "圈圈國字 4", ja: "丸漢数字 4"}}
+      - {c: "㊄", n: {en: "Circled Ideograph Five", zh-tw: "圈圈國字 5", ja: "丸漢数字 5"}}
+      - {c: "㊅", n: {en: "Circled Ideograph Six", zh-tw: "圈圈國字 6", ja: "丸漢数字 6"}}
+      - {c: "㊆", n: {en: "Circled Ideograph Seven", zh-tw: "圈圈國字 7", ja: "丸漢数字 7"}}
+      - {c: "㊇", n: {en: "Circled Ideograph Eight", zh-tw: "圈圈國字 8", ja: "丸漢数字 8"}}
+      - {c: "㊈", n: {en: "Circled Ideograph Nine", zh-tw: "圈圈國字 9", ja: "丸漢数字 9"}}
+      - {c: "㊉", n: {en: "Circled Ideograph Ten", zh-tw: "圈圈國字 10", ja: "丸漢数字 10"}}
+  - key: fullwidth
+    name: {en: "Full-Width Digits", zh-tw: "全形數字", ja: "全角数字"}
+    items:
+      - {c: "０", n: {en: "Fullwidth Digit Zero", zh-tw: "全形數字 0", ja: "全角数字 0"}}
+      - {c: "１", n: {en: "Fullwidth Digit One", zh-tw: "全形數字 1", ja: "全角数字 1"}}
+      - {c: "２", n: {en: "Fullwidth Digit Two", zh-tw: "全形數字 2", ja: "全角数字 2"}}
+      - {c: "３", n: {en: "Fullwidth Digit Three", zh-tw: "全形數字 3", ja: "全角数字 3"}}
+      - {c: "４", n: {en: "Fullwidth Digit Four", zh-tw: "全形數字 4", ja: "全角数字 4"}}
+      - {c: "５", n: {en: "Fullwidth Digit Five", zh-tw: "全形數字 5", ja: "全角数字 5"}}
+      - {c: "６", n: {en: "Fullwidth Digit Six", zh-tw: "全形數字 6", ja: "全角数字 6"}}
+      - {c: "７", n: {en: "Fullwidth Digit Seven", zh-tw: "全形數字 7", ja: "全角数字 7"}}
+      - {c: "８", n: {en: "Fullwidth Digit Eight", zh-tw: "全形數字 8", ja: "全角数字 8"}}
+      - {c: "９", n: {en: "Fullwidth Digit Nine", zh-tw: "全形數字 9", ja: "全角数字 9"}}
+  - key: keycap
+    name: {en: "Keycap Number Emoji", zh-tw: "數字鍵表情", ja: "キーキャップの絵文字"}
+    items:
+      - {c: "0️⃣", n: {en: "Keycap Digit 0", zh-tw: "數字鍵 0", ja: "キーキャップ 0"}}
+      - {c: "1️⃣", n: {en: "Keycap Digit 1", zh-tw: "數字鍵 1", ja: "キーキャップ 1"}}
+      - {c: "2️⃣", n: {en: "Keycap Digit 2", zh-tw: "數字鍵 2", ja: "キーキャップ 2"}}
+      - {c: "3️⃣", n: {en: "Keycap Digit 3", zh-tw: "數字鍵 3", ja: "キーキャップ 3"}}
+      - {c: "4️⃣", n: {en: "Keycap Digit 4", zh-tw: "數字鍵 4", ja: "キーキャップ 4"}}
+      - {c: "5️⃣", n: {en: "Keycap Digit 5", zh-tw: "數字鍵 5", ja: "キーキャップ 5"}}
+      - {c: "6️⃣", n: {en: "Keycap Digit 6", zh-tw: "數字鍵 6", ja: "キーキャップ 6"}}
+      - {c: "7️⃣", n: {en: "Keycap Digit 7", zh-tw: "數字鍵 7", ja: "キーキャップ 7"}}
+      - {c: "8️⃣", n: {en: "Keycap Digit 8", zh-tw: "數字鍵 8", ja: "キーキャップ 8"}}
+      - {c: "9️⃣", n: {en: "Keycap Digit 9", zh-tw: "數字鍵 9", ja: "キーキャップ 9"}}
+      - {c: "🔟", n: {en: "Keycap 10", zh-tw: "數字鍵 10", ja: "キーキャップ 10"}}
+      - {c: "#️⃣", n: {en: "Keycap Number Sign", zh-tw: "井字鍵", ja: "キーキャップ #"}}
+      - {c: "🔢", n: {en: "Input Numbers", zh-tw: "輸入數字", ja: "数字入力"}}
+about:
+  - h:
+      en: "Making Numbered Lists Stand Out"
+      zh-tw: "讓編號清單更醒目"
+      ja: "番号付きリストを目立たせる"
+    p:
+      en: "Circled numbers ① ② ③ and black circled numbers ❶ ❷ ❸ turn a plain list into steps that are easy to scan, which is why they are popular in recipes, instructions and social posts. Roman numerals Ⅰ Ⅱ Ⅲ suit chapters and outlines, and keycap emoji 1️⃣ 2️⃣ 3️⃣ add color.\n\nEach of these is a single character, so ⑫ counts as one character and cannot be split into 1 and 2. That keeps lists neat, but search engines and screen readers may not treat them as ordinary digits."
+      zh-tw: "圈圈數字 ① ② ③ 和黑底圈圈 ❶ ❷ ❸ 能把清單變成一眼就看得懂的步驟, 所以常出現在食譜、說明和社群貼文裡. 羅馬數字 Ⅰ Ⅱ Ⅲ 適合章節與大綱, 數字鍵表情 1️⃣ 2️⃣ 3️⃣ 則多了顏色.\n\n這些都是單一字元, 例如 ⑫ 是一個字, 不能拆成 1 和 2. 版面整齊, 但搜尋引擎與螢幕閱讀器不一定把它當一般數字."
+      ja: "丸数字 ① ② ③ や黒丸数字 ❶ ❷ ❸ を使うと、手順がひと目でわかるリストになります. レシピや説明、SNS の投稿でよく使われるのはそのためです. ローマ数字 Ⅰ Ⅱ Ⅲ は章立てや目次に、キーキャップ絵文字 1️⃣ 2️⃣ 3️⃣ は色を添えたいときに.\n\nどれも 1 文字なので、⑫ は 1 と 2 に分けられません. 見た目はそろいますが、検索や読み上げでは普通の数字として扱われないことがあります."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "In Word, type the code and press <kbd>Alt</kbd> + <kbd>X</kbd>: <code>2460</code> ①, <code>2776</code> ❶, <code>2160</code> Ⅰ, <code>00B2</code> ². With the numeric keypad, <kbd>Alt</kbd> + <kbd>0178</kbd> ² and <kbd>Alt</kbd> + <kbd>0179</kbd> ³."
+      zh-tw: "在 Word 輸入碼位再按 <kbd>Alt</kbd> + <kbd>X</kbd>: <code>2460</code> ①、<code>2776</code> ❶、<code>2160</code> Ⅰ、<code>00B2</code> ². 數字鍵盤 <kbd>Alt</kbd> + <kbd>0178</kbd> 是 ²、<kbd>Alt</kbd> + <kbd>0179</kbd> 是 ³. 微軟注音的符號表 (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>) 有 ① 到 ⑩ 和羅馬數字."
+      ja: "日本語入力で数字を入力して変換すると ① や Ⅰ が候補に出ます ( 例:「1」→ ①、「まる1」). 「ろーま」で Ⅰ Ⅱ Ⅲ が出ることもあります. Word では <code>00B2</code> の後に <kbd>Alt</kbd> + <kbd>X</kbd> で ² になります."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "In the Character Viewer, search for \"circled digit\", \"roman numeral\" or \"superscript\"."
+      zh-tw: "在字元檢視器搜尋 circled digit、roman numeral 或 superscript."
+      ja: "日本語入力で数字を変換すると ① などが候補に出ます. 文字ビューアでは circled digit や roman numeral で検索できます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Keycap emoji are in the emoji keyboard's symbols section. For ① or ², copy them here; on many keyboards, long-pressing a digit also offers ² ³ and fractions."
+      zh-tw: "數字鍵表情在表情鍵盤的符號類. ① 或 ² 從這裡複製; 很多鍵盤長按數字鍵也能選 ² ³ 和分數."
+      ja: "キーキャップ絵文字は絵文字キーボードの記号にあります. 日本語キーボードなら数字を入力して変換すると ① が出ます."
+compat: {en: "① to ⑳, ❶ to ❿, Roman numerals Ⅰ to Ⅻ and the superscripts ¹ ² ³ display everywhere. ㉑ to ㊿, ⓫ to ⓴ and the double circled numbers depend on the font and are less reliable on Windows in English.", zh-tw: "① 到 ⑳、❶ 到 ❿、羅馬數字 Ⅰ 到 Ⅻ 與上標 ¹ ² ³ 到處都能顯示. ㉑ 到 ㊿、⓫ 到 ⓴ 與雙圈數字要看字型, 在英文版 Windows 上比較不穩定.", ja: "① 〜 ⑳、❶ 〜 ❿、ローマ数字 Ⅰ 〜 Ⅻ、上付きの ¹ ² ³ はどこでも表示できます. ㉑ 〜 ㊿、⓫ 〜 ⓴、二重丸数字はフォント次第で、英語版 Windows などでは表示されないことがあります."}
+faq:
+  - q:
+      en: "Is there a circled number above 50?"
+      zh-tw: "有超過 50 的圈圈數字嗎?"
+      ja: "51 以上の丸数字はある?"
+    a:
+      en: "No. Unicode stops at ㊿. For bigger numbers, use parentheses like (51) or the keycap style."
+      zh-tw: "沒有, Unicode 只到 ㊿. 更大的數字可以改用 (51) 這種寫法."
+      ja: "ありません. Unicode の丸数字は ㊿ までです. それ以上は (51) のように書きます."
+  - q:
+      en: "Why do ¹ ² ³ look different from ⁴ ⁵?"
+      zh-tw: "為什麼 ¹ ² ³ 和 ⁴ ⁵ 看起來不一樣?"
+      ja: "¹ ² ³ と ⁴ ⁵ の見た目が違うのはなぜ?"
+    a:
+      en: "¹ ² ³ come from an older character set and some fonts draw them at a different size. Choosing a font that has all of them, or just accepting the small difference, is the only fix."
+      zh-tw: "¹ ² ³ 來自較早的字元集, 有些字型畫的大小和 ⁴ ⁵ 不同. 只能換一個全部都有設計的字型."
+      ja: "¹ ² ³ は古い文字コードに由来し、フォントによって ⁴ ⁵ と大きさが違って描かれます. すべてそろったフォントを使うしかありません."
+related: [math, punctuation, units]

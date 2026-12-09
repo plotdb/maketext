@@ -1,0 +1,117 @@
+# 天氣符號 /symbols/weather/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 31
+name: {en: "Weather Symbols", zh-tw: "天氣符號", ja: "天気の記号"}
+title: {en: "Weather Symbols ☀ ☁ ☂ ❄ ⚡ Copy and Paste, Moon Phases 🌙 · maketext.io", zh-tw: "天氣符號 ☀ ☁ ☂ ❄ ⚡ 複製貼上, 月相 🌙 · maketext.io", ja: "天気記号 ☀ ☁ ☂ ❄ ⚡ コピペ, 月の満ち欠け 🌙 · maketext.io"}
+desc: {en: "Copy and paste weather symbols: sun ☀ ☼, clouds ☁, umbrella ☂ ☔, snow ❄ ☃, lightning ⚡, moon ☾ ☽ and moon phases 🌑 🌕, plus weather emoji 🌤️ 🌧️ 🌈 🌪️.", zh-tw: "點一下複製天氣符號: 太陽 ☀ ☼、雲 ☁、雨傘 ☂ ☔、雪 ❄ ☃、閃電 ⚡、月亮 ☾ ☽ 與月相 🌑 🌕, 以及天氣表情 🌤️ 🌧️ 🌈 🌪️.", ja: "天気の記号をワンクリックでコピー: 太陽 ☀ ☼、雲 ☁、傘 ☂ ☔、雪 ❄ ☃、雷 ⚡、月 ☾ ☽ と月の満ち欠け 🌑 🌕、天気の絵文字 🌤️ 🌧️ 🌈 🌪️."}
+groups:
+  - key: text
+    name: {en: "Weather Text Symbols", zh-tw: "天氣文字符號", ja: "天気の文字記号"}
+    items:
+      - {c: "☀", n: {en: "Black Sun with Rays", zh-tw: "太陽", ja: "太陽"}, tags: ["sun", "sunny", "晴", "はれ"]}
+      - {c: "☼", n: {en: "White Sun with Rays", zh-tw: "空心太陽", ja: "白い太陽"}, tags: ["sun"]}
+      - {c: "☉", n: {en: "Sun", zh-tw: "太陽 ( 天文 )", ja: "太陽 ( 天文記号 )"}}
+      - {c: "☁", n: {en: "Cloud", zh-tw: "雲", ja: "雲"}, tags: ["cloudy", "陰", "くもり"]}
+      - {c: "☂", n: {en: "Umbrella", zh-tw: "雨傘", ja: "傘"}, tags: ["rain", "雨"]}
+      - {c: "☔", n: {en: "Umbrella with Rain Drops", zh-tw: "雨傘與雨滴", ja: "雨と傘"}, tags: ["rain", "雨", "あめ"]}
+      - {c: "☃", n: {en: "Snowman", zh-tw: "雪人", ja: "雪だるま"}, tags: ["snow", "雪"]}
+      - {c: "⛄", n: {en: "Snowman Without Snow", zh-tw: "無雪雪人", ja: "雪だるま ( 雪なし )"}}
+      - {c: "❄", n: {en: "Snowflake", zh-tw: "雪花", ja: "雪の結晶"}, tags: ["snow", "雪", "ゆき"]}
+      - {c: "⛅", n: {en: "Sun Behind Cloud", zh-tw: "晴時多雲", ja: "晴れ時々くもり"}}
+      - {c: "⛈", n: {en: "Thunder Cloud and Rain", zh-tw: "雷雨", ja: "雷雨"}, tags: ["storm"]}
+      - {c: "⛆", n: {en: "Rain", zh-tw: "雨", ja: "雨"}, tags: ["rain"]}
+      - {c: "☇", n: {en: "Lightning", zh-tw: "閃電", ja: "稲妻"}}
+      - {c: "☈", n: {en: "Thunderstorm", zh-tw: "雷暴", ja: "雷雨"}}
+      - {c: "⚡", n: {en: "High Voltage Sign", zh-tw: "高電壓 ( 閃電 )", ja: "高電圧 ( 雷 )"}, tags: ["lightning", "閃電", "かみなり"]}
+      - {c: "☄", n: {en: "Comet", zh-tw: "彗星", ja: "彗星"}}
+      - {c: "☾", n: {en: "Last Quarter Moon", zh-tw: "下弦月", ja: "下弦の月"}, tags: ["moon", "月"]}
+      - {c: "☽", n: {en: "First Quarter Moon", zh-tw: "上弦月", ja: "上弦の月"}, tags: ["moon", "月"]}
+      - {c: "🌡", n: {en: "Thermometer", zh-tw: "溫度計", ja: "温度計"}, tags: ["temperature"]}
+      - {c: "🌀", n: {en: "Cyclone", zh-tw: "颱風", ja: "台風"}, tags: ["typhoon", "颱風", "たいふう"]}
+  - key: emoji
+    name: {en: "Weather Emoji", zh-tw: "天氣表情", ja: "天気の絵文字"}
+    items:
+      - {c: "☀️", n: {en: "Sun", zh-tw: "晴天", ja: "晴れ"}, tags: ["sunny"]}
+      - {c: "🌤️", n: {en: "Sun Behind Small Cloud", zh-tw: "晴時有雲", ja: "晴れ時々くもり"}}
+      - {c: "🌥️", n: {en: "Sun Behind Large Cloud", zh-tw: "多雲時晴", ja: "くもり時々晴れ"}}
+      - {c: "🌦️", n: {en: "Sun Behind Rain Cloud", zh-tw: "晴時有雨", ja: "晴れ時々雨"}}
+      - {c: "☁️", n: {en: "Cloud", zh-tw: "多雲", ja: "くもり"}, tags: ["cloudy"]}
+      - {c: "🌧️", n: {en: "Cloud with Rain", zh-tw: "下雨", ja: "雨"}, tags: ["rain"]}
+      - {c: "⛈️", n: {en: "Cloud with Lightning and Rain", zh-tw: "雷陣雨", ja: "雷雨"}}
+      - {c: "🌩️", n: {en: "Cloud with Lightning", zh-tw: "打雷", ja: "雷"}}
+      - {c: "🌨️", n: {en: "Cloud with Snow", zh-tw: "下雪", ja: "雪"}}
+      - {c: "❄️", n: {en: "Snowflake", zh-tw: "雪花", ja: "雪の結晶"}}
+      - {c: "☃️", n: {en: "Snowman", zh-tw: "雪人", ja: "雪だるま"}}
+      - {c: "🌪️", n: {en: "Tornado", zh-tw: "龍捲風", ja: "竜巻"}}
+      - {c: "🌫️", n: {en: "Fog", zh-tw: "起霧", ja: "霧"}}
+      - {c: "🌬️", n: {en: "Wind Face", zh-tw: "颳風", ja: "風"}, tags: ["wind"]}
+      - {c: "🌈", n: {en: "Rainbow", zh-tw: "彩虹", ja: "虹"}}
+      - {c: "☂️", n: {en: "Umbrella", zh-tw: "雨傘", ja: "傘"}}
+      - {c: "☔", n: {en: "Umbrella with Rain Drops", zh-tw: "雨中的傘", ja: "雨と傘"}}
+      - {c: "💧", n: {en: "Droplet", zh-tw: "水滴", ja: "しずく"}}
+      - {c: "🌊", n: {en: "Water Wave", zh-tw: "海浪", ja: "波"}}
+      - {c: "🔥", n: {en: "Fire", zh-tw: "火", ja: "火"}, tags: ["hot", "熱"]}
+      - {c: "🌞", n: {en: "Sun with Face", zh-tw: "太陽臉", ja: "顔のある太陽"}}
+      - {c: "🌡️", n: {en: "Thermometer", zh-tw: "溫度計", ja: "温度計"}}
+  - key: moon
+    name: {en: "Moon Phases", zh-tw: "月相", ja: "月の満ち欠け"}
+    items:
+      - {c: "🌑", n: {en: "New Moon", zh-tw: "新月", ja: "新月"}}
+      - {c: "🌒", n: {en: "Waxing Crescent Moon", zh-tw: "眉月", ja: "三日月 ( 右 )"}}
+      - {c: "🌓", n: {en: "First Quarter Moon", zh-tw: "上弦月", ja: "上弦の月"}}
+      - {c: "🌔", n: {en: "Waxing Gibbous Moon", zh-tw: "盈凸月", ja: "十三夜月"}}
+      - {c: "🌕", n: {en: "Full Moon", zh-tw: "滿月", ja: "満月"}}
+      - {c: "🌖", n: {en: "Waning Gibbous Moon", zh-tw: "虧凸月", ja: "寝待月"}}
+      - {c: "🌗", n: {en: "Last Quarter Moon", zh-tw: "下弦月", ja: "下弦の月"}}
+      - {c: "🌘", n: {en: "Waning Crescent Moon", zh-tw: "殘月", ja: "有明月"}}
+      - {c: "🌙", n: {en: "Crescent Moon", zh-tw: "彎月", ja: "三日月"}}
+      - {c: "🌛", n: {en: "First Quarter Moon Face", zh-tw: "上弦月臉", ja: "顔のある上弦の月"}}
+      - {c: "🌜", n: {en: "Last Quarter Moon Face", zh-tw: "下弦月臉", ja: "顔のある下弦の月"}}
+      - {c: "🌝", n: {en: "Full Moon Face", zh-tw: "滿月臉", ja: "顔のある満月"}}
+      - {c: "🌚", n: {en: "New Moon Face", zh-tw: "新月臉", ja: "顔のある新月"}}
+      - {c: "⭐", n: {en: "Star", zh-tw: "星星", ja: "星"}}
+about:
+  - h:
+      en: "Text Weather Symbols for Forecasts"
+      zh-tw: "用文字符號寫天氣預報"
+      ja: "文字の記号で天気予報"
+    p:
+      en: "The text symbols ☀ ☁ ☂ ❄ are single-color and stay small, which makes them handy for compact forecasts in a schedule, a spreadsheet or a terminal: <i>Mon ☀ 28° · Tue ☁ 25° · Wed ☂ 22°</i>. The emoji versions are more colorful and easier to recognize at a glance in chats.\n\nSome symbols have both forms. ☀ ☁ ☂ ❄ may turn into emoji on phones; ☼ ☾ ☽ ☇ stay as text."
+      zh-tw: "☀ ☁ ☂ ❄ 這些文字符號是單色的, 很適合放在行程、試算表或終端機裡寫成簡短的天氣預報: <i>週一 ☀ 28° · 週二 ☁ 25° · 週三 ☂ 22°</i>. 在聊天裡則可以用彩色的天氣表情, 一眼就看得懂.\n\n部分符號同時有文字與表情兩種樣式: ☀ ☁ ☂ ❄ 在手機上可能變成彩色; ☼ ☾ ☽ ☇ 則一直是文字."
+      ja: "☀ ☁ ☂ ❄ などの文字の記号は単色で小さいので、予定表や表計算、ターミナルで簡単な天気予報を書くのに便利です: <i>月 ☀ 28° · 火 ☁ 25° · 水 ☂ 22°</i>. チャットではひと目でわかるカラーの絵文字が向いています.\n\n☀ ☁ ☂ ❄ はスマホで絵文字になることがあり、☼ ☾ ☽ ☇ は文字のままです."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Press <kbd>Win</kbd> + <kbd>.</kbd> and search for \"sun\", \"rain\" or \"snow\". With the numeric keypad, <kbd>Alt</kbd> + <kbd>15</kbd> types ☼."
+      zh-tw: "按 <kbd>Win</kbd> + <kbd>.</kbd> 搜尋 sun、rain、snow. 數字鍵盤 <kbd>Alt</kbd> + <kbd>15</kbd> 會打出 ☼."
+      ja: "日本語入力で「はれ」→ ☀、「くもり」→ ☁、「あめ」→ ☂ ☔、「ゆき」→ ❄ ☃、「かみなり」→ ⚡ などに変換できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "Open the Character Viewer and search for the weather word in English, such as \"cloud\" or \"umbrella\"."
+      zh-tw: "打開字元檢視器, 用英文搜尋, 例如 cloud、umbrella."
+      ja: "日本語入力の「はれ」「あめ」などの変換か、文字ビューアで cloud や umbrella を検索します."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Weather emoji are in the Travel & Places section of the emoji keyboard; typing \"rain\" or \"sun\" with emoji suggestions on also works."
+      zh-tw: "天氣表情在表情鍵盤的「旅遊與地點」類; 開啟表情建議時打「下雨」或「太陽」也會出現."
+      ja: "天気の絵文字は絵文字キーボードの「旅行と場所」にあります. 「はれ」「あめ」と入力して変換しても出てきます."
+compat: {en: "☀ ☁ ☂ ☃ ❄ ⚡ work everywhere. ⛆ ☇ ☈ are rarely included in fonts. The moon phase symbols 🌑 to 🌘 are emoji and display in color on phones and computers from the last decade.", zh-tw: "☀ ☁ ☂ ☃ ❄ ⚡ 到處都能顯示. ⛆ ☇ ☈ 較少字型收錄. 月相 🌑 到 🌘 是表情符號, 近十年的手機與電腦都會顯示成彩色.", ja: "☀ ☁ ☂ ☃ ❄ ⚡ はどこでも表示できます. ⛆ ☇ ☈ は対応フォントが少なめです. 月の満ち欠け 🌑 〜 🌘 は絵文字で、ここ 10 年ほどの端末ならカラーで表示されます."}
+faq:
+  - q:
+      en: "Why does ☀ look different on my friend's phone?"
+      zh-tw: "為什麼 ☀ 在朋友手機上長得不一樣?"
+      ja: "☀ が友だちのスマホで違って見えるのはなぜ?"
+    a:
+      en: "☀ can be shown as text or as an emoji, and each system decides. Copy ☀️ (the emoji form) to always get the colored sun."
+      zh-tw: "☀ 可以顯示成文字或表情, 由各系統決定. 想要一定是彩色太陽, 請複製 ☀️ ( 表情版本 )."
+      ja: "☀ は文字としても絵文字としても表示でき、どちらになるかは端末次第です. 必ずカラーにしたいときは ☀️ ( 絵文字版 ) をコピーしてください."
+related: [stars, units, zodiac]

@@ -1,0 +1,65 @@
+//- view
+//- 條碼產生器 /tools/barcode-generator/ ( 文字見 src/sections/tools/barcode-generator.yaml, 互動見 src/ls/tools-code/barcode.ls ).
+//- 左邊: 格式, 內容, 樣式; 右邊: 預覽 ( JsBarcode 畫在 svg 裡 ) 與下載
+extends /modules/mt/base.pug
+block vars
+  include ./code-common.pug
+  - webapp = t(page.name)
+  -
+    var tcFormats = [["CODE128", "Code 128"], ["EAN13", lng == "ja" ? "JAN / EAN-13" : "EAN-13"], ["UPC", "UPC-A"], ["EAN8", "EAN-8"], ["ITF14", "ITF-14"], ["CODE39", "Code 39"]];
+mixin range(name, key, min, max, value, step)
+  label.tc-field
+    span #{tcT(key)} #[b(data-out=name)= value]
+    input.custom-range(type="range", name=name, min=min, max=max, value=value, step=step || 1, oninput="this.previousElementSibling.querySelector('b').textContent=this.value")
+block body
+  +tcHero()
+  #info: .inner.tc-page
+    #tc-bar.tc-tool
+      .tc-form
+        .tc-box
+          label.tc-field
+            span= tcT("format")
+            select.form-control(name="format")
+              each f in tcFormats
+                option(value=f[0])= f[1]
+          .tc-hint.tc-format-hint.mb-2
+          label.tc-field
+            span= tcT("content")
+            input.form-control(name="text", type="text", value="MAKETEXT-2026", autocomplete="off", spellcheck="false")
+          .tc-check-digit
+          label.tc-check.tc-mod43.d-none #[input(type="checkbox", name="mod43")] #{tcT("mod43")}
+        .tc-box
+          h3= tcT("design")
+          .tc-colors
+            label #[input.tc-color(type="color", name="fg", value="#000000")] #[span= tcT("fg")]
+            label #[input.tc-color(type="color", name="bg", value="#ffffff")] #[span= tcT("bg")]
+            label.tc-check.mb-0 #[input(type="checkbox", name="transparent")] #{tcT("transparent")}
+          .tc-row
+            +range("barWidth", "bar-width", 1, 4, 2)
+            +range("barHeight", "bar-height", 20, 200, 80, 5)
+          .tc-row
+            +range("fontSize", "font-size", 10, 36, 18)
+            +range("margin", "margin", 0, 40, 10)
+          label.tc-check #[input(type="checkbox", name="showText", checked)] #{tcT("show-text")}
+      .tc-side
+        .tc-preview
+          .tc-bar-preview
+            img(alt="barcode")
+          .tc-empty.d-none= tcT("empty")
+        .tc-status
+        .tc-dl
+          .btn-group.tc-dl-main
+            .btn.btn-dark.tc-dl-png #[i.fa.fa-download] #{tcT("dl-png")}
+            select.form-control.tc-png-size(name="pngScale", aria-label=tcT("png-scale"))
+              each s in [1, 2, 4]
+                option(value=s, selected=s == 2) #{s}×
+          .btn.btn-outline-dark.tc-dl-svg #[i.fa.fa-download] #{tcT("dl-svg")}
+          .btn.btn-outline-dark.tc-copy-img(title=tcT("copy-img")) #[i.fa.fa-copy]
+    +nbr(3)
+    +tcSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +tcI18n()
+  +script("/assets/lib/jsbarcode/main/JsBarcode.all.min.js")
+  +script("/js/tools-code/barcode.js")

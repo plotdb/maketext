@@ -1,0 +1,201 @@
+# 數學符號 /symbols/math/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 20
+name: {en: "Math Symbols", zh-tw: "數學符號", ja: "数学記号"}
+title: {en: "Math Symbols Copy and Paste ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io", zh-tw: "數學符號複製貼上 ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io", ja: "数学記号コピペ ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io"}
+desc: {en: "Copy and paste math symbols: operators ± × ÷, comparison ≠ ≈ ≤ ≥, roots and calculus √ ∑ ∫ ∂, set and logic symbols ∈ ∪ ∀ ∃, geometry ∠ ⊥ ∥ and fractions ½ ¾.", zh-tw: "點一下複製數學符號: 運算 ± × ÷、比較 ≠ ≈ ≤ ≥、根號與微積分 √ ∑ ∫ ∂、集合與邏輯 ∈ ∪ ∀ ∃、幾何 ∠ ⊥ ∥, 以及分數 ½ ¾.", ja: "数学記号をワンクリックでコピー: 演算 ± × ÷、比較 ≠ ≈ ≤ ≥、ルートと微積分 √ ∑ ∫ ∂、集合と論理 ∈ ∪ ∀ ∃、幾何 ∠ ⊥ ∥、分数 ½ ¾."}
+groups:
+  - key: operators
+    name: {en: "Basic Operators", zh-tw: "基本運算", ja: "基本の演算"}
+    items:
+      - {c: "+", n: {en: "Plus Sign", zh-tw: "加號", ja: "プラス"}, tags: ["plus", "加"]}
+      - {c: "−", n: {en: "Minus Sign", zh-tw: "減號", ja: "マイナス"}, tags: ["minus", "減"]}
+      - {c: "×", n: {en: "Multiplication Sign", zh-tw: "乘號", ja: "かける"}, tags: ["times", "乘"]}
+      - {c: "÷", n: {en: "Division Sign", zh-tw: "除號", ja: "わる"}, tags: ["divide", "除"]}
+      - {c: "±", n: {en: "Plus-Minus Sign", zh-tw: "正負號", ja: "プラスマイナス"}}
+      - {c: "∓", n: {en: "Minus-or-Plus Sign", zh-tw: "負正號", ja: "マイナスプラス"}}
+      - {c: "⋅", n: {en: "Dot Operator", zh-tw: "點乘", ja: "ドット演算子"}, tags: ["dot product"]}
+      - {c: "∗", n: {en: "Asterisk Operator", zh-tw: "星號運算", ja: "アスタリスク演算子"}}
+      - {c: "∕", n: {en: "Division Slash", zh-tw: "除法斜線", ja: "除算スラッシュ"}}
+      - {c: "%", n: {en: "Percent Sign", zh-tw: "百分比", ja: "パーセント"}, tags: ["percent"]}
+      - {c: "‰", n: {en: "Per Mille Sign", zh-tw: "千分比", ja: "パーミル"}, tags: ["permille"]}
+      - {c: "‱", n: {en: "Per Ten Thousand Sign", zh-tw: "萬分比", ja: "ベーシスポイント"}}
+  - key: comparison
+    name: {en: "Equals and Comparison", zh-tw: "等號與比較", ja: "等号と比較"}
+    items:
+      - {c: "=", n: {en: "Equals Sign", zh-tw: "等號", ja: "等号"}}
+      - {c: "≠", n: {en: "Not Equal To", zh-tw: "不等於", ja: "ノットイコール"}, tags: ["not equal"]}
+      - {c: "≈", n: {en: "Almost Equal To", zh-tw: "約等於", ja: "ほぼ等しい"}, tags: ["approx"]}
+      - {c: "≒", n: {en: "Approximately Equal to or the Image Of", zh-tw: "近似 ( 日式 )", ja: "ほぼ等しい ( 日本式 )"}}
+      - {c: "≡", n: {en: "Identical To", zh-tw: "恆等於", ja: "合同"}}
+      - {c: "≢", n: {en: "Not Identical To", zh-tw: "不恆等於", ja: "合同でない"}}
+      - {c: "≅", n: {en: "Approximately Equal To", zh-tw: "全等", ja: "合同 ( 図形 )"}, tags: ["congruent"]}
+      - {c: "∼", n: {en: "Tilde Operator", zh-tw: "相似", ja: "相似"}, tags: ["similar"]}
+      - {c: "≃", n: {en: "Asymptotically Equal To", zh-tw: "漸近等於", ja: "漸近的に等しい"}}
+      - {c: "∝", n: {en: "Proportional To", zh-tw: "正比於", ja: "比例"}}
+      - {c: "<", n: {en: "Less-Than Sign", zh-tw: "小於", ja: "小なり"}}
+      - {c: ">", n: {en: "Greater-Than Sign", zh-tw: "大於", ja: "大なり"}}
+      - {c: "≤", n: {en: "Less-Than or Equal To", zh-tw: "小於等於", ja: "小なりイコール"}}
+      - {c: "≥", n: {en: "Greater-Than or Equal To", zh-tw: "大於等於", ja: "大なりイコール"}}
+      - {c: "≦", n: {en: "Less-Than Over Equal To", zh-tw: "小於等於 ( 雙線 )", ja: "小なりイコール ( 二重線 )"}}
+      - {c: "≧", n: {en: "Greater-Than Over Equal To", zh-tw: "大於等於 ( 雙線 )", ja: "大なりイコール ( 二重線 )"}}
+      - {c: "≪", n: {en: "Much Less-Than", zh-tw: "遠小於", ja: "非常に小さい"}}
+      - {c: "≫", n: {en: "Much Greater-Than", zh-tw: "遠大於", ja: "非常に大きい"}}
+      - {c: "≺", n: {en: "Precedes", zh-tw: "先於", ja: "先行する"}}
+      - {c: "≻", n: {en: "Succeeds", zh-tw: "後於", ja: "後続する"}}
+  - key: calculus
+    name: {en: "Roots, Sums and Calculus", zh-tw: "根號、總和與微積分", ja: "ルート・総和・微積分"}
+    items:
+      - {c: "√", n: {en: "Square Root", zh-tw: "根號", ja: "ルート"}, tags: ["sqrt", "根號"]}
+      - {c: "∛", n: {en: "Cube Root", zh-tw: "立方根", ja: "立方根"}}
+      - {c: "∜", n: {en: "Fourth Root", zh-tw: "四次方根", ja: "4乗根"}}
+      - {c: "∞", n: {en: "Infinity", zh-tw: "無限大", ja: "無限大"}, tags: ["infinity", "無限"]}
+      - {c: "∑", n: {en: "N-Ary Summation", zh-tw: "總和 ( Sigma )", ja: "総和 ( シグマ )"}, tags: ["sum", "sigma"]}
+      - {c: "∏", n: {en: "N-Ary Product", zh-tw: "連乘積", ja: "総乗"}, tags: ["product"]}
+      - {c: "∐", n: {en: "N-Ary Coproduct", zh-tw: "餘積", ja: "余積"}}
+      - {c: "∫", n: {en: "Integral", zh-tw: "積分", ja: "積分"}, tags: ["integral"]}
+      - {c: "∬", n: {en: "Double Integral", zh-tw: "二重積分", ja: "二重積分"}}
+      - {c: "∭", n: {en: "Triple Integral", zh-tw: "三重積分", ja: "三重積分"}}
+      - {c: "∮", n: {en: "Contour Integral", zh-tw: "圍道積分", ja: "周回積分"}}
+      - {c: "∂", n: {en: "Partial Differential", zh-tw: "偏微分", ja: "偏微分"}, tags: ["partial"]}
+      - {c: "∇", n: {en: "Nabla", zh-tw: "梯度 ( Nabla )", ja: "ナブラ"}, tags: ["gradient", "del"]}
+      - {c: "∆", n: {en: "Increment", zh-tw: "增量 ( Delta )", ja: "増分 ( デルタ )"}, tags: ["delta"]}
+      - {c: "′", n: {en: "Prime", zh-tw: "導數 ( 一撇 )", ja: "プライム"}, tags: ["derivative"]}
+      - {c: "″", n: {en: "Double Prime", zh-tw: "二階導數", ja: "ダブルプライム"}}
+      - {c: "ⅆ", n: {en: "Double-Struck Italic Small D", zh-tw: "微分 d", ja: "微分の d"}}
+      - {c: "ℯ", n: {en: "Script Small E", zh-tw: "自然常數 e", ja: "ネイピア数 e"}}
+      - {c: "π", n: {en: "Greek Small Letter Pi", zh-tw: "圓周率", ja: "円周率"}, tags: ["pi"]}
+      - {c: "ⅈ", n: {en: "Double-Struck Italic Small I", zh-tw: "虛數 i", ja: "虚数単位 i"}}
+  - key: sets
+    name: {en: "Sets and Number Systems", zh-tw: "集合與數系", ja: "集合と数の集合"}
+    items:
+      - {c: "∈", n: {en: "Element Of", zh-tw: "屬於", ja: "属する"}, tags: ["in"]}
+      - {c: "∉", n: {en: "Not an Element Of", zh-tw: "不屬於", ja: "属さない"}}
+      - {c: "∋", n: {en: "Contains as Member", zh-tw: "包含元素", ja: "元として含む"}}
+      - {c: "⊂", n: {en: "Subset Of", zh-tw: "真子集", ja: "真部分集合"}, tags: ["subset"]}
+      - {c: "⊃", n: {en: "Superset Of", zh-tw: "真超集", ja: "真上位集合"}}
+      - {c: "⊆", n: {en: "Subset of or Equal To", zh-tw: "子集", ja: "部分集合"}}
+      - {c: "⊇", n: {en: "Superset of or Equal To", zh-tw: "超集", ja: "上位集合"}}
+      - {c: "⊄", n: {en: "Not a Subset Of", zh-tw: "非子集", ja: "部分集合でない"}}
+      - {c: "∪", n: {en: "Union", zh-tw: "聯集", ja: "和集合"}, tags: ["union"]}
+      - {c: "∩", n: {en: "Intersection", zh-tw: "交集", ja: "共通部分"}, tags: ["intersection"]}
+      - {c: "∖", n: {en: "Set Minus", zh-tw: "差集", ja: "差集合"}}
+      - {c: "∅", n: {en: "Empty Set", zh-tw: "空集合", ja: "空集合"}, tags: ["empty"]}
+      - {c: "ℕ", n: {en: "Double-Struck Capital N", zh-tw: "自然數", ja: "自然数"}, tags: ["natural"]}
+      - {c: "ℤ", n: {en: "Double-Struck Capital Z", zh-tw: "整數", ja: "整数"}, tags: ["integer"]}
+      - {c: "ℚ", n: {en: "Double-Struck Capital Q", zh-tw: "有理數", ja: "有理数"}, tags: ["rational"]}
+      - {c: "ℝ", n: {en: "Double-Struck Capital R", zh-tw: "實數", ja: "実数"}, tags: ["real"]}
+      - {c: "ℂ", n: {en: "Double-Struck Capital C", zh-tw: "複數", ja: "複素数"}, tags: ["complex"]}
+      - {c: "ℙ", n: {en: "Double-Struck Capital P", zh-tw: "質數", ja: "素数"}, tags: ["prime"]}
+      - {c: "ℵ", n: {en: "Alef Symbol", zh-tw: "阿列夫", ja: "アレフ"}, tags: ["aleph"]}
+  - key: logic
+    name: {en: "Logic", zh-tw: "邏輯", ja: "論理"}
+    items:
+      - {c: "∀", n: {en: "For All", zh-tw: "對所有", ja: "すべての"}, tags: ["for all"]}
+      - {c: "∃", n: {en: "There Exists", zh-tw: "存在", ja: "存在する"}, tags: ["exists"]}
+      - {c: "∄", n: {en: "There Does Not Exist", zh-tw: "不存在", ja: "存在しない"}}
+      - {c: "¬", n: {en: "Not Sign", zh-tw: "非", ja: "否定"}, tags: ["not"]}
+      - {c: "∧", n: {en: "Logical And", zh-tw: "且", ja: "かつ"}, tags: ["and"]}
+      - {c: "∨", n: {en: "Logical Or", zh-tw: "或", ja: "または"}, tags: ["or"]}
+      - {c: "⊕", n: {en: "Circled Plus", zh-tw: "互斥或", ja: "排他的論理和"}, tags: ["xor"]}
+      - {c: "⊻", n: {en: "Xor", zh-tw: "互斥或 ( 邏輯 )", ja: "排他的論理和 ( 論理 )"}}
+      - {c: "⇒", n: {en: "Rightwards Double Arrow", zh-tw: "推得", ja: "ならば"}, tags: ["implies"]}
+      - {c: "⇔", n: {en: "Left Right Double Arrow", zh-tw: "若且唯若", ja: "同値"}, tags: ["iff"]}
+      - {c: "∴", n: {en: "Therefore", zh-tw: "所以", ja: "ゆえに"}, tags: ["therefore"]}
+      - {c: "∵", n: {en: "Because", zh-tw: "因為", ja: "なぜならば"}, tags: ["because"]}
+      - {c: "⊢", n: {en: "Right Tack", zh-tw: "推導", ja: "導出"}}
+      - {c: "⊨", n: {en: "True", zh-tw: "語意蘊涵", ja: "意味論的帰結"}}
+      - {c: "⊤", n: {en: "Down Tack", zh-tw: "真", ja: "真"}}
+      - {c: "⊥", n: {en: "Up Tack", zh-tw: "假 ( 垂直 )", ja: "偽 ( 垂直 )"}}
+      - {c: "∎", n: {en: "End of Proof", zh-tw: "證明完畢", ja: "証明終わり"}, tags: ["qed"]}
+  - key: geometry
+    name: {en: "Geometry", zh-tw: "幾何", ja: "幾何"}
+    items:
+      - {c: "∠", n: {en: "Angle", zh-tw: "角", ja: "角"}, tags: ["angle"]}
+      - {c: "∡", n: {en: "Measured Angle", zh-tw: "量角", ja: "測定角"}}
+      - {c: "∢", n: {en: "Spherical Angle", zh-tw: "球面角", ja: "球面角"}}
+      - {c: "⊥", n: {en: "Up Tack", zh-tw: "垂直", ja: "垂直"}, tags: ["perpendicular"]}
+      - {c: "∥", n: {en: "Parallel To", zh-tw: "平行", ja: "平行"}, tags: ["parallel"]}
+      - {c: "∦", n: {en: "Not Parallel To", zh-tw: "不平行", ja: "平行でない"}}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "三角形", ja: "三角形"}, tags: ["triangle"]}
+      - {c: "⊿", n: {en: "Right Triangle", zh-tw: "直角三角形", ja: "直角三角形"}}
+      - {c: "⌒", n: {en: "Arc", zh-tw: "弧", ja: "弧"}, tags: ["arc"]}
+      - {c: "⊙", n: {en: "Circled Dot Operator", zh-tw: "圓 ( 中心點 )", ja: "円 ( 中心点 )"}}
+      - {c: "°", n: {en: "Degree Sign", zh-tw: "度", ja: "度"}, tags: ["degree"]}
+      - {c: "∟", n: {en: "Right Angle", zh-tw: "直角", ja: "直角"}}
+  - key: fractions
+    name: {en: "Fractions", zh-tw: "分數", ja: "分数"}
+    items:
+      - {c: "½", n: {en: "Vulgar Fraction One Half", zh-tw: "二分之一", ja: "2分の1"}, tags: ["half"]}
+      - {c: "⅓", n: {en: "Vulgar Fraction One Third", zh-tw: "三分之一", ja: "3分の1"}}
+      - {c: "⅔", n: {en: "Vulgar Fraction Two Thirds", zh-tw: "三分之二", ja: "3分の2"}}
+      - {c: "¼", n: {en: "Vulgar Fraction One Quarter", zh-tw: "四分之一", ja: "4分の1"}, tags: ["quarter"]}
+      - {c: "¾", n: {en: "Vulgar Fraction Three Quarters", zh-tw: "四分之三", ja: "4分の3"}}
+      - {c: "⅕", n: {en: "Vulgar Fraction One Fifth", zh-tw: "五分之一", ja: "5分の1"}}
+      - {c: "⅖", n: {en: "Vulgar Fraction Two Fifths", zh-tw: "五分之二", ja: "5分の2"}}
+      - {c: "⅗", n: {en: "Vulgar Fraction Three Fifths", zh-tw: "五分之三", ja: "5分の3"}}
+      - {c: "⅘", n: {en: "Vulgar Fraction Four Fifths", zh-tw: "五分之四", ja: "5分の4"}}
+      - {c: "⅙", n: {en: "Vulgar Fraction One Sixth", zh-tw: "六分之一", ja: "6分の1"}}
+      - {c: "⅚", n: {en: "Vulgar Fraction Five Sixths", zh-tw: "六分之五", ja: "6分の5"}}
+      - {c: "⅐", n: {en: "Vulgar Fraction One Seventh", zh-tw: "七分之一", ja: "7分の1"}}
+      - {c: "⅛", n: {en: "Vulgar Fraction One Eighth", zh-tw: "八分之一", ja: "8分の1"}}
+      - {c: "⅜", n: {en: "Vulgar Fraction Three Eighths", zh-tw: "八分之三", ja: "8分の3"}}
+      - {c: "⅝", n: {en: "Vulgar Fraction Five Eighths", zh-tw: "八分之五", ja: "8分の5"}}
+      - {c: "⅞", n: {en: "Vulgar Fraction Seven Eighths", zh-tw: "八分之七", ja: "8分の7"}}
+      - {c: "⅑", n: {en: "Vulgar Fraction One Ninth", zh-tw: "九分之一", ja: "9分の1"}}
+      - {c: "⅒", n: {en: "Vulgar Fraction One Tenth", zh-tw: "十分之一", ja: "10分の1"}}
+      - {c: "↉", n: {en: "Vulgar Fraction Zero Thirds", zh-tw: "三分之零", ja: "3分の0"}}
+      - {c: "⁄", n: {en: "Fraction Slash", zh-tw: "分數斜線", ja: "分数スラッシュ"}}
+about:
+  - h:
+      en: "Typing Math Without an Equation Editor"
+      zh-tw: "不用方程式編輯器也能打數學"
+      ja: "数式エディタなしで数式を書く"
+    p:
+      en: "For a quick formula in a chat, email or spreadsheet, Unicode symbols are often enough: <i>x² + y² = r²</i>, <i>a ≠ b</i>, <i>∑ aᵢ</i>, <i>∫₀¹ f(x) dx</i>. Superscript and subscript digits are on the <a href=\"../numbers/\">numbers page</a>, and Greek letters such as α β θ λ on the <a href=\"../greek/\">Greek letters page</a>.\n\nUse the real minus sign − rather than a hyphen - and the real × rather than the letter x in anything others will read closely: they line up with the other operators and are read correctly by screen readers."
+      zh-tw: "在聊天、Email 或試算表裡寫簡單的式子時, Unicode 符號通常就夠了: <i>x² + y² = r²</i>、<i>a ≠ b</i>、<i>∑ aᵢ</i>、<i>∫₀¹ f(x) dx</i>. 上下標數字在<a href=\"../numbers/\">數字符號頁</a>, α β θ λ 等在<a href=\"../greek/\">希臘字母頁</a>.\n\n正式的文件裡, 建議用真正的減號 − 而不是連字號 -, 用 × 而不是字母 x: 它們和其他運算符號對齊, 螢幕閱讀器也會正確念出."
+      ja: "チャットやメール、表計算でちょっとした式を書くなら Unicode の記号で十分なことが多いです: <i>x² + y² = r²</i>、<i>a ≠ b</i>、<i>∑ aᵢ</i>、<i>∫₀¹ f(x) dx</i>. 上付き・下付きの数字は<a href=\"../numbers/\">数字の記号</a>、α β θ λ などは<a href=\"../greek/\">ギリシャ文字</a>のページにあります.\n\nきちんとした文書では、ハイフン - ではなく本物のマイナス −、文字の x ではなく × を使うと、ほかの演算子とそろい、読み上げソフトでも正しく読まれます."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Alt codes (numeric keypad): <kbd>Alt</kbd> + <kbd>0177</kbd> ±, <kbd>0215</kbd> ×, <kbd>0247</kbd> ÷, <kbd>251</kbd> √, <kbd>236</kbd> ∞, <kbd>227</kbd> π, <kbd>242</kbd> ≥, <kbd>243</kbd> ≤, <kbd>247</kbd> ≈, <kbd>0189</kbd> ½. In Word and OneNote, <kbd>Alt</kbd> + <kbd>=</kbd> opens the equation editor, where you can type <code>\\sum</code>, <code>\\int</code> or <code>\\ne</code>."
+      zh-tw: "數字鍵盤的 Alt 碼: <kbd>Alt</kbd> + <kbd>0177</kbd> ±、<kbd>0215</kbd> ×、<kbd>0247</kbd> ÷、<kbd>251</kbd> √、<kbd>236</kbd> ∞、<kbd>227</kbd> π、<kbd>242</kbd> ≥、<kbd>243</kbd> ≤. 微軟注音的符號表 (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>) 有數學符號分類. Word 裡按 <kbd>Alt</kbd> + <kbd>=</kbd> 開啟方程式, 可以輸入 <code>\\sum</code>、<code>\\int</code>、<code>\\ne</code>."
+      ja: "日本語入力で「たす」「ひく」「かける」「わる」→ + − × ÷、「ふとうごう」→ ≦ ≧ ≠、「むげんだい」→ ∞、「るーと」→ √、「せきぶん」→ ∫ などに変換できます. Word では <kbd>Alt</kbd> + <kbd>=</kbd> で数式エディタが開きます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "With <kbd>Option</kbd>: <kbd>=</kbd> ≠, <kbd>,</kbd> ≤, <kbd>.</kbd> ≥, <kbd>X</kbd> ≈, <kbd>V</kbd> √, <kbd>5</kbd> ∞, <kbd>P</kbd> π, <kbd>W</kbd> ∑, <kbd>B</kbd> ∫, <kbd>D</kbd> ∂, <kbd>J</kbd> ∆, <kbd>/</kbd> ÷, and <kbd>Shift</kbd> + <kbd>=</kbd> ±."
+      zh-tw: "按住 <kbd>Option</kbd>: <kbd>=</kbd> ≠、<kbd>,</kbd> ≤、<kbd>.</kbd> ≥、<kbd>X</kbd> ≈、<kbd>V</kbd> √、<kbd>5</kbd> ∞、<kbd>P</kbd> π、<kbd>W</kbd> ∑、<kbd>B</kbd> ∫、<kbd>D</kbd> ∂、<kbd>J</kbd> ∆、<kbd>/</kbd> ÷, <kbd>Shift</kbd> + <kbd>=</kbd> 是 ±. ( 美式鍵盤配置 )"
+      ja: "<kbd>Option</kbd> と組み合わせて: <kbd>=</kbd> ≠、<kbd>,</kbd> ≤、<kbd>.</kbd> ≥、<kbd>X</kbd> ≈、<kbd>V</kbd> √、<kbd>5</kbd> ∞、<kbd>P</kbd> π、<kbd>W</kbd> ∑、<kbd>B</kbd> ∫ ( US 配列の場合 ). 日本語入力の変換も使えます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Most keyboards show × ÷ ± ≠ ≈ ∞ π in the second symbols page, or when you long-press = and the minus key."
+      zh-tw: "多數鍵盤在第二頁符號裡就有 × ÷ ± ≠ ≈ ∞ π, 或長按 = 和減號會跳出更多."
+      ja: "多くのキーボードでは記号の 2 ページ目に × ÷ ± ≠ ≈ ∞ π があり、= やマイナスの長押しでも出てきます."
+compat: {en: "Operators, comparison, sets and logic symbols are in all common system fonts. The double-struck letters (ℕ ℝ) and italic ⅆ ⅈ need a math-capable font and may look slightly different from one device to another.", zh-tw: "運算、比較、集合與邏輯符號在常見的系統字型都有. 雙線字母 (ℕ ℝ) 與斜體 ⅆ ⅈ 需要有數學字元的字型, 在不同裝置上樣子可能略有不同.", ja: "演算・比較・集合・論理の記号は一般的なシステムフォントにすべてあります. 白抜き文字 (ℕ ℝ) や斜体の ⅆ ⅈ は数学用の文字を含むフォントが必要で、端末によって見た目が少し違います."}
+faq:
+  - q:
+      en: "What is the difference between ≈ and ≒?"
+      zh-tw: "≈ 和 ≒ 有什麼不同?"
+      ja: "≈ と ≒ の違いは?"
+    a:
+      en: "Both mean \"approximately equal\". ≈ is used internationally; ≒ is the common form in Japan and is also used in Taiwan."
+      zh-tw: "兩者都表示「約等於」. ≈ 是國際通用寫法, ≒ 是日本常用的寫法, 台灣也有人使用."
+      ja: "どちらも「ほぼ等しい」の意味です. ≈ は国際的に使われ、≒ は日本でよく使われる書き方です."
+  - q:
+      en: "How do I type x² or H₂O?"
+      zh-tw: "x² 或 H₂O 怎麼打?"
+      ja: "x² や H₂O はどう入力する?"
+    a:
+      en: "Copy the superscript ² or subscript ₂ from the numbers page and put it after the letter."
+      zh-tw: "到數字符號頁複製上標 ² 或下標 ₂, 接在字母後面即可."
+      ja: "数字の記号のページから上付きの ² や下付きの ₂ をコピーして、文字の後ろに付けます."
+related: [numbers, greek, units]

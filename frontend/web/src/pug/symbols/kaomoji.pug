@@ -1,0 +1,17 @@
+//- view
+//- 顏文字 /symbols/kaomoji/ ( S2, 資料: src/sections/symbols/kaomoji.yaml ). groups 的 items 是一行一個的多行字串,
+//- 一律以 km layout ( 寬度不一的格子, 見 symbols/_s2.pug ) 畫. 搜尋 / 複製 / 最近複製沿用 symbols/index.ls
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  - var list = (page.groups || []).map(function(g) { return Object.assign({}, g, {layout: g.layout || "km"}); })
+  +symHero()
+  #info: .inner.mt-sym-info.mt-s2-many
+    +symBar()
+    +s2Groups(list)
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()

@@ -1,0 +1,123 @@
+# 希臘字母 /symbols/greek/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 24
+name: {en: "Greek Letters", zh-tw: "希臘字母", ja: "ギリシャ文字"}
+h1: {en: "Greek Letters α β γ to Copy", zh-tw: "希臘字母 α β γ 複製", ja: "ギリシャ文字 α β γ コピー"}
+title: {en: "Greek Letters Copy and Paste α β γ δ π Σ Ω with Names · maketext.io", zh-tw: "希臘字母複製貼上 α β γ δ π Σ Ω 與讀音名稱 · maketext.io", ja: "ギリシャ文字コピペ α β γ δ π Σ Ω 読み方付き · maketext.io"}
+desc: {en: "Copy and paste all 24 Greek letters in upper and lower case, with their names and what they mean in math and science (π, Σ, Δ, μ, λ, Ω), plus variant forms like ϑ and ϕ.", zh-tw: "點一下複製 24 個希臘字母的大小寫, 附上名稱與在數學和科學裡的常見意義 (π、Σ、Δ、μ、λ、Ω), 以及 ϑ ϕ 等變體.", ja: "24 のギリシャ文字の大文字・小文字をワンクリックでコピー. 読み方と、数学や理科での主な意味 (π、Σ、Δ、μ、λ、Ω) 、ϑ ϕ などの異体字も."}
+groups:
+  - key: alphabet
+    name: {en: "Greek Alphabet", zh-tw: "希臘字母表", ja: "ギリシャ文字一覧"}
+    layout: list
+    items:
+      - {c: "Α", n: {en: "Alpha (capital)", zh-tw: "大寫 Alpha", ja: "アルファ ( 大文字 )"}, tags: ["angle", "角度", "alpha"]}
+      - {c: "α", n: {en: "Alpha (small)", zh-tw: "小寫 Alpha", ja: "アルファ ( 小文字 )"}, tags: ["angle", "角度", "alpha"]}
+      - {c: "Β", n: {en: "Beta (capital)", zh-tw: "大寫 Beta", ja: "ベータ ( 大文字 )"}, tags: ["beta"]}
+      - {c: "β", n: {en: "Beta (small)", zh-tw: "小寫 Beta", ja: "ベータ ( 小文字 )"}, tags: ["beta"]}
+      - {c: "Γ", n: {en: "Gamma (capital)", zh-tw: "大寫 Gamma", ja: "ガンマ ( 大文字 )"}, tags: ["gamma ray"]}
+      - {c: "γ", n: {en: "Gamma (small)", zh-tw: "小寫 Gamma", ja: "ガンマ ( 小文字 )"}, tags: ["gamma ray"]}
+      - {c: "Δ", n: {en: "Delta (capital)", zh-tw: "大寫 Delta", ja: "デルタ ( 大文字 )"}, tags: ["change", "變化", "差"]}
+      - {c: "δ", n: {en: "Delta (small)", zh-tw: "小寫 Delta", ja: "デルタ ( 小文字 )"}, tags: ["change", "變化", "差"]}
+      - {c: "Ε", n: {en: "Epsilon (capital)", zh-tw: "大寫 Epsilon", ja: "イプシロン ( 大文字 )"}}
+      - {c: "ε", n: {en: "Epsilon (small)", zh-tw: "小寫 Epsilon", ja: "イプシロン ( 小文字 )"}}
+      - {c: "Ζ", n: {en: "Zeta (capital)", zh-tw: "大寫 Zeta", ja: "ゼータ ( 大文字 )"}}
+      - {c: "ζ", n: {en: "Zeta (small)", zh-tw: "小寫 Zeta", ja: "ゼータ ( 小文字 )"}}
+      - {c: "Η", n: {en: "Eta (capital)", zh-tw: "大寫 Eta", ja: "イータ ( 大文字 )"}, tags: ["efficiency", "效率"]}
+      - {c: "η", n: {en: "Eta (small)", zh-tw: "小寫 Eta", ja: "イータ ( 小文字 )"}, tags: ["efficiency", "效率"]}
+      - {c: "Θ", n: {en: "Theta (capital)", zh-tw: "大寫 Theta", ja: "シータ ( 大文字 )"}, tags: ["angle", "角度"]}
+      - {c: "θ", n: {en: "Theta (small)", zh-tw: "小寫 Theta", ja: "シータ ( 小文字 )"}, tags: ["angle", "角度"]}
+      - {c: "Ι", n: {en: "Iota (capital)", zh-tw: "大寫 Iota", ja: "イオタ ( 大文字 )"}}
+      - {c: "ι", n: {en: "Iota (small)", zh-tw: "小寫 Iota", ja: "イオタ ( 小文字 )"}}
+      - {c: "Κ", n: {en: "Kappa (capital)", zh-tw: "大寫 Kappa", ja: "カッパ ( 大文字 )"}}
+      - {c: "κ", n: {en: "Kappa (small)", zh-tw: "小寫 Kappa", ja: "カッパ ( 小文字 )"}}
+      - {c: "Λ", n: {en: "Lambda (capital)", zh-tw: "大寫 Lambda", ja: "ラムダ ( 大文字 )"}, tags: ["wavelength", "波長"]}
+      - {c: "λ", n: {en: "Lambda (small)", zh-tw: "小寫 Lambda", ja: "ラムダ ( 小文字 )"}, tags: ["wavelength", "波長"]}
+      - {c: "Μ", n: {en: "Mu (capital)", zh-tw: "大寫 Mu", ja: "ミュー ( 大文字 )"}, tags: ["micro", "微"]}
+      - {c: "μ", n: {en: "Mu (small)", zh-tw: "小寫 Mu", ja: "ミュー ( 小文字 )"}, tags: ["micro", "微"]}
+      - {c: "Ν", n: {en: "Nu (capital)", zh-tw: "大寫 Nu", ja: "ニュー ( 大文字 )"}, tags: ["frequency", "頻率"]}
+      - {c: "ν", n: {en: "Nu (small)", zh-tw: "小寫 Nu", ja: "ニュー ( 小文字 )"}, tags: ["frequency", "頻率"]}
+      - {c: "Ξ", n: {en: "Xi (capital)", zh-tw: "大寫 Xi", ja: "クサイ ( 大文字 )"}}
+      - {c: "ξ", n: {en: "Xi (small)", zh-tw: "小寫 Xi", ja: "クサイ ( 小文字 )"}}
+      - {c: "Ο", n: {en: "Omicron (capital)", zh-tw: "大寫 Omicron", ja: "オミクロン ( 大文字 )"}}
+      - {c: "ο", n: {en: "Omicron (small)", zh-tw: "小寫 Omicron", ja: "オミクロン ( 小文字 )"}}
+      - {c: "Π", n: {en: "Pi (capital)", zh-tw: "大寫 Pi", ja: "パイ ( 大文字 )"}, tags: ["圓周率", "円周率"]}
+      - {c: "π", n: {en: "Pi (small)", zh-tw: "小寫 Pi", ja: "パイ ( 小文字 )"}, tags: ["圓周率", "円周率"]}
+      - {c: "Ρ", n: {en: "Rho (capital)", zh-tw: "大寫 Rho", ja: "ロー ( 大文字 )"}, tags: ["density", "密度"]}
+      - {c: "ρ", n: {en: "Rho (small)", zh-tw: "小寫 Rho", ja: "ロー ( 小文字 )"}, tags: ["density", "密度"]}
+      - {c: "Σ", n: {en: "Sigma (capital)", zh-tw: "大寫 Sigma", ja: "シグマ ( 大文字 )"}, tags: ["sum", "總和", "standard deviation", "標準差"]}
+      - {c: "σ", n: {en: "Sigma (small)", zh-tw: "小寫 Sigma", ja: "シグマ ( 小文字 )"}, tags: ["sum", "總和", "standard deviation", "標準差"]}
+      - {c: "Τ", n: {en: "Tau (capital)", zh-tw: "大寫 Tau", ja: "タウ ( 大文字 )"}}
+      - {c: "τ", n: {en: "Tau (small)", zh-tw: "小寫 Tau", ja: "タウ ( 小文字 )"}}
+      - {c: "Υ", n: {en: "Upsilon (capital)", zh-tw: "大寫 Upsilon", ja: "ウプシロン ( 大文字 )"}}
+      - {c: "υ", n: {en: "Upsilon (small)", zh-tw: "小寫 Upsilon", ja: "ウプシロン ( 小文字 )"}}
+      - {c: "Φ", n: {en: "Phi (capital)", zh-tw: "大寫 Phi", ja: "ファイ ( 大文字 )"}, tags: ["golden ratio", "黃金比例"]}
+      - {c: "φ", n: {en: "Phi (small)", zh-tw: "小寫 Phi", ja: "ファイ ( 小文字 )"}, tags: ["golden ratio", "黃金比例"]}
+      - {c: "Χ", n: {en: "Chi (capital)", zh-tw: "大寫 Chi", ja: "カイ ( 大文字 )"}, tags: ["chi-square"]}
+      - {c: "χ", n: {en: "Chi (small)", zh-tw: "小寫 Chi", ja: "カイ ( 小文字 )"}, tags: ["chi-square"]}
+      - {c: "Ψ", n: {en: "Psi (capital)", zh-tw: "大寫 Psi", ja: "プサイ ( 大文字 )"}, tags: ["psychology"]}
+      - {c: "ψ", n: {en: "Psi (small)", zh-tw: "小寫 Psi", ja: "プサイ ( 小文字 )"}, tags: ["psychology"]}
+      - {c: "Ω", n: {en: "Omega (capital)", zh-tw: "大寫 Omega", ja: "オメガ ( 大文字 )"}, tags: ["ohm", "歐姆", "オーム"]}
+      - {c: "ω", n: {en: "Omega (small)", zh-tw: "小寫 Omega", ja: "オメガ ( 小文字 )"}, tags: ["ohm", "歐姆", "オーム"]}
+  - key: variants
+    name: {en: "Variant Forms and Symbols", zh-tw: "變體與相關符號", ja: "異体字と関連記号"}
+    desc: {en: "Some letters have a second form used in math. µ, Ω, ∆ and ∑ are separate symbols that look like Greek letters.", zh-tw: "有些字母在數學裡有另一種寫法. µ、Ω、∆、∑ 則是長得像希臘字母的獨立符號.", ja: "数学で使われる別の字形を持つ文字があります. µ、Ω、∆、∑ はギリシャ文字に似た別の記号です."}
+    layout: list
+    items:
+      - {c: "ς", n: {en: "Final Sigma", zh-tw: "詞尾 Sigma", ja: "語末のシグマ"}}
+      - {c: "ϐ", n: {en: "Beta Symbol", zh-tw: "Beta 變體", ja: "ベータの異体字"}}
+      - {c: "ϑ", n: {en: "Theta Symbol", zh-tw: "Theta 變體", ja: "シータの異体字"}}
+      - {c: "ϕ", n: {en: "Phi Symbol", zh-tw: "Phi 變體", ja: "ファイの異体字"}}
+      - {c: "ϖ", n: {en: "Pi Symbol", zh-tw: "Pi 變體", ja: "パイの異体字"}}
+      - {c: "ϰ", n: {en: "Kappa Symbol", zh-tw: "Kappa 變體", ja: "カッパの異体字"}}
+      - {c: "ϱ", n: {en: "Rho Symbol", zh-tw: "Rho 變體", ja: "ローの異体字"}}
+      - {c: "ϵ", n: {en: "Lunate Epsilon Symbol", zh-tw: "Epsilon 變體", ja: "イプシロンの異体字"}}
+      - {c: "µ", n: {en: "Micro Sign", zh-tw: "微 ( Micro )", ja: "マイクロ記号"}, tags: ["micro"]}
+      - {c: "Ω", n: {en: "Ohm Sign", zh-tw: "歐姆", ja: "オーム記号"}, tags: ["ohm"]}
+      - {c: "∆", n: {en: "Increment", zh-tw: "增量", ja: "増分"}}
+      - {c: "∑", n: {en: "N-Ary Summation", zh-tw: "總和", ja: "総和"}}
+      - {c: "∏", n: {en: "N-Ary Product", zh-tw: "連乘積", ja: "総乗"}}
+about:
+  - h:
+      en: "Common Uses"
+      zh-tw: "常見用途"
+      ja: "主な使い道"
+    p:
+      en: "<ul><li>π (pi): the ratio of a circle's circumference to its diameter, 3.14159…</li><li>Σ (sigma): sum; σ: standard deviation</li><li>Δ (delta): change or difference, as in Δt</li><li>μ (mu): the prefix micro-, as in μm and μs</li><li>λ (lambda): wavelength, or an anonymous function in programming</li><li>θ (theta) and α (alpha): angles</li><li>Ω (omega): the ohm, unit of electrical resistance</li></ul>"
+      zh-tw: "<ul><li>π ( Pi ): 圓周率 3.14159…</li><li>Σ ( Sigma ): 總和; σ: 標準差</li><li>Δ ( Delta ): 變化量, 例如 Δt</li><li>μ ( Mu ): 「微」, 例如 μm、μs</li><li>λ ( Lambda ): 波長, 程式設計裡的匿名函式</li><li>θ ( Theta ) 與 α ( Alpha ): 角度</li><li>Ω ( Omega ): 電阻單位歐姆</li></ul>"
+      ja: "<ul><li>π ( パイ ): 円周率 3.14159…</li><li>Σ ( シグマ ): 総和、σ: 標準偏差</li><li>Δ ( デルタ ): 変化量 ( Δt など )</li><li>μ ( ミュー ): マイクロ ( μm、μs )</li><li>λ ( ラムダ ): 波長、プログラミングの無名関数</li><li>θ ( シータ ) と α ( アルファ ): 角度</li><li>Ω ( オメガ ): 電気抵抗の単位オーム</li></ul>"
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Add the Greek keyboard in Settings › Time & Language › Language, then switch with <kbd>Win</kbd> + <kbd>Space</kbd>. A few letters have Alt codes: <kbd>Alt</kbd> + <kbd>224</kbd> α, <kbd>227</kbd> π, <kbd>228</kbd> Σ, <kbd>230</kbd> µ, <kbd>234</kbd> Ω."
+      zh-tw: "在「設定 › 時間與語言 › 語言」加入希臘文鍵盤, 用 <kbd>Win</kbd> + <kbd>空白鍵</kbd> 切換. 部分字母有 Alt 碼: <kbd>Alt</kbd> + <kbd>224</kbd> α、<kbd>227</kbd> π、<kbd>228</kbd> Σ、<kbd>234</kbd> Ω. 微軟注音的符號表裡也有希臘字母."
+      ja: "日本語入力で読み方を入力して変換すると出ます: 「あるふぁ」→ α、「ぱい」→ π、「しぐま」→ Σ σ、「おめが」→ Ω など. 「ぎりしゃ」で一覧が出ることもあります."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "<kbd>Option</kbd> + <kbd>P</kbd> types π, <kbd>Option</kbd> + <kbd>Z</kbd> Ω, <kbd>Option</kbd> + <kbd>M</kbd> µ, <kbd>Option</kbd> + <kbd>J</kbd> ∆ and <kbd>Option</kbd> + <kbd>W</kbd> ∑. For the rest, add the Greek input source in System Settings › Keyboard."
+      zh-tw: "<kbd>Option</kbd> + <kbd>P</kbd> 是 π、<kbd>Option</kbd> + <kbd>Z</kbd> 是 Ω、<kbd>Option</kbd> + <kbd>M</kbd> 是 µ. 其他字母可以在「系統設定 › 鍵盤」加入希臘文輸入方式."
+      ja: "<kbd>Option</kbd> + <kbd>P</kbd> で π、<kbd>Option</kbd> + <kbd>Z</kbd> で Ω. 日本語入力の読み方変換 (「あるふぁ」→ α ) も使えます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Add a Greek keyboard, or copy single letters here. Gboard also offers π when you long-press some symbol keys."
+      zh-tw: "加入希臘文鍵盤, 或從這裡複製單個字母即可."
+      ja: "日本語キーボードで読み方を入力して変換するのがいちばん簡単です."
+compat: {en: "Greek letters are in practically every font, so they display everywhere. Note that μ (Greek mu) and µ (micro sign), and Ω (omega) and Ω (ohm sign), are different characters that look the same; search engines may treat them differently.", zh-tw: "希臘字母幾乎所有字型都有, 到處都能顯示. 要注意 μ ( 希臘字母 ) 和 µ ( 微符號 )、Ω ( Omega ) 和 Ω ( 歐姆符號 ) 長得一樣但是不同字元, 搜尋時可能找不到彼此.", ja: "ギリシャ文字はほぼすべてのフォントにあり、どこでも表示できます. ただし μ ( ギリシャ文字 ) と µ ( マイクロ記号 )、Ω ( オメガ ) と Ω ( オーム記号 ) は見た目が同じでも別の文字なので、検索で一致しないことがあります."}
+faq:
+  - q:
+      en: "How many letters are in the Greek alphabet?"
+      zh-tw: "希臘字母有幾個?"
+      ja: "ギリシャ文字は何文字?"
+    a:
+      en: "24, from Alpha (Α α) to Omega (Ω ω). Sigma has an extra lowercase form ς used at the end of words."
+      zh-tw: "24 個, 從 Alpha (Α α) 到 Omega (Ω ω). Sigma 另外有一個用在字尾的小寫 ς."
+      ja: "アルファ (Α α) からオメガ (Ω ω) までの 24 文字です. シグマには語末で使う小文字 ς もあります."
+related: [math, units, punctuation]

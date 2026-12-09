@@ -1,0 +1,132 @@
+# 遊戲符號 /symbols/game/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 30
+name: {en: "Game Symbols", zh-tw: "遊戲符號", ja: "ゲームの記号"}
+h1: {en: "Card, Chess and Game Symbols", zh-tw: "撲克牌、西洋棋與遊戲符號", ja: "トランプ・チェス・ゲームの記号"}
+title: {en: "Card Suit ♠ ♥ ♦ ♣, Chess ♔ ♞ and Dice ⚀ Symbols Copy and Paste · maketext.io", zh-tw: "撲克牌花色 ♠ ♥ ♦ ♣、西洋棋 ♔ ♞ 與骰子 ⚀ 符號複製貼上 · maketext.io", ja: "トランプ ♠ ♥ ♦ ♣・チェス ♔ ♞・サイコロ ⚀ の記号コピペ · maketext.io"}
+desc: {en: "Copy and paste game symbols: card suits ♠ ♥ ♦ ♣ ♤ ♡ ♢ ♧, chess pieces ♔ ♕ ♖ ♗ ♘ ♙, dice faces ⚀ to ⚅, shogi and go pieces, mahjong tiles and game emoji 🎮 🕹️ 👾.", zh-tw: "點一下複製遊戲符號: 撲克牌花色 ♠ ♥ ♦ ♣ ♤ ♡ ♢ ♧、西洋棋 ♔ ♕ ♖ ♗ ♘ ♙、骰子 ⚀ 到 ⚅、將棋與圍棋、麻將牌, 以及遊戲表情 🎮 🕹️ 👾.", ja: "ゲームの記号をワンクリックでコピー: トランプのスート ♠ ♥ ♦ ♣ ♤ ♡ ♢ ♧、チェスの駒 ♔ ♕ ♖ ♗ ♘ ♙、サイコロ ⚀ 〜 ⚅、将棋・囲碁、麻雀牌、ゲームの絵文字 🎮 🕹️ 👾."}
+groups:
+  - key: cards
+    name: {en: "Card Suits", zh-tw: "撲克牌花色", ja: "トランプのスート"}
+    items:
+      - {c: "♠", n: {en: "Black Spade Suit", zh-tw: "黑桃", ja: "スペード"}, tags: ["spade", "黑桃"]}
+      - {c: "♥", n: {en: "Black Heart Suit", zh-tw: "紅心", ja: "ハート"}, tags: ["heart", "紅心"]}
+      - {c: "♦", n: {en: "Black Diamond Suit", zh-tw: "方塊", ja: "ダイヤ"}, tags: ["diamond", "方塊"]}
+      - {c: "♣", n: {en: "Black Club Suit", zh-tw: "梅花", ja: "クラブ"}, tags: ["club", "梅花"]}
+      - {c: "♤", n: {en: "White Spade Suit", zh-tw: "空心黑桃", ja: "白いスペード"}}
+      - {c: "♡", n: {en: "White Heart Suit", zh-tw: "空心紅心", ja: "白いハート"}}
+      - {c: "♢", n: {en: "White Diamond Suit", zh-tw: "空心方塊", ja: "白いダイヤ"}}
+      - {c: "♧", n: {en: "White Club Suit", zh-tw: "空心梅花", ja: "白いクラブ"}}
+      - {c: "🂡", n: {en: "Playing Card Ace of Spades", zh-tw: "黑桃 A", ja: "スペードのエース"}, tags: ["ace"]}
+      - {c: "🂱", n: {en: "Playing Card Ace of Hearts", zh-tw: "紅心 A", ja: "ハートのエース"}}
+      - {c: "🃁", n: {en: "Playing Card Ace of Diamonds", zh-tw: "方塊 A", ja: "ダイヤのエース"}}
+      - {c: "🃑", n: {en: "Playing Card Ace of Clubs", zh-tw: "梅花 A", ja: "クラブのエース"}}
+      - {c: "🂠", n: {en: "Playing Card Back", zh-tw: "牌背", ja: "カードの裏"}}
+      - {c: "🃏", n: {en: "Playing Card Black Joker", zh-tw: "鬼牌", ja: "ジョーカー"}, tags: ["joker"]}
+      - {c: "🎴", n: {en: "Flower Playing Cards", zh-tw: "花札", ja: "花札"}, tags: ["hanafuda"]}
+  - key: chess
+    name: {en: "Chess Pieces", zh-tw: "西洋棋", ja: "チェスの駒"}
+    items:
+      - {c: "♔", n: {en: "White Chess King", zh-tw: "白國王", ja: "白のキング"}, tags: ["king"]}
+      - {c: "♕", n: {en: "White Chess Queen", zh-tw: "白皇后", ja: "白のクイーン"}, tags: ["queen"]}
+      - {c: "♖", n: {en: "White Chess Rook", zh-tw: "白城堡", ja: "白のルーク"}, tags: ["rook"]}
+      - {c: "♗", n: {en: "White Chess Bishop", zh-tw: "白主教", ja: "白のビショップ"}, tags: ["bishop"]}
+      - {c: "♘", n: {en: "White Chess Knight", zh-tw: "白騎士", ja: "白のナイト"}, tags: ["knight"]}
+      - {c: "♙", n: {en: "White Chess Pawn", zh-tw: "白士兵", ja: "白のポーン"}, tags: ["pawn"]}
+      - {c: "♚", n: {en: "Black Chess King", zh-tw: "黑國王", ja: "黒のキング"}, tags: ["king"]}
+      - {c: "♛", n: {en: "Black Chess Queen", zh-tw: "黑皇后", ja: "黒のクイーン"}, tags: ["queen"]}
+      - {c: "♜", n: {en: "Black Chess Rook", zh-tw: "黑城堡", ja: "黒のルーク"}, tags: ["rook"]}
+      - {c: "♝", n: {en: "Black Chess Bishop", zh-tw: "黑主教", ja: "黒のビショップ"}, tags: ["bishop"]}
+      - {c: "♞", n: {en: "Black Chess Knight", zh-tw: "黑騎士", ja: "黒のナイト"}, tags: ["knight"]}
+      - {c: "♟", n: {en: "Black Chess Pawn", zh-tw: "黑士兵", ja: "黒のポーン"}, tags: ["pawn"]}
+  - key: dice
+    name: {en: "Dice, Shogi and Go", zh-tw: "骰子、將棋與圍棋", ja: "サイコロ・将棋・囲碁"}
+    items:
+      - {c: "⚀", n: {en: "Die Face-1", zh-tw: "骰子 1 點", ja: "サイコロの 1"}, tags: ["dice"]}
+      - {c: "⚁", n: {en: "Die Face-2", zh-tw: "骰子 2 點", ja: "サイコロの 2"}, tags: ["dice"]}
+      - {c: "⚂", n: {en: "Die Face-3", zh-tw: "骰子 3 點", ja: "サイコロの 3"}, tags: ["dice"]}
+      - {c: "⚃", n: {en: "Die Face-4", zh-tw: "骰子 4 點", ja: "サイコロの 4"}, tags: ["dice"]}
+      - {c: "⚄", n: {en: "Die Face-5", zh-tw: "骰子 5 點", ja: "サイコロの 5"}, tags: ["dice"]}
+      - {c: "⚅", n: {en: "Die Face-6", zh-tw: "骰子 6 點", ja: "サイコロの 6"}, tags: ["dice"]}
+      - {c: "🎲", n: {en: "Game Die", zh-tw: "骰子", ja: "サイコロ"}, tags: ["dice"]}
+      - {c: "☖", n: {en: "White Shogi Piece", zh-tw: "將棋 ( 白 )", ja: "将棋の駒 ( 白 )"}, tags: ["shogi"]}
+      - {c: "☗", n: {en: "Black Shogi Piece", zh-tw: "將棋 ( 黑 )", ja: "将棋の駒 ( 黒 )"}, tags: ["shogi"]}
+      - {c: "⚪", n: {en: "Medium White Circle", zh-tw: "圍棋白子", ja: "白石"}, tags: ["go", "圍棋"]}
+      - {c: "⚫", n: {en: "Medium Black Circle", zh-tw: "圍棋黑子", ja: "黒石"}, tags: ["go", "圍棋"]}
+  - key: mahjong
+    name: {en: "Mahjong Tiles", zh-tw: "麻將牌", ja: "麻雀牌"}
+    desc: {en: "Only 🀄 is shown in color on most phones; the other tiles are plain text and need a font that has them.", zh-tw: "大部分手機只有 🀄 是彩色表情, 其他牌是文字, 需要有支援的字型.", ja: "多くのスマホでカラー表示されるのは 🀄 だけで、ほかの牌は文字なので対応フォントが必要です."}
+    items:
+      - {c: "🀄", n: {en: "Mahjong Tile Red Dragon", zh-tw: "紅中", ja: "中"}, tags: ["mahjong", "麻將"]}
+      - {c: "🀅", n: {en: "Mahjong Tile Green Dragon", zh-tw: "青發", ja: "發"}}
+      - {c: "🀆", n: {en: "Mahjong Tile White Dragon", zh-tw: "白板", ja: "白"}}
+      - {c: "🀀", n: {en: "Mahjong Tile East Wind", zh-tw: "東風", ja: "東"}}
+      - {c: "🀁", n: {en: "Mahjong Tile South Wind", zh-tw: "南風", ja: "南"}}
+      - {c: "🀂", n: {en: "Mahjong Tile West Wind", zh-tw: "西風", ja: "西"}}
+      - {c: "🀃", n: {en: "Mahjong Tile North Wind", zh-tw: "北風", ja: "北"}}
+      - {c: "🀇", n: {en: "Mahjong Tile One of Characters", zh-tw: "一萬", ja: "一萬"}}
+      - {c: "🀐", n: {en: "Mahjong Tile One of Bamboos", zh-tw: "一條", ja: "一索"}}
+      - {c: "🀙", n: {en: "Mahjong Tile One of Circles", zh-tw: "一筒", ja: "一筒"}}
+  - key: emoji
+    name: {en: "Game Emoji", zh-tw: "遊戲表情", ja: "ゲームの絵文字"}
+    items:
+      - {c: "🎮", n: {en: "Video Game", zh-tw: "遊戲手把", ja: "ゲームコントローラー"}, tags: ["controller", "gaming"]}
+      - {c: "🕹️", n: {en: "Joystick", zh-tw: "搖桿", ja: "ジョイスティック"}, tags: ["arcade"]}
+      - {c: "👾", n: {en: "Alien Monster", zh-tw: "外星怪物", ja: "モンスター"}, tags: ["retro", "space invaders"]}
+      - {c: "🎯", n: {en: "Bullseye", zh-tw: "射飛鏢", ja: "ダーツ"}, tags: ["target"]}
+      - {c: "🧩", n: {en: "Puzzle Piece", zh-tw: "拼圖", ja: "パズル"}, tags: ["puzzle"]}
+      - {c: "♟️", n: {en: "Chess Pawn", zh-tw: "西洋棋兵", ja: "チェスのポーン"}}
+      - {c: "🃏", n: {en: "Joker", zh-tw: "鬼牌", ja: "ジョーカー"}}
+      - {c: "🎰", n: {en: "Slot Machine", zh-tw: "吃角子老虎", ja: "スロットマシン"}}
+      - {c: "🎳", n: {en: "Bowling", zh-tw: "保齡球", ja: "ボウリング"}}
+      - {c: "🏆", n: {en: "Trophy", zh-tw: "獎盃", ja: "トロフィー"}, tags: ["win", "winner", "冠軍"]}
+      - {c: "🥇", n: {en: "1st Place Medal", zh-tw: "金牌", ja: "金メダル"}}
+      - {c: "⚔️", n: {en: "Crossed Swords", zh-tw: "交叉的劍", ja: "交差した剣"}, tags: ["pvp"]}
+      - {c: "🛡️", n: {en: "Shield", zh-tw: "盾牌", ja: "盾"}}
+      - {c: "💎", n: {en: "Gem Stone", zh-tw: "寶石", ja: "宝石"}, tags: ["diamond"]}
+      - {c: "🪙", n: {en: "Coin", zh-tw: "硬幣", ja: "コイン"}}
+about:
+  - h:
+      en: "Black, White and Text-Style Pieces"
+      zh-tw: "黑白棋子與純文字樣式"
+      ja: "黒と白、文字表示の駒"
+    p:
+      en: "As with other Unicode symbols, \"white\" pieces are outlined and \"black\" pieces are filled, so a board made of text needs both: <i>♜♞♝♛♚♝♞♜</i> and <i>♖♘♗♕♔♗♘♖</i>. The black pawn ♟ is also an emoji, so on phones it may turn into a colored picture; the others stay as text.\n\nIn card games, a filled red ♥ ♦ and black ♠ ♣ is the familiar look. Because these are text, their color comes from the text, so use the outline versions ♡ ♢ when you want red suits to stand out on a black-text page."
+      zh-tw: "和其他 Unicode 符號一樣, white 的棋子是空心、black 是實心, 所以用文字排棋盤要兩種都用: <i>♜♞♝♛♚♝♞♜</i> 與 <i>♖♘♗♕♔♗♘♖</i>. 黑士兵 ♟ 同時也是表情符號, 在手機上可能變成彩色圖案, 其他棋子則維持文字.\n\n撲克牌花色也是文字, 顏色跟著文字走. 想在黑色文字裡區分紅色花色, 可以改用空心的 ♡ ♢."
+      ja: "ほかの Unicode 記号と同じく、white の駒は輪郭、black の駒は塗りつぶしなので、文字で盤面を作るには両方使います: <i>♜♞♝♛♚♝♞♜</i> と <i>♖♘♗♕♔♗♘♖</i>. 黒のポーン ♟ は絵文字でもあるため、スマホではカラーになることがあります.\n\nトランプのスートも文字なので色は文字色になります. 黒い文字の中で赤いスートを区別したいときは、白抜きの ♡ ♢ を使うのも手です."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Numeric keypad Alt codes: <kbd>Alt</kbd> + <kbd>3</kbd> ♥, <kbd>4</kbd> ♦, <kbd>5</kbd> ♣, <kbd>6</kbd> ♠. In Word, <code>2654</code> then <kbd>Alt</kbd> + <kbd>X</kbd> gives ♔ (the chess pieces run from 2654 to 265F)."
+      zh-tw: "數字鍵盤的 Alt 碼: <kbd>Alt</kbd> + <kbd>3</kbd> ♥、<kbd>4</kbd> ♦、<kbd>5</kbd> ♣、<kbd>6</kbd> ♠. Word 輸入 <code>2654</code> 再按 <kbd>Alt</kbd> + <kbd>X</kbd> 是 ♔ ( 西洋棋從 2654 到 265F )."
+      ja: "日本語入力で「とらんぷ」と変換すると ♠ ♥ ♦ ♣ ♤ ♡ ♢ ♧ が出ます. テンキーなら <kbd>Alt</kbd> + <kbd>3</kbd> 〜 <kbd>6</kbd> でも入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "In the Character Viewer, search for \"chess\", \"suit\" or \"die face\"."
+      zh-tw: "在字元檢視器搜尋 chess、suit 或 die face."
+      ja: "日本語入力の「とらんぷ」変換か、文字ビューアで chess や die face を検索します."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "♠️ ♥️ ♦️ ♣️ ♟️ 🎲 and 🃏 are on the emoji keyboard (in the Activities or Symbols section)."
+      zh-tw: "♠️ ♥️ ♦️ ♣️ ♟️ 🎲 🃏 在表情鍵盤的「活動」或「符號」類."
+      ja: "♠️ ♥️ ♦️ ♣️ ♟️ 🎲 🃏 は絵文字キーボードの「アクティビティ」や「記号」にあります."
+compat: {en: "Card suits, chess pieces and dice faces work on all current systems. The playing card characters (🂡) and most mahjong tiles are missing from many fonts and may show as boxes.", zh-tw: "撲克牌花色、西洋棋與骰子在目前的系統都能顯示. 撲克牌字元 (🂡) 與大部分麻將牌很多字型沒有, 可能會顯示成方框.", ja: "トランプのスート、チェスの駒、サイコロは現在の環境で表示できます. トランプのカード (🂡) や多くの麻雀牌は対応フォントが少なく、四角になることがあります."}
+faq:
+  - q:
+      en: "Can I use these for a game nickname?"
+      zh-tw: "可以用在遊戲暱稱嗎?"
+      ja: "ゲームの名前に使える?"
+    a:
+      en: "Most games accept common symbols like ♠ ♛ ★, but some block anything outside letters and numbers. Try one symbol first, and see the <a href=\"../invisible/\">invisible characters page</a> for blank names."
+      zh-tw: "多數遊戲接受 ♠ ♛ ★ 這類常見符號, 但也有遊戲只允許字母與數字. 先試一個符號; 想要空白名字可以看<a href=\"../invisible/\">空白與隱形字元</a>."
+      ja: "多くのゲームでは ♠ ♛ ★ などの記号が使えますが、英数字以外を禁止しているゲームもあります. まず 1 文字試してみてください. 空白の名前は<a href=\"../invisible/\">空白・透明文字</a>のページへ."
+related: [hearts, shapes, invisible]

@@ -1,0 +1,263 @@
+//- view
+//- 塔羅牌 /fortune/tarot/ ( 抽牌 ) 與牌義子頁 /fortune/tarot/<card>/ ( sub 為牌的 slug ). 資料: src/sections/fortune/tarot.yaml
+//- 抽牌的程式在 src/ls/tarot/index.ls, 牌面圖 /assets/fortune/tarot/<slug>.svg ( tool/maketext/build-tarot.ls )
+extends /modules/mt/base.pug
+block vars
+  -
+    var cards = page.cards || {};
+    var slugs = page.subs || [];
+    var IMG = "/assets/fortune/tarot/";
+    //- 介面文字
+    var L = {
+      fortune: {en: "Fortune", "zh-tw": "占卜", ja: "占い"},
+      h1: {en: "Free Tarot Reading", "zh-tw": "線上塔羅牌占卜", ja: "無料タロット占い"},
+      lead: {en: "Think of your question, choose a spread and let the cards be shuffled. Tap each card to turn it over; your reading is written out below.", "zh-tw": "心裡想著你的問題，選一種牌陣後洗牌。點每張牌翻開，解讀會整理在下方。", ja: "質問を心に思い浮かべ、スプレッドを選んでシャッフル。カードをタップしてめくると、下に結果がまとまります。"},
+      one: {en: "One card", "zh-tw": "單張牌", ja: "1枚引き"},
+      three: {en: "Past · Present · Future", "zh-tw": "過去・現在・未來", ja: "過去・現在・未来"},
+      celtic: {en: "Celtic Cross", "zh-tw": "凱爾特十字", ja: "ケルト十字"},
+      q: {en: "Your question (optional)", "zh-tw": "你的問題（可不填）", ja: "質問（任意）"},
+      shuffle: {en: "Shuffle & draw", "zh-tw": "洗牌並抽牌", ja: "シャッフルして引く"},
+      flipAll: {en: "Turn all", "zh-tw": "全部翻開", ja: "すべてめくる"},
+      again: {en: "Draw again", "zh-tw": "重新抽牌", ja: "もう一度引く"},
+      tap: {en: "Tap a card to turn it over", "zh-tw": "點牌翻開", ja: "カードをタップしてめくる"},
+      result: {en: "Your Tarot Reading", "zh-tw": "你的塔羅解讀", ja: "あなたのタロットリーディング"},
+      copy: {en: "Copy text", "zh-tw": "複製文字", ja: "テキストをコピー"},
+      copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました"},
+      share: {en: "Share link", "zh-tw": "分享連結", ja: "リンクをシェア"},
+      png: {en: "Save as image", "zh-tw": "存成圖片", ja: "画像で保存"},
+      up: {en: "Upright", "zh-tw": "正位", ja: "正位置"},
+      rev: {en: "Reversed", "zh-tw": "逆位", ja: "逆位置"},
+      kw: {en: "Keywords", "zh-tw": "關鍵字", ja: "キーワード"},
+      general: {en: "Meaning", "zh-tw": "整體", ja: "全体"},
+      love: {en: "Love", "zh-tw": "愛情", ja: "恋愛"},
+      work: {en: "Career", "zh-tw": "工作", ja: "仕事"},
+      money: {en: "Money", "zh-tw": "財運", ja: "金運"},
+      advice: {en: "Advice", "zh-tw": "建議", ja: "アドバイス"},
+      more: {en: "Full meaning", "zh-tw": "完整牌義", ja: "詳しい意味"},
+      question: {en: "Question", "zh-tw": "問題", ja: "質問"},
+      fun: {en: "For entertainment only. The reading is generated at random by your browser and is not advice on health, money, law or any real decision.", "zh-tw": "僅供娛樂。抽牌結果由瀏覽器隨機產生，不構成健康、財務、法律或任何實際決定的建議。", ja: "娯楽目的のコンテンツです。結果はブラウザでランダムに決まり、健康・お金・法律などの判断の助言ではありません。"},
+      all: {en: "All 78 Tarot Cards", "zh-tw": "78 張塔羅牌牌義", ja: "タロットカード78枚の意味"},
+      major: {en: "Major Arcana", "zh-tw": "大阿爾克那", ja: "大アルカナ"},
+      wands: {en: "Wands", "zh-tw": "權杖", ja: "ワンド"},
+      cups: {en: "Cups", "zh-tw": "聖杯", ja: "カップ"},
+      swords: {en: "Swords", "zh-tw": "寶劍", ja: "ソード"},
+      pentacles: {en: "Pentacles", "zh-tw": "錢幣", ja: "ペンタクル"},
+      art: {en: "Card art: original geometric designs drawn by maketext.io (not the Rider-Waite images). Meanings follow the traditional Rider-Waite-Smith system, written in our own words.", "zh-tw": "牌面：maketext.io 原創的幾何線條設計（非 Rider-Waite 原圖）。牌義依循 Rider-Waite-Smith 體系的傳統解釋，文字由本站撰寫。", ja: "カードの絵：maketext.io オリジナルの幾何学デザイン（ライダー版の絵ではありません）。意味はライダー・ウェイト・スミス版の伝統的な解釈に沿って、当サイトが書き下ろしたものです。"},
+      back: {en: "Draw tarot cards", "zh-tw": "回到線上抽牌", ja: "タロットを引く"}
+    };
+    //- 牌陣: 每個位置的名稱與說明
+    var SPREADS = {
+      one: [{n: {en: "The card", "zh-tw": "指引", ja: "メッセージ"}, d: {en: "The main energy around your question", "zh-tw": "此刻與問題相關的主要能量", ja: "質問をめぐる今いちばん大切なテーマ"}}],
+      three: [
+        {n: {en: "Past", "zh-tw": "過去", ja: "過去"}, d: {en: "What led to the situation", "zh-tw": "造成現況的原因", ja: "今の状況に至った背景"}},
+        {n: {en: "Present", "zh-tw": "現在", ja: "現在"}, d: {en: "Where things stand now", "zh-tw": "目前的狀態", ja: "いまの状態"}},
+        {n: {en: "Future", "zh-tw": "未來", ja: "未来"}, d: {en: "Where things are heading", "zh-tw": "接下來的走向", ja: "この先の流れ"}}
+      ],
+      celtic: [
+        {n: {en: "Present", "zh-tw": "現況", ja: "現状"}, d: {en: "The heart of the matter", "zh-tw": "問題的核心", ja: "問題の中心"}},
+        {n: {en: "Challenge", "zh-tw": "阻礙", ja: "障害"}, d: {en: "What crosses you, for better or worse", "zh-tw": "橫在面前的助力或阻力", ja: "立ちはだかるもの（助けにも妨げにもなる）"}},
+        {n: {en: "Foundation", "zh-tw": "根源", ja: "根底"}, d: {en: "The root beneath the situation", "zh-tw": "事情的根本、潛意識", ja: "状況の根っこ、潜在意識"}},
+        {n: {en: "Recent past", "zh-tw": "過去", ja: "過去"}, d: {en: "What is passing away", "zh-tw": "正在遠去的事", ja: "過ぎ去りつつあること"}},
+        {n: {en: "Goal", "zh-tw": "目標", ja: "目標"}, d: {en: "What you aim for, the best possible result", "zh-tw": "意識到的目標、可能的最佳結果", ja: "意識している目標、望みうる結果"}},
+        {n: {en: "Near future", "zh-tw": "近未來", ja: "近い未来"}, d: {en: "What is coming next", "zh-tw": "即將發生的事", ja: "まもなく訪れること"}},
+        {n: {en: "Yourself", "zh-tw": "自己", ja: "本人"}, d: {en: "Your attitude and position", "zh-tw": "你的態度與立場", ja: "あなたの姿勢と立場"}},
+        {n: {en: "Environment", "zh-tw": "環境", ja: "周囲"}, d: {en: "People and circumstances around you", "zh-tw": "周遭的人與環境", ja: "まわりの人や環境"}},
+        {n: {en: "Hopes and fears", "zh-tw": "希望與恐懼", ja: "願望と恐れ"}, d: {en: "What you hope for or worry about", "zh-tw": "你期待或擔心的事", ja: "望んでいること、恐れていること"}},
+        {n: {en: "Outcome", "zh-tw": "結果", ja: "最終結果"}, d: {en: "Where things are likely to end up", "zh-tw": "最可能的結果", ja: "最終的に向かう先"}}
+      ]
+    };
+    var card = locals.sub ? cards[sub] : null;
+    var idx = card ? slugs.indexOf(sub) : -1;
+    var groupOf = function(s) { var m = /-of-(\w+)$/.exec(s); return m ? m[1] : "major"; };
+    if (card) {
+      var cn = t(card.name);
+      title = {
+        en: cn + " Tarot Card Meaning - Upright & Reversed · maketext.io",
+        "zh-tw": "塔羅牌「" + cn + "」牌義 - 正位、逆位解釋 · maketext.io",
+        ja: "タロット「" + cn + "」の意味 - 正位置・逆位置の解釈 · maketext.io"
+      }[lng];
+      description = {
+        en: cn + " tarot card meaning. Upright: " + t(card.up.kw) + ". Reversed: " + t(card.rev.kw) + ". Love, career, money and advice.",
+        "zh-tw": "塔羅牌「" + cn + "」的意思。正位：" + t(card.up.kw) + "。逆位：" + t(card.rev.kw) + "。愛情、工作、財運與建議。",
+        ja: "タロット「" + cn + "」の意味。正位置：" + t(card.up.kw) + "。逆位置：" + t(card.rev.kw) + "。恋愛・仕事・金運・アドバイス。"
+      }[lng];
+      var h1 = {en: cn + " Tarot Card Meaning", "zh-tw": "塔羅牌「" + cn + "」牌義", ja: "タロット「" + cn + "」の意味"}[lng];
+    }
+    //- 給抽牌程式的資料 ( 目前語言 ). < 換掉, 避免內容出現 </script>
+    var data = card ? "" : JSON.stringify({
+      lng: lng, base: lurl("/fortune/tarot/"), img: IMG,
+      cards: slugs.map(function(s) { var c = cards[s]; return {s: s, n: t(c.name), up: [t(c.up.kw), t(c.up.general)], rev: [t(c.rev.kw), t(c.rev.general)]}; }),
+      spreads: Object.keys(SPREADS).reduce(function(a, k) { a[k] = {name: t(L[k]), pos: SPREADS[k].map(function(p) { return {n: t(p.n), d: t(p.d)}; })}; return a; }, {}),
+      L: ["result", "copy", "copied", "share", "png", "up", "rev", "kw", "more", "question", "fun", "tap"].reduce(function(a, k) { a[k] = t(L[k]); return a; }, {})
+    }).replace(/</g, "\\u003c");
+//- 78 張牌的列表 ( 依大阿爾克那與四個花色 )
+mixin cardList()
+  each grp in ["major", "wands", "cups", "swords", "pentacles"]
+    h3= t(L[grp])
+    .mt-tarot-list
+      each s in slugs
+        if groupOf(s) == grp
+          a(href=lurl("/fortune/tarot/" + s + "/"),class=s == locals.sub ? "active" : "")
+            img(src=IMG + s + ".svg",alt=t(cards[s].name),loading="lazy",width="60",height="100")
+            span= t(cards[s].name)
+block body
+  if card
+    //- 牌義子頁
+    #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.mt-tarot-hero
+      include /modules/mt/carbon.pug
+      .inner
+        .subtitle: a(href=lurl("/fortune/tarot/")) #[i.fa.fa-th-large] #{t(page.name)}
+        h1= h1
+        .mt-tarot-card-head
+          .mt-tarot-card-img
+            img(src=IMG + sub + ".svg",alt=cn,width="300",height="500")
+          .mt-tarot-card-sum.text-left
+            p= t(card.desc)
+            dl
+              dt #{t(L.up)} · #{t(L.kw)}
+              dd= t(card.up.kw)
+              dt #{t(L.rev)} · #{t(L.kw)}
+              dd= t(card.rev.kw)
+            a.btn.btn-dark(href=lurl("/fortune/tarot/")) #[i.fa.fa-random] #{t(L.back)}
+    #info: .inner.mt-prompt-info.mt-tarot-info
+      each o in ["up", "rev"]
+        h2 #{cn} · #{t(L[o])}
+        .sep
+        dl.mt-tarot-meaning
+          each k in ["general", "love", "work", "money", "advice"]
+            dt= t(L[k])
+            dd= t(card[o][k])
+        +nbr(1)
+      .mt-tarot-nav
+        if idx > 0
+          a(href=lurl("/fortune/tarot/" + slugs[idx - 1] + "/")) &larr; #{t(cards[slugs[idx - 1]].name)}
+        else
+          span
+        if idx < slugs.length - 1
+          a(href=lurl("/fortune/tarot/" + slugs[idx + 1] + "/")) #{t(cards[slugs[idx + 1]].name)} &rarr;
+      +nbr(2)
+      h2= t(L.all)
+      .sep
+      +cardList()
+      p.text-muted.small.mt-4 #{t(L.fun)} #{t(L.art)}
+  else
+    //- 抽牌
+    #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.mt-tarot-hero
+      include /modules/mt/carbon.pug
+      .inner
+        .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{t(L.fortune)}
+        h1= t(L.h1)
+        .mt-effect-desc= t(L.lead)
+        .mt-tarot-app
+          .mt-tarot-spreads
+            each k, i in ["one", "three", "celtic"]
+              .btn.btn-sm(class=i == 1 ? "btn-dark" : "btn-outline-dark",data-spread=k)= t(L[k])
+          input.form-control.mt-tarot-q(type="text",maxlength="120",placeholder=t(L.q),aria-label=t(L.q))
+          .mt-tarot-table(data-spread="three")
+            .mt-tarot-deck
+              each i in [0, 1, 2, 3, 4, 5, 6, 7]
+                img(src=IMG + "back.svg",alt="",width="300",height="500")
+            .mt-tarot-slots
+          .mt-tarot-hint.text-muted
+          .mt-tarot-actions
+            .btn.btn-dark.mt-tarot-go #[i.fa.fa-random] #{t(L.shuffle)}
+            .btn.btn-outline-dark.mt-tarot-flip.d-none #[i.fa.fa-eye] #{t(L.flipAll)}
+    #info: .inner.mt-prompt-info.mt-tarot-info
+      .mt-tarot-result.d-none
+        h2= t(L.result)
+        .sep
+        .mt-tarot-reading
+        .mt-tarot-share
+          .btn.btn-dark(data-act="copy") #[i.fa.fa-copy] #{t(L.copy)}
+          .btn.btn-outline-dark(data-act="share") #[i.fa.fa-share-alt] #{t(L.share)}
+          .btn.btn-outline-dark(data-act="png") #[i.fa.fa-image] #{t(L.png)}
+          .btn.btn-outline-dark(data-act="again") #[i.fa.fa-random] #{t(L.again)}
+        p.text-muted.small.mt-3= t(L.fun)
+        +nbr(2)
+      //- 頁尾說明 ( 依語言 )
+      if lng == "zh-tw"
+        h2 什麼是塔羅牌？
+        .sep
+        p 塔羅牌共 78 張，分成 22 張大阿爾克那與 56 張小阿爾克那。大阿爾克那從「愚者」到「世界」，描繪人生的大主題與轉折；小阿爾克那分為權杖（火、行動）、聖杯（水、情感）、寶劍（風、思考）、錢幣（土、物質）四個花色，各有王牌到十的數字牌，以及侍者、騎士、王后、國王四張宮廷牌，對應日常生活的細節。
+        p 每張牌抽出時可能是正位或逆位。正位通常是這張牌能量順暢的表現；逆位則代表能量受阻、過度、轉向內在或延遲，不一定是壞事。
+        h2 牌陣說明
+        .sep
+        dl.mt-tarot-faq
+          dt 單張牌
+          dd 最簡單的占卜，適合每日指引或一個明確的是非題。專注在這張牌的關鍵字與建議就好。
+          dt 過去・現在・未來
+          dd 三張牌依序代表造成現況的原因、目前的狀態與接下來的走向，適合想看一件事來龍去脈的時候。
+          dt 凱爾特十字
+          dd 最經典的十張牌陣。中央兩張是現況與交叉的阻礙；下、左、上、右分別是根源、過去、目標與近未來；右側由下往上四張是自己、環境、希望與恐懼，以及最終結果。適合較複雜、需要全面檢視的問題。
+        h2 常見問題
+        .sep
+        dl.mt-tarot-faq
+          dt 線上抽牌準嗎？
+          dd 本頁以瀏覽器的亂數洗牌，每張牌與正逆位出現的機率相同。塔羅比較像是一面鏡子，幫你換個角度整理想法；請把結果當作參考與娛樂。
+          dt 同一個問題可以一直抽嗎？
+          dd 可以，但一般建議同一個問題靜下心抽一次就好，反覆抽到想要的答案，反而看不清自己的想法。
+          dt 抽到死神或高塔是不是很糟？
+          dd 不用害怕。死神多半代表結束與重生，高塔代表舊結構的瓦解，兩者都在提醒改變的時機到了。
+          dt 結果可以分享嗎？
+          dd 可以複製文字、分享連結（打開後會看到同樣的牌），或存成一張圖片。
+      else if lng == "ja"
+        h2 タロットとは
+        .sep
+        p タロットは全部で78枚。22枚の大アルカナと56枚の小アルカナに分かれます。「愚者」から「世界」までの大アルカナは人生の大きなテーマや転機を、小アルカナはワンド（火・行動）、カップ（水・感情）、ソード（風・思考）、ペンタクル（地・物質）の4つのスートで、エースから10までの数札と、ペイジ・ナイト・クイーン・キングのコートカードが日常の細かな出来事を表します。
+        p カードは正位置か逆位置で出ます。正位置はそのカードの力が素直に表れた状態、逆位置は力が滞る・行き過ぎる・内側に向かう・遅れるといった状態で、必ずしも悪い意味ではありません。
+        h2 スプレッド（展開法）
+        .sep
+        dl.mt-tarot-faq
+          dt 1枚引き
+          dd いちばんシンプルな占い方。今日のメッセージや、はっきりした質問に向いています。キーワードとアドバイスに注目しましょう。
+          dt 過去・現在・未来
+          dd 3枚で、今の状況に至った背景、いまの状態、この先の流れを見ます。物事の流れをつかみたいときに。
+          dt ケルト十字
+          dd 10枚を使う代表的なスプレッド。中央の2枚が現状と交差する障害、その下・左・上・右が根底・過去・目標・近い未来、右側の縦の列が下から本人・周囲・願望と恐れ・最終結果です。複雑な悩みをじっくり見たいときに。
+        h2 よくある質問
+        .sep
+        dl.mt-tarot-faq
+          dt オンラインのタロットは当たりますか？
+          dd このページはブラウザの乱数でシャッフルしており、どのカードも正逆も同じ確率で出ます。タロットは考えを整理するための鏡のようなもの。結果は参考・娯楽として楽しんでください。
+          dt 同じ質問で何度も引いていいですか？
+          dd 引くことはできますが、同じ質問は気持ちを落ち着けて一度だけ引くのがおすすめです。望む答えが出るまで引き直すと、かえって自分の気持ちが見えにくくなります。
+          dt 死神や塔が出たら悪い意味ですか？
+          dd 怖がる必要はありません。死神は終わりと再生、塔は古い枠組みが崩れることを表し、どちらも変化のタイミングを知らせるカードです。
+          dt 結果をシェアできますか？
+          dd テキストのコピー、リンクのシェア（開くと同じカードが表示されます）、画像での保存ができます。
+      else
+        h2 What Is Tarot?
+        .sep
+        p A tarot deck has 78 cards: 22 Major Arcana and 56 Minor Arcana. The Major Arcana, from The Fool to The World, describe life's big themes and turning points. The Minor Arcana come in four suits, Wands (fire, action), Cups (water, feelings), Swords (air, thought) and Pentacles (earth, material life), each with Ace to Ten plus four court cards: Page, Knight, Queen and King.
+        p Each card can land upright or reversed. Upright shows the card's energy flowing freely; reversed points to energy that is blocked, overdone, turned inward or delayed, which is not necessarily bad.
+        h2 Tarot Spreads Explained
+        .sep
+        dl.mt-tarot-faq
+          dt One card
+          dd The simplest reading, good for a daily message or a single clear question. Focus on the keywords and the advice.
+          dt Past, Present, Future
+          dd Three cards show what led to the situation, where it stands now and where it is heading. Useful when you want to see how a story unfolds.
+          dt Celtic Cross
+          dd The classic ten-card spread. The two center cards are the present and what crosses it; below, left, above and right are the foundation, recent past, goal and near future; the column on the right, from bottom to top, shows yourself, your environment, hopes and fears, and the outcome. Best for complex questions.
+        h2 FAQ
+        .sep
+        dl.mt-tarot-faq
+          dt Is an online tarot reading accurate?
+          dd The cards here are shuffled with your browser's random number generator, so every card and orientation is equally likely. Tarot works best as a mirror for your own thinking; treat the result as a prompt for reflection and for fun.
+          dt Can I ask the same question again?
+          dd You can, but it is usually better to ask once with a calm mind. Drawing until you get the answer you want makes it harder to hear what you really think.
+          dt Is it bad to draw Death or The Tower?
+          dd Not at all. Death usually means an ending that makes room for something new, and The Tower means an old structure falling away. Both say it is time for change.
+          dt Can I share my reading?
+          dd Yes. Copy the text, share a link that shows the same cards, or save the reading as an image.
+      +nbr(2)
+      h2= t(L.all)
+      .sep
+      +cardList()
+      p.text-muted.small.mt-4= t(L.art)
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  if !card
+    script#mt-tarot-data(type="application/json")!= data
+    script(src="/js/tarot/index.js")

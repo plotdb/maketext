@@ -1,0 +1,126 @@
+# 愛心符號 /symbols/hearts/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 10
+name: {en: "Heart Symbols", zh-tw: "愛心符號", ja: "ハート記号"}
+title: {en: "Heart Symbols ♥ Copy and Paste Hearts ❤ ♡ ❣ · maketext.io", zh-tw: "愛心符號 ♥ 複製貼上 ❤ ♡ ❣ 各種愛心 · maketext.io", ja: "ハート記号 ♥ コピペ ❤ ♡ ❣ いろいろなハート · maketext.io"}
+desc: {en: "Copy and paste heart symbols with one click: text hearts ♥ ♡ ❥ ❣, colored heart emoji 🩷 💜 🖤 and heart borders for bios, chats and nicknames.", zh-tw: "點一下就複製愛心符號: 文字愛心 ♥ ♡ ❥ ❣、各色愛心表情 🩷 💜 🖤, 還有愛心分隔線, 可用在 IG 簡介、聊天和暱稱.", ja: "ワンクリックでコピーできるハート記号: 文字のハート ♥ ♡ ❥ ❣、色付きハート絵文字 🩷 💜 🖤、ハートの区切り線. SNS のプロフィールやチャット、名前の装飾に."}
+groups:
+  - key: text
+    name: {en: "Text Hearts", zh-tw: "文字愛心", ja: "文字のハート"}
+    desc: {en: "Plain text hearts take the color of the text around them, so they look right in names and titles.", zh-tw: "文字愛心會跟著文字的顏色, 放在名字或標題裡比較協調.", ja: "文字のハートは周りの文字と同じ色になるので、名前やタイトルになじみます."}
+    items:
+      - {c: "♥", n: {en: "Black Heart Suit", zh-tw: "實心愛心", ja: "黒いハート"}, tags: ["love", "愛", "好き", "heart"]}
+      - {c: "♡", n: {en: "White Heart Suit", zh-tw: "空心愛心", ja: "白いハート"}, tags: ["love", "愛", "outline"]}
+      - {c: "❤", n: {en: "Heavy Black Heart", zh-tw: "粗愛心", ja: "太いハート"}, tags: ["love", "愛"]}
+      - {c: "❥", n: {en: "Rotated Heavy Black Heart Bullet", zh-tw: "旋轉粗愛心", ja: "回転したハート"}}
+      - {c: "❣", n: {en: "Heavy Heart Exclamation", zh-tw: "驚嘆號愛心", ja: "ハートの感嘆符"}}
+      - {c: "❦", n: {en: "Floral Heart", zh-tw: "花形心", ja: "花のハート"}}
+      - {c: "❧", n: {en: "Rotated Floral Heart Bullet", zh-tw: "旋轉花形心", ja: "回転した花のハート"}}
+      - {c: "☙", n: {en: "Reversed Rotated Floral Heart Bullet", zh-tw: "反向花形心", ja: "逆向きの花のハート"}}
+      - {c: "ღ", n: {en: "Georgian Letter Ghan", zh-tw: "喬治亞字母 Ghan ( 常當愛心用 )", ja: "ジョージア文字 ガン ( ハート代わり )"}, tags: ["heart"]}
+      - {c: "۵", n: {en: "Extended Arabic-Indic Digit Five", zh-tw: "阿拉伯數字 5 ( 常當愛心用 )", ja: "アラビア数字の5 ( ハート代わり )"}, tags: ["heart"]}
+      - {c: "❤︎", n: {en: "Heavy Black Heart, Text Style", zh-tw: "粗愛心 ( 文字樣式 )", ja: "太いハート ( 文字表示 )"}}
+      - {c: "♥︎", n: {en: "Black Heart Suit, Text Style", zh-tw: "實心愛心 ( 文字樣式 )", ja: "黒いハート ( 文字表示 )"}}
+  - key: emoji
+    name: {en: "Colored Heart Emoji", zh-tw: "彩色愛心表情", ja: "色付きハートの絵文字"}
+    desc: {en: "Color emoji hearts. The exact look depends on the device; the pink, light blue and grey hearts need a system from 2023 or later.", zh-tw: "彩色的表情符號, 樣子依裝置而不同. 粉紅、淺藍、灰色愛心是 2023 年加入的, 較舊的系統會看不到.", ja: "カラー絵文字のハートです. 見た目は端末によって変わります. ピンク・水色・グレーは 2023 年追加のため、古い端末では表示されません."}
+    items:
+      - {c: "❤️", n: {en: "Red Heart", zh-tw: "紅色愛心", ja: "赤いハート"}, tags: ["red", "紅"]}
+      - {c: "🩷", n: {en: "Pink Heart", zh-tw: "粉紅愛心", ja: "ピンクのハート"}, tags: ["pink", "粉紅"]}
+      - {c: "🧡", n: {en: "Orange Heart", zh-tw: "橘色愛心", ja: "オレンジのハート"}, tags: ["orange", "橘"]}
+      - {c: "💛", n: {en: "Yellow Heart", zh-tw: "黃色愛心", ja: "黄色いハート"}, tags: ["yellow", "黃"]}
+      - {c: "💚", n: {en: "Green Heart", zh-tw: "綠色愛心", ja: "緑のハート"}, tags: ["green", "綠"]}
+      - {c: "🩵", n: {en: "Light Blue Heart", zh-tw: "淺藍愛心", ja: "水色のハート"}, tags: ["light blue", "淺藍"]}
+      - {c: "💙", n: {en: "Blue Heart", zh-tw: "藍色愛心", ja: "青いハート"}, tags: ["blue", "藍"]}
+      - {c: "💜", n: {en: "Purple Heart", zh-tw: "紫色愛心", ja: "紫のハート"}, tags: ["purple", "紫"]}
+      - {c: "🤎", n: {en: "Brown Heart", zh-tw: "咖啡色愛心", ja: "茶色のハート"}, tags: ["brown", "咖啡"]}
+      - {c: "🖤", n: {en: "Black Heart", zh-tw: "黑色愛心", ja: "黒いハート"}, tags: ["black", "黑"]}
+      - {c: "🩶", n: {en: "Grey Heart", zh-tw: "灰色愛心", ja: "グレーのハート"}, tags: ["grey", "gray", "灰"]}
+      - {c: "🤍", n: {en: "White Heart", zh-tw: "白色愛心", ja: "白いハート"}, tags: ["white", "白"]}
+  - key: emoji-more
+    name: {en: "Heart Emoji", zh-tw: "愛心表情符號", ja: "ハートの絵文字"}
+    items:
+      - {c: "💔", n: {en: "Broken Heart", zh-tw: "心碎", ja: "失恋"}, tags: ["heartbreak", "心碎", "失戀"]}
+      - {c: "❣️", n: {en: "Heart Exclamation", zh-tw: "愛心驚嘆號", ja: "ハートの感嘆符"}}
+      - {c: "💕", n: {en: "Two Hearts", zh-tw: "兩顆愛心", ja: "ふたつのハート"}}
+      - {c: "💞", n: {en: "Revolving Hearts", zh-tw: "旋轉的愛心", ja: "回転するハート"}}
+      - {c: "💓", n: {en: "Beating Heart", zh-tw: "跳動的愛心", ja: "鼓動するハート"}}
+      - {c: "💗", n: {en: "Growing Heart", zh-tw: "變大的愛心", ja: "大きくなるハート"}}
+      - {c: "💖", n: {en: "Sparkling Heart", zh-tw: "閃亮愛心", ja: "キラキラハート"}}
+      - {c: "💘", n: {en: "Heart with Arrow", zh-tw: "邱比特之箭", ja: "矢が刺さったハート"}, tags: ["cupid", "邱比特"]}
+      - {c: "💝", n: {en: "Heart with Ribbon", zh-tw: "緞帶愛心", ja: "リボン付きハート"}, tags: ["gift", "禮物"]}
+      - {c: "💟", n: {en: "Heart Decoration", zh-tw: "愛心裝飾", ja: "ハートのデコレーション"}}
+      - {c: "❤️‍🔥", n: {en: "Heart on Fire", zh-tw: "燃燒的愛心", ja: "燃えるハート"}, tags: ["fire", "火"]}
+      - {c: "❤️‍🩹", n: {en: "Mending Heart", zh-tw: "包紮的愛心", ja: "包帯を巻いたハート"}}
+      - {c: "💌", n: {en: "Love Letter", zh-tw: "情書", ja: "ラブレター"}, tags: ["letter", "信"]}
+      - {c: "💑", n: {en: "Couple with Heart", zh-tw: "情侶", ja: "カップル"}}
+      - {c: "😍", n: {en: "Smiling Face with Heart-Eyes", zh-tw: "愛心眼", ja: "ハートの目"}}
+      - {c: "🥰", n: {en: "Smiling Face with Hearts", zh-tw: "被愛心圍繞的笑臉", ja: "ハートに囲まれた笑顔"}}
+      - {c: "😘", n: {en: "Face Blowing a Kiss", zh-tw: "飛吻", ja: "投げキッス"}, tags: ["kiss"]}
+      - {c: "🫶", n: {en: "Heart Hands", zh-tw: "比愛心手勢", ja: "ハートの手"}}
+      - {c: "🫀", n: {en: "Anatomical Heart", zh-tw: "心臟", ja: "心臓"}}
+  - key: borders
+    name: {en: "Heart Borders and Dividers", zh-tw: "愛心分隔線", ja: "ハートの区切り線"}
+    desc: {en: "Ready-made lines to put between paragraphs or around your name.", zh-tw: "可以直接放在段落之間或名字前後的愛心線.", ja: "段落の間や名前の前後にそのまま使えるライン."}
+    items:
+      - {c: "♥♡♥♡♥♡♥♡♥", n: {en: "Heart chain", zh-tw: "愛心串", ja: "ハートのライン"}}
+      - {c: "❤━━━━━━━━❤", n: {en: "Heart line", zh-tw: "愛心橫線", ja: "ハートの線"}}
+      - {c: "♡ ⋆ ♡ ⋆ ♡ ⋆ ♡", n: {en: "Hearts and stars", zh-tw: "愛心與星星", ja: "ハートと星"}}
+      - {c: "·˚ ♡ ˚·", n: {en: "Small heart sparkle", zh-tw: "小愛心點綴", ja: "小さなハート飾り"}}
+      - {c: "꒰ ♡ ꒱", n: {en: "Heart in brackets", zh-tw: "括號愛心", ja: "かっこ付きハート"}}
+      - {c: "─── ⋆⋅♡⋅⋆ ───", n: {en: "Heart divider", zh-tw: "愛心分隔線", ja: "ハートの区切り線"}}
+      - {c: "❥❥❥", n: {en: "Heart bullets", zh-tw: "愛心項目符號", ja: "ハートの箇条書き"}}
+      - {c: "💕💕💕", n: {en: "Emoji heart line", zh-tw: "表情愛心串", ja: "絵文字のハートライン"}}
+about:
+  - h:
+      en: "Text Hearts vs. Heart Emoji"
+      zh-tw: "文字愛心與愛心表情有什麼不同"
+      ja: "文字のハートと絵文字のハート"
+    p:
+      en: "A text heart like ♥ or ♡ is an ordinary character: it takes the font and color of the text around it and can be made bold or resized. A heart emoji like ❤️ or 💜 is drawn by the phone or computer in full color and looks a little different on iPhone, Android and Windows.\n\n❤ can show either way. The page lists a text-style version (❤︎) that asks for the plain look, and the emoji version (❤️) that asks for the red picture."
+      zh-tw: "♥、♡ 這類文字愛心是一般的字元, 會跟著文字的字型與顏色, 也能加粗、調整大小. ❤️、💜 這類愛心表情則由手機或電腦畫成彩色圖案, 在 iPhone、Android、Windows 上看起來會有些差異.\n\n❤ 兩種樣子都有可能. 本頁另外列出「文字樣式」(❤︎) 與「表情樣式」(❤️) 兩個版本, 分別要求顯示成單色文字或紅色圖案."
+      ja: "♥ や ♡ のような文字のハートは普通の文字なので、周りの文字と同じフォント・色になり、太字やサイズ変更もできます. ❤️ や 💜 のような絵文字は端末がカラーで描くため、iPhone・Android・Windows で見た目が少しずつ違います.\n\n❤ はどちらの表示にもなりえます. このページでは、文字として表示させる ❤︎ と、赤い絵文字として表示させる ❤️ の両方を載せています."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Press <kbd>Win</kbd> + <kbd>.</kbd> to open the emoji panel and search for \"heart\". With a numeric keypad, hold <kbd>Alt</kbd> and type <kbd>3</kbd> for ♥."
+      zh-tw: "按 <kbd>Win</kbd> + <kbd>.</kbd> 開啟表情符號面板, 搜尋 heart. 有數字鍵盤的話, 按住 <kbd>Alt</kbd> 再按數字鍵盤的 <kbd>3</kbd> 可以打出 ♥."
+      ja: "<kbd>Win</kbd> + <kbd>.</kbd> で絵文字パネルを開き、heart で検索します. テンキーがあれば <kbd>Alt</kbd> を押しながら <kbd>3</kbd> で ♥ が入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "Press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> to open the Character Viewer and search for \"heart\"."
+      zh-tw: "按 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd> 開啟「字元檢視器」, 搜尋 heart 或「心」."
+      ja: "<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> で「文字ビューア」を開き、heart や「ハート」で検索します."
+  - h:
+      en: "iPhone and Android"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Heart emoji are on the emoji keyboard. For text hearts like ♡ that are not on the keyboard, copy one here once and save it as a text replacement (iPhone: Settings › General › Keyboard › Text Replacement; Gboard: Personal dictionary)."
+      zh-tw: "愛心表情在表情符號鍵盤裡. 鍵盤上沒有的 ♡ 這類文字愛心, 可以在這裡複製後設成「替代文字」(iPhone: 設定 › 一般 › 鍵盤 › 替代文字; Gboard: 個人字典), 之後打「愛心」就會出現."
+      ja: "ハートの絵文字は絵文字キーボードにあります. ♡ のように変換で出にくい記号は、ここでコピーしてユーザ辞書に登録しておくと便利です ( iPhone: 設定 › 一般 › キーボード › ユーザ辞書 ). 日本語入力なら「はーと」で ♥ ♡ に変換できることも多いです."
+compat: {en: "♥ ♡ ❤ and ❣ are supported almost everywhere. ❦ ❧ ☙ and the Georgian ღ need a font with those characters, which most phones have. The newest colored hearts (🩷 🩵 🩶) appear as empty boxes on systems older than 2023.", zh-tw: "♥ ♡ ❤ ❣ 幾乎所有裝置都能顯示. ❦ ❧ ☙ 與 ღ 需要字型支援, 大部分手機都有. 最新的彩色愛心 (🩷 🩵 🩶) 在 2023 年以前的系統上會顯示成空白方框.", ja: "♥ ♡ ❤ ❣ はほぼすべての環境で表示できます. ❦ ❧ ☙ や ღ は対応フォントが必要ですが、多くのスマホで表示できます. 新しい色のハート (🩷 🩵 🩶) は 2023 年より前の環境では空白の四角になります."}
+faq:
+  - q:
+      en: "Why does my heart show as a box?"
+      zh-tw: "為什麼愛心變成方框?"
+      ja: "ハートが四角で表示されるのはなぜ?"
+    a:
+      en: "The device reading it has no font with that character. Use ♥ or ❤, which are supported everywhere, or update the system to see newer emoji."
+      zh-tw: "對方的裝置沒有支援該字元的字型. 改用到處都能顯示的 ♥ 或 ❤, 或更新系統就能看到新的表情."
+      ja: "読む側の端末にその文字のフォントがないためです. どこでも表示できる ♥ や ❤ を使うか、OS を更新してください."
+  - q:
+      en: "How do I make a heart red?"
+      zh-tw: "怎麼讓愛心變成紅色?"
+      ja: "ハートを赤くするには?"
+    a:
+      en: "Use the emoji version ❤️. A text heart like ♥ is drawn in the text color, so it is red only where you can change the text color."
+      zh-tw: "使用表情版本的 ❤️. ♥ 這類文字愛心會跟著文字顏色, 只有在可以改字色的地方才能變紅."
+      ja: "絵文字の ❤️ を使います. ♥ などの文字のハートは文字色で表示されるので、文字色を変えられる場所でしか赤くなりません."
+related: [stars, shapes, game]

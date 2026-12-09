@@ -1,0 +1,41 @@
+//- view
+//- PTT 火柴人與 ASCII 圖 /symbols/ptt/ ( S3, 資料: src/sections/symbols/ptt.yaml ).
+//- groups 的 layout 為 art ( 半形, 等寬字型 ) 或 art-fw ( 全形, 中文字型 ) 時, 每個 item 是多行的圖: 以 pre 預覽, 點了整段複製;
+//- 其它 layout 照一般符號格子 ( +symGroup ). 搜尋 / 複製 / 最近複製都沿用 symbols/index.ls ( .mt-sym-groups 內的 .mt-sym[data-c][data-n] )
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+
+//- 多行圖的一組. 搜尋字串只用名稱與關鍵字 ( 圖本身的字元沒有意義 )
+mixin artGroup(g)
+  - var words = function(o) { return o == null ? [] : typeof o == "object" ? Object.keys(o).reduce(function(a, k) { return a.concat(words(o[k])); }, []) : [String(o)]; }
+  section.mt-sym-group(id="g-" + g.key)
+    h2.mt-sym-gname= t(g.name)
+    if g.desc
+      p.mt-sym-gdesc!= t(g.desc)
+    .mt-sym-grid.mt-art-grid(class=g.layout == "art-fw" ? "is-fw" : null)
+      each it in g.items
+        - var n = t(it.n)
+        button.mt-sym.mt-art(type="button",data-c=it.c,data-n=n,data-q=words(it.n).concat(words(it.tags), words(g.name)).join(" ").toLowerCase(),title=n)
+          span.mt-art-c= it.c
+          span.mt-sym-n= n
+
+block body
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    p.mt-art-note.text-muted
+      i.fa.fa-info-circle
+      |  #{t({en: "Previews use a monospace font. Drawings can shift in other fonts; see the tips at the bottom of the page.", "zh-tw": "預覽使用等寬字型, 貼到其它字型下可能會變形, 說明見頁尾."})}
+    .mt-sym-groups
+      each g in page.groups
+        if g.layout == "art" || g.layout == "art-fw"
+          +artGroup(g)
+        else
+          +symGroup(g, 2)
+      p.mt-sym-none.text-muted(hidden)= locals.__sym.ui("none")
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+
+block script
+  +symScript()

@@ -1,0 +1,101 @@
+# 空白與隱形字元 /symbols/invisible/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 40
+name: {en: "Blank and Invisible Characters", zh-tw: "空白與隱形字元", ja: "空白・透明文字"}
+h1: {en: "Invisible Characters and Blank Spaces", zh-tw: "隱形字元與空白字元", ja: "透明文字と空白文字"}
+title: {en: "Invisible Character Copy and Paste: Blank Text, Zero Width Space ㅤ · maketext.io", zh-tw: "隱形字元複製: 空白名字、零寬空格、全形空格 · maketext.io", ja: "透明文字コピペ: 空白の名前・ゼロ幅スペース・全角スペース · maketext.io"}
+desc: {en: "Copy invisible characters and special spaces with one click: zero width space, Hangul filler ㅤ and braille blank ⠀ for blank names and messages, plus em, thin and no-break spaces. Every character is labeled with its code point and width.", zh-tw: "點一下複製隱形字元與各種空白: 零寬空格、韓文填充字 ㅤ、空白點字 ⠀ 可以做空白名字與空白訊息, 還有全形、窄、不換行空格. 每個字元都標出碼位與寬度.", ja: "透明文字と特殊なスペースをワンクリックでコピー: 空白の名前やメッセージに使えるゼロ幅スペース・ハングルフィラー ㅤ・点字の空白 ⠀ のほか、全角・細い・改行しないスペースも. すべてコードと幅を表示."}
+groups:
+  - key: blank
+    name: {en: "Blank Characters for Names and Messages", zh-tw: "空白名字與空白訊息用", ja: "空白の名前・メッセージ用"}
+    desc: {en: "These are letters or symbols that happen to have no visible shape, so apps that strip spaces usually keep them. The colored bar shows each one's width.", zh-tw: "這些其實是「看不見的文字」, 不是空格, 所以會自動刪除空白的 App 通常會保留它們. 色塊代表字元的寬度.", ja: "形が見えないだけの「文字」なので、スペースを削除するアプリでも残ることが多いです. 色の帯が文字の幅を表します."}
+    layout: list
+    items:
+      - {c: "ㅤ", n: {en: "Hangul Filler", zh-tw: "韓文填充字", ja: "ハングルフィラー"}, label: "HF", tags: ["blank name", "空白名字", "空白の名前"]}
+      - {c: "ﾠ", n: {en: "Halfwidth Hangul Filler", zh-tw: "半形韓文填充字", ja: "半角ハングルフィラー"}, label: "HWHF", tags: ["blank name"]}
+      - {c: "ᅟ", n: {en: "Hangul Choseong Filler", zh-tw: "韓文初聲填充字", ja: "ハングル初声フィラー"}, label: "HCF", tags: ["blank name"]}
+      - {c: "ᅠ", n: {en: "Hangul Jungseong Filler", zh-tw: "韓文中聲填充字", ja: "ハングル中声フィラー"}, label: "HJF", tags: ["blank name"]}
+      - {c: "⠀", n: {en: "Braille Pattern Blank", zh-tw: "空白點字", ja: "空白の点字"}, label: "BRL", tags: ["blank name", "braille"]}
+      - {c: "᠎", n: {en: "Mongolian Vowel Separator", zh-tw: "蒙古文母音分隔符", ja: "モンゴル文字母音区切り"}, label: "MVS"}
+  - key: zero
+    name: {en: "Zero-Width and Control Characters", zh-tw: "零寬與控制字元", ja: "ゼロ幅・制御文字"}
+    desc: {en: "These take up no space at all. The thin red line marks where the character sits.", zh-tw: "這些字元完全不佔寬度, 紅色細線標出它的位置.", ja: "幅がまったくない文字です. 赤い細線が文字の位置を示します."}
+    layout: list
+    items:
+      - {c: "​", n: {en: "Zero Width Space", zh-tw: "零寬空格", ja: "ゼロ幅スペース"}, label: "ZWSP", tags: ["zero width", "零寬", "ゼロ幅"]}
+      - {c: "‌", n: {en: "Zero Width Non-Joiner", zh-tw: "零寬不連字", ja: "ゼロ幅非接合子"}, label: "ZWNJ"}
+      - {c: "‍", n: {en: "Zero Width Joiner", zh-tw: "零寬連字", ja: "ゼロ幅接合子"}, label: "ZWJ", tags: ["emoji"]}
+      - {c: "⁠", n: {en: "Word Joiner", zh-tw: "詞連接符", ja: "ワードジョイナー"}, label: "WJ"}
+      - {c: "﻿", n: {en: "Zero Width No-Break Space (BOM)", zh-tw: "零寬不換行空格 ( BOM )", ja: "ゼロ幅ノーブレークスペース ( BOM )"}, label: "BOM"}
+      - {c: "­", n: {en: "Soft Hyphen", zh-tw: "軟連字號", ja: "ソフトハイフン"}, label: "SHY"}
+      - {c: "͏", n: {en: "Combining Grapheme Joiner", zh-tw: "組合字素連接符", ja: "結合書記素接合子"}, label: "CGJ"}
+      - {c: "⁡", n: {en: "Function Application", zh-tw: "函數套用 ( 隱形 )", ja: "関数適用 ( 不可視 )"}, label: "f()"}
+      - {c: "⁢", n: {en: "Invisible Times", zh-tw: "隱形乘號", ja: "不可視の乗算"}, label: "×"}
+      - {c: "⁣", n: {en: "Invisible Separator", zh-tw: "隱形分隔符", ja: "不可視の区切り"}, label: ","}
+      - {c: "⁤", n: {en: "Invisible Plus", zh-tw: "隱形加號", ja: "不可視の加算"}, label: "+"}
+      - {c: "‎", n: {en: "Left-to-Right Mark", zh-tw: "由左至右標記", ja: "左から右への記号"}, label: "LRM"}
+      - {c: "‏", n: {en: "Right-to-Left Mark", zh-tw: "由右至左標記", ja: "右から左への記号"}, label: "RLM"}
+      - {c: "؜", n: {en: "Arabic Letter Mark", zh-tw: "阿拉伯字母標記", ja: "アラビア文字記号"}, label: "ALM"}
+  - key: spaces
+    name: {en: "Spaces of Different Widths", zh-tw: "各種寬度的空格", ja: "いろいろな幅のスペース"}
+    layout: list
+    items:
+      - {c: " ", n: {en: "Space", zh-tw: "一般空格", ja: "半角スペース"}, label: "SP", tags: ["space"]}
+      - {c: " ", n: {en: "No-Break Space", zh-tw: "不換行空格", ja: "改行しないスペース"}, label: "NBSP", tags: ["nbsp", "&nbsp;"]}
+      - {c: " ", n: {en: "En Space", zh-tw: "En 空格 ( 半個字寬 )", ja: "En スペース ( 半角幅 )"}, label: "EN"}
+      - {c: " ", n: {en: "Em Space", zh-tw: "Em 空格 ( 一個字寬 )", ja: "Em スペース ( 全角幅 )"}, label: "EM"}
+      - {c: " ", n: {en: "Three-Per-Em Space", zh-tw: "三分之一 Em 空格", ja: "1/3 Em スペース"}, label: "3/EM"}
+      - {c: " ", n: {en: "Four-Per-Em Space", zh-tw: "四分之一 Em 空格", ja: "1/4 Em スペース"}, label: "4/EM"}
+      - {c: " ", n: {en: "Six-Per-Em Space", zh-tw: "六分之一 Em 空格", ja: "1/6 Em スペース"}, label: "6/EM"}
+      - {c: " ", n: {en: "Figure Space", zh-tw: "數字寬空格", ja: "数字幅スペース"}, label: "FIG"}
+      - {c: " ", n: {en: "Punctuation Space", zh-tw: "標點寬空格", ja: "句読点幅スペース"}, label: "PUNC"}
+      - {c: " ", n: {en: "Thin Space", zh-tw: "窄空格", ja: "細いスペース"}, label: "THIN", tags: ["thin"]}
+      - {c: " ", n: {en: "Hair Space", zh-tw: "極窄空格", ja: "極細スペース"}, label: "HAIR", tags: ["hair"]}
+      - {c: " ", n: {en: "Narrow No-Break Space", zh-tw: "窄的不換行空格", ja: "狭い改行しないスペース"}, label: "NNBSP"}
+      - {c: " ", n: {en: "Medium Mathematical Space", zh-tw: "數學中空格", ja: "数式用中スペース"}, label: "MMSP"}
+      - {c: "　", n: {en: "Ideographic Space", zh-tw: "全形空格", ja: "全角スペース"}, label: "IDSP", tags: ["fullwidth", "全形", "全角"]}
+about:
+  - h:
+      en: "What Each Kind Is For"
+      zh-tw: "各種隱形字元的用途"
+      ja: "それぞれの使い道"
+    p:
+      en: "<ul><li><b>Blank names and messages:</b> the Hangul filler ㅤ (U+3164) and braille blank ⠀ (U+2800) are the ones most often accepted by games, Discord, Instagram and messaging apps.</li><li><b>Keeping words together:</b> the no-break space (U+00A0) stops a line break between a number and its unit, like 10 kg.</li><li><b>Allowing a break without a space:</b> the zero width space (U+200B) lets long URLs or words wrap.</li><li><b>Emoji:</b> the zero width joiner (U+200D) glues emoji together, which is how 👨‍👩‍👧 is made.</li><li><b>Layout:</b> the ideographic space (U+3000) is one full CJK character wide, and the thin and hair spaces fine-tune spacing in typography.</li></ul>"
+      zh-tw: "<ul><li><b>空白名字與訊息:</b> 韓文填充字 ㅤ (U+3164) 與空白點字 ⠀ (U+2800) 是遊戲、Discord、IG 與通訊軟體最常接受的.</li><li><b>不要斷行:</b> 不換行空格 (U+00A0) 讓「10 kg」這種數字和單位不會被拆到兩行.</li><li><b>允許斷行但不留空:</b> 零寬空格 (U+200B) 讓很長的網址或英文單字可以換行.</li><li><b>表情組合:</b> 零寬連字 (U+200D) 把多個表情黏成一個, 例如 👨‍👩‍👧.</li><li><b>排版:</b> 全形空格 (U+3000) 剛好一個中文字寬, 窄空格與極窄空格則用來微調間距.</li></ul>"
+      ja: "<ul><li><b>空白の名前・メッセージ:</b> ハングルフィラー ㅤ (U+3164) と点字の空白 ⠀ (U+2800) は、ゲームや Discord、Instagram、メッセージアプリで受け付けられやすい文字です.</li><li><b>改行させない:</b> 改行しないスペース (U+00A0) は「10 kg」のような数字と単位が行をまたがないようにします.</li><li><b>スペースなしで改行を許す:</b> ゼロ幅スペース (U+200B) で長い URL や英単語を折り返せます.</li><li><b>絵文字の合成:</b> ゼロ幅接合子 (U+200D) が絵文字をつなぎ、👨‍👩‍👧 のような絵文字を作ります.</li><li><b>組版:</b> 全角スペース (U+3000) は和文 1 文字分の幅で、細いスペースは字間の微調整に使います.</li></ul>"
+howto:
+  - h:
+      en: "Copying and Checking"
+      zh-tw: "複製與確認"
+      ja: "コピーと確認"
+    p:
+      en: "Click a card to copy that exact character; the message at the bottom shows its code point so you know what you got. To check what is in a piece of text, paste it into the search box above: matching characters stay visible.\n\nUse the repeat tool above the list to copy several in a row, for example a name made of three Hangul fillers."
+      zh-tw: "點卡片就會複製該字元, 下方的提示會顯示碼位, 確認複製到的是哪一個. 想知道一段文字裡藏了什麼, 可以把它貼到上面的搜尋框, 符合的字元會留在畫面上.\n\n用清單上方的「重複複製」可以一次複製好幾個, 例如由三個韓文填充字組成的名字."
+      ja: "カードをクリックするとその文字がそのままコピーされ、下の表示でコードを確認できます. 文章にどんな文字が隠れているか知りたいときは、上の検索欄に貼り付けると該当する文字だけが残ります.\n\nリストの上の「まとめてコピー」で、ハングルフィラー 3 つの名前のように複数個を一度にコピーできます."
+  - h:
+      en: "Typing Them Yourself"
+      zh-tw: "自己輸入"
+      ja: "自分で入力する"
+    p:
+      en: "Windows: <kbd>Alt</kbd> + <kbd>0160</kbd> on the numeric keypad types a no-break space. Word: type <code>200B</code> and press <kbd>Alt</kbd> + <kbd>X</kbd> for a zero width space. Mac: <kbd>Option</kbd> + <kbd>Space</kbd> types a no-break space. In HTML use <code>&amp;nbsp;</code>, <code>&amp;ensp;</code>, <code>&amp;emsp;</code>, <code>&amp;thinsp;</code> or <code>&amp;#8203;</code>."
+      zh-tw: "Windows: 數字鍵盤 <kbd>Alt</kbd> + <kbd>0160</kbd> 是不換行空格; 中文輸入法切到全形再按空白鍵就是全形空格. Word: 輸入 <code>200B</code> 再按 <kbd>Alt</kbd> + <kbd>X</kbd> 是零寬空格. Mac: <kbd>Option</kbd> + <kbd>空白鍵</kbd> 是不換行空格. HTML 可用 <code>&amp;nbsp;</code>、<code>&amp;emsp;</code>、<code>&amp;thinsp;</code>、<code>&amp;#8203;</code>."
+      ja: "全角スペースは日本語入力のままスペースキーを押せば入力できます. Windows ではテンキーの <kbd>Alt</kbd> + <kbd>0160</kbd> で改行しないスペース、Word では <code>200B</code> の後に <kbd>Alt</kbd> + <kbd>X</kbd> でゼロ幅スペース. Mac では <kbd>Option</kbd> + <kbd>Space</kbd> で改行しないスペースです. HTML では <code>&amp;nbsp;</code>、<code>&amp;emsp;</code>、<code>&amp;#8203;</code> が使えます."
+compat: {en: "Every app decides for itself what counts as \"empty\". Many trim normal spaces and some also remove zero-width characters, while the Hangul filler and braille blank are usually treated as real characters. If one is rejected, try another. Zero-width characters can also break search and passwords, so avoid them in anything people need to type again.", zh-tw: "每個 App 對「空白」的判斷都不同: 很多會刪掉一般空格, 有些也會刪掉零寬字元, 而韓文填充字與空白點字通常會被當成正常文字. 一個不行就換另一個試. 零寬字元也可能讓搜尋或密碼出問題, 需要讓別人再次輸入的地方別用.", ja: "何を「空」とみなすかはアプリごとに違います. 普通のスペースを削除するアプリは多く、ゼロ幅文字も削除されることがありますが、ハングルフィラーや点字の空白は普通の文字として扱われることがほとんどです. だめなら別の文字を試してください. ゼロ幅文字は検索やパスワードの不具合の原因にもなるので、人が入力し直すものには使わないでください."}
+faq:
+  - q:
+      en: "How do I make a blank name in a game or Discord?"
+      zh-tw: "遊戲或 Discord 怎麼取空白名字?"
+      ja: "ゲームや Discord で空白の名前にするには?"
+    a:
+      en: "Copy the Hangul filler ㅤ or the braille blank ⠀ and paste it as your name. If the app needs a minimum length, use the repeat tool to copy two or three of them."
+      zh-tw: "複製韓文填充字 ㅤ 或空白點字 ⠀ 貼到名字欄. 如果有最少字數限制, 用重複複製一次複製兩三個."
+      ja: "ハングルフィラー ㅤ か点字の空白 ⠀ をコピーして名前欄に貼り付けます. 文字数の下限がある場合は「まとめてコピー」で 2〜3 個コピーしてください."
+  - q:
+      en: "How can I find invisible characters in my text?"
+      zh-tw: "怎麼找出文字裡的隱形字元?"
+      ja: "文章の中の透明文字を見つけるには?"
+    a:
+      en: "Paste the text into the search box on this page, or into a code editor that shows whitespace. Many editors highlight U+200B and U+00A0."
+      zh-tw: "把文字貼到本頁的搜尋框, 或貼進會顯示空白字元的程式編輯器, 很多編輯器會特別標出 U+200B 與 U+00A0."
+      ja: "このページの検索欄に貼り付けるか、空白文字を表示できるコードエディタに貼り付けます. 多くのエディタは U+200B や U+00A0 を強調表示します."
+related: [punctuation, game, shapes]

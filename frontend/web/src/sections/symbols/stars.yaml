@@ -1,0 +1,137 @@
+# 星星符號 /symbols/stars/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 11
+name: {en: "Star Symbols", zh-tw: "星星符號", ja: "星の記号"}
+title: {en: "Star Symbols ★ Copy and Paste Stars ☆ ✦ ✧ Sparkles · maketext.io", zh-tw: "星星符號 ★ 複製貼上 ☆ ✦ ✧ 閃亮符號 · maketext.io", ja: "星の記号 ★ コピペ ☆ ✦ ✧ キラキラ記号 · maketext.io"}
+desc: {en: "Copy and paste star symbols: solid and outline stars ★ ☆, four-point sparkles ✦ ✧, asterisks ✱ ✺, flower and snowflake dingbats ✿ ❄ and star emoji ⭐ ✨.", zh-tw: "點一下複製星星符號: 實心與空心星星 ★ ☆、四角閃光 ✦ ✧、星號 ✱ ✺、小花與雪花 ✿ ❄, 以及星星表情 ⭐ ✨.", ja: "星の記号をワンクリックでコピー: 黒星と白星 ★ ☆、キラキラ ✦ ✧、アスタリスク ✱ ✺、花や雪の結晶 ✿ ❄、星の絵文字 ⭐ ✨."}
+groups:
+  - key: stars
+    name: {en: "Stars", zh-tw: "星星", ja: "星"}
+    items:
+      - {c: "★", n: {en: "Black Star", zh-tw: "實心星星", ja: "黒星"}, tags: ["star", "星"]}
+      - {c: "☆", n: {en: "White Star", zh-tw: "空心星星", ja: "白星"}, tags: ["star", "星", "outline"]}
+      - {c: "✩", n: {en: "Stress Outlined White Star", zh-tw: "空心描邊星", ja: "輪郭の星"}}
+      - {c: "✪", n: {en: "Circled White Star", zh-tw: "圓圈星星", ja: "丸囲みの星"}}
+      - {c: "✫", n: {en: "Open Centre Black Star", zh-tw: "中心空心星", ja: "中空の黒星"}}
+      - {c: "✬", n: {en: "Black Centre White Star", zh-tw: "中心實心星", ja: "中心が黒い星"}}
+      - {c: "✭", n: {en: "Outlined Black Star", zh-tw: "描邊黑星", ja: "輪郭付きの黒星"}}
+      - {c: "✮", n: {en: "Heavy Outlined Black Star", zh-tw: "粗描邊黑星", ja: "太い輪郭の黒星"}}
+      - {c: "✯", n: {en: "Pinwheel Star", zh-tw: "風車星", ja: "風車の星"}}
+      - {c: "✰", n: {en: "Shadowed White Star", zh-tw: "陰影星星", ja: "影付きの星"}}
+      - {c: "⍟", n: {en: "APL Functional Symbol Circle Star", zh-tw: "圓圈星號", ja: "丸囲みの星印"}}
+      - {c: "⚝", n: {en: "Outlined White Star", zh-tw: "描邊五角星", ja: "輪郭の五芒星"}}
+      - {c: "⛤", n: {en: "Pentagram", zh-tw: "五芒星", ja: "五芒星"}, tags: ["pentagram"]}
+      - {c: "⛥", n: {en: "Right-Handed Interlaced Pentagram", zh-tw: "右旋五芒星", ja: "右に傾いた五芒星"}}
+      - {c: "⛦", n: {en: "Left-Handed Interlaced Pentagram", zh-tw: "左旋五芒星", ja: "左に傾いた五芒星"}}
+      - {c: "⛧", n: {en: "Inverted Pentagram", zh-tw: "倒五芒星", ja: "逆五芒星"}}
+      - {c: "✡", n: {en: "Star of David", zh-tw: "六芒星", ja: "六芒星"}, tags: ["hexagram"]}
+      - {c: "☪", n: {en: "Star and Crescent", zh-tw: "星月", ja: "星と三日月"}}
+  - key: sparkles
+    name: {en: "Sparkles and Small Stars", zh-tw: "閃光與小星星", ja: "キラキラと小さな星"}
+    items:
+      - {c: "✦", n: {en: "Black Four Pointed Star", zh-tw: "四角實心星", ja: "四芒星 ( 黒 )"}, tags: ["sparkle", "閃亮", "キラキラ"]}
+      - {c: "✧", n: {en: "White Four Pointed Star", zh-tw: "四角空心星", ja: "四芒星 ( 白 )"}, tags: ["sparkle", "閃亮", "キラキラ"]}
+      - {c: "⋆", n: {en: "Star Operator", zh-tw: "小星星", ja: "小さな星"}, tags: ["small star"]}
+      - {c: "✶", n: {en: "Six Pointed Black Star", zh-tw: "六角星", ja: "六芒星 ( 黒 )"}}
+      - {c: "✷", n: {en: "Eight Pointed Rectilinear Black Star", zh-tw: "八角星", ja: "八芒星"}}
+      - {c: "✸", n: {en: "Heavy Eight Pointed Rectilinear Black Star", zh-tw: "粗八角星", ja: "太い八芒星"}}
+      - {c: "✹", n: {en: "Twelve Pointed Black Star", zh-tw: "十二角星", ja: "十二芒星"}}
+      - {c: "✺", n: {en: "Sixteen Pointed Asterisk", zh-tw: "十六角星", ja: "十六芒星"}}
+      - {c: "✴", n: {en: "Eight Pointed Black Star", zh-tw: "八角星芒", ja: "八芒星の光"}}
+      - {c: "✵", n: {en: "Eight Pointed Pinwheel Star", zh-tw: "風車八角星", ja: "風車の八芒星"}}
+      - {c: "⁂", n: {en: "Asterism", zh-tw: "三星號", ja: "アステリズム"}}
+      - {c: "⁎", n: {en: "Low Asterisk", zh-tw: "下方星號", ja: "下付きアスタリスク"}}
+      - {c: "⁑", n: {en: "Two Asterisks Aligned Vertically", zh-tw: "雙星號", ja: "縦に並んだアスタリスク"}}
+      - {c: "✱", n: {en: "Heavy Asterisk", zh-tw: "粗星號", ja: "太いアスタリスク"}}
+      - {c: "✲", n: {en: "Open Centre Asterisk", zh-tw: "空心星號", ja: "中空のアスタリスク"}}
+      - {c: "✳", n: {en: "Eight Spoked Asterisk", zh-tw: "八輻星號", ja: "八本スポークのアスタリスク"}}
+      - {c: "✻", n: {en: "Teardrop-Spoked Asterisk", zh-tw: "水滴星號", ja: "しずく形のアスタリスク"}}
+      - {c: "✼", n: {en: "Open Centre Teardrop-Spoked Asterisk", zh-tw: "空心水滴星號", ja: "中空のしずく形アスタリスク"}}
+      - {c: "❇", n: {en: "Sparkle", zh-tw: "閃光", ja: "スパークル"}, tags: ["sparkle"]}
+      - {c: "❈", n: {en: "Heavy Sparkle", zh-tw: "粗閃光", ja: "太いスパークル"}}
+      - {c: "❉", n: {en: "Balloon-Spoked Asterisk", zh-tw: "球形星號", ja: "球形のアスタリスク"}}
+      - {c: "❊", n: {en: "Eight Teardrop-Spoked Propeller Asterisk", zh-tw: "八個水滴星號", ja: "八つのしずく形アスタリスク"}}
+      - {c: "❋", n: {en: "Heavy Eight Teardrop-Spoked Propeller Asterisk", zh-tw: "粗螺旋星號", ja: "太いプロペラ形アスタリスク"}}
+      - {c: "˚", n: {en: "Ring Above", zh-tw: "小圓圈", ja: "小さな丸"}}
+      - {c: "｡", n: {en: "Halfwidth Ideographic Full Stop", zh-tw: "小句點", ja: "小さな句点"}}
+  - key: flowers
+    name: {en: "Flowers and Snowflakes", zh-tw: "小花與雪花", ja: "花と雪の結晶"}
+    items:
+      - {c: "✽", n: {en: "Heavy Teardrop-Spoked Asterisk", zh-tw: "粗水滴星號", ja: "太いしずく形アスタリスク"}}
+      - {c: "✾", n: {en: "Six Petalled Black and White Florette", zh-tw: "六瓣花", ja: "六弁の花"}, tags: ["flower", "花"]}
+      - {c: "✿", n: {en: "Black Florette", zh-tw: "實心花", ja: "黒い花"}, tags: ["flower", "花"]}
+      - {c: "❀", n: {en: "White Florette", zh-tw: "空心花", ja: "白い花"}, tags: ["flower", "花"]}
+      - {c: "❁", n: {en: "Eight Petalled Outlined Black Florette", zh-tw: "八瓣花", ja: "八弁の花"}, tags: ["flower", "花"]}
+      - {c: "❂", n: {en: "Circled Open Centre Eight Pointed Star", zh-tw: "圓圈太陽花", ja: "丸囲みの花"}}
+      - {c: "❃", n: {en: "Heavy Teardrop-Spoked Pinwheel Asterisk", zh-tw: "粗水滴花", ja: "太いしずく形の花"}, tags: ["flower", "花"]}
+      - {c: "❄", n: {en: "Snowflake", zh-tw: "雪花", ja: "雪の結晶"}, tags: ["snow", "雪"]}
+      - {c: "❅", n: {en: "Tight Trifoliate Snowflake", zh-tw: "緊密雪花", ja: "雪の結晶 ( 細 )"}, tags: ["snow", "雪"]}
+      - {c: "❆", n: {en: "Heavy Chevron Snowflake", zh-tw: "粗雪花", ja: "雪の結晶 ( 太 )"}, tags: ["snow", "雪"]}
+      - {c: "⚘", n: {en: "Flower", zh-tw: "花朵", ja: "花"}, tags: ["flower", "花"]}
+  - key: emoji
+    name: {en: "Star Emoji", zh-tw: "星星表情", ja: "星の絵文字"}
+    items:
+      - {c: "⭐", n: {en: "Star", zh-tw: "星星", ja: "星"}}
+      - {c: "🌟", n: {en: "Glowing Star", zh-tw: "閃耀的星", ja: "輝く星"}}
+      - {c: "✨", n: {en: "Sparkles", zh-tw: "閃亮亮", ja: "キラキラ"}, tags: ["sparkle"]}
+      - {c: "💫", n: {en: "Dizzy", zh-tw: "頭暈星星", ja: "くらくら"}}
+      - {c: "🌠", n: {en: "Shooting Star", zh-tw: "流星", ja: "流れ星"}, tags: ["wish", "許願"]}
+      - {c: "🌌", n: {en: "Milky Way", zh-tw: "銀河", ja: "天の川"}, tags: ["galaxy"]}
+      - {c: "🔯", n: {en: "Dotted Six-Pointed Star", zh-tw: "六芒星 ( 中間有點 )", ja: "点付き六芒星"}}
+      - {c: "✴️", n: {en: "Eight-Pointed Star", zh-tw: "八角星芒", ja: "八芒星"}}
+      - {c: "❇️", n: {en: "Sparkle", zh-tw: "閃光", ja: "スパークル"}}
+      - {c: "🤩", n: {en: "Star-Struck", zh-tw: "星星眼", ja: "目がスター"}}
+      - {c: "🌃", n: {en: "Night with Stars", zh-tw: "星空夜景", ja: "星空"}}
+about:
+  - h:
+      en: "Black, White and Four-Point Stars"
+      zh-tw: "實心、空心與四角星"
+      ja: "黒星・白星・四芒星"
+    p:
+      en: "In Unicode names, \"black\" means filled and \"white\" means outline, so ★ is the Black Star and ☆ the White Star. The four-point stars ✦ and ✧ are the ones people use as sparkles around names, often mixed with small marks like ⋆ ˚ ｡ for a soft, aesthetic look: ⋆｡˚✧.\n\nStars rate things, too. ★★★★☆ is a quick four-out-of-five rating that works in any chat or review."
+      zh-tw: "Unicode 名稱裡的 black 是實心、white 是空心, 所以 ★ 叫 Black Star, ☆ 叫 White Star. 四角星 ✦ ✧ 常被當成閃光點綴在名字旁, 搭配 ⋆ ˚ ｡ 這類小符號, 就成了溫柔的「仙氣」風格: ⋆｡˚✧.\n\n星星也常用來評分, 例如 ★★★★☆ 就是五顆星拿四顆, 在聊天或評論裡都能用."
+      ja: "Unicode の名前では black が塗りつぶし、white が輪郭を表すため、★ は Black Star、☆ は White Star と呼ばれます. 四芒星 ✦ ✧ は名前のまわりのキラキラとしてよく使われ、⋆ ˚ ｡ などの小さな記号と組み合わせると、ふんわりした雰囲気になります: ⋆｡˚✧.\n\n★★★★☆ のように評価を表すのにも便利です."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Press <kbd>Win</kbd> + <kbd>.</kbd>, open the Ω symbols tab or search for \"star\" among the emoji. In Microsoft Word, type <code>2605</code> and press <kbd>Alt</kbd> + <kbd>X</kbd> to turn it into ★ (<code>2606</code> gives ☆)."
+      zh-tw: "按 <kbd>Win</kbd> + <kbd>.</kbd> 打開表情面板, 在 Ω 符號分頁或搜尋 star 找星星. 微軟注音可以按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> 叫出符號表. 在 Word 裡輸入 <code>2605</code> 再按 <kbd>Alt</kbd> + <kbd>X</kbd> 會變成 ★ (<code>2606</code> 是 ☆)."
+      ja: "<kbd>Win</kbd> + <kbd>.</kbd> で絵文字パネルを開き、Ω の記号タブや star の検索で探せます. 日本語入力では「ほし」と入力して変換すると ★ ☆ が出ます. Word では <code>2605</code> と入力して <kbd>Alt</kbd> + <kbd>X</kbd> で ★ になります."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "Open the Character Viewer with <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> and search for \"star\"; the results include ★ ☆ ✦ ✧ and many more."
+      zh-tw: "按 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd> 打開字元檢視器, 搜尋 star 就有 ★ ☆ ✦ ✧ 等各種星星."
+      ja: "<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> で文字ビューアを開き、star と検索すると ★ ☆ ✦ ✧ などが見つかります. 日本語入力の「ほし」の変換でも ★ ☆ が出ます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "⭐ 🌟 ✨ are on the emoji keyboard. The text stars are not, so copy the ones you like here."
+      zh-tw: "⭐ 🌟 ✨ 在表情鍵盤裡. 注音鍵盤的符號區通常有 ★ ☆, 其他像 ✦ ✧ 就從這裡複製."
+      ja: "⭐ 🌟 ✨ は絵文字キーボードにあります. 日本語キーボードで「ほし」と打つと ★ ☆ に変換でき、✦ ✧ などはここからコピーできます."
+compat: {en: "★ and ☆ display everywhere. The dingbat stars and asterisks (✦ ✧ ✱ ✺ ❄) are in nearly all phone and computer fonts, while rarer ones like ⚝ and ⛤ may fall back to a different-looking font or show as boxes on older Android phones.", zh-tw: "★ ☆ 到處都能顯示. ✦ ✧ ✱ ✺ ❄ 這類裝飾星號幾乎所有手機與電腦都支援, ⚝ ⛤ 這類較少見的在舊 Android 上可能換成別的字型或顯示成方框.", ja: "★ と ☆ はどこでも表示できます. ✦ ✧ ✱ ✺ ❄ などの装飾記号もほとんどの端末で表示できますが、⚝ や ⛤ のような珍しい記号は古い Android で別のフォントになったり、四角になったりすることがあります."}
+faq:
+  - q:
+      en: "What is the difference between ★ and ⭐?"
+      zh-tw: "★ 和 ⭐ 有什麼不同?"
+      ja: "★ と ⭐ の違いは?"
+    a:
+      en: "★ is a text character that follows the text color; ⭐ is a yellow emoji drawn by the device."
+      zh-tw: "★ 是文字, 會跟著文字顏色; ⭐ 是表情符號, 由裝置畫成黃色圖案."
+      ja: "★ は文字なので文字色で表示され、⭐ は端末が描く黄色い絵文字です."
+  - q:
+      en: "How do I write a star rating?"
+      zh-tw: "怎麼打出星星評分?"
+      ja: "星の評価はどう書く?"
+    a:
+      en: "Combine filled and outline stars, for example ★★★☆☆ for three out of five."
+      zh-tw: "把實心和空心星星組合起來, 例如 ★★★☆☆ 代表五顆星中的三顆."
+      ja: "黒星と白星を並べます. たとえば ★★★☆☆ で 5 段階中の 3 です."
+related: [hearts, shapes, weather]

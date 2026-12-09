@@ -45,6 +45,7 @@
     "@xlfont/choose": "^0.0.32",
     "@xlfont/load": "^2.1.6",
     "@zbryikt/template": "^2.3.38",
+    "@zxing/library": "^0.23.0",
     "bootstrap": "^4.6.1",
     "bootstrap.native": "^3.0.10",
     "curegex": "^0.0.4",
@@ -53,6 +54,8 @@
     "gifenc": "^1.0.3",
     "i18next": "^22.4.7",
     "i18next-browser-languagedetector": "^6.1.4",
+    "jsbarcode": "^3.12.3",
+    "jsqr": "^1.4.0",
     "ldbutton": "^2.0.1",
     "ldcolor": "^1.1.3",
     "ldcover": "^3.5.3",
@@ -71,6 +74,7 @@
     "marked": "^7.0.0",
     "mediabunny": "^1.61.3",
     "proxise": "^1.0.1",
+    "qrcode-generator": "^2.0.4",
     "zmgr": "^2.2.3"
   },
   "frontendDependencies": {
@@ -172,6 +176,22 @@
       {
         "name": "mediabunny",
         "dir": "dist/bundles"
+      },
+      {
+        "name": "qrcode-generator",
+        "dir": "dist"
+      },
+      {
+        "name": "jsqr",
+        "dir": "dist"
+      },
+      {
+        "name": "jsbarcode",
+        "dir": "dist"
+      },
+      {
+        "name": "@zxing/library",
+        "dir": "umd"
       }
     ]
   },

@@ -1,0 +1,176 @@
+# 文字分隔線 /symbols/dividers/ ( view: src/pug/symbols/dividers.pug, 試排工具: src/ls/symbols/dividers.ls; 格式見 src/pug/symbols/_s2.pug )
+# groups: layout lines, items 為多行字串, 一行一條分隔線 ( 前後空白會去掉 )
+# styles: 試排工具的線條樣式. l 左端, m 重複的部分, r 右端 ( l / r 選填 ), n 名稱
+langs: [zh-tw, ja]
+order: 20
+name: {en: "Text Dividers", zh-tw: "分隔線符號", ja: "区切り線"}
+h1: {en: "Text Dividers: Aesthetic Line Breaks to Copy", zh-tw: "分隔線符號: 文字分隔線複製", ja: "区切り線: おしゃれなライン記号コピペ"}
+title: {en: "Text Dividers ⋆ Aesthetic Line Break Symbols Copy and Paste ── ✦ · maketext.io", zh-tw: "分隔線符號 ⋆ 可愛文字分隔線複製貼上 ── ✦ 自動排滿一行 · maketext.io", ja: "区切り線 コピペ ⋆ おしゃれなライン・罫線記号 ── ✦ · maketext.io"}
+desc: {en: "Copy and paste text dividers for Instagram bios, captions, Discord and notes: simple lines, cute, stars, hearts, flowers and vintage borders. The line fitter repeats a style to exactly one line on iPhone, Android or desktop.", zh-tw: "IG 自介、貼文、Discord、筆記用的文字分隔線: 簡單線條、可愛、星星、愛心、花朵與復古花邊. 試排工具會把線條自動重複到剛好一行 ( iPhone、Android、電腦 ).", ja: "Instagram のプロフィールや投稿、Discord、メモに使える区切り線. シンプル・かわいい・星・ハート・花・アンティーク. ライン調整ツールで iPhone・Android・PC の 1 行ぴったりの長さにできます."}
+sample: "─── ⋆ ✦ ┈ ୨୧ ︶ ꒷"
+styles:
+  - {n: {en: "Thin line", zh-tw: "細線", ja: "細線"}, m: "─"}
+  - {n: {en: "Thick line", zh-tw: "粗線", ja: "太線"}, m: "━"}
+  - {n: {en: "Double line", zh-tw: "雙線", ja: "二重線"}, m: "═"}
+  - {n: {en: "Dashed", zh-tw: "虛線", ja: "破線"}, m: "┈"}
+  - {n: {en: "Dots", zh-tw: "點點", ja: "ドット"}, m: "･"}
+  - {n: {en: "Wave", zh-tw: "波浪", ja: "波線"}, m: "～"}
+  - {n: {en: "Scallop", zh-tw: "花邊", ja: "フリル"}, m: "︶"}
+  - {n: {en: "Lace", zh-tw: "蕾絲", ja: "レース"}, m: "꒷꒦"}
+  - {n: {en: "Bar", zh-tw: "長條", ja: "バー"}, m: "▬"}
+  - {n: {en: "Hearts", zh-tw: "愛心", ja: "ハート"}, m: "♡ "}
+  - {n: {en: "Stars", zh-tw: "星星", ja: "星"}, m: "✦ "}
+  - {n: {en: "Sparkles", zh-tw: "閃亮", ja: "キラキラ"}, m: "⋆｡˚"}
+  - {n: {en: "Diamonds", zh-tw: "菱形", ja: "ひし形"}, m: "◆◇"}
+  - {n: {en: "Line with stars", zh-tw: "星星收尾", ja: "星で囲む"}, l: "✦ ", m: "─", r: " ✦"}
+  - {n: {en: "Line with hearts", zh-tw: "愛心收尾", ja: "ハートで囲む"}, l: "♡ ", m: "─", r: " ♡"}
+  - {n: {en: "Ribbon ends", zh-tw: "緞帶收尾", ja: "リボンで囲む"}, l: "୨୧ ", m: "┈", r: " ୨୧"}
+  - {n: {en: "Soft brackets", zh-tw: "可愛括號", ja: "かわいい括弧"}, l: "꒰ ", m: "┈", r: " ꒱"}
+  - {n: {en: "Vintage", zh-tw: "復古", ja: "アンティーク"}, l: "⊱ ", m: "─", r: " ⊰"}
+  - {n: {en: "Flower ends", zh-tw: "花朵收尾", ja: "花で囲む"}, l: "❀ ", m: "┈", r: " ❀"}
+  - {n: {en: "Scissors", zh-tw: "剪刀線", ja: "切り取り線"}, l: "✄", m: "┈"}
+groups:
+  - key: simple
+    name: {en: "Simple Lines", zh-tw: "簡單線條", ja: "シンプル"}
+    layout: lines
+    items: |
+      ──────────────
+      ━━━━━━━━━━━━━━
+      ══════════════
+      ┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+      ┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+      ╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+      ▬▬▬▬▬▬▬▬▬▬▬▬
+      ・・・・・・・・・・・・
+      ･････････････････････
+      ⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯
+      ～～～～～～～～～～～
+      〰〰〰〰〰〰〰〰〰〰
+      ∿∿∿∿∿∿∿∿∿∿∿∿∿∿
+      ≈≈≈≈≈≈≈≈≈≈≈≈≈≈
+      ▭▭▭▭▭▭▭▭▭▭▭▭
+      ■□■□■□■□■□■□
+      ◆◇◆◇◆◇◆◇◆◇◆◇
+      ●○●○●○●○●○●○
+      ▲△▲△▲△▲△▲△▲△
+      ─── ･ ｡ﾟ☆: *.☽ .* :☆ﾟ. ───
+      ────────⋆⋅☆⋅⋆────────
+      ━━━━━━ ◦ ❖ ◦ ━━━━━━
+  - key: cute
+    name: {en: "Cute Dividers", zh-tw: "可愛分隔線", ja: "かわいい区切り線"}
+    layout: lines
+    items: |
+      ︶꒦꒷︶꒷꒦︶꒦꒷︶꒷꒦︶
+      ꒷꒦꒷꒦꒷꒦꒷꒦꒷꒦꒷꒦꒷꒦
+      ︵‿︵‿︵‿︵‿︵‿︵‿︵
+      ⏝⏝⏝⏝⏝⏝⏝⏝⏝⏝⏝⏝
+      ୨୧ ┈┈┈┈┈┈┈┈┈┈ ୨୧
+      ꒰ ┈┈┈┈┈┈┈┈┈┈ ꒱
+      ‧₊˚ ┊͙✧˚₊‧ ‧₊˚ ┊͙✧˚₊‧
+      ⋆｡ﾟ☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆
+      ˗ˏˋ ꒰ ♡ ꒱ ˎˊ˗
+      ⊹ ࣪ ˖ ┈┈┈┈┈┈┈┈ ⊹ ࣪ ˖
+      ₊˚⊹ ┈┈┈┈┈┈┈┈ ⊹˚₊
+      ⋆˚✿˖° ┈┈┈┈┈┈ ⋆˚✿˖°
+      ୨ ⎯⎯⎯⎯⎯⎯⎯⎯⎯ ୧
+      ｡･:*:･ﾟ★,｡･:*:･ﾟ☆
+      ˚ ༘✶ ⋆｡˚ ⋆｡˚ ✶ ༘ ˚
+      ⑅ ⑅ ⑅ ⑅ ⑅ ⑅ ⑅ ⑅ ⑅
+  - key: stars
+    name: {en: "Stars and Sparkles", zh-tw: "星星與閃亮", ja: "星・キラキラ"}
+    layout: lines
+    items: |
+      ✦ ─────────── ✦
+      ✧ ─────────── ✧
+      ★彡 ────────── 彡★
+      ☆ﾟ.*･｡ﾟ☆ﾟ.*･｡ﾟ☆
+      ✧･ﾟ: *✧･ﾟ:* *:･ﾟ✧*:･ﾟ✧
+      ⋆⁺₊⋆ ☾ ⋆⁺₊⋆ ⋆⁺₊⋆ ☾ ⋆⁺₊⋆
+      ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦
+      ⋆ ˚｡⋆୨୧˚ ˚୨୧⋆｡˚ ⋆
+      ─── ⋆⋅☆⋅⋆ ───
+      ·͙*̩̩͙˚̩̥̩̥*̩̩̥͙ ✩ *̩̩̥͙˚̩̥̩̥*̩̩͙‧͙
+      .・゜゜・ ✦ ・゜゜・．
+  - key: hearts
+    name: {en: "Hearts", zh-tw: "愛心", ja: "ハート"}
+    layout: lines
+    items: |
+      ♡ ─────────── ♡
+      ♥ ─────────── ♥
+      ❥───────────
+      ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡
+      ♥︎♡♥︎♡♥︎♡♥︎♡♥︎♡♥︎♡
+      ˗ˏˋ ♡ ˎˊ˗ ˗ˏˋ ♡ ˎˊ˗
+      ⋆˙⟡♡ ┈┈┈┈┈┈┈ ♡⟡˙⋆
+      ε♡з ┈┈┈┈┈┈┈ ε♡з
+      ꒰ა ♡ ໒꒱ ┈┈┈┈┈ ꒰ა ♡ ໒꒱
+      •───────•°•❀•°•───────•
+  - key: flowers
+    name: {en: "Flowers", zh-tw: "花朵", ja: "花"}
+    layout: lines
+    items: |
+      ❀ ── ✿ ── ❀ ── ✿ ── ❀
+      ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿ ✿
+      ⊱ ──── {.⋅ ✯ ⋅.} ──── ⊰
+      ⊱✿⊰ ┈┈┈┈┈┈┈┈ ⊱✿⊰
+      ❁ ═══════════ ❁
+      ⋆ ˚｡⋆ ✿ ⋆｡˚ ⋆ ✿ ⋆ ˚｡⋆
+      ꕤ ┈┈┈┈┈┈┈┈┈┈ ꕤ
+      🌸 ── 🌸 ── 🌸 ── 🌸
+      ✾ ✾ ✾ ✾ ✾ ✾ ✾ ✾
+      ⚘ ─────────── ⚘
+  - key: vintage
+    name: {en: "Vintage and Ornate", zh-tw: "復古花邊", ja: "アンティーク・飾り罫"}
+    layout: lines
+    items: |
+      ≪ ◦ ❖ ◦ ≫
+      ════ ⋆★⋆ ════
+      ━━━━ ✧ ❂ ✧ ━━━━
+      ╔═════ ≪ °❈° ≫ ═════╗
+      ╚═════ ≪ °❈° ≫ ═════╝
+      ┏━━━━•❅•°•❈•°•❅•━━━━┓
+      ┗━━━━•❅•°•❈•°•❅•━━━━┛
+      •┈┈┈┈┈┈•✦•┈┈┈┈┈┈•
+      ◈ ━━━━━━━ ⸙ ━━━━━━━ ◈
+      ▂▂▂▂▂▂▂▂▂▂▂▂
+      ✥ ════ ✥ ════ ✥
+      ⋘ ──── ∗ ⋅◈⋅ ∗ ──── ⋙
+  - key: symbols
+    name: {en: "Arrows and Other Lines", zh-tw: "箭頭與其他", ja: "矢印・その他"}
+    layout: lines
+    items: |
+      ✄┈┈┈┈┈┈┈┈┈┈┈┈┈
+      ➳➳➳➳➳➳➳➳➳➳
+      ⇢ ┈┈┈┈┈┈┈┈┈┈
+      ➤ ─────────────
+      >>>>>>>>>>>>>>>>
+      <<<<<<<<<<<<<<<<
+      ⌁⌁⌁⌁⌁⌁⌁⌁⌁⌁⌁⌁
+      ⏤⏤⏤⏤⏤⏤⏤⏤⏤⏤
+      ◤◢◤◢◤◢◤◢◤◢◤◢
+      ▒▒▒▒▒▒▒▒▒▒▒▒
+      ░▒▓█▓▒░░▒▓█▓▒░
+      =^..^= =^..^= =^..^=
+about:
+  - h: {en: "Getting a Divider to Fit One Line", zh-tw: "怎麼讓分隔線剛好一行", ja: "区切り線を 1 行ぴったりにするには"}
+    p:
+      en: "A divider that is too long wraps onto a second line and looks broken. Use the line fitter at the top: pick where you will post it (iPhone, Android or desktop), choose a style, and it repeats the pattern to fill one line. You can also type an exact number of characters.\n\nThe fitter measures the line with the fonts on your own device. Phones and apps use slightly different fonts, so leave a little room, or check once after posting. Instagram bios are about 30 to 40 full-width characters per line on a phone."
+      zh-tw: "分隔線太長會折成兩行, 看起來就斷掉了. 可以用上方的試排工具: 選要貼到哪裡 ( iPhone、Android 或電腦 ) 和線條樣式, 它會把花樣重複到剛好一行, 也可以直接輸入字數.\n\n試排是用你目前裝置上的字型量的, 不同手機和 App 的字型略有差異, 建議留一點空間, 或貼上後檢查一次. 手機上 IG 自介一行大約是 30 到 40 個全形字."
+      ja: "区切り線が長すぎると 2 行に折り返されて崩れて見えます. 上のライン調整ツールで、貼る場所 (iPhone・Android・PC) と線のスタイルを選ぶと、模様を 1 行ぴったりに繰り返します. 文字数を直接入力することもできます.\n\n長さはお使いの端末のフォントで測っています. 端末やアプリによってフォントが少し違うので、少し余裕を持たせるか、投稿後に確認してください. スマホの Instagram プロフィールは 1 行あたり全角 30〜40 文字ほどです."
+  - h: {en: "Where to Use Text Dividers", zh-tw: "分隔線可以用在哪裡", ja: "区切り線の使いどころ"}
+    p:
+      en: "Text dividers separate sections in Instagram bios and captions, Discord server rules and channel descriptions, Notion and Google Docs headings, LINE and WhatsApp announcements, YouTube descriptions and game guild notices. Because they are plain text, they paste anywhere a normal message goes. See also <a href=\"/symbols/bio/\">bio symbols</a> for complete layouts."
+      zh-tw: "分隔線可以用來分段: IG 自介和貼文、Discord 伺服器規則與頻道介紹、Notion / Google 文件標題、LINE 群組公告、YouTube 說明欄、遊戲公會公告. 它們是一般文字, 能打字的地方就能貼. 整段排版可以參考<a href=\"/zh-tw/symbols/bio/\">自介符號</a>."
+      ja: "Instagram のプロフィールや投稿、Discord のルールやチャンネル説明、Notion や Google ドキュメントの見出し、LINE のお知らせ、YouTube の概要欄、ゲームのギルド告知などの区切りに使えます. 普通の文字なので、文字が打てる場所ならどこでも貼り付けられます. レイアウトごと使うなら<a href=\"/ja/symbols/bio/\">プロフィール記号</a>もどうぞ."
+faq:
+  - q: {en: "Why is my divider shorter or longer after posting?", zh-tw: "為什麼貼上後分隔線變長或變短?", ja: "投稿すると区切り線の長さが変わるのはなぜ?"}
+    a:
+      en: "Each app and phone draws symbols with its own font, and symbol widths differ between fonts. Lines made from ─ and ━ are the most stable. If a line wraps, remove a few characters."
+      zh-tw: "每個 App 和手機用自己的字型畫符號, 不同字型的符號寬度不一樣. 用 ─、━ 組成的線最穩定. 如果折行了, 刪掉幾個字就好."
+      ja: "アプリや端末ごとにフォントが違い、記号の幅も変わるためです. ─ や ━ でできた線が最も安定しています. 折り返してしまったら数文字削ってください."
+  - q: {en: "Can I center a divider in my Instagram bio?", zh-tw: "IG 自介可以把分隔線置中嗎?", ja: "Instagram のプロフィールで区切り線を中央揃えにできる?"}
+    a:
+      en: "Instagram has no center alignment, and it removes leading normal spaces. Make a short divider and pad it with spaces from the <a href=\"/symbols/invisible/\">invisible characters page</a>, such as the Braille blank (U+2800), which apps keep."
+      zh-tw: "IG 沒有置中功能, 開頭的一般空白也會被刪掉. 可以做短一點的分隔線, 前面加上<a href=\"/zh-tw/symbols/invisible/\">空白與隱形字元</a>裡的點字空白 ( U+2800 ) 等不會被吃掉的空白."
+      ja: "Instagram には中央揃えがなく、行頭の普通のスペースも削除されます. 短めの区切り線にして、<a href=\"/ja/symbols/invisible/\">透明文字</a>の点字ブランク (U+2800) など消されない空白を前に入れてください."
+related: [bio, cute, stylish-name, stars, hearts, invisible]

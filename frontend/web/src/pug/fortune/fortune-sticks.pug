@@ -1,0 +1,288 @@
+//- view
+//- 求籤 /fortune/fortune-sticks/ 與每首籤詩的子頁 /fortune/fortune-sticks/<n>/ ( src/sections/fortune/fortune-sticks.yaml ). locals 見 backend/maketext/sections.ls
+//- 主頁: 搖籤筒 → 抽出籤號 → 擲筊確認 ( 聖筊才算, 否則放回重抽 ) → 籤詩. 場景重用擲筊 ( static/js/fortune/webgl/jiaobei/, tube: true ),
+//- 互動: static/js/fortune/tw/fortune-sticks.js. 子頁: 直排籤詩、白話 / 英譯 / 日文解說、上一首 / 下一首、60 首列表
+extends /modules/mt/base.pug
+block vars
+  -
+    var T = function(en, zh, ja) { return lng == "zh-tw" ? zh : lng == "ja" ? ja : en; };
+    var poems = page.poems || [];
+    var CN = "一二三四五六七八九十";
+    // 中文數字 ( 1 ~ 60 )
+    var cn = function(n) { var a = Math.floor(n / 10), b = n % 10; return n <= 10 ? CN[n - 1] : (a > 1 ? CN[a - 1] : "") + "十" + (b ? CN[b - 1] : ""); };
+    var PY_G = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
+    var PY_Z = {"子": "zi", "丑": "chou", "寅": "yin", "卯": "mao", "辰": "chen", "巳": "si", "午": "wu", "未": "wei", "申": "shen", "酉": "you", "戌": "xu", "亥": "hai"};
+    var pinyin = function(p) { return PY_G[Math.floor((p.n - 1) / 6)] + PY_Z[p.gz[1]]; };
+    // 籤名: 第一籤 甲子 / Stick No. 1 (Jiazi) / 第1籤 甲子
+    var noName = function(p) { return T("Stick No. " + p.n, "第" + cn(p.n) + "籤", "第" + p.n + "籤"); };
+    var fullName = function(p) { return T("Fortune Stick No. " + p.n + " (" + pinyin(p) + " " + p.gz + ")", "第" + cn(p.n) + "籤 " + p.gz, "第" + p.n + "籤 " + p.gz); };
+    var toneName = function(p) { return t(page.tones[String(p.tone)]); };
+    var expl = function(p) { return lng == "zh-tw" ? p.zh : lng == "ja" ? p.ja : p.en.text; };
+    var subUrl = function(n) { return lurl("/fortune/fortune-sticks/" + n + "/"); };
+    var cut = function(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+    var P = sub ? poems[+sub - 1] : null;
+    var R = {
+      sheng: T("Holy Answer", "聖筊", "聖筊"),
+      xiao: T("Laughing Answer", "笑筊", "笑筊"),
+      yin: T("Yin Answer", "陰筊", "陰筊"),
+      li: T("Standing Block", "立筊", "立筊")
+    };
+    var srcNote = T("The poems are the traditional Sixty Jiazi fortune poems (六十甲子籤) used in many Taiwanese temples. They were passed down anonymously from the Qing dynasty or earlier and are in the public domain; wording differs slightly from temple to temple. The text here was collated by comparing several transcriptions. The translations, explanations and the favorable / mixed / hold-steady labels were written by maketext.io.", "籤詩原文為台灣許多廟宇（如媽祖廟）使用的「六十甲子籤」，為清代以前流傳的民間籤詩，作者不詳，屬於公共領域；各廟用字略有出入，本站比對多個轉錄版本後校定。白話解釋與吉、平、宜守的分類為本站撰寫的解讀。", "籤詩の原文は、台湾の多くの寺廟（媽祖廟など）で使われている「六十甲子籤」です。清代以前から伝わる作者不詳の民間の籤詩で、パブリックドメインにあたります。寺廟によって字句が少しずつ異なるため、複数の写本を比べて校訂しました。日本語の解説と「吉・平・守」の分類は本站（maketext.io）によるものです。");
+    var fun = T("For entertainment and reflection only. Please make important decisions with your own judgment.", "僅供娛樂與參考，重要的決定請自己判斷。", "エンターテインメント・参考用です。大切な判断はご自身で。");
+    if (P) {
+      title = T(
+        "Fortune Stick No. " + P.n + " (" + pinyin(P) + " " + P.gz + ") - 60 Jiazi Poem Meaning · maketext.io",
+        "六十甲子籤 第" + cn(P.n) + "籤 " + P.gz + "：" + P.poem[0] + " - 籤詩白話解說 · maketext.io",
+        "六十甲子籤 第" + P.n + "籤 " + P.gz + "「" + P.poem[0] + "」の意味と解説 · maketext.io"
+      );
+      description = cut(T(
+        "Chinese fortune stick no. " + P.n + " (" + P.gz + ") of the 60 Jiazi temple poems, translated: \"" + P.en.lines[0].replace(/[;,]$/, "") + "...\" " + P.en.text,
+        "六十甲子籤第" + cn(P.n) + "籤 " + P.gz + "（" + toneName(P) + "）：" + P.poem.join("，") + "。" + P.zh,
+        "六十甲子籤の第" + P.n + "籤（" + P.gz + "・" + toneName(P) + "）「" + P.poem.join("、") + "」。" + P.ja
+      ), lng == "en" ? 200 : 150);
+    } else {
+      webapp = T("Chinese Fortune Sticks Online", "線上求籤", "オンライン求籤");
+      var S = {
+        lng: lng, url: url, R: R,
+        tones: {"0": t(page.tones["0"]), "1": t(page.tones["1"]), "2": t(page.tones["2"])},
+        poems: poems.map(function(p) { return {n: p.n, gz: p.gz, poem: p.poem, tone: p.tone, no: noName(p), name: fullName(p), text: expl(p), en: lng == "en" ? p.en.lines : null, href: "https://maketext.io" + subUrl(p.n)}; }),
+        shake: T("Shake the cup", "搖籤筒", "籤筒を振る"),
+        shakeAgain: T("Put it back & shake again", "放回重新搖籤", "戻してもう一度振る"),
+        shaking: T("Shaking…", "搖籤中…", "振っています…"),
+        toss: T("Toss to confirm", "擲筊確認", "ポエで確かめる"),
+        tossing: T("Tossing…", "擲筊中…", "投げています…"),
+        again: T("Draw another stick", "再求一支籤", "もう一度引く"),
+        drawn: T("You drew stick no. {n} ({gz}). Toss the moon blocks to ask if this is the right one.", "抽到{no}（{gz}）。擲筊請示：是不是這一支籤？", "{no}（{gz}）が出ました。ポエを投げて、この籤でよいか神様に確かめましょう。"),
+        okOne: T("Holy answer: this is your stick.", "聖筊！就是這一支籤。", "聖筊！この籤で決まりです。"),
+        okThree: T("Three holy answers in a row: this is your stick.", "連續三個聖筊！就是這一支籤。", "聖筊が3回続きました！この籤で決まりです。"),
+        progress: T("Holy answer {k} of {need}. Toss again.", "聖筊 {k} / {need}，請再擲。", "聖筊 {k} / {need}。もう一度投げましょう。"),
+        notThis: T("{r}: not this stick. Put it back and shake again.", "{r}：不是這一支，把籤放回籤筒，重新搖籤。", "{r}：この籤ではありません。籤を戻して、もう一度振りましょう。"),
+        standing: T("A block landed standing. Toss again.", "立筊，請再擲一次。", "ポエが立ちました。もう一度投げましょう。"),
+        asked: T("Question", "所問", "質問"),
+        meaning: T("Meaning", "白話", "解説"),
+        more: T("Full explanation", "看完整解說", "詳しい解説を読む"),
+        cardTitle: T("60 Jiazi Fortune Poem", "六十甲子籤", "六十甲子籤"),
+        shareTitle: T("My fortune stick", "我求到的籤", "私の籤"),
+        copied: T("Copied", "已複製", "コピーしました"),
+        linkCopied: T("Text & link copied", "已複製文字與連結", "テキストとリンクをコピーしました"),
+        foot: T("For fun and reflection only", "僅供娛樂與參考", "エンターテインメントとしてお楽しみください"),
+        file: T("fortune-stick", "籤詩", "籤詩")
+      };
+      var data = JSON.stringify(S).replace(/</g, "\\u003c");
+      var faq = [
+        [T("How does drawing a fortune stick work?", "求籤的步驟是什麼？", "求籤はどうやるのですか？"),
+         T("You tell the deity who you are and what you want to ask, shake the bamboo cup until one stick falls or rises out, then toss the moon blocks to ask whether it's really your stick. Only a holy answer confirms it; otherwise you put the stick back and draw again. Then you look up the poem that matches the number.", "先向神明報上姓名、說明想問的事，搖動籤筒直到一支籤掉出或冒出來，再擲筊請示是不是這一支。擲出聖筊才算數，否則把籤放回重抽。確認後再依籤號拿對應的籤詩。", "神様に名前と聞きたいことを伝え、籤筒を振って1本の籤を出します。次にポエを投げて、その籤でよいかを確かめます。聖筊が出たら決まり、出なければ籤を戻して引き直します。最後に番号に対応する籤詩を受け取ります。")],
+        [T("Why do I have to toss the moon blocks after drawing?", "為什麼抽到籤之後還要擲筊？", "籤を引いたあと、なぜポエを投げるのですか？"),
+         T("The stick that comes out of the cup might be chance; the holy answer is the deity's confirmation that this poem is meant for your question. Many temples ask for one holy answer, some for three in a row.", "搖出來的籤可能只是偶然，擲出聖筊代表神明確認這首籤詩就是給你這個問題的答案。多數廟宇擲到一個聖筊即可，有些要連續三個。", "籤筒から出た籤は偶然かもしれないので、聖筊によって「この籤があなたの問いへの答え」だと神様に確認してもらいます。聖筊1回でよい寺廟が多いですが、3回連続を求めるところもあります。")],
+        [T("What are the 60 Jiazi fortune poems?", "六十甲子籤是什麼？", "六十甲子籤とは？"),
+         T("A set of sixty seven-character quatrains, one for each pair in the 60-year cycle of Heavenly Stems and Earthly Branches (甲子, 甲寅 ...). It's one of the most widely used sets in Taiwan, especially at Mazu temples. The poems were passed down anonymously and are in the public domain.", "以天干地支（甲子、甲寅……）編號的六十首七言籤詩，是台灣最常見的籤詩之一，媽祖廟尤其常用。籤詩作者不詳，代代流傳，屬於公共領域。", "天干と地支の組み合わせ（甲子、甲寅…）で番号をつけた60首の七言の詩で、台湾、とくに媽祖廟でもっともよく使われる籤のひとつです。作者不詳で代々伝わってきたもので、パブリックドメインにあたります。")],
+        [T("I drew an unlucky stick. What now?", "抽到不好的籤怎麼辦？", "良くない籤が出たら？"),
+         T("Read it as advice rather than a verdict. Most \"bad\" poems really say: wait, be careful, don't force it. Many people simply take it as a reminder to slow down, and some ask again on another day.", "把籤詩當成提醒，而不是判決。大多數看起來不好的籤，其實是在說「時機未到、謹慎行事、不要強求」。照著調整腳步就好，也可以改天再來問。", "判決ではなく助言として読みましょう。悪く見える籤の多くは「まだ時期ではない」「慎重に」「無理をしない」と言っています。歩みを整えるきっかけにして、日を改めて聞くのもよいでしょう。")],
+        [T("Can I ask the same question again?", "同一件事可以一直問嗎？", "同じことを何度も聞いてもいい？"),
+         T("Traditionally, no: ask once, read the answer, and act on it. Drawing again and again until you get a poem you like defeats the purpose.", "傳統上同一件事問一次就好，依籤詩的提醒去做。一直重抽到滿意為止，就失去求籤的意義了。", "伝統的には、同じことは一度だけ聞き、その答えに従います。気に入る籤が出るまで引き直すのは本来の意味を失ってしまいます。")]
+      ];
+    }
+block head
+  if !P
+    script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(function(q) { return {"@type": "Question", name: q[0], acceptedAnswer: {"@type": "Answer", text: q[1]}}; })}).replace(/</g, "\\u003c")
+mixin poemList()
+  .fw-list
+    each p in poems
+      a(href=subUrl(p.n),aria-current=(P && P.n == p.n ? "page" : null))
+        b= noName(p)
+        | #{p.gz} · #{toneName(p)}
+        span= p.poem[0]
+block body
+  if P
+    //- 子頁: 一首籤詩
+    #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.fw-hero.fw-sub
+      include /modules/mt/carbon.pug
+      .inner
+        .subtitle: a(href=lurl("/fortune/fortune-sticks/")) #[i.fa.fa-th-large] #{T("60 Jiazi Fortune Sticks", "六十甲子籤", "六十甲子籤")}
+        h1= T("Fortune Stick No. " + P.n + " (" + pinyin(P) + " " + P.gz + ")", "六十甲子籤 第" + cn(P.n) + "籤 " + P.gz, "六十甲子籤 第" + P.n + "籤 " + P.gz)
+        .fw-poem-page
+          .fw-paper
+            .fw-paper-no #{"第" + cn(P.n) + "籤"} #{P.gz}
+            .fw-vert(lang="zh-Hant")
+              each l in P.poem
+                div= l
+          .fw-poem-body
+            p
+              span.fw-tone-tag(class="fw-tone-" + P.tone)= toneName(P)
+              span.text-muted.small= T(" (maketext.io's reading)", "（本站解讀）", "（本サイトの解釈）")
+            if lng == "en"
+              h2 Translation
+              p.fw-en-lines
+                each l, i in P.en.lines
+                  = l
+                  if i < 3
+                    br
+              h2 Meaning
+              p= P.en.text
+            else if lng == "ja"
+              h2 原文
+              p(lang="zh-Hant")= P.poem.join("，") + "。"
+              h2 解説
+              p= P.ja
+            else
+              h2 籤詩
+              p= P.poem.join("，") + "。"
+              h2 白話解釋
+              p= P.zh
+            .fw-actions#fw-actions
+              button.btn.btn-sm.btn-outline-dark#fw-copy(type="button") #[i.fa.fa-copy] #{T("Copy", "複製", "コピー")}
+              button.btn.btn-sm.btn-outline-dark#fw-share(type="button") #[i.fa.fa-share-alt] #{T("Share", "分享", "シェア")}
+              button.btn.btn-sm.btn-outline-dark#fw-img(type="button") #[i.fa.fa-image] #{T("Image", "存成圖片", "画像で保存")}
+            .fw-pager
+              if P.n > 1
+                a(href=subUrl(P.n - 1),rel="prev") &larr; #{noName(poems[P.n - 2])}
+              else
+                span
+              a.btn.fw-go-sm(href=lurl("/fortune/fortune-sticks/")) #{T("Draw a stick online", "線上求籤", "オンラインで引く")}
+              if P.n < 60
+                a(href=subUrl(P.n + 1),rel="next") #{noName(poems[P.n])} &rarr;
+              else
+                span
+            .fw-note= fun
+    #info: .inner.mt-prompt-info.fw-info
+      h2= T("All 60 Jiazi Fortune Poems", "六十甲子籤 全部籤詩", "六十甲子籤 一覧")
+      .sep
+      +poemList()
+      +nbr(2)
+      h2= T("About the Poems", "籤詩來源", "籤詩について")
+      .sep
+      p.fw-src= srcNote
+      p.fw-src= fun
+      p: a(href=lurl("/fortune/")) &larr; #{T("All fortune telling", "所有占卜", "占い一覧")}
+    +nbr(5)
+    include /modules/mt/footer.pug
+    -
+      var sd = {lng: lng, url: url, name: fullName(P), no: noName(P), gz: P.gz, tone: toneName(P), poem: P.poem, text: expl(P), en: lng == "en" ? P.en.lines : null,
+        meaning: T("Meaning", "白話", "解説"), cardTitle: T("60 Jiazi Fortune Poem", "六十甲子籤", "六十甲子籤"), shareTitle: fullName(P),
+        copied: T("Copied", "已複製", "コピーしました"), linkCopied: T("Text & link copied", "已複製文字與連結", "テキストとリンクをコピーしました"),
+        foot: T("For fun and reflection only", "僅供娛樂與參考", "エンターテインメントとしてお楽しみください"), file: T("fortune-stick-" + P.n, "六十甲子籤-第" + cn(P.n) + "籤", "六十甲子籤-第" + P.n + "籤")};
+    script#fw-data(type="application/json")!= JSON.stringify(sd).replace(/</g, "\\u003c")
+    script(type="module",src="/js/fortune/tw/fortune-sticks.js")
+  else
+    //- 主頁: 求籤
+    #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.fw-hero
+      include /modules/mt/carbon.pug
+      .inner
+        .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{T("Fortune", "占卜", "占い")}
+        h1= T("Chinese Fortune Sticks Online", "線上求籤", "オンライン求籤（台湾のおみくじ）")
+        .mt-effect-desc= T("Think of your question, shake the cup of bamboo sticks, then toss the moon blocks to confirm your stick — the way it's done in Taiwanese temples.", "心中默念想問的事，搖動籤筒抽出一支籤，再擲筊請示神明，確認後得到六十甲子籤的籤詩與白話解釋。", "聞きたいことを心に思い浮かべて籤筒を振り、出た籤をポエで確かめてから、六十甲子籤の籤詩を受け取りましょう。台湾の寺廟と同じ手順です。")
+        .fw-tool
+          .fw-stage#fw-stage(role="button",tabindex="0",aria-label=S.shake)
+            .fw-stage-hint= T("Tap to shake the cup", "點一下開始搖籤", "タップで籤筒を振る")
+            button.fw-sound#fw-sound(type="button",title=T("Sound", "音效", "効果音"),aria-label=T("Sound", "音效", "効果音")): i.fa.fa-volume-up
+          .fw-panel.text-left
+            ol.fw-steps#fw-steps
+              li.on= T("Ask", "請示", "お願い")
+              li= T("Shake", "搖籤", "籤を振る")
+              li= T("Confirm", "擲筊", "ポエ")
+              li= T("Poem", "籤詩", "籤詩")
+            label.fw-label(for="fw-q")= T("Your question (optional — you can just think it)", "想問的事（可留白，心中默念即可）", "質問（空欄のまま心の中で唱えてもOK）")
+            input.form-control#fw-q(type="text",maxlength="60",placeholder=T("e.g. How will my new job go?", "例：新工作順不順利？", "例：新しい仕事はうまくいく？"))
+            .fw-mode
+              label
+                input(type="radio",name="fw-need",value="1",checked)
+                span= T("1 holy answer", "一個聖筊", "聖筊1回")
+              label
+                input(type="radio",name="fw-need",value="3")
+                span= T("3 in a row", "連續三聖筊", "聖筊3回連続")
+            .fw-msg#fw-msg= T("Tell the deity who you are and what you want to ask, then shake the cup.", "先在心中向神明報上姓名與想問的事，再搖籤筒。", "心の中で神様に名前と聞きたいことを伝えてから、籤筒を振りましょう。")
+            button.btn.btn-block.fw-go#fw-go(type="button")= S.shake
+            .fw-hist#fw-hist
+            .fw-result#fw-result(aria-live="polite")
+            .fw-actions#fw-actions(hidden)
+              button.btn.btn-sm.btn-outline-dark#fw-copy(type="button") #[i.fa.fa-copy] #{T("Copy", "複製", "コピー")}
+              button.btn.btn-sm.btn-outline-dark#fw-share(type="button") #[i.fa.fa-share-alt] #{T("Share", "分享", "シェア")}
+              button.btn.btn-sm.btn-outline-dark#fw-img(type="button") #[i.fa.fa-image] #{T("Image", "存成圖片", "画像で保存")}
+            .fw-note= fun
+    #info: .inner.mt-prompt-info.fw-info
+      if lng == "zh-tw"
+        h2 怎麼求籤
+        .sep
+        ol
+          li 先在心裡（或上方輸入框）向神明報上姓名、出生日期與住址，再說清楚想問的事，一次問一件。
+          li 按「搖籤筒」，籤筒搖動後會有一支籤冒出來，畫面會顯示籤號。
+          li 按「擲筊確認」，向神明請示是不是這一支籤。擲出聖筊才算數；笑筊或陰筊表示不是，要把籤放回去重新搖。重要的事可以選「連續三聖筊」。
+          li 確認後就會看到籤詩原文與白話解釋，每首籤也有自己的解說頁。
+        +nbr(2)
+        h2 六十甲子籤是什麼
+        .sep
+        p 六十甲子籤以天干地支編號，從第一籤「甲子」到第六十籤「癸亥」，共六十首七言四句的籤詩。它是台灣最常見的籤詩，許多媽祖廟、土地公廟都用這一套，也有些廟在六十首之外另加「籤頭」。
+        p 籤詩用字淺白，多半借自然景物（雲開月出、風平浪靜、枯木逢春）和歷史典故（姜太公八十遇文王）來比喻處境。解籤時要對照自己問的事情來讀，同一首籤問感情和問工作，重點可能不同。
+        p 本站的吉、平、宜守只是本站的解讀，方便快速理解；廟裡的籤詩通常不寫吉凶等級，也有些廟會另附自己的分類。
+        +nbr(2)
+        h2 求籤的規矩
+        .sep
+        ul
+          li 一次只問一件事，問題要具體，例如「這份工作做下去會順利嗎」，比「我的未來」容易解。
+          li 同一件事不要一直重抽，抽到想要的籤為止就失去意義了。
+          li 籤詩是提醒，不是命令。好籤別得意忘形，不好的籤多半是在說「先等等、謹慎點」。
+          li 擲筊的意思可以參考#[a(href=lurl("/fortune/moon-blocks/")) 線上擲筊]。
+      else if lng == "ja"
+        h2 求籤のやり方
+        .sep
+        ol
+          li 心の中で（または上の欄に）神様へ名前・生年月日・住所を伝え、聞きたいことをひとつだけはっきり唱えます。
+          li 「籤筒を振る」を押すと、籤筒が揺れて1本の籤が出てきます。番号が表示されます。
+          li 「ポエで確かめる」を押し、この籤でよいかを神様に尋ねます。聖筊が出れば決まり。笑筊・陰筊なら籤を戻して振り直します。大事なことは「聖筊3回連続」を選びましょう。
+          li 決まると籤詩の原文と解説が表示されます。60首それぞれに解説ページもあります。
+        +nbr(2)
+        h2 六十甲子籤とは
+        .sep
+        p 六十甲子籤は、天干と地支の組み合わせで番号をつけた60首の七言四句の詩で、第一籤「甲子」から第六十籤「癸亥」まであります。台湾でもっとも広く使われている籤で、媽祖廟や土地公廟の多くがこの籤を置いています。
+        p 日本のおみくじと違い、籤の紙には吉凶よりも詩が中心に書かれています。雲が晴れて月が出る、枯れ木に春が来る、太公望が八十歳で文王に出会う、といった自然や故事のたとえで状況を表すので、自分の問いに当てはめて読むのがコツです。
+        p このサイトの「吉・平・守」は、わかりやすさのための本サイト独自の解釈です。寺廟の籤には吉凶の等級が書かれていないことも多く、寺廟ごとに独自の分類があることもあります。
+        +nbr(2)
+        h2 求籤のマナー
+        .sep
+        ul
+          li 聞くことは一度にひとつ、具体的に。「この仕事は順調にいくか」のほうが「私の将来」より読み解きやすくなります。
+          li 同じことで何度も引き直さないこと。
+          li 籤詩は命令ではなく助言です。良い籤でも油断せず、悪く見える籤は「少し待って、慎重に」と読みましょう。
+          li ポエ（擲筊）の意味は#[a(href=lurl("/fortune/moon-blocks/")) オンライン・ポエ占い]で詳しく紹介しています。
+      else
+        h2 How to Draw a Fortune Stick
+        .sep
+        ol
+          li Silently (or in the box above) tell the deity your name, date of birth and address, then ask one clear question.
+          li Press #[b Shake the cup]. The cup of bamboo sticks rattles until one stick rises out, and its number is shown.
+          li Press #[b Toss to confirm] to ask whether this is the right stick. Only a holy answer counts; a laughing or yin answer means it isn't, so put it back and shake again. For something important, choose #[b 3 in a row].
+          li Once confirmed, you'll see the poem with an English translation and its meaning. Each of the 60 poems also has its own page.
+        +nbr(2)
+        h2 What Are the 60 Jiazi Fortune Poems?
+        .sep
+        p Kau cim (求籤, #[i qiú qiān]) is the practice of drawing a numbered bamboo stick from a cup at a Chinese temple and reading the poem that goes with it. In Taiwan the most common set is the #[b Sixty Jiazi poems] (六十甲子籤): sixty seven-character quatrains numbered by the 60 pairs of Heavenly Stems and Earthly Branches, from no. 1 #[i Jiazi] (甲子) to no. 60 #[i Guihai] (癸亥). Many Mazu and Earth God temples use this set.
+        p The poems speak in images, such as clouds parting to reveal the moon, a calm sea, a withered tree waiting for spring, or old Jiang Taigong meeting King Wen at eighty, so the trick is to read them against your own question. The same poem may say different things about love and about work.
+        p The Favorable / Mixed / Hold steady labels are maketext.io's own reading, added for quick orientation. Temple slips often don't carry a grade at all.
+        +nbr(2)
+        h2 Temple Etiquette
+        .sep
+        ul
+          li Ask about one thing at a time, and be specific: "Will this job go well?" is easier to read than "my future".
+          li Don't keep redrawing for the same question until you like the answer.
+          li Treat the poem as advice, not a command. A good poem isn't a reason to be careless, and a "bad" one usually means wait and be careful.
+          li Learn more about the confirming toss in #[a(href=lurl("/fortune/moon-blocks/")) Moon Blocks Online].
+      +nbr(2)
+      h2= T("All 60 Fortune Poems", "六十甲子籤 籤詩一覽", "六十甲子籤 一覧")
+      .sep
+      +poemList()
+      +nbr(2)
+      h2= T("FAQ", "常見問題", "よくある質問")
+      .sep
+      each q in faq
+        h3.fw-q= q[0]
+        p= q[1]
+      +nbr(2)
+      h2= T("Source & License", "籤詩來源與授權", "出典とライセンス")
+      .sep
+      p.fw-src= srcNote
+      p.fw-src= T("The 3D scene is simulated in your browser with WebGL. ", "擲筊與籤筒畫面以 WebGL 在瀏覽器中即時模擬。", "籤筒とポエの3D画面はWebGLでブラウザ上でシミュレーションしています。") + fun
+      p: a(href=lurl("/fortune/")) &larr; #{T("All fortune telling", "所有占卜", "占い一覧")}
+    +nbr(5)
+    include /modules/mt/footer.pug
+    script#fw-data(type="application/json")!= data
+    script(type="module",src="/js/fortune/tw/fortune-sticks.js")

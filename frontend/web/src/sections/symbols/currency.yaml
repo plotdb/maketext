@@ -1,0 +1,133 @@
+# 貨幣符號 /symbols/currency/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 21
+name: {en: "Currency Symbols", zh-tw: "貨幣符號", ja: "通貨記号"}
+title: {en: "Currency Symbols Copy and Paste $ € £ ¥ ₩ ₹ ₿ and More · maketext.io", zh-tw: "貨幣符號複製貼上 $ € £ ¥ ₩ ₹ ₿ 各國錢幣符號 · maketext.io", ja: "通貨記号コピペ $ € £ ¥ ₩ ₹ ₿ 世界の通貨 · maketext.io"}
+desc: {en: "Copy and paste currency symbols with their names: dollar $, euro €, pound £, yen and yuan ¥, won ₩, rupee ₹, baht ฿, bitcoin ₿ and 40 more, plus money emoji.", zh-tw: "點一下複製各國貨幣符號並看名稱: 美元 $、歐元 €、英鎊 £、日圓與人民幣 ¥、韓元 ₩、盧比 ₹、泰銖 ฿、比特幣 ₿ 等 40 多種, 以及錢的表情.", ja: "世界の通貨記号を名前付きでワンクリックコピー: ドル $、ユーロ €、ポンド £、円・元 ¥、ウォン ₩、ルピー ₹、バーツ ฿、ビットコイン ₿ など 40 種以上と、お金の絵文字."}
+groups:
+  - key: major
+    name: {en: "Major Currencies", zh-tw: "主要貨幣", ja: "主要通貨"}
+    layout: list
+    items:
+      - {c: "$", n: {en: "Dollar Sign", zh-tw: "元 ( 美元等 )", ja: "ドル"}, tags: ["usd", "dollar", "美元", "台幣", "ドル"]}
+      - {c: "¢", n: {en: "Cent Sign", zh-tw: "分", ja: "セント"}, tags: ["cent"]}
+      - {c: "€", n: {en: "Euro Sign", zh-tw: "歐元", ja: "ユーロ"}, tags: ["eur", "euro"]}
+      - {c: "£", n: {en: "Pound Sign", zh-tw: "英鎊", ja: "ポンド"}, tags: ["gbp", "pound"]}
+      - {c: "¥", n: {en: "Yen Sign", zh-tw: "日圓 / 人民幣", ja: "円 / 人民元"}, tags: ["jpy", "cny", "yen", "yuan", "日幣", "円"]}
+      - {c: "円", n: {en: "CJK Ideograph Yen", zh-tw: "日圓 ( 漢字 )", ja: "円 ( 漢字 )"}, tags: ["yen", "en"]}
+      - {c: "元", n: {en: "CJK Ideograph Yuan", zh-tw: "元 ( 漢字 )", ja: "元 ( 漢字 )"}, tags: ["yuan", "台幣"]}
+      - {c: "₩", n: {en: "Won Sign", zh-tw: "韓元", ja: "ウォン"}, tags: ["krw", "won"]}
+      - {c: "₹", n: {en: "Indian Rupee Sign", zh-tw: "印度盧比", ja: "インド・ルピー"}, tags: ["inr", "rupee"]}
+      - {c: "₽", n: {en: "Ruble Sign", zh-tw: "俄羅斯盧布", ja: "ルーブル"}, tags: ["rub", "ruble"]}
+      - {c: "₺", n: {en: "Turkish Lira Sign", zh-tw: "土耳其里拉", ja: "トルコ・リラ"}, tags: ["try", "lira"]}
+      - {c: "฿", n: {en: "Thai Currency Symbol Baht", zh-tw: "泰銖", ja: "バーツ"}, tags: ["thb", "baht"]}
+      - {c: "₫", n: {en: "Dong Sign", zh-tw: "越南盾", ja: "ドン"}, tags: ["vnd", "dong"]}
+      - {c: "₱", n: {en: "Peso Sign", zh-tw: "披索 ( 菲律賓 )", ja: "ペソ ( フィリピン )"}, tags: ["php", "peso"]}
+      - {c: "₪", n: {en: "New Sheqel Sign", zh-tw: "以色列新謝克爾", ja: "新シェケル"}, tags: ["ils", "shekel"]}
+      - {c: "₦", n: {en: "Naira Sign", zh-tw: "奈拉 ( 奈及利亞 )", ja: "ナイラ"}, tags: ["ngn", "naira"]}
+      - {c: "₴", n: {en: "Hryvnia Sign", zh-tw: "荷林夫納 ( 烏克蘭 )", ja: "フリヴニャ"}, tags: ["uah", "hryvnia"]}
+      - {c: "₸", n: {en: "Tenge Sign", zh-tw: "堅戈 ( 哈薩克 )", ja: "テンゲ"}, tags: ["kzt", "tenge"]}
+      - {c: "₿", n: {en: "Bitcoin Sign", zh-tw: "比特幣", ja: "ビットコイン"}, tags: ["btc", "bitcoin", "crypto"]}
+  - key: other
+    name: {en: "Other Currency Signs", zh-tw: "其他貨幣符號", ja: "その他の通貨記号"}
+    layout: list
+    items:
+      - {c: "₡", n: {en: "Colon Sign", zh-tw: "科朗 ( 哥斯大黎加 )", ja: "コロン"}, tags: ["crc", "colon"]}
+      - {c: "₲", n: {en: "Guarani Sign", zh-tw: "瓜拉尼 ( 巴拉圭 )", ja: "グアラニー"}, tags: ["pyg"]}
+      - {c: "₵", n: {en: "Cedi Sign", zh-tw: "塞地 ( 迦納 )", ja: "セディ"}, tags: ["ghs"]}
+      - {c: "₭", n: {en: "Kip Sign", zh-tw: "基普 ( 寮國 )", ja: "キープ"}, tags: ["lak"]}
+      - {c: "₮", n: {en: "Tugrik Sign", zh-tw: "圖格里克 ( 蒙古 )", ja: "トゥグルグ"}, tags: ["mnt"]}
+      - {c: "₼", n: {en: "Manat Sign", zh-tw: "馬納特 ( 亞塞拜然 )", ja: "マナト"}, tags: ["azn"]}
+      - {c: "₾", n: {en: "Lari Sign", zh-tw: "拉里 ( 喬治亞 )", ja: "ラリ"}, tags: ["gel"]}
+      - {c: "₥", n: {en: "Mill Sign", zh-tw: "密爾", ja: "ミル"}}
+      - {c: "₨", n: {en: "Rupee Sign", zh-tw: "盧比", ja: "ルピー"}, tags: ["pkr", "lkr", "npr"]}
+      - {c: "﷼", n: {en: "Rial Sign", zh-tw: "里亞爾", ja: "リヤル"}, tags: ["sar", "irr", "rial"]}
+      - {c: "៛", n: {en: "Khmer Currency Symbol Riel", zh-tw: "瑞爾 ( 柬埔寨 )", ja: "リエル"}, tags: ["khr"]}
+      - {c: "₣", n: {en: "French Franc Sign", zh-tw: "法國法郎", ja: "フランス・フラン"}, tags: ["franc"]}
+      - {c: "₤", n: {en: "Lira Sign", zh-tw: "里拉", ja: "リラ"}, tags: ["lira"]}
+      - {c: "₧", n: {en: "Peseta Sign", zh-tw: "西班牙比塞塔", ja: "ペセタ"}}
+      - {c: "₠", n: {en: "Euro-Currency Sign", zh-tw: "歐洲貨幣單位", ja: "欧州通貨単位"}, tags: ["ecu"]}
+      - {c: "₯", n: {en: "Drachma Sign", zh-tw: "希臘德拉克馬", ja: "ドラクマ"}}
+      - {c: "₳", n: {en: "Austral Sign", zh-tw: "奧斯特拉爾 ( 阿根廷舊幣 )", ja: "アウストラル"}}
+      - {c: "₰", n: {en: "German Penny Sign", zh-tw: "德國芬尼", ja: "ペニヒ"}}
+      - {c: "₶", n: {en: "Livre Tournois Sign", zh-tw: "圖爾里弗", ja: "リーブル・トゥルノワ"}}
+      - {c: "₷", n: {en: "Spesmilo Sign", zh-tw: "斯佩斯密爾", ja: "スペスミロ"}}
+      - {c: "₻", n: {en: "Nordic Mark Sign", zh-tw: "北歐馬克", ja: "ノルディック・マーク"}}
+      - {c: "₢", n: {en: "Cruzeiro Sign", zh-tw: "克魯塞羅 ( 巴西舊幣 )", ja: "クルゼイロ"}}
+      - {c: "¤", n: {en: "Currency Sign", zh-tw: "通用貨幣符號", ja: "通貨記号"}}
+  - key: fullwidth
+    name: {en: "Full-Width Currency Signs", zh-tw: "全形貨幣符號", ja: "全角の通貨記号"}
+    items:
+      - {c: "＄", n: {en: "Fullwidth Dollar Sign", zh-tw: "全形錢號", ja: "全角ドル"}}
+      - {c: "￠", n: {en: "Fullwidth Cent Sign", zh-tw: "全形分", ja: "全角セント"}}
+      - {c: "￡", n: {en: "Fullwidth Pound Sign", zh-tw: "全形英鎊", ja: "全角ポンド"}}
+      - {c: "￥", n: {en: "Fullwidth Yen Sign", zh-tw: "全形日圓", ja: "全角円"}}
+      - {c: "￦", n: {en: "Fullwidth Won Sign", zh-tw: "全形韓元", ja: "全角ウォン"}}
+  - key: emoji
+    name: {en: "Money Emoji", zh-tw: "錢的表情", ja: "お金の絵文字"}
+    items:
+      - {c: "💲", n: {en: "Heavy Dollar Sign", zh-tw: "粗錢號", ja: "太いドル記号"}}
+      - {c: "💰", n: {en: "Money Bag", zh-tw: "錢袋", ja: "お金の袋"}}
+      - {c: "💵", n: {en: "Dollar Banknote", zh-tw: "美元鈔票", ja: "ドル札"}}
+      - {c: "💴", n: {en: "Yen Banknote", zh-tw: "日圓鈔票", ja: "円札"}}
+      - {c: "💶", n: {en: "Euro Banknote", zh-tw: "歐元鈔票", ja: "ユーロ札"}}
+      - {c: "💷", n: {en: "Pound Banknote", zh-tw: "英鎊鈔票", ja: "ポンド札"}}
+      - {c: "💸", n: {en: "Money with Wings", zh-tw: "長翅膀的錢", ja: "羽の生えたお金"}}
+      - {c: "💳", n: {en: "Credit Card", zh-tw: "信用卡", ja: "クレジットカード"}}
+      - {c: "🪙", n: {en: "Coin", zh-tw: "硬幣", ja: "コイン"}}
+      - {c: "💱", n: {en: "Currency Exchange", zh-tw: "貨幣兌換", ja: "両替"}}
+      - {c: "🏦", n: {en: "Bank", zh-tw: "銀行", ja: "銀行"}}
+      - {c: "🤑", n: {en: "Money-Mouth Face", zh-tw: "錢嘴臉", ja: "お金の顔"}}
+about:
+  - h:
+      en: "Symbol Before or After the Number?"
+      zh-tw: "符號放在數字前面還是後面?"
+      ja: "記号は数字の前? 後?"
+    p:
+      en: "It depends on the language, not the currency. English puts the sign first with no space ($20, €20, £20), while French and German write 20 € with a space after the number. In Japanese the kanji 円 follows the number (1,000円) but the sign ¥ comes before it (¥1,000).\n\nSeveral currencies share a sign: $ is used for the US, Canadian, Australian, Hong Kong, Singapore and New Taiwan dollar and the Mexican peso, and ¥ for both the Japanese yen and Chinese yuan. When it matters, add the code: US$20, NT$500, or write USD 20."
+      zh-tw: "這取決於語言, 而不是貨幣. 英文把符號放在前面且不空格 ($20、€20、£20), 法文和德文則寫成 20 €. 日文的漢字「円」放在數字後 (1,000円), 符號 ¥ 則放前面 (¥1,000).\n\n有些貨幣共用同一個符號: $ 可以是美元、加幣、澳幣、港幣、新加坡幣、新台幣與墨西哥披索; ¥ 同時代表日圓和人民幣. 需要清楚區分時加上代碼, 例如 US$20、NT$500, 或寫成 TWD 500."
+      ja: "通貨ではなく言語によって変わります. 英語では記号を前に置き間を空けません ($20、€20、£20). フランス語やドイツ語では 20 € のように数字の後ろに書きます. 日本語では漢字の「円」は後ろ (1,000円)、記号の ¥ は前 (¥1,000) です.\n\n記号を共有する通貨もあります: $ は米ドル、カナダドル、豪ドル、香港ドル、シンガポールドル、台湾ドル、メキシコ・ペソなど、¥ は日本円と人民元の両方です. 区別が必要なときは US$20、NT$500 や USD 20 のようにコードを添えます."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Numeric keypad Alt codes: <kbd>Alt</kbd> + <kbd>0128</kbd> €, <kbd>0163</kbd> £, <kbd>0165</kbd> ¥, <kbd>0162</kbd> ¢. On many keyboards <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd> (or <kbd>AltGr</kbd> + <kbd>E</kbd>) also types €."
+      zh-tw: "數字鍵盤的 Alt 碼: <kbd>Alt</kbd> + <kbd>0128</kbd> €、<kbd>0163</kbd> £、<kbd>0165</kbd> ¥、<kbd>0162</kbd> ¢. 很多鍵盤按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd> 也能打出 €."
+      ja: "日本語入力で「ゆーろ」→ €、「ぽんど」→ £、「えん」→ ¥ ￥ 円、「どる」→ $ などに変換できます. テンキーがあれば <kbd>Alt</kbd> + <kbd>0128</kbd> で € も入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "On a US layout: <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>2</kbd> €, <kbd>Option</kbd> + <kbd>3</kbd> £, <kbd>Option</kbd> + <kbd>Y</kbd> ¥, <kbd>Option</kbd> + <kbd>4</kbd> ¢. Other signs are under Currency Symbols in the Character Viewer."
+      zh-tw: "美式鍵盤: <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>2</kbd> €、<kbd>Option</kbd> + <kbd>3</kbd> £、<kbd>Option</kbd> + <kbd>Y</kbd> ¥、<kbd>Option</kbd> + <kbd>4</kbd> ¢. 其他符號在字元檢視器的「貨幣符號」分類."
+      ja: "US 配列では <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>2</kbd> で €、<kbd>Option</kbd> + <kbd>3</kbd> で £、<kbd>Option</kbd> + <kbd>Y</kbd> で ¥. その他は文字ビューアの「通貨記号」にあります."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "On iPhone and Gboard, long-press the $ key on the symbols page to pick € £ ¥ ₩ ₹ and others."
+      zh-tw: "iPhone 與 Gboard 在符號頁長按 $ 鍵, 就能選 € £ ¥ ₩ ₹ 等其他貨幣."
+      ja: "iPhone や Gboard では記号画面の $ を長押しすると € £ ¥ ₩ ₹ などを選べます. 日本語キーボードでは ¥ キーの長押しでも出ます."
+compat: {en: "All the major signs and the full-width forms work everywhere. Newer signs such as ₿ (2017), ₾ and ₽ need a system from the last several years; on older ones they may appear as boxes.", zh-tw: "主要貨幣符號與全形符號到處都能顯示. ₿ (2017 年加入)、₾、₽ 等較新的符號需要近幾年的系統, 舊系統可能顯示為方框.", ja: "主要な通貨記号と全角記号はどこでも表示できます. ₿ (2017 年追加)、₾、₽ などの新しい記号は、古い環境では四角になることがあります."}
+faq:
+  - q:
+      en: "What is the symbol for the New Taiwan dollar?"
+      zh-tw: "新台幣的符號是什麼?"
+      ja: "台湾ドルの記号は?"
+    a:
+      en: "There is no separate sign. It is written NT$ (for example NT$500), or with the code TWD."
+      zh-tw: "新台幣沒有專屬符號, 通常寫成 NT$ ( 例如 NT$500 ), 或使用代碼 TWD, 中文裡也常寫「元」."
+      ja: "専用の記号はなく、NT$ ( 例: NT$500 ) やコードの TWD で書きます."
+  - q:
+      en: "Is ¥ yen or yuan?"
+      zh-tw: "¥ 是日圓還是人民幣?"
+      ja: "¥ は円? 元?"
+    a:
+      en: "Both. Use JPY or CNY (or 円 / 元) when the difference matters."
+      zh-tw: "兩者都是. 需要區分時寫 JPY 或 CNY ( 或「日圓」、「人民幣」 )."
+      ja: "両方です. 区別が必要なときは JPY / CNY や「円」「元」と書きます."
+related: [units, math, numbers]

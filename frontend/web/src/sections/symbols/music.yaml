@@ -1,0 +1,103 @@
+# 音樂符號 /symbols/music/ ( S2. 一般符號頁格式, view 用 symbols/default.pug; 格式見 src/pug/symbols/_mixins.pug )
+langs: [zh-tw, ja]
+order: 40
+name: {en: "Music Symbols", zh-tw: "音樂符號", ja: "音楽記号"}
+h1: {en: "Music Symbols: Music Notes to Copy and Paste", zh-tw: "音樂符號大全: 音符符號複製", ja: "音楽記号: 音符をコピペ"}
+title: {en: "Music Symbols ♪ Music Note Symbols Copy and Paste ♫ ♬ 𝄞 · maketext.io", zh-tw: "音樂符號 ♪ 音符符號複製貼上 ♫ ♬ 𝄞 高音譜記號 · maketext.io", ja: "音楽記号 ♪ 音符の記号コピペ ♫ ♬ 𝄞 ト音記号 · maketext.io"}
+desc: {en: "Copy and paste music symbols: notes ♪ ♫ ♬, clefs 𝄞 𝄢, sharps and flats ♯ ♭ ♮, barlines and repeat signs, player buttons ▶ ⏸ and music emoji. Click to copy.", zh-tw: "點一下就複製音樂符號: 音符 ♪ ♫ ♬、譜號 𝄞 𝄢、升降記號 ♯ ♭ ♮、小節線與反覆記號、播放鍵 ▶ ⏸ 與音樂 emoji.", ja: "音楽記号をワンクリックでコピー. 音符 ♪ ♫ ♬、音部記号 𝄞 𝄢、シャープ・フラット ♯ ♭ ♮、小節線・反復記号、再生ボタン ▶ ⏸、音楽の絵文字."}
+sample: "♪ ♫ ♬ ♩ 𝄞 ♯ ♭ 🎵"
+groups:
+  - key: notes
+    name: {en: "Music Notes", zh-tw: "音符", ja: "音符"}
+    items:
+      - {c: "♩", n: {en: "Quarter Note", zh-tw: "四分音符", ja: "四分音符"}, tags: [note, crotchet]}
+      - {c: "♪", n: {en: "Eighth Note", zh-tw: "八分音符", ja: "八分音符"}, tags: [note, quaver]}
+      - {c: "♫", n: {en: "Beamed Eighth Notes", zh-tw: "連桁八分音符", ja: "連桁八分音符"}, tags: [notes]}
+      - {c: "♬", n: {en: "Beamed Sixteenth Notes", zh-tw: "連桁十六分音符", ja: "連桁十六分音符"}, tags: [notes]}
+      - {c: "♭♪", n: {en: "Flat Note", zh-tw: "降記號音符", ja: "フラット付き音符"}}
+      - {c: "♪♪", n: {en: "Two Notes", zh-tw: "兩個音符", ja: "音符ふたつ"}}
+      - {c: "♪～", n: {en: "Humming", zh-tw: "哼歌", ja: "鼻歌"}, tags: [hum, 哼, 鼻歌]}
+      - {c: "♪♫", n: {en: "Melody", zh-tw: "旋律", ja: "メロディー"}}
+  - key: clefs
+    name: {en: "Clefs and Notation", zh-tw: "譜號與樂譜記號", ja: "音部記号・楽譜の記号"}
+    items:
+      - {c: "𝄞", n: {en: "Treble Clef (G Clef)", zh-tw: "高音譜記號", ja: "ト音記号"}, tags: [g clef, treble, 高音, ト音]}
+      - {c: "𝄢", n: {en: "Bass Clef (F Clef)", zh-tw: "低音譜記號", ja: "ヘ音記号"}, tags: [f clef, bass, 低音, ヘ音]}
+      - {c: "𝄡", n: {en: "C Clef", zh-tw: "中音譜記號", ja: "ハ音記号"}, tags: [alto, 中音, ハ音]}
+      - {c: "𝄀", n: {en: "Single Barline", zh-tw: "小節線", ja: "縦線"}, tags: [bar]}
+      - {c: "𝄁", n: {en: "Double Barline", zh-tw: "雙小節線", ja: "複縦線"}}
+      - {c: "𝄂", n: {en: "Final Barline", zh-tw: "終止線", ja: "終止線"}}
+      - {c: "𝄃", n: {en: "Reverse Final Barline", zh-tw: "反向終止線", ja: "逆終止線"}}
+      - {c: "𝄆", n: {en: "Left Repeat Sign", zh-tw: "反覆記號 ( 開始 )", ja: "反復記号 (始め)"}, tags: [repeat, 反覆, リピート]}
+      - {c: "𝄇", n: {en: "Right Repeat Sign", zh-tw: "反覆記號 ( 結束 )", ja: "反復記号 (終わり)"}, tags: [repeat, 反覆, リピート]}
+      - {c: "𝄐", n: {en: "Fermata", zh-tw: "延長記號", ja: "フェルマータ"}}
+      - {c: "𝄑", n: {en: "Fermata Below", zh-tw: "延長記號 ( 下方 )", ja: "フェルマータ (下)"}}
+      - {c: "𝆒", n: {en: "Crescendo", zh-tw: "漸強", ja: "クレッシェンド"}}
+      - {c: "𝆓", n: {en: "Decrescendo", zh-tw: "漸弱", ja: "デクレッシェンド"}}
+      - {c: "𝄒", n: {en: "Breath Mark", zh-tw: "換氣記號", ja: "ブレス記号"}}
+  - key: accidentals
+    name: {en: "Sharps, Flats and Accidentals", zh-tw: "升降記號", ja: "臨時記号"}
+    items:
+      - {c: "♯", n: {en: "Sharp", zh-tw: "升記號", ja: "シャープ"}, tags: [sharp, 升, シャープ]}
+      - {c: "♭", n: {en: "Flat", zh-tw: "降記號", ja: "フラット"}, tags: [flat, 降, フラット]}
+      - {c: "♮", n: {en: "Natural", zh-tw: "還原記號", ja: "ナチュラル"}, tags: [natural, 還原, ナチュラル]}
+      - {c: "𝄪", n: {en: "Double Sharp", zh-tw: "重升記號", ja: "ダブルシャープ"}}
+      - {c: "𝄫", n: {en: "Double Flat", zh-tw: "重降記號", ja: "ダブルフラット"}}
+  - key: player
+    name: {en: "Player Buttons", zh-tw: "播放器按鈕", ja: "プレーヤーのボタン"}
+    items: "▶ ◀ ⏸ ⏯ ⏹ ⏺ ⏭ ⏮ ⏩ ⏪ ⏫ ⏬ 🔀 🔁 🔂 ↻ ↺ ⇄ ❚❚ ■ ● ♡ ⊲ ⊳ ⫷ ⫸"
+  - key: emoji
+    name: {en: "Music Emoji", zh-tw: "音樂 emoji", ja: "音楽の絵文字"}
+    items:
+      - {c: "🎵", n: {en: "Musical Note", zh-tw: "音符", ja: "音符"}}
+      - {c: "🎶", n: {en: "Musical Notes", zh-tw: "多個音符", ja: "音符たち"}}
+      - {c: "🎼", n: {en: "Musical Score", zh-tw: "樂譜", ja: "楽譜"}}
+      - {c: "🎤", n: {en: "Microphone", zh-tw: "麥克風", ja: "マイク"}, tags: [karaoke, 卡拉ok, カラオケ]}
+      - {c: "🎧", n: {en: "Headphone", zh-tw: "耳機", ja: "ヘッドホン"}}
+      - {c: "📻", n: {en: "Radio", zh-tw: "收音機", ja: "ラジオ"}}
+      - {c: "🎹", n: {en: "Musical Keyboard", zh-tw: "鍵盤", ja: "鍵盤"}, tags: [piano, 鋼琴, ピアノ]}
+      - {c: "🎸", n: {en: "Guitar", zh-tw: "吉他", ja: "ギター"}}
+      - {c: "🎻", n: {en: "Violin", zh-tw: "小提琴", ja: "バイオリン"}}
+      - {c: "🎺", n: {en: "Trumpet", zh-tw: "小號", ja: "トランペット"}}
+      - {c: "🎷", n: {en: "Saxophone", zh-tw: "薩克斯風", ja: "サックス"}}
+      - {c: "🥁", n: {en: "Drum", zh-tw: "鼓", ja: "ドラム"}}
+      - {c: "🪘", n: {en: "Long Drum", zh-tw: "長鼓", ja: "ロングドラム"}}
+      - {c: "🪗", n: {en: "Accordion", zh-tw: "手風琴", ja: "アコーディオン"}}
+      - {c: "🪕", n: {en: "Banjo", zh-tw: "班鳩琴", ja: "バンジョー"}}
+      - {c: "🪈", n: {en: "Flute", zh-tw: "笛子", ja: "フルート"}}
+      - {c: "🪇", n: {en: "Maracas", zh-tw: "沙鈴", ja: "マラカス"}}
+      - {c: "🪉", n: {en: "Harp", zh-tw: "豎琴", ja: "ハープ"}}
+      - {c: "🔊", n: {en: "Speaker High Volume", zh-tw: "大音量", ja: "音量大"}}
+      - {c: "🔇", n: {en: "Muted Speaker", zh-tw: "靜音", ja: "ミュート"}}
+      - {c: "💿", n: {en: "Optical Disc", zh-tw: "光碟", ja: "CD"}}
+      - {c: "📀", n: {en: "DVD", zh-tw: "DVD", ja: "DVD"}}
+      - {c: "🪩", n: {en: "Mirror Ball", zh-tw: "迪斯可球", ja: "ミラーボール"}}
+about:
+  - h: {en: "Music Symbols in Unicode", zh-tw: "Unicode 裡的音樂符號", ja: "Unicode の音楽記号"}
+    p:
+      en: "The basic notes ♩ ♪ ♫ ♬ and ♭ ♮ ♯ have been in Unicode since 1993 and display on every device. Unicode also has a full Musical Symbols block (U+1D100 to U+1D1FF) with rests, note values and dynamics, but many phones and computers have no font for most of it and show blank space instead. This page lists only the notation symbols that common systems can display, such as the clefs 𝄞 𝄢 and repeat signs 𝄆 𝄇.\n\nThese symbols are for titles, names and messages, not for writing real sheet music: they do not line up on a staff the way notation software does."
+      zh-tw: "基本的音符 ♩ ♪ ♫ ♬ 和 ♭ ♮ ♯ 從 1993 年就在 Unicode 裡, 每台裝置都能顯示. Unicode 另外還有完整的「音樂符號」區塊 ( U+1D100 到 U+1D1FF ), 包括休止符、各種音符與強弱記號, 但很多手機和電腦沒有對應字型, 會顯示成空白. 這頁只列出常見系統能顯示的樂譜符號, 例如譜號 𝄞 𝄢 和反覆記號 𝄆 𝄇.\n\n這些符號適合用在標題、名稱和訊息裡, 不能像打譜軟體那樣排成真正的五線譜."
+      ja: "基本の音符 ♩ ♪ ♫ ♬ と ♭ ♮ ♯ は 1993 年から Unicode にあり、どの端末でも表示できます. Unicode には休符や音価、強弱記号まで含む「Musical Symbols」ブロック (U+1D100〜U+1D1FF) もありますが、多くのスマホやパソコンには対応フォントがなく空白になってしまいます. このページでは一般的な環境で表示できるト音記号 𝄞・ヘ音記号 𝄢・反復記号 𝄆 𝄇 などだけを載せています.\n\nタイトルや名前、メッセージ用の記号なので、楽譜ソフトのように五線上に並べて譜面を書くことはできません."
+howto:
+  - h: {en: "Windows", zh-tw: "Windows", ja: "Windows"}
+    p:
+      en: "Hold <kbd>Alt</kbd> and type <kbd>13</kbd> on the number pad for ♪ or <kbd>14</kbd> for ♫. Other symbols are easiest to copy from this page."
+      zh-tw: "按住 <kbd>Alt</kbd> 再用數字鍵盤打 <kbd>13</kbd> 是 ♪, <kbd>14</kbd> 是 ♫. 其他符號從這頁複製最快. 注音輸入法可以打 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> 開符號表找 ♪ ♫."
+      ja: "テンキーで <kbd>Alt</kbd> + <kbd>13</kbd> は ♪、<kbd>14</kbd> は ♫ です. 日本語入力で「おんぷ」と入力して変換すると ♪ ♯ ♭ が出ます."
+  - h: {en: "Mac, iPhone and Android", zh-tw: "Mac / iPhone / Android", ja: "Mac・iPhone・Android"}
+    p:
+      en: "On a Mac open the Character Viewer (<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>) and search \"note\" or \"clef\". On phones, type the word \"music\" in the emoji search, or copy text symbols from here."
+      zh-tw: "Mac 可以打開「字元檢視器」( <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd> ) 搜尋 note 或 clef. 手機在 emoji 搜尋打「音樂」, 或從這頁複製文字音符."
+      ja: "Mac は「おんぷ」で変換するか、文字ビューア (<kbd>control</kbd> + <kbd>command</kbd> + <kbd>スペース</kbd>) で note や clef を検索. スマホは「おんぷ」と入力して変換すると ♪ が出ます."
+faq:
+  - q: {en: "Why does 𝄞 show as a box?", zh-tw: "為什麼 𝄞 顯示成方框?", ja: "𝄞 が □ になるのはなぜ?"}
+    a:
+      en: "The treble clef and other notation symbols are outside the basic character range. Older Windows versions and some apps have no font for them. ♪ ♫ ♬ ♯ ♭ work everywhere, so use those when it must display for everyone."
+      zh-tw: "高音譜記號和其他樂譜符號在基本字元範圍之外, 較舊的 Windows 和部分 App 沒有對應字型. ♪ ♫ ♬ ♯ ♭ 到處都能顯示, 要讓每個人都看得到就用這幾個."
+      ja: "ト音記号などの楽譜記号は基本的な文字の範囲外にあり、古い Windows や一部のアプリには対応フォントがありません. ♪ ♫ ♬ ♯ ♭ ならどこでも表示されます."
+  - q: {en: "Is ♯ the same as the hash sign #?", zh-tw: "♯ 和井號 # 一樣嗎?", ja: "♯ とシャープ記号 # は同じ?"}
+    a:
+      en: "No. ♯ (U+266F) is the music sharp with slanted horizontal lines; # (U+0023) is the number sign with slanted vertical lines. Hashtags only work with #."
+      zh-tw: "不一樣. ♯ ( U+266F ) 是音樂的升記號, 橫線是斜的; # ( U+0023 ) 是井號, 直線是斜的. hashtag 只能用 #."
+      ja: "違います. ♯ (U+266F) は横線が斜めの音楽記号、# (U+0023) は縦線が斜めの番号記号 (いげた) です. ハッシュタグには # を使います."
+related: [emoji, cute, stars, shapes, arrows]

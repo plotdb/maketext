@@ -1,0 +1,160 @@
+//- view
+//- おみくじ /fortune/omikuji/. 資料: src/sections/fortune/omikuji.yaml ( 吉凶比例, 和歌, 各項目 ), 程式: src/ls/omikuji/index.ls
+extends /modules/mt/base.pug
+block vars
+  -
+    var L = {
+      fortune: {en: "Fortune", "zh-tw": "占卜", ja: "占い"},
+      h1: {en: "Omikuji: Draw a Japanese Fortune Slip", "zh-tw": "線上抽日本御神籤", ja: "おみくじ（無料オンライン）"},
+      lead: {en: "At Japanese shrines and temples you shake a box until a numbered stick comes out, then receive the fortune slip with that number. Make a wish and give it a try.", "zh-tw": "在日本的神社寺院，搖動籤筒抽出一支有號碼的籤棒，再領取對應號碼的籤紙。心裡默念願望，試試看吧。", ja: "神社やお寺でおなじみのおみくじ。心を落ち着けて願いごとを思い浮かべ、おみくじ箱を振ってください。"},
+      draw: {en: "Shake the box", "zh-tw": "搖籤筒", ja: "おみくじを引く"},
+      again: {en: "Draw again", "zh-tw": "再抽一次", ja: "もう一度引く"},
+      no: {en: "No. {n}", "zh-tw": "第 {n} 籤", ja: "第{n}番"},
+      waka: {en: "Poem", "zh-tw": "和歌", ja: "和歌"},
+      wakaMean: {en: "Message", "zh-tw": "解說", ja: "解説"},
+      summary: {en: "Overall", "zh-tw": "總評", ja: "総評"},
+      copy: {en: "Copy text", "zh-tw": "複製文字", ja: "テキストをコピー"},
+      copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました"},
+      share: {en: "Share link", "zh-tw": "分享連結", ja: "リンクをシェア"},
+      png: {en: "Save as image", "zh-tw": "存成圖片", ja: "画像で保存"},
+      title: {en: "Omikuji", "zh-tw": "御神籤", ja: "おみくじ"},
+      fun: {en: "For entertainment only. Results are random and are not advice on health, money or any real decision.", "zh-tw": "僅供娛樂。結果為隨機產生，不構成健康、財務或任何實際決定的建議。", ja: "娯楽目的のコンテンツです。結果はランダムで、健康・お金などの判断の助言ではありません。"}
+    };
+    //- 給程式的資料 ( 目前語言 )
+    var sum = page.summary || {}, items = page.items || {};
+    var data = JSON.stringify({
+      lng: lng, base: lurl("/fortune/omikuji/"),
+      levels: page.levels.map(function(l) { return {key: l.key, n: l[lng] || l.en, ja: l.ja, ro: page.romaji[l.key], p: l.p, tone: l.tone, s: t(sum[l.key])}; }),
+      waka: page.waka.map(function(w) { return {text: w.text, by: t(w.by), src: t(w.src), tone: w.tone, ex: t(w.expl)}; }),
+      items: Object.keys(page.itemNames).map(function(k) {
+        return {n: t(page.itemNames[k]), v: page.levels.map(function(l) { return t((items[k] || {})[l.key]); })};
+      }),
+      L: ["no", "waka", "wakaMean", "summary", "copy", "copied", "title", "fun"].reduce(function(a, k) { a[k] = t(L[k]); return a; }, {})
+    }).replace(/</g, "\\u003c");
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.mt-omikuji-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{t(L.fortune)}
+      h1= t(L.h1)
+      .mt-effect-desc= t(L.lead)
+      .mt-omikuji-app
+        //- おみくじ箱 ( 六角柱 ) と籤棒
+        .mt-omikuji-box(role="button",tabindex="0",aria-label=t(L.draw))
+          .stick: span
+          svg(viewBox="0 0 160 220",width="160",height="220",aria-hidden="true")
+            defs
+              linearGradient#mt-omk-wood(x1="0",x2="1")
+                stop(offset="0",stop-color="#8a4b22")
+                stop(offset=".5",stop-color="#c47a3c")
+                stop(offset="1",stop-color="#7a3f1b")
+            polygon(points="20,30 50,14 110,14 140,30 140,200 110,214 50,214 20,200",fill="url(#mt-omk-wood)",stroke="#4a2410",stroke-width="2")
+            polygon(points="20,30 50,14 110,14 140,30 110,44 50,44",fill="#a35d2a",stroke="#4a2410",stroke-width="2")
+            ellipse(cx="80",cy="29",rx="7",ry="4",fill="#2a1408")
+            line(x1="50",y1="44",x2="50",y2="214",stroke="#4a2410",stroke-width="1.5")
+            line(x1="110",y1="44",x2="110",y2="214",stroke="#4a2410",stroke-width="1.5")
+            rect(x="62",y="70",width="36",height="110",rx="3",fill="#fbf3e2",stroke="#b3261e",stroke-width="2")
+            text(x="80",y="98",text-anchor="middle",style="font-size:22px",fill="#b3261e",font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif") 御
+            text(x="80",y="130",text-anchor="middle",style="font-size:22px",fill="#b3261e",font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif") 神
+            text(x="80",y="162",text-anchor="middle",style="font-size:22px",fill="#b3261e",font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif") 籤
+        .mt-omikuji-actions
+          .btn.btn-danger.mt-omikuji-go #[i.fa.fa-hand-pointer-o] #{t(L.draw)}
+  #info: .inner.mt-prompt-info.mt-omikuji-info
+    .mt-omikuji-result.d-none
+      .mt-omikuji-slip
+      .mt-tarot-share.justify-content-center
+        .btn.btn-dark(data-act="copy") #[i.fa.fa-copy] #{t(L.copy)}
+        .btn.btn-outline-dark(data-act="share") #[i.fa.fa-share-alt] #{t(L.share)}
+        .btn.btn-outline-dark(data-act="png") #[i.fa.fa-image] #{t(L.png)}
+        .btn.btn-outline-dark(data-act="again") #[i.fa.fa-refresh] #{t(L.again)}
+      p.text-muted.small.mt-3.text-center= t(L.fun)
+      +nbr(2)
+    //- 頁尾說明: 比例表共用
+    - var ratio = page.levels.map(function(l) { return {n: l[lng] || l.en, ja: l.ja, ro: page.romaji[l.key], p: l.p}; })
+    mixin ratioTable()
+      table.table.table-sm.mt-omikuji-ratio
+        tbody
+          each r in ratio
+            tr
+              td
+                b= r.ja
+                if lng != "ja"
+                  span.text-muted  #{r.ro} · #{r.n}
+                else
+                  span.text-muted  #{r.ro}
+              td.text-right #{r.p}%
+    if lng == "ja"
+      h2 おみくじとは
+      .sep
+      p おみくじ（御神籤・御御籤）は、神社やお寺で神仏のお告げとして運勢を占うくじです。多くは番号の書かれた棒が入った箱を振り、出た番号の紙を受け取ります。紙には吉凶のほか、和歌や漢詩、願望・待人・失物・旅行・商売・学問・恋愛・病気などの項目ごとの教えが書かれています。
+      h2 おみくじの読み方
+      .sep
+      p 大切なのは吉凶よりも、和歌と各項目に書かれた言葉です。いまの自分に関わる項目を読み、これからの行動の指針にしましょう。吉凶の順番は寺社によって異なりますが、よく見られるのは「大吉・中吉・小吉・吉・末吉・凶・大凶」です（「吉」を中吉より上に置くところもあります）。このページの出現比例は次のとおりです。
+      +ratioTable()
+      p.small.text-muted 実際の寺社では比率がさまざまで、たとえば浅草寺の観音籤は凶が約3割入っていることで知られています。
+      h2 凶が出たらどうする？
+      .sep
+      p 凶が出ても落ち込む必要はありません。「これ以上悪くならない、あとは上がるだけ」と受け止める人も多く、書かれた戒めを守れば運は開けるとされます。境内のおみくじ掛けや木の枝に結んで帰る習わしがあり、「神様と縁を結ぶ」「悪い運をその場に留める」という意味があるといわれます（木を傷めないよう、決められた場所に結びましょう）。吉のおみくじは持ち帰って、ときどき読み返すのがおすすめです。
+      h2 よくある質問
+      .sep
+      dl.mt-tarot-faq
+        dt 一日に何度引いてもいいですか？
+        dd 決まりはありませんが、同じ願いごとで引き直すより、最初に出た言葉を大切にするのが一般的です。
+        dt 大吉と吉はどちらが良いのですか？
+        dd どちらも良い運勢です。順番は寺社によって違い、大吉の次に吉を置くところもあります。このページでは大吉・中吉・小吉・吉・末吉の順としています。
+        dt 和歌の出典は？
+        dd 万葉集（奈良時代）と古今和歌集（平安時代）の歌で、原文は著作権の切れた古典です。万葉集の歌は一般的な読み下しで表記しています。各歌の解説は当サイトが書き下ろしたものです。
+        dt 結果をシェアできますか？
+        dd テキストのコピー、リンクのシェア（開くと同じおみくじが表示されます）、画像での保存ができます。
+    else if lng == "zh-tw"
+      h2 什麼是御神籤（おみくじ）？
+      .sep
+      p 御神籤是日本神社與寺院用來占卜運勢的籤。通常搖動裝有號碼籤棒的籤筒，抽出一支後領取同號碼的籤紙。籤紙上除了吉凶，還有和歌或漢詩，以及願望、等待的人、失物、旅行、生意、學業、戀愛、疾病等各項指引。
+      h2 怎麼解讀御神籤
+      .sep
+      p 比起吉凶，籤上的和歌與各項文字更重要。讀讀和自己現在相關的項目，當作接下來行動的參考。吉凶的排序各神社寺院不同，常見的是「大吉、中吉、小吉、吉、末吉、凶、大凶」（也有把「吉」排在中吉之前的）。本頁的出現比例如下：
+      +ratioTable()
+      p.small.text-muted 實際的比例各地不同，例如東京淺草寺的觀音籤以「凶」約占三成而聞名。
+      h2 抽到凶怎麼辦？
+      .sep
+      p 抽到凶不必沮喪，很多人會想成「不會更糟了，接下來只會變好」，只要遵守籤上的告誡，運勢就會好轉。日本習慣把凶籤綁在神社境內的籤架或樹枝上再離開（結んで帰る），有「與神明結緣」、「把壞運留在原地」的意思；請綁在指定的地方，不要傷到樹木。吉籤則可以帶回家，不時拿出來讀一讀。
+      h2 常見問題
+      .sep
+      dl.mt-tarot-faq
+        dt 一天可以抽很多次嗎？
+        dd 沒有硬性規定，不過一般會珍惜第一次抽到的籤，而不是為同一個願望重抽。
+        dt 大吉和吉哪個比較好？
+        dd 兩者都是好運。排序因神社寺院而異；本頁採用大吉、中吉、小吉、吉、末吉的順序。
+        dt 和歌的出處？
+        dd 出自《萬葉集》（奈良時代）與《古今和歌集》（平安時代），原文為已無著作權的古典作品，萬葉集採通行的訓讀寫法。每首的解說由本站撰寫。
+        dt 結果可以分享嗎？
+        dd 可以複製文字、分享連結（打開後會看到同一張籤），或存成圖片。
+    else
+      h2 What Is Omikuji?
+      .sep
+      p Omikuji are paper fortune slips sold at Japanese Shinto shrines and Buddhist temples. Usually you shake a box until a numbered stick falls out, then receive the slip with that number. Besides the overall luck, a slip carries a poem and short advice on wishes, the person you are waiting for, lost items, travel, business, study, love, health and more.
+      h2 How to Read Your Fortune
+      .sep
+      p The words matter more than the rank: read the lines that relate to your life right now and use them as guidance. The order of ranks differs from shrine to shrine; a common one is daikichi, chūkichi, shōkichi, kichi, suekichi, kyō and daikyō (some places put kichi above chūkichi). The chances on this page are:
+      +ratioTable()
+      p.small.text-muted Real shrines and temples use many different mixes; Sensō-ji in Tokyo is famous for putting kyō in roughly three out of ten slips.
+      h2 What If You Draw Kyō (Bad Luck)?
+      .sep
+      p Do not worry. Many people take it as "things can only get better from here", and following the slip's advice is said to turn your luck around. It is customary to tie a bad fortune to the rack or tree branch at the shrine before leaving, a gesture said to form a bond with the deity and to leave the bad luck behind. Tie it only where the shrine provides a place, not on living branches. Good fortunes are usually taken home and re-read from time to time.
+      h2 FAQ
+      .sep
+      dl.mt-tarot-faq
+        dt Can I draw more than once a day?
+        dd There is no fixed rule, but most people value the first slip they draw rather than drawing again for the same wish.
+        dt Which is better, daikichi or kichi?
+        dd Both are good. The order varies by shrine; this page uses daikichi, chūkichi, shōkichi, kichi and suekichi, from best to least.
+        dt Where do the poems come from?
+        dd They are classical waka from the Man'yōshū (8th century) and the Kokin Wakashū (early 10th century), whose original texts are in the public domain. Man'yōshū poems are given in the standard Japanese reading. The English messages under each poem are written by maketext.io and are not translations from any published edition.
+        dt Can I share my fortune?
+        dd Yes. Copy the text, share a link that opens the same slip, or save it as an image.
+    p.text-muted.small.mt-4= t(L.fun)
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  script#mt-omikuji-data(type="application/json")!= data
+  script(src="/js/omikuji/index.js")

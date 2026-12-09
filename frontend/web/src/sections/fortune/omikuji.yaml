@@ -1,0 +1,224 @@
+# おみくじ /fortune/omikuji/ ( 欄位見 backend/maketext/sections.ls ). view: src/pug/fortune/omikuji.pug, 程式 src/ls/omikuji/index.ls
+# levels: 吉凶 ( 由吉到凶 ), p 為本站的出現比例 ( % , 合計 100 ), tone 決定配哪些和歌
+# waka: 古典和歌 ( 萬葉集 / 古今和歌集, 原文為公有領域; 萬葉集為通行的訓讀 ). expl 為本站撰寫的解說 ( 不引用現代譯注 )
+# summary / items: 各等級的總評與各項目, 本站原創
+langs: [zh-tw, ja]
+order: 40
+name: {en: Omikuji, zh-tw: 日本御神籤, ja: おみくじ}
+title: {en: "Omikuji Online - Draw a Free Japanese Fortune Slip (Daikichi to Kyo) · maketext.io", zh-tw: "線上抽日本御神籤 - 免費抽籤：大吉、中吉、末吉到凶 · maketext.io", ja: "おみくじ無料オンライン - 大吉から凶まで、和歌つきの運勢 · maketext.io"}
+desc: {en: "Draw a Japanese omikuji fortune slip online: daikichi, chukichi, kichi, suekichi or kyo, with a classical waka poem and readings for wishes, love, study, business, travel and more.", zh-tw: "線上抽日本神社的御神籤：大吉、中吉、吉、末吉或凶，附古典和歌與願望、戀愛、學業、生意、旅行等各項運勢，可複製分享。", ja: "オンラインでおみくじを引こう。大吉・中吉・小吉・吉・末吉・凶・大凶と、万葉集・古今和歌集の和歌、願望・待人・恋愛・学問・商売などの運勢。結果はコピー・シェアできます。"}
+levels:
+  - {key: daikichi, ja: 大吉, en: "Great blessing", zh-tw: 大吉, p: 15, tone: great}
+  - {key: chukichi, ja: 中吉, en: "Middle blessing", zh-tw: 中吉, p: 15, tone: great}
+  - {key: shokichi, ja: 小吉, en: "Small blessing", zh-tw: 小吉, p: 15, tone: good}
+  - {key: kichi, ja: 吉, en: "Blessing", zh-tw: 吉, p: 20, tone: good}
+  - {key: suekichi, ja: 末吉, en: "Future blessing", zh-tw: 末吉, p: 15, tone: fair}
+  - {key: kyo, ja: 凶, en: "Bad luck", zh-tw: 凶, p: 15, tone: bad}
+  - {key: daikyo, ja: 大凶, en: "Great bad luck", zh-tw: 大凶, p: 5, tone: bad}
+romaji: {daikichi: Daikichi, chukichi: Chūkichi, shokichi: Shōkichi, kichi: Kichi, suekichi: Suekichi, kyo: Kyō, daikyo: Daikyō}
+itemNames:
+  negai: {ja: 願望, en: Wishes, zh-tw: 願望}
+  machibito: {ja: 待人, en: Awaited person, zh-tw: 等待的人}
+  usemono: {ja: 失物, en: Lost items, zh-tw: 失物}
+  tabidachi: {ja: 旅行, en: Travel, zh-tw: 旅行}
+  akinai: {ja: 商売, en: Business, zh-tw: 生意}
+  gakumon: {ja: 学問, en: Study, zh-tw: 學業}
+  arasoi: {ja: 争事, en: Disputes, zh-tw: 爭執}
+  renai: {ja: 恋愛, en: Love, zh-tw: 戀愛}
+  yautsuri: {ja: 転居, en: Moving, zh-tw: 搬家}
+  yamai: {ja: 病気, en: Health, zh-tw: 疾病}
+waka:
+  - text: 新しき年の始めの初春の今日降る雪のいや重け吉事
+    by: {ja: 大伴家持, en: Ōtomo no Yakamochi, zh-tw: 大伴家持}
+    src: {ja: 万葉集 巻二十・4516, en: "Man'yōshū, book 20, no. 4516", zh-tw: 萬葉集 卷二十・4516}
+    tone: great
+    expl: {ja: "新年の雪が降り積もるように、良いことが重なっていく兆し。今ある幸せを大切にすれば、さらに喜びが重なります。", en: "Like new year's snow piling up, good things keep adding to one another. Treasure the happiness you already have and more will gather on top of it.", zh-tw: "就像新年的雪層層堆積，好事會一件接一件到來。珍惜眼前的幸福，喜悅會越積越多。"}
+  - text: わが君は千代に八千代にさざれ石の巌となりて苔のむすまで
+    by: {ja: 読人しらず, en: Anonymous, zh-tw: 佚名}
+    src: {ja: 古今和歌集 賀歌・343, en: "Kokin Wakashū, celebration poems, no. 343", zh-tw: 古今和歌集 賀歌・343}
+    tone: great
+    expl: {ja: "小石が長い時をかけて岩となり苔むすように、積み重ねたものが大きく実る時。長く続く幸運です。", en: "As pebbles grow into a rock covered in moss over long ages, what you have built up step by step now becomes something lasting.", zh-tw: "如同小石經過漫長歲月長成巨岩、長出青苔，一點一滴累積的努力將開花結果，好運長長久久。"}
+  - text: 石走る垂水の上のさわらびの萌え出づる春になりにけるかも
+    by: {ja: 志貴皇子, en: Prince Shiki, zh-tw: 志貴皇子}
+    src: {ja: 万葉集 巻八・1418, en: "Man'yōshū, book 8, no. 1418", zh-tw: 萬葉集 卷八・1418}
+    tone: great
+    expl: {ja: "滝のほとりに若いわらびが芽吹く、春の訪れの喜び。長い冬が終わり、新しいことが勢いよく伸びていきます。", en: "Young ferns sprouting beside a waterfall: the joy of spring arriving. The long winter is over and new things are starting to grow fast.", zh-tw: "瀑布邊冒出嫩蕨，是春天來臨的喜悅。漫長的冬天已經過去，新的事物正蓬勃生長。"}
+  - text: 熟田津に船乗りせむと月待てば潮もかなひぬ今は漕ぎ出でな
+    by: {ja: 額田王, en: Princess Nukata, zh-tw: 額田王}
+    src: {ja: 万葉集 巻一・8, en: "Man'yōshū, book 1, no. 8", zh-tw: 萬葉集 卷一・8}
+    tone: great
+    expl: {ja: "月を待ち、潮も満ちた。今こそ船を出す時。準備は整っています。迷わず踏み出しましょう。", en: "The moon has risen and the tide is right: now is the time to set sail. You are ready, so go ahead without hesitation.", zh-tw: "等到了月亮，潮水也正好，現在就是出航的時刻。準備已經就緒，放心向前吧。"}
+  - text: 春の苑紅にほふ桃の花下照る道に出で立つ娘子
+    by: {ja: 大伴家持, en: Ōtomo no Yakamochi, zh-tw: 大伴家持}
+    src: {ja: 万葉集 巻十九・4139, en: "Man'yōshū, book 19, no. 4139", zh-tw: 萬葉集 卷十九・4139}
+    tone: great
+    expl: {ja: "桃の花が紅に照り映える春の庭。華やかな運気で、人目を引き、良い縁にも恵まれます。", en: "A spring garden glowing with peach blossoms. Your luck is bright and attractive, and good connections come your way.", zh-tw: "桃花映紅了春天的庭園。運勢明亮華麗，容易受人注目，也有好的緣分。"}
+  - text: 東の野にかぎろひの立つ見えてかへり見すれば月かたぶきぬ
+    by: {ja: 柿本人麻呂, en: Kakinomoto no Hitomaro, zh-tw: 柿本人麻呂}
+    src: {ja: 万葉集 巻一・48, en: "Man'yōshū, book 1, no. 48", zh-tw: 萬葉集 卷一・48}
+    tone: good
+    expl: {ja: "東に夜明けの光、振り返れば月が沈む。古いものが去り、新しい日が始まる時。前を向けば道は明るい。", en: "Dawn light in the east, and behind you the moon going down. Something old is ending and a new day begins; face forward and the way is bright.", zh-tw: "東方露出曙光，回頭一看月亮正要西沉。舊的事物離去，新的一天開始，向前看就是光明。"}
+  - text: 田児の浦ゆうち出でて見れば真白にぞ不尽の高嶺に雪は降りける
+    by: {ja: 山部赤人, en: Yamabe no Akahito, zh-tw: 山部赤人}
+    src: {ja: 万葉集 巻三・318, en: "Man'yōshū, book 3, no. 318", zh-tw: 萬葉集 卷三・318}
+    tone: good
+    expl: {ja: "浜に出ると、真っ白な富士の高嶺が目に飛び込む。一歩外へ出れば、思いがけない良い景色に出会えます。", en: "Step out onto the shore and Mount Fuji appears, pure white. Go outside your usual routine and you will find something wonderful.", zh-tw: "走出海灣，雪白的富士山頂映入眼簾。只要踏出一步，就會遇見意想不到的美好風景。"}
+  - text: 天の原ふりさけ見れば春日なる三笠の山に出でし月かも
+    by: {ja: 安倍仲麿, en: Abe no Nakamaro, zh-tw: 阿倍仲麻呂}
+    src: {ja: 古今和歌集 羇旅歌・406, en: "Kokin Wakashū, travel poems, no. 406", zh-tw: 古今和歌集 羇旅歌・406}
+    tone: good
+    expl: {ja: "遠い異国で見上げた月は、故郷で見た月と同じ。離れていても心はつながっています。初心を忘れずに。", en: "The moon seen from a faraway land is the same moon that rose over home. Distance does not break real bonds; keep your first intentions close.", zh-tw: "在遙遠異鄉仰望的月亮，和故鄉看到的是同一輪。即使分隔兩地，心仍相連，莫忘初衷。"}
+  - text: 銀も金も玉も何せむに勝れる宝子にしかめやも
+    by: {ja: 山上憶良, en: Yamanoue no Okura, zh-tw: 山上憶良}
+    src: {ja: 万葉集 巻五・803, en: "Man'yōshū, book 5, no. 803", zh-tw: 萬葉集 卷五・803}
+    tone: good
+    expl: {ja: "金銀や宝石よりも尊いのは、身近な人とのつながり。家族や仲間を大切にすることが運を開きます。", en: "Silver, gold and jewels are nothing next to the people you love. Caring for family and friends is what opens up your luck.", zh-tw: "比金銀珠寶更珍貴的，是身邊的人。珍惜家人與夥伴，就能打開好運。"}
+  - text: 人はいさ心も知らずふるさとは花ぞ昔の香ににほひける
+    by: {ja: 紀貫之, en: Ki no Tsurayuki, zh-tw: 紀貫之}
+    src: {ja: 古今和歌集 春歌上・42, en: "Kokin Wakashū, spring poems I, no. 42", zh-tw: 古今和歌集 春歌上・42}
+    tone: good
+    expl: {ja: "人の心は移ろっても、花は昔と同じ香りで迎えてくれる。変わらないものを信じ、落ち着いて進めば吉。", en: "People's hearts may change, but the blossoms greet you with the same old scent. Trust what stays constant and move on calmly.", zh-tw: "人心或許會變，花香卻一如往昔。相信不變的事物，沉著前進就是吉。"}
+  - text: 君がため春の野に出でて若菜つむわが衣手に雪は降りつつ
+    by: {ja: 光孝天皇, en: Emperor Kōkō, zh-tw: 光孝天皇}
+    src: {ja: 古今和歌集 春歌上・21, en: "Kokin Wakashū, spring poems I, no. 21", zh-tw: 古今和歌集 春歌上・21}
+    tone: good
+    expl: {ja: "雪の降る野で、人のために若菜を摘む。誰かを思っての苦労は、必ず喜びとなって返ってきます。", en: "Picking spring greens for someone while snow falls on your sleeves. Effort made for others will come back to you as joy.", zh-tw: "在飄雪的原野為人摘取嫩菜。為他人付出的辛勞，一定會化為喜悅回到你身上。"}
+  - text: 秋来ぬと目にはさやかに見えねども風の音にぞおどろかれぬる
+    by: {ja: 藤原敏行, en: Fujiwara no Toshiyuki, zh-tw: 藤原敏行}
+    src: {ja: 古今和歌集 秋歌上・169, en: "Kokin Wakashū, autumn poems I, no. 169", zh-tw: 古今和歌集 秋歌上・169}
+    tone: fair
+    expl: {ja: "目には見えなくても、風の音で季節の変わり目に気づく。小さな兆しを見逃さず、早めに備えれば吉に転じます。", en: "You cannot see autumn yet, but you hear it in the wind. Notice small signs early and prepare, and things will turn in your favor.", zh-tw: "眼睛還看不出秋天，風聲卻已透露季節的轉變。留意細微的徵兆、提早準備，就能轉為吉。"}
+  - text: 夏の夜はまだ宵ながら明けぬるを雲のいづこに月宿るらむ
+    by: {ja: 清原深養父, en: Kiyohara no Fukayabu, zh-tw: 清原深養父}
+    src: {ja: 古今和歌集 夏歌・166, en: "Kokin Wakashū, summer poems, no. 166", zh-tw: 古今和歌集 夏歌・166}
+    tone: fair
+    expl: {ja: "短い夏の夜、月はどこへ隠れたのか。時は思うより早く過ぎます。先延ばしにせず、今できることを。", en: "On a short summer night, where has the moon gone to hide? Time passes faster than you think; do what you can now instead of putting it off.", zh-tw: "夏夜短暫，月亮躲到哪片雲裡了？時間過得比想像中快，別拖延，做好現在能做的事。"}
+  - text: 木の間よりもりくる月の影見れば心づくしの秋は来にけり
+    by: {ja: 読人しらず, en: Anonymous, zh-tw: 佚名}
+    src: {ja: 古今和歌集 秋歌上・184, en: "Kokin Wakashū, autumn poems I, no. 184", zh-tw: 古今和歌集 秋歌上・184}
+    tone: fair
+    expl: {ja: "木の間から漏れる月の光に、物思いの秋を知る。心配事は多くても、光は少しずつ差しています。", en: "Moonlight leaking through the trees tells you the season of worries has come. There is a lot on your mind, but light is already getting through.", zh-tw: "從樹縫間灑落的月光，告訴你多愁的秋天來了。煩惱雖多，光已經一點一點照進來。"}
+  - text: 朝ぼらけ有明の月と見るまでに吉野の里に降れる白雪
+    by: {ja: 坂上是則, en: Sakanoue no Korenori, zh-tw: 坂上是則}
+    src: {ja: 古今和歌集 冬歌・332, en: "Kokin Wakashū, winter poems, no. 332", zh-tw: 古今和歌集 冬歌・332}
+    tone: fair
+    expl: {ja: "月明かりかと見まがうほどの白雪。見かけに惑わされやすい時です。よく確かめてから動きましょう。", en: "Snow so white you mistake it for moonlight at dawn. Appearances can fool you now, so check carefully before you act.", zh-tw: "白雪亮得讓人誤以為是黎明的月光。這段時間容易被表象迷惑，確認清楚再行動。"}
+  - text: 思ひつつ寝ればや人の見えつらむ夢と知りせばさめざらましを
+    by: {ja: 小野小町, en: Ono no Komachi, zh-tw: 小野小町}
+    src: {ja: 古今和歌集 恋歌二・552, en: "Kokin Wakashū, love poems II, no. 552", zh-tw: 古今和歌集 戀歌二・552}
+    tone: fair
+    expl: {ja: "思い続けて眠ったから夢に見たのか。願いは強くても、夢のままでは叶いません。目覚めて一歩を。", en: "Did I dream of you because I fell asleep thinking of you? Strong wishes stay dreams until you wake up and take a step.", zh-tw: "是因為想著入睡，才在夢中相見嗎？願望再強烈，停留在夢裡也不會實現，醒來踏出一步吧。"}
+  - text: ひさかたの光のどけき春の日にしづ心なく花の散るらむ
+    by: {ja: 紀友則, en: Ki no Tomonori, zh-tw: 紀友則}
+    src: {ja: 古今和歌集 春歌下・84, en: "Kokin Wakashū, spring poems II, no. 84", zh-tw: 古今和歌集 春歌下・84}
+    tone: bad
+    expl: {ja: "穏やかな春の日なのに、花は落ち着きなく散っていく。焦りは禁物。心を静めれば、次の花の季節が来ます。", en: "On a calm spring day the blossoms fall as if in a hurry. Do not rush; settle your heart and another season of flowers will come.", zh-tw: "明明是和煦的春日，花卻匆匆凋落。切忌焦躁，靜下心來，下一個花季自然會到。"}
+  - text: 花の色はうつりにけりないたづらにわが身世にふるながめせしまに
+    by: {ja: 小野小町, en: Ono no Komachi, zh-tw: 小野小町}
+    src: {ja: 古今和歌集 春歌下・113, en: "Kokin Wakashū, spring poems II, no. 113", zh-tw: 古今和歌集 春歌下・113}
+    tone: bad
+    expl: {ja: "物思いにふけるうちに花の色はあせてしまった。迷っている時間が運を逃します。小さなことから動き出して。", en: "While I sat lost in thought, the color of the flowers faded. Too much hesitation lets luck slip away; start moving, even in small ways.", zh-tw: "在沉思之間，花色已經褪去。猶豫太久會讓好運溜走，從小事開始行動吧。"}
+  - text: 山里は冬ぞさびしさまさりける人目も草もかれぬと思へば
+    by: {ja: 源宗于, en: Minamoto no Muneyuki, zh-tw: 源宗于}
+    src: {ja: 古今和歌集 冬歌・315, en: "Kokin Wakashū, winter poems, no. 315", zh-tw: 古今和歌集 冬歌・315}
+    tone: bad
+    expl: {ja: "人の訪れも草も枯れる冬の山里。今は寂しくても、冬は力を蓄える季節。春を待って準備を。", en: "A mountain village in winter, with no visitors and no green grass. It feels lonely, but winter is the season to gather strength for spring.", zh-tw: "冬天的山村，人煙稀少、草木枯黃。現在雖然寂寞，冬天正是養精蓄銳、等待春天的時節。"}
+  - text: 奥山に紅葉踏みわけ鳴く鹿の声聞く時ぞ秋は悲しき
+    by: {ja: 読人しらず, en: Anonymous, zh-tw: 佚名}
+    src: {ja: 古今和歌集 秋歌上・215, en: "Kokin Wakashū, autumn poems I, no. 215", zh-tw: 古今和歌集 秋歌上・215}
+    tone: bad
+    expl: {ja: "奥山で紅葉を踏み分けて鳴く鹿の声。心細い時ですが、一人で抱え込まず、信頼できる人に声をかけて。", en: "A deer calling as it walks through fallen leaves deep in the mountains. You may feel alone; do not carry everything by yourself, and reach out to someone you trust.", zh-tw: "深山裡踏著紅葉鳴叫的鹿。現在或許感到孤單，別一個人扛著，向信任的人開口吧。"}
+  - text: 世の中にたえて桜のなかりせば春の心はのどけからまし
+    by: {ja: 在原業平, en: Ariwara no Narihira, zh-tw: 在原業平}
+    src: {ja: 古今和歌集 春歌上・53, en: "Kokin Wakashū, spring poems I, no. 53", zh-tw: 古今和歌集 春歌上・53}
+    tone: bad
+    expl: {ja: "桜がなければ春は心穏やかだろうに。気をもむのは大切なものがある証。執着を少し手放せば楽になります。", en: "If there were no cherry blossoms, spring would be so peaceful. Worry shows you have something precious; loosen your grip a little and you will feel lighter.", zh-tw: "世上若沒有櫻花，春天的心該多麼悠閒。會操心，代表有珍惜的事物；稍微放下執著，就會輕鬆許多。"}
+summary:
+  daikichi: {ja: "天の運はあなたに味方している。驕らず感謝を忘れねば、福は長く留まる。", en: "Fortune is firmly on your side. Stay humble and grateful, and the good luck will stay with you.", zh-tw: "天時地利都站在你這邊。保持謙虛、心存感謝，好運便能長長久久。"}
+  chukichi: {ja: "運気は上り坂にある。己の務めを丁寧に果たせば、望みは大きく実る。", en: "Your luck is on the rise. Do your part with care, and your hopes will bear generous fruit.", zh-tw: "運勢正在往上走。用心做好本分，心願就會豐收。"}
+  shokichi: {ja: "小さな喜びが重なる時。足元の幸せを大切にすれば、道は次第に開ける。", en: "Small joys are adding up. Cherish what is close at hand, and the road will open little by little.", zh-tw: "小小的喜悅接連而來。珍惜身邊的幸福，路自然會一步步打開。"}
+  kichi: {ja: "穏やかで揺るがぬ運。急がず誠実に進めば、良き実りを得る。", en: "A calm, steady fortune. Move forward honestly and without hurry, and good things will follow.", zh-tw: "運勢平穩安定。不急不躁、真誠前行，自然會有好收穫。"}
+  suekichi: {ja: "今は芽吹く前の静けさ。焦らず力を蓄えれば、後に幸い来る。", en: "This is the quiet before the buds open. Build your strength patiently, and happiness will arrive later.", zh-tw: "此刻是發芽前的寧靜。不必心急，養精蓄銳，福氣就在後頭等著你。"}
+  kyo: {ja: "思うに任せぬ時なれど、慎めば災いは小さく済む。足元を固めよ、運はやがて巡る。", en: "Things may not go your way for now, but care and caution will keep troubles small. Steady your footing; the tide will turn.", zh-tw: "眼下諸事不盡如意，但謹慎行事就能化險為夷。先穩住腳步，運勢終會好轉。"}
+  daikyo: {ja: "今が底なれば、これより先は上るのみ。身を慎み、人の助けを素直に受けよ。", en: "When you are at the bottom, the only way left is up. Look after yourself and gladly accept help from others.", zh-tw: "此刻正是谷底，往後只會一路向上。好好照顧自己，坦然接受別人的幫助。"}
+items:
+  negai:
+    daikichi: {ja: "思いのままに叶う", en: "Your wish will come true just as you hope.", zh-tw: "心想事成，如願以償。"}
+    chukichi: {ja: "励めば必ず叶う", en: "Put in the effort and your wish will surely be granted.", zh-tw: "只要努力，必能實現。"}
+    shokichi: {ja: "小さき願いより先に叶う", en: "Smaller wishes will come true first.", zh-tw: "小心願會先一一實現。"}
+    kichi: {ja: "焦らず待てば叶う", en: "Be patient and it will come to pass.", zh-tw: "耐心等待，終能如願。"}
+    suekichi: {ja: "時はかかれど後に叶う", en: "It will take time, but it will come true in the end.", zh-tw: "雖然需要時間，最後仍會實現。"}
+    kyo: {ja: "今は望みを控え、時を待て", en: "Set your wish aside for now and wait for a better moment.", zh-tw: "暫且放下心願，靜待時機。"}
+    daikyo: {ja: "願いを見直し、一から出直せ", en: "Rethink your wish and start fresh from the beginning.", zh-tw: "重新審視心願，從頭再來。"}
+  machibito:
+    daikichi: {ja: "便りありて早く来る", en: "They will send word and arrive soon.", zh-tw: "很快就有音訊，人也將到來。"}
+    chukichi: {ja: "来る、喜びごとを伴う", en: "They will come, and bring good news with them.", zh-tw: "會來，而且帶著喜訊。"}
+    shokichi: {ja: "遅れども必ず来る", en: "They will come, though a little late.", zh-tw: "雖然遲了些，但一定會來。"}
+    kichi: {ja: "来るが遅し", en: "They will come, but slowly.", zh-tw: "會來，只是比較慢。"}
+    suekichi: {ja: "便りのみあり、なお待て", en: "Only a message comes for now; keep waiting.", zh-tw: "暫時只有消息，再等一等。"}
+    kyo: {ja: "来ず、こちらから訪ねよ", en: "They will not come; it is better to go to them.", zh-tw: "對方不會來，不如主動去找。"}
+    daikyo: {ja: "来ず、今は縁の熟すを待て", en: "They will not come; wait until the time is right.", zh-tw: "不會來，此時宜靜待緣分成熟。"}
+  usemono:
+    daikichi: {ja: "すぐに出る", en: "It will turn up right away.", zh-tw: "很快就會找到。"}
+    chukichi: {ja: "身近にあり、出る", en: "It is close by and will be found.", zh-tw: "就在身邊，找得到。"}
+    shokichi: {ja: "高き所を探せ", en: "Try looking somewhere up high.", zh-tw: "往高處找找看。"}
+    kichi: {ja: "出るが遅し", en: "It will be found, but not soon.", zh-tw: "找得到，但要花點時間。"}
+    suekichi: {ja: "人に尋ねれば出る", en: "Ask around and it will turn up.", zh-tw: "問問身邊的人就會找到。"}
+    kyo: {ja: "出にくし、諦めるも肝要", en: "Hard to find; knowing when to let go matters too.", zh-tw: "不易找回，適時放下也很重要。"}
+    daikyo: {ja: "出ず、新しき物を得る兆し", en: "It will not come back, but something new is on its way.", zh-tw: "找不回了，卻是迎接新事物的徵兆。"}
+  tabidachi:
+    daikichi: {ja: "いずこへ行くも吉", en: "Any journey you take will go well.", zh-tw: "無論去哪裡都順利。"}
+    chukichi: {ja: "遠方へ行くも良し", en: "Even a long journey will be rewarding.", zh-tw: "出遠門也很好。"}
+    shokichi: {ja: "近き所への旅が良し", en: "A trip close to home is best.", zh-tw: "近距離的旅行為佳。"}
+    kichi: {ja: "支度を整えれば良し", en: "Prepare well and all will be fine.", zh-tw: "準備周全便無礙。"}
+    suekichi: {ja: "急ぐ旅は控えよ", en: "Avoid rushed or last-minute trips.", zh-tw: "避免倉促出行。"}
+    kyo: {ja: "忘れ物に用心せよ", en: "Double-check your belongings before you go.", zh-tw: "出門前小心遺漏東西。"}
+    daikyo: {ja: "今は控え、日を改めよ", en: "Put the trip off and choose another day.", zh-tw: "此時宜暫緩，改日再出發。"}
+  akinai:
+    daikichi: {ja: "大いに利あり", en: "Great profit is coming your way.", zh-tw: "大有獲利。"}
+    chukichi: {ja: "売り買いともに良し", en: "Both buying and selling will go well.", zh-tw: "買賣兩順。"}
+    shokichi: {ja: "小さく商えば利あり", en: "Keep things small and you will profit.", zh-tw: "小規模經營便有利可圖。"}
+    kichi: {ja: "地道に続ければ利あり", en: "Steady work brings steady returns.", zh-tw: "踏實經營，自有收益。"}
+    suekichi: {ja: "今は損なし、利は後に来る", en: "No loss for now; the gains come later.", zh-tw: "眼下不虧，獲利在後頭。"}
+    kyo: {ja: "欲張るな、守りを固めよ", en: "Don't be greedy; protect what you already have.", zh-tw: "勿貪心，先守住本業。"}
+    daikyo: {ja: "新しき事は見合わせよ", en: "Hold off on any new ventures for now.", zh-tw: "暫時不要開展新事業。"}
+  gakumon:
+    daikichi: {ja: "努力実りて大いに伸びる", en: "Your hard work pays off and you will grow a great deal.", zh-tw: "努力有成，大有進步。"}
+    chukichi: {ja: "励めば良き結果あり", en: "Keep at it and good results will follow.", zh-tw: "用功就會有好成績。"}
+    shokichi: {ja: "苦手を克服すれば伸びる", en: "Work on your weak points and you will improve.", zh-tw: "克服弱項，便能進步。"}
+    kichi: {ja: "怠らねば安心", en: "As long as you don't slack off, you'll be fine.", zh-tw: "不懈怠便可安心。"}
+    suekichi: {ja: "基礎を固めよ、後に伸びる", en: "Strengthen the basics; progress will come later.", zh-tw: "先打穩基礎，日後自會進步。"}
+    kyo: {ja: "気を散らすな、一事に集中せよ", en: "Avoid distractions and focus on one thing.", zh-tw: "勿分心，專注一件事。"}
+    daikyo: {ja: "初心に返りて学び直せ", en: "Go back to the basics and learn anew.", zh-tw: "回歸初心，從頭學起。"}
+  arasoi:
+    daikichi: {ja: "勝つ、されど相手を許す心を持て", en: "You will win; be gracious to the other side.", zh-tw: "必勝，但對對方要寬容。"}
+    chukichi: {ja: "理あり、勝つ", en: "Reason is on your side, and you will prevail.", zh-tw: "道理在你這邊，可勝。"}
+    shokichi: {ja: "話し合えば収まる", en: "Talk it through and it will settle.", zh-tw: "好好溝通便能平息。"}
+    kichi: {ja: "人を介せば治まる", en: "Let a trusted person mediate and it will be resolved.", zh-tw: "請人居中調停即可化解。"}
+    suekichi: {ja: "長引くが後に解ける", en: "It will drag on, but resolve in the end.", zh-tw: "會拖一陣子，但終能化解。"}
+    kyo: {ja: "争うな、譲るが得", en: "Don't fight; giving way is the wiser path.", zh-tw: "勿爭，退一步反而有利。"}
+    daikyo: {ja: "身を退き、静かに時を待て", en: "Step back and wait quietly for things to calm down.", zh-tw: "暫且退讓，靜待風波平息。"}
+  renai:
+    daikichi: {ja: "想い通じ、良縁を結ぶ", en: "Your feelings will be returned; a wonderful bond awaits.", zh-tw: "心意相通，結下良緣。"}
+    chukichi: {ja: "素直に伝えれば実る", en: "Say how you feel honestly and love will bloom.", zh-tw: "坦率表白，便能開花結果。"}
+    shokichi: {ja: "友より始めよ、縁は育つ", en: "Start as friends and let it grow naturally.", zh-tw: "從朋友做起，慢慢培養感情。"}
+    kichi: {ja: "焦らず待てば実る", en: "Be patient and things will come together.", zh-tw: "不急不躁，自會水到渠成。"}
+    suekichi: {ja: "時を待て、良き人現る", en: "Give it time; the right person will appear.", zh-tw: "靜待時機，對的人會出現。"}
+    kyo: {ja: "相手の心を思いやれ", en: "Be mindful of the other person's feelings.", zh-tw: "多體貼對方的心情。"}
+    daikyo: {ja: "今は己を磨く時", en: "Now is the time to invest in yourself.", zh-tw: "此時宜先充實自己。"}
+  yautsuri:
+    daikichi: {ja: "いずこへ移るも吉", en: "Wherever you move, it will be a happy home.", zh-tw: "搬到哪裡都吉。"}
+    chukichi: {ja: "移りて良し", en: "Now is a good time to move.", zh-tw: "適合搬家。"}
+    shokichi: {ja: "近くへ移るが良し", en: "A move to somewhere nearby is best.", zh-tw: "就近搬遷較佳。"}
+    kichi: {ja: "よく調べてから移れ", en: "Look into things carefully before you move.", zh-tw: "仔細打聽之後再搬。"}
+    suekichi: {ja: "急がず時を選べ", en: "Don't rush; pick your timing well.", zh-tw: "勿急，慎選時機。"}
+    kyo: {ja: "今は動かぬが良し", en: "Better to stay where you are for now.", zh-tw: "目前不宜搬動。"}
+    daikyo: {ja: "見合わせて、今の住まいを整えよ", en: "Hold off and make your current home more comfortable.", zh-tw: "暫緩搬家，先整頓好現在的住處。"}
+  yamai:
+    daikichi: {ja: "速やかに快方へ向かう", en: "You are on the way to a quick recovery.", zh-tw: "很快就會康復。"}
+    chukichi: {ja: "回復に向かう、医師の言葉をよく聞け", en: "Recovery is coming; follow your doctor's advice.", zh-tw: "正在好轉，請遵從醫囑。"}
+    shokichi: {ja: "養生すれば良くなる", en: "Rest well and you will feel better.", zh-tw: "好好休養就會好轉。"}
+    kichi: {ja: "長引けど治る", en: "It may linger a while, but you will get better.", zh-tw: "雖會拖一陣子，終能康復。"}
+    suekichi: {ja: "無理をせず休め", en: "Don't push yourself; take time to rest.", zh-tw: "別勉強，好好休息。"}
+    kyo: {ja: "油断するな、早めに医師に相談せよ", en: "Don't take it lightly; see a doctor early.", zh-tw: "切勿大意，及早就醫。"}
+    daikyo: {ja: "心身を労わり、医師を頼れ", en: "Be gentle with body and mind, and lean on your doctor.", zh-tw: "善待身心，信賴醫師。"}

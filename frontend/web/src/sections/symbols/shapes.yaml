@@ -1,0 +1,211 @@
+# 方框與幾何圖形 /symbols/shapes/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 14
+name: {en: "Shapes and Box Symbols", zh-tw: "方框與幾何圖形符號", ja: "図形・罫線の記号"}
+title: {en: "Shape Symbols ■ □ ● ○ ◆ ▲ and Box Drawing ┌─┐ Copy and Paste · maketext.io", zh-tw: "方框與幾何圖形符號 ■ □ ● ○ ◆ ▲ 與框線 ┌─┐ 複製貼上 · maketext.io", ja: "図形記号 ■ □ ● ○ ◆ ▲ と罫線 ┌─┐ コピペ · maketext.io"}
+desc: {en: "Copy and paste geometric shapes: squares ■ □, circles ● ○ ◎, triangles ▲ △, diamonds ◆ ◇, box drawing lines ┌─┐ │ └─┘ and shade blocks █ ▓ ▒ ░.", zh-tw: "點一下複製幾何圖形: 方塊 ■ □、圓形 ● ○ ◎、三角形 ▲ △、菱形 ◆ ◇、框線 ┌─┐ │ └─┘ 與色塊 █ ▓ ▒ ░.", ja: "図形記号をワンクリックでコピー: 四角 ■ □、丸 ● ○ ◎、三角 ▲ △、ひし形 ◆ ◇、罫線 ┌─┐ │ └─┘、ブロック █ ▓ ▒ ░."}
+groups:
+  - key: squares
+    name: {en: "Squares and Rectangles", zh-tw: "方形", ja: "四角形"}
+    items:
+      - {c: "■", n: {en: "Black Square", zh-tw: "實心方塊", ja: "黒四角"}, tags: ["square", "方塊", "しかく"]}
+      - {c: "□", n: {en: "White Square", zh-tw: "空心方塊", ja: "白四角"}, tags: ["square", "方塊", "しかく"]}
+      - {c: "▪", n: {en: "Black Small Square", zh-tw: "實心小方塊", ja: "小さい黒四角"}}
+      - {c: "▫", n: {en: "White Small Square", zh-tw: "空心小方塊", ja: "小さい白四角"}}
+      - {c: "◼", n: {en: "Black Medium Square", zh-tw: "實心中方塊", ja: "黒い中四角"}}
+      - {c: "◻", n: {en: "White Medium Square", zh-tw: "空心中方塊", ja: "白い中四角"}}
+      - {c: "◾", n: {en: "Black Medium Small Square", zh-tw: "實心中小方塊", ja: "黒い中小四角"}}
+      - {c: "◽", n: {en: "White Medium Small Square", zh-tw: "空心中小方塊", ja: "白い中小四角"}}
+      - {c: "▣", n: {en: "White Square Containing Black Small Square", zh-tw: "方中方", ja: "四角の中に黒四角"}}
+      - {c: "▤", n: {en: "Square with Horizontal Fill", zh-tw: "橫線方塊", ja: "横線の四角"}}
+      - {c: "▥", n: {en: "Square with Vertical Fill", zh-tw: "直線方塊", ja: "縦線の四角"}}
+      - {c: "▦", n: {en: "Square with Orthogonal Crosshatch Fill", zh-tw: "格線方塊", ja: "格子の四角"}}
+      - {c: "▧", n: {en: "Square with Upper Left to Lower Right Fill", zh-tw: "斜線方塊 ( 左上 )", ja: "斜線の四角 ( 左上から )"}}
+      - {c: "▨", n: {en: "Square with Upper Right to Lower Left Fill", zh-tw: "斜線方塊 ( 右上 )", ja: "斜線の四角 ( 右上から )"}}
+      - {c: "▩", n: {en: "Square with Diagonal Crosshatch Fill", zh-tw: "斜格線方塊", ja: "斜め格子の四角"}}
+      - {c: "◧", n: {en: "Square with Left Half Black", zh-tw: "左半實心方塊", ja: "左半分が黒い四角"}}
+      - {c: "◨", n: {en: "Square with Right Half Black", zh-tw: "右半實心方塊", ja: "右半分が黒い四角"}}
+      - {c: "◩", n: {en: "Square with Upper Left Diagonal Half Black", zh-tw: "左上半實心方塊", ja: "左上半分が黒い四角"}}
+      - {c: "◪", n: {en: "Square with Lower Right Diagonal Half Black", zh-tw: "右下半實心方塊", ja: "右下半分が黒い四角"}}
+      - {c: "❒", n: {en: "Upper Right Shadowed White Square", zh-tw: "右上陰影方塊", ja: "右上に影のある四角"}}
+      - {c: "▬", n: {en: "Black Rectangle", zh-tw: "實心長方形", ja: "黒い長方形"}}
+      - {c: "▭", n: {en: "White Rectangle", zh-tw: "空心長方形", ja: "白い長方形"}}
+      - {c: "▮", n: {en: "Black Vertical Rectangle", zh-tw: "直立實心長方形", ja: "縦の黒い長方形"}}
+      - {c: "▯", n: {en: "White Vertical Rectangle", zh-tw: "直立空心長方形", ja: "縦の白い長方形"}}
+      - {c: "▰", n: {en: "Black Parallelogram", zh-tw: "實心平行四邊形", ja: "黒い平行四辺形"}, tags: ["progress"]}
+      - {c: "▱", n: {en: "White Parallelogram", zh-tw: "空心平行四邊形", ja: "白い平行四辺形"}, tags: ["progress"]}
+  - key: circles
+    name: {en: "Circles", zh-tw: "圓形", ja: "丸"}
+    items:
+      - {c: "●", n: {en: "Black Circle", zh-tw: "實心圓", ja: "黒丸"}, tags: ["dot", "圓", "まる"]}
+      - {c: "○", n: {en: "White Circle", zh-tw: "空心圓", ja: "白丸"}, tags: ["圓", "まる"]}
+      - {c: "◎", n: {en: "Bullseye", zh-tw: "雙圓 ( 靶心 )", ja: "二重丸"}}
+      - {c: "◉", n: {en: "Fisheye", zh-tw: "魚眼", ja: "蛇の目"}}
+      - {c: "⦿", n: {en: "Circled Bullet", zh-tw: "圓中實心圓", ja: "丸の中の黒丸"}}
+      - {c: "◌", n: {en: "Dotted Circle", zh-tw: "虛線圓", ja: "点線の丸"}}
+      - {c: "◍", n: {en: "Circle with Vertical Fill", zh-tw: "直線填滿圓", ja: "縦線の丸"}}
+      - {c: "◐", n: {en: "Circle with Left Half Black", zh-tw: "左半實心圓", ja: "左半分が黒い丸"}}
+      - {c: "◑", n: {en: "Circle with Right Half Black", zh-tw: "右半實心圓", ja: "右半分が黒い丸"}}
+      - {c: "◒", n: {en: "Circle with Lower Half Black", zh-tw: "下半實心圓", ja: "下半分が黒い丸"}}
+      - {c: "◓", n: {en: "Circle with Upper Half Black", zh-tw: "上半實心圓", ja: "上半分が黒い丸"}}
+      - {c: "◔", n: {en: "Circle with Upper Right Quadrant Black", zh-tw: "右上四分之一實心圓", ja: "右上が黒い丸"}}
+      - {c: "◕", n: {en: "Circle with All but Upper Left Quadrant Black", zh-tw: "四分之三實心圓", ja: "4分の3が黒い丸"}}
+      - {c: "◖", n: {en: "Left Half Black Circle", zh-tw: "左半圓", ja: "左半円"}}
+      - {c: "◗", n: {en: "Right Half Black Circle", zh-tw: "右半圓", ja: "右半円"}}
+      - {c: "⬤", n: {en: "Black Large Circle", zh-tw: "實心大圓", ja: "黒い大きな丸"}}
+      - {c: "◯", n: {en: "Large Circle", zh-tw: "空心大圓", ja: "大きな丸"}}
+      - {c: "•", n: {en: "Bullet", zh-tw: "項目符號", ja: "中黒 ( 箇条書き )"}, tags: ["bullet", "dot"]}
+      - {c: "∘", n: {en: "Ring Operator", zh-tw: "小圓圈", ja: "小さな丸"}}
+      - {c: "⚫", n: {en: "Medium Black Circle", zh-tw: "黑色圓 ( 表情 )", ja: "黒丸 ( 絵文字 )"}}
+      - {c: "⚪", n: {en: "Medium White Circle", zh-tw: "白色圓 ( 表情 )", ja: "白丸 ( 絵文字 )"}}
+      - {c: "🔴", n: {en: "Large Red Circle", zh-tw: "紅色圓", ja: "赤丸"}}
+      - {c: "🔵", n: {en: "Large Blue Circle", zh-tw: "藍色圓", ja: "青丸"}}
+      - {c: "🟢", n: {en: "Large Green Circle", zh-tw: "綠色圓", ja: "緑の丸"}}
+      - {c: "🟡", n: {en: "Large Yellow Circle", zh-tw: "黃色圓", ja: "黄色い丸"}}
+  - key: triangles
+    name: {en: "Triangles", zh-tw: "三角形", ja: "三角形"}
+    items:
+      - {c: "▲", n: {en: "Black Up-Pointing Triangle", zh-tw: "實心上三角", ja: "黒い上三角"}}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "空心上三角", ja: "白い上三角"}}
+      - {c: "▼", n: {en: "Black Down-Pointing Triangle", zh-tw: "實心下三角", ja: "黒い下三角"}}
+      - {c: "▽", n: {en: "White Down-Pointing Triangle", zh-tw: "空心下三角", ja: "白い下三角"}}
+      - {c: "◢", n: {en: "Black Lower Right Triangle", zh-tw: "右下直角三角", ja: "右下の直角三角形"}}
+      - {c: "◣", n: {en: "Black Lower Left Triangle", zh-tw: "左下直角三角", ja: "左下の直角三角形"}}
+      - {c: "◤", n: {en: "Black Upper Left Triangle", zh-tw: "左上直角三角", ja: "左上の直角三角形"}}
+      - {c: "◥", n: {en: "Black Upper Right Triangle", zh-tw: "右上直角三角", ja: "右上の直角三角形"}}
+      - {c: "◸", n: {en: "Upper Left Triangle", zh-tw: "左上空心三角", ja: "左上の白い三角"}}
+      - {c: "◹", n: {en: "Upper Right Triangle", zh-tw: "右上空心三角", ja: "右上の白い三角"}}
+      - {c: "◺", n: {en: "Lower Left Triangle", zh-tw: "左下空心三角", ja: "左下の白い三角"}}
+      - {c: "◿", n: {en: "Lower Right Triangle", zh-tw: "右下空心三角", ja: "右下の白い三角"}}
+      - {c: "⊿", n: {en: "Right Triangle", zh-tw: "直角三角形", ja: "直角三角形"}}
+      - {c: "◬", n: {en: "White Up-Pointing Triangle with Dot", zh-tw: "中間有點的三角", ja: "点付きの三角"}}
+  - key: diamonds
+    name: {en: "Diamonds and Polygons", zh-tw: "菱形與多邊形", ja: "ひし形・多角形"}
+    items:
+      - {c: "◆", n: {en: "Black Diamond", zh-tw: "實心菱形", ja: "黒ひし形"}, tags: ["diamond", "菱形"]}
+      - {c: "◇", n: {en: "White Diamond", zh-tw: "空心菱形", ja: "白ひし形"}, tags: ["diamond", "菱形"]}
+      - {c: "◈", n: {en: "White Diamond Containing Black Small Diamond", zh-tw: "菱中菱", ja: "ひし形の中の黒ひし形"}}
+      - {c: "❖", n: {en: "Black Diamond Minus White X", zh-tw: "四菱形", ja: "四つのひし形"}}
+      - {c: "⬥", n: {en: "Black Medium Diamond", zh-tw: "實心中菱形", ja: "黒い中ひし形"}}
+      - {c: "⬦", n: {en: "White Medium Diamond", zh-tw: "空心中菱形", ja: "白い中ひし形"}}
+      - {c: "⬧", n: {en: "Black Medium Lozenge", zh-tw: "實心中菱形 ( 窄 )", ja: "黒い中ひし形 ( 細 )"}}
+      - {c: "⬨", n: {en: "White Medium Lozenge", zh-tw: "空心中菱形 ( 窄 )", ja: "白い中ひし形 ( 細 )"}}
+      - {c: "♦", n: {en: "Black Diamond Suit", zh-tw: "方塊 ( 撲克牌 )", ja: "ダイヤ ( トランプ )"}}
+      - {c: "♢", n: {en: "White Diamond Suit", zh-tw: "空心方塊 ( 撲克牌 )", ja: "白いダイヤ ( トランプ )"}}
+      - {c: "⬟", n: {en: "Black Pentagon", zh-tw: "實心五邊形", ja: "黒い五角形"}, tags: ["pentagon"]}
+      - {c: "⬠", n: {en: "White Pentagon", zh-tw: "空心五邊形", ja: "白い五角形"}, tags: ["pentagon"]}
+      - {c: "⬢", n: {en: "Black Hexagon", zh-tw: "實心六邊形", ja: "黒い六角形"}, tags: ["hexagon"]}
+      - {c: "⬡", n: {en: "White Hexagon", zh-tw: "空心六邊形", ja: "白い六角形"}, tags: ["hexagon"]}
+      - {c: "⬣", n: {en: "Horizontal Black Hexagon", zh-tw: "橫向實心六邊形", ja: "横向きの黒い六角形"}}
+      - {c: "⯃", n: {en: "Horizontal Black Octagon", zh-tw: "實心八邊形", ja: "黒い八角形"}, tags: ["octagon"]}
+      - {c: "🔶", n: {en: "Large Orange Diamond", zh-tw: "橘色大菱形", ja: "オレンジの大きなひし形"}}
+      - {c: "🔷", n: {en: "Large Blue Diamond", zh-tw: "藍色大菱形", ja: "青い大きなひし形"}}
+      - {c: "🔸", n: {en: "Small Orange Diamond", zh-tw: "橘色小菱形", ja: "オレンジの小さなひし形"}}
+      - {c: "🔹", n: {en: "Small Blue Diamond", zh-tw: "藍色小菱形", ja: "青い小さなひし形"}}
+  - key: box-drawing
+    name: {en: "Box Drawing Lines", zh-tw: "框線", ja: "罫線"}
+    desc: {en: "Line pieces for drawing frames and tables in plain text. They line up only in a monospaced font, such as a code block.", zh-tw: "用純文字畫框或表格的線段. 只有在等寬字型 ( 例如程式碼區塊 ) 才會完全對齊.", ja: "テキストで枠や表を描くための罫線です. きれいにそろうのは等幅フォント ( コードブロックなど ) のときだけです."}
+    items:
+      - {c: "─", n: {en: "Box Drawings Light Horizontal", zh-tw: "細橫線", ja: "横線 ( 細 )"}, tags: ["line", "線"]}
+      - {c: "│", n: {en: "Box Drawings Light Vertical", zh-tw: "細直線", ja: "縦線 ( 細 )"}}
+      - {c: "┌", n: {en: "Box Drawings Light Down and Right", zh-tw: "左上角", ja: "左上の角"}}
+      - {c: "┐", n: {en: "Box Drawings Light Down and Left", zh-tw: "右上角", ja: "右上の角"}}
+      - {c: "└", n: {en: "Box Drawings Light Up and Right", zh-tw: "左下角", ja: "左下の角"}}
+      - {c: "┘", n: {en: "Box Drawings Light Up and Left", zh-tw: "右下角", ja: "右下の角"}}
+      - {c: "├", n: {en: "Box Drawings Light Vertical and Right", zh-tw: "左 T 字", ja: "左の T 字"}}
+      - {c: "┤", n: {en: "Box Drawings Light Vertical and Left", zh-tw: "右 T 字", ja: "右の T 字"}}
+      - {c: "┬", n: {en: "Box Drawings Light Down and Horizontal", zh-tw: "上 T 字", ja: "上の T 字"}}
+      - {c: "┴", n: {en: "Box Drawings Light Up and Horizontal", zh-tw: "下 T 字", ja: "下の T 字"}}
+      - {c: "┼", n: {en: "Box Drawings Light Vertical and Horizontal", zh-tw: "十字", ja: "十字"}}
+      - {c: "━", n: {en: "Box Drawings Heavy Horizontal", zh-tw: "粗橫線", ja: "横線 ( 太 )"}}
+      - {c: "┃", n: {en: "Box Drawings Heavy Vertical", zh-tw: "粗直線", ja: "縦線 ( 太 )"}}
+      - {c: "┏", n: {en: "Box Drawings Heavy Down and Right", zh-tw: "粗左上角", ja: "左上の角 ( 太 )"}}
+      - {c: "┓", n: {en: "Box Drawings Heavy Down and Left", zh-tw: "粗右上角", ja: "右上の角 ( 太 )"}}
+      - {c: "┗", n: {en: "Box Drawings Heavy Up and Right", zh-tw: "粗左下角", ja: "左下の角 ( 太 )"}}
+      - {c: "┛", n: {en: "Box Drawings Heavy Up and Left", zh-tw: "粗右下角", ja: "右下の角 ( 太 )"}}
+      - {c: "═", n: {en: "Box Drawings Double Horizontal", zh-tw: "雙橫線", ja: "二重横線"}}
+      - {c: "║", n: {en: "Box Drawings Double Vertical", zh-tw: "雙直線", ja: "二重縦線"}}
+      - {c: "╔", n: {en: "Box Drawings Double Down and Right", zh-tw: "雙線左上角", ja: "二重線の左上"}}
+      - {c: "╗", n: {en: "Box Drawings Double Down and Left", zh-tw: "雙線右上角", ja: "二重線の右上"}}
+      - {c: "╚", n: {en: "Box Drawings Double Up and Right", zh-tw: "雙線左下角", ja: "二重線の左下"}}
+      - {c: "╝", n: {en: "Box Drawings Double Up and Left", zh-tw: "雙線右下角", ja: "二重線の右下"}}
+      - {c: "╠", n: {en: "Box Drawings Double Vertical and Right", zh-tw: "雙線左 T 字", ja: "二重線の左 T 字"}}
+      - {c: "╣", n: {en: "Box Drawings Double Vertical and Left", zh-tw: "雙線右 T 字", ja: "二重線の右 T 字"}}
+      - {c: "╬", n: {en: "Box Drawings Double Vertical and Horizontal", zh-tw: "雙線十字", ja: "二重線の十字"}}
+      - {c: "╭", n: {en: "Box Drawings Light Arc Down and Right", zh-tw: "圓角左上", ja: "丸い左上の角"}}
+      - {c: "╮", n: {en: "Box Drawings Light Arc Down and Left", zh-tw: "圓角右上", ja: "丸い右上の角"}}
+      - {c: "╰", n: {en: "Box Drawings Light Arc Up and Right", zh-tw: "圓角左下", ja: "丸い左下の角"}}
+      - {c: "╯", n: {en: "Box Drawings Light Arc Up and Left", zh-tw: "圓角右下", ja: "丸い右下の角"}}
+      - {c: "╱", n: {en: "Box Drawings Light Diagonal Upper Right to Lower Left", zh-tw: "斜線 ( 右上 )", ja: "斜線 ( 右上がり )"}}
+      - {c: "╲", n: {en: "Box Drawings Light Diagonal Upper Left to Lower Right", zh-tw: "斜線 ( 左上 )", ja: "斜線 ( 右下がり )"}}
+      - {c: "┄", n: {en: "Box Drawings Light Triple Dash Horizontal", zh-tw: "細虛線", ja: "点線 ( 細 )"}, tags: ["dashed"]}
+      - {c: "┅", n: {en: "Box Drawings Heavy Triple Dash Horizontal", zh-tw: "粗虛線", ja: "点線 ( 太 )"}, tags: ["dashed"]}
+  - key: blocks
+    name: {en: "Blocks and Shades", zh-tw: "色塊與漸層", ja: "ブロックと網掛け"}
+    desc: {en: "The rising bars ▁▂▃▄▅▆▇█ make a tiny text chart.", zh-tw: "▁▂▃▄▅▆▇█ 由低到高, 可以拼成文字版的小圖表.", ja: "▁▂▃▄▅▆▇█ を並べると文字だけで小さなグラフが作れます."}
+    items:
+      - {c: "█", n: {en: "Full Block", zh-tw: "全滿色塊", ja: "全角ブロック"}, tags: ["block"]}
+      - {c: "▓", n: {en: "Dark Shade", zh-tw: "深色漸層", ja: "濃い網掛け"}}
+      - {c: "▒", n: {en: "Medium Shade", zh-tw: "中色漸層", ja: "中間の網掛け"}}
+      - {c: "░", n: {en: "Light Shade", zh-tw: "淺色漸層", ja: "薄い網掛け"}}
+      - {c: "▀", n: {en: "Upper Half Block", zh-tw: "上半色塊", ja: "上半分のブロック"}}
+      - {c: "▄", n: {en: "Lower Half Block", zh-tw: "下半色塊", ja: "下半分のブロック"}}
+      - {c: "▌", n: {en: "Left Half Block", zh-tw: "左半色塊", ja: "左半分のブロック"}}
+      - {c: "▐", n: {en: "Right Half Block", zh-tw: "右半色塊", ja: "右半分のブロック"}}
+      - {c: "▁", n: {en: "Lower One Eighth Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▂", n: {en: "Lower One Quarter Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▃", n: {en: "Lower Three Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▅", n: {en: "Lower Five Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▆", n: {en: "Lower Three Quarters Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▇", n: {en: "Lower Seven Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▉", n: {en: "Left Seven Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▊", n: {en: "Left Three Quarters Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▋", n: {en: "Left Five Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▍", n: {en: "Left Three Eighths Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▎", n: {en: "Left One Quarter Block", zh-tw: "色塊", ja: "ブロック"}}
+      - {c: "▏", n: {en: "Left One Eighth Block", zh-tw: "色塊", ja: "ブロック"}}
+about:
+  - h:
+      en: "Drawing Frames with Text"
+      zh-tw: "用文字畫框"
+      ja: "文字で枠を描く"
+    p:
+      en: "Box drawing characters were made for text screens, and they still work wherever a monospaced font is used: code comments, README files, terminal output and code blocks in chat apps. For example:\n\n<pre class=\"mt-sym-pre\">┌──────────┐\n│ maketext │\n└──────────┘</pre>\n\nIn normal proportional text the pieces will not line up exactly, so for social posts use shapes like ■ ● ◆ as bullets or dividers instead."
+      zh-tw: "框線字元原本是為文字畫面設計的, 現在在使用等寬字型的地方依然好用: 程式註解、README、終端機輸出, 以及聊天軟體的程式碼區塊. 例如:\n\n<pre class=\"mt-sym-pre\">┌──────────┐\n│ maketext │\n└──────────┘</pre>\n\n一般文字不是等寬, 線段不會完全對齊; 在社群貼文裡, 改用 ■ ● ◆ 這類圖形當項目符號或分隔線比較好看."
+      ja: "罫線はもともとテキスト画面のための文字で、等幅フォントを使う場所なら今でも活躍します: コードのコメント、README、ターミナルの出力、チャットのコードブロックなど. 例:\n\n<pre class=\"mt-sym-pre\">┌──────────┐\n│ maketext │\n└──────────┘</pre>\n\n普通の文章は等幅ではないので線がずれます. SNS の投稿では ■ ● ◆ などを箇条書きや区切りに使うのがおすすめです."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Alt codes with the numeric keypad: <kbd>Alt</kbd> + <kbd>254</kbd> ■, <kbd>Alt</kbd> + <kbd>219</kbd> █, <kbd>Alt</kbd> + <kbd>176</kbd> ░, <kbd>Alt</kbd> + <kbd>177</kbd> ▒, <kbd>Alt</kbd> + <kbd>178</kbd> ▓, <kbd>Alt</kbd> + <kbd>30</kbd> ▲, <kbd>Alt</kbd> + <kbd>31</kbd> ▼."
+      zh-tw: "數字鍵盤的 Alt 碼: <kbd>Alt</kbd> + <kbd>254</kbd> ■、<kbd>Alt</kbd> + <kbd>219</kbd> █、<kbd>Alt</kbd> + <kbd>176</kbd> ░、<kbd>Alt</kbd> + <kbd>30</kbd> ▲、<kbd>Alt</kbd> + <kbd>31</kbd> ▼. 微軟注音的符號表 (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>) 裡也有 ■ □ ● ○ ◆ ◇ ▲ △ 與框線."
+      ja: "日本語入力で「しかく」→ ■ □、「まる」→ ● ○ ◎、「さんかく」→ ▲ △、「ひしがた」→ ◆ ◇、「けいせん」→ ─ │ ┌ などに変換できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "In the Character Viewer, pick Geometric Shapes or Box Drawing from the sidebar (add them with the ⋯ menu › Customize List if they are not shown)."
+      zh-tw: "字元檢視器的側邊欄選「幾何圖形」或「框線」; 如果沒看到, 從左上角選單 › 自訂列表把它們加進來."
+      ja: "文字ビューアのサイドバーで「図形」や「罫線」を選びます ( なければメニューの「リストをカスタマイズ」で追加 ). 日本語入力の「しかく」「まる」「けいせん」変換も使えます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Colored squares and circles (🟥 🔴 🔷) are on the emoji keyboard; the plain shapes are easiest to copy from this page."
+      zh-tw: "彩色方塊與圓形 (🟥 🔴 🔷) 在表情鍵盤裡; 單色的圖形從這頁複製最方便."
+      ja: "色付きの四角や丸 (🟥 🔴 🔷) は絵文字キーボードにあります. 日本語キーボードなら「しかく」「まる」でも変換できます."
+compat: {en: "All shapes on this page except the octagon ⯃ are in standard system fonts. On iPhone and Android a few shapes (◼ ◻ ◾ ◽ ▪ ▫) may be drawn as small emoji instead of plain text.", zh-tw: "本頁除了八邊形 ⯃ 以外, 都在系統內建字型裡. iPhone 與 Android 上 ◼ ◻ ◾ ◽ ▪ ▫ 可能會顯示成小表情, 而不是單色文字.", ja: "八角形 ⯃ 以外はすべて標準のシステムフォントにあります. iPhone や Android では ◼ ◻ ◾ ◽ ▪ ▫ が文字ではなく小さな絵文字になることがあります."}
+faq:
+  - q:
+      en: "Why is my text box crooked?"
+      zh-tw: "為什麼我畫的框歪掉了?"
+      ja: "罫線の枠がずれるのはなぜ?"
+    a:
+      en: "Box drawing lines only line up in a monospaced font. Put the box inside a code block (``` in Discord, Slack or Markdown)."
+      zh-tw: "框線只有在等寬字型下才會對齊. 把它放進程式碼區塊裡 ( Discord、Slack、Markdown 的 ``` )."
+      ja: "罫線は等幅フォントでないとそろいません. コードブロック ( Discord・Slack・Markdown の ``` ) に入れてください."
+related: [check-marks, arrows, punctuation]

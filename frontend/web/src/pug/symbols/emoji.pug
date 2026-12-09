@@ -1,0 +1,75 @@
+//- view
+//- emoji /symbols/emoji/ ( S2 ). 資料: symbols/_emoji-data.pug ( EMOJI, 由 tool/maketext/build-emoji.ls 產生 ), 介面文字: src/sections/symbols/emoji.yaml
+//- 全部 emoji 在伺服器端輸出 ( SEO ), 每個是精簡的 button.mt-sym.mt-emo: data-c / data-n ( 目前語言的名稱 ) / data-q ( 搜尋字串: 目前語言與英文的名稱及關鍵字 ),
+//- 有膚色的加 data-sk ( 五種膚色, 空白分隔 ). 大分類是 .mt-sym-group, 小分類也是 ( 巢狀 ), 搜尋時沒有結果的會一起隱藏.
+//- 搜尋 / 複製 / 最近複製沿用 symbols/index.ls; 膚色與複製框在 src/ls/symbols/emoji.ls
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  include /symbols/_emoji-data.pug
+  -
+    // 資料欄位: [emoji, en 名稱, en 關鍵字, zh-tw 名稱, zh-tw 關鍵字, ja 名稱, ja 關鍵字, 膚色變體]
+    var col = {en: 1, "zh-tw": 3, ja: 5}[lng] || 1;
+    var byG = {};
+    EMOJI.groups.forEach(function(g) { byG[g.g] = g; });
+    var subs = page.subs || {};
+    var ui = function(o) { return t(o); };
+    var TXT = {
+      hint: {en: "Click an emoji to copy it. It is also added to the copy box at the bottom, so you can copy several at once.", "zh-tw": "點一下 emoji 就複製, 同時會加進下方的複製框, 可以一次複製好幾個.", ja: "絵文字をクリックするとコピーされ、下のコピーボックスにも追加されます. まとめてコピーもできます."},
+      box: {en: "Copy box", "zh-tw": "複製框", ja: "コピーボックス"},
+      ph: {en: "Click emoji to collect them here. You can also type and edit.", "zh-tw": "點 emoji 會收集到這裡, 也可以直接打字修改.", ja: "クリックした絵文字がここに集まります. 直接入力・編集もできます."},
+      copy: {en: "Copy all", "zh-tw": "全部複製", ja: "すべてコピー"},
+      back: {en: "Delete last", "zh-tw": "刪除最後一個", ja: "最後を削除"},
+      clear: {en: "Clear", "zh-tw": "清除", ja: "消去"},
+      tone: {en: "Skin tone", "zh-tw": "膚色", ja: "肌の色"},
+      tones: [
+        {en: "Default (yellow)", "zh-tw": "預設 ( 黃色 )", ja: "標準 (黄色)"},
+        {en: "Light", "zh-tw": "淺膚色", ja: "明るい肌"},
+        {en: "Medium-light", "zh-tw": "中淺膚色", ja: "やや明るい肌"},
+        {en: "Medium", "zh-tw": "中等膚色", ja: "中間の肌"},
+        {en: "Medium-dark", "zh-tw": "中深膚色", ja: "やや濃い肌"},
+        {en: "Dark", "zh-tw": "深膚色", ja: "濃い肌"}
+      ],
+      count: {en: "%d emoji · Emoji %v", "zh-tw": "共 %d 個 · Emoji %v", ja: "全 %d 個 · Emoji %v"}
+    };
+    var total = 0;
+    EMOJI.groups.forEach(function(g) { g.subs.forEach(function(s) { total += s.list.length; }); });
+    var TONE = [0, 0x1F3FB, 0x1F3FC, 0x1F3FD, 0x1F3FE, 0x1F3FF].map(function(c) { return c ? String.fromCodePoint(c) : ""; });
+  +symHero()
+  #info: .inner.mt-sym-info.mt-emo-page
+    +symBar()
+    p.mt-sym-hint.mt-emo-hint.text-muted
+      | #{ui(TXT.hint)}
+      small.mt-emo-count  #{ui(TXT.count).replace("%d", total).replace("%v", EMOJI.max + ".0")}
+    .mt-sym-groups
+      each gi in (page.groups || [])
+        - var g = byG[gi.g]
+        if g && g.subs.length
+          section.mt-sym-group(id="g-" + gi.key)
+            h2.mt-sym-gname= t(gi.name)
+            each s in g.subs
+              section.mt-sym-group.mt-emo-sub
+                h3.mt-emo-sname= t(subs[s.s]) || s.s
+                .mt-emo-grid
+                  each e in s.list
+                    - var n = e[col] || e[1], q = [e[0], e[col], e[col + 1]].concat(col == 1 ? [] : [e[1], e[2]]).join(" ").toLowerCase()
+                    button.mt-sym.mt-emo(type="button",data-c=e[0],data-n=n,data-q=q,data-sk=e[7] || null)= e[0]
+      p.mt-sym-none.text-muted(hidden)= locals.__sym.ui("none")
+    //- 複製框與膚色: 固定在畫面下方 ( sticky ), 捲過 emoji 區之後回到原位
+    .mt-emo-dock(data-copied=locals.__sym.ui("copied"),data-failed=locals.__sym.ui("failed"))
+      .mt-emo-tones(role="radiogroup",aria-label=ui(TXT.tone))
+        span.mt-emo-tl= ui(TXT.tone)
+        each tn, i in TXT.tones
+          button.mt-emo-tone(type="button",role="radio",data-tone=i,title=ui(tn),aria-label=ui(tn),aria-checked=i == 0 ? "true" : "false",class=i == 0 ? "on" : null)= String.fromCodePoint(0x270B) + TONE[i]
+      .mt-emo-box
+        textarea.form-control(rows="1",placeholder=ui(TXT.ph),aria-label=ui(TXT.box))
+        .mt-emo-btns
+          button.btn.btn-sm.btn-dark.mt-emo-copy(type="button") #[i.fa.fa-copy] #{ui(TXT.copy)}
+          button.btn.btn-sm.btn-outline-secondary.mt-emo-back(type="button",title=ui(TXT.back),aria-label=ui(TXT.back)): i.fa.fa-long-arrow-left
+          button.btn.btn-sm.btn-outline-secondary.mt-emo-clear(type="button")= ui(TXT.clear)
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()
+  +script("/js/symbols/emoji.js")

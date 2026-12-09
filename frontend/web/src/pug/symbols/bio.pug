@@ -1,0 +1,10 @@
+//- view
+//- IG / 社群自介符號 /symbols/bio/ ( S2, 資料: src/sections/symbols/bio.yaml ). 整頁用 +s2Page ( symbols/_s2.pug ):
+//- 模板 ( layout tpl, 多行整段複製 ), 小圖示 / 項目符號 ( 一般格子 ), 短分隔線 ( layout lines ). 互動沿用 symbols/index.ls
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  +s2Page()
+block script
+  +symScript()

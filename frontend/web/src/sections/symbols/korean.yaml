@@ -1,0 +1,114 @@
+# 韓文表情與 Hangul 符號 /symbols/korean/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
+langs: [ko]
+order: 64
+name: {en: "Korean Symbols", ko: "한글 특수문자"}
+h1: {en: "Korean Symbols ㅋㅋ ㅠㅠ ㉠ ㉮", ko: "한글 특수문자 ㅋㅋ ㅠㅠ ㉠ ㉮"}
+title: {en: "Korean Symbols ㅋㅋ ㅠㅠ & Hangul Characters ㉠ ㉮ ㈜ - Copy and Paste · maketext.io", ko: "한글 특수문자 복사 ㉠ ㉮ ㈜ · ㅋㅋ ㅠㅠ 초성 이모티콘 모음 · maketext.io"}
+desc:
+  en: "Copy and paste Korean chat emoticons (ㅋㅋ, ㅠㅠ, ㅎㅎ, ㅇㅇ) with their meanings, Hangul letters ㄱ ㅏ, circled and parenthesized Hangul ㉠ ㉮ ㈀ ㈜, the won sign ₩ and Korean-style kaomoji."
+  ko: "클릭 한 번으로 복사하는 한글 특수문자: ㅋㅋ ㅠㅠ ㅎㅎ 같은 초성 이모티콘, 동그라미 한글 ㉠ ㉮, 괄호 한글 ㈀ ㈜, 자음·모음, 원화 기호 ₩, 귀여운 한국식 이모티콘까지 모았습니다."
+groups:
+  - key: chat
+    name: {en: "Chat Emoticons (Choseong)", ko: "초성 이모티콘"}
+    desc: {en: "Korean chats use the first consonants or vowels of a word as emoticons. Repeat a letter to make it stronger: ㅋㅋㅋㅋ is a bigger laugh than ㅋㅋ.", ko: "채팅에서 자주 쓰는 초성·모음 표현입니다. 글자를 여러 번 쓰면 느낌이 강해집니다 ( ㅋㅋ < ㅋㅋㅋㅋ )."}
+    layout: list
+    items:
+      - {c: "ㅋㅋ", n: {en: "Laughing (\"kk\", from 크크)", ko: "웃음 ( 크크 )"}, tags: ["lol", "laugh", "웃음", "kk"]}
+      - {c: "ㅋㅋㅋㅋㅋ", n: {en: "Laughing hard", ko: "빵 터진 웃음"}, tags: ["lol", "laugh", "웃음"]}
+      - {c: "ㅎㅎ", n: {en: "Gentle laugh, smile (\"hehe\")", ko: "웃음 ( 흐흐, 히히 )"}, tags: ["hehe", "smile", "웃음"]}
+      - {c: "ㅠㅠ", n: {en: "Crying: two streaming eyes", ko: "울음 ( 눈물 )"}, tags: ["cry", "sad", "울음", "눈물"]}
+      - {c: "ㅜㅜ", n: {en: "Crying, softer", ko: "울음"}, tags: ["cry", "sad", "울음"]}
+      - {c: "ㅠㅅㅠ", n: {en: "Crying with a small mouth", ko: "울먹울먹"}, tags: ["cry", "울음"]}
+      - {c: "ㅇㅇ", n: {en: "Yes, OK (from 응응)", ko: "응응, 그래"}, tags: ["yes", "ok", "응"]}
+      - {c: "ㄴㄴ", n: {en: "No no (from 노노)", ko: "노노, 아니"}, tags: ["no", "아니"]}
+      - {c: "ㅇㅋ", n: {en: "OK (from 오케이)", ko: "오케이"}, tags: ["ok", "오케이"]}
+      - {c: "ㄱㄱ", n: {en: "Let's go (from 고고)", ko: "고고, 가자"}, tags: ["go", "고고"]}
+      - {c: "ㄷㄷ", n: {en: "Shaking, scared or amazed (from 덜덜)", ko: "덜덜, 후덜덜"}, tags: ["scared", "wow", "덜덜"]}
+      - {c: "ㅊㅋ", n: {en: "Congrats (from 축하)", ko: "축하"}, tags: ["congrats", "축하"]}
+      - {c: "ㄱㅅ", n: {en: "Thanks (from 감사)", ko: "감사"}, tags: ["thanks", "감사"]}
+      - {c: "ㅈㅅ", n: {en: "Sorry (from 죄송)", ko: "죄송"}, tags: ["sorry", "죄송"]}
+      - {c: "ㅂㅂ", n: {en: "Bye-bye (from 바이바이)", ko: "바이바이"}, tags: ["bye", "바이"]}
+      - {c: "ㅎㅇ", n: {en: "Hi (from 하이)", ko: "하이"}, tags: ["hi", "hello", "하이"]}
+      - {c: "ㄹㅇ", n: {en: "For real (from 리얼)", ko: "리얼, 진짜"}, tags: ["real", "진짜"]}
+      - {c: "ㅡㅡ", n: {en: "Annoyed, flat stare", ko: "정색, 짜증"}, tags: ["annoyed", "짜증"]}
+      - {c: "^^", n: {en: "Smiling eyes", ko: "웃는 눈"}, tags: ["smile", "웃음"]}
+      - {c: ";;", n: {en: "Sweat drops: awkward", ko: "식은땀, 당황"}, tags: ["awkward", "당황"]}
+      - {c: "ㅡㅡ;;", n: {en: "Annoyed and awkward", ko: "어이없음"}, tags: ["annoyed", "어이없음"]}
+      - {c: "OTL", n: {en: "Kneeling in despair", ko: "좌절"}, tags: ["orz", "좌절"]}
+  - key: kaomoji
+    name: {en: "Korean-style Kaomoji", ko: "한국식 이모티콘"}
+    desc: {en: "Faces that use Hangul letters: ㅅ as a cat mouth, ㅂ as an open mouth, ㅇ as round eyes.", ko: "한글 자모로 만든 얼굴 이모티콘입니다. ㅅ은 입, ㅇ은 동그란 눈이 됩니다."}
+    layout: list
+    items:
+      - {c: "ㅇㅅㅇ", n: {en: "Blank stare", ko: "멍"}, tags: ["face"]}
+      - {c: "ㅇㅁㅇ", n: {en: "Surprised", ko: "놀람"}, tags: ["surprised", "놀람"]}
+      - {c: "ㅎㅅㅎ", n: {en: "Happy", ko: "헤헤"}, tags: ["happy"]}
+      - {c: "ㅍㅅㅍ", n: {en: "Squinting", ko: "실눈"}}
+      - {c: "(｡•́ㅅ•̀｡)", n: {en: "Pouting", ko: "삐짐"}, tags: ["pout", "삐짐"]}
+      - {c: "(๑•̀ㅂ•́)و✧", n: {en: "Fighting! (you can do it)", ko: "화이팅"}, tags: ["fighting", "화이팅", "파이팅"]}
+      - {c: "( ･ㅂ･)و", n: {en: "Let's go", ko: "가즈아"}, tags: ["fighting", "화이팅"]}
+      - {c: "(ﾉ≧ڡ≦)", n: {en: "Oops, teasing", ko: "메롱"}, tags: ["메롱"]}
+      - {c: "ʕ•ᴥ•ʔ", n: {en: "Bear", ko: "곰"}, tags: ["bear", "곰"]}
+      - {c: "(っ˘ω˘ς )", n: {en: "Hugging", ko: "포옹"}, tags: ["hug", "포옹"]}
+      - {c: "♡´・ᴗ・`♡", n: {en: "Lovely", ko: "사랑스러움"}, tags: ["love", "사랑"]}
+      - {c: "ㅠ_ㅠ", n: {en: "Crying face", ko: "우는 얼굴"}, tags: ["cry", "울음"]}
+  - key: consonants
+    name: {en: "Hangul Consonants", ko: "자음"}
+    items: "ㄱ ㄲ ㄳ ㄴ ㄵ ㄶ ㄷ ㄸ ㄹ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅁ ㅂ ㅃ ㅄ ㅅ ㅆ ㅇ ㅈ ㅉ ㅊ ㅋ ㅌ ㅍ ㅎ"
+  - key: vowels
+    name: {en: "Hangul Vowels", ko: "모음"}
+    items: "ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅘ ㅙ ㅚ ㅛ ㅜ ㅝ ㅞ ㅟ ㅠ ㅡ ㅢ ㅣ"
+  - key: archaic
+    name: {en: "Archaic Hangul Letters", ko: "옛한글 자모"}
+    desc: {en: "Letters no longer used in modern Korean.", ko: "현대 한국어에서는 쓰지 않는 옛 자모입니다."}
+    items: "ㅿ ㆁ ㆆ ㆍ ㆎ ㅸ ㅱ ㅹ ㆅ ㆀ"
+  - key: circled-consonant
+    name: {en: "Circled Hangul Consonants", ko: "동그라미 자음"}
+    desc: {en: "Often used as list markers in Korean documents and exam papers.", ko: "문서나 시험지에서 항목 번호로 많이 씁니다."}
+    items: "㉠ ㉡ ㉢ ㉣ ㉤ ㉥ ㉦ ㉧ ㉨ ㉩ ㉪ ㉫ ㉬ ㉭"
+  - key: circled-syllable
+    name: {en: "Circled Hangul Syllables", ko: "동그라미 한글"}
+    items: "㉮ ㉯ ㉰ ㉱ ㉲ ㉳ ㉴ ㉵ ㉶ ㉷ ㉸ ㉹ ㉺ ㉻"
+  - key: paren-consonant
+    name: {en: "Parenthesized Hangul", ko: "괄호 한글"}
+    items: "㈀ ㈁ ㈂ ㈃ ㈄ ㈅ ㈆ ㈇ ㈈ ㈉ ㈊ ㈋ ㈌ ㈍ ㈎ ㈏ ㈐ ㈑ ㈒ ㈓ ㈔ ㈕ ㈖ ㈗ ㈘ ㈙ ㈚ ㈛"
+  - key: special
+    name: {en: "Korean Special Marks", ko: "한국 특수 기호"}
+    layout: list
+    items:
+      - {c: "㈜", n: {en: "Jusikhoesa (Co., Ltd.)", ko: "주식회사"}, tags: ["company", "주식회사", "주"]}
+      - {c: "㈝", n: {en: "Ojeon (a.m.)", ko: "오전"}, tags: ["am", "오전"]}
+      - {c: "㈞", n: {en: "Ohu (p.m.)", ko: "오후"}, tags: ["pm", "오후"]}
+      - {c: "㉼", n: {en: "Chamgo (reference)", ko: "참고"}, tags: ["note", "참고"]}
+      - {c: "㉽", n: {en: "Jueui (caution)", ko: "주의"}, tags: ["caution", "주의"]}
+      - {c: "㉾", n: {en: "Circled 우 (Korean postal mark)", ko: "동그라미 우 ( 우편 )"}, tags: ["postal", "우편", "우"]}
+      - {c: "㉿", n: {en: "Korean Standard (KS) mark", ko: "KS 마크"}, tags: ["ks", "standard"]}
+      - {c: "₩", n: {en: "Won sign", ko: "원화 기호"}, tags: ["won", "money", "원", "돈"]}
+      - {c: "￦", n: {en: "Won sign, full-width", ko: "원화 기호 ( 전각 )"}, tags: ["won", "원"]}
+      - {c: "〓", n: {en: "Geta mark (often used as ＝ decoration)", ko: "게타 기호"}}
+      - {c: "※", n: {en: "Reference mark", ko: "참고표"}, tags: ["note", "참고"]}
+      - {c: "「」", n: {en: "Corner brackets", ko: "낫표"}, tags: ["bracket", "괄호"]}
+      - {c: "『』", n: {en: "Double corner brackets", ko: "겹낫표"}, tags: ["bracket", "괄호"]}
+about:
+  - h: {en: "Korean Chat Emoticons", ko: "초성 이모티콘이란"}
+    p:
+      en: "Korean keyboards make it easy to type a single consonant or vowel, so Korean chats are full of letter-only emoticons. ㅋㅋ is laughter (from 크크), ㅎㅎ is a softer laugh, and ㅠㅠ or ㅜㅜ are crying eyes with streaming tears. Abbreviations like ㅇㅇ (yes), ㄱㅅ (thanks) and ㅈㅅ (sorry) use the first consonant of each syllable, called choseong.\n\nThe circled and parenthesized Hangul in the lower half of this page are mostly used in documents: ㉠ ㉡ ㉢ number items in exam questions, and ㈜ stands for 주식회사, the Korean equivalent of \"Co., Ltd.\""
+      ko: "한글 자판으로는 자음이나 모음 하나만 치기 쉬워서, 채팅에서는 ㅋㅋ, ㅎㅎ, ㅠㅠ 같은 초성 이모티콘을 많이 씁니다. ㅇㅇ ( 응응 ), ㄱㅅ ( 감사 ), ㅈㅅ ( 죄송 ) 처럼 단어의 초성만 따서 줄여 쓰기도 합니다.\n\n아래쪽의 동그라미 한글 ㉠ ㉡ ㉢ 과 괄호 한글은 주로 문서와 시험지의 항목 번호에 쓰이고, ㈜ 는 \"주식회사\"를 줄인 기호입니다. 원하는 기호를 클릭하면 바로 복사됩니다."
+howto:
+  - h: {en: "Korean keyboard: consonant + Hanja key", ko: "한글 자음 + 한자 키"}
+    p:
+      en: "On Windows with the Korean IME, type a consonant and press the <kbd>Hanja</kbd> key (or right <kbd>Ctrl</kbd>) to open a symbol list. Each consonant opens a different set: ㅁ for shapes (★ ♥), ㅅ for circled and parenthesized Hangul (㉠ ㉮ ㈀), ㅇ for circled letters and numbers (ⓐ ①), ㄷ for math and ㄹ for units."
+      ko: "Windows 한글 입력기에서 자음을 입력하고 <kbd>한자</kbd> 키 ( 또는 오른쪽 <kbd>Ctrl</kbd> ) 를 누르면 특수문자 목록이 열립니다. 자음마다 종류가 다릅니다. ㅁ: 도형 ( ★ ♥ ), ㅅ: 원·괄호 한글 ( ㉠ ㉮ ㈀ ), ㅇ: 원·괄호 영문과 숫자 ( ⓐ ① ), ㄷ: 수학 기호, ㄹ: 단위 기호. 목록에서 <kbd>Tab</kbd> 키를 누르면 전체 표로 볼 수 있습니다."
+  - h: {en: "Mac and phones", ko: "Mac과 휴대폰"}
+    p:
+      en: "On Mac press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> and search for \"hangul\" or \"circled hangul\". On phones, ㅋ ㅠ ㅎ are on the Korean keyboard; for ㉠ or ㈜ copy them here and save them as a text replacement."
+      ko: "Mac에서는 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> 로 문자 뷰어를 열고 \"hangul\"을 검색합니다. 휴대폰은 ㅋ ㅠ ㅎ 은 키보드로 바로 입력할 수 있고, ㉠ ㈜ 같은 기호는 여기서 복사한 뒤 텍스트 대치 ( 단축키 ) 에 등록해 두면 편합니다."
+compat: {en: "Modern Hangul letters and the circled and parenthesized Hangul show on any device with a Korean font. Archaic letters such as ㆍ ㅿ need a font that includes them.", ko: "현대 한글 자모와 동그라미·괄호 한글은 한글 글꼴이 있는 기기라면 모두 표시됩니다. ㆍ ㅿ 같은 옛한글은 해당 글자가 들어 있는 글꼴이 필요합니다."}
+faq:
+  - q: {en: "What does ㅋㅋ mean?", ko: "ㅋㅋ 뜻이 뭐예요?"}
+    a: {en: "It is laughter, like \"lol\" or \"haha\" in English. It comes from 크크, the sound of a chuckle. The more ㅋ, the funnier.", ko: "\"크크\"를 줄인 웃음 표현입니다. ㅋ를 많이 쓸수록 더 크게 웃는 느낌이 납니다."}
+  - q: {en: "What is the difference between ㅠㅠ and ㅜㅜ?", ko: "ㅠㅠ 와 ㅜㅜ 는 뭐가 달라요?"}
+    a: {en: "Both are crying eyes. ㅠㅠ has two tear streams per eye and feels a little more emotional; ㅜㅜ is softer. They are used interchangeably.", ko: "둘 다 눈물을 흘리는 눈입니다. ㅠㅠ 는 눈물 줄기가 두 개라 조금 더 슬픈 느낌이고, ㅜㅜ 는 가벼운 느낌입니다. 거의 같은 뜻으로 씁니다."}
+  - q: {en: "How do I type ㈜?", ko: "㈜ 는 어떻게 입력해요?"}
+    a: {en: "With the Korean IME on Windows, type ㄹ (the units list) and press the Hanja key, then look for ㈜. Or copy it from this page.", ko: "Windows 기본 한글 입력기에서는 ㄹ 을 입력하고 한자 키를 누르면 나오는 단위 기호 목록에서 ㈜ 를 고를 수 있습니다. 이 페이지에서 클릭해서 복사해도 됩니다."}
+related: [kaomoji, japanese, taiwan-emoticons, thai]
