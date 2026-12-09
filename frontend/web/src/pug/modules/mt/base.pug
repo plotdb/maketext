@@ -22,6 +22,8 @@ doctype html
 - var lng = locals.lng || "en"
 - var lngTag = {en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", ko: "ko", th: "th"}
 - var lngName = {en: "English", "zh-tw": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย"}
+//- 選單按鈕上的短名稱
+- var lngShort = {en: "EN", "zh-tw": "繁中", ja: "日本語", ko: "한국어", th: "ไทย"}
 - var ogLocale = {en: "en_US", "zh-tw": "zh_TW", ja: "ja_JP", ko: "ko_KR", th: "th_TH"}
 - function t(o) { return o == null ? "" : typeof o == "string" ? o : (o[lng] || o.en || ""); }
 - function lurl(u, l) { l = l || lng; return (l == "en" ? "" : "/" + l) + u; }

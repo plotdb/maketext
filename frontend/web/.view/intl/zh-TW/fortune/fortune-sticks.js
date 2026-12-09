@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, CN, JSON, Math, P, PY_G, PY_Z, R, S, String, T, alternates, asseturl, b64img, blockLoader, bundleurl, c, cn, cssLoader, cut, data, debug, decache, defer, description, escape, expl, faq, favicon, fullName, fun, gaIds, hashfile, libLoader, lng, lngName, lngTag, md5, mtNav, nav, noName, noindex, ogLocale, page, pageUrl, pinyin, poems, scriptLoader, sd, secPath, section, srcNote, sub, subUrl, thumb, thumbnail, title, toneName, url, version, webapp) {
+    (function (Array, CN, JSON, Math, Object, P, PY_G, PY_Z, R, S, String, T, alternates, asseturl, b64img, blockLoader, bundleurl, c, cn, cssLoader, cut, data, debug, decache, defer, description, escape, expl, faq, favicon, fullName, fun, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, noName, noindex, ogLocale, page, pageUrl, pinyin, poems, scriptLoader, sd, secPath, section, srcNote, sub, subUrl, thumb, thumbnail, title, toneName, url, version, webapp) {
       pug_mixins["poemList"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_html = pug_html + "\u003Cdiv class=\"fw-list\"\u003E";
@@ -199,6 +199,7 @@ var nav = true
 var lng = locals.lng || "en"
 var lngTag = {en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", ko: "ko", th: "th"}
 var lngName = {en: "English", "zh-tw": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย"}
+var lngShort = {en: "EN", "zh-tw": "繁中", ja: "日本語", ko: "한국어", th: "ไทย"}
 var ogLocale = {en: "en_US", "zh-tw": "zh_TW", ja: "ja_JP", ko: "ko_KR", th: "th_TH"}
 function t(o) { return o == null ? "" : typeof o == "string" ? o : (o[lng] || o.en || ""); }
 function lurl(u, l) { l = l || lng; return (l == "en" ? "" : "/" + l) + u; }
@@ -478,30 +479,38 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pa
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E";
-if (alternates && alternates.length > 1) {
-pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-lang\"\u003E\u003Ca class=\"dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-globe\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003E" + (pug_escape(null == (pug_interp = lngName[lng]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E";
-// iterate alternates
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown mt-nav-lang\"\u003E\u003Ca" + (" class=\"dropdown-toggle\""+" href=\"#\" data-toggle=\"dropdown\""+pug_attr("title", lngName[lng], true, true)) + "\u003E\u003Ci class=\"fa fa-globe\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003E" + (pug_escape(null == (pug_interp = lngShort[lng]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right shadow-sm\"\u003E";
+// iterate Object.keys(lngName)
 ;(function(){
-  var $$obj = alternates;
+  var $$obj = Object.keys(lngName);
   if ('number' == typeof $$obj.length) {
       for (var pug_index6 = 0, $$l = $$obj.length; pug_index6 < $$l; pug_index6++) {
-        var a = $$obj[pug_index6];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+        var l = $$obj[pug_index6];
+var a = (alternates || [{lng: "en", href: pageUrl || "/"}]).find(function(x) { return x.lng == l; })
+if (a) {
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",l == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[l], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+else {
+pug_html = pug_html + "\u003Cspan class=\"dropdown-item disabled\" title=\"not available for this page yet\"\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
       }
   } else {
     var $$l = 0;
     for (var pug_index6 in $$obj) {
       $$l++;
-      var a = $$obj[pug_index6];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      var l = $$obj[pug_index6];
+var a = (alternates || [{lng: "en", href: pageUrl || "/"}]).find(function(x) { return x.lng == l; })
+if (a) {
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",l == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[l], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+else {
+pug_html = pug_html + "\u003Cspan class=\"dropdown-item disabled\" title=\"not available for this page yet\"\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
     }
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
-}
-pug_html = pug_html + "\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var nav = document.currentScript.parentNode, btn = nav.querySelector(\".mt-nav-toggle\");\n  var set = function(v){ nav.classList.toggle(\"is-open\", v); btn.setAttribute(\"aria-expanded\", v ? \"true\" : \"false\"); };\n  btn.addEventListener(\"click\", function(){ set(!nav.classList.contains(\"is-open\")); });\n  document.addEventListener(\"click\", function(e){ if(!nav.contains(e.target)) set(false); });\n  nav.addEventListener(\"keydown\", function(e){\n    if(e.key != \"Escape\" || !nav.classList.contains(\"is-open\")) return;\n    set(false); btn.focus();\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var nav = document.currentScript.parentNode, btn = nav.querySelector(\".mt-nav-toggle\");\n  var set = function(v){ nav.classList.toggle(\"is-open\", v); btn.setAttribute(\"aria-expanded\", v ? \"true\" : \"false\"); };\n  btn.addEventListener(\"click\", function(){ set(!nav.classList.contains(\"is-open\")); });\n  document.addEventListener(\"click\", function(e){ if(!nav.contains(e.target)) set(false); });\n  nav.addEventListener(\"keydown\", function(e){\n    if(e.key != \"Escape\" || !nav.classList.contains(\"is-open\")) return;\n    set(false); btn.focus();\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
 pug_mixins["script"]([
     {name: "i18next", path: "dist/umd/i18next.min.js"},
     {name: "i18next-browser-languagedetector", path: "/dist/umd/i18nextBrowserLanguageDetector.min.js"},
@@ -708,7 +717,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.JSON :
         typeof JSON !== 'undefined' ? JSON : undefined, "Math" in locals_for_with ?
         locals_for_with.Math :
-        typeof Math !== 'undefined' ? Math : undefined, "P" in locals_for_with ?
+        typeof Math !== 'undefined' ? Math : undefined, "Object" in locals_for_with ?
+        locals_for_with.Object :
+        typeof Object !== 'undefined' ? Object : undefined, "P" in locals_for_with ?
         locals_for_with.P :
         typeof P !== 'undefined' ? P : undefined, "PY_G" in locals_for_with ?
         locals_for_with.PY_G :
@@ -772,7 +783,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.lng :
         typeof lng !== 'undefined' ? lng : undefined, "lngName" in locals_for_with ?
         locals_for_with.lngName :
-        typeof lngName !== 'undefined' ? lngName : undefined, "lngTag" in locals_for_with ?
+        typeof lngName !== 'undefined' ? lngName : undefined, "lngShort" in locals_for_with ?
+        locals_for_with.lngShort :
+        typeof lngShort !== 'undefined' ? lngShort : undefined, "lngTag" in locals_for_with ?
         locals_for_with.lngTag :
         typeof lngTag !== 'undefined' ? lngTag : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :

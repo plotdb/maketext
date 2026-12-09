@@ -16,13 +16,16 @@ nav.mt-nav
       - var href = n.lang ? lurl(n.href) : n.href
       a(href=href,class=(pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0 ? "active" : ""))= t(n.name)
   //- 右上角: 未登入是登入按鈕, 登入後是名稱與下拉選單 ( src/ls/user.ls )
-  //- 語言切換 ( 有其它語言版本的頁面 )
-  if alternates && alternates.length > 1
-    .dropdown.mt-nav-lang
-      a.dropdown-toggle(href="#",data-toggle="dropdown") #[i.fa.fa-globe] #[span= lngName[lng]]
-      .dropdown-menu.dropdown-menu-right
-        each a in alternates
-          a.dropdown-item(href=a.href.replace("https://maketext.io", ""),hreflang=lngTag[a.lng],class=a.lng == lng ? "active" : "")= lngName[a.lng]
+  //- 語言切換: 每頁都有. 這頁沒有的語言版本顯示為停用 ( 目前只有符號 / 工具 / 占卜區有多語 )
+  .dropdown.mt-nav-lang
+    a.dropdown-toggle(href="#",data-toggle="dropdown",title=lngName[lng]) #[i.fa.fa-globe] #[span= lngShort[lng]]
+    .dropdown-menu.dropdown-menu-right.shadow-sm
+      each l in Object.keys(lngName)
+        - var a = (alternates || [{lng: "en", href: pageUrl || "/"}]).find(function(x) { return x.lng == l; })
+        if a
+          a.dropdown-item(href=a.href.replace("https://maketext.io", ""),hreflang=lngTag[l],class=l == lng ? "active" : "")= lngName[l]
+        else
+          span.dropdown-item.disabled(title="not available for this page yet")= lngName[l]
   .mt-nav-user
     a.mt-nav-login(href="#") #[i.fa.fa-user-circle-o] #[span Log in]
     .dropdown.mt-nav-me.d-none

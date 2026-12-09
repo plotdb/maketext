@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, H, JSON, TRI, UI, X, alternates, asseturl, b64img, base, blockLoader, bundleurl, c, cfg, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, hex, jaMap, libLoader, lng, lngName, lngTag, md5, mtNav, nav, nm, noindex, ogLocale, page, pageUrl, posName, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, H, JSON, Object, TRI, UI, X, alternates, asseturl, b64img, base, blockLoader, bundleurl, c, cfg, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, hex, jaMap, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, nm, noindex, ogLocale, page, pageUrl, posName, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["hexfig"] = pug_interp = function(lines, cls){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_html = pug_html + "\u003Csvg" + (pug_attr("class", pug_classes(["ic-fig",cls], [false,true]), false, true)+" viewBox=\"0 0 100 86\" role=\"img\" aria-hidden=\"true\"") + "\u003E";
@@ -227,14 +227,14 @@ pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-he
   if ('number' == typeof $$obj.length) {
       for (var pug_index5 = 0, $$l = $$obj.length; pug_index5 < $$l; pug_index5++) {
         var c = $$obj[pug_index5];
-pug_html = pug_html + "\u003Cdiv class=\"ic-coin\"\u003E\u003Cdiv class=\"ic-coin-in\"\u003E\u003Cdiv class=\"ic-face ic-front\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"30\"\u003E開\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"88\"\u003E元\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"81\" y=\"59\"\u003E通\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"19\" y=\"59\"\u003E寶\u003C\u002Ftext\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ic-face ic-back\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"ic-coin\"\u003E\u003Cdiv class=\"ic-coin-in\"\u003E\u003Cdiv class=\"ic-face ic-front\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"24\"\u003E開\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"76\"\u003E元\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"76\" y=\"50\"\u003E通\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"24\" y=\"50\"\u003E寶\u003C\u002Ftext\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ic-face ic-back\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index5 in $$obj) {
       $$l++;
       var c = $$obj[pug_index5];
-pug_html = pug_html + "\u003Cdiv class=\"ic-coin\"\u003E\u003Cdiv class=\"ic-coin-in\"\u003E\u003Cdiv class=\"ic-face ic-front\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"30\"\u003E開\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"88\"\u003E元\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"81\" y=\"59\"\u003E通\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"19\" y=\"59\"\u003E寶\u003C\u002Ftext\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ic-face ic-back\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"ic-coin\"\u003E\u003Cdiv class=\"ic-coin-in\"\u003E\u003Cdiv class=\"ic-face ic-front\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"24\"\u003E開\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"50\" y=\"76\"\u003E元\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"76\" y=\"50\"\u003E通\u003C\u002Ftext\u003E\u003Ctext class=\"ic-c-t\" x=\"24\" y=\"50\"\u003E寶\u003C\u002Ftext\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ic-face ic-back\"\u003E\u003Csvg viewBox=\"0 0 100 100\" aria-hidden=\"true\"\u003E\u003Ccircle class=\"ic-c-body\" cx=\"50\" cy=\"50\" r=\"48\"\u003E\u003C\u002Fcircle\u003E\u003Ccircle class=\"ic-c-rim\" cx=\"50\" cy=\"50\" r=\"41\"\u003E\u003C\u002Fcircle\u003E\u003Crect class=\"ic-c-hole-rim\" x=\"38\" y=\"38\" width=\"24\" height=\"24\"\u003E\u003C\u002Frect\u003E\u003Crect class=\"ic-c-hole\" x=\"41\" y=\"41\" width=\"18\" height=\"18\"\u003E\u003C\u002Frect\u003E\u003C\u002Fsvg\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
     }
   }
 }).call(this);
@@ -605,6 +605,7 @@ var nav = true
 var lng = locals.lng || "en"
 var lngTag = {en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", ko: "ko", th: "th"}
 var lngName = {en: "English", "zh-tw": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย"}
+var lngShort = {en: "EN", "zh-tw": "繁中", ja: "日本語", ko: "한국어", th: "ไทย"}
 var ogLocale = {en: "en_US", "zh-tw": "zh_TW", ja: "ja_JP", ko: "ko_KR", th: "th_TH"}
 function t(o) { return o == null ? "" : typeof o == "string" ? o : (o[lng] || o.en || ""); }
 function lurl(u, l) { l = l || lng; return (l == "en" ? "" : "/" + l) + u; }
@@ -873,30 +874,38 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pa
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E";
-if (alternates && alternates.length > 1) {
-pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-lang\"\u003E\u003Ca class=\"dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-globe\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003E" + (pug_escape(null == (pug_interp = lngName[lng]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E";
-// iterate alternates
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown mt-nav-lang\"\u003E\u003Ca" + (" class=\"dropdown-toggle\""+" href=\"#\" data-toggle=\"dropdown\""+pug_attr("title", lngName[lng], true, true)) + "\u003E\u003Ci class=\"fa fa-globe\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003E" + (pug_escape(null == (pug_interp = lngShort[lng]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right shadow-sm\"\u003E";
+// iterate Object.keys(lngName)
 ;(function(){
-  var $$obj = alternates;
+  var $$obj = Object.keys(lngName);
   if ('number' == typeof $$obj.length) {
       for (var pug_index18 = 0, $$l = $$obj.length; pug_index18 < $$l; pug_index18++) {
-        var a = $$obj[pug_index18];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+        var l = $$obj[pug_index18];
+var a = (alternates || [{lng: "en", href: pageUrl || "/"}]).find(function(x) { return x.lng == l; })
+if (a) {
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",l == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[l], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+else {
+pug_html = pug_html + "\u003Cspan class=\"dropdown-item disabled\" title=\"not available for this page yet\"\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
       }
   } else {
     var $$l = 0;
     for (var pug_index18 in $$obj) {
       $$l++;
-      var a = $$obj[pug_index18];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      var l = $$obj[pug_index18];
+var a = (alternates || [{lng: "en", href: pageUrl || "/"}]).find(function(x) { return x.lng == l; })
+if (a) {
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",l == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[l], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+else {
+pug_html = pug_html + "\u003Cspan class=\"dropdown-item disabled\" title=\"not available for this page yet\"\u003E" + (pug_escape(null == (pug_interp = lngName[l]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
     }
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
-}
-pug_html = pug_html + "\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var nav = document.currentScript.parentNode, btn = nav.querySelector(\".mt-nav-toggle\");\n  var set = function(v){ nav.classList.toggle(\"is-open\", v); btn.setAttribute(\"aria-expanded\", v ? \"true\" : \"false\"); };\n  btn.addEventListener(\"click\", function(){ set(!nav.classList.contains(\"is-open\")); });\n  document.addEventListener(\"click\", function(e){ if(!nav.contains(e.target)) set(false); });\n  nav.addEventListener(\"keydown\", function(e){\n    if(e.key != \"Escape\" || !nav.classList.contains(\"is-open\")) return;\n    set(false); btn.focus();\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function(){\n  var nav = document.currentScript.parentNode, btn = nav.querySelector(\".mt-nav-toggle\");\n  var set = function(v){ nav.classList.toggle(\"is-open\", v); btn.setAttribute(\"aria-expanded\", v ? \"true\" : \"false\"); };\n  btn.addEventListener(\"click\", function(){ set(!nav.classList.contains(\"is-open\")); });\n  document.addEventListener(\"click\", function(e){ if(!nav.contains(e.target)) set(false); });\n  nav.addEventListener(\"keydown\", function(e){\n    if(e.key != \"Escape\" || !nav.classList.contains(\"is-open\")) return;\n    set(false); btn.focus();\n  });\n})();\u003C\u002Fscript\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
 pug_mixins["script"]([
     {name: "i18next", path: "dist/umd/i18next.min.js"},
     {name: "i18next-browser-languagedetector", path: "/dist/umd/i18nextBrowserLanguageDetector.min.js"},
@@ -972,7 +981,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.H :
         typeof H !== 'undefined' ? H : undefined, "JSON" in locals_for_with ?
         locals_for_with.JSON :
-        typeof JSON !== 'undefined' ? JSON : undefined, "TRI" in locals_for_with ?
+        typeof JSON !== 'undefined' ? JSON : undefined, "Object" in locals_for_with ?
+        locals_for_with.Object :
+        typeof Object !== 'undefined' ? Object : undefined, "TRI" in locals_for_with ?
         locals_for_with.TRI :
         typeof TRI !== 'undefined' ? TRI : undefined, "UI" in locals_for_with ?
         locals_for_with.UI :
@@ -1022,7 +1033,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.lng :
         typeof lng !== 'undefined' ? lng : undefined, "lngName" in locals_for_with ?
         locals_for_with.lngName :
-        typeof lngName !== 'undefined' ? lngName : undefined, "lngTag" in locals_for_with ?
+        typeof lngName !== 'undefined' ? lngName : undefined, "lngShort" in locals_for_with ?
+        locals_for_with.lngShort :
+        typeof lngShort !== 'undefined' ? lngShort : undefined, "lngTag" in locals_for_with ?
         locals_for_with.lngTag :
         typeof lngTag !== 'undefined' ? lngTag : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :

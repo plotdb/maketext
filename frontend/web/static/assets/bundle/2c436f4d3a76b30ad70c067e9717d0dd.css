@@ -17017,8 +17017,17 @@ h6.tag {
 .mt-nav-lang > a:hover {
   background: #f1f3f4;
 }
+.mt-nav-lang .dropdown-menu {
+  min-width: 8rem;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.95em;
+}
 .mt-nav-lang .dropdown-item.active {
   background: #343a40;
+}
+.mt-nav-lang .dropdown-item.disabled {
+  color: #bbb;
 }
 .mt-nav-lang + .mt-nav-user {
   margin-left: 0;
