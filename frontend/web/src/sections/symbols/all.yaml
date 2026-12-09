@@ -6,7 +6,7 @@ h1: {en: "Special Symbols: Copy and Paste Them All", zh-tw: "特殊符號大全:
 title: {en: "Special Symbols List - Copy and Paste Text Symbols ★ ♥ → ✓ © ° · maketext.io", zh-tw: "特殊符號大全 - 一頁複製所有文字符號 ★ ♥ → ✓ © ° · maketext.io", ja: "特殊記号一覧 - 記号をまとめてコピペ ★ ♥ → ✓ © ° · maketext.io"}
 desc: {en: "Every special symbol on one page, ready to copy and paste: hearts, stars, arrows, check marks, shapes, math, currency, numbers, punctuation, Greek letters, units, game, weather, zodiac, gender and invisible characters. Search by name or code point.", zh-tw: "所有特殊符號一頁看完, 點一下就複製: 愛心、星星、箭頭、打勾、圖形、數學、貨幣、數字、標點、希臘字母、單位、遊戲、天氣、星座、性別與隱形字元, 可用名稱或碼位搜尋.", ja: "特殊記号をすべて 1 ページに. ハート、星、矢印、チェック、図形、数学、通貨、数字、約物、ギリシャ文字、単位、ゲーム、天気、星座、性別、透明文字をワンクリックでコピーでき、名前やコードで検索できます."}
 sample: "★ ♥ → ✓ © ° € ①"
-from: [hearts, stars, cute, arrows, check-marks, shapes, math, currency, numbers, units, greek, punctuation, game, weather, zodiac, music, gender, invisible]
+from: [hearts, stars, arrows, check-marks, shapes, math, currency, numbers, units, greek, punctuation, game, weather, zodiac, music, gender, invisible]
 about:
   - h:
       en: "Finding the Symbol You Need"

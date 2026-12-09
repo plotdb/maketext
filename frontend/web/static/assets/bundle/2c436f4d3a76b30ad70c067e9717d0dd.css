@@ -20088,6 +20088,10 @@ text {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.mt-s2-grid.mt-s2-km::after {
+  content: "";
+  flex-grow: 1000;
+}
 .mt-s2-grid.mt-s2-lines {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -20518,6 +20522,21 @@ body.mt-emo-on .mt-sym-toast {
   .mt-nm-tool .mt-nm-font .mt-nm-fs {
     font-size: 14px;
   }
+}
+body:has(.mt-s2-grid) .mt-sym-toast .mt-sym-toast-c,
+body:has(.mt-nm-list) .mt-sym-toast .mt-sym-toast-c,
+body:has(.mt-dv-tool) .mt-sym-toast .mt-sym-toast-c {
+  max-width: 55vw;
+  overflow: hidden;
+  max-height: 5.4em;
+  text-overflow: ellipsis;
+  font-size: 18px;
+  line-height: 1.35;
+}
+body:has(.mt-s2-grid) .mt-sym-toast small,
+body:has(.mt-nm-list) .mt-sym-toast small,
+body:has(.mt-dv-tool) .mt-sym-toast small {
+  display: none;
 }
 .mt-art-note {
   font-size: 14px;

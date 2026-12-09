@@ -23,7 +23,7 @@ block body
       ["bold-script", {en: "Script", "zh-tw": "草寫", ja: "筆記体"}],
       ["bold", {en: "Bold", "zh-tw": "粗體", ja: "太字"}],
       ["bold-italic", {en: "Bold Italic", "zh-tw": "粗斜體", ja: "太字斜体"}],
-      ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ゴシック"}],
+      ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ドイツ文字"}],
       ["double", {en: "Outline", "zh-tw": "空心", ja: "白抜き"}],
       ["sans-bold", {en: "Sans Bold", "zh-tw": "無襯線粗", ja: "サンセリフ太字"}],
       ["small-caps", {en: "Small Caps", "zh-tw": "小型大寫", ja: "スモールキャップ"}],
@@ -46,7 +46,6 @@ block body
           button.mt-nm-font(type="button",data-f=f[0],title=t(f[1]),class=i == 0 ? "on" : null,aria-pressed=i == 0 ? "true" : "false")
             span.mt-nm-fs Name
             small= t(f[1])
-    +symRecent()
     p.mt-sym-hint.text-muted= t(TXT.result)
     .mt-nm-list
       //- 沒有 script 時的預設結果 ( 以範例名字 )
@@ -54,6 +53,7 @@ block body
         - var s = d.replace("%s", t(TXT.sample))
         button.mt-sym.mt-nm-card(type="button",data-c=s,data-n="")
           span.mt-s2-c= s
+    +symRecent()
     h2.mt-nm-h= t(TXT.symbols)
     p.mt-sym-hint.text-muted= t(TXT.hint)
     +s2Groups()

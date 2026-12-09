@@ -4,7 +4,7 @@ order: 40
 name: {en: "Music Symbols", zh-tw: "音樂符號", ja: "音楽記号"}
 h1: {en: "Music Symbols: Music Notes to Copy and Paste", zh-tw: "音樂符號大全: 音符符號複製", ja: "音楽記号: 音符をコピペ"}
 title: {en: "Music Symbols ♪ Music Note Symbols Copy and Paste ♫ ♬ 𝄞 · maketext.io", zh-tw: "音樂符號 ♪ 音符符號複製貼上 ♫ ♬ 𝄞 高音譜記號 · maketext.io", ja: "音楽記号 ♪ 音符の記号コピペ ♫ ♬ 𝄞 ト音記号 · maketext.io"}
-desc: {en: "Copy and paste music symbols: notes ♪ ♫ ♬, clefs 𝄞 𝄢, sharps and flats ♯ ♭ ♮, rests, dynamics, repeat signs, player buttons ▶ ⏸ and music emoji. Click to copy.", zh-tw: "點一下就複製音樂符號: 音符 ♪ ♫ ♬、譜號 𝄞 𝄢、升降記號 ♯ ♭ ♮、休止符、強弱記號、反覆記號、播放鍵 ▶ ⏸ 與音樂 emoji.", ja: "音楽記号をワンクリックでコピー. 音符 ♪ ♫ ♬、音部記号 𝄞 𝄢、シャープ・フラット ♯ ♭ ♮、休符、強弱記号、反復記号、再生ボタン ▶ ⏸、音楽の絵文字."}
+desc: {en: "Copy and paste music symbols: notes ♪ ♫ ♬, clefs 𝄞 𝄢, sharps and flats ♯ ♭ ♮, barlines and repeat signs, player buttons ▶ ⏸ and music emoji. Click to copy.", zh-tw: "點一下就複製音樂符號: 音符 ♪ ♫ ♬、譜號 𝄞 𝄢、升降記號 ♯ ♭ ♮、小節線與反覆記號、播放鍵 ▶ ⏸ 與音樂 emoji.", ja: "音楽記号をワンクリックでコピー. 音符 ♪ ♫ ♬、音部記号 𝄞 𝄢、シャープ・フラット ♯ ♭ ♮、小節線・反復記号、再生ボタン ▶ ⏸、音楽の絵文字."}
 sample: "♪ ♫ ♬ ♩ 𝄞 ♯ ♭ 🎵"
 groups:
   - key: notes
@@ -14,42 +14,27 @@ groups:
       - {c: "♪", n: {en: "Eighth Note", zh-tw: "八分音符", ja: "八分音符"}, tags: [note, quaver]}
       - {c: "♫", n: {en: "Beamed Eighth Notes", zh-tw: "連桁八分音符", ja: "連桁八分音符"}, tags: [notes]}
       - {c: "♬", n: {en: "Beamed Sixteenth Notes", zh-tw: "連桁十六分音符", ja: "連桁十六分音符"}, tags: [notes]}
-      - {c: "𝅝", n: {en: "Whole Note", zh-tw: "全音符", ja: "全音符"}, tags: [semibreve]}
-      - {c: "𝅗𝅥", n: {en: "Half Note", zh-tw: "二分音符", ja: "二分音符"}, tags: [minim]}
-      - {c: "𝅘𝅥", n: {en: "Quarter Note (musical)", zh-tw: "四分音符 ( 樂譜字元 )", ja: "四分音符 (楽譜用)"}}
-      - {c: "𝅘𝅥𝅮", n: {en: "Eighth Note (musical)", zh-tw: "八分音符 ( 樂譜字元 )", ja: "八分音符 (楽譜用)"}}
-      - {c: "𝅘𝅥𝅯", n: {en: "Sixteenth Note", zh-tw: "十六分音符", ja: "十六分音符"}}
-      - {c: "𝅘𝅥𝅰", n: {en: "Thirty-second Note", zh-tw: "三十二分音符", ja: "三十二分音符"}}
-      - {c: "𝅘𝅥𝅱", n: {en: "Sixty-fourth Note", zh-tw: "六十四分音符", ja: "六十四分音符"}}
-      - {c: "𝅜", n: {en: "Double Whole Note", zh-tw: "倍全音符", ja: "倍全音符"}, tags: [breve]}
       - {c: "♭♪", n: {en: "Flat Note", zh-tw: "降記號音符", ja: "フラット付き音符"}}
       - {c: "♪♪", n: {en: "Two Notes", zh-tw: "兩個音符", ja: "音符ふたつ"}}
       - {c: "♪～", n: {en: "Humming", zh-tw: "哼歌", ja: "鼻歌"}, tags: [hum, 哼, 鼻歌]}
-      - {c: "♬♪♫", n: {en: "Melody", zh-tw: "旋律", ja: "メロディー"}}
+      - {c: "♪♫", n: {en: "Melody", zh-tw: "旋律", ja: "メロディー"}}
   - key: clefs
-    name: {en: "Clefs and Staff", zh-tw: "譜號與五線譜", ja: "音部記号・五線"}
+    name: {en: "Clefs and Notation", zh-tw: "譜號與樂譜記號", ja: "音部記号・楽譜の記号"}
     items:
       - {c: "𝄞", n: {en: "Treble Clef (G Clef)", zh-tw: "高音譜記號", ja: "ト音記号"}, tags: [g clef, treble, 高音, ト音]}
       - {c: "𝄢", n: {en: "Bass Clef (F Clef)", zh-tw: "低音譜記號", ja: "ヘ音記号"}, tags: [f clef, bass, 低音, ヘ音]}
       - {c: "𝄡", n: {en: "C Clef", zh-tw: "中音譜記號", ja: "ハ音記号"}, tags: [alto, 中音, ハ音]}
-      - {c: "𝄟", n: {en: "Treble Clef Ottava Alta", zh-tw: "高八度高音譜記號", ja: "8va ト音記号"}}
-      - {c: "𝄠", n: {en: "Treble Clef Ottava Bassa", zh-tw: "低八度高音譜記號", ja: "8vb ト音記号"}}
-      - {c: "𝄣", n: {en: "Bass Clef Ottava Alta", zh-tw: "高八度低音譜記號", ja: "8va ヘ音記号"}}
-      - {c: "𝄤", n: {en: "Bass Clef Ottava Bassa", zh-tw: "低八度低音譜記號", ja: "8vb ヘ音記号"}}
-      - {c: "𝄥", n: {en: "Drum Clef", zh-tw: "打擊樂譜號", ja: "打楽器記号"}, tags: [percussion, drum]}
-      - {c: "𝄚", n: {en: "Five-line Staff", zh-tw: "五線譜", ja: "五線"}}
       - {c: "𝄀", n: {en: "Single Barline", zh-tw: "小節線", ja: "縦線"}, tags: [bar]}
       - {c: "𝄁", n: {en: "Double Barline", zh-tw: "雙小節線", ja: "複縦線"}}
       - {c: "𝄂", n: {en: "Final Barline", zh-tw: "終止線", ja: "終止線"}}
       - {c: "𝄃", n: {en: "Reverse Final Barline", zh-tw: "反向終止線", ja: "逆終止線"}}
       - {c: "𝄆", n: {en: "Left Repeat Sign", zh-tw: "反覆記號 ( 開始 )", ja: "反復記号 (始め)"}, tags: [repeat, 反覆, リピート]}
       - {c: "𝄇", n: {en: "Right Repeat Sign", zh-tw: "反覆記號 ( 結束 )", ja: "反復記号 (終わり)"}, tags: [repeat, 反覆, リピート]}
-      - {c: "𝄋", n: {en: "Segno", zh-tw: "Segno 記號", ja: "セーニョ"}}
-      - {c: "𝄌", n: {en: "Coda", zh-tw: "尾奏記號", ja: "コーダ"}}
       - {c: "𝄐", n: {en: "Fermata", zh-tw: "延長記號", ja: "フェルマータ"}}
       - {c: "𝄑", n: {en: "Fermata Below", zh-tw: "延長記號 ( 下方 )", ja: "フェルマータ (下)"}}
-      - {c: "𝄊", n: {en: "Dal Capo", zh-tw: "從頭反覆 D.C.", ja: "ダ・カーポ"}}
-      - {c: "𝄉", n: {en: "Dal Segno", zh-tw: "從記號反覆 D.S.", ja: "ダル・セーニョ"}}
+      - {c: "𝆒", n: {en: "Crescendo", zh-tw: "漸強", ja: "クレッシェンド"}}
+      - {c: "𝆓", n: {en: "Decrescendo", zh-tw: "漸弱", ja: "デクレッシェンド"}}
+      - {c: "𝄒", n: {en: "Breath Mark", zh-tw: "換氣記號", ja: "ブレス記号"}}
   - key: accidentals
     name: {en: "Sharps, Flats and Accidentals", zh-tw: "升降記號", ja: "臨時記号"}
     items:
@@ -58,39 +43,9 @@ groups:
       - {c: "♮", n: {en: "Natural", zh-tw: "還原記號", ja: "ナチュラル"}, tags: [natural, 還原, ナチュラル]}
       - {c: "𝄪", n: {en: "Double Sharp", zh-tw: "重升記號", ja: "ダブルシャープ"}}
       - {c: "𝄫", n: {en: "Double Flat", zh-tw: "重降記號", ja: "ダブルフラット"}}
-      - {c: "𝄲", n: {en: "Quarter Tone Sharp", zh-tw: "四分之一音升", ja: "四分音シャープ"}}
-      - {c: "𝄳", n: {en: "Quarter Tone Flat", zh-tw: "四分之一音降", ja: "四分音フラット"}}
-  - key: rests
-    name: {en: "Rests", zh-tw: "休止符", ja: "休符"}
-    items:
-      - {c: "𝄻", n: {en: "Whole Rest", zh-tw: "全休止符", ja: "全休符"}}
-      - {c: "𝄼", n: {en: "Half Rest", zh-tw: "二分休止符", ja: "二分休符"}}
-      - {c: "𝄽", n: {en: "Quarter Rest", zh-tw: "四分休止符", ja: "四分休符"}}
-      - {c: "𝄾", n: {en: "Eighth Rest", zh-tw: "八分休止符", ja: "八分休符"}}
-      - {c: "𝄿", n: {en: "Sixteenth Rest", zh-tw: "十六分休止符", ja: "十六分休符"}}
-      - {c: "𝅀", n: {en: "Thirty-second Rest", zh-tw: "三十二分休止符", ja: "三十二分休符"}}
-      - {c: "𝄩", n: {en: "Multiple Measure Rest", zh-tw: "多小節休止", ja: "複数小節休符"}}
-  - key: dynamics
-    name: {en: "Dynamics and Articulation", zh-tw: "強弱與奏法記號", ja: "強弱記号・アーティキュレーション"}
-    items:
-      - {c: "𝆏", n: {en: "Piano (soft)", zh-tw: "弱 p", ja: "ピアノ p"}}
-      - {c: "𝆐", n: {en: "Mezzo", zh-tw: "中 m", ja: "メッゾ m"}}
-      - {c: "𝆑", n: {en: "Forte (loud)", zh-tw: "強 f", ja: "フォルテ f"}}
-      - {c: "𝆏𝆏", n: {en: "Pianissimo", zh-tw: "很弱 pp", ja: "ピアニッシモ pp"}}
-      - {c: "𝆑𝆑", n: {en: "Fortissimo", zh-tw: "很強 ff", ja: "フォルティッシモ ff"}}
-      - {c: "𝆐𝆑", n: {en: "Mezzo Forte", zh-tw: "中強 mf", ja: "メッゾフォルテ mf"}}
-      - {c: "𝆒", n: {en: "Crescendo", zh-tw: "漸強", ja: "クレッシェンド"}}
-      - {c: "𝆓", n: {en: "Decrescendo", zh-tw: "漸弱", ja: "デクレッシェンド"}}
-      - {c: "𝄒", n: {en: "Breath Mark", zh-tw: "換氣記號", ja: "ブレス記号"}}
-      - {c: "𝄓", n: {en: "Caesura", zh-tw: "停頓記號", ja: "カエスーラ"}}
-      - {c: "𝆃", n: {en: "Arpeggiato Up", zh-tw: "琶音 ( 向上 )", ja: "アルペジオ (上)"}}
-      - {c: "𝆮", n: {en: "Pedal Mark", zh-tw: "踏板記號", ja: "ペダル記号"}}
-      - {c: "𝆯", n: {en: "Pedal Up Mark", zh-tw: "放開踏板", ja: "ペダル離す"}}
-      - {c: "𝄶", n: {en: "Ottava Alta (8va)", zh-tw: "高八度記號", ja: "オッターヴァ・アルタ"}}
-      - {c: "𝄷", n: {en: "Ottava Bassa (8vb)", zh-tw: "低八度記號", ja: "オッターヴァ・バッサ"}}
   - key: player
     name: {en: "Player Buttons", zh-tw: "播放器按鈕", ja: "プレーヤーのボタン"}
-    items: "▶ ◀ ⏸ ⏯ ⏹ ⏺ ⏭ ⏮ ⏩ ⏪ ⏫ ⏬ 🔀 🔁 🔂 ↻ ↺ ⇄ ◁◁ ▷▷ ❚❚ ■ ● ♡ ⊲ ⊳ ⫷ ⫸"
+    items: "▶ ◀ ⏸ ⏯ ⏹ ⏺ ⏭ ⏮ ⏩ ⏪ ⏫ ⏬ 🔀 🔁 🔂 ↻ ↺ ⇄ ❚❚ ■ ● ♡ ⊲ ⊳ ⫷ ⫸"
   - key: emoji
     name: {en: "Music Emoji", zh-tw: "音樂 emoji", ja: "音楽の絵文字"}
     items:
@@ -120,9 +75,9 @@ groups:
 about:
   - h: {en: "Music Symbols in Unicode", zh-tw: "Unicode 裡的音樂符號", ja: "Unicode の音楽記号"}
     p:
-      en: "The basic notes ♩ ♪ ♫ ♬ and ♭ ♮ ♯ have been in Unicode since 1993 and display on every device. The full set of notation symbols (clefs 𝄞 𝄢, rests, note values, dynamics) lives in the Musical Symbols block (U+1D100 to U+1D1FF). Phones and modern computers show most of them, but they are meant for labels and text, not for writing real sheet music: notes do not line up on a staff the way notation software does."
-      zh-tw: "基本的音符 ♩ ♪ ♫ ♬ 和 ♭ ♮ ♯ 從 1993 年就在 Unicode 裡, 每台裝置都能顯示. 完整的樂譜符號 ( 譜號 𝄞 𝄢、休止符、各種音符、強弱記號 ) 在「音樂符號」區塊 ( U+1D100 到 U+1D1FF ), 手機和新的電腦大多能顯示. 不過它們適合用在標題、名稱和文字裡, 不能像打譜軟體那樣排成真正的五線譜."
-      ja: "基本の音符 ♩ ♪ ♫ ♬ と ♭ ♮ ♯ は 1993 年から Unicode にあり、どの端末でも表示できます. ト音記号 𝄞・ヘ音記号 𝄢・休符・強弱記号などの楽譜記号は「Musical Symbols」ブロック (U+1D100〜U+1D1FF) にあり、スマホや最近のパソコンならほぼ表示できます. ただし文章やタイトル用で、楽譜ソフトのように五線上に並べて譜面を書くことはできません."
+      en: "The basic notes ♩ ♪ ♫ ♬ and ♭ ♮ ♯ have been in Unicode since 1993 and display on every device. Unicode also has a full Musical Symbols block (U+1D100 to U+1D1FF) with rests, note values and dynamics, but many phones and computers have no font for most of it and show blank space instead. This page lists only the notation symbols that common systems can display, such as the clefs 𝄞 𝄢 and repeat signs 𝄆 𝄇.\n\nThese symbols are for titles, names and messages, not for writing real sheet music: they do not line up on a staff the way notation software does."
+      zh-tw: "基本的音符 ♩ ♪ ♫ ♬ 和 ♭ ♮ ♯ 從 1993 年就在 Unicode 裡, 每台裝置都能顯示. Unicode 另外還有完整的「音樂符號」區塊 ( U+1D100 到 U+1D1FF ), 包括休止符、各種音符與強弱記號, 但很多手機和電腦沒有對應字型, 會顯示成空白. 這頁只列出常見系統能顯示的樂譜符號, 例如譜號 𝄞 𝄢 和反覆記號 𝄆 𝄇.\n\n這些符號適合用在標題、名稱和訊息裡, 不能像打譜軟體那樣排成真正的五線譜."
+      ja: "基本の音符 ♩ ♪ ♫ ♬ と ♭ ♮ ♯ は 1993 年から Unicode にあり、どの端末でも表示できます. Unicode には休符や音価、強弱記号まで含む「Musical Symbols」ブロック (U+1D100〜U+1D1FF) もありますが、多くのスマホやパソコンには対応フォントがなく空白になってしまいます. このページでは一般的な環境で表示できるト音記号 𝄞・ヘ音記号 𝄢・反復記号 𝄆 𝄇 などだけを載せています.\n\nタイトルや名前、メッセージ用の記号なので、楽譜ソフトのように五線上に並べて譜面を書くことはできません."
 howto:
   - h: {en: "Windows", zh-tw: "Windows", ja: "Windows"}
     p:

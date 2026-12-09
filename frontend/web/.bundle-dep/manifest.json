@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=dd2fd4f558e6",
+    "url": "/css/mt/index.css?v=ecb04ad0ef71",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=0e9a8ef0dcd8",
+    "url": "/css/mt/index.min.css?v=f040b6606198",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=df2cc33e0784",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=3852789378a8",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=7e0dd34b740c",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=62ab2c43208b",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -151,7 +151,10 @@
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug"
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -211,7 +214,10 @@
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug"
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -280,7 +286,10 @@
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug"
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -712,7 +721,10 @@
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug"
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/fortune-sticks.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -730,7 +742,10 @@
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/kaomoji.pug",
       "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug"
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/bio.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug",
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/cute.pug"
     ],
     "generations": []
   },
@@ -856,7 +871,9 @@
   },
   "/js/symbols/stylish-name.js": {
     "url": "/js/symbols/stylish-name.js?v=8e7018a39c60",
-    "refs": [],
+    "refs": [
+      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/stylish-name.pug"
+    ],
     "generations": []
   },
   "/js/symbols/stylish-name.min.js": {

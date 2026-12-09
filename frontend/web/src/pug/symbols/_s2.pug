@@ -7,7 +7,8 @@
 //-   lines: 一整行的分隔線 / 裝飾, 寬卡片, 不裁切
 //-   tpl: 多行的排版模板 ( 自介 ), 靠左, 點了整段複製. item 可加 n ( 名稱 ) 顯示在下方
 //- items 可以是:
-//-   - 多行字串: 一行一個 ( 可含空白, 不必跳脫; 前後空白會去掉 )
+//-   - 多行字串 ( yaml 的 | ): 一行一個 ( 可含空白, 不必跳脫; 前後空白會去掉 )
+//-   - 單行字串: 同 S1, 以空白分隔的多個 ( 一個含空白的項目要用 {c} 或多行字串 )
 //-   - 陣列: 每個元素一個 ( 字串, 或 {c, n, tags}; c 可以是多語物件, 例: 模板的範例文字 )
 //- group 也可以有 tags: 整組共用的搜尋關鍵字 ( 字串 / 陣列 / 多語物件 )
 //-
@@ -30,7 +31,8 @@ mixin s2Init()
             var s = String(it);
             // 多行模板 ( tpl ) 的字串元素是一整段; 其它情況一行一個
             if (g.layout == "tpl" && Array.isArray(g.items)) ret.push({c: s.replace(/\s+$/, "")});
-            else s.split(/\n/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
+            // 有換行: 一行一個 ( 可含空白 ); 沒有換行: 同 S1, 以空白分隔
+            else s.split(/\n/.test(s) ? /\n/ : /\s+/).map(function(x) { return x.trim(); }).filter(function(x) { return x; }).forEach(function(c) { ret.push({c: c}); });
           } else if (it && it.c != null) {
             // c 也可以是多語物件 ( 模板裡的範例文字 )
             var c = typeof it.c == "object" ? t(it.c) : String(it.c);

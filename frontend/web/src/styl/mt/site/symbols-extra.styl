@@ -29,6 +29,10 @@
   .mt-s2-c
     white-space: pre-wrap
     word-break: break-word
+  // 最後一列不要被撐滿整行
+  &::after
+    content: ""
+    flex-grow: 1000
 // 一整行的分隔線: 每個一列 ( 寬螢幕兩列 ), 不裁切
 .mt-s2-grid.mt-s2-lines
   display: grid
@@ -373,3 +377,15 @@ body.mt-emo-on .mt-sym-toast
     padding: 3px 8px
     .mt-nm-fs
       font-size: 14px
+
+// 複製提示 ( symbols/index.ls ) 在有長字串的頁面 ( 顏文字 / 分隔線 / 模板 / 名字 ): 字小一點, 過長截斷, 不列碼位
+body:has(.mt-s2-grid) .mt-sym-toast, body:has(.mt-nm-list) .mt-sym-toast, body:has(.mt-dv-tool) .mt-sym-toast
+  .mt-sym-toast-c
+    max-width: 55vw
+    overflow: hidden
+    max-height: 5.4em
+    text-overflow: ellipsis
+    font-size: 18px
+    line-height: 1.35
+  small
+    display: none

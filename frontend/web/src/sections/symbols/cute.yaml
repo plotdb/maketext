@@ -1,5 +1,6 @@
-# 可愛符號 /symbols/cute/ ( S2. 一般符號頁格式, view 用 symbols/default.pug; 格式見 src/pug/symbols/_mixins.pug )
-# items 以空白分隔, 組合符號 ( 例: ʚ♡ɞ ) 中間不能有空白
+# 可愛符號 /symbols/cute/ ( S2. view: src/pug/symbols/cute.pug; 格式見 src/pug/symbols/_mixins.pug 與 _s2.pug )
+# 組合符號寬度不一, 所以全部用 km layout ( 寬度依內容的格子, S1 的總表不支援, 不加進 all.yaml )
+# items 字串以空白分隔, 組合符號 ( 例: ʚ♡ɞ ) 中間不能有空白; 含空白的用 {c, n}
 langs: [zh-tw, ja]
 order: 12
 name: {en: "Cute Symbols", zh-tw: "可愛符號", ja: "かわいい記号"}
@@ -10,6 +11,7 @@ sample: "♡ ✿ ʚɞ ⋆ ˚ ꒰ ꒱ ୨୧"
 groups:
   - key: hearts
     name: {en: "Cute Hearts", zh-tw: "可愛愛心", ja: "かわいいハート"}
+    layout: km
     items:
       - "♡ ♥ ❤ ❥ ❣ ღ ɞ ʚ ♡̷ ❦ ❧ ༺♡༻ ʚ♡ɞ ε♡з ⸜♡⸝ ꒰♡꒱ ⑅♡⑅ ♡⃛ ♡̆̈ ♡⃝ ❤︎ ♥︎ ໒꒱ ༘♡ ♡゙"
       - {c: "💕", n: {en: "Two Hearts", zh-tw: "兩顆心", ja: "2つのハート"}}
@@ -22,32 +24,39 @@ groups:
       - {c: "🤍", n: {en: "White Heart", zh-tw: "白色愛心", ja: "白いハート"}}
   - key: sparkles
     name: {en: "Sparkles and Stars", zh-tw: "閃亮與星星", ja: "キラキラ・星"}
+    layout: km
     items:
       - "✧ ✦ ⋆ ˚ ✩ ✫ ✬ ✭ ✮ ✰ ☆ ★ ✶ ✷ ✸ ✹ ✺ ⁺ ₊ ˖ ° ⊹ ✼ ❋ ✲ ✱ ✳ ꕤ ꕥ ⭒ ⭑ ✵ ✴ ⟡ ⋆｡˚ ˚₊‧ ‧₊˚ ⋆⁺₊ ⁺₊✧ ✧˖° ˚✧₊⁎ ⊹₊⋆ ⋆˙⟡ ༄ ✨ 🌟 💫 ⭐"
   - key: flowers
     name: {en: "Flowers and Plants", zh-tw: "花朵與植物", ja: "花・植物"}
+    layout: km
     items:
       - "✿ ❀ ❁ ✾ ❃ ❊ ✽ ❋ ✤ ✥ ❦ ⚘ ⁂ ꕥ ꕤ ✻ ⚜ ☘ ✲ ❈ ❉ ❇ ⸙ ꒦ ✿̊ ⁎ 𖧷 𓇢 𖡼 𖤣 𖥧 𐂂 ❀⃝ ✿｡ ❁⃘ ⋆✿⋆ ✿⑅ 🌸 🌷 🌼 🌻 🌹 💐 🍀 🌿 🍃"
   - key: ribbons
     name: {en: "Ribbons and Bows", zh-tw: "緞帶與蝴蝶結", ja: "リボン"}
+    layout: km
     items:
       - "୨୧ ୨ ୧ ⊹ ꒰ ꒱ ⸝⸝ ᰔ ᥫ᭡ 𐙚 ʚ ɞ ʚɞ ⋆୨୧˚ ୨⎯ ⎯୧ ⑅ ꒷ ꒦ ︶ ︵ ‿ ⁀ ⏝ ⏜ 🎀 🩰 🦢"
   - key: brackets
     name: {en: "Soft Brackets", zh-tw: "可愛括號", ja: "かわいい括弧"}
+    layout: km
     items:
       - "꒰ ꒱ ⸜ ⸝ ⌒ ⁽ ⁾ ₍ ₎ ⦅ ⦆ 「 」 『 』 【 】 〖 〗 ﹝ ﹞ 〔 〕 《 》 〈 〉 ⟨ ⟩ ❨ ❩ ❪ ❫ ❴ ❵ ⊂ ⊃ ⌜ ⌟ ⌞ ⌝ ꒰ᐢ⸝⸝ ⸝⸝ᐢ꒱ ₍ᐢ ᐢ₎ ⸜(｡˃ᵕ˂)⸝"
   - key: clouds
     name: {en: "Clouds, Moon and Sky", zh-tw: "雲朵、月亮與天空", ja: "雲・月・空"}
+    layout: km
     items:
       - "☁ ☾ ☽ ☼ ☀ ✩ ⋆ ☄ ⍣ ༄ ꩜ ⛅ ☂ ☔ ❄ ❅ ❆ ⛆ ༓ ⏾ ⋆⁺₊⋆☾ ☾⋆⁺₊ ☁︎ ☀︎ ☾︎ 🌙 🌈 ☁️ 🌤 ⭐️"
   - key: animals
     name: {en: "Cute Animals", zh-tw: "可愛動物", ja: "かわいい動物"}
+    layout: km
     items:
       - {c: "૮ ˶ᵔ ᵕ ᵔ˶ ა", n: {en: "Puppy Face", zh-tw: "小狗臉", ja: "子犬の顔"}}
       - {c: "꒰ᐢ. .ᐢ꒱", n: {en: "Bunny Face", zh-tw: "兔子臉", ja: "うさぎの顔"}}
       - "ᓚᘏᗢ ᘛ⁐̤ᕐᐷ ʕ•ᴥ•ʔ ʕ·ᴥ·ʔ ฅ^•ﻌ•^ฅ ₍ᐢ•ﻌ•ᐢ₎ ૮₍˶ᵔᵕᵔ˶₎ა ᐢ..ᐢ ₍ᐢ..ᐢ₎ ᘏ ⑅ 𓃠 𓆉 𓆝 𓅿 𓃰 𐂯 🐈 🐇 🐻 🐾 🦋 🐥 🐰"
   - key: faces
     name: {en: "Tiny Faces", zh-tw: "小表情", ja: "ちいさい顔"}
+    layout: km
     desc: {en: "Short faces that fit in a name. Find more on the <a href=\"/symbols/kaomoji/\">kaomoji page</a>.", zh-tw: "放得進暱稱的小表情, 更多請看<a href=\"/zh-tw/symbols/kaomoji/\">顏文字</a>.", ja: "名前にも入る短い顔. もっと見るなら<a href=\"/ja/symbols/kaomoji/\">顔文字</a>へ."}
     items:
       - "ᵔᴥᵔ ᵔᵕᵔ ˶ᵔᵕᵔ˶ •ᴗ• ◡̈ ˘ᵕ˘ ᵕ̈ ⍤ ˙ᵕ˙ ꒪ꇴ꒪ (˶˃ᵕ˂˶) (｡•ᴗ•｡) (•ᴗ•) (◍•ᴗ•◍) (ᵔᴥᵔ) ⸜(｡˃ᵕ˂)⸝"
@@ -56,10 +65,12 @@ groups:
       - {c: "´ ꒳ `", n: {en: "Soft Face", zh-tw: "軟軟的臉", ja: "ふにゃ顔"}}
   - key: dots
     name: {en: "Dots and Small Marks", zh-tw: "點點與小記號", ja: "ドット・小さな記号"}
+    layout: km
     items:
       - "· • ‧ ∙ ⋅ ° ˚ ｡ ﾟ ・ ∘ ○ ◦ ⦁ ⚬ ⊙ ◌ ⁕ ⁑ ⁂ ※ ⋆ ⑅ ⸝⸝ ˎˊ˗ ˖ ˗ ⁺ ₊ ⌇ ┊ ⋮ ⋯ ꒰ ꒱"
   - key: combos
     name: {en: "Ready-made Decorations", zh-tw: "現成小裝飾", ja: "そのまま使える飾り"}
+    layout: km
     desc: {en: "Combinations to put around a name or at the end of a line.", zh-tw: "可以直接放在名字前後或句子結尾的組合.", ja: "名前の前後や文末にそのまま使える組み合わせ."}
     items:
       - "⋆˚✿˖° ˚₊‧꒰ა☆໒꒱‧₊˚ ✧˖°. ⋆｡°✩ ₊˚⊹♡ ♡₊˚⊹ ⋆˙⟡♡ ‧₊˚✩彡 ༘⋆✿ ✿⋆༘ ⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹ ⋆⁺₊⋆☾⋆⁺₊⋆ ⸜(｡˃ᵕ˂)⸝♡ ʚ♡ɞ ꒰ა♡໒꒱ ˚₊·͟͟͞͞➳❥ ⋆.˚✮🎧✮˚.⋆ ✿ϋ ⋆౨ৎ˚⟡˖࣪ ⋆｡ﾟ☁︎｡⋆｡ﾟ☾ﾟ｡⋆ ໒꒱ ‧₊˚ ⋅"
