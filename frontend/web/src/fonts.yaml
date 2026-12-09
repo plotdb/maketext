@@ -239,13 +239,15 @@ fonts:
   - "Nabla"
   - "Workbench"# 中文字型 ( /font/ 上另成一區 ). name 是 xlfont 的 family 名稱, local 是中文名稱 ( 沒寫時用 xlfont 的 display name )
 chinese:
-  - "jf-openhuninn-1-1"
-  - "Taipei Sans TC"
-  - "Noto Sans CJK TC"
-  - "Noto Serif CJK TC"
-  - "JasonHandwriting1"
-  - "NaikaiFont"
-  - "HanaMinA"
+  # 以下 7 個不在 Google Fonts, 授權依 xlfont 收錄的原始檔 ( OFL.txt / README ) 確認, 2026-12
+  - {name: "jf-openhuninn-1-1", license: OFL, designer: "justfont"}
+  - {name: "Taipei Sans TC", license: OFL, designer: "JT Foundry"}
+  - {name: "Noto Sans CJK TC", license: OFL, designer: "Adobe, Google"}
+  - {name: "Noto Serif CJK TC", license: OFL, designer: "Adobe, Google"}
+  - {name: "JasonHandwriting1", license: OFL, designer: "Jason Yu Ching Sung"}
+  - {name: "NaikaiFont", license: OFL, designer: "Max, based on Setofont"}
+  # 花園明朝: 花園字體授權與 OFL 雙授權
+  - {name: "HanaMinA", license: OFL, designer: "GlyphWiki Project"}
   - {name: "Ma Shan Zheng", local: "马善政毛笔楷书"}
   - {name: "Zhi Mang Xing", local: "志莽行书"}
   - {name: "Long Cang", local: "龙藏体"}

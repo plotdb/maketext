@@ -43,9 +43,10 @@ google-meta = ->
 
 main = ->>
   cfg = js-yaml.load(fs.read-file-sync path.join(web, 'src/fonts.yaml'))
-  # 中文字型: 名稱或 {name, local}, local 是中文名稱 ( 沒寫時用 xlfont 的 display name )
+  # 中文字型: 名稱或 {name, local, license, designer}, local 是中文名稱 ( 沒寫時用 xlfont 的 display name ).
+  # 不在 Google Fonts 的沒有 METADATA.pb, 授權與設計者寫在 yaml
   zh = {}
-  for c in (cfg.chinese or []) => zh[c.name or c] = {local: c.local}
+  for c in (cfg.chinese or []) => zh[c.name or c] = if typeof(c) == \string => {} else c
   names = cfg.fonts ++ Object.keys(zh)
   xfl = await (await fetch XFL-META).json!
   idx = xfl.index
@@ -68,8 +69,8 @@ main = ->>
       category: idx.category[f.c]
       styles
       subsets: f.s.map(-> idx.subset[it]).filter(-> it and it != \menu).sort!
-      designer: g.designer or ''
-      license: g.license or ''
+      designer: g.designer or zh[name]?designer or ''
+      license: g.license or zh[name]?license or ''
       added: g.added or ''
       effects: [k for k, v of effects when !v.page and v.font.split('/').0 == name]
     } <<< (if zh[name] => {zh: true, local: zh[name].local or f.d or ''} else {})
