@@ -1,13 +1,16 @@
 //- module
 //- 頁首主選單 ( base.pug 在 block body 之前 ): 左上角 logo 回首頁, 旁邊是主要的工具 / 資源頁. 目前頁面 ( 依 url ) 標為 active ( pageUrl, 見 base.pug ).
 //- 嵌入用的 editor ( /api/editor/0.1/ ) 設 nav = false 不顯示
+//- 窄螢幕 ( < 1200px, 見 nav.styl ) 連結收進漢堡選單: .mt-nav-toggle 切換 .mt-nav.is-open, 同步 aria-expanded; Esc / 點外面關閉
 //- 名稱可為 {en, zh-tw, ...} ( 多語的頁面, 見 base.pug 的 t ); 有多語版本的區 ( lang: true ) 連到目前語言的網址
 - var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}, {href: "/fortune/", name: {en: "Fortune", "zh-tw": "占卜", ja: "占い", ko: "운세", th: "ดูดวง"}, lang: true}]
 nav.mt-nav
   a.mt-nav-logo(href="/",title="maketext.io - cool text generator")
     img(src="/assets/img/favicon.png",width="28",height="28",alt="")
     span maketext.io
-  .mt-nav-links
+  button.mt-nav-toggle(type="button",aria-controls="mt-nav-links",aria-expanded="false",aria-label=t({en: "Menu", "zh-tw": "選單", ja: "メニュー", ko: "메뉴", th: "เมนู"}))
+    i.fa.fa-bars(aria-hidden="true")
+  .mt-nav-links#mt-nav-links
     each n in mtNav
       - var href = n.lang ? lurl(n.href) : n.href
       a(href=href,class=(pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0 ? "active" : ""))= t(n.name)
@@ -29,4 +32,16 @@ nav.mt-nav
         a.dropdown-item(href="/me/settings") Settings
         .dropdown-divider
         a.dropdown-item.text-danger.mt-nav-logout(href="#") Log out
+  //- 漢堡選單的開關 ( 不依賴 jquery: 套件在 body 最後才載入 )
+  script.
+    (function(){
+      var nav = document.currentScript.parentNode, btn = nav.querySelector(".mt-nav-toggle");
+      var set = function(v){ nav.classList.toggle("is-open", v); btn.setAttribute("aria-expanded", v ? "true" : "false"); };
+      btn.addEventListener("click", function(){ set(!nav.classList.contains("is-open")); });
+      document.addEventListener("click", function(e){ if(!nav.contains(e.target)) set(false); });
+      nav.addEventListener("keydown", function(e){
+        if(e.key != "Escape" || !nav.classList.contains("is-open")) return;
+        set(false); btn.focus();
+      });
+    })();
 include /modules/mt/core.pug

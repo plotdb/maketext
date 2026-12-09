@@ -410,6 +410,7 @@
   margin-bottom: 20px
 .mt-sym-card
   display: block
+  min-width: 0
   padding: 14px 16px
   background: #fff
   border-radius: 10px
@@ -442,7 +443,7 @@
     overflow: hidden
 @media(max-width: 576px)
   .mt-sym-cards
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
     gap: 10px
   .mt-sym-card
     padding: 10px 12px
