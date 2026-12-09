@@ -4,7 +4,7 @@
 #   name: 國名 ( 選單與卡片 ); code: 卡片上的兩字代碼; h1 / title / desc: 子頁用
 #   surname: single ( 一個姓 ) / spanish ( 父姓 + 母姓 ) / 不寫 ( 沒有姓氏資料, 只產生名字 ); middle: true 有中間名資料 ( 芬蘭 )
 #   about: 命名習慣 ( 段落陣列 ); data: 用了哪些資料 ( 一段 ); sources: [{name, url, license, licenseUrl}], credit: 授權要求的標示文字
-# ui: 介面文字 ( pug 與 js 共用, js 由 #ng-i18n 取得 ); faq: 主頁的常見問題 ( 也輸出 FAQPage 結構化資料 )
+# ui: 介面文字 ( pug 與 js 共用, js 由 #ng-cfg 取得 ); faq: 主頁的常見問題 ( 也輸出 FAQPage 結構化資料 )
 langs: [zh-tw, ja]
 order: 30
 name: {en: Name Generator, zh-tw: 姓名產生器, ja: 名前ジェネレーター}
@@ -115,7 +115,7 @@ countries:
       zh-tw: "名字：1990 年人口普查的常見名字清單（女生 4,275 個、男生 1,219 個，各取最常見的 1,000 個）。姓氏：2010 年人口普查的姓氏清單（取前 2,000 個）。"
       ja: "名前：1990年国勢調査のよくある名前のリスト（女性 4,275件、男性 1,219件のうち、それぞれ上位 1,000件）。姓：2010年国勢調査の姓のリスト（上位 2,000件）。"
     sources:
-      - name: "U.S. Census Bureau, Frequently Occurring Surnames from the 1990 Census (first names)"
+      - name: "U.S. Census Bureau, 1990 Census Names Files (frequently occurring first names)"
         url: "https://www.census.gov/topics/population/genealogy/data/1990_census.html"
         license: Public domain (U.S. federal government work)
       - name: "U.S. Census Bureau, Frequently Occurring Surnames from the 2010 Census"
