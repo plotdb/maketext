@@ -27,7 +27,7 @@ pug_html = pug_html + "\u003Ch3\u003E" + (pug_escape(null == (pug_interp = t(L[g
       for (var pug_index1 = 0, $$l = $$obj.length; pug_index1 < $$l; pug_index1++) {
         var s = $$obj[pug_index1];
 if (groupOf(s) == grp) {
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".svg", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"100\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".webp", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"102\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 }
       }
   } else {
@@ -36,7 +36,7 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.su
       $$l++;
       var s = $$obj[pug_index1];
 if (groupOf(s) == grp) {
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".svg", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"100\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".webp", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"102\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 }
     }
   }
@@ -57,7 +57,7 @@ pug_html = pug_html + "\u003Ch3\u003E" + (pug_escape(null == (pug_interp = t(L[g
       for (var pug_index2 = 0, $$l = $$obj.length; pug_index2 < $$l; pug_index2++) {
         var s = $$obj[pug_index2];
 if (groupOf(s) == grp) {
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".svg", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"100\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".webp", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"102\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 }
       }
   } else {
@@ -66,7 +66,7 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.su
       $$l++;
       var s = $$obj[pug_index2];
 if (groupOf(s) == grp) {
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".svg", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"100\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([s == locals.sub ? "active" : ""], [true]), false, true)+pug_attr("href", lurl("/fortune/tarot/" + s + "/"), true, true)) + "\u003E\u003Cimg" + (pug_attr("src", IMG + s + ".webp", true, true)+pug_attr("alt", t(cards[s].name), true, true)+" loading=\"lazy\" width=\"60\" height=\"102\"") + "\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(cards[s].name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 }
     }
   }
@@ -380,7 +380,7 @@ var L = {
   cups: {en: "Cups", "zh-tw": "聖杯", ja: "カップ"},
   swords: {en: "Swords", "zh-tw": "寶劍", ja: "ソード"},
   pentacles: {en: "Pentacles", "zh-tw": "錢幣", ja: "ペンタクル"},
-  art: {en: "Card art: original geometric designs drawn by maketext.io (not the Rider-Waite images). Meanings follow the traditional Rider-Waite-Smith system, written in our own words.", "zh-tw": "牌面：maketext.io 原創的幾何線條設計（非 Rider-Waite 原圖）。牌義依循 Rider-Waite-Smith 體系的傳統解釋，文字由本站撰寫。", ja: "カードの絵：maketext.io オリジナルの幾何学デザイン（ライダー版の絵ではありません）。意味はライダー・ウェイト・スミス版の伝統的な解釈に沿って、当サイトが書き下ろしたものです。"},
+  art: {en: "Card art: illustrations AI-generated by maketext.io (not the Rider-Waite images). Meanings follow the traditional Rider-Waite-Smith system, written in our own words.", "zh-tw": "牌面：由 maketext.io 以 AI 生成的插畫（非 Rider-Waite 原圖）。牌義依循 Rider-Waite-Smith 體系的傳統解釋，文字由本站撰寫。", ja: "カードの絵：maketext.io が AI で生成したイラスト（ライダー版の絵ではありません）。意味はライダー・ウェイト・スミス版の伝統的な解釈に沿って、当サイトが書き下ろしたものです。"},
   back: {en: "Draw tarot cards", "zh-tw": "回到線上抽牌", ja: "タロットを引く"}
 };
 //- 牌陣: 每個位置的名稱與說明
@@ -585,7 +585,7 @@ pug_mixins["script"]([
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
 if (card) {
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-cbad-mini mt-tarot-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", lurl("/fortune/tarot/"), true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(page.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = h1) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-tarot-card-head\"\u003E\u003Cdiv class=\"mt-tarot-card-img\"\u003E\u003Cimg" + (pug_attr("src", IMG + sub + ".svg", true, true)+pug_attr("alt", cn, true, true)+" width=\"300\" height=\"500\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-tarot-card-sum text-left\"\u003E\u003Cp\u003E" + (pug_escape(null == (pug_interp = t(card.desc)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cdl\u003E\u003Cdt\u003E" + (pug_escape(null == (pug_interp = t(L.up)) ? "" : pug_interp)) + " · " + (pug_escape(null == (pug_interp = t(L.kw)) ? "" : pug_interp)) + "\u003C\u002Fdt\u003E\u003Cdd\u003E" + (pug_escape(null == (pug_interp = t(card.up.kw)) ? "" : pug_interp)) + "\u003C\u002Fdd\u003E\u003Cdt\u003E" + (pug_escape(null == (pug_interp = t(L.rev)) ? "" : pug_interp)) + " · " + (pug_escape(null == (pug_interp = t(L.kw)) ? "" : pug_interp)) + "\u003C\u002Fdt\u003E\u003Cdd\u003E" + (pug_escape(null == (pug_interp = t(card.rev.kw)) ? "" : pug_interp)) + "\u003C\u002Fdd\u003E\u003C\u002Fdl\u003E\u003Ca" + (" class=\"btn btn-dark\""+pug_attr("href", lurl("/fortune/tarot/"), true, true)) + "\u003E\u003Ci class=\"fa fa-random\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(L.back)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-prompt-info mt-tarot-info\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-cbad-mini mt-tarot-hero\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", lurl("/fortune/tarot/"), true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(page.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = h1) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-tarot-card-head\"\u003E\u003Cdiv class=\"mt-tarot-card-img\"\u003E\u003Cimg" + (pug_attr("src", IMG + sub + ".webp", true, true)+pug_attr("alt", cn, true, true)+" width=\"640\" height=\"1088\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-tarot-card-sum text-left\"\u003E\u003Cp\u003E" + (pug_escape(null == (pug_interp = t(card.desc)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cdl\u003E\u003Cdt\u003E" + (pug_escape(null == (pug_interp = t(L.up)) ? "" : pug_interp)) + " · " + (pug_escape(null == (pug_interp = t(L.kw)) ? "" : pug_interp)) + "\u003C\u002Fdt\u003E\u003Cdd\u003E" + (pug_escape(null == (pug_interp = t(card.up.kw)) ? "" : pug_interp)) + "\u003C\u002Fdd\u003E\u003Cdt\u003E" + (pug_escape(null == (pug_interp = t(L.rev)) ? "" : pug_interp)) + " · " + (pug_escape(null == (pug_interp = t(L.kw)) ? "" : pug_interp)) + "\u003C\u002Fdt\u003E\u003Cdd\u003E" + (pug_escape(null == (pug_interp = t(card.rev.kw)) ? "" : pug_interp)) + "\u003C\u002Fdd\u003E\u003C\u002Fdl\u003E\u003Ca" + (" class=\"btn btn-dark\""+pug_attr("href", lurl("/fortune/tarot/"), true, true)) + "\u003E\u003Ci class=\"fa fa-random\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(L.back)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-prompt-info mt-tarot-info\"\u003E";
 // iterate ["up", "rev"]
 ;(function(){
   var $$obj = ["up", "rev"];
@@ -687,14 +687,14 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"form-contr
   if ('number' == typeof $$obj.length) {
       for (var pug_index13 = 0, $$l = $$obj.length; pug_index13 < $$l; pug_index13++) {
         var i = $$obj[pug_index13];
-pug_html = pug_html + "\u003Cimg" + (pug_attr("src", IMG + "back.svg", true, true)+" alt=\"\" width=\"300\" height=\"500\"") + "\u003E";
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", IMG + "back.webp", true, true)+" alt=\"\" width=\"640\" height=\"1088\"") + "\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index13 in $$obj) {
       $$l++;
       var i = $$obj[pug_index13];
-pug_html = pug_html + "\u003Cimg" + (pug_attr("src", IMG + "back.svg", true, true)+" alt=\"\" width=\"300\" height=\"500\"") + "\u003E";
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", IMG + "back.webp", true, true)+" alt=\"\" width=\"640\" height=\"1088\"") + "\u003E";
     }
   }
 }).call(this);

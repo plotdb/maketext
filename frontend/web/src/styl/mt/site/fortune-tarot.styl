@@ -28,18 +28,19 @@ tarot-ink = #2b2160
     gap: 8px
 
 // 牌桌: 以 aspect-ratio 依牌陣比例決定高度 ( 見 index.ls 的 LAYOUT ), 牌以百分比絕對定位
+// 牌面圖 640x1088 ( 寬:高 = 1:1.7 )
 .mt-tarot-table
   position: relative
   width: 100%
   margin: 0 auto
-  aspect-ratio: 3.4 / 1.667
+  aspect-ratio: 3.4 / 1.7
 .mt-tarot-deck
   position: absolute
   left: 50%
   top: 50%
   width: 120px
-  height: 200px
-  margin: -100px 0 0 -60px
+  height: 204px
+  margin: -102px 0 0 -60px
   cursor: pointer
   transition: opacity .3s
   img
@@ -118,20 +119,45 @@ tarot-ink = #2b2160
     height: 100%
     transform-style: preserve-3d
     transition: transform .6s
-  img
+  // 以寬度為單位調整牌名字級 ( cqw )
+  container-type: inline-size
+  .b, .f
     position: absolute
     left: 0
     top: 0
     width: 100%
     height: 100%
-    border-radius: 6%/3.6%
+    border-radius: 6%/3.5%
     backface-visibility: hidden
     -webkit-backface-visibility: hidden
     box-shadow: 0 3px 10px rgba(0,0,0,.3)
   .f
+    overflow: hidden
     transform: rotateY(180deg)
-    &.rev
-      transform: rotateY(180deg) rotate(180deg)
+    img
+      display: block
+      width: 100%
+      height: 100%
+    // 逆位: 只轉圖, 牌名維持正向
+    &.rev img
+      transform: rotate(180deg)
+    // 牌名 ( 由頁面疊上, 圖裡沒有字 )
+    .nm
+      position: absolute
+      left: 8%
+      right: 8%
+      bottom: 4.5%
+      padding: .25em .4em
+      border-radius: 1em
+      background: rgba(18,14,40,.78)
+      color: #f3e3b3
+      font-size: clamp(8px, 8.5cqw, 15px)
+      line-height: 1.2
+      font-weight: bold
+      text-align: center
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
   &:hover .c, &:focus .c
     transform: translateY(-4px)
   &.flipped
@@ -153,7 +179,7 @@ tarot-ink = #2b2160
   border-bottom: 1px solid #e6e6ee
   img
     width: 60px
-    height: 100px
+    height: 102px
     border-radius: 4px
     box-shadow: 0 2px 6px rgba(0,0,0,.2)
     &.rev
@@ -213,7 +239,7 @@ tarot-ink = #2b2160
     transition: background .2s
     img
       width: 60px
-      height: 100px
+      height: 102px
       border-radius: 4px
       margin-bottom: 4px
       transition: transform .2s
@@ -269,8 +295,8 @@ tarot-ink = #2b2160
       width: 180px
   .mt-tarot-deck
     width: 90px
-    height: 150px
-    margin: -75px 0 0 -45px
+    height: 153px
+    margin: -76px 0 0 -45px
   .mt-tarot-slot .no
     width: 18px
     height: 18px

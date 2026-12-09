@@ -86,7 +86,7 @@
     l = LAYOUT[spread];
     table.dataset.spread = spread;
     table.style.maxWidth = l.max + "px";
-    return table.style.aspectRatio = l.w + " / " + l.h * 5 / 3;
+    return table.style.aspectRatio = l.w + " / " + l.h * 1.7;
   };
   setSpread = function(s){
     spread = s;
@@ -114,7 +114,7 @@
       p = l.pos[k];
       card = d.cards[c.i];
       style = "width:" + 100 / l.w + "%;left:" + (p[0] - 0.5) / l.w * 100 + "%;top:" + (p[1] - 0.5) / l.h * 100 + "%;height:" + 100 / l.h + "%;transition-delay:" + k * 0.12 + "s";
-      return "<div class=\"mt-tarot-slot" + (p[2] ? ' cross' : '') + "\" style=\"" + style + "\" data-k=\"" + k + "\">\n<div class=\"mt-tarot-card" + (flipped ? ' flipped' : '') + "\" role=\"button\" tabindex=\"0\" aria-label=\"" + esc(pos[k].n) + "\">\n<div class=\"c\"><img class=\"b\" src=\"" + d.img + "back.svg\" alt=\"\"><img class=\"f" + (c.r ? ' rev' : '') + "\" src=\"" + d.img + card.s + ".svg\" alt=\"" + esc(card.n) + "\"></div></div>\n<span class=\"no\">" + (k + 1) + "</span></div>";
+      return "<div class=\"mt-tarot-slot" + (p[2] ? ' cross' : '') + "\" style=\"" + style + "\" data-k=\"" + k + "\">\n<div class=\"mt-tarot-card" + (flipped ? ' flipped' : '') + "\" role=\"button\" tabindex=\"0\" aria-label=\"" + esc(pos[k].n) + "\">\n<div class=\"c\"><img class=\"b\" src=\"" + d.img + "back.webp\" alt=\"\"><div class=\"f" + (c.r ? ' rev' : '') + "\"><img src=\"" + d.img + card.s + ".webp\" alt=\"" + esc(card.n) + "\"><span class=\"nm\">" + esc(card.n) + "</span></div></div></div>\n<span class=\"no\">" + (k + 1) + "</span></div>";
     }).join('');
     deck.classList.add('hide');
     requestAnimationFrame(function(){
@@ -186,7 +186,7 @@
     $('.mt-tarot-reading').innerHTML = (q ? "<p class=\"mt-tarot-rq\"><b>" + esc(d.L.question) + colon + "</b>" + esc(q) + "</p>" : '') + draw.map(function(c, k){
       var it;
       it = item(c, k);
-      return "<div class=\"mt-tarot-item\"><a href=\"" + it.url + "\"><img src=\"" + d.img + it.card.s + ".svg\" class=\"" + (c.r ? 'rev' : '') + "\" alt=\"" + esc(it.card.n) + "\" width=\"60\" height=\"100\"></a>\n<div><div class=\"pos\">" + (k + 1) + ". " + esc(it.p.n) + " <span class=\"text-muted\">· " + esc(it.p.d) + "</span></div>\n<h3><a href=\"" + it.url + "\">" + esc(it.card.n) + "</a> <small class=\"" + (c.r ? 'rev' : 'up') + "\">" + esc(it.ori) + "</small></h3>\n<div class=\"kw\">" + esc(it.k) + "</div><p>" + esc(it.m) + "</p></div></div>";
+      return "<div class=\"mt-tarot-item\"><a href=\"" + it.url + "\"><img src=\"" + d.img + it.card.s + ".webp\" class=\"" + (c.r ? 'rev' : '') + "\" alt=\"" + esc(it.card.n) + "\" width=\"60\" height=\"102\"></a>\n<div><div class=\"pos\">" + (k + 1) + ". " + esc(it.p.n) + " <span class=\"text-muted\">· " + esc(it.p.d) + "</span></div>\n<h3><a href=\"" + it.url + "\">" + esc(it.card.n) + "</a> <small class=\"" + (c.r ? 'rev' : 'up') + "\">" + esc(it.ori) + "</small></h3>\n<div class=\"kw\">" + esc(it.k) + "</div><p>" + esc(it.m) + "</p></div></div>";
     }).join('');
     result.classList.remove('d-none');
     if (history.replaceState) {
@@ -234,7 +234,7 @@
       return item(c, k);
     });
     return Promise.all(draw.map(function(it){
-      return loadImg(d.img + d.cards[it.i].s + '.svg');
+      return loadImg(d.img + d.cards[it.i].s + '.webp');
     })).then(function(imgs){
       var c, ctx, tw, blocks, q, H, g, y;
       c = document.createElement('canvas');
@@ -278,11 +278,11 @@
         if (img) {
           ctx.save();
           if (draw[k].r) {
-            ctx.translate(P + 100, y + 167);
+            ctx.translate(P + 100, y + 170);
             ctx.rotate(Math.PI);
-            ctx.drawImage(img, 0, 0, 100, 167);
+            ctx.drawImage(img, 0, 0, 100, 170);
           } else {
-            ctx.drawImage(img, P, y, 100, 167);
+            ctx.drawImage(img, P, y, 100, 170);
           }
           ctx.restore();
         }

@@ -1,5 +1,5 @@
 # 塔羅牌 /fortune/tarot/ 與 78 張牌的牌義子頁 /fortune/tarot/<card>/ ( 欄位見 backend/maketext/sections.ls )
-# view: src/pug/fortune/tarot.pug, 抽牌程式 src/ls/tarot/index.ls, 牌面 tool/maketext/build-tarot.ls ( 本站原創, 程式繪製 )
+# view: src/pug/fortune/tarot.pug, 抽牌程式 src/ls/tarot/index.ls, 牌面 tool/maketext/gen-tarot.ls ( 本站以 AI 生成的插畫 )
 # cards: <slug>: name / desc ( 牌面描述 ) / up ( 正位 ) / rev ( 逆位 ), 正逆位各有 kw / general / love / work / money / advice
 # 牌義文字為本站原創 ( 依循 Rider-Waite 系統的傳統牌義, 文句自行撰寫 )
 langs: [zh-tw, ja]
@@ -15,9 +15,9 @@ cards:
       zh-tw: 愚者
       ja: 愚者
     desc:
-      en: 'Fine gold lines trace a cliff edge, a small sun in the upper right, a little circle for the traveler and a single white rose. In the tarot tradition the Fool is card zero, the wanderer about to step off the edge with open hands and an open heart, standing for pure potential before any journey has begun.'
-      zh-tw: 金色細線勾勒出懸崖邊緣、右上角的小太陽、代表旅人的小圓，以及一朵小白玫瑰。在傳統塔羅中，愚者是編號零的牌，象徵站在懸崖邊、毫無包袱準備出發的旅人，代表一切尚未開始前的純粹可能性。
-      ja: 金の細い線で描かれた崖の縁、右上の小さな太陽、旅人を表す小さな円、そして一輪の白いバラ。伝統的なタロットで愚者は番号ゼロ、身軽なまま崖から踏み出そうとする旅人の姿で、旅が始まる前の無限の可能性を象徴するカード。
+      en: "Our art nouveau illustration shows a carefree young traveler with a bundle on a staff and a white rose, stepping toward a sunlit cliff edge as a little white dog leaps alongside. In the tarot tradition the Fool is card zero, the wanderer about to step off the edge with open hands and an open heart, standing for pure potential before any journey has begun."
+      zh-tw: "本站的新藝術風插畫裡，背著行囊、手拿白玫瑰的年輕旅人輕快地走向陽光下的懸崖邊，一隻小白狗在腳邊跳躍。在傳統塔羅中，愚者是編號零的牌，象徵站在懸崖邊、毫無包袱準備出發的旅人，代表一切尚未開始前的純粹可能性。"
+      ja: "当サイトのアール・ヌーヴォー調のイラストでは、荷物を杖に下げ白いバラを持った若い旅人が、日差しの中で崖の縁へと歩み出し、小さな白い犬がその足もとで跳ねている。伝統的なタロットで愚者は番号ゼロ、身軽なまま崖から踏み出そうとする旅人の姿で、旅が始まる前の無限の可能性を象徴するカード。"
     up:
       kw: {en: 'new beginnings, spontaneity, trust, a leap of faith', zh-tw: 新的開始、隨性、信任、勇敢一躍, ja: 新しい始まり、自由、信頼、思い切った一歩}
       general: {en: 'A fresh chapter is opening, and you do not need every answer before you begin. Curiosity and a light heart will carry you further than a perfect plan right now.', zh-tw: 人生正翻開新的一頁，不必把所有答案都想清楚才出發。此刻好奇心與輕鬆的心情，會比完美的計畫帶你走得更遠。, ja: 新しい章が開こうとしている。すべての答えがそろうのを待つ必要はない。今は完璧な計画よりも、好奇心と軽やかな気持ちがあなたを遠くへ運んでくれる。}
@@ -38,9 +38,9 @@ cards:
       zh-tw: 魔術師
       ja: 魔術師
     desc:
-      en: 'An infinity sign floats above a single upright wand that points to both heaven and earth, with four small suit symbols, a wand, cup, sword and pentacle, lined up below. Traditionally the Magician channels energy from above into the material world, using all four elements as tools to turn intention into reality.'
-      zh-tw: 上方是無限符號 ∞，中央一支直立的權杖一端指天、一端指地，底部並排著權杖、聖杯、寶劍、錢幣四個小花色符號。在傳統塔羅中，魔術師把來自上方的力量引導到現實世界，運用四元素的工具，把意念化為具體成果。
-      ja: 上には無限大の記号 ∞、中央には天と地を指す一本の杖、下にはワンド・カップ・ソード・ペンタクルの四つの小さなスートの記号が並ぶ。伝統的に魔術師は天の力を地上へと通し、四大元素の道具を使って意志を現実に変える存在とされる。
+      en: "Our illustration shows a robed magician raising a glowing wand to the sky and pointing to the earth, with a cup, a sword, a coin and a wand laid out on the table before him. Traditionally the Magician channels energy from above into the material world, using all four elements as tools to turn intention into reality."
+      zh-tw: "本站插畫中，身穿長袍的魔術師一手將發光的權杖舉向天空、一手指向大地，桌上擺著聖杯、寶劍、錢幣與權杖。在傳統塔羅中，魔術師把來自上方的力量引導到現實世界，運用四元素的工具，把意念化為具體成果。"
+      ja: "当サイトのイラストでは、ローブの魔術師が光る杖を天へ掲げ、もう一方の手で地を指し、目の前の台には杯・剣・金貨・杖が並ぶ。伝統的に魔術師は天の力を地上へと通し、四大元素の道具を使って意志を現実に変える存在とされる。"
     up:
       kw: {en: 'willpower, skill, focus, manifestation, resourcefulness', zh-tw: 意志力、技巧、專注、實現、善用資源, ja: 意志、技術、集中、実現、才覚}
       general: {en: 'You have everything you need to make something happen. Focus your intention, use the skills and resources at hand, and act with confidence.', zh-tw: 你已經擁有讓事情成真所需的一切。集中意念，善用手邊的技能與資源，帶著自信去行動。, ja: 物事を動かすのに必要なものは、すでに手の中にそろっている。意識を一点に集め、今ある技術と資源を使って自信をもって行動しよう。}
@@ -61,9 +61,9 @@ cards:
       zh-tw: 女祭司
       ja: 女教皇
     desc:
-      en: 'Two pillars, one dark on the left and one light on the right, frame a crescent moon and a partly hidden scroll. In traditional tarot the High Priestess guards the threshold between the seen and unseen, holding knowledge that comes through intuition, silence and dreams rather than through argument.'
-      zh-tw: 左黑右白兩根柱子之間，是一彎弦月與半掩的捲軸。在傳統塔羅中，女祭司守護著可見與不可見世界之間的門檻，她所掌握的智慧來自直覺、靜默與夢境，而不是辯論與推理。
-      ja: 左に黒、右に白の二本の柱、その間に三日月と半ば隠れた巻物。伝統的なタロットで女教皇は、見える世界と見えない世界の境目を守る存在。その知恵は議論ではなく、直感や静けさ、夢を通してもたらされる。
+      en: "Our illustration shows a serene veiled priestess seated between a dark pillar and a light pillar, a crescent moon at her feet and a scroll half hidden in her lap. In traditional tarot the High Priestess guards the threshold between the seen and unseen, holding knowledge that comes through intuition, silence and dreams rather than through argument."
+      zh-tw: "本站插畫中，戴著面紗的女祭司靜坐在一黑一白兩根柱子之間，腳邊是新月，膝上半掩著一卷經卷。在傳統塔羅中，女祭司守護著可見與不可見世界之間的門檻，她所掌握的智慧來自直覺、靜默與夢境，而不是辯論與推理。"
+      ja: "当サイトのイラストでは、ヴェールをまとった女教皇が黒と白の二本の柱の間に静かに座り、足もとに三日月、膝の上には半ば隠れた巻物がある。伝統的なタロットで女教皇は、見える世界と見えない世界の境目を守る存在。その知恵は議論ではなく、直感や静けさ、夢を通してもたらされる。"
     up:
       kw: {en: 'intuition, mystery, inner wisdom, stillness, the subconscious', zh-tw: 直覺、神祕、內在智慧、靜默、潛意識, ja: 直感、神秘、内なる知恵、静けさ、潜在意識}
       general: {en: Not everything needs to be figured out with logic. Quiet your mind and listen; the answer you are looking for may already be inside you., zh-tw: 不是每件事都需要用邏輯想通。讓心安靜下來傾聽，你在尋找的答案也許早已在你心裡。, ja: すべてを理屈で解き明かす必要はない。心を静めて耳を澄ませば、探している答えはもう自分の中にあるのかもしれない。}
@@ -84,9 +84,9 @@ cards:
       zh-tw: 皇后
       ja: 女帝
     desc:
-      en: 'A Venus symbol sits inside a circle, flanked by ears of wheat and crowned by an arc of twelve small stars. In traditional tarot the Empress is the great nurturer, a figure of fertile land, abundance, beauty and the creative force that makes things grow.'
-      zh-tw: 圓中的金星符號 ♀，兩側是麥穗，上方弧形排列著十二顆小星。在傳統塔羅中，皇后是孕育萬物的母性力量，象徵豐饒的大地、富足、美與讓生命成長的創造力。
-      ja: 円の中の金星記号 ♀、その両脇に麦の穂、上には弧を描く十二の小さな星。伝統的なタロットで女帝は大いなる育みの力であり、実り豊かな大地、豊かさ、美、そして命を育てる創造性を表す。
+      en: "Our illustration shows a gentle empress crowned with stars, resting on cushions in a lush garden with ripe wheat before her and a waterfall and forest behind. In traditional tarot the Empress is the great nurturer, a figure of fertile land, abundance, beauty and the creative force that makes things grow."
+      zh-tw: "本站插畫中，頭戴星冠的皇后倚在軟墊上，身處繁茂的花園，前方是成熟的麥田，後方是瀑布與森林。在傳統塔羅中，皇后是孕育萬物的母性力量，象徵豐饒的大地、富足、美與讓生命成長的創造力。"
+      ja: "当サイトのイラストでは、星の冠をいただく女帝が豊かな庭でクッションにもたれ、手前には実った麦、背後には滝と森が広がる。伝統的なタロットで女帝は大いなる育みの力であり、実り豊かな大地、豊かさ、美、そして命を育てる創造性を表す。"
     up:
       kw: {en: 'abundance, nurturing, fertility, creativity, comfort', zh-tw: 豐盛、滋養、孕育、創造力、舒適, ja: 豊かさ、慈しみ、実り、創造性、心地よさ}
       general: {en: 'Life is ripe and growing. Care for yourself and what you love, and let creativity and comfort guide your choices.', zh-tw: 生活正處於豐收與成長的季節。好好照顧自己與所愛，讓創造力與舒適感引導你的選擇。, ja: 人生が実り、育っていく時期。自分と大切なものを慈しみ、創造性と心地よさを選択の指針にして。}
@@ -107,9 +107,9 @@ cards:
       zh-tw: 皇帝
       ja: 皇帝
     desc:
-      en: 'A solid cube serves as a throne, flanked by swirling ram horns and topped with a jagged mountain line. In traditional tarot the Emperor stands for structure, authority and the steady hand that builds order out of chaos, his ram symbols linking him to Aries and decisive leadership.'
-      zh-tw: 一個穩固的立方體作為寶座，兩側是公羊角的漩渦，上方是山形線。在傳統塔羅中，皇帝代表結構、權威與從混亂中建立秩序的穩健力量，公羊符號連結到牡羊座與果斷的領導力。
-      ja: 玉座となる堅固な立方体、その両脇に渦を巻く牡羊の角、上には山並みの線。伝統的なタロットで皇帝は構造と権威、混沌から秩序を築く揺るがぬ力を表し、牡羊のモチーフは牡羊座と決断力あるリーダーシップに通じる。
+      en: "Our illustration shows a bearded emperor in armor and a red robe on a stone throne carved with ram heads, holding a scepter and orb before rugged mountains. In traditional tarot the Emperor stands for structure, authority and the steady hand that builds order out of chaos, his ram symbols linking him to Aries and decisive leadership."
+      zh-tw: "本站插畫中，身披鎧甲與紅袍的蓄鬍皇帝坐在雕有公羊頭的石王座上，手持權杖與寶球，背後是嶙峋的山脈。在傳統塔羅中，皇帝代表結構、權威與從混亂中建立秩序的穩健力量，公羊符號連結到牡羊座與果斷的領導力。"
+      ja: "当サイトのイラストでは、鎧に赤いローブをまとった髭の皇帝が、牡羊の頭を刻んだ石の玉座に座り、笏と宝珠を手に険しい山を背にしている。伝統的なタロットで皇帝は構造と権威、混沌から秩序を築く揺るがぬ力を表し、牡羊のモチーフは牡羊座と決断力あるリーダーシップに通じる。"
     up:
       kw: {en: 'structure, authority, stability, leadership, discipline', zh-tw: 結構、權威、穩定、領導、紀律, ja: 秩序、権威、安定、リーダーシップ、規律}
       general: {en: 'This is a time to take charge and build solid foundations. Clear rules, firm boundaries and consistent effort will get results.', zh-tw: 這是掌握主導權、打好穩固基礎的時候。清楚的規則、堅定的界線與持續的努力，會帶來成果。, ja: 主導権を握り、しっかりした土台を築く時。明確なルールと揺るがない線引き、地道な努力が結果を生む。}
@@ -130,9 +130,9 @@ cards:
       zh-tw: 教皇
       ja: 教皇
     desc:
-      en: 'A triple cross staff rises above two crossed keys. In the tarot tradition the Hierophant is the keeper of spiritual teaching and established custom, the bridge between heaven and earth whose keys unlock both inner and outer knowledge.'
-      zh-tw: 三重十字杖下方交叉著兩把鑰匙。在傳統塔羅中，教皇是精神教誨與既有傳統的守護者，是連結天與地的橋樑，那兩把鑰匙開啟的是內在與外在的知識。
-      ja: 三重の十字杖と、その下で交差する二本の鍵。伝統的なタロットで教皇は精神的な教えと伝統を守る者であり、天と地をつなぐ架け橋。二本の鍵は内なる知識と外の知識の両方の扉を開く。
+      en: "Our illustration shows a high priest in a tall triple crown, raising a hand in blessing between two pillars, with crossed keys at his feet and two kneeling followers. In the tarot tradition the Hierophant is the keeper of spiritual teaching and established custom, the bridge between heaven and earth whose keys unlock both inner and outer knowledge."
+      zh-tw: "本站插畫中，頭戴高聳三重冠的教皇坐在兩根柱子之間舉手祝福，腳邊是交叉的鑰匙，前方跪著兩位信徒。在傳統塔羅中，教皇是精神教誨與既有傳統的守護者，是連結天與地的橋樑，那兩把鑰匙開啟的是內在與外在的知識。"
+      ja: "当サイトのイラストでは、高い三重冠をかぶった教皇が二本の柱の間で祝福の手を上げ、足もとには交差した鍵、前には二人がひざまずく。伝統的なタロットで教皇は精神的な教えと伝統を守る者であり、天と地をつなぐ架け橋。二本の鍵は内なる知識と外の知識の両方の扉を開く。"
     up:
       kw: {en: 'tradition, guidance, learning, shared values, institutions', zh-tw: 傳統、指引、學習、共同價值、體制, ja: 伝統、導き、学び、共通の価値観、組織}
       general: {en: 'Proven paths and wise mentors have something to offer you now. Learning from tradition, or joining a community with shared values, brings support.', zh-tw: 經過驗證的道路與有智慧的導師，此刻能給你幫助。向傳統學習，或加入有共同價值的群體，會帶來支持。, ja: 実績のある方法や賢い師から学べることがある時。伝統に学び、価値観を共有する仲間に加わることで支えが得られる。}
@@ -153,9 +153,9 @@ cards:
       zh-tw: 戀人
       ja: 恋人
     desc:
-      en: 'A radiant sun with a pair of wings shines above two overlapping circles. In traditional tarot the Lovers card speaks of union blessed from above, but also of choice: aligning your heart with your values and choosing a path with your whole self.'
-      zh-tw: 放射光芒的太陽與一對翅膀在上方閃耀，下方是兩個交疊的圓。在傳統塔羅中，戀人牌講的是受到祝福的結合，也關於選擇：讓內心與價值觀一致，全心全意地選擇一條路。
-      ja: 光を放つ太陽と一対の翼、その下に重なり合う二つの円。伝統的なタロットで恋人のカードは天に祝福された結びつきを表すと同時に、選択のカードでもある。心と価値観をそろえ、自分のすべてで道を選ぶこと。
+      en: "Our illustration shows a radiant winged angel above two lovers in a garden, with a tree of flames behind one and a fruit tree with a coiled serpent behind the other. In traditional tarot the Lovers card speaks of union blessed from above, but also of choice: aligning your heart with your values and choosing a path with your whole self."
+      zh-tw: "本站插畫中，散發光芒的天使在花園上方展翼，下方是一對戀人，一人身後是火焰之樹，另一人身後是盤著蛇的果樹。在傳統塔羅中，戀人牌講的是受到祝福的結合，也關於選擇：讓內心與價值觀一致，全心全意地選擇一條路。"
+      ja: "当サイトのイラストでは、光を放つ翼の天使が庭の二人の恋人を見下ろし、一人の背後には炎の木、もう一人の背後には蛇の巻きつく果樹がある。伝統的なタロットで恋人のカードは天に祝福された結びつきを表すと同時に、選択のカードでもある。心と価値観をそろえ、自分のすべてで道を選ぶこと。"
     up:
       kw: {en: 'love, harmony, meaningful choice, alignment, partnership', zh-tw: 愛、和諧、重要的抉擇、一致、伴侶關係, ja: 愛、調和、大切な選択、一致、パートナーシップ}
       general: {en: 'A meaningful connection or an important choice is in front of you. Follow what feels true to your heart and your values, and things will fall into harmony.', zh-tw: 一段有意義的連結或一個重要的抉擇正在眼前。跟隨你內心與價值觀中真實的感受，事情就會走向和諧。, ja: 大切なつながり、あるいは重要な選択が目の前に。心と価値観に正直な道を選べば、物事は調和へと向かう。}
@@ -176,9 +176,9 @@ cards:
       zh-tw: 戰車
       ja: 戦車
     desc:
-      en: 'A square canopy scattered with stars sits above two circles, one dark and one light, for the sphinxes, and a pair of wheels. In traditional tarot the Chariot is victory through willpower: the driver holds opposing forces together and steers them forward toward a single goal.'
-      zh-tw: 綴有星星的方形頂篷下方，是一黑一白兩個代表獅身人面的圓，以及兩個車輪。在傳統塔羅中，戰車代表以意志力贏得勝利：駕馭者讓相反的力量合而為一，朝同一個目標前進。
-      ja: 星をちりばめた四角い天蓋、その下に黒と白の二つの円（スフィンクス）と二つの車輪。伝統的なタロットで戦車は意志の力による勝利を表す。御者は相反する力をひとつにまとめ、同じ目標へと前進させる。
+      en: "Our illustration shows a crowned charioteer in armor standing in a star-covered chariot, with a black sphinx and a white sphinx resting before it and a walled city behind. In traditional tarot the Chariot is victory through willpower: the driver holds opposing forces together and steers them forward toward a single goal."
+      zh-tw: "本站插畫中，戴冠披甲的御者站在綴滿星星的戰車上，車前臥著一黑一白兩隻人面獅身像，後方是城牆環繞的城市。在傳統塔羅中，戰車代表以意志力贏得勝利：駕馭者讓相反的力量合而為一，朝同一個目標前進。"
+      ja: "当サイトのイラストでは、冠をいただく鎧の御者が星をちりばめた戦車に立ち、その前に黒と白のスフィンクスが伏せ、背後には城壁の町がある。伝統的なタロットで戦車は意志の力による勝利を表す。御者は相反する力をひとつにまとめ、同じ目標へと前進させる。"
     up:
       kw: {en: 'determination, victory, control, momentum, self-discipline', zh-tw: 決心、勝利、掌控、衝勁、自律, ja: 決意、勝利、制御、勢い、自制心}
       general: {en: Momentum is on your side. With focus and self-discipline you can overcome obstacles and push through to a clear win., zh-tw: 衝勁站在你這一邊。只要專注與自律，就能克服阻礙，衝向明確的勝利。, ja: 勢いはあなたの味方。集中と自制心があれば、障害を乗り越えてはっきりした勝利をつかめる。}
@@ -199,9 +199,9 @@ cards:
       zh-tw: 力量
       ja: 力
     desc:
-      en: 'An infinity sign hovers above a circle ringed with mane-like rays, a stylized lion. In traditional tarot Strength shows a gentle figure calming a lion with bare hands, a picture of courage that comes from patience, compassion and inner steadiness rather than brute force.'
-      zh-tw: 上方是無限符號 ∞，下方是被鬃毛般光芒環繞的圓，象徵獅子。在傳統塔羅中，力量牌描繪溫柔的人物徒手安撫獅子，展現的是來自耐心、慈悲與內在穩定的勇氣，而非蠻力。
-      ja: 上には無限大の記号 ∞、下にはたてがみのような光に囲まれた円、獅子の姿。伝統的なタロットの力のカードは、穏やかな人物が素手で獅子をなだめる場面。腕力ではなく、忍耐と思いやり、内なる落ち着きから生まれる勇気を表す。
+      en: "Our illustration shows a calm woman in white, crowned with flowers, gently closing the jaws of a golden lion beneath a soft golden halo. In traditional tarot Strength shows a gentle figure calming a lion with bare hands, a picture of courage that comes from patience, compassion and inner steadiness rather than brute force."
+      zh-tw: "本站插畫中，頭戴花環、身穿白衣的女子在金色光暈下，溫柔地合上一頭金色獅子的嘴。在傳統塔羅中，力量牌描繪溫柔的人物徒手安撫獅子，展現的是來自耐心、慈悲與內在穩定的勇氣，而非蠻力。"
+      ja: "当サイトのイラストでは、花冠をつけた白い衣の女性が、金色の光輪の下で獅子の口を優しく閉じている。伝統的なタロットの力のカードは、穏やかな人物が素手で獅子をなだめる場面。腕力ではなく、忍耐と思いやり、内なる落ち着きから生まれる勇気を表す。"
     up:
       kw: {en: 'inner strength, courage, patience, compassion, gentle control', zh-tw: 內在力量、勇氣、耐心、慈悲、溫柔的掌控, ja: 内なる強さ、勇気、忍耐、思いやり、穏やかな制御}
       general: {en: 'You are stronger than you think. Meet challenges with calm confidence and kindness, and even wild situations will settle.', zh-tw: 你比自己以為的更堅強。用冷靜的自信與善意面對挑戰，再狂野的局面也會平靜下來。, ja: あなたは思っている以上に強い。落ち着いた自信とやさしさで向き合えば、荒れた状況も静まっていく。}
@@ -222,9 +222,9 @@ cards:
       zh-tw: 隱者
       ja: 隠者
     desc:
-      en: 'A mountain peak, a walking staff and a lantern holding a six-pointed star are drawn in fine lines. In traditional tarot the Hermit climbs away from the crowd to seek truth in solitude, and the light he carries is wisdom earned through reflection and offered to those who follow.'
-      zh-tw: 細線勾勒出山峰、一支手杖，以及提燈中的六芒星。在傳統塔羅中，隱者遠離人群登上高處，在獨處中追尋真理；他手中的光，是透過沉思得來、並分享給後來者的智慧。
-      ja: 細い線で描かれた山の頂、一本の杖、そしてランタンの中の六芒星。伝統的なタロットで隠者は人の群れを離れて高みに登り、孤独の中で真理を探す。手にした光は内省で得た知恵であり、後に続く人を照らすもの。
+      en: "Our illustration shows an old hooded hermit alone on a snowy peak at night, holding up a lantern with a glowing star inside and leaning on a long staff. In traditional tarot the Hermit climbs away from the crowd to seek truth in solitude, and the light he carries is wisdom earned through reflection and offered to those who follow."
+      zh-tw: "本站插畫中，戴兜帽的老隱者在夜裡獨自站在雪峰上，高舉燈籠，燈中有一顆發光的星，倚著長杖。在傳統塔羅中，隱者遠離人群登上高處，在獨處中追尋真理；他手中的光，是透過沉思得來、並分享給後來者的智慧。"
+      ja: "当サイトのイラストでは、フードをかぶった老いた隠者が夜の雪山の頂にひとり立ち、光る星の入ったランタンを掲げ、長い杖に寄りかかる。伝統的なタロットで隠者は人の群れを離れて高みに登り、孤独の中で真理を探す。手にした光は内省で得た知恵であり、後に続く人を照らすもの。"
     up:
       kw: {en: 'introspection, solitude, inner guidance, wisdom, searching', zh-tw: 內省、獨處、內在指引、智慧、探尋, ja: 内省、孤独、内なる導き、知恵、探求}
       general: {en: Step back from the noise and spend time with your own thoughts. Answers come more clearly in quiet reflection than in busy activity., zh-tw: 從喧囂中退開，花點時間和自己的思緒相處。答案在安靜的沉思中，會比在忙碌中更清楚。, ja: 喧騒から離れて、自分の考えと向き合う時間を。答えは忙しさの中より、静かな内省の中でこそはっきり見えてくる。}
@@ -245,9 +245,9 @@ cards:
       zh-tw: 命運之輪
       ja: 運命の輪
     desc:
-      en: 'An eight-spoked wheel turns at the center, with a small circle in each corner for the four living creatures. In traditional tarot the Wheel stands for cycles, fate and turning points, reminding us that what rises will fall and what falls will rise again, while the four creatures hold steady at the edges.'
-      zh-tw: 中央是一個八輻的輪子，四角各有一個小圓，代表四活物。在傳統塔羅中，命運之輪象徵循環、命運與轉捩點，提醒我們起落交替、周而復始，而四角的四活物則在變動中保持穩定。
-      ja: 中央に八本の輻を持つ輪、四隅にはそれぞれ四つの生き物を表す小さな円。伝統的なタロットで運命の輪は、循環、運命、転機の象徴。昇るものはやがて沈み、沈むものはまた昇る。四隅の生き物は、変化の中でも揺るがない軸を示す。
+      en: "Our illustration shows a great golden wheel turning among the clouds, a sphinx with a sword on top, a serpent and a jackal-headed figure on either side, and winged creatures in the corners. In traditional tarot the Wheel stands for cycles, fate and turning points, reminding us that what rises will fall and what falls will rise again, while the four creatures hold steady at the edges."
+      zh-tw: "本站插畫中，巨大的金色命運之輪在雲間轉動，頂端坐著持劍的人面獅身，兩側是蛇與胡狼頭的人物，四角則有帶翼的生物。在傳統塔羅中，命運之輪象徵循環、命運與轉捩點，提醒我們起落交替、周而復始，而四角的四活物則在變動中保持穩定。"
+      ja: "当サイトのイラストでは、大きな金色の輪が雲の中で回り、上には剣を持つスフィンクス、両脇に蛇とジャッカル頭の姿、四隅には翼ある生き物が描かれる。伝統的なタロットで運命の輪は、循環、運命、転機の象徴。昇るものはやがて沈み、沈むものはまた昇る。四隅の生き物は、変化の中でも揺るがない軸を示す。"
     up:
       kw: {en: 'change, cycles, luck, turning point, destiny', zh-tw: 變化、循環、好運、轉捩點、命運, ja: 変化、循環、幸運、転機、運命}
       general: {en: The wheel is turning in your favor. Unexpected opportunities and lucky timing appear; stay open and ready to move with the change., zh-tw: 命運之輪正朝對你有利的方向轉動。意外的機會與好時機正在出現；保持開放，準備好隨變化前進。, ja: 運命の輪があなたに有利な方向へ回り始めている。思わぬチャンスや絶好のタイミングが訪れそう。心を開いて、変化に乗る準備を。}
@@ -268,9 +268,9 @@ cards:
       zh-tw: 正義
       ja: 正義
     desc:
-      en: 'On a deep violet-blue field, fine gold lines trace an upright sword standing over a balanced pair of scales. Traditionally this card shows a figure seated between pillars, holding the blade of clear judgment in one hand and the scales of fairness in the other. Numbered eleven, it sits at the midpoint of the Major Arcana, a reminder that every action is weighed and every choice carries its consequence.'
-      zh-tw: 深紫藍底上，金色細線勾勒出一把直立的劍與一座平衡的天秤。傳統牌面是端坐在雙柱之間的人物，一手持象徵明辨的劍、一手持象徵公平的秤。編號十一，位在大阿爾克那的中點，提醒我們每個行動都會被衡量，每個選擇都有它的結果。
-      ja: 深い紫紺の地に、金の細線でまっすぐ立つ剣と釣り合った天秤が描かれる。伝統的な絵柄では、二本の柱の間に座る人物が、見極めの剣と公平の天秤を両手に持つ。番号は11、大アルカナのちょうど中間にあたり、あらゆる行いが量られ、選択には必ず結果が伴うことを示すカード。
+      en: "Our illustration shows a crowned judge in a red robe seated between two pillars, holding an upright sword in one hand and balanced golden scales in the other. Traditionally this card shows a figure seated between pillars, holding the blade of clear judgment in one hand and the scales of fairness in the other. Numbered eleven, it sits at the midpoint of the Major Arcana, a reminder that every action is weighed and every choice carries its consequence."
+      zh-tw: "本站插畫中，戴冠、身穿紅袍的審判者坐在兩根柱子之間，一手持直立的劍，一手提著平衡的金色天秤。傳統牌面是端坐在雙柱之間的人物，一手持象徵明辨的劍、一手持象徵公平的秤。編號十一，位在大阿爾克那的中點，提醒我們每個行動都會被衡量，每個選擇都有它的結果。"
+      ja: "当サイトのイラストでは、冠をいただく赤いローブの裁き手が二本の柱の間に座り、片手にまっすぐな剣、もう片手に釣り合った金の天秤を持つ。伝統的な絵柄では、二本の柱の間に座る人物が、見極めの剣と公平の天秤を両手に持つ。番号は11、大アルカナのちょうど中間にあたり、あらゆる行いが量られ、選択には必ず結果が伴うことを示すカード。"
     up:
       kw: {en: 'fairness, truth, accountability, cause and effect, clear decisions', zh-tw: 公平、真相、負責、因果、明確的決定, ja: 公正、真実、責任、因果、明確な判断}
       general: {en: 'Things are being weighed honestly, and the outcome will reflect what has actually been put in. This is a time to look at facts rather than feelings, own your part, and make a decision you can stand behind. Legal matters, contracts and agreements tend to resolve fairly.', zh-tw: 事情正被誠實地衡量，結果會反映你真正付出的東西。這時候要看事實而非情緒，承擔自己的那一份，做出經得起檢驗的決定。法律、合約與協議類的事務，通常會得到公平的結果。, ja: 物事が正直に量られ、これまで積み重ねてきたものがそのまま結果に表れる時期。感情より事実を見つめ、自分の役割を引き受け、胸を張れる決断を。契約や法的な事柄も公平に落ち着きやすい。}
@@ -291,9 +291,9 @@ cards:
       zh-tw: 倒吊人
       ja: 吊るされた男
     desc:
-      en: 'Gold lines on deep violet-blue form a T-shaped tree, the Tau cross, above an inverted triangle and a haloed circle. The traditional image shows a figure hanging calmly upside down by one foot, head glowing, at peace rather than in pain. It is a card of willing surrender: by pausing and turning the world on its head, new understanding arrives.'
-      zh-tw: 深紫藍底上，金線勾勒出 T 字形的樹（Tau 十字），下方是倒三角與帶光環的圓。傳統畫面是一個人單腳倒掛，神情平靜，頭部散發光芒，並不痛苦。這是一張甘願臣服的牌：停下來、把世界倒過來看，新的領悟才會出現。
-      ja: 紫紺の地に、金の線でT字形の木（タウ十字）と、その下に逆三角形と光輪の円が描かれる。伝統的な絵では、人物が片足で逆さに吊られながらも穏やかで、頭のまわりに光をまとう。苦しみではなく自ら選んだ停止を表し、視点を逆さにすることで新しい理解が訪れるカード。
+      en: "Our illustration shows a serene young man hanging upside down by one foot from a living T-shaped tree, his head ringed with a golden halo. The traditional image shows a figure hanging calmly upside down by one foot, head glowing, at peace rather than in pain. It is a card of willing surrender: by pausing and turning the world on its head, new understanding arrives."
+      zh-tw: "本站插畫中，神情平靜的年輕人單腳倒吊在一棵活生生的 T 字形樹上，頭部圍繞著金色光環。傳統畫面是一個人單腳倒掛，神情平靜，頭部散發光芒，並不痛苦。這是一張甘願臣服的牌：停下來、把世界倒過來看，新的領悟才會出現。"
+      ja: "当サイトのイラストでは、穏やかな表情の若者が生きた T 字形の木から片足で逆さに吊られ、頭のまわりに金色の光輪が輝く。伝統的な絵では、人物が片足で逆さに吊られながらも穏やかで、頭のまわりに光をまとう。苦しみではなく自ら選んだ停止を表し、視点を逆さにすることで新しい理解が訪れるカード。"
     up:
       kw: {en: 'pause, surrender, new perspective, letting go, patience', zh-tw: 暫停、臣服、新視角、放手、耐心, ja: 保留、委ねる、新しい視点、手放し、忍耐}
       general: {en: 'Progress is on hold, and pushing harder will not help. Use this suspended moment to see things from another angle; what looks like a delay may be the space you need for insight. Sometimes giving something up is what lets the next step appear.', zh-tw: 進度暫時停住了，硬推也沒有用。利用這段懸空的時間換個角度看事情，看似延誤，也許正是讓你看清楚所需的空檔。有時放下某些東西，下一步才會浮現。, ja: 物事は一時停止中で、力ずくで進めても効果は薄い。この宙ぶらりんの時間を使って別の角度から見直してみて。遅れに見えるものが、気づきに必要な余白なのかもしれない。何かを手放すことで次の一歩が見えてくることも。}
@@ -314,9 +314,9 @@ cards:
       zh-tw: 死神
       ja: 死神
     desc:
-      en: 'Gold lines on deep violet-blue show a sun setting between two towers, with a five-petaled white rose in the foreground. In traditional decks a skeletal rider carries a banner bearing this rose, and the sun sinking or rising behind the towers hints that every ending opens onto a new day. Despite its name, the card rarely means literal death; it speaks of transformation and the close of a chapter.'
-      zh-tw: 深紫藍底上，金線勾勒出兩座塔之間即將落下的太陽，前方是一朵五瓣白玫瑰。傳統牌面上，騎馬的骷髏手持繪有這朵玫瑰的旗幟，塔間的太陽暗示每一次結束都通往新的一天。雖然名稱嚇人，這張牌很少代表真正的死亡，而是轉變與一個階段的結束。
-      ja: 紫紺の地に、金の線で二つの塔の間に沈む太陽と、手前に五弁の白いバラが描かれる。伝統的な絵柄では骸骨の騎士がこのバラの旗を掲げ、塔の向こうの太陽が、終わりの先には新しい一日があることを示す。名前とは裏腹に、文字通りの死を意味することはほとんどなく、変容と一つの章の終わりを告げるカード。
+      en: "Our illustration shows a skeleton knight in black armor on a white horse, carrying a black banner with a white rose, as the sun rises between two towers on the horizon. In traditional decks a skeletal rider carries a banner bearing this rose, and the sun sinking or rising behind the towers hints that every ending opens onto a new day. Despite its name, the card rarely means literal death; it speaks of transformation and the close of a chapter."
+      zh-tw: "本站插畫中，身穿黑甲的骷髏騎士騎著白馬，舉著繡有白玫瑰的黑旗，地平線上的兩座塔之間，太陽正在升起。傳統牌面上，騎馬的骷髏手持繪有這朵玫瑰的旗幟，塔間的太陽暗示每一次結束都通往新的一天。雖然名稱嚇人，這張牌很少代表真正的死亡，而是轉變與一個階段的結束。"
+      ja: "当サイトのイラストでは、黒い鎧の骸骨の騎士が白馬に乗り、白いバラの黒い旗を掲げ、地平線の二つの塔の間から太陽が昇る。伝統的な絵柄では骸骨の騎士がこのバラの旗を掲げ、塔の向こうの太陽が、終わりの先には新しい一日があることを示す。名前とは裏腹に、文字通りの死を意味することはほとんどなく、変容と一つの章の終わりを告げるカード。"
     up:
       kw: {en: 'endings, transformation, transition, release, renewal', zh-tw: 結束、轉化、過渡、釋放、新生, ja: 終わり、変容、移行、解放、再生}
       general: {en: 'Something has run its course and is coming to a natural end. Letting it go cleanly makes room for what is next, even if the next thing is not yet visible. Change may feel uncomfortable, but it is clearing ground rather than destroying it.', zh-tw: 某件事已經走到盡頭，正自然地結束。乾脆地放下，才能替接下來的事騰出空間，即使下一步還看不見。改變也許令人不安，但它是在清理土地，而不是摧毀。, ja: 役目を終えたものが自然に幕を閉じようとしている。きれいに手放すことで、まだ見えない次のもののための場所ができる。変化は落ち着かないものだけれど、壊すのではなく土を耕し直しているのだと考えて。}
@@ -337,9 +337,9 @@ cards:
       zh-tw: 節制
       ja: 節制
     desc:
-      en: 'Gold lines on deep violet-blue draw two cups with an arc of water flowing between them, and a triangle set inside a square. Traditionally an angel pours liquid back and forth between two vessels, one foot on land and one in water, blending opposites into something new. The triangle within the square suggests spirit grounded in matter, and the card as a whole speaks of balance, moderation and patient alchemy.'
-      zh-tw: 深紫藍底上，金線畫出兩個杯子之間流動的水弧，以及方形中的三角形。傳統畫面是一位天使在兩只容器間來回倒水，一腳踩陸地、一腳踩水中，將對立的事物調和成新的東西。方中之三角象徵精神落實於物質，整張牌講的是平衡、適度與耐心的煉金。
-      ja: 紫紺の地に、金の線で二つの杯の間を流れる水の弧と、四角の中の三角形が描かれる。伝統的には、天使が片足を陸に、片足を水に置き、二つの器の間で液体を注ぎ合わせ、相反するものを混ぜ合わせて新しいものを生み出す。四角の中の三角は物質に根づいた精神を表し、調和、中庸、そして辛抱強い錬金術を語るカード。
+      en: "Our illustration shows a winged angel with one foot on land and one in a pool, pouring a shimmering stream between two golden cups, with a path winding toward distant mountains. Traditionally an angel pours liquid back and forth between two vessels, one foot on land and one in water, blending opposites into something new. The triangle within the square suggests spirit grounded in matter, and the card as a whole speaks of balance, moderation and patient alchemy."
+      zh-tw: "本站插畫中，展翼的天使一腳踏在岸上、一腳踩在水中，在兩只金杯之間傾注閃亮的水流，一條小路蜿蜒通往遠山。傳統畫面是一位天使在兩只容器間來回倒水，一腳踩陸地、一腳踩水中，將對立的事物調和成新的東西。方中之三角象徵精神落實於物質，整張牌講的是平衡、適度與耐心的煉金。"
+      ja: "当サイトのイラストでは、翼のある天使が片足を陸に、片足を水に置き、二つの金の杯の間できらめく水を注ぎ合わせ、小道が遠い山へと続く。伝統的には、天使が片足を陸に、片足を水に置き、二つの器の間で液体を注ぎ合わせ、相反するものを混ぜ合わせて新しいものを生み出す。四角の中の三角は物質に根づいた精神を表し、調和、中庸、そして辛抱強い錬金術を語るカード。"
     up:
       kw: {en: 'balance, moderation, patience, blending, healing', zh-tw: 平衡、適度、耐心、調和、療癒, ja: 調和、中庸、忍耐、融合、癒し}
       general: {en: 'A steady, middle path works best right now. By mixing different elements in the right proportion and giving things time, you create something better than either extreme. Healing and gradual improvement are favored.', zh-tw: 現在最適合走穩定的中庸之道。把不同的元素以合適的比例調和，再給它時間，就能做出比任何極端都更好的結果。療癒與循序漸進的改善都很順利。, ja: 今は落ち着いた中道がいちばんうまくいく。異なる要素をちょうどよい割合で混ぜ、時間をかけることで、どちらの極端よりも良いものが生まれる。癒しやゆるやかな改善に追い風。}
@@ -360,9 +360,9 @@ cards:
       zh-tw: 惡魔
       ja: 悪魔
     desc:
-      en: 'Gold lines on deep violet-blue trace an inverted pentagram above two linked chain rings. In the traditional image a horned figure looms over two chained people, yet their chains hang loosely enough to slip off. The card explores attachment, temptation and the material world, and the loose chains are its quiet message: the bonds are often ones we could remove ourselves.'
-      zh-tw: 深紫藍底上，金線勾勒出倒五芒星，下方是兩個相扣的鎖鏈環。傳統畫面中，一個有角的身影高踞在兩個被鎖住的人上方，但他們頸上的鎖鏈其實鬆到可以自己取下。這張牌探討執著、誘惑與物質世界，那鬆垮的鎖鏈正是它安靜的提醒：許多束縛，其實是我們自己能解開的。
-      ja: 紫紺の地に、金の線で逆五芒星と、その下につながった二つの鎖の輪が描かれる。伝統的な絵柄では角のある存在が鎖につながれた二人を見下ろしているが、その鎖は自分で外せるほどゆるい。執着、誘惑、物質的な世界を表すカードで、ゆるんだ鎖が伝えるのは、縛りの多くは自分の手でほどけるということ。
+      en: "Our illustration shows a horned, winged figure perched on a dark pedestal with a downturned torch, and two small-horned people below held by chains loose enough to slip off. In the traditional image a horned figure looms over two chained people, yet their chains hang loosely enough to slip off. The card explores attachment, temptation and the material world, and the loose chains are its quiet message: the bonds are often ones we could remove ourselves."
+      zh-tw: "本站插畫中，長角帶翼的身影蹲踞在黑色台座上，手持倒舉的火炬，下方兩個長著小角的人被鎖鏈繫著，但鎖鏈鬆得可以自行脫下。傳統畫面中，一個有角的身影高踞在兩個被鎖住的人上方，但他們頸上的鎖鏈其實鬆到可以自己取下。這張牌探討執著、誘惑與物質世界，那鬆垮的鎖鏈正是它安靜的提醒：許多束縛，其實是我們自己能解開的。"
+      ja: "当サイトのイラストでは、角と翼のある存在が黒い台座の上で下向きの松明を持ち、その下で小さな角の生えた二人が、外せるほどゆるい鎖につながれている。伝統的な絵柄では角のある存在が鎖につながれた二人を見下ろしているが、その鎖は自分で外せるほどゆるい。執着、誘惑、物質的な世界を表すカードで、ゆるんだ鎖が伝えるのは、縛りの多くは自分の手でほどけるということ。"
     up:
       kw: {en: 'attachment, temptation, unhealthy patterns, materialism, feeling trapped', zh-tw: 執著、誘惑、不健康的模式、物質慾望、受困感, ja: 執着、誘惑、悪習、物質主義、束縛感}
       general: {en: 'You may feel bound by a habit, desire or situation that is not good for you. The pull is strong, but it is not as total as it seems. Seeing the pattern clearly is the first step toward choosing differently.', zh-tw: 你可能被某個對你不好的習慣、慾望或處境綁住了。那股拉力很強，但並沒有看起來那麼絕對。看清這個模式，是做出不同選擇的第一步。, ja: 自分のためにならない習慣や欲望、状況に縛られていると感じているかも。引力は強いけれど、見た目ほど絶対的なものではない。そのパターンをはっきり見ることが、違う選択への第一歩。}
@@ -383,9 +383,9 @@ cards:
       zh-tw: 高塔
       ja: 塔
     desc:
-      en: 'Gold lines on deep violet-blue show a tall tower struck by lightning, a crown toppling from its top and sparks falling through the air. Traditionally the tower is built on rocky ground and its crown is knocked off by a sudden bolt, sending figures tumbling. It represents structures built on false foundations being swept away so that something truer can be built in their place.'
-      zh-tw: 深紫藍底上，金線畫出被閃電擊中的高塔，王冠從塔頂掉落，火花紛紛墜下。傳統畫面中，建在岩石上的高塔被突如其來的雷擊打掉王冠，人們從塔上墜落。它象徵建立在錯誤基礎上的結構被一掃而空，好讓更真實的東西能重新建起。
-      ja: 紫紺の地に、金の線で雷に打たれた高い塔、塔の頂から落ちる王冠、降りそそぐ火花が描かれる。伝統的には、岩山の塔が突然の稲妻に冠を吹き飛ばされ、人々が落下していく。誤った土台の上に築かれたものが一掃され、より真実なものを建て直すための場所が開かれることを表す。
+      en: "Our illustration shows a tall stone tower on a rocky peak struck by lightning, its crown blasted off and flames bursting from the windows as figures fall through a stormy sky. Traditionally the tower is built on rocky ground and its crown is knocked off by a sudden bolt, sending figures tumbling. It represents structures built on false foundations being swept away so that something truer can be built in their place."
+      zh-tw: "本站插畫中，岩峰上的高聳石塔遭雷電擊中，塔頂王冠被炸飛，窗口噴出火焰，人影在暴風雨的天空中墜落。傳統畫面中，建在岩石上的高塔被突如其來的雷擊打掉王冠，人們從塔上墜落。它象徵建立在錯誤基礎上的結構被一掃而空，好讓更真實的東西能重新建起。"
+      ja: "当サイトのイラストでは、岩山にそびえる石の塔に稲妻が落ち、頂の冠が吹き飛び、窓から炎が噴き出し、嵐の空を人影が落ちていく。伝統的には、岩山の塔が突然の稲妻に冠を吹き飛ばされ、人々が落下していく。誤った土台の上に築かれたものが一掃され、より真実なものを建て直すための場所が開かれることを表す。"
     up:
       kw: {en: 'sudden change, upheaval, revelation, collapse of illusions, breakthrough', zh-tw: 突變、動盪、真相揭露、幻象崩解、突破, ja: 急変、激動、啓示、幻想の崩壊、突破}
       general: {en: 'Something unexpected shakes things up, and what was unstable gives way. It can feel jarring, but it clears away illusions and false security. Once the dust settles, you will see more clearly what is worth rebuilding.', zh-tw: 意料之外的事情撼動了現狀，原本不穩的東西應聲倒下。這可能讓人震驚，但它清除了幻象與虛假的安全感。等塵埃落定，你會更清楚什麼值得重建。, ja: 予想外の出来事が状況を揺さぶり、不安定だったものが崩れる。衝撃的かもしれないけれど、幻想や偽りの安心が取り払われる。ほこりが落ち着けば、何を建て直す価値があるのかがはっきり見えてくる。}
@@ -406,9 +406,9 @@ cards:
       zh-tw: 星星
       ja: 星
     desc:
-      en: 'Gold lines on deep violet-blue form a large eight-pointed star ringed by seven smaller stars, with gentle waves of water below. Traditionally a figure kneels by a pool under this starry sky, pouring water onto both land and stream. Following the upheaval of the Tower, the Star brings calm, renewed hope and a quiet sense of being guided.'
-      zh-tw: 深紫藍底上，金線勾勒出一顆大八芒星，周圍環繞七顆小星，下方是柔和的水波。傳統畫面中，有人跪在池邊，在星空下將水倒向陸地與水流。緊接在高塔的動盪之後，星星帶來平靜、重燃的希望，以及被指引的安心感。
-      ja: 紫紺の地に、金の線で大きな八芒星とそれを囲む七つの小さな星、下に穏やかな水の波が描かれる。伝統的には、星空の下で水辺にひざまずく人物が、大地と流れの両方に水を注ぐ。塔の激動のあとに訪れる星は、静けさと新たな希望、そして導かれているという穏やかな感覚をもたらす。
+      en: "Our illustration shows a graceful kneeling woman pouring water from two jugs, onto the land and into a pool, beneath a great radiant star and a ring of smaller stars. Traditionally a figure kneels by a pool under this starry sky, pouring water onto both land and stream. Following the upheaval of the Tower, the Star brings calm, renewed hope and a quiet sense of being guided."
+      zh-tw: "本站插畫中，優雅的女子跪在水邊，用兩只水壺分別把水倒向大地與池中，頭上是一顆巨大的光芒之星與環繞的小星星。傳統畫面中，有人跪在池邊，在星空下將水倒向陸地與水流。緊接在高塔的動盪之後，星星帶來平靜、重燃的希望，以及被指引的安心感。"
+      ja: "当サイトのイラストでは、ひざまずく優美な女性が二つの壺から大地と泉に水を注ぎ、頭上には大きく輝く星と小さな星々が広がる。伝統的には、星空の下で水辺にひざまずく人物が、大地と流れの両方に水を注ぐ。塔の激動のあとに訪れる星は、静けさと新たな希望、そして導かれているという穏やかな感覚をもたらす。"
     up:
       kw: {en: 'hope, healing, inspiration, renewal, serenity', zh-tw: 希望、療癒、靈感、更新、寧靜, ja: 希望、癒し、インスピレーション、再生、安らぎ}
       general: {en: 'After a difficult stretch, things are calming and hope returns. You are being restored, and your sense of direction is becoming clearer. Trust that you are on a good path and let yourself be open again.', zh-tw: 經歷一段艱難之後，一切漸趨平靜，希望回來了。你正在被修復，方向感也越來越清楚。相信自己走在好的路上，允許自己再次敞開。, ja: つらい時期を越え、物事が落ち着き希望が戻ってくる。心身が回復し、進むべき方向もはっきりしてくる。良い道を歩んでいると信じて、もう一度心を開いてみて。}
@@ -429,9 +429,9 @@ cards:
       zh-tw: 月亮
       ja: 月
     desc:
-      en: 'Gold lines on deep violet-blue show a radiant crescent moon above two towers, with a winding path running between them and droplets falling from above. In the traditional scene a dog and a wolf howl at the moon while a crayfish crawls from a pool onto the path. It is the realm of dreams, intuition and uncertainty, where things are not quite what they seem by moonlight.'
-      zh-tw: 深紫藍底上，金線勾勒出帶光芒的弦月與兩座塔，中間是一條蜿蜒的小路，上方有水滴落下。傳統畫面中，狗與狼對月嚎叫，一隻螯蝦從水池爬上小路。這是夢境、直覺與不確定的國度，在月光下，事物往往不是它看起來的樣子。
-      ja: 紫紺の地に、金の線で光を放つ三日月と二つの塔、その間を曲がりくねる小道と、落ちてくるしずくが描かれる。伝統的な場面では、犬と狼が月に吠え、ザリガニが水辺から小道へ這い上がる。夢と直感、そして不確かさの領域であり、月明かりの下では物事が見たままとは限らない。
+      en: "Our illustration shows a large full moon shining over a winding path between two stone towers, with a dog and a wolf howling and a crayfish climbing out of a pool. In the traditional scene a dog and a wolf howl at the moon while a crayfish crawls from a pool onto the path. It is the realm of dreams, intuition and uncertainty, where things are not quite what they seem by moonlight."
+      zh-tw: "本站插畫中，巨大的滿月照著兩座石塔之間蜿蜒的小路，一隻狗與一匹狼對月嚎叫，一隻螯蝦從池中爬出。傳統畫面中，狗與狼對月嚎叫，一隻螯蝦從水池爬上小路。這是夢境、直覺與不確定的國度，在月光下，事物往往不是它看起來的樣子。"
+      ja: "当サイトのイラストでは、大きな満月が二つの石の塔の間の曲がりくねった道を照らし、犬と狼が吠え、ザリガニが水たまりから這い上がる。伝統的な場面では、犬と狼が月に吠え、ザリガニが水辺から小道へ這い上がる。夢と直感、そして不確かさの領域であり、月明かりの下では物事が見たままとは限らない。"
     up:
       kw: {en: 'intuition, uncertainty, illusion, dreams, the subconscious', zh-tw: 直覺、不確定、幻象、夢境、潛意識, ja: 直感、不確かさ、幻想、夢、潜在意識}
       general: {en: 'The situation is unclear and your imagination may be filling the gaps, sometimes with fears. Trust your intuition but verify the facts before acting. Move slowly; the path becomes clearer as you go.', zh-tw: 局勢不明朗，你的想像可能在填補空白，有時填進去的是恐懼。相信直覺，但行動前要確認事實。慢慢走，路會越走越清楚。, ja: 状況がはっきりせず、想像が空白を埋めようとしている。それが不安になることも。直感は信じつつ、動く前に事実を確かめて。ゆっくり進めば、道は歩きながら見えてくる。}
@@ -452,9 +452,9 @@ cards:
       zh-tw: 太陽
       ja: 太陽
     desc:
-      en: 'Gold lines on deep violet-blue form a large sun with alternating straight and wavy rays, and sunflowers rising beneath it. Traditionally a joyful child rides a white horse in front of a garden wall lined with sunflowers, bathed in full daylight. It is one of the most positive cards in the deck, standing for vitality, clarity, success and simple happiness.'
-      zh-tw: 深紫藍底上，金線畫出一顆大太陽，直線與波浪光芒交替排列，下方是向日葵。傳統畫面中，一個快樂的孩子騎著白馬，身後是種滿向日葵的花園牆，沐浴在全然的陽光下。這是整副牌中最正面的牌之一，代表活力、明朗、成功與單純的快樂。
-      ja: 紫紺の地に、金の線で直線と波線の光が交互に伸びる大きな太陽と、その下のひまわりが描かれる。伝統的には、ひまわりの咲く庭の塀の前で、白馬に乗った子どもが陽光を浴びて喜んでいる。デッキの中でも特に明るいカードの一つで、活力、明快さ、成功、素直な幸福を表す。
+      en: "Our illustration shows a radiant smiling sun above a joyful child in a flower crown riding a white horse and waving a red banner, with tall sunflowers along a garden wall. Traditionally a joyful child rides a white horse in front of a garden wall lined with sunflowers, bathed in full daylight. It is one of the most positive cards in the deck, standing for vitality, clarity, success and simple happiness."
+      zh-tw: "本站插畫中，燦爛微笑的太陽下，頭戴花冠的孩子騎著白馬揮舞紅旗，花園牆邊開滿高大的向日葵。傳統畫面中，一個快樂的孩子騎著白馬，身後是種滿向日葵的花園牆，沐浴在全然的陽光下。這是整副牌中最正面的牌之一，代表活力、明朗、成功與單純的快樂。"
+      ja: "当サイトのイラストでは、ほほえむ太陽の下、花冠の子どもが白馬に乗って赤い旗を振り、庭の塀に沿って背の高いひまわりが咲く。伝統的には、ひまわりの咲く庭の塀の前で、白馬に乗った子どもが陽光を浴びて喜んでいる。デッキの中でも特に明るいカードの一つで、活力、明快さ、成功、素直な幸福を表す。"
     up:
       kw: {en: 'joy, success, vitality, clarity, optimism', zh-tw: 喜悅、成功、活力、明朗、樂觀, ja: 喜び、成功、活力、明快さ、楽観}
       general: {en: 'Things are bright and moving in your favor. Energy is high, intentions are clear, and success comes naturally from being yourself. Enjoy it and share the warmth with others.', zh-tw: 一切明亮，事情朝對你有利的方向發展。能量充沛、目標清楚，做自己就能自然地成功。好好享受，也把這份溫暖分享給身邊的人。, ja: すべてが明るく、追い風が吹いている。エネルギーに満ち、目的もはっきりしていて、自分らしくいるだけで自然に成功がついてくる。その喜びを味わい、周りにも温かさを分けて。}
@@ -475,9 +475,9 @@ cards:
       zh-tw: 審判
       ja: 審判
     desc:
-      en: 'Gold lines on deep violet-blue show a trumpet sounding beneath a cross-marked banner, with lines rising up out of waves. Traditionally an angel blows the horn from the clouds and figures rise from their coffins on the water, answering the call. It is a card of awakening, reckoning and rebirth: hearing a deeper calling and rising to meet it.'
-      zh-tw: 深紫藍底上，金線勾勒出吹響的號角與十字旗，以及從波浪中升起的線條。傳統畫面中，天使在雲端吹響號角，人們從水面上的棺木中起身回應召喚。這是一張關於覺醒、清算與重生的牌：聽見更深的呼喚，並起身回應。
-      ja: 紫紺の地に、金の線で鳴り響く角笛と十字の旗、波の中から立ちのぼる線が描かれる。伝統的には、雲の上の天使がラッパを吹き鳴らし、水に浮かぶ棺から人々が起き上がってその呼びかけに応える。目覚め、清算、再生のカードであり、より深い呼び声を聞き、それに応えて立ち上がることを表す。
+      en: "Our illustration shows a great winged angel sounding a golden trumpet from the clouds, while people rise with open arms from stone coffins floating on the sea. Traditionally an angel blows the horn from the clouds and figures rise from their coffins on the water, answering the call. It is a card of awakening, reckoning and rebirth: hearing a deeper calling and rising to meet it."
+      zh-tw: "本站插畫中，巨大的天使在雲端吹響金色號角，人們張開雙臂，從漂浮在海上的石棺中站起。傳統畫面中，天使在雲端吹響號角，人們從水面上的棺木中起身回應召喚。這是一張關於覺醒、清算與重生的牌：聽見更深的呼喚，並起身回應。"
+      ja: "当サイトのイラストでは、大きな翼の天使が雲の上で金のラッパを吹き、海に浮かぶ石棺から人々が両手を広げて起き上がる。伝統的には、雲の上の天使がラッパを吹き鳴らし、水に浮かぶ棺から人々が起き上がってその呼びかけに応える。目覚め、清算、再生のカードであり、より深い呼び声を聞き、それに応えて立ち上がることを表す。"
     up:
       kw: {en: 'awakening, renewal, calling, reckoning, absolution', zh-tw: 覺醒、重生、召喚、清算、釋懷, ja: 目覚め、再生、天命、総決算、赦し}
       general: {en: 'A moment of clarity arrives, showing you what truly matters. You are ready to review the past honestly, forgive what needs forgiving, and step into a new version of yourself. Important decisions made now tend to be well-founded.', zh-tw: 一個清醒的時刻到來，讓你看清真正重要的是什麼。你已經準備好誠實回顧過去、原諒該原諒的，邁入新版本的自己。現在做的重要決定，通常都有穩固的根據。, ja: 本当に大切なものが見える、澄んだ瞬間が訪れる。過去を正直に振り返り、許すべきものを許し、新しい自分へ踏み出す準備ができている。今下す大きな決断は、しっかりした根拠に支えられやすい。}
@@ -498,9 +498,9 @@ cards:
       zh-tw: 世界
       ja: 世界
     desc:
-      en: 'Gold lines on deep violet-blue form an oval laurel wreath tied with ribbons at top and bottom, with a small circle in each of the four corners. Traditionally a dancing figure moves inside the wreath while the four living creatures, also seen on the Wheel of Fortune, watch from the corners. As the final card of the Major Arcana, it marks completion, wholeness and the successful end of a long journey.'
-      zh-tw: 深紫藍底上，金線勾勒出月桂花環圍成的橢圓，上下繫著緞帶，四角各有一個小圓。傳統畫面中，一個舞動的身影在花環中，四角是在命運之輪上也出現過的四活物。身為大阿爾克那的最後一張，它象徵完成、圓滿，以及一段漫長旅程的成功結束。
-      ja: 紫紺の地に、金の線で上下をリボンで結んだ楕円の月桂冠と、四隅の小さな円が描かれる。伝統的には、輪の中で人物が踊り、運命の輪にも登場した四つの生き物が四隅から見守る。大アルカナの最後のカードとして、完成、全体性、そして長い旅の成功した結末を表す。
+      en: "Our illustration shows a dancing figure in a violet sash inside an oval laurel wreath tied with red ribbons, with an angel, an eagle, a lion and a bull in the four corners. Traditionally a dancing figure moves inside the wreath while the four living creatures, also seen on the Wheel of Fortune, watch from the corners. As the final card of the Major Arcana, it marks completion, wholeness and the successful end of a long journey."
+      zh-tw: "本站插畫中，披著紫色綢帶的人物在紅緞帶繫起的橢圓月桂花環中起舞，四角分別是天使、老鷹、獅子與公牛。傳統畫面中，一個舞動的身影在花環中，四角是在命運之輪上也出現過的四活物。身為大阿爾克那的最後一張，它象徵完成、圓滿，以及一段漫長旅程的成功結束。"
+      ja: "当サイトのイラストでは、紫の帯をまとった人物が赤いリボンで結ばれた楕円の月桂冠の中で踊り、四隅に天使・鷲・獅子・牡牛がいる。伝統的には、輪の中で人物が踊り、運命の輪にも登場した四つの生き物が四隅から見守る。大アルカナの最後のカードとして、完成、全体性、そして長い旅の成功した結末を表す。"
     up:
       kw: {en: 'completion, fulfillment, wholeness, achievement, integration', zh-tw: 完成、圓滿、完整、成就、整合, ja: 完成、達成、全体性、成就、統合}
       general: {en: 'A cycle is reaching a satisfying close. You have learned what you needed, and the pieces are fitting together. Celebrate this milestone; a new chapter will begin from a place of wholeness.', zh-tw: 一個循環正圓滿地畫下句點。你學到了需要學的，各個部分也逐漸拼合在一起。好好慶祝這個里程碑，新的章節將從完整的狀態開始。, ja: 一つのサイクルが満ち足りた形で締めくくられようとしている。必要なことを学び、ピースがぴたりとはまっていく。この節目を祝って。新しい章は満たされた場所から始まる。}
@@ -521,9 +521,9 @@ cards:
       zh-tw: 權杖王牌
       ja: ワンドのエース
     desc:
-      en: 'On our card, a single large orange-red wand stands at the center of the midnight-blue field, ringed by thin golden rays. In traditional tarot a hand reaches out of a cloud to offer a sprouting staff: the raw spark of fire, the first push of creative energy before it has taken any shape.'
-      zh-tw: 本站牌面上，深夜藍底的正中央立著一支橙紅色的大權杖，四周散出金色細線光芒。傳統畫面是一隻手從雲中伸出、握著冒出新芽的木杖，象徵火元素最初的火花，一股還沒成形、卻蓄勢待發的創造力。
-      ja: 本サイトの札では、深い夜色の地の中央に橙赤色の大きなワンドが一本、金の細い光線をまとって立つ。伝統的な絵柄では雲から現れた手が芽吹いた杖を差し出しており、火のエレメントの最初の火花、まだ形になる前の創造の衝動を表す。
+      en: "Our illustration, in warm flame tones, shows a hand reaching from a glowing cloud to hold a sprouting wooden wand above a castle on a hill. In traditional tarot a hand reaches out of a cloud to offer a sprouting staff: the raw spark of fire, the first push of creative energy before it has taken any shape."
+      zh-tw: "本站插畫以溫暖的火焰色調描繪一隻手從發光的雲中伸出，握著一根冒出新芽的木杖，下方山丘上有座城堡。傳統畫面是一隻手從雲中伸出、握著冒出新芽的木杖，象徵火元素最初的火花，一股還沒成形、卻蓄勢待發的創造力。"
+      ja: "当サイトのイラストは炎のような暖色で、光る雲から伸びた手が芽吹いた木の杖を握り、その下の丘に城が見える。伝統的な絵柄では雲から現れた手が芽吹いた杖を差し出しており、火のエレメントの最初の火花、まだ形になる前の創造の衝動を表す。"
     up:
       kw: {en: 'inspiration, spark, new venture, enthusiasm, potential', zh-tw: 靈感、火花、新計畫、熱情、潛力, ja: ひらめき、情熱の火種、新しい挑戦、意欲、可能性}
       general: {en: 'A fresh idea or burst of drive is arriving, and it wants to be acted on rather than admired. This is the moment to say yes to the thing that excites you. The energy is strongest at the start, so begin while it is hot.', zh-tw: 一個新點子或一股衝勁正在冒出來，它需要的是行動，不是只在心裡想想。現在正是對讓你興奮的事說「好」的時候。火最旺的時刻就在開頭，趁熱開始吧。, ja: 新しいアイデアや湧き上がる意欲が訪れている。眺めるより、動いてこそ生きるエネルギーだ。心が躍ることには素直に乗ってみるとき。勢いが一番強いのは始まりの瞬間。}
@@ -544,9 +544,9 @@ cards:
       zh-tw: 權杖二
       ja: ワンドの2
     desc:
-      en: 'Our card shows two orange-red wands set apart on the midnight-blue field, like the pips of a playing card. Traditionally a figure stands on a castle wall holding a globe, looking out to sea: the number two brings a choice, and fire turns that choice into planning a larger horizon.'
-      zh-tw: 本站牌面上，兩支橙紅色權杖像撲克牌點數般一上一下排在深夜藍底上。傳統畫面是一個人站在城牆上、手捧地球儀眺望遠方海面；數字二代表抉擇，火元素則把這個抉擇化為規劃更遠大的版圖。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが二本、トランプの点数のように配されている。伝統的には城壁の上で地球儀を手に海を見渡す人物が描かれ、数字の2が示す選択を、火のエネルギーがより広い世界への計画へと変えていく。
+      en: "Our illustration shows a nobleman on a castle wall holding a small globe and a staff, gazing out over the sea and hills at sunset. Traditionally a figure stands on a castle wall holding a globe, looking out to sea: the number two brings a choice, and fire turns that choice into planning a larger horizon."
+      zh-tw: "本站插畫中，一位貴族站在城牆上，手捧小地球儀與木杖，在夕陽下眺望大海與山丘。傳統畫面是一個人站在城牆上、手捧地球儀眺望遠方海面；數字二代表抉擇，火元素則把這個抉擇化為規劃更遠大的版圖。"
+      ja: "当サイトのイラストでは、城壁に立つ貴族が小さな地球儀と杖を手に、夕暮れの海と丘を見渡している。伝統的には城壁の上で地球儀を手に海を見渡す人物が描かれ、数字の2が示す選択を、火のエネルギーがより広い世界への計画へと変えていく。"
     up:
       kw: {en: 'planning, future vision, decisions, stepping beyond comfort', zh-tw: 規劃、遠景、決定、走出舒適圈, ja: 計画、将来の展望、決断、居場所の外へ}
       general: {en: 'You have a foothold and now you are looking beyond it. The question is no longer whether you can, but where you want to go next. Map the options and commit to a direction.', zh-tw: 你已經站穩腳步，現在開始望向更遠的地方。問題不再是「做不做得到」，而是「接下來要往哪裡去」。把選項攤開，選定一個方向。, ja: 足場は固まり、視線はその先へ向いている。もう「できるか」ではなく「次はどこへ行きたいか」が問題だ。選択肢を描き出し、方向を決めよう。}
@@ -567,9 +567,9 @@ cards:
       zh-tw: 權杖三
       ja: ワンドの3
     desc:
-      en: 'Our card arranges three orange-red wands in a playing-card pattern on the midnight-blue field. The traditional image shows a figure on a ridge watching ships sail out over the water; three is the number of growth, and here the fire of effort starts to reach far beyond where it began.'
-      zh-tw: 本站牌面上，三支橙紅色權杖以撲克牌點數的方式排列在深夜藍底上。傳統畫面是一個人站在山脊上，看著船隻駛向遠方海面；數字三代表成長，火的努力開始延伸到起點之外的地方。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが三本、トランプの点数のように並ぶ。伝統的には丘の上から海へ出ていく船を見送る人物が描かれ、成長の数3のもと、火の努力が出発点よりずっと遠くへ届き始める様子を表す。
+      en: "Our illustration shows a cloaked figure on a cliff top beside planted staves, watching ships sail across a golden sea toward distant mountains. The traditional image shows a figure on a ridge watching ships sail out over the water; three is the number of growth, and here the fire of effort starts to reach far beyond where it began."
+      zh-tw: "本站插畫中，披著斗篷的人站在插著木杖的崖頂，望著船隻駛過金色海面，航向遠方的山脈。傳統畫面是一個人站在山脊上，看著船隻駛向遠方海面；數字三代表成長，火的努力開始延伸到起點之外的地方。"
+      ja: "当サイトのイラストでは、マントの人物が杖の立つ崖の上で、金色の海を遠い山へと進む船を見送っている。伝統的には丘の上から海へ出ていく船を見送る人物が描かれ、成長の数3のもと、火の努力が出発点よりずっと遠くへ届き始める様子を表す。"
     up:
       kw: {en: 'expansion, foresight, momentum, early results, opportunity abroad', zh-tw: 拓展、遠見、進展、初步成果、遠方的機會, ja: 拡大、先見性、勢い、最初の成果、遠方のチャンス}
       general: {en: 'What you set in motion is starting to move on its own. Early signs of progress appear, and the horizon looks wider than before. Keep watching for the next opening.', zh-tw: 你啟動的事開始自己運轉，進展的跡象陸續出現，視野也比以前開闊。持續留意下一個機會。, ja: 動かし始めたことが自ら進み出している。手応えが見え始め、視界も以前より広がった。次のチャンスへのアンテナを張っておこう。}
@@ -590,9 +590,9 @@ cards:
       zh-tw: 權杖四
       ja: ワンドの4
     desc:
-      en: 'On our card, four orange-red wands sit at the corners like playing-card pips on the midnight-blue field. The traditional scene shows four staves crowned with a garland and people celebrating before a castle; four brings stability, and fire makes it a joyful homecoming.'
-      zh-tw: 本站牌面上，四支橙紅色權杖像撲克牌點數般分立四角，襯著深夜藍底。傳統畫面是四根掛著花環的木杖，人們在城堡前歡慶；數字四代表穩定，火元素讓這份穩定成為喜悅的團聚與慶祝。
-      ja: 本サイトの札では、深い夜色の地の四隅に橙赤色のワンドが四本、トランプの点数のように並ぶ。伝統的には花輪を掲げた四本の杖と、城の前で祝う人々が描かれる。4の安定に火の明るさが加わり、喜びに満ちた帰還や祝いを表す。
+      en: "Our illustration shows tall staves crowned with a garland of flowers and fruit forming a festive gateway, with two joyful figures raising bouquets before a castle. The traditional scene shows four staves crowned with a garland and people celebrating before a castle; four brings stability, and fire makes it a joyful homecoming."
+      zh-tw: "本站插畫中，高高的木杖掛著花果編成的花環，搭成一座節慶的門，兩個人在城堡前歡喜地舉起花束。傳統畫面是四根掛著花環的木杖，人們在城堡前歡慶；數字四代表穩定，火元素讓這份穩定成為喜悅的團聚與慶祝。"
+      ja: "当サイトのイラストでは、花と果実の飾りをかけた杖がお祝いの門をつくり、城の前で二人が嬉しそうに花束を掲げる。伝統的には花輪を掲げた四本の杖と、城の前で祝う人々が描かれる。4の安定に火の明るさが加わり、喜びに満ちた帰還や祝いを表す。"
     up:
       kw: {en: 'celebration, home, harmony, milestone, community', zh-tw: 慶祝、家、和諧、里程碑、團聚, ja: 祝福、家庭、調和、節目、仲間}
       general: {en: 'A milestone has been reached and it deserves to be celebrated. Home, friends, and a sense of belonging bring warmth. Enjoy the stable ground you have built.', zh-tw: 你達成了一個里程碑，值得好好慶祝。家、朋友與歸屬感帶來溫暖。享受你親手打下的穩固基礎。, ja: ひとつの節目に到達し、祝うに値するとき。家や仲間、居場所の感覚が温かさをくれる。築いてきた安定を味わって。}
@@ -613,9 +613,9 @@ cards:
       zh-tw: 權杖五
       ja: ワンドの5
     desc:
-      en: 'Our card places five orange-red wands in a playing-card pattern, four at the corners and one at the center of the midnight-blue field. Traditionally five young people swing staves at one another in a chaotic tussle; five is the number of disruption, and with fire it becomes competition and clashing wills.'
-      zh-tw: 本站牌面上，五支橙紅色權杖像撲克牌點數般排列，四角各一、中央一支，襯著深夜藍底。傳統畫面是五個年輕人揮舞木杖混戰成一團；數字五代表擾動，遇上火元素就成了競爭與意志的碰撞。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが五本、四隅と中央にトランプの点数のように配されている。伝統的には五人の若者が杖を振り回してもみ合う姿が描かれ、波乱の数5と火が重なって、競争や意志のぶつかり合いを表す。
+      en: "Our illustration shows young people in colorful tunics clashing wooden staves in a lively, chaotic skirmish. Traditionally five young people swing staves at one another in a chaotic tussle; five is the number of disruption, and with fire it becomes competition and clashing wills."
+      zh-tw: "本站插畫中，一群身穿彩色短袍的年輕人揮舞木杖，熱鬧又混亂地扭打在一起。傳統畫面是五個年輕人揮舞木杖混戰成一團；數字五代表擾動，遇上火元素就成了競爭與意志的碰撞。"
+      ja: "当サイトのイラストでは、色とりどりの服の若者たちが木の杖をぶつけ合い、にぎやかに入り乱れている。伝統的には五人の若者が杖を振り回してもみ合う姿が描かれ、波乱の数5と火が重なって、競争や意志のぶつかり合いを表す。"
     up:
       kw: {en: 'competition, conflict, friction, rivalry, brainstorming', zh-tw: 競爭、衝突、摩擦、較勁、腦力激盪, ja: 競争、対立、摩擦、張り合い、意見のぶつけ合い}
       general: {en: 'Many voices are pushing in different directions. The friction can be exhausting, but it is rarely serious; often it is a sign that everyone cares. Channel the energy into healthy competition.', zh-tw: 很多聲音往不同方向拉扯。這些摩擦讓人疲憊，但多半不算嚴重，往往代表大家都很在乎。把這股能量導向良性競爭。, ja: いろいろな声がばらばらの方向へ押し合っている。摩擦は疲れるが深刻なものではなく、皆が本気だからこそ起きることも多い。そのエネルギーを健全な競争へ向けて。}
@@ -636,9 +636,9 @@ cards:
       zh-tw: 權杖六
       ja: ワンドの6
     desc:
-      en: 'Our card shows six orange-red wands set in two columns of three, like playing-card pips on the midnight-blue field. The traditional image is a rider wearing a laurel wreath, carried through a cheering crowd; six restores balance after the struggle of five, and fire turns it into public victory.'
-      zh-tw: 本站牌面上，六支橙紅色權杖分成左右兩列、每列三支，像撲克牌點數般排在深夜藍底上。傳統畫面是一位頭戴月桂冠的騎士在歡呼的人群中前進；數字六在五的紛爭後恢復平衡，火元素讓它成為眾人見證的勝利。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが三本ずつ二列、トランプの点数のように並ぶ。伝統的には月桂冠を戴いた騎手が歓声の中を進む姿が描かれる。5の争いの後に6が調和を取り戻し、火の力でそれが人々に認められる勝利となる。
+      en: "Our illustration shows a victorious rider in a laurel wreath on a white horse, carried along by a cheering crowd raising their staves. The traditional image is a rider wearing a laurel wreath, carried through a cheering crowd; six restores balance after the struggle of five, and fire turns it into public victory."
+      zh-tw: "本站插畫中，頭戴月桂冠的勝利騎士騎著白馬前進，周圍歡呼的人群高舉木杖。傳統畫面是一位頭戴月桂冠的騎士在歡呼的人群中前進；數字六在五的紛爭後恢復平衡，火元素讓它成為眾人見證的勝利。"
+      ja: "当サイトのイラストでは、月桂冠をかぶった勝者が白馬に乗り、杖を掲げて歓声をあげる人々の中を進む。伝統的には月桂冠を戴いた騎手が歓声の中を進む姿が描かれる。5の争いの後に6が調和を取り戻し、火の力でそれが人々に認められる勝利となる。"
     up:
       kw: {en: 'victory, recognition, confidence, public praise, progress', zh-tw: 勝利、肯定、自信、公開讚揚、進展, ja: 勝利、評価、自信、称賛、前進}
       general: {en: 'Your efforts are being noticed. Success arrives with recognition, and confidence grows. Accept the praise gracefully and let it fuel the next stage.', zh-tw: 你的努力正被看見。成功伴隨著肯定而來，自信也跟著成長。大方接受讚美，讓它成為下一階段的動力。, ja: 努力がきちんと人の目に留まっている。成功が評価とともに訪れ、自信も育つ。称賛は素直に受け取り、次への燃料にしよう。}
@@ -659,9 +659,9 @@ cards:
       zh-tw: 權杖七
       ja: ワンドの7
     desc:
-      en: 'Our card arranges seven orange-red wands in a playing-card pattern on the midnight-blue field: two columns of three with one more between them. Traditionally a figure on high ground holds off six staves rising from below; seven asks you to hold a position, and fire gives the courage to defend it.'
-      zh-tw: 本站牌面上，七支橙紅色權杖以撲克牌點數方式排列：左右各三支，中間再多一支，襯著深夜藍底。傳統畫面是一個人站在高處，抵擋從下方伸上來的六根木杖；數字七要你守住陣地，火元素給你捍衛它的勇氣。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが七本、左右三本ずつと中央に一本、トランプの点数のように並ぶ。伝統的には高台に立つ人物が下から突き上げる六本の杖を食い止める姿。7は立場を守ることを求め、火がそれを守り抜く勇気を与える。
+      en: "Our illustration shows a determined young man on a hilltop holding a single staff, fending off staves thrust up from below. Traditionally a figure on high ground holds off six staves rising from below; seven asks you to hold a position, and fire gives the courage to defend it."
+      zh-tw: "本站插畫中，神情堅定的年輕人站在山頂，手持一根木杖，抵擋從下方伸上來的一根根木杖。傳統畫面是一個人站在高處，抵擋從下方伸上來的六根木杖；數字七要你守住陣地，火元素給你捍衛它的勇氣。"
+      ja: "当サイトのイラストでは、意志の強そうな若者が丘の上で一本の杖を構え、下から突き上げる杖を食い止めている。伝統的には高台に立つ人物が下から突き上げる六本の杖を食い止める姿。7は立場を守ることを求め、火がそれを守り抜く勇気を与える。"
     up:
       kw: {en: 'standing your ground, perseverance, defense, conviction', zh-tw: 堅守立場、堅持、防衛、信念, ja: 立場を守る、粘り強さ、防御、信念}
       general: {en: 'You have something worth protecting, and others are testing it. You hold the higher ground, so stay firm. Conviction is your best defense.', zh-tw: 你擁有值得守護的東西，而別人正在試探它。你站在有利的位置，堅定下去。信念就是你最好的防線。, ja: 守る価値のあるものを手にし、周りがそれを試してくる。あなたは有利な位置にいる、ぶれずに立っていよう。信念こそ最大の防御。}
@@ -682,9 +682,9 @@ cards:
       zh-tw: 權杖八
       ja: ワンドの8
     desc:
-      en: 'Our card sets eight orange-red wands in a playing-card pattern on the midnight-blue field, two columns of three with one above and one below the center. Traditionally eight staves fly through open sky toward the ground with nothing in their way; eight is the number of movement and power, and fire makes it swift.'
-      zh-tw: 本站牌面上，八支橙紅色權杖以撲克牌點數方式排列：左右各三支，中央上下各一支，襯著深夜藍底。傳統畫面是八根木杖劃過晴空、毫無阻礙地飛向地面；數字八代表動能與力量，火元素讓它快速推進。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが八本、左右三本ずつと中央の上下に一本ずつ、トランプの点数のように並ぶ。伝統的には八本の杖が遮るもののない空を地上へ向けて飛ぶ姿が描かれ、動きと力の数8に火が加わって、すばやい展開を表す。
+      en: "Our illustration shows a volley of wooden staves flying swiftly in parallel through a clear sky over a river and green hills. Traditionally eight staves fly through open sky toward the ground with nothing in their way; eight is the number of movement and power, and fire makes it swift."
+      zh-tw: "本站插畫中，一排木杖平行地疾飛過晴朗的天空，下方是河流與青翠的丘陵。傳統畫面是八根木杖劃過晴空、毫無阻礙地飛向地面；數字八代表動能與力量，火元素讓它快速推進。"
+      ja: "当サイトのイラストでは、何本もの木の杖が並んで晴れた空を勢いよく飛び、下には川と緑の丘が広がる。伝統的には八本の杖が遮るもののない空を地上へ向けて飛ぶ姿が描かれ、動きと力の数8に火が加わって、すばやい展開を表す。"
     up:
       kw: {en: 'speed, swift action, news, momentum, alignment', zh-tw: 迅速、快速行動、消息、動能、一切到位, ja: スピード、迅速な行動、知らせ、勢い、流れが整う}
       general: {en: 'Things are moving fast. Obstacles clear, messages arrive, and plans that stalled suddenly accelerate. Stay alert and ready to respond.', zh-tw: 事情進展飛快。障礙排除、消息到來，原本停滯的計畫突然加速。保持警覺，隨時準備回應。, ja: 物事が一気に動き出す。障害が消え、知らせが届き、止まっていた計画が急に加速する。気を張って、すぐ応じられるように。}
@@ -705,9 +705,9 @@ cards:
       zh-tw: 權杖九
       ja: ワンドの9
     desc:
-      en: 'Our card arranges nine orange-red wands in a playing-card pattern on the midnight-blue field, two columns of four with one at the center. Traditionally a bandaged figure leans on a staff, guarding a row of eight behind him; nine is near completion, and fire here is the last reserve of stamina.'
-      zh-tw: 本站牌面上，九支橙紅色權杖以撲克牌點數方式排列：左右各四支、中央一支，襯著深夜藍底。傳統畫面是一個頭上纏著繃帶的人倚著木杖，守著身後一排八根木杖；數字九接近完成，這裡的火是最後的體力儲備。
-      ja: 本サイトの札では、深い夜色の地に橙赤色のワンドが九本、左右四本ずつと中央に一本、トランプの点数のように並ぶ。伝統的には頭に包帯を巻いた人物が杖にもたれ、背後に並ぶ八本を守っている。9は完成目前を示し、ここでの火は最後に残った気力を表す。
+      en: "Our illustration shows a weary, bandaged guard leaning on his staff, still watchful, with a row of tall staves standing behind him like a fence. Traditionally a bandaged figure leans on a staff, guarding a row of eight behind him; nine is near completion, and fire here is the last reserve of stamina."
+      zh-tw: "本站插畫中，頭纏繃帶、滿臉疲憊的守衛倚著木杖仍保持警戒，身後一排木杖像圍籬般立著。傳統畫面是一個頭上纏著繃帶的人倚著木杖，守著身後一排八根木杖；數字九接近完成，這裡的火是最後的體力儲備。"
+      ja: "当サイトのイラストでは、包帯を巻いた疲れた番人が杖にもたれながらも警戒を解かず、背後には柵のように杖が並ぶ。伝統的には頭に包帯を巻いた人物が杖にもたれ、背後に並ぶ八本を守っている。9は完成目前を示し、ここでの火は最後に残った気力を表す。"
     up:
       kw: {en: 'resilience, persistence, last stretch, boundaries, courage', zh-tw: 韌性、堅持、最後衝刺、界線、勇氣, ja: 回復力、粘り、最後のひと踏ん張り、境界線、勇気}
       general: {en: 'You are tired and a little battle-worn, but you are almost there. Past experience has taught you where to stay guarded. One more push will carry you through.', zh-tw: 你累了，也帶著些傷痕，但已經快到終點。過去的經驗讓你知道哪裡需要防備。再撐一下就能過關。, ja: 疲れて傷も負っているが、ゴールはもうすぐ。経験から、どこに用心すべきかはわかっている。あとひと踏ん張りで乗り越えられる。}
@@ -728,9 +728,9 @@ cards:
       zh-tw: 權杖十
       ja: ワンドの10
     desc:
-      en: 'Our card fills the midnight-blue field with ten orange-red wands in a playing-card pattern, two columns of four with two more at the center. Traditionally a figure stoops under a bundle of ten staves, struggling toward a distant town; ten completes the cycle, and fire''s ambition has become a heavy load.'
-      zh-tw: 本站牌面上，十支橙紅色權杖以撲克牌點數方式排滿深夜藍底：左右各四支、中央再兩支。傳統畫面是一個人彎著腰扛著十根木杖，吃力地走向遠方的城鎮；數字十代表一個循環的完成，火的雄心此時已變成沉重的負擔。
-      ja: 本サイトの札では、深い夜色の地いっぱいに橙赤色のワンドが十本、左右四本ずつと中央に二本、トランプの点数のように並ぶ。伝統的には十本の杖の束を抱え、遠くの町へ前かがみで進む人物が描かれる。10はひと巡りの完結、火の野心がここでは重い荷物になっている。
+      en: "Our illustration shows a man bent forward under a heavy bundle of staves, trudging toward a distant village. Traditionally a figure stoops under a bundle of ten staves, struggling toward a distant town; ten completes the cycle, and fire's ambition has become a heavy load."
+      zh-tw: "本站插畫中，一個男人彎著腰抱著一大捆沉重的木杖，吃力地走向遠方的村莊。傳統畫面是一個人彎著腰扛著十根木杖，吃力地走向遠方的城鎮；數字十代表一個循環的完成，火的雄心此時已變成沉重的負擔。"
+      ja: "当サイトのイラストでは、男が重い杖の束を抱えて前かがみになり、遠くの村へと歩いていく。伝統的には十本の杖の束を抱え、遠くの町へ前かがみで進む人物が描かれる。10はひと巡りの完結、火の野心がここでは重い荷物になっている。"
     up:
       kw: {en: 'burden, overcommitment, responsibility, hard work, nearing the end', zh-tw: 重擔、承擔過多、責任、辛勞、接近尾聲, ja: 重荷、抱え込みすぎ、責任、苦労、終わりが近い}
       general: {en: 'You have taken on more than one person should carry. Success brought responsibilities that now weigh you down. The destination is in sight, but it is time to look at what you can set down.', zh-tw: 你扛了超過一個人應該扛的量。成功帶來的責任如今壓得你喘不過氣。目的地已經在望，但也該看看有哪些可以放下。, ja: ひとりで背負うには多すぎるものを抱えている。成功がもたらした責任が、今は重くのしかかる。目的地は見えている、下ろせる荷物がないか見直すとき。}
@@ -751,9 +751,9 @@ cards:
       zh-tw: 權杖侍者
       ja: ワンドのペイジ
     desc:
-      en: 'Our card shows one large orange-red wand at the center of the midnight-blue field, topped by a scroll-ribbon emblem marking the Page. Traditionally a young figure in a desert studies a sprouting staff with curiosity; the Page is the student of fire, full of eager ideas and messages of new adventure.'
-      zh-tw: 本站牌面上，深夜藍底中央是一支橙紅色大權杖，上方有象徵侍者的捲軸緞帶徽記。傳統畫面是一位年輕人站在荒漠中，好奇地端詳一根冒芽的木杖；侍者是火元素的學徒，滿懷熱切的點子，也帶來新冒險的消息。
-      ja: 本サイトの札では、深い夜色の地の中央に橙赤色の大きなワンドが一本、その上にペイジを示す巻物のリボンの紋章がある。伝統的には砂漠に立つ若者が芽吹いた杖を興味深げに見つめる姿。ペイジは火の見習いであり、熱いアイデアと新しい冒険の知らせを運んでくる。
+      en: "Our illustration shows a young page in a flame-patterned tunic and feathered cap among sand dunes, studying a tall sprouting staff with curiosity. Traditionally a young figure in a desert studies a sprouting staff with curiosity; the Page is the student of fire, full of eager ideas and messages of new adventure."
+      zh-tw: "本站插畫中，身穿火焰紋短袍、頭戴羽帽的年輕侍者站在沙丘間，好奇地端詳一根高高的、冒出新芽的木杖。傳統畫面是一位年輕人站在荒漠中，好奇地端詳一根冒芽的木杖；侍者是火元素的學徒，滿懷熱切的點子，也帶來新冒險的消息。"
+      ja: "当サイトのイラストでは、炎の模様の服に羽根帽子の若い従者が砂丘に立ち、芽吹いた背の高い杖を興味深げに見つめる。伝統的には砂漠に立つ若者が芽吹いた杖を興味深げに見つめる姿。ペイジは火の見習いであり、熱いアイデアと新しい冒険の知らせを運んでくる。"
     up:
       kw: {en: 'curiosity, enthusiasm, exploration, exciting news, free spirit', zh-tw: 好奇心、熱忱、探索、好消息、自由奔放, ja: 好奇心、熱意、探求、うれしい知らせ、自由な心}
       general: {en: 'A playful, adventurous energy invites you to try something new without needing to master it yet. Good news or an intriguing idea may arrive. Follow your curiosity.', zh-tw: 一股好玩又愛冒險的能量邀你嘗試新事物，不必一開始就精通。可能會收到好消息或有趣的點子。跟著你的好奇心走。, ja: 遊び心と冒険心のエネルギーが、上手にできなくてもいいから新しいことを試そうと誘っている。うれしい知らせや面白いアイデアが届くかも。好奇心のままに。}
@@ -774,9 +774,9 @@ cards:
       zh-tw: 權杖騎士
       ja: ワンドのナイト
     desc:
-      en: 'Our card shows one large orange-red wand at the center of the midnight-blue field, with a shield emblem above it marking the Knight. Traditionally an armored rider charges across the desert on a rearing horse, staff in hand; the Knight is fire in motion, bold, passionate, and sometimes reckless.'
-      zh-tw: 本站牌面上，深夜藍底中央是一支橙紅色大權杖，上方有象徵騎士的盾牌徽記。傳統畫面是一位披甲騎士手持木杖，騎著揚起前蹄的馬衝過沙漠；騎士是行動中的火，勇敢熱情，有時也莽撞。
-      ja: 本サイトの札では、深い夜色の地の中央に橙赤色の大きなワンドが一本、その上にナイトを示す盾の紋章がある。伝統的には杖を手にした鎧の騎士が、前脚を上げる馬で砂漠を駆ける姿。ナイトは動き出した火であり、大胆で情熱的、ときに無鉄砲。
+      en: "Our illustration shows an armored knight with a flame-plumed helmet charging across the desert on a rearing horse, sprouting staff in hand. Traditionally an armored rider charges across the desert on a rearing horse, staff in hand; the Knight is fire in motion, bold, passionate, and sometimes reckless."
+      zh-tw: "本站插畫中，頭盔飾有火焰般羽飾的騎士，騎著揚起前蹄的馬奔過沙漠，手握冒芽的木杖。傳統畫面是一位披甲騎士手持木杖，騎著揚起前蹄的馬衝過沙漠；騎士是行動中的火，勇敢熱情，有時也莽撞。"
+      ja: "当サイトのイラストでは、炎のような羽飾りの兜の騎士が、前脚を上げる馬で砂漠を駆け、芽吹いた杖を手にしている。伝統的には杖を手にした鎧の騎士が、前脚を上げる馬で砂漠を駆ける姿。ナイトは動き出した火であり、大胆で情熱的、ときに無鉄砲。"
     up:
       kw: {en: 'action, adventure, passion, boldness, momentum', zh-tw: 行動、冒險、熱情、大膽、衝勁, ja: 行動力、冒険、情熱、大胆さ、勢い}
       general: {en: 'Energy is high and you want to go now. This is a time for bold moves, travel, and chasing what excites you. Just make sure your speed does not outrun your aim.', zh-tw: 能量高漲，你想立刻出發。這是大膽行動、旅行、追逐熱愛的時候。只要確定速度沒有快過你的方向。, ja: エネルギーが高まり、今すぐ飛び出したい気分。大胆な行動や旅、心躍るものを追うとき。ただ、スピードが狙いを追い越さないように。}
@@ -797,9 +797,9 @@ cards:
       zh-tw: 權杖王后
       ja: ワンドのクイーン
     desc:
-      en: 'Our card shows one large orange-red wand at the center of the midnight-blue field, crowned above by a three-pointed crown emblem for the Queen. Traditionally a queen sits on a lion-carved throne with a sunflower in hand and a black cat at her feet; she is fire held with warmth and confidence, magnetic and self-assured.'
-      zh-tw: 本站牌面上，深夜藍底中央是一支橙紅色大權杖，上方有象徵王后的三尖王冠徽記。傳統畫面是一位王后坐在雕有獅子的寶座上，手持向日葵，腳邊有一隻黑貓；她是被溫暖與自信駕馭的火，散發魅力且從容自在。
-      ja: 本サイトの札では、深い夜色の地の中央に橙赤色の大きなワンドが一本、その上にクイーンを示す三つの尖りの王冠の紋章がある。伝統的には獅子の彫られた玉座に座り、ひまわりを持つ女王と足元の黒猫が描かれる。温かさと自信で火を治める、華やかで堂々とした存在。
+      en: "Our illustration shows a queen on a lion-carved throne holding a sprouting staff and a sunflower, with a black cat sitting at her feet. Traditionally a queen sits on a lion-carved throne with a sunflower in hand and a black cat at her feet; she is fire held with warmth and confidence, magnetic and self-assured."
+      zh-tw: "本站插畫中，女王坐在雕有獅子的王座上，手持冒芽的木杖與向日葵，腳邊坐著一隻黑貓。傳統畫面是一位王后坐在雕有獅子的寶座上，手持向日葵，腳邊有一隻黑貓；她是被溫暖與自信駕馭的火，散發魅力且從容自在。"
+      ja: "当サイトのイラストでは、獅子を刻んだ玉座の女王が芽吹いた杖とひまわりを持ち、足もとに黒猫が座っている。伝統的には獅子の彫られた玉座に座り、ひまわりを持つ女王と足元の黒猫が描かれる。温かさと自信で火を治める、華やかで堂々とした存在。"
     up:
       kw: {en: 'confidence, warmth, charisma, independence, determination', zh-tw: 自信、溫暖、魅力、獨立、果決, ja: 自信、温かさ、カリスマ、自立、意志の強さ}
       general: {en: You shine when you trust yourself. Warmth and confidence draw people and opportunities toward you. Lead with enthusiasm and let your personality take up space., zh-tw: 當你相信自己，你就會發光。溫暖與自信會把人與機會吸引過來。用熱情帶頭，讓你的個性大方展現。, ja: 自分を信じるとき、あなたは輝く。温かさと自信が人やチャンスを引き寄せる。情熱を持って先頭に立ち、自分らしさを堂々と出して。}
@@ -820,9 +820,9 @@ cards:
       zh-tw: 權杖國王
       ja: ワンドのキング
     desc:
-      en: 'Our card shows one large orange-red wand at the center of the midnight-blue field, with a five-pointed crown emblem above it for the King. Traditionally a king sits on a throne decorated with lions and salamanders, staff in hand, gazing ahead; he is fire matured into vision, leadership, and the will to make big ideas real.'
-      zh-tw: 本站牌面上，深夜藍底中央是一支橙紅色大權杖，上方有象徵國王的五尖王冠徽記。傳統畫面是一位國王坐在飾有獅子與火蜥蜴的寶座上，手握權杖、望向前方；他是成熟的火，化為遠見、領導力，以及把宏大構想化為現實的意志。
-      ja: 本サイトの札では、深い夜色の地の中央に橙赤色の大きなワンドが一本、その上にキングを示す五つの尖りの王冠の紋章がある。伝統的には獅子とサラマンダーで飾られた玉座に座り、杖を手に前を見据える王の姿。成熟した火であり、ビジョンと統率力、大きな構想を現実にする意志を表す。
+      en: "Our illustration shows a king in a flame-colored robe on a throne decorated with lions and salamanders, holding a sprouting staff. Traditionally a king sits on a throne decorated with lions and salamanders, staff in hand, gazing ahead; he is fire matured into vision, leadership, and the will to make big ideas real."
+      zh-tw: "本站插畫中，身穿火焰色長袍的國王坐在飾有獅子與火蜥蜴的王座上，手持冒芽的木杖。傳統畫面是一位國王坐在飾有獅子與火蜥蜴的寶座上，手握權杖、望向前方；他是成熟的火，化為遠見、領導力，以及把宏大構想化為現實的意志。"
+      ja: "当サイトのイラストでは、炎の色のローブの王が獅子とサラマンダーで飾られた玉座に座り、芽吹いた杖を持つ。伝統的には獅子とサラマンダーで飾られた玉座に座り、杖を手に前を見据える王の姿。成熟した火であり、ビジョンと統率力、大きな構想を現実にする意志を表す。"
     up:
       kw: {en: 'leadership, vision, entrepreneurship, boldness, inspiration', zh-tw: 領導、遠見、開創精神、魄力、鼓舞人心, ja: リーダーシップ、ビジョン、起業家精神、決断力、人を鼓舞する力}
       general: {en: 'You have the vision and the drive to lead. People look to you for direction, and your conviction inspires them. Think big, commit, and take charge.', zh-tw: 你有帶領他人的遠見與動力。大家期待你指引方向，你的信念能激勵他們。把格局放大、下定決心、扛起主導權。, ja: 人を率いるビジョンと推進力がある。周囲はあなたに方向性を求め、その信念に心を動かされる。大きく構想し、腹を決めて、舵を取ろう。}
@@ -843,9 +843,9 @@ cards:
       zh-tw: 聖杯王牌
       ja: カップのエース
     desc:
-      en: 'On our card, a single large water-blue cup glows at the center, ringed with fine rays against the midnight-blue field. In the traditional image, a hand reaches out of a cloud holding an overflowing chalice while a dove descends and streams spill into a lotus pond. It is the pure seed of the water element: feeling, intuition and love in their first and freshest form.'
-      zh-tw: 本站牌面中央是一只散發光芒的水藍色大聖杯，襯在深夜藍的底色上。傳統畫面裡，一隻手從雲中伸出，托著滿溢的聖杯，白鴿降下，水流灑落蓮花池。它是水元素最純粹的起點，代表情感、直覺與愛剛剛湧現的狀態。
-      ja: 当サイトの札は、深い夜空色の地に光を放つ水色の大きな杯がひとつ。伝統的な図柄では、雲から現れた手が水のあふれる聖杯を差し出し、鳩が舞い降り、流れが蓮の池へ注ぐ。水のエレメントの原点であり、感情・直感・愛が生まれたばかりの姿を表す。
+      en: "Our illustration, in ocean blues and teal, shows a hand from a cloud holding a golden chalice overflowing with streams of water, a white dove and water lilies below. In the traditional image, a hand reaches out of a cloud holding an overflowing chalice while a dove descends and streams spill into a lotus pond. It is the pure seed of the water element: feeling, intuition and love in their first and freshest form."
+      zh-tw: "本站插畫以海藍與青綠色調描繪一隻手從雲中伸出，捧著湧出水流的金色聖杯，一旁是白鴿，下方是睡蓮。傳統畫面裡，一隻手從雲中伸出，托著滿溢的聖杯，白鴿降下，水流灑落蓮花池。它是水元素最純粹的起點，代表情感、直覺與愛剛剛湧現的狀態。"
+      ja: "当サイトのイラストは海の青と青緑で、雲から伸びた手が水のあふれる金の杯を持ち、白い鳩と水面の睡蓮が描かれる。伝統的な図柄では、雲から現れた手が水のあふれる聖杯を差し出し、鳩が舞い降り、流れが蓮の池へ注ぐ。水のエレメントの原点であり、感情・直感・愛が生まれたばかりの姿を表す。"
     up:
       kw: {en: 'new love, emotional renewal, compassion, intuition, overflowing heart', zh-tw: 新的感情、心靈更新、慈悲、直覺、滿溢的心, ja: 新しい愛、心の再生、慈しみ、直感、あふれる想い}
       general: {en: 'Your heart is opening. A new feeling, friendship or creative spark is arriving, and it carries a sense of being refreshed from the inside. Let yourself receive what is offered without overthinking it.', zh-tw: 你的心正在打開。一段新的感情、友誼或靈感正在到來，帶著從內在被洗滌一新的感覺。允許自己單純地接受，不必想太多。, ja: 心がひらき始めている。新しい恋や友情、創作のひらめきが訪れ、内側から満たされていく感覚がある。考えすぎず、差し出されたものを素直に受け取って。}
@@ -866,9 +866,9 @@ cards:
       zh-tw: 聖杯二
       ja: カップの2
     desc:
-      en: 'On our card, two water-blue cups stand side by side in fine gold-edged lines on the midnight-blue ground. Traditionally, two people raise their cups to each other beneath a winged lion''s head rising over the caduceus. The number two speaks of pairing and balance, and in the suit of water it becomes mutual attraction and heartfelt union.'
-      zh-tw: 本站牌面是兩只並列的水藍色聖杯，以細線勾勒在深夜藍的底色上。傳統畫面中，一男一女互相舉杯，上方是盤蛇雙杖與帶翼的獅頭。數字二代表配對與平衡，在水的花色中化為彼此吸引、真心結合。
-      ja: 当サイトの札は、深い夜空色の地に並ぶ二つの水色の杯。伝統的な図柄では、男女が杯を交わし、その上にカドゥケウスと翼のある獅子の頭が浮かぶ。数字の2は対と均衡を示し、水のスートでは惹かれ合いと心の結びつきになる。
+      en: "Our illustration shows a young man and woman exchanging golden cups as a pledge, beneath a winged lion head above a caduceus. Traditionally, two people raise their cups to each other beneath a winged lion's head rising over the caduceus. The number two speaks of pairing and balance, and in the suit of water it becomes mutual attraction and heartfelt union."
+      zh-tw: "本站插畫中，一對年輕男女互換金杯立下誓約，兩人之間上方是帶翼的獅頭與盤蛇雙杖。傳統畫面中，一男一女互相舉杯，上方是盤蛇雙杖與帶翼的獅頭。數字二代表配對與平衡，在水的花色中化為彼此吸引、真心結合。"
+      ja: "当サイトのイラストでは、若い男女が金の杯を交わして誓い合い、その上に翼のある獅子の頭とカドゥケウスが浮かぶ。伝統的な図柄では、男女が杯を交わし、その上にカドゥケウスと翼のある獅子の頭が浮かぶ。数字の2は対と均衡を示し、水のスートでは惹かれ合いと心の結びつきになる。"
     up:
       kw: {en: 'partnership, mutual attraction, harmony, connection, reconciliation', zh-tw: 伴侶關係、相互吸引、和諧、連結、和解, ja: パートナーシップ、惹かれ合い、調和、絆、和解}
       general: {en: 'A meeting of equals. Two people see each other clearly and choose to meet halfway, whether in love, friendship or collaboration. Respect and give-and-take make this bond strong.', zh-tw: 這是一場對等的相遇。兩個人真正看見彼此，並願意各退一步走向中間，不論是愛情、友情或合作。尊重與互相付出讓這份連結穩固。, ja: 対等な者同士の出会い。恋でも友情でも協力関係でも、互いをよく見て歩み寄ろうとしている。尊重とギブアンドテイクが絆を強くする。}
@@ -889,9 +889,9 @@ cards:
       zh-tw: 聖杯三
       ja: カップの3
     desc:
-      en: 'On our card, three water-blue cups are arranged in a triangle within the gold frame on midnight blue. Traditionally, three women dance in a garden of harvest fruit, raising their cups together in a toast. Three is the number of growth and community, so here the emotions of water turn into celebration and shared joy.'
-      zh-tw: 本站牌面是三只呈三角形排列的水藍色聖杯，置於深夜藍底與金色外框中。傳統畫面中，三位女子在豐收的花果間共舞，一同高舉酒杯。數字三代表成長與群體，水的情感在此化為慶祝與分享的喜悅。
-      ja: 当サイトの札は、金の枠の中で三角形に並ぶ三つの水色の杯。伝統的な図柄では、実りの果物に囲まれた三人の女性が踊りながら杯を掲げて乾杯する。3は成長と仲間の数であり、水の感情が祝福と分かち合う喜びになる。
+      en: "Our illustration shows three young women in flowing dresses dancing together and raising golden cups in a toast, with harvest fruit at their feet. Traditionally, three women dance in a garden of harvest fruit, raising their cups together in a toast. Three is the number of growth and community, so here the emotions of water turn into celebration and shared joy."
+      zh-tw: "本站插畫中，三位穿著飄逸長裙的少女一起跳舞，高舉金杯乾杯，腳邊堆著豐收的蔬果。傳統畫面中，三位女子在豐收的花果間共舞，一同高舉酒杯。數字三代表成長與群體，水的情感在此化為慶祝與分享的喜悅。"
+      ja: "当サイトのイラストでは、裾の長いドレスの三人の女性が踊りながら金の杯を掲げて乾杯し、足もとには実りの果物がある。伝統的な図柄では、実りの果物に囲まれた三人の女性が踊りながら杯を掲げて乾杯する。3は成長と仲間の数であり、水の感情が祝福と分かち合う喜びになる。"
     up:
       kw: {en: 'celebration, friendship, community, reunion, joy', zh-tw: 慶祝、友誼、群體、團聚、喜悅, ja: 祝福、友情、仲間、再会、喜び}
       general: {en: 'A time to gather and celebrate. Friends, family or a supportive group lift your spirits, and good news is meant to be shared. Joy multiplies when you let others in on it.', zh-tw: 是聚會與慶祝的時候。朋友、家人或支持你的團體能讓你心情大好，好消息就是要拿來分享。讓別人參與你的快樂，快樂會加倍。, ja: 集まって祝う時。友人や家族、支えてくれる仲間が気持ちを明るくしてくれる。よい知らせは分かち合うもの。人と共有すれば喜びは何倍にもなる。}
@@ -912,9 +912,9 @@ cards:
       zh-tw: 聖杯四
       ja: カップの4
     desc:
-      en: 'On our card, four water-blue cups sit in a square, two above and two below, outlined in gold on midnight blue. In the classic picture, a young man sits under a tree with arms crossed, staring at three cups while a hand from a cloud offers a fourth he does not notice. Four brings stability, but in water it can settle into stillness, boredom and turning inward.'
-      zh-tw: 本站牌面是四只水藍色聖杯排成方形，上下各二，以金線勾勒在深夜藍底上。傳統畫面中，一名年輕人雙臂交叉坐在樹下，盯著面前三只杯子，卻沒注意到雲中伸出的手正遞來第四只。數字四帶來穩定，但在水的花色裡容易沉澱為停滯、倦怠與內省。
-      ja: 当サイトの札は、上下二つずつ四角形に並ぶ水色の杯。伝統的な図柄では、木の下で腕を組んだ若者が目の前の三つの杯を見つめ、雲から差し出された四つ目に気づかない。4は安定の数だが、水の中では停滞や倦怠、内向きの心へと沈みやすい。
+      en: "Our illustration shows a young man sitting under a tree with arms crossed, staring at the cups before him while a hand from a cloud offers one more. In the classic picture, a young man sits under a tree with arms crossed, staring at three cups while a hand from a cloud offers a fourth he does not notice. Four brings stability, but in water it can settle into stillness, boredom and turning inward."
+      zh-tw: "本站插畫中，年輕人雙臂交叉坐在樹下，盯著面前的杯子，一隻手從雲中遞來另一只杯子。傳統畫面中，一名年輕人雙臂交叉坐在樹下，盯著面前三只杯子，卻沒注意到雲中伸出的手正遞來第四只。數字四帶來穩定，但在水的花色裡容易沉澱為停滯、倦怠與內省。"
+      ja: "当サイトのイラストでは、腕を組んで木の下に座る若者が目の前の杯を見つめ、雲から伸びた手がもう一つの杯を差し出している。伝統的な図柄では、木の下で腕を組んだ若者が目の前の三つの杯を見つめ、雲から差し出された四つ目に気づかない。4は安定の数だが、水の中では停滞や倦怠、内向きの心へと沈みやすい。"
     up:
       kw: {en: 'apathy, contemplation, discontent, missed opportunity, withdrawal', zh-tw: 倦怠、沉思、不滿足、錯失機會、退縮, ja: 無気力、内省、物足りなさ、見過ごしたチャンス、引きこもり}
       general: {en: 'Something feels flat. You may be bored with what you have, or so absorbed in your own thoughts that a new offer goes unseen. Some quiet reflection is healthy, as long as you look up now and then.', zh-tw: 一切都顯得乏味。你可能對手邊的東西感到厭倦，或陷在自己的思緒中，沒看見新的機會。適度的安靜反思是好的，只是偶爾也要抬頭看看。, ja: なんとなく張り合いがない。今あるものに飽きていたり、考えごとに没頭して新しい誘いを見逃していたり。静かに振り返るのはよいが、ときどき顔を上げて周りを見て。}
@@ -935,9 +935,9 @@ cards:
       zh-tw: 聖杯五
       ja: カップの5
     desc:
-      en: 'On our card, five water-blue cups are laid out like the five on a die, traced in gold on the midnight-blue field. Traditionally, a cloaked figure mourns over three spilled cups, not yet noticing the two still standing behind, while a bridge leads toward a house across the river. Five is a number of disruption, and in water it shows grief, regret and the slow turn toward what remains.'
-      zh-tw: 本站牌面是五只水藍色聖杯，像骰子的五點般排列，以金線勾勒在深夜藍底上。傳統畫面中，一位披著黑斗篷的人為倒下的三只杯子哀悼，尚未注意身後仍立著的兩只，遠方一座橋通向河對岸的房子。數字五象徵動盪，在水的花色中代表悲傷、遺憾，以及慢慢轉身看向仍然擁有的事物。
-      ja: 当サイトの札は、サイコロの五の目のように並ぶ五つの水色の杯。伝統的な図柄では、黒いマントの人物が倒れた三つの杯を嘆き、背後に残る二つにはまだ気づかない。川向こうの家へは橋が続く。5は揺らぎの数で、水では悲しみや後悔、そして残されたものへ少しずつ目を向ける過程を表す。
+      en: "Our illustration shows a figure in a black cloak bowing in sorrow over spilled cups, not yet noticing the two still standing behind, with a bridge leading to a distant castle. Traditionally, a cloaked figure mourns over three spilled cups, not yet noticing the two still standing behind, while a bridge leads toward a house across the river. Five is a number of disruption, and in water it shows grief, regret and the slow turn toward what remains."
+      zh-tw: "本站插畫中，披著黑斗篷的人低頭為傾倒的杯子哀傷，還沒注意到身後仍立著的兩只杯，一座橋通往遠方的城堡。傳統畫面中，一位披著黑斗篷的人為倒下的三只杯子哀悼，尚未注意身後仍立著的兩只，遠方一座橋通向河對岸的房子。數字五象徵動盪，在水的花色中代表悲傷、遺憾，以及慢慢轉身看向仍然擁有的事物。"
+      ja: "当サイトのイラストでは、黒いマントの人物が倒れた杯を前にうなだれ、背後に残る二つの杯にはまだ気づかず、橋が遠くの城へ続く。伝統的な図柄では、黒いマントの人物が倒れた三つの杯を嘆き、背後に残る二つにはまだ気づかない。川向こうの家へは橋が続く。5は揺らぎの数で、水では悲しみや後悔、そして残されたものへ少しずつ目を向ける過程を表す。"
     up:
       kw: {en: 'loss, grief, regret, disappointment, focusing on what is gone', zh-tw: 失去、悲傷、遺憾、失望、執著於逝去之物, ja: 喪失、悲しみ、後悔、失望、失ったものへの執着}
       general: {en: 'Something did not go as hoped, and it hurts. Grief deserves its time, but notice that not everything is lost. When you are ready, turn around and see what is still standing.', zh-tw: 事情沒有如你所願，而這很痛。悲傷值得被好好經歷，但請留意並非一切都失去了。準備好時，轉身看看仍然屹立的東西。, ja: 期待どおりにいかず、心が痛んでいる。悲しむ時間は必要だが、すべてを失ったわけではない。準備ができたら振り返り、まだ残っているものを見て。}
@@ -958,9 +958,9 @@ cards:
       zh-tw: 聖杯六
       ja: カップの6
     desc:
-      en: 'On our card, six water-blue cups are arranged in two neat columns of three, outlined in gold against midnight blue. In the traditional scene, a child offers another a cup filled with white flowers in a peaceful old courtyard. Six brings harmony and exchange, and in the suit of water it evokes nostalgia, innocence and simple kindness.'
-      zh-tw: 本站牌面是六只水藍色聖杯，分成兩列、每列三只整齊排列，以金線勾勒在深夜藍底上。傳統畫面中，在寧靜的古老庭院裡，一個孩子把插滿白花的杯子遞給另一個孩子。數字六帶來和諧與交流，在水的花色中喚起懷舊、純真與單純的善意。
-      ja: 当サイトの札は、三つずつ二列に整然と並ぶ六つの水色の杯。伝統的な図柄では、穏やかな古い中庭で、子どもが白い花を挿した杯をもう一人の子に手渡す。6は調和と交流の数で、水のスートでは懐かしさ、無垢さ、素朴な優しさを呼び起こす。
+      en: "Our illustration shows two children in an old village courtyard, one offering the other a cup filled with white flowers. In the traditional scene, a child offers another a cup filled with white flowers in a peaceful old courtyard. Six brings harmony and exchange, and in the suit of water it evokes nostalgia, innocence and simple kindness."
+      zh-tw: "本站插畫中，兩個孩子在古老村莊的庭院裡，一個把插滿白花的杯子遞給另一個。傳統畫面中，在寧靜的古老庭院裡，一個孩子把插滿白花的杯子遞給另一個孩子。數字六帶來和諧與交流，在水的花色中喚起懷舊、純真與單純的善意。"
+      ja: "当サイトのイラストでは、古い村の中庭で、子どもが白い花を挿した杯をもう一人に手渡している。伝統的な図柄では、穏やかな古い中庭で、子どもが白い花を挿した杯をもう一人の子に手渡す。6は調和と交流の数で、水のスートでは懐かしさ、無垢さ、素朴な優しさを呼び起こす。"
     up:
       kw: {en: 'nostalgia, childhood memories, innocence, kindness, reunion', zh-tw: 懷舊、童年回憶、純真、善意、重逢, ja: 郷愁、子ども時代の思い出、無垢、優しさ、再会}
       general: {en: 'The past returns in a gentle way. Old friends, hometown places or childhood memories bring comfort and remind you what matters. Simple, generous gestures carry real weight now.', zh-tw: 過去以溫柔的方式回來了。老朋友、故鄉或童年回憶帶來安慰，提醒你什麼才是重要的。此刻簡單而慷慨的舉動很有份量。, ja: 過去が優しいかたちで戻ってくる。旧友や故郷、子どもの頃の記憶が心を和ませ、大切なものを思い出させる。素朴で気前のよいふるまいが、今は大きな意味を持つ。}
@@ -981,9 +981,9 @@ cards:
       zh-tw: 聖杯七
       ja: カップの7
     desc:
-      en: 'On our card, seven water-blue cups are arranged in rows like a playing-card seven, drawn in gold lines on midnight blue. Traditionally, a silhouetted figure faces seven cups floating in clouds, each holding a different vision: a castle, jewels, a wreath, a dragon, a snake, a veiled figure and a face. Seven is the number of seeking, and in water it becomes imagination, temptation and choices hard to see clearly.'
-      zh-tw: 本站牌面是七只水藍色聖杯，像撲克牌的七點般分列排開，以金線勾勒在深夜藍底上。傳統畫面中，一個剪影般的人面對雲中漂浮的七只杯子，每只杯裡都是不同的幻象：城堡、珠寶、桂冠、龍、蛇、蒙面人與人頭。數字七代表探尋，在水的花色中化為想像、誘惑與難以看清的選擇。
-      ja: 当サイトの札は、トランプの7のように並ぶ七つの水色の杯。伝統的な図柄では、影のような人物が雲に浮かぶ七つの杯を見上げ、杯にはそれぞれ城、宝石、花冠、竜、蛇、覆われた人影、顔といった幻が宿る。7は探求の数で、水では想像力と誘惑、見極めにくい選択を表す。
+      en: "Our illustration shows a silhouetted figure facing golden cups floating in the clouds, each holding a different vision such as a castle, jewels, a wreath or a dragon. Traditionally, a silhouetted figure faces seven cups floating in clouds, each holding a different vision: a castle, jewels, a wreath, a dragon, a snake, a veiled figure and a face. Seven is the number of seeking, and in water it becomes imagination, temptation and choices hard to see clearly."
+      zh-tw: "本站插畫中，一個剪影般的人物面對漂浮在雲中的金杯，每只杯裡都是不同的幻象，像是城堡、珠寶、花環或龍。傳統畫面中，一個剪影般的人面對雲中漂浮的七只杯子，每只杯裡都是不同的幻象：城堡、珠寶、桂冠、龍、蛇、蒙面人與人頭。數字七代表探尋，在水的花色中化為想像、誘惑與難以看清的選擇。"
+      ja: "当サイトのイラストでは、影のような人物が雲に浮かぶ金の杯と向き合い、杯にはそれぞれ城、宝石、花冠、竜などの幻が入っている。伝統的な図柄では、影のような人物が雲に浮かぶ七つの杯を見上げ、杯にはそれぞれ城、宝石、花冠、竜、蛇、覆われた人影、顔といった幻が宿る。7は探求の数で、水では想像力と誘惑、見極めにくい選択を表す。"
     up:
       kw: {en: 'many choices, daydreams, illusion, temptation, wishful thinking', zh-tw: 眾多選擇、白日夢、幻象、誘惑、一廂情願, ja: 多くの選択肢、空想、幻想、誘惑、希望的観測}
       general: {en: 'Options are everywhere, but not all of them are real. Imagination is running high, which is wonderful for dreaming and risky for deciding. Sort fantasy from fact before you commit.', zh-tw: 選項到處都是，但不是每個都真實。想像力正旺盛，適合做夢，卻不利於做決定。在投入之前，先分清幻想與事實。, ja: 選択肢はあふれているが、すべてが本物とは限らない。想像力が高まり、夢を描くには最高だが決断には危うい。踏み出す前に空想と事実を仕分けて。}
@@ -1004,9 +1004,9 @@ cards:
       zh-tw: 聖杯八
       ja: カップの8
     desc:
-      en: 'On our card, eight water-blue cups are arranged in two columns of four, outlined in gold on the midnight-blue ground. In the traditional image, a figure with a staff walks away from eight stacked cups toward distant mountains under a watchful moon, leaving behind something incomplete. Eight is the number of movement and change, and in water it speaks of walking away to find deeper meaning.'
-      zh-tw: 本站牌面是八只水藍色聖杯，分兩列、每列四只排開，以金線勾勒在深夜藍底上。傳統畫面中，一個拄著手杖的人在月光下背對堆疊的八只杯子，走向遠方山嶺，留下一個不完整的缺口。數字八代表行動與轉變，在水的花色中訴說為了尋找更深的意義而離開。
-      ja: 当サイトの札は、四つずつ二列に並ぶ八つの水色の杯。伝統的な図柄では、杖を持った人物が月の下、積まれた八つの杯に背を向けて遠い山へ歩み去る。杯の並びにはどこか欠けがある。8は動きと変化の数で、水ではより深い意味を求めて立ち去ることを表す。
+      en: "Our illustration shows a cloaked traveler with a staff walking away from a stack of golden cups toward rocky mountains under a crescent moon. In the traditional image, a figure with a staff walks away from eight stacked cups toward distant mountains under a watchful moon, leaving behind something incomplete. Eight is the number of movement and change, and in water it speaks of walking away to find deeper meaning."
+      zh-tw: "本站插畫中，披著斗篷的旅人拄著杖，在新月下背對一疊金杯，走向崎嶇的山嶺。傳統畫面中，一個拄著手杖的人在月光下背對堆疊的八只杯子，走向遠方山嶺，留下一個不完整的缺口。數字八代表行動與轉變，在水的花色中訴說為了尋找更深的意義而離開。"
+      ja: "当サイトのイラストでは、杖を持つマントの旅人が積み重ねた金の杯に背を向け、三日月の下を岩山へと歩いていく。伝統的な図柄では、杖を持った人物が月の下、積まれた八つの杯に背を向けて遠い山へ歩み去る。杯の並びにはどこか欠けがある。8は動きと変化の数で、水ではより深い意味を求めて立ち去ることを表す。"
     up:
       kw: {en: 'walking away, seeking meaning, disillusionment, moving on, inner journey', zh-tw: 轉身離開、尋找意義、幻滅、繼續前行、內在旅程, ja: 立ち去る、意味の探求、幻滅、次へ進む、内なる旅}
       general: {en: 'Something that once satisfied you no longer does. Even if it looks fine from the outside, your heart is ready to go looking for more. Leaving is not failure; it is honesty about what you need.', zh-tw: 曾經讓你滿足的東西已不再足夠。即使外表看起來一切都好，你的心已準備好去尋找更多。離開不是失敗，而是對自己需求的誠實。, ja: かつて満たしてくれたものが、もう足りない。外から見て問題がなくても、心はもっと深いものを探しに行こうとしている。去ることは失敗ではなく、自分の求めるものへの正直さ。}
@@ -1027,9 +1027,9 @@ cards:
       zh-tw: 聖杯九
       ja: カップの9
     desc:
-      en: 'On our card, nine water-blue cups are arranged in a full grid of three rows, outlined in gold against midnight blue. Traditionally, a contented man sits with arms folded before an arc of nine cups lined up behind him, the picture of satisfaction. It is often called the wish card, since nine marks near-completion and in water it becomes emotional fulfillment and pleasure.'
-      zh-tw: 本站牌面是九只水藍色聖杯，排成三列三行的滿格，以金線勾勒在深夜藍底上。傳統畫面中，一位心滿意足的男子雙臂交叉坐著，身後一排弧形陳列的九只聖杯，盡顯得意。它常被稱為「願望牌」，數字九象徵接近圓滿，在水的花色中化為情感上的滿足與享受。
-      ja: 当サイトの札は、三列三段にぎっしり並ぶ九つの水色の杯。伝統的な図柄では、満足げな男性が腕を組んで座り、背後には九つの杯が弧を描いて並ぶ。「願いの札」とも呼ばれ、完成間近を示す9が、水では心の充足と喜びになる。
+      en: "Our illustration shows a contented, well-dressed man sitting with arms folded and smiling, with golden cups displayed in an arc behind him. Traditionally, a contented man sits with arms folded before an arc of nine cups lined up behind him, the picture of satisfaction. It is often called the wish card, since nine marks near-completion and in water it becomes emotional fulfillment and pleasure."
+      zh-tw: "本站插畫中，衣著體面的男子雙臂交叉、滿意地微笑坐著，身後的金杯排成一道弧線。傳統畫面中，一位心滿意足的男子雙臂交叉坐著，身後一排弧形陳列的九只聖杯，盡顯得意。它常被稱為「願望牌」，數字九象徵接近圓滿，在水的花色中化為情感上的滿足與享受。"
+      ja: "当サイトのイラストでは、身なりのよい男性が腕を組んで満足げにほほえみ、背後に金の杯が弧を描いて並ぶ。伝統的な図柄では、満足げな男性が腕を組んで座り、背後には九つの杯が弧を描いて並ぶ。「願いの札」とも呼ばれ、完成間近を示す9が、水では心の充足と喜びになる。"
     up:
       kw: {en: 'wishes come true, contentment, satisfaction, pleasure, gratitude', zh-tw: 願望成真、知足、滿意、享受、感恩, ja: 願いが叶う、満足、充足感、楽しみ、感謝}
       general: {en: 'A strong yes. What you have been hoping for is close at hand, and you can allow yourself to enjoy it. Satisfaction deepens when paired with gratitude.', zh-tw: 這是一張很有力的「是」。你所盼望的事近在眼前，可以允許自己好好享受。滿足若伴隨感恩，會更加深刻。, ja: 力強い「イエス」の札。望んでいたことが手の届くところにあり、存分に楽しんでいい。満足は感謝と一緒にあると、より深くなる。}
@@ -1050,9 +1050,9 @@ cards:
       zh-tw: 聖杯十
       ja: カップの10
     desc:
-      en: 'On our card, ten water-blue cups fill the face in the classic playing-card arrangement, outlined in gold on midnight blue. Traditionally, a couple raise their arms toward a rainbow of ten cups while two children dance beside them and a home rests in the green hills. Ten completes the cycle, and in water it means lasting harmony, family and emotional fulfillment shared with others.'
-      zh-tw: 本站牌面是十只水藍色聖杯，以撲克牌十點的經典排法布滿牌面，用金線勾勒在深夜藍底上。傳統畫面中，一對伴侶朝著天上由十只聖杯組成的彩虹張開雙臂，兩個孩子在旁跳舞，遠方綠丘上有一座家屋。數字十代表循環的完成，在水的花色中意味長久的和諧、家庭，以及與他人共享的情感圓滿。
-      ja: 当サイトの札は、トランプの10の並びで杯が十個描かれた水色の札面。伝統的な図柄では、夫婦が十の杯でできた虹に向かって両手を広げ、そばで二人の子どもが踊り、緑の丘に家が建つ。10は一巡の完成で、水では長く続く調和、家族、人と分かち合う心の充足を意味する。
+      en: "Our illustration shows a happy couple raising their arms toward a rainbow of golden cups, with two children dancing beside them and a cozy house on the hills. Traditionally, a couple raise their arms toward a rainbow of ten cups while two children dance beside them and a home rests in the green hills. Ten completes the cycle, and in water it means lasting harmony, family and emotional fulfillment shared with others."
+      zh-tw: "本站插畫中，一對幸福的伴侶向金杯排成的彩虹張開雙臂，兩個孩子在身旁跳舞，山丘上有一棟溫馨的房子。傳統畫面中，一對伴侶朝著天上由十只聖杯組成的彩虹張開雙臂，兩個孩子在旁跳舞，遠方綠丘上有一座家屋。數字十代表循環的完成，在水的花色中意味長久的和諧、家庭，以及與他人共享的情感圓滿。"
+      ja: "当サイトのイラストでは、幸せそうな二人が金の杯の虹に向かって両手を広げ、そばで二人の子どもが踊り、丘の上に温かな家がある。伝統的な図柄では、夫婦が十の杯でできた虹に向かって両手を広げ、そばで二人の子どもが踊り、緑の丘に家が建つ。10は一巡の完成で、水では長く続く調和、家族、人と分かち合う心の充足を意味する。"
     up:
       kw: {en: 'lasting happiness, family harmony, emotional fulfillment, home, belonging', zh-tw: 長久的幸福、家庭和睦、情感圓滿、家、歸屬感, ja: 続いていく幸せ、家族の和、心の充足、家庭、居場所}
       general: {en: 'One of the happiest cards in the deck. Relationships around you feel secure and loving, and you have a place where you belong. It is a time to appreciate the people who make life feel complete.', zh-tw: 整副牌中最幸福的牌之一。身邊的關係安穩而充滿愛，你擁有屬於自己的歸屬。這是感謝那些讓生命變得完整的人的時刻。, ja: デッキの中でも指折りの幸せな札。周りの関係は安定して愛にあふれ、自分の居場所がある。人生を満たしてくれる人たちに感謝する時。}
@@ -1073,9 +1073,9 @@ cards:
       zh-tw: 聖杯侍者
       ja: カップのペイジ
     desc:
-      en: 'On our card, a single large water-blue cup sits at the center with a scroll-like ribbon above it, the emblem of the Page, all traced in gold on midnight blue. Traditionally, a young page in a flowered tunic stands by the sea, smiling at a fish that pops its head out of his cup. The Page is the student of the suit, bringing messages of feeling, imagination and surprising intuition.'
-      zh-tw: 本站牌面中央是一只水藍色大聖杯，上方有侍者的徽記：一條捲軸緞帶，全以金線勾勒在深夜藍底上。傳統畫面中，一位身穿花紋短袍的少年站在海邊，笑看一條魚從他的杯中探出頭來。侍者是這個花色的學徒，帶來關於情感、想像與意外直覺的訊息。
-      ja: 当サイトの札は、中央に水色の大きな杯、その上にペイジの印である巻物のリボン。伝統的な図柄では、花模様の服を着た若者が海辺に立ち、杯から顔を出した魚に微笑みかける。ペイジはスートの学び手であり、感情や想像力、思いがけない直感の知らせを運ぶ。
+      en: "Our illustration shows a young page in a lotus-patterned tunic standing by the sea, smiling at a small fish peeking out of a golden cup. Traditionally, a young page in a flowered tunic stands by the sea, smiling at a fish that pops its head out of his cup. The Page is the student of the suit, bringing messages of feeling, imagination and surprising intuition."
+      zh-tw: "本站插畫中，身穿蓮花紋短袍的年輕侍者站在海邊，對著從金杯裡探出頭的小魚微笑。傳統畫面中，一位身穿花紋短袍的少年站在海邊，笑看一條魚從他的杯中探出頭來。侍者是這個花色的學徒，帶來關於情感、想像與意外直覺的訊息。"
+      ja: "当サイトのイラストでは、蓮の模様の服を着た若い従者が海辺に立ち、金の杯から顔を出す小さな魚にほほえむ。伝統的な図柄では、花模様の服を着た若者が海辺に立ち、杯から顔を出した魚に微笑みかける。ペイジはスートの学び手であり、感情や想像力、思いがけない直感の知らせを運ぶ。"
     up:
       kw: {en: 'creative spark, sweet message, curiosity, intuition, playful heart', zh-tw: 創意火花、甜蜜的訊息、好奇心、直覺、童心, ja: ひらめき、うれしい知らせ、好奇心、直感、遊び心}
       general: {en: 'A gentle surprise is on its way: a kind message, a new idea, or an intuitive nudge worth following. Approach things with curiosity and an open heart, as a beginner would.', zh-tw: 一個溫柔的驚喜正在路上：一則暖心的訊息、一個新點子，或一份值得跟隨的直覺。像初學者一樣，帶著好奇與敞開的心去面對。, ja: ささやかな驚きがやって来る。温かいメッセージ、新しいアイデア、従ってみたい直感。初心者のように好奇心と素直な心で向き合って。}
@@ -1096,9 +1096,9 @@ cards:
       zh-tw: 聖杯騎士
       ja: カップのナイト
     desc:
-      en: 'On our card, a single large water-blue cup sits at the center beneath a shield, the emblem of the Knight, outlined in gold on midnight blue. Traditionally, an armored knight with winged helmet rides a calm white horse at a slow pace, holding out a cup as if offering it. He is the romantic messenger of the water suit, moved by ideals, beauty and the heart.'
-      zh-tw: 本站牌面中央是一只水藍色大聖杯，上方有騎士的徽記：一面盾牌，以金線勾勒在深夜藍底上。傳統畫面中，一位戴著翼盔的騎士騎著白馬緩步前行，手中托著聖杯，像要獻給某人。他是水之花色中的浪漫使者，受理想、美與內心所驅動。
-      ja: 当サイトの札は、中央に水色の大きな杯、その上にナイトの印である盾。伝統的な図柄では、翼のついた兜の騎士が白馬をゆっくり進め、杯を差し出すように掲げる。水のスートのロマンチックな使者で、理想と美、心の動きに導かれる。
+      en: "Our illustration shows a knight in shining armor with a winged helmet riding a calm white horse at a slow pace, holding out a golden cup. Traditionally, an armored knight with winged helmet rides a calm white horse at a slow pace, holding out a cup as if offering it. He is the romantic messenger of the water suit, moved by ideals, beauty and the heart."
+      zh-tw: "本站插畫中，戴著翼盔、身穿亮甲的騎士騎著溫順的白馬緩步前行，向前遞出一只金杯。傳統畫面中，一位戴著翼盔的騎士騎著白馬緩步前行，手中托著聖杯，像要獻給某人。他是水之花色中的浪漫使者，受理想、美與內心所驅動。"
+      ja: "当サイトのイラストでは、翼の兜に輝く鎧の騎士が穏やかな白馬をゆっくり進め、金の杯を差し出している。伝統的な図柄では、翼のついた兜の騎士が白馬をゆっくり進め、杯を差し出すように掲げる。水のスートのロマンチックな使者で、理想と美、心の動きに導かれる。"
     up:
       kw: {en: 'romance, invitation, charm, following the heart, idealism', zh-tw: 浪漫、邀約、魅力、跟隨內心、理想主義, ja: ロマンス、誘い、魅力、心に従う、理想主義}
       general: {en: 'An offer or invitation arrives, often with emotional or creative appeal. This is a time to follow your heart and act on what inspires you, gracefully and at your own pace.', zh-tw: 一個邀約或提議到來，通常帶著情感或創意的吸引力。這是跟隨內心、為啟發你的事物行動的時候，優雅地，用你自己的步調。, ja: 感情や創作に響く誘いや申し出が届く。心に従い、ときめくものに向かって行動する時。優雅に、自分のペースで。}
@@ -1119,9 +1119,9 @@ cards:
       zh-tw: 聖杯王后
       ja: カップのクイーン
     desc:
-      en: 'On our card, a single large water-blue cup sits at the center beneath a three-pointed crown, the emblem of the Queen, outlined in gold on midnight blue. Traditionally, a queen sits on a throne at the water''s edge, gazing into an ornate covered cup, her feet near the gentle tide. She embodies the water element at its most receptive: empathy, intuition and emotional depth.'
-      zh-tw: 本站牌面中央是一只水藍色大聖杯，上方有王后的徽記：三尖的王冠，以金線勾勒在深夜藍底上。傳統畫面中，一位王后坐在水邊的寶座上，凝視著手中有蓋的華麗聖杯，腳邊是輕柔的潮水。她體現水元素最具包容力的一面：同理、直覺與情感深度。
-      ja: 当サイトの札は、中央に水色の大きな杯、その上にクイーンの印である三つの尖りをもつ王冠。伝統的な図柄では、水際の玉座に座る女王が蓋つきの華やかな杯を見つめ、足もとには穏やかな波が寄せる。水のエレメントのもっとも受容的な姿であり、共感と直感、感情の深さを体現する。
+      en: "Our illustration shows a queen on an ornate throne at the water's edge, gazing into an elaborate covered chalice as waves lap at her feet. Traditionally, a queen sits on a throne at the water's edge, gazing into an ornate covered cup, her feet near the gentle tide. She embodies the water element at its most receptive: empathy, intuition and emotional depth."
+      zh-tw: "本站插畫中，女王坐在水邊華麗的王座上，凝視著一只精緻的有蓋聖杯，浪花輕拍她的腳邊。傳統畫面中，一位王后坐在水邊的寶座上，凝視著手中有蓋的華麗聖杯，腳邊是輕柔的潮水。她體現水元素最具包容力的一面：同理、直覺與情感深度。"
+      ja: "当サイトのイラストでは、水辺の華やかな玉座に座る女王が蓋つきの見事な杯を見つめ、足もとに波が寄せる。伝統的な図柄では、水際の玉座に座る女王が蓋つきの華やかな杯を見つめ、足もとには穏やかな波が寄せる。水のエレメントのもっとも受容的な姿であり、共感と直感、感情の深さを体現する。"
     up:
       kw: {en: 'compassion, intuition, emotional security, nurturing, calm', zh-tw: 慈悲、直覺、情緒安定、滋養、平靜, ja: 思いやり、直感、心の安定、育む力、穏やかさ}
       general: {en: Lead with empathy and trust your intuition. You can hold space for others' feelings while staying calm and centered. This card often points to a caring person or to your own capacity to nurture., zh-tw: 以同理心為先，相信你的直覺。你能接住他人的情緒，同時保持平靜與穩定。這張牌常指一位溫柔照顧人的人，或你自己滋養他人的能力。, ja: 共感を先に立て、直感を信じて。人の感情を受け止めながらも、自分は穏やかに落ち着いていられる。思いやり深い人物、あるいは自分自身の育む力を示すことが多い。}
@@ -1142,9 +1142,9 @@ cards:
       zh-tw: 聖杯國王
       ja: カップのキング
     desc:
-      en: 'On our card, a single large water-blue cup sits at the center beneath a five-pointed crown, the emblem of the King, outlined in gold on midnight blue. Traditionally, a king holds a cup and scepter on a stone throne floating amid rough seas, while a ship sails and a fish leaps behind him, yet he remains composed. He represents mastery over the water element: emotional balance, wisdom and calm under pressure.'
-      zh-tw: 本站牌面中央是一只水藍色大聖杯，上方有國王的徽記：五尖的王冠，以金線勾勒在深夜藍底上。傳統畫面中，一位國王手持聖杯與權杖，坐在漂浮於波濤中的石座上，身後有船航行、魚兒躍出，他卻依然沉著。他代表對水元素的掌握：情緒平衡、智慧，以及壓力下的冷靜。
-      ja: 当サイトの札は、中央に水色の大きな杯、その上にキングの印である五つの尖りをもつ王冠。伝統的な図柄では、荒波に浮かぶ石の玉座で王が杯と笏を持ち、背後に船が進み魚が跳ねるなか、落ち着き払っている。水のエレメントを治める者であり、感情の均衡、知恵、重圧の中の冷静さを表す。
+      en: "Our illustration shows a king on a stone throne floating on a rough sea, holding a golden cup and a short scepter, with a ship and a leaping dolphin behind. Traditionally, a king holds a cup and scepter on a stone throne floating amid rough seas, while a ship sails and a fish leaps behind him, yet he remains composed. He represents mastery over the water element: emotional balance, wisdom and calm under pressure."
+      zh-tw: "本站插畫中，國王坐在漂浮於洶湧海面的石王座上，手持金杯與短權杖，後方有帆船與躍起的海豚。傳統畫面中，一位國王手持聖杯與權杖，坐在漂浮於波濤中的石座上，身後有船航行、魚兒躍出，他卻依然沉著。他代表對水元素的掌握：情緒平衡、智慧，以及壓力下的冷靜。"
+      ja: "当サイトのイラストでは、荒れた海に浮かぶ石の玉座の王が金の杯と短い笏を持ち、背後に船と跳ねるイルカが見える。伝統的な図柄では、荒波に浮かぶ石の玉座で王が杯と笏を持ち、背後に船が進み魚が跳ねるなか、落ち着き払っている。水のエレメントを治める者であり、感情の均衡、知恵、重圧の中の冷静さを表す。"
     up:
       kw: {en: 'emotional balance, wisdom, diplomacy, calm leadership, generosity', zh-tw: 情緒平衡、智慧、圓融、沉穩的領導、寬厚, ja: 感情の均衡、知恵、外交力、落ち着いた統率、寛大さ}
       general: {en: 'Steady heart, clear head. You can feel deeply without being ruled by your emotions, and others trust you because of it. This card may also point to a wise, kind mentor in your life.', zh-tw: 心穩、頭腦清楚。你能深刻地感受，卻不被情緒左右，別人也因此信任你。這張牌也可能代表生命中一位睿智而溫厚的導師。, ja: 揺るがない心と澄んだ頭。深く感じながらも感情に振り回されず、だからこそ人から信頼される。人生の中の賢く優しい助言者を示すこともある。}
@@ -1165,9 +1165,9 @@ cards:
       zh-tw: 寶劍王牌
       ja: ソードのエース
     desc:
-      en: 'On our card, a single large silver-white sword stands at the center of the midnight-blue field, surrounded by fine golden rays. In traditional tarot, a hand emerges from a cloud holding an upright sword crowned with a wreath, the pure spark of the air element: clarity, truth and the power of a decisive idea.'
-      zh-tw: 本站牌面是深夜藍底上一把銀白色的大劍，四周放射金色細線光芒。傳統塔羅中，一隻手從雲中伸出，高舉戴著王冠的直劍，代表風元素最純粹的起點：清晰、真相，以及一個果斷想法的力量。
-      ja: 本サイトの絵柄は、深い夜空色の地に銀白の大きな剣が一本、金の細い光線に囲まれて立つ姿。伝統的なタロットでは雲から現れた手が王冠をいただく剣を掲げ、風のエレメントの純粋な始まり、つまり明晰さ・真実・決断する思考の力を表す。
+      en: "Our illustration, in silver and steel blue, shows a hand from a cloud gripping an upright sword crowned with a golden crown and branches, above jagged mountains. In traditional tarot, a hand emerges from a cloud holding an upright sword crowned with a wreath, the pure spark of the air element: clarity, truth and the power of a decisive idea."
+      zh-tw: "本站插畫以銀色與鋼藍色調描繪一隻手從雲中伸出，緊握一把直立的劍，劍尖戴著金冠與枝葉，下方是嶙峋的山。傳統塔羅中，一隻手從雲中伸出，高舉戴著王冠的直劍，代表風元素最純粹的起點：清晰、真相，以及一個果斷想法的力量。"
+      ja: "当サイトのイラストは銀と鋼の青で、雲から伸びた手がまっすぐな剣を握り、剣先には金の冠と枝葉、下には険しい山並みがある。伝統的なタロットでは雲から現れた手が王冠をいただく剣を掲げ、風のエレメントの純粋な始まり、つまり明晰さ・真実・決断する思考の力を表す。"
     up:
       kw: {en: 'clarity, breakthrough, truth, new idea, decisive mind', zh-tw: 清晰、突破、真相、新想法、果斷, ja: 明晰さ、突破、真実、新しいアイデア、決断力}
       general: {en: 'A fog lifts and you suddenly see the situation as it really is. This is a moment for honest thinking, clear words and cutting straight to the heart of the matter.', zh-tw: 迷霧散去，你忽然看清事情的本來面目。這是誠實思考、把話說清楚、直指問題核心的時刻。, ja: 霧が晴れ、物事の本当の姿がふと見えてくる。正直に考え、言葉をはっきりさせ、核心にまっすぐ切り込むときだ。}
@@ -1188,9 +1188,9 @@ cards:
       zh-tw: 寶劍二
       ja: ソードの2
     desc:
-      en: 'Our card shows two silver-white swords arranged like pips on the deep blue field, framed in thin gold lines. Traditionally, a blindfolded figure sits by the sea with two swords crossed over the heart, an image of balance held in tension, a choice postponed, and the number two''s theme of duality.'
-      zh-tw: 本站牌面是深藍底上兩把銀白色的劍，以點數方式排列，外框是金色細線。傳統畫面中，一位蒙眼的人坐在海邊，雙劍交叉於胸前，象徵在緊繃中維持的平衡、被延後的抉擇，以及數字二的二元主題。
-      ja: 本サイトの絵柄は、深い青の地に銀白の剣が二本、カードの数札のように並び、金の細線で縁取られている。伝統的には目隠しをした人物が海辺に座り、胸の前で二本の剣を交差させる姿で、張りつめた均衡、先送りされた選択、そして「2」が示す二元性を表す。
+      en: "Our illustration shows a blindfolded woman in white seated by the sea at night, holding two crossed swords over her chest beneath a crescent moon. Traditionally, a blindfolded figure sits by the sea with two swords crossed over the heart, an image of balance held in tension, a choice postponed, and the number two's theme of duality."
+      zh-tw: "本站插畫中，蒙著眼的白衣女子在夜晚的海邊坐著，雙劍交叉在胸前，上方是一彎新月。傳統畫面中，一位蒙眼的人坐在海邊，雙劍交叉於胸前，象徵在緊繃中維持的平衡、被延後的抉擇，以及數字二的二元主題。"
+      ja: "当サイトのイラストでは、目隠しをした白い衣の女性が夜の海辺に座り、胸の前で二本の剣を交差させ、上には三日月が浮かぶ。伝統的には目隠しをした人物が海辺に座り、胸の前で二本の剣を交差させる姿で、張りつめた均衡、先送りされた選択、そして「2」が示す二元性を表す。"
     up:
       kw: {en: 'indecision, stalemate, difficult choice, guarded heart', zh-tw: 猶豫不決、僵局、艱難的選擇、心防, ja: 迷い、膠着状態、難しい選択、心の防御}
       general: {en: 'You are weighing two options and neither feels clearly right. Holding still buys some peace, but the decision will not disappear on its own.', zh-tw: 你在兩個選項間權衡，卻都覺得不完全對。暫時不動能換來片刻平靜，但這個決定不會自己消失。, ja: 二つの選択肢の間で揺れていて、どちらも決め手に欠ける。動かずにいれば一時の平穏は得られるが、決断そのものは消えてくれない。}
@@ -1211,9 +1211,9 @@ cards:
       zh-tw: 寶劍三
       ja: ソードの3
     desc:
-      en: 'Our card arranges three silver-white swords on the midnight-blue field within a fine gold border. The traditional image is a heart pierced by three swords beneath storm clouds and rain, one of tarot''s clearest pictures of grief, painful truth and the release that tears can bring.'
-      zh-tw: 本站牌面在深夜藍底、金色細框中排列三把銀白色的劍。傳統畫面是一顆被三把劍刺穿的心，背後是烏雲與雨，是塔羅中最直白的心碎圖像，代表悲傷、痛苦的真相，以及淚水帶來的釋放。
-      ja: 本サイトの絵柄は、夜空色の地と金の細い枠の中に銀白の剣が三本並ぶ。伝統的な絵は嵐の雲と雨の下で三本の剣に貫かれたハートで、悲しみ、痛みを伴う真実、そして涙がもたらす解放をもっとも率直に描いた一枚。
+      en: "Our illustration shows a red heart pierced by three swords against a stormy grey sky with falling rain. The traditional image is a heart pierced by three swords beneath storm clouds and rain, one of tarot's clearest pictures of grief, painful truth and the release that tears can bring."
+      zh-tw: "本站插畫中，一顆紅色的心被三把劍刺穿，背景是灰暗的暴風雨天空與落下的雨。傳統畫面是一顆被三把劍刺穿的心，背後是烏雲與雨，是塔羅中最直白的心碎圖像，代表悲傷、痛苦的真相，以及淚水帶來的釋放。"
+      ja: "当サイトのイラストでは、三本の剣に貫かれた赤いハートが、雨の降る灰色の嵐の空を背にしている。伝統的な絵は嵐の雲と雨の下で三本の剣に貫かれたハートで、悲しみ、痛みを伴う真実、そして涙がもたらす解放をもっとも率直に描いた一枚。"
     up:
       kw: {en: 'heartbreak, grief, painful truth, sorrow, release', zh-tw: 心碎、悲傷、痛苦的真相、哀愁、釋放, ja: 失恋、悲しみ、痛みを伴う真実、哀しみ、浄化}
       general: {en: 'Something hurts, and this card does not pretend otherwise. Acknowledging the pain honestly is the first step toward letting it pass through you.', zh-tw: 有些事讓你受傷，這張牌不會假裝沒事。誠實承認痛苦，是讓它流過你的第一步。, ja: 何かが心を傷つけていて、このカードはそれをごまかさない。痛みを正直に認めることが、それを通り過ぎさせる最初の一歩。}
@@ -1234,9 +1234,9 @@ cards:
       zh-tw: 寶劍四
       ja: ソードの4
     desc:
-      en: 'On our card, four silver-white swords sit in a calm, square arrangement on the deep blue field, edged by thin gold lines. The traditional scene shows a knight lying at rest on a tomb inside a quiet church, a picture of retreat, recovery and the stability that the number four brings.'
-      zh-tw: 本站牌面是深藍底上四把銀白色的劍，排成安穩的方陣，外圍是金色細框。傳統畫面是一位騎士靜臥在教堂中的石棺上，象徵退隱、休養，以及數字四所帶來的穩定。
-      ja: 本サイトの絵柄は、深い青の地に銀白の剣が四本、落ち着いた四角形に並び、金の細線で縁取られる。伝統的には静かな聖堂の石棺の上で騎士が横たわる場面で、退避と回復、そして「4」がもたらす安定を表す。
+      en: "Our illustration shows a knight lying at rest with hands joined in prayer on a stone tomb in a quiet chapel, swords hanging on the wall above him. The traditional scene shows a knight lying at rest on a tomb inside a quiet church, a picture of retreat, recovery and the stability that the number four brings."
+      zh-tw: "本站插畫中，一位騎士雙手合十，靜靜躺在寧靜禮拜堂裡的石棺上，上方牆上掛著寶劍。傳統畫面是一位騎士靜臥在教堂中的石棺上，象徵退隱、休養，以及數字四所帶來的穩定。"
+      ja: "当サイトのイラストでは、静かな礼拝堂の石棺の上で騎士が手を合わせて横たわり、上の壁には剣が掛けられている。伝統的には静かな聖堂の石棺の上で騎士が横たわる場面で、退避と回復、そして「4」がもたらす安定を表す。"
     up:
       kw: {en: 'rest, recovery, retreat, contemplation, pause', zh-tw: 休息、復原、退居、沉思、暫停, ja: 休息、回復、退避、内省、小休止}
       general: {en: It is time to step back and recharge. A deliberate pause now will make your next move far stronger., zh-tw: 是時候退一步、為自己充電了。現在刻意的暫停，會讓下一步更有力量。, ja: 一歩引いて充電するとき。今あえて立ち止まることで、次の一手はぐっと力強くなる。}
@@ -1257,9 +1257,9 @@ cards:
       zh-tw: 寶劍五
       ja: ソードの5
     desc:
-      en: 'Our card shows five silver-white swords arranged like pips on the midnight-blue ground, framed in fine gold. Traditionally, a smug figure gathers swords while two defeated rivals walk away under a ragged sky, a picture of conflict, hollow victory and the instability of the number five.'
-      zh-tw: 本站牌面是深夜藍底上依點數排列的五把銀白色劍，外框為金色細線。傳統畫面中，一人得意地收起劍，兩名落敗者在破碎的天空下離去，象徵衝突、空洞的勝利，以及數字五的不安定。
-      ja: 本サイトの絵柄は、夜空色の地に銀白の剣が五本、数札のように並び、金の細線で囲まれる。伝統的には得意げな人物が剣を拾い集め、敗れた二人が荒れた空の下を去っていく場面で、争い、むなしい勝利、そして「5」の不安定さを表す。
+      en: "Our illustration shows a smirking young man gathering swords while two defeated figures walk away toward the sea under a jagged, windy sky. Traditionally, a smug figure gathers swords while two defeated rivals walk away under a ragged sky, a picture of conflict, hollow victory and the instability of the number five."
+      zh-tw: "本站插畫中，一個得意的年輕人撿起一把把劍，兩個落敗的人在狂風的天空下走向海邊。傳統畫面中，一人得意地收起劍，兩名落敗者在破碎的天空下離去，象徵衝突、空洞的勝利，以及數字五的不安定。"
+      ja: "当サイトのイラストでは、にやりと笑う若者が剣を拾い集め、敗れた二人が風の荒れる空の下、海の方へ去っていく。伝統的には得意げな人物が剣を拾い集め、敗れた二人が荒れた空の下を去っていく場面で、争い、むなしい勝利、そして「5」の不安定さを表す。"
     up:
       kw: {en: 'conflict, hollow victory, tension, winning at a cost', zh-tw: 衝突、空洞的勝利、緊張、付出代價的贏, ja: 対立、むなしい勝利、緊張、代償を伴う勝ち}
       general: {en: 'A clash leaves someone feeling they lost, even if a point was won. Ask whether being right is worth what it costs.', zh-tw: 一場衝突讓有人覺得自己輸了，即使有人贏了道理。問問自己，爭贏是否值得付出的代價。, ja: 衝突の後、たとえ理屈では勝っても誰かが負けた気持ちを抱える。正しさがその代償に見合うのか、自問してみて。}
@@ -1280,9 +1280,9 @@ cards:
       zh-tw: 寶劍六
       ja: ソードの6
     desc:
-      en: 'On our card, six silver-white swords stand in two neat columns on the deep blue field inside a thin gold frame. The traditional scene shows a ferryman guiding a boat with passengers toward a calmer shore, an image of transition, moving on and the harmony that the number six seeks.'
-      zh-tw: 本站牌面是深藍底、金色細框中兩列整齊的六把銀白色劍。傳統畫面是一名船夫載著乘客划向平靜的彼岸，象徵過渡、離開困境，以及數字六所追求的和諧。
-      ja: 本サイトの絵柄は、深い青の地と金の細い枠の中に、銀白の剣が六本、二列に整然と並ぶ。伝統的には渡し守が乗客を乗せた舟を穏やかな岸へ進める場面で、移行、困難からの離脱、そして「6」が求める調和を表す。
+      en: "Our illustration shows a ferryman poling a small boat toward a calm distant shore, a cloaked woman and a child seated among upright swords. The traditional scene shows a ferryman guiding a boat with passengers toward a calmer shore, an image of transition, moving on and the harmony that the number six seeks."
+      zh-tw: "本站插畫中，船夫撐著小船駛向遠方平靜的岸邊，船上坐著披斗篷的女子與孩子，身旁立著幾把劍。傳統畫面是一名船夫載著乘客划向平靜的彼岸，象徵過渡、離開困境，以及數字六所追求的和諧。"
+      ja: "当サイトのイラストでは、渡し守が小舟を穏やかな向こう岸へ進め、舟には立てられた剣の間にマントの女性と子どもが座る。伝統的には渡し守が乗客を乗せた舟を穏やかな岸へ進める場面で、移行、困難からの離脱、そして「6」が求める調和を表す。"
     up:
       kw: {en: 'transition, moving on, calmer waters, travel, recovery', zh-tw: 過渡、往前走、風平浪靜、旅行、恢復, ja: 移行、前進、穏やかな水面、旅、回復}
       general: {en: 'You are leaving a rough patch behind and heading toward steadier ground. The journey may feel quiet or bittersweet, but it is taking you somewhere better.', zh-tw: 你正把一段艱難時期拋在身後，駛向更安穩的地方。旅程或許安靜、帶點苦澀，但它正帶你去更好的地方。, ja: 荒れた時期を後にして、もっと安定した場所へ向かっている。旅は静かで少しほろ苦いかもしれないが、確かに良い方へ運んでくれる。}
@@ -1303,9 +1303,9 @@ cards:
       zh-tw: 寶劍七
       ja: ソードの7
     desc:
-      en: 'Our card arranges seven silver-white swords on the midnight-blue field, bordered by fine gold lines. Traditionally, a figure tiptoes away from a camp carrying five swords and leaving two behind, an image of stealth, strategy and slipping around the rules, with seven''s restless search for an edge.'
-      zh-tw: 本站牌面在深夜藍底、金色細框中排列七把銀白色的劍。傳統畫面是一個人抱著五把劍躡手躡腳離開營地，留下兩把，象徵隱密、策略與鑽規則的漏洞，帶著數字七尋求優勢的不安。
-      ja: 本サイトの絵柄は、夜空色の地に銀白の剣が七本並び、金の細線で縁取られる。伝統的には野営地から五本の剣を抱えて忍び足で去り、二本を残していく人物の姿で、隠密、策略、ルールのすり抜け、そして優位を求める「7」の落ち着かなさを表す。
+      en: "Our illustration shows a sly figure tiptoeing away from a colorful camp with an armful of swords, glancing back at the ones left behind. Traditionally, a figure tiptoes away from a camp carrying five swords and leaving two behind, an image of stealth, strategy and slipping around the rules, with seven's restless search for an edge."
+      zh-tw: "本站插畫中，一個狡黠的人抱著一把把劍，躡手躡腳地離開色彩繽紛的營地，回頭瞄著留下的劍。傳統畫面是一個人抱著五把劍躡手躡腳離開營地，留下兩把，象徵隱密、策略與鑽規則的漏洞，帶著數字七尋求優勢的不安。"
+      ja: "当サイトのイラストでは、ずる賢そうな人物が剣を抱えて色鮮やかな野営地から忍び足で去り、残した剣を振り返っている。伝統的には野営地から五本の剣を抱えて忍び足で去り、二本を残していく人物の姿で、隠密、策略、ルールのすり抜け、そして優位を求める「7」の落ち着かなさを表す。"
     up:
       kw: {en: 'strategy, stealth, deception, going it alone, cutting corners', zh-tw: 策略、隱密、欺瞞、單獨行動、走捷徑, ja: 策略、隠密、ごまかし、単独行動、近道}
       general: {en: 'Someone, perhaps you, is acting quietly or not quite honestly. A clever approach can work, but check that it will not cost you trust.', zh-tw: 有人，或許就是你，正悄悄行事或不夠坦白。聰明的做法也許行得通，但要確認它不會讓你失去信任。, ja: 誰か、もしかするとあなた自身が、こっそり、あるいは少しずるく動いている。巧みなやり方はうまくいくこともあるが、信頼を失わないか確かめて。}
@@ -1326,9 +1326,9 @@ cards:
       zh-tw: 寶劍八
       ja: ソードの8
     desc:
-      en: 'On our card, eight silver-white swords form a fence-like arrangement on the deep blue field within a slim gold border. The traditional image shows a bound, blindfolded woman standing among eight swords with an open path behind her, a picture of feeling trapped by fear more than by real walls.'
-      zh-tw: 本站牌面是深藍底上八把銀白色的劍，排成像柵欄般的形狀，外圍是金色細框。傳統畫面是一位被綑綁、蒙眼的女子站在八把劍之間，身後其實有路可走，象徵被恐懼而非真正的牆所困住。
-      ja: 本サイトの絵柄は、深い青の地に銀白の剣が八本、柵のように並び、金の細い枠に囲まれる。伝統的には縛られ目隠しをされた女性が八本の剣の間に立ち、背後には実は道が開けている姿で、本物の壁よりも恐れによって閉じ込められている感覚を表す。
+      en: "Our illustration shows a bound and blindfolded woman standing in a marsh, hemmed in by swords planted like a fence, with a castle on a distant cliff. The traditional image shows a bound, blindfolded woman standing among eight swords with an open path behind her, a picture of feeling trapped by fear more than by real walls."
+      zh-tw: "本站插畫中，被綁住、蒙著眼的女子站在沼澤裡，周圍的劍像圍籬一樣插在地上，遠方崖上有座城堡。傳統畫面是一位被綑綁、蒙眼的女子站在八把劍之間，身後其實有路可走，象徵被恐懼而非真正的牆所困住。"
+      ja: "当サイトのイラストでは、縛られ目隠しをされた女性が沼地に立ち、柵のように突き立つ剣に囲まれ、遠くの崖に城が見える。伝統的には縛られ目隠しをされた女性が八本の剣の間に立ち、背後には実は道が開けている姿で、本物の壁よりも恐れによって閉じ込められている感覚を表す。"
     up:
       kw: {en: 'feeling trapped, self-limitation, fear, helplessness, overthinking', zh-tw: 受困感、自我設限、恐懼、無力、想太多, ja: 閉塞感、自己制限、恐れ、無力感、考えすぎ}
       general: {en: 'You may feel boxed in with no way out, yet the bindings are looser than they seem. A change in perspective reveals options you could not see.', zh-tw: 你可能覺得被困住、無路可走，但束縛其實比看起來鬆。換個角度，就會看見原本看不到的選項。, ja: 出口のない箱に閉じ込められたように感じるかもしれないが、縛りは見た目ほどきつくない。視点を変えれば、見えていなかった選択肢が現れる。}
@@ -1349,9 +1349,9 @@ cards:
       zh-tw: 寶劍九
       ja: ソードの9
     desc:
-      en: 'Our card shows nine silver-white swords arranged like pips on the midnight-blue field, framed in fine gold. The traditional scene is a figure sitting up in bed with face in hands while nine swords hang on the dark wall, the classic image of sleepless worry and anxiety that grows larger in the night.'
-      zh-tw: 本站牌面是深夜藍底上依點數排列的九把銀白色劍，外框為金色細線。傳統畫面是一個人在床上坐起、雙手掩面，九把劍掛在漆黑的牆上，是失眠憂慮、焦慮在深夜被放大的經典圖像。
-      ja: 本サイトの絵柄は、夜空色の地に銀白の剣が九本、数札のように並び、金の細線で囲まれる。伝統的にはベッドで身を起こし顔を覆う人物の背後、暗い壁に九本の剣が掛かる場面で、眠れぬ夜の心配と、夜になるほど膨らむ不安を描いた定番の一枚。
+      en: "Our illustration shows a person sitting up in bed with face buried in hands in a dark room, swords hanging on the black wall behind. The traditional scene is a figure sitting up in bed with face in hands while nine swords hang on the dark wall, the classic image of sleepless worry and anxiety that grows larger in the night."
+      zh-tw: "本站插畫中，一個人在黑暗的房間裡從床上坐起、雙手掩面，身後漆黑的牆上掛著一排劍。傳統畫面是一個人在床上坐起、雙手掩面，九把劍掛在漆黑的牆上，是失眠憂慮、焦慮在深夜被放大的經典圖像。"
+      ja: "当サイトのイラストでは、暗い部屋でベッドから身を起こした人が両手で顔を覆い、背後の黒い壁に剣が並ぶ。伝統的にはベッドで身を起こし顔を覆う人物の背後、暗い壁に九本の剣が掛かる場面で、眠れぬ夜の心配と、夜になるほど膨らむ不安を描いた定番の一枚。"
     up:
       kw: {en: 'anxiety, worry, sleepless nights, guilt, overthinking', zh-tw: 焦慮、憂心、失眠、內疚、反覆多想, ja: 不安、心配、眠れぬ夜、罪悪感、考えすぎ}
       general: {en: Worry is louder than reality right now. Many fears feel enormous at night but shrink when looked at in daylight or shared with someone., zh-tw: 此刻憂慮的聲音比現實更大。許多恐懼在夜裡顯得巨大，但在白天檢視或與人分享時就會縮小。, ja: 今は現実よりも心配の声のほうが大きい。夜には巨大に思える恐れも、昼間に見直したり誰かに話したりすると小さくなる。}
@@ -1372,9 +1372,9 @@ cards:
       zh-tw: 寶劍十
       ja: ソードの10
     desc:
-      en: 'On our card, ten silver-white swords fill the deep blue field in two full columns, edged in thin gold lines. The traditional picture shows a figure lying face down pierced by ten swords as dawn breaks over the horizon, marking a painful ending and, with the number ten, the completion of a cycle.'
-      zh-tw: 本站牌面是深藍底上排滿兩列的十把銀白色劍，外圍是金色細框。傳統畫面是一個人俯臥在地、背上插著十把劍，而地平線上正透出黎明，代表痛苦的結束，並以數字十象徵一個循環的完成。
-      ja: 本サイトの絵柄は、深い青の地に銀白の剣が十本、二列いっぱいに並び、金の細線で縁取られる。伝統的には十本の剣に貫かれてうつ伏せに倒れた人物の向こうで夜が明けていく場面で、痛みを伴う終わりと、「10」が示すサイクルの完了を表す。
+      en: "Our illustration shows a figure lying face down on the shore pierced by swords under a dark sky, while a golden dawn breaks over calm water. The traditional picture shows a figure lying face down pierced by ten swords as dawn breaks over the horizon, marking a painful ending and, with the number ten, the completion of a cycle."
+      zh-tw: "本站插畫中，一個人被數把劍刺穿、趴倒在岸邊，頭頂天色陰暗，平靜的水面上方卻已透出金色的黎明。傳統畫面是一個人俯臥在地、背上插著十把劍，而地平線上正透出黎明，代表痛苦的結束，並以數字十象徵一個循環的完成。"
+      ja: "当サイトのイラストでは、剣に貫かれてうつ伏せに倒れた人物の上は暗い空だが、穏やかな水面の向こうに金色の夜明けが訪れている。伝統的には十本の剣に貫かれてうつ伏せに倒れた人物の向こうで夜が明けていく場面で、痛みを伴う終わりと、「10」が示すサイクルの完了を表す。"
     up:
       kw: {en: 'painful ending, rock bottom, closure, exhaustion, new dawn', zh-tw: 痛苦的結束、谷底、了結、精疲力竭、新的黎明, ja: つらい終わり、どん底、区切り、疲れ果て、新しい夜明け}
       general: {en: 'Something has fully run its course, and it may feel like hitting bottom. The good news is that it cannot get worse from here; the sky is already brightening.', zh-tw: 某件事已經徹底走到盡頭，可能感覺像跌到谷底。好消息是，從這裡開始不會更糟了，天色已經漸漸亮起。, ja: 何かが完全に終わりを迎え、どん底に落ちたように感じるかもしれない。けれど、ここからさらに悪くはならない。空はもう明るみ始めている。}
@@ -1395,9 +1395,9 @@ cards:
       zh-tw: 寶劍侍者
       ja: ソードのペイジ
     desc:
-      en: 'Our card shows a single large silver-white sword at the center of the midnight-blue field, with a scroll ribbon emblem above it marking the Page. Traditionally, a young figure stands on windy high ground holding a sword aloft, alert and curious, the student of the air element: eager mind, quick words and news on the breeze.'
-      zh-tw: 本站牌面是深夜藍底中央一把大的銀白色劍，上方有代表侍者的捲軸緞帶徽記。傳統畫面中，一位年輕人站在風大的高地上高舉寶劍，警覺又好奇，是風元素的學徒：求知的頭腦、敏捷的言語，以及隨風而來的消息。
-      ja: 本サイトの絵柄は、夜空色の地の中央に銀白の大きな剣、その上にペイジを示す巻物のリボンの紋章。伝統的には風の吹く高台で若者が剣を掲げ、油断なく好奇心に満ちた姿で立ち、風のエレメントの見習い、つまり旺盛な知性、すばやい言葉、風に乗る知らせを表す。
+      en: "Our illustration shows a young page with windswept hair on a hilltop, sword raised in both hands, as clouds race and birds wheel in the windy sky. Traditionally, a young figure stands on windy high ground holding a sword aloft, alert and curious, the student of the air element: eager mind, quick words and news on the breeze."
+      zh-tw: "本站插畫中，頭髮被風吹亂的年輕侍者站在山丘上，雙手舉劍，天上雲朵飛馳、鳥兒盤旋。傳統畫面中，一位年輕人站在風大的高地上高舉寶劍，警覺又好奇，是風元素的學徒：求知的頭腦、敏捷的言語，以及隨風而來的消息。"
+      ja: "当サイトのイラストでは、風に髪をなびかせた若い従者が丘の上で両手に剣を掲げ、空では雲が流れ鳥が舞う。伝統的には風の吹く高台で若者が剣を掲げ、油断なく好奇心に満ちた姿で立ち、風のエレメントの見習い、つまり旺盛な知性、すばやい言葉、風に乗る知らせを表す。"
     up:
       kw: {en: 'curiosity, new ideas, vigilance, eager learning, news', zh-tw: 好奇心、新想法、警覺、求知若渴、消息, ja: 好奇心、新しいアイデア、警戒心、学ぶ意欲、知らせ}
       general: {en: 'A curious, energetic mind is at work. Ask questions, gather information and stay alert; interesting news or ideas are on the way.', zh-tw: 一顆好奇又充滿活力的頭腦正在運轉。多提問、蒐集資訊、保持警覺，有趣的消息或點子即將到來。, ja: 好奇心旺盛で活発な頭脳が働いている。質問し、情報を集め、アンテナを張って。面白い知らせやアイデアがやってくる。}
@@ -1418,9 +1418,9 @@ cards:
       zh-tw: 寶劍騎士
       ja: ソードのナイト
     desc:
-      en: 'On our card, a large silver-white sword stands in the center of the deep blue field, topped by a shield emblem marking the Knight. In traditional tarot he charges forward on a galloping horse through wind-torn clouds with sword raised, the most driven figure of the suit: fast, ambitious and fiercely direct.'
-      zh-tw: 本站牌面是深藍底中央一把大的銀白色劍，上方是代表騎士的盾牌徽記。傳統塔羅中，他騎著疾馳的馬、高舉寶劍衝過被風撕裂的雲層，是這個花色中最有衝勁的人物：迅速、野心勃勃、直來直往。
-      ja: 本サイトの絵柄は、深い青の地の中央に銀白の大きな剣、その上にナイトを示す盾の紋章。伝統的なタロットでは、風にちぎれる雲の中を剣を掲げて疾走する馬で突き進む姿で描かれ、このスートで最も勢いのある人物、すなわち迅速で野心的、まっすぐ過ぎるほど率直な存在を表す。
+      en: "Our illustration shows an armored knight charging at full gallop on a white horse, sword raised high, as the wind bends the trees and tears the clouds. In traditional tarot he charges forward on a galloping horse through wind-torn clouds with sword raised, the most driven figure of the suit: fast, ambitious and fiercely direct."
+      zh-tw: "本站插畫中，披甲騎士騎著白馬全速衝鋒，高舉寶劍，狂風吹彎了樹木、撕裂了雲層。傳統塔羅中，他騎著疾馳的馬、高舉寶劍衝過被風撕裂的雲層，是這個花色中最有衝勁的人物：迅速、野心勃勃、直來直往。"
+      ja: "当サイトのイラストでは、鎧の騎士が白馬で全速力で突き進み、剣を高く掲げ、風が木々をしならせ雲を引き裂く。伝統的なタロットでは、風にちぎれる雲の中を剣を掲げて疾走する馬で突き進む姿で描かれ、このスートで最も勢いのある人物、すなわち迅速で野心的、まっすぐ過ぎるほど率直な存在を表す。"
     up:
       kw: {en: 'drive, speed, ambition, bold action, directness', zh-tw: 衝勁、迅速、野心、大膽行動、直率, ja: 推進力、スピード、野心、大胆な行動、率直さ}
       general: {en: Things move fast and you feel ready to charge ahead. Your determination is powerful; just make sure you know where you are headed., zh-tw: 事情進展飛快，你也準備好向前衝。你的決心很有力量，只要確定自己知道要往哪裡去。, ja: 物事が速く動き、あなたも突き進む準備ができている。その決意は力強い。ただ、行き先だけは見失わないように。}
@@ -1441,9 +1441,9 @@ cards:
       zh-tw: 寶劍王后
       ja: ソードのクイーン
     desc:
-      en: 'Our card places a large silver-white sword at the center of the midnight-blue field, crowned by a three-pointed crown emblem marking the Queen. Traditionally, she sits on a throne high among the clouds, holding her sword upright and extending an open hand, a figure of clear judgment, honesty and wisdom earned through experience.'
-      zh-tw: 本站牌面是深夜藍底中央一把大的銀白色劍，上方是代表王后的三尖王冠徽記。傳統畫面中，她坐在高聳入雲的王座上，一手直立寶劍、一手向前伸出，象徵清晰的判斷、誠實，以及從經驗中得來的智慧。
-      ja: 本サイトの絵柄は、夜空色の地の中央に銀白の大きな剣、その上にクイーンを示す三つの尖りを持つ王冠の紋章。伝統的には雲の高みにある玉座に座り、剣をまっすぐ立て、もう一方の手を差し伸べる姿で描かれ、明晰な判断力、誠実さ、経験から得た知恵を表す。
+      en: "Our illustration shows a stern but fair queen on a throne carved with butterflies high above the clouds, holding an upright sword and extending her other hand. Traditionally, she sits on a throne high among the clouds, holding her sword upright and extending an open hand, a figure of clear judgment, honesty and wisdom earned through experience."
+      zh-tw: "本站插畫中，嚴肅而公正的女王坐在高於雲端、雕有蝴蝶的王座上，一手持直立的劍，一手向前伸出。傳統畫面中，她坐在高聳入雲的王座上，一手直立寶劍、一手向前伸出，象徵清晰的判斷、誠實，以及從經驗中得來的智慧。"
+      ja: "当サイトのイラストでは、厳しくも公正な女王が雲の上の蝶を刻んだ玉座に座り、片手で剣をまっすぐ立て、もう一方の手を差し伸べる。伝統的には雲の高みにある玉座に座り、剣をまっすぐ立て、もう一方の手を差し伸べる姿で描かれ、明晰な判断力、誠実さ、経験から得た知恵を表す。"
     up:
       kw: {en: 'clear judgment, honesty, independence, perception, boundaries', zh-tw: 判斷清晰、誠實、獨立、洞察力、界線, ja: 明晰な判断、誠実さ、自立、洞察力、境界線}
       general: {en: 'See things as they are and speak plainly. Your perceptiveness and fairness help you cut through confusion, guided by lessons you have already lived.', zh-tw: 看清事物的本貌並直言不諱。你的洞察與公正，加上過去的人生經驗，能幫你穿透混亂。, ja: 物事をありのままに見て、率直に語ろう。洞察力と公正さ、そしてすでに生きてきた経験が、混乱を切り開く。}
@@ -1464,9 +1464,9 @@ cards:
       zh-tw: 寶劍國王
       ja: ソードのキング
     desc:
-      en: 'On our card, a large silver-white sword stands at the center of the deep blue field beneath a five-pointed crown emblem marking the King. In traditional tarot he sits squarely on his throne facing forward, sword held upright, the master of the air element: intellect, authority, ethics and the power of reasoned decisions.'
-      zh-tw: 本站牌面是深藍底中央一把大的銀白色劍，上方是代表國王的五尖王冠徽記。傳統塔羅中，他正面端坐於王座，直握寶劍，是風元素的主宰：智識、權威、道德原則，以及理性決斷的力量。
-      ja: 本サイトの絵柄は、深い青の地の中央に銀白の大きな剣、その上にキングを示す五つの尖りを持つ王冠の紋章。伝統的なタロットでは正面を向いて玉座にどっしりと座り、剣をまっすぐ握る姿で、風のエレメントの統治者として知性、権威、倫理、理にかなった決断の力を表す。
+      en: "Our illustration shows a king in a blue robe seated squarely on a butterfly-carved throne, facing forward with an upright double-edged sword. In traditional tarot he sits squarely on his throne facing forward, sword held upright, the master of the air element: intellect, authority, ethics and the power of reasoned decisions."
+      zh-tw: "本站插畫中，身穿藍袍的國王端坐在雕有蝴蝶的王座上，正面朝前，手持一把直立的雙刃劍。傳統塔羅中，他正面端坐於王座，直握寶劍，是風元素的主宰：智識、權威、道德原則，以及理性決斷的力量。"
+      ja: "当サイトのイラストでは、青いローブの王が蝶を刻んだ玉座に正面を向いてどっしりと座り、両刃の剣をまっすぐ持つ。伝統的なタロットでは正面を向いて玉座にどっしりと座り、剣をまっすぐ握る姿で、風のエレメントの統治者として知性、権威、倫理、理にかなった決断の力を表す。"
     up:
       kw: {en: 'intellect, authority, fairness, clear decisions, integrity', zh-tw: 智識、權威、公正、明確決斷、正直, ja: 知性、権威、公正、明確な決断、誠実さ}
       general: {en: 'Reason and principle lead the way. Make decisions based on logic and ethics, and others will trust your judgment.', zh-tw: 理性與原則領路。依據邏輯和道德做決定，別人就會信任你的判斷。, ja: 理性と原則が道を示す。論理と倫理に基づいて決断すれば、周りはあなたの判断を信頼する。}
@@ -1487,9 +1487,9 @@ cards:
       zh-tw: 錢幣王牌
       ja: ペンタクルのエース
     desc:
-      en: 'On a deep night-blue field, a single large gold-green pentacle glows at the center, with fine rays spreading outward from its rim. In traditional tarot, a hand reaches from a cloud to offer a coin above a blooming garden, marking the first seed of the earth element: something real, tangible and ready to grow.'
-      zh-tw: 深夜藍的底色上，中央是一枚帶著光芒的金綠色大錢幣，細線光芒從邊緣向外放射。傳統塔羅中，一隻手從雲中伸出、托著錢幣懸在花園上方，象徵土元素的第一顆種子：一個看得見、摸得著、準備好要成長的機會。
-      ja: 深い夜空色の地に、金緑色の大きなペンタクルがひとつ、細い光線を放ちながら中央に輝く。伝統的な絵柄では雲から伸びた手が花咲く庭の上に金貨を差し出しており、土のエレメントの最初の種、つまり形あるものとして育っていくチャンスを表す。
+      en: "Our illustration, in forest green and gold, shows a hand from a cloud holding a large golden coin engraved with a star, above a lush garden and an arch of lilies. In traditional tarot, a hand reaches from a cloud to offer a coin above a blooming garden, marking the first seed of the earth element: something real, tangible and ready to grow."
+      zh-tw: "本站插畫以森林綠與金色描繪一隻手從雲中伸出，托著一枚刻有星形的大金幣，下方是繁茂的花園與百合拱門。傳統塔羅中，一隻手從雲中伸出、托著錢幣懸在花園上方，象徵土元素的第一顆種子：一個看得見、摸得著、準備好要成長的機會。"
+      ja: "当サイトのイラストは森の緑と金で、雲から伸びた手が星の刻まれた大きな金貨を持ち、下には緑豊かな庭と百合のアーチがある。伝統的な絵柄では雲から伸びた手が花咲く庭の上に金貨を差し出しており、土のエレメントの最初の種、つまり形あるものとして育っていくチャンスを表す。"
     up:
       kw: {en: 'new opportunity, prosperity, stability, a solid start', zh-tw: 新機會、富足、穩定、扎實的起點, ja: 新しいチャンス、豊かさ、安定、確かなスタート}
       general: {en: 'A concrete opportunity is arriving, one you can actually hold in your hands. It may be a job offer, a sum of money, or a project with real potential. Plant it with care and it can grow into something lasting.', zh-tw: 一個具體可行的機會正在靠近，可能是一份工作、一筆資金，或一個有潛力的計畫。只要用心播種、好好照顧，它就能長成長久穩固的成果。, ja: 手に取れる確かなチャンスが近づいている。仕事の話、まとまったお金、将来性のある計画かもしれない。丁寧に種をまけば、長く続く実りへと育っていく。}
@@ -1510,9 +1510,9 @@ cards:
       zh-tw: 錢幣二
       ja: ペンタクルの2
     desc:
-      en: 'Two gold-green pentacles sit one above the other on the night-blue card, framed by thin gold lines. Traditionally a figure juggles two coins linked by an infinity loop while ships ride the waves behind, a picture of balancing shifting demands with flexibility and rhythm.'
-      zh-tw: 夜藍色牌面上，兩枚金綠色錢幣上下排列，外圍是金色細框。傳統畫面中，一人以無限符號般的環帶拋接兩枚錢幣，背後船隻在浪上起伏，象徵在變動中靈活地平衡多件事情。
-      ja: 夜空色のカードに、金緑色のペンタクルが上下にふたつ並ぶ。伝統的な絵柄では、人物が無限大の輪でつながった2枚の金貨を操り、背後では船が波に揺れている。揺れ動く状況の中で、柔軟にバランスを取る姿を示す。
+      en: "Our illustration shows a dancing young man in a tall hat juggling two golden coins joined by a looping ribbon, with ships riding high waves behind him. Traditionally a figure juggles two coins linked by an infinity loop while ships ride the waves behind, a picture of balancing shifting demands with flexibility and rhythm."
+      zh-tw: "本站插畫中，戴著高帽的年輕人邊跳舞邊拋接兩枚由環狀緞帶相連的金幣，身後船隻在高浪上起伏。傳統畫面中，一人以無限符號般的環帶拋接兩枚錢幣，背後船隻在浪上起伏，象徵在變動中靈活地平衡多件事情。"
+      ja: "当サイトのイラストでは、高い帽子の若者が踊りながら、輪になったリボンでつながる二枚の金貨を操り、背後で船が高い波に揺れる。伝統的な絵柄では、人物が無限大の輪でつながった2枚の金貨を操り、背後では船が波に揺れている。揺れ動く状況の中で、柔軟にバランスを取る姿を示す。"
     up:
       kw: {en: 'balance, adaptability, juggling priorities, flexibility', zh-tw: 平衡、適應、兼顧多事、靈活, ja: バランス、適応力、両立、柔軟さ}
       general: {en: 'You are keeping several things in the air at once, and so far you are managing. Life is asking for adaptability rather than rigid plans. Stay light on your feet and you will find a workable rhythm.', zh-tw: 你正同時處理好幾件事，目前還應付得來。生活要求的是隨機應變，而不是死板的計畫。保持輕盈，你會找到適合自己的節奏。, ja: いくつものことを同時にこなしていて、今のところうまく回っている。求められているのは固い計画より臨機応変さ。軽やかに動けば、自分なりのリズムが見つかる。}
@@ -1533,9 +1533,9 @@ cards:
       zh-tw: 錢幣三
       ja: ペンタクルの3
     desc:
-      en: 'Three gold-green pentacles form a triangle on the night-blue field, like an arch built from carefully placed stones. In traditional imagery a craftsman works on a cathedral while two others review the plans, celebrating skill, teamwork and the first visible results of effort.'
-      zh-tw: 三枚金綠色錢幣在夜藍底上排成三角形，像一道用石塊細心砌成的拱。傳統畫面中，工匠在教堂裡施工，兩人在旁看著設計圖討論，象徵專業技藝、團隊合作與努力初見成果。
-      ja: 三つの金緑色のペンタクルが夜空色の地に三角形を描き、丁寧に積まれた石のアーチのよう。伝統的な絵柄では、聖堂で作業する職人と設計図を手にした二人が描かれ、技術、チームワーク、努力が形になり始めることを表す。
+      en: "Our illustration shows a stonemason carving an arch inside a cathedral while a monk and an architect hold up the plans beside him. In traditional imagery a craftsman works on a cathedral while two others review the plans, celebrating skill, teamwork and the first visible results of effort."
+      zh-tw: "本站插畫中，石匠在大教堂裡雕刻拱門，一旁的修士與建築師拿著設計圖。傳統畫面中，工匠在教堂裡施工，兩人在旁看著設計圖討論，象徵專業技藝、團隊合作與努力初見成果。"
+      ja: "当サイトのイラストでは、大聖堂の中で石工がアーチを彫り、そばで修道士と建築家が設計図を広げている。伝統的な絵柄では、聖堂で作業する職人と設計図を手にした二人が描かれ、技術、チームワーク、努力が形になり始めることを表す。"
     up:
       kw: {en: 'teamwork, craftsmanship, collaboration, recognition of skill', zh-tw: 團隊合作、專業技藝、協作、能力受肯定, ja: チームワーク、職人技、協力、実力が認められる}
       general: {en: 'Your skills are being noticed and put to good use. Working with others brings out the best in a project, as each person contributes what they do well. Solid progress comes from collaboration and attention to detail.', zh-tw: 你的能力正受到注意並被好好運用。與人合作能讓計畫更完善，每個人各展所長。踏實的進展來自協作與對細節的用心。, ja: あなたの技量が認められ、活かされている。それぞれが得意なことを持ち寄れば、プロジェクトはより良くなる。協力と細部へのこだわりが着実な前進を生む。}
@@ -1556,9 +1556,9 @@ cards:
       zh-tw: 錢幣四
       ja: ペンタクルの4
     desc:
-      en: 'Four gold-green pentacles stand in the four corners of a square on the night-blue card, a closed and steady formation. The traditional scene shows a figure clutching one coin to the chest, with others under the feet and atop the crown, expressing security, control and a tight grip on what one owns.'
-      zh-tw: 四枚金綠色錢幣在夜藍牌面上排成方形四角，構成封閉而穩固的形狀。傳統畫面中，一人緊抱一枚錢幣，腳下踩著兩枚、頭頂再放一枚，象徵安全感、掌控，以及對所有物的緊握不放。
-      ja: 夜空色のカードに、金緑色のペンタクルが四角形の四隅に並び、閉じた堅固な形をつくる。伝統的な絵柄では、人物が金貨を胸に抱え、足元と頭上にも金貨を置いている。安心感、管理、そして持っているものへの強い執着を表す。
+      en: "Our illustration shows a crowned man seated on a stone block, clutching a golden coin to his chest, with more coins on his crown and under his feet. The traditional scene shows a figure clutching one coin to the chest, with others under the feet and atop the crown, expressing security, control and a tight grip on what one owns."
+      zh-tw: "本站插畫中，戴冠的男子坐在石塊上，把一枚金幣緊抱在胸前，頭冠上與腳下也都壓著金幣。傳統畫面中，一人緊抱一枚錢幣，腳下踩著兩枚、頭頂再放一枚，象徵安全感、掌控，以及對所有物的緊握不放。"
+      ja: "当サイトのイラストでは、冠をかぶった男が石に腰かけて金貨を胸に抱え込み、冠の上と足の下にも金貨がある。伝統的な絵柄では、人物が金貨を胸に抱え、足元と頭上にも金貨を置いている。安心感、管理、そして持っているものへの強い執着を表す。"
     up:
       kw: {en: 'security, saving, control, holding on', zh-tw: 安全感、儲蓄、掌控、守住, ja: 安定、貯蓄、管理、守り}
       general: {en: 'You are focused on protecting what you have built. Caution and saving bring stability, though a tight grip can also make life feel rigid. Security is good; just make sure it does not become a wall.', zh-tw: 你專注於守護自己打下的基礎。謹慎與儲蓄帶來穩定，但抓得太緊也會讓生活變得僵硬。安全感是好事，只要別讓它變成一道牆。, ja: 築いてきたものを守ることに意識が向いている。慎重さと蓄えは安定をもたらすが、握りしめすぎると窮屈にもなる。安心は大切、ただし壁にしないように。}
@@ -1579,9 +1579,9 @@ cards:
       zh-tw: 錢幣五
       ja: ペンタクルの5
     desc:
-      en: 'Five gold-green pentacles are set like the five dots of a die on the night-blue field, four at the corners and one at the center. Traditionally two weary figures walk through snow past a lit church window, a picture of hardship, exclusion and help that is closer than it seems.'
-      zh-tw: 五枚金綠色錢幣在夜藍底上排成骰子五點的樣子，四角各一、中央一枚。傳統畫面中，兩個疲憊的人在雪地中走過亮著燈的教堂窗下，象徵困頓、被排除在外，以及其實近在身邊卻沒看見的援助。
-      ja: 夜空色の地に、金緑色のペンタクルがサイコロの5の目のように、四隅と中央に配される。伝統的な絵柄では、疲れ切った二人が雪の中、明かりのともる教会の窓の下を通り過ぎる。困窮、疎外感、そして気づかぬほど近くにある救いを表す。
+      en: "Our illustration shows two poor figures in ragged clothes, one on crutches, trudging through falling snow past a glowing stained-glass church window. Traditionally two weary figures walk through snow past a lit church window, a picture of hardship, exclusion and help that is closer than it seems."
+      zh-tw: "本站插畫中，兩個衣衫襤褸的人，其中一人拄著拐杖，在飄雪中走過一扇透著暖光的教堂彩繪玻璃窗。傳統畫面中，兩個疲憊的人在雪地中走過亮著燈的教堂窗下，象徵困頓、被排除在外，以及其實近在身邊卻沒看見的援助。"
+      ja: "当サイトのイラストでは、ぼろをまとった二人が、一人は松葉杖をついて、雪の中、明かりの灯る教会のステンドグラスの前を通り過ぎる。伝統的な絵柄では、疲れ切った二人が雪の中、明かりのともる教会の窓の下を通り過ぎる。困窮、疎外感、そして気づかぬほど近くにある救いを表す。"
     up:
       kw: {en: 'hardship, loss, feeling left out, worry', zh-tw: 困頓、損失、被冷落、擔憂, ja: 困難、損失、孤立感、不安}
       general: {en: 'A difficult stretch, whether financial, physical or emotional, may leave you feeling out in the cold. This is a season, not a permanent state. Support is often closer than it looks; reaching for it is part of the way through.', zh-tw: 可能正經歷財務、身體或情緒上的難關，覺得自己被遺落在寒風中。但這只是一個季節，不是永遠。支援往往比想像中更近，伸手求助就是走出去的一部分。, ja: 経済面、体調、心のいずれかで苦しい時期にあり、寒空の下に取り残されたように感じるかも。けれどそれは一つの季節で、永遠ではない。助けは思うより近く、手を伸ばすことが抜け出す一歩になる。}
@@ -1602,9 +1602,9 @@ cards:
       zh-tw: 錢幣六
       ja: ペンタクルの6
     desc:
-      en: 'Six gold-green pentacles are arranged in two neat columns of three on the night-blue card, balanced like the pans of a scale. Traditionally a merchant holds a scale while giving coins to those in need, symbolizing generosity, fair exchange and the flow of giving and receiving.'
-      zh-tw: 六枚金綠色錢幣在夜藍牌面上排成整齊的兩列、每列三枚，像天秤兩端一樣平衡。傳統畫面中，商人手持天秤，把錢幣分給需要的人，象徵慷慨、公平交換，以及給予與接受之間的流動。
-      ja: 夜空色のカードに、金緑色のペンタクルが3つずつ2列に整然と並び、天秤の皿のように釣り合っている。伝統的な絵柄では、天秤を持つ商人が困っている人に金貨を分け与えており、寛大さ、公平なやり取り、与えることと受け取ることの循環を表す。
+      en: "Our illustration shows a wealthy merchant holding balanced scales in one hand while giving coins to two kneeling people in need. Traditionally a merchant holds a scale while giving coins to those in need, symbolizing generosity, fair exchange and the flow of giving and receiving."
+      zh-tw: "本站插畫中，富有的商人一手提著平衡的天秤，一手把錢幣分給跪在面前的兩個窮人。傳統畫面中，商人手持天秤，把錢幣分給需要的人，象徵慷慨、公平交換，以及給予與接受之間的流動。"
+      ja: "当サイトのイラストでは、裕福な商人が片手に釣り合った天秤を持ち、ひざまずく二人に金貨を分け与えている。伝統的な絵柄では、天秤を持つ商人が困っている人に金貨を分け与えており、寛大さ、公平なやり取り、与えることと受け取ることの循環を表す。"
     up:
       kw: {en: 'generosity, sharing, fairness, giving and receiving', zh-tw: 慷慨、分享、公平、施與受, ja: 寛大さ、分かち合い、公平、与えると受け取る}
       general: {en: 'Resources are flowing, and there is a healthy balance between giving and receiving. You may be in a position to help someone, or help may come to you. Fairness and gratitude keep the cycle going.', zh-tw: 資源正在流動，給予與接受之間保持健康的平衡。你可能有能力幫助別人，也可能是別人來幫你。公平與感恩讓這份循環持續。, ja: 資源が巡り、与えることと受け取ることの間に健やかなバランスがある。誰かを助ける立場かもしれないし、助けがやってくるかもしれない。公平さと感謝がこの循環を保つ。}
@@ -1625,9 +1625,9 @@ cards:
       zh-tw: 錢幣七
       ja: ペンタクルの7
     desc:
-      en: 'Seven gold-green pentacles are arranged on the night-blue field in a pattern like fruit hanging on a vine, with one set apart below. Traditionally a farmer leans on a hoe and gazes at a bush heavy with coins, a moment of pause to assess growth and wait for the harvest.'
-      zh-tw: 七枚金綠色錢幣在夜藍底上排列，像藤蔓上結的果實，另有一枚獨自在下方。傳統畫面中，農人倚著鋤頭，凝視長滿錢幣的植株，象徵停下來評估成長、耐心等待收成的時刻。
-      ja: 夜空色の地に、金緑色のペンタクルが7つ、蔓に実る果実のように並び、ひとつだけ下に離れている。伝統的な絵柄では、農夫が鍬にもたれて金貨の実る茂みを見つめており、立ち止まって成長を見極め、収穫を待つひとときを表す。
+      en: "Our illustration shows a farmer leaning on a hoe, gazing thoughtfully at a lush green vine bearing golden coins like fruit. Traditionally a farmer leans on a hoe and gazes at a bush heavy with coins, a moment of pause to assess growth and wait for the harvest."
+      zh-tw: "本站插畫中，農夫倚著鋤頭，若有所思地望著一株結滿金幣果實的翠綠藤蔓。傳統畫面中，農人倚著鋤頭，凝視長滿錢幣的植株，象徵停下來評估成長、耐心等待收成的時刻。"
+      ja: "当サイトのイラストでは、農夫が鍬にもたれ、金貨が果実のように実る緑の蔓を思案げに見つめている。伝統的な絵柄では、農夫が鍬にもたれて金貨の実る茂みを見つめており、立ち止まって成長を見極め、収穫を待つひとときを表す。"
     up:
       kw: {en: 'patience, assessment, long-term investment, perseverance', zh-tw: 耐心、評估、長期投資、堅持, ja: 忍耐、見極め、長期的な投資、粘り強さ}
       general: {en: 'You have put in real effort, and now it is time to step back and assess. Growth is happening, even if the harvest is not here yet. Patience and an honest review will show where to keep investing.', zh-tw: 你已經付出了實在的努力，現在是退一步檢視的時候。成長正在發生，只是收成還沒到。保持耐心、誠實評估，就會知道該在哪裡繼續投入。, ja: しっかり努力してきた今、一歩引いて振り返る時。収穫はまだでも、成長は確かに進んでいる。忍耐と正直な見直しが、どこに力を注ぎ続けるべきかを教えてくれる。}
@@ -1648,9 +1648,9 @@ cards:
       zh-tw: 錢幣八
       ja: ペンタクルの8
     desc:
-      en: 'Eight gold-green pentacles line up in two orderly columns on the night-blue card, repeating like finished pieces on a workbench. In the traditional image an artisan carves coin after coin with focused care, representing diligence, skill-building and mastery through practice.'
-      zh-tw: 八枚金綠色錢幣在夜藍牌面上排成整齊的兩列，像工作台上一件件完成的作品。傳統畫面中，工匠專注地一枚接一枚雕刻錢幣，象徵勤奮、磨練技藝，以及透過反覆練習達到純熟。
-      ja: 夜空色のカードに、金緑色のペンタクルが8つ、整然と2列に並び、作業台に並ぶ完成品のよう。伝統的な絵柄では、職人が一枚一枚集中して金貨を彫っており、勤勉さ、技術の鍛錬、反復による熟達を表す。
+      en: "Our illustration shows a young craftsman at his workbench carefully engraving a golden coin with hammer and chisel, finished coins displayed beside him. In the traditional image an artisan carves coin after coin with focused care, representing diligence, skill-building and mastery through practice."
+      zh-tw: "本站插畫中，年輕工匠坐在工作台前，用槌子與鑿子專心雕刻一枚金幣，完成的金幣陳列在一旁。傳統畫面中，工匠專注地一枚接一枚雕刻錢幣，象徵勤奮、磨練技藝，以及透過反覆練習達到純熟。"
+      ja: "当サイトのイラストでは、若い職人が作業台で槌と鑿を使って金貨を丁寧に彫り、そばには仕上げた金貨が並ぶ。伝統的な絵柄では、職人が一枚一枚集中して金貨を彫っており、勤勉さ、技術の鍛錬、反復による熟達を表す。"
     up:
       kw: {en: 'diligence, skill, practice, craftsmanship', zh-tw: 勤奮、技藝、練習、精益求精, ja: 勤勉、技術、修練、ものづくり}
       general: {en: 'Steady, focused work is building real skill. This is a period for learning, practicing and refining. Each careful repetition brings you closer to mastery.', zh-tw: 穩定而專注的投入，正在累積真正的實力。這是學習、練習與精進的時期。每一次用心的重複，都讓你更接近純熟。, ja: 地道で集中した取り組みが、本物の力を育てている。学び、練習し、磨きをかける時期。丁寧な繰り返しのひとつひとつが熟達へと近づける。}
@@ -1671,9 +1671,9 @@ cards:
       zh-tw: 錢幣九
       ja: ペンタクルの9
     desc:
-      en: 'Nine gold-green pentacles fill the night-blue card in a full, balanced pattern, like a well-tended garden. The traditional scene shows an elegant figure in a vineyard with a falcon on the gloved hand, representing self-sufficiency, refinement and enjoying the fruits of one''s own labor.'
-      zh-tw: 九枚金綠色錢幣以飽滿而平衡的方式排滿夜藍牌面，像一座照料得宜的花園。傳統畫面中，一位優雅的人站在葡萄園裡，戴手套的手上停著一隻獵鷹，象徵自給自足、品味，以及享受自己努力的成果。
-      ja: 夜空色のカードに、金緑色のペンタクルが9つ、豊かにバランスよく並び、手入れの行き届いた庭のよう。伝統的な絵柄では、優雅な人物が葡萄畑に立ち、手袋をはめた手に鷹をとまらせている。自立、洗練、自分の努力の実りを味わうことを表す。
+      en: "Our illustration shows an elegant woman in a flower-embroidered robe standing in a lush vineyard, a hooded falcon on her gloved hand and a manor in the distance. The traditional scene shows an elegant figure in a vineyard with a falcon on the gloved hand, representing self-sufficiency, refinement and enjoying the fruits of one's own labor."
+      zh-tw: "本站插畫中，身穿繡花長袍的優雅女子站在結實纍纍的葡萄園裡，戴手套的手上停著一隻戴頭罩的獵鷹，遠處是莊園。傳統畫面中，一位優雅的人站在葡萄園裡，戴手套的手上停著一隻獵鷹，象徵自給自足、品味，以及享受自己努力的成果。"
+      ja: "当サイトのイラストでは、花の刺繍のローブをまとった優雅な女性が実り豊かな葡萄畑に立ち、手袋の手に頭巾をかぶった鷹をとまらせ、遠くに館が見える。伝統的な絵柄では、優雅な人物が葡萄畑に立ち、手袋をはめた手に鷹をとまらせている。自立、洗練、自分の努力の実りを味わうことを表す。"
     up:
       kw: {en: 'independence, abundance, self-reliance, enjoying success', zh-tw: 獨立、富足、自立、享受成果, ja: 自立、豊かさ、自分の力、成功を味わう}
       general: {en: 'Your hard work has created a comfortable, self-sustaining life. You have earned the right to enjoy it. Independence and quiet confidence are your strengths now.', zh-tw: 你的努力打造出舒適且能自給的生活，你值得好好享受。獨立與沉穩的自信，是你此刻的力量。, ja: これまでの努力が、心地よく自立した暮らしをつくり上げた。それを楽しむ資格がある。今のあなたの強みは自立と静かな自信。}
@@ -1694,9 +1694,9 @@ cards:
       zh-tw: 錢幣十
       ja: ペンタクルの10
     desc:
-      en: 'Ten gold-green pentacles are arranged on the night-blue field in a full, tree-like pattern, the most complete layout of the suit. Traditionally an elder sits beneath an archway with family and dogs around him, symbolizing lasting wealth, legacy and the security passed between generations.'
-      zh-tw: 十枚金綠色錢幣在夜藍底上排成飽滿如樹形的圖樣，是這個花色最完整的排列。傳統畫面中，長者坐在拱門下，身邊圍繞著家人與狗，象徵長久的財富、傳承，以及代代相傳的安穩。
-      ja: 夜空色の地に、金緑色のペンタクルが10、樹のように満ちた形で並び、このスートで最も完成された配置となる。伝統的な絵柄では、アーチの下に座る老人を家族や犬が囲み、永続する富、受け継がれるもの、世代をつなぐ安定を表す。
+      en: "Our illustration shows an old patriarch beneath a stone archway with two white dogs, a young couple and a child nearby, and golden coins glowing in the air. Traditionally an elder sits beneath an archway with family and dogs around him, symbolizing lasting wealth, legacy and the security passed between generations."
+      zh-tw: "本站插畫中，年長的家長坐在石拱門下，身旁有兩隻白狗，附近是一對年輕夫婦與孩子，空中閃耀著金幣。傳統畫面中，長者坐在拱門下，身邊圍繞著家人與狗，象徵長久的財富、傳承，以及代代相傳的安穩。"
+      ja: "当サイトのイラストでは、石のアーチの下に座る長老のそばに二匹の白い犬、若い夫婦と子どもがいて、宙に金貨が輝く。伝統的な絵柄では、アーチの下に座る老人を家族や犬が囲み、永続する富、受け継がれるもの、世代をつなぐ安定を表す。"
     up:
       kw: {en: 'legacy, family, long-term wealth, stability', zh-tw: 傳承、家庭、長期財富、穩固, ja: 継承、家族、長期的な富、安定}
       general: {en: 'This card speaks of lasting foundations: family, home, inheritance and wealth built over time. What you create now can benefit others for years to come. Think long-term and value your roots.', zh-tw: 這張牌談的是長久的根基：家庭、居所、傳承，以及長年累積的財富。你現在打造的，可能在未來多年惠及他人。以長遠的眼光思考，珍惜你的根。, ja: 家族、家、相続、時間をかけて築いた富といった、長く続く基盤を示すカード。今つくるものが、この先何年も誰かのためになる。長い目で考え、自分のルーツを大切に。}
@@ -1717,9 +1717,9 @@ cards:
       zh-tw: 錢幣侍者
       ja: ペンタクルのペイジ
     desc:
-      en: 'A large gold-green pentacle sits at the center of the night-blue card, crowned above by a scroll-like ribbon, the emblem of the Page. Traditionally a young figure stands in a green field gazing intently at a coin, embodying curiosity, study and the eager beginning of a practical goal.'
-      zh-tw: 夜藍牌面中央是一枚大的金綠色錢幣，上方是侍者的徽記：一條捲軸緞帶。傳統畫面中，一位年輕人站在青翠的田野上，專注地凝視手中的錢幣，象徵好奇、學習，以及對實際目標充滿熱忱的開始。
-      ja: 夜空色のカードの中央に金緑色の大きなペンタクル、その上にペイジの紋章である巻物のリボン。伝統的な絵柄では、若者が緑の野原に立ち、手にした金貨をじっと見つめている。好奇心、学び、現実的な目標への意欲ある第一歩を表す。
+      en: "Our illustration shows a young page in a blooming green meadow, holding up a golden coin with both hands and gazing at it intently. Traditionally a young figure stands in a green field gazing intently at a coin, embodying curiosity, study and the eager beginning of a practical goal."
+      zh-tw: "本站插畫中，年輕侍者站在花開的綠色草地上，雙手捧起一枚金幣，專注地凝視著它。傳統畫面中，一位年輕人站在青翠的田野上，專注地凝視手中的錢幣，象徵好奇、學習，以及對實際目標充滿熱忱的開始。"
+      ja: "当サイトのイラストでは、若い従者が花咲く緑の野原に立ち、両手で金貨を掲げてじっと見つめている。伝統的な絵柄では、若者が緑の野原に立ち、手にした金貨をじっと見つめている。好奇心、学び、現実的な目標への意欲ある第一歩を表す。"
     up:
       kw: {en: 'eager learner, new venture, practicality, ambition', zh-tw: 好學、新嘗試、務實、企圖心, ja: 学ぶ意欲、新しい挑戦、堅実さ、向上心}
       general: {en: 'A new practical interest or opportunity is calling, and you are ready to learn. Approach it with curiosity and diligence. Small, consistent steps now set up future success.', zh-tw: 一個新的實際興趣或機會在召喚你，而你也準備好學習了。帶著好奇與勤奮去面對。現在一小步一小步的累積，會為未來的成功鋪路。, ja: 新しい現実的な関心やチャンスが呼んでいて、あなたは学ぶ準備ができている。好奇心と勤勉さで向き合おう。今の小さな積み重ねが、将来の成功の下地になる。}
@@ -1740,9 +1740,9 @@ cards:
       zh-tw: 錢幣騎士
       ja: ペンタクルのナイト
     desc:
-      en: 'A large gold-green pentacle anchors the night-blue card, with a shield, the Knight''s emblem, set above it. In traditional tarot a knight sits on a still, heavy horse overlooking plowed fields, the most patient of the knights, standing for reliability, routine and steady progress.'
-      zh-tw: 夜藍牌面中央是一枚大的金綠色錢幣，上方是騎士的徽記：一面盾牌。傳統塔羅中，騎士騎在一匹靜止而厚實的馬上，俯瞰犁好的田地，是騎士中最有耐心的一位，象徵可靠、規律與穩步前進。
-      ja: 夜空色のカードの中央に金緑色の大きなペンタクル、その上にナイトの紋章である盾。伝統的な絵柄では、ナイトがどっしりと止まった馬に乗り、耕された畑を見渡している。ナイトの中で最も辛抱強く、信頼性、規則正しさ、着実な前進を表す。
+      en: "Our illustration shows a knight in dark armor sitting still on a heavy black horse, holding a golden coin and overlooking neatly plowed fields. In traditional tarot a knight sits on a still, heavy horse overlooking plowed fields, the most patient of the knights, standing for reliability, routine and steady progress."
+      zh-tw: "本站插畫中，身穿深色鎧甲的騎士靜靜騎在一匹壯碩的黑馬上，手持金幣，俯瞰整齊翻耕過的田地。傳統塔羅中，騎士騎在一匹靜止而厚實的馬上，俯瞰犁好的田地，是騎士中最有耐心的一位，象徵可靠、規律與穩步前進。"
+      ja: "当サイトのイラストでは、暗い色の鎧の騎士がどっしりした黒馬にじっと乗り、金貨を手に、きれいに耕された畑を見渡している。伝統的な絵柄では、ナイトがどっしりと止まった馬に乗り、耕された畑を見渡している。ナイトの中で最も辛抱強く、信頼性、規則正しさ、着実な前進を表す。"
     up:
       kw: {en: 'reliability, hard work, routine, methodical progress', zh-tw: 可靠、努力、規律、按部就班, ja: 誠実、勤勉、ルーティン、着実な前進}
       general: {en: 'Slow and steady wins here. Consistent effort, careful planning and reliability will carry you to your goal. It may not be exciting, but it works.', zh-tw: 這次是穩紮穩打者勝。持續的努力、周全的規劃與可靠的態度，會帶你抵達目標。也許不刺激，但很有效。, ja: ここでは急がば回れ。地道な努力、綿密な計画、信頼できる姿勢が目標へ導く。派手さはなくても、確実に効く。}
@@ -1763,9 +1763,9 @@ cards:
       zh-tw: 錢幣王后
       ja: ペンタクルのクイーン
     desc:
-      en: 'A large gold-green pentacle rests at the center of the night-blue card, beneath a three-pointed crown, the Queen''s emblem. Traditionally the Queen sits in a flowering garden cradling a coin in her lap, embodying nurturing care, practical wisdom and a warm, abundant home.'
-      zh-tw: 夜藍牌面中央是一枚大的金綠色錢幣，上方是王后的徽記：三尖王冠。傳統畫面中，王后坐在花木繁茂的庭園裡，將錢幣輕放在膝上，象徵滋養照顧、務實的智慧，以及溫暖富足的家。
-      ja: 夜空色のカードの中央に金緑色の大きなペンタクル、その上にクイーンの紋章である三つ尖りの王冠。伝統的な絵柄では、クイーンが花咲く庭に座り、膝の上に金貨を抱いている。育む力、実際的な知恵、温かく豊かな家庭を表す。
+      en: "Our illustration shows a queen in a flowering garden cradling a golden coin in her lap, with roses arching above and a rabbit at her feet. Traditionally the Queen sits in a flowering garden cradling a coin in her lap, embodying nurturing care, practical wisdom and a warm, abundant home."
+      zh-tw: "本站插畫中，女王坐在花開的庭園裡，把一枚金幣捧在膝上，頭頂是玫瑰拱門，腳邊有一隻兔子。傳統畫面中，王后坐在花木繁茂的庭園裡，將錢幣輕放在膝上，象徵滋養照顧、務實的智慧，以及溫暖富足的家。"
+      ja: "当サイトのイラストでは、花咲く庭の女王が膝の上に金貨を抱き、頭上にはバラのアーチ、足もとにはうさぎがいる。伝統的な絵柄では、クイーンが花咲く庭に座り、膝の上に金貨を抱いている。育む力、実際的な知恵、温かく豊かな家庭を表す。"
     up:
       kw: {en: 'nurturing, practicality, abundance, home', zh-tw: 照顧、務實、富足、家庭, ja: 包容力、現実感覚、豊かさ、家庭}
       general: {en: 'You have a gift for making life comfortable and secure, for yourself and others. Practical care, good sense and generosity create abundance around you. Tend to body, home and resources with love.', zh-tw: 你擅長讓自己和身邊的人過得舒適安穩。務實的照顧、良好的判斷與慷慨，讓周遭充滿富足。用愛照料身體、家與資源。, ja: 自分にも周りにも、心地よく安心できる暮らしをつくる才がある。実際的な気遣い、良識、寛大さが豊かさを生む。体、家、資源を愛情をもって手入れして。}
@@ -1786,9 +1786,9 @@ cards:
       zh-tw: 錢幣國王
       ja: ペンタクルのキング
     desc:
-      en: 'A large gold-green pentacle dominates the night-blue card, topped by a five-pointed crown, the King''s emblem. Traditionally the King sits on a throne carved with bulls, surrounded by grapevines and a castle, representing material mastery, wise leadership and success built to last.'
-      zh-tw: 夜藍牌面中央是一枚大的金綠色錢幣，上方是國王的徽記：五尖王冠。傳統畫面中，國王坐在雕有公牛的寶座上，身旁是葡萄藤與城堡，象徵駕馭物質的能力、睿智的領導，以及能長久延續的成功。
-      ja: 夜空色のカードの中央に金緑色の大きなペンタクル、その上にキングの紋章である五つ尖りの王冠。伝統的な絵柄では、キングが牡牛の彫られた玉座に座り、葡萄の蔓と城に囲まれている。物質面の熟達、賢明なリーダーシップ、長く続く成功を表す。
+      en: "Our illustration shows a king in a robe embroidered with grapevines on a throne carved with bull heads, holding a golden coin and a scepter before his castle. Traditionally the King sits on a throne carved with bulls, surrounded by grapevines and a castle, representing material mastery, wise leadership and success built to last."
+      zh-tw: "本站插畫中，身穿葡萄藤刺繡長袍的國王坐在雕有牛頭的王座上，手持金幣與權杖，背後是他的城堡。傳統畫面中，國王坐在雕有公牛的寶座上，身旁是葡萄藤與城堡，象徵駕馭物質的能力、睿智的領導，以及能長久延續的成功。"
+      ja: "当サイトのイラストでは、葡萄の蔓を刺繍したローブの王が牡牛の頭を刻んだ玉座に座り、金貨と笏を手に城を背にしている。伝統的な絵柄では、キングが牡牛の彫られた玉座に座り、葡萄の蔓と城に囲まれている。物質面の熟達、賢明なリーダーシップ、長く続く成功を表す。"
     up:
       kw: {en: 'wealth, leadership, security, discipline', zh-tw: 財富、領導、安穩、自律, ja: 富、リーダーシップ、安定、規律}
       general: {en: 'You are in command of your material world. Through discipline and sound judgment you have built something solid, and others look to you for stability. Use your resources wisely and generously.', zh-tw: 你掌握著自己的物質世界。憑著自律與良好判斷，你已建立穩固的基礎，別人也仰賴你帶來安定。明智而慷慨地運用你的資源。, ja: 物質的な世界をしっかり掌握している。規律と的確な判断で確かなものを築き、周りもあなたに安定を求めている。資源を賢く、気前よく使おう。}

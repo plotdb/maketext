@@ -44,8 +44,8 @@
     l = LAYOUT[spread]
     table.dataset.spread = spread
     table.style.maxWidth = "#{l.max}px"
-    # 寬高比 ( padding-top 的百分比是以外層寬度計算, 不能用 )
-    table.style.aspectRatio = "#{l.w} / #{l.h * 5 / 3}"
+    # 寬高比 ( padding-top 的百分比是以外層寬度計算, 不能用 ). 牌面 640x1088, 高 = 寬 * 1.7
+    table.style.aspectRatio = "#{l.w} / #{l.h * 1.7}"
 
   set-spread = (s) ->
     spread := s
@@ -73,7 +73,7 @@
       style = "width:#{100 / l.w}%;left:#{(p.0 - 0.5) / l.w * 100}%;top:#{(p.1 - 0.5) / l.h * 100}%;height:#{100 / l.h}%;transition-delay:#{k * 0.12}s"
       """<div class="mt-tarot-slot#{if p.2 => ' cross' else ''}" style="#style" data-k="#k">
       <div class="mt-tarot-card#{if flipped => ' flipped' else ''}" role="button" tabindex="0" aria-label="#{esc pos[k].n}">
-      <div class="c"><img class="b" src="#{d.img}back.svg" alt=""><img class="f#{if c.r => ' rev' else ''}" src="#{d.img}#{card.s}.svg" alt="#{esc card.n}"></div></div>
+      <div class="c"><img class="b" src="#{d.img}back.webp" alt=""><div class="f#{if c.r => ' rev' else ''}"><img src="#{d.img}#{card.s}.webp" alt="#{esc card.n}"><span class="nm">#{esc card.n}</span></div></div></div>
       <span class="no">#{k + 1}</span></div>"""
     ).join('')
     deck.classList.add \hide
@@ -118,7 +118,7 @@
     q = qin.value.trim!
     $(\.mt-tarot-reading).innerHTML = (if q => "<p class=\"mt-tarot-rq\"><b>#{esc d.L.question}#{colon}</b>#{esc q}</p>" else '') + draw.map((c, k) ->
       it = item c, k
-      """<div class="mt-tarot-item"><a href="#{it.url}"><img src="#{d.img}#{it.card.s}.svg" class="#{if c.r => 'rev' else ''}" alt="#{esc it.card.n}" width="60" height="100"></a>
+      """<div class="mt-tarot-item"><a href="#{it.url}"><img src="#{d.img}#{it.card.s}.webp" class="#{if c.r => 'rev' else ''}" alt="#{esc it.card.n}" width="60" height="102"></a>
       <div><div class="pos">#{k + 1}. #{esc it.p.n} <span class="text-muted">· #{esc it.p.d}</span></div>
       <h3><a href="#{it.url}">#{esc it.card.n}</a> <small class="#{if c.r => 'rev' else 'up'}">#{esc it.ori}</small></h3>
       <div class="kw">#{esc it.k}</div><p>#{esc it.m}</p></div></div>"""
@@ -148,7 +148,7 @@
     P = 60
     font = '"Helvetica Neue", Arial, "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif'
     items = draw.map (c, k) -> item c, k
-    imgs <- Promise.all(draw.map -> load-img d.img + d.cards[it.i].s + '.svg').then _
+    imgs <- Promise.all(draw.map -> load-img d.img + d.cards[it.i].s + '.webp').then _
     c = document.createElement \canvas
     ctx = c.getContext \2d
     tw = W - P * 2 - 130
@@ -185,10 +185,10 @@
       if img =>
         ctx.save!
         if draw[k].r =>
-          ctx.translate P + 100, y + 167
+          ctx.translate P + 100, y + 170
           ctx.rotate Math.PI
-          ctx.drawImage img, 0, 0, 100, 167
-        else ctx.drawImage img, P, y, 100, 167
+          ctx.drawImage img, 0, 0, 100, 170
+        else ctx.drawImage img, P, y, 100, 170
         ctx.restore!
       x = P + 130
       ctx.fillStyle = \#cfc6ef
