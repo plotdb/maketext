@@ -57,6 +57,27 @@
   .mt-nav + #landing
     height: calc(100% - 48px)
 
+// 語言切換 ( 有其它語言版本的頁面, nav.pug ), 在登入的左邊
+.mt-nav-lang
+  margin-left: auto
+  flex: none
+  font-size: .9em
+  & > a
+    display: flex
+    align-items: center
+    gap: 6px
+    padding: 5px 10px
+    border-radius: 20px
+    &:hover
+      background: #f1f3f4
+  .dropdown-item.active
+    background: #343a40
+.mt-nav-lang + .mt-nav-user
+  margin-left: 0
+@media(max-width: 576px)
+  .mt-nav-lang > a span
+    display: none
+
 // 右上角的登入 / 使用者選單 ( src/ls/user.ls )
 .mt-nav-user
   margin-left: auto

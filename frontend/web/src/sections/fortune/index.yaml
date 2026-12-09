@@ -1,0 +1,5 @@
+# 占卜區首頁 /fortune/ ( 欄位見 backend/maketext/sections.ls )
+langs: [zh-tw, ja]
+name: {en: Fortune, zh-tw: 占卜, ja: 占い}
+title: {en: "Free Online Fortune Telling - Tarot, I Ching & Fortune Sticks · maketext.io", zh-tw: "線上占卜 - 擲筊、求籤、塔羅牌、易經 · maketext.io", ja: "無料オンライン占い - タロット・おみくじ・易経 · maketext.io"}
+desc: {en: "Draw tarot cards, cast the I Ching, shake fortune sticks and toss moon blocks online, and get your reading as text you can copy and share.", zh-tw: "線上擲筊、求籤、抽塔羅牌、卜易經卦, 結果以文字呈現, 可複製分享.", ja: "タロット、おみくじ、易経、ポエ占いをオンラインで. 結果はテキストでコピー・シェアできます."}

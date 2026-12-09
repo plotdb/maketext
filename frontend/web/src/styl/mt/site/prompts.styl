@@ -1,0 +1,245 @@
+//- module
+// AI 文字特效提詞庫 ( /prompts/, /prompts/<key>/, src/pug/prompts/ ). 精簡的頂部 ( .mt-prompt-hero ) 字型列表 /font/ 也用
+#landing.mt-prompt-hero
+  margin-bottom: 0
+  .inner
+    padding: 16px 16px 40px
+  .subtitle
+    font-size: 1.3em
+    margin-bottom: 4px
+    a
+      color: inherit
+      .fa
+        font-size: .8em
+        margin-right: 4px
+        vertical-align: 1px
+        opacity: .6
+      &:hover
+        text-decoration: none
+        .fa
+          opacity: 1
+  // 主體是範例圖與產生器, 標題縮小
+  h1
+    font-size: 44px
+    margin-bottom: 0
+  .mt-effect-desc
+    max-width: 760px
+    font-size: 1.1em
+    margin-bottom: 16px
+  // 列表: 搜尋框與分類按鈕
+  .mt-prompt-search
+    position: relative
+    max-width: 420px
+    margin: 0 auto 12px
+    .fa
+      position: absolute
+      left: 14px
+      top: 50%
+      transform: translateY(-50%)
+      color: #999
+    input
+      height: 42px
+      padding-left: 38px
+      border-radius: 21px
+  .mt-prompt-cats
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    gap: 6px
+  // 廣告放左上角 ( 橫式小圖, 見 component/carbon.styl 的 .mt-cbad-mini )
+  .cbad
+    left: 0
+    right: auto
+  // 單一風格: 左邊範例圖, 右邊提詞產生器
+  .mt-prompt-stage
+    display: flex
+    gap: 20px
+    max-width: 1100px
+    margin: 0 auto
+    align-items: flex-start
+  .mt-prompt-view
+    flex: 1 1 auto
+    min-width: 0
+  .mt-prompt-main
+    display: block
+    width: 100%
+    height: auto
+    border-radius: 10px
+    box-shadow: 0 6px 24px rgba(0,0,0,.18)
+  .mt-prompt-thumbs
+    display: flex
+    gap: 10px
+    margin-top: 12px
+    img
+      flex: 1 1 0
+      min-width: 0
+      height: auto
+      border-radius: 6px
+      cursor: pointer
+      opacity: .55
+      outline: 2px solid transparent
+      outline-offset: 2px
+      transition: opacity .2s, outline-color .2s
+      &:hover
+        opacity: .85
+      &.active
+        opacity: 1
+        outline-color: #343a40
+  .mt-prompt-ex-meta
+    margin-top: 8px
+    font-size: 15px
+  // nib 的 flex mixin 會把 flex: 0 0 340px 變成 flex: 0, 分開寫
+  .mt-prompt-builder
+    width: 360px
+    flex-shrink: 0
+    background: #fff
+    border-radius: 10px
+    padding: 16px
+    box-shadow: 0 2px 12px rgba(0,0,0,.1)
+    font-size: 17px
+    label
+      display: block
+      margin-bottom: 10px
+      & > span
+        display: block
+        margin-bottom: 2px
+        font-size: 14px
+        color: #666
+    // 提示: 滑過 ( 手機點一下 ) 才顯示
+    .mt-prompt-tip
+      position: relative
+      float: right
+      margin-top: 2px
+      font-size: 16px
+      color: #999
+      cursor: help
+      &:hover, &:focus
+        color: #333
+      &:hover:after, &:focus:after
+        content: attr(data-tip)
+        position: absolute
+        right: 0
+        top: 20px
+        z-index: 5
+        width: 240px
+        padding: 8px 10px
+        border-radius: 6px
+        background: #333
+        color: #fff
+        font: 14px/1.45 sans-serif
+    .form-control
+      border-radius: 8px
+    textarea
+      font-size: 15px
+      line-height: 1.45
+      resize: vertical
+      background: #f6f7f8
+      margin-bottom: 8px
+    .btn
+      border-radius: 8px
+      margin-bottom: 8px
+@media(max-width: 900px)
+  #landing.mt-prompt-hero
+    .mt-prompt-stage
+      display: block
+    .mt-prompt-builder
+      width: auto
+      margin-top: 20px
+    h1
+      font-size: 34px
+
+// 頂部與內容之間不留白 ( 一般 #info 上方有 60px 間距 )
+#landing.mt-prompt-hero + #info
+  margin-top: 0
+  border-top: 0
+  padding-top: 40px
+// 內文與標題比一般 #info 小一點 ( 一般是 1.5em, h2 2rem )
+#info > .inner.mt-prompt-info
+  font-size: 1.4em
+  h2
+    font-size: 1.9rem
+@media(max-width: 576px)
+  #info > .inner.mt-prompt-info
+    font-size: 1.1em
+.mt-prompt-info
+  .mt-prompt-grid
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 20px
+  .mt-prompt-card
+    display: block
+    color: #333
+    text-decoration: none
+    font-size: .8em
+    line-height: 1.4
+    img
+      display: block
+      width: 100%
+      height: auto
+      border-radius: 8px
+      margin-bottom: 6px
+      box-shadow: 0 1px 4px rgba(0,0,0,.15)
+      transition: transform .2s ease-in-out, box-shadow .2s ease-in-out
+    b, span
+      display: block
+    // 說明最多兩行
+    span
+      display: -webkit-box
+      -webkit-line-clamp: 2
+      -webkit-box-orient: vertical
+      overflow: hidden
+      font-size: .85em
+    &:hover img
+      transform: translateY(-3px)
+      box-shadow: 0 8px 18px rgba(0,0,0,.2)
+  .mt-prompt-tpl
+    white-space: pre-wrap
+    font-size: .7em
+    background: #fff
+    border: 1px solid #ddd
+    border-radius: 8px
+    padding: 12px 14px
+// 列表盡量佔滿畫面: 放寬, 依寬度排 3 ~ 5 欄
+#info > .inner.mt-prompt-list
+  width: auto
+  max-width: 1680px
+  padding: 0 32px
+  .mt-prompt-grid
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))
+  h2, .sep, p
+    max-width: 1024px
+    margin-left: auto
+    margin-right: auto
+@media(max-width: 768px)
+  #info > .inner.mt-prompt-list
+    padding: 0 16px
+    .mt-prompt-grid
+      grid-template-columns: repeat(2, 1fr)
+@media(max-width: 768px)
+  .mt-prompt-info .mt-prompt-grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: 12px
+
+// 符號 / 工具 / 占卜區首頁的頁面列表 ( modules/mt/section.pug )
+.mt-section-list
+  .mt-section-grid
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+    gap: 16px
+  .mt-section-card
+    display: block
+    padding: 14px 16px
+    background: #fff
+    border-radius: 10px
+    box-shadow: 0 2px 10px rgba(0,0,0,.08)
+    color: #333
+    font-size: .8em
+    text-decoration: none
+    transition: transform .2s, box-shadow .2s
+    &:hover
+      transform: translateY(-3px)
+      box-shadow: 0 8px 18px rgba(0,0,0,.14)
+    b, span
+      display: block
+    span
+      font-size: .85em

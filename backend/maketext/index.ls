@@ -14,6 +14,11 @@ cached-json = (file) ->
 effects = cached-json path.join(__dirname, '../../frontend/web/static/js/effects/meta.json')
 # 字型頁的資料由 tool/maketext/build-fonts.ls 產生 ( 依 src/fonts.yaml 的順序 )
 fonts = cached-json path.join(__dirname, '../../frontend/web/static/js/fonts/meta.json')
+# AI 文字特效提詞庫的資料由 tool/maketext/build-prompts.ls 產生 ( 依 src/prompts.yaml 的順序 )
+prompts = cached-json path.join(__dirname, '../../frontend/web/static/js/prompts/meta.json')
+
+# 符號 / 工具 / 占卜區與多語版本 ( 各頁的資料在 frontend/web/src/sections/ )
+sections = require(\./sections) backend
 
 # 單一效果的獨立頁. 不存在的效果交給後面的 404
 # 有自己網址 ( effect.yaml 的 page, 例: /font-to-svg/ ) 的效果轉到該網址
@@ -35,6 +40,17 @@ app.get \/font/:slug, (req, res, next) ->
   i = same.index-of font
   similar = [same[(i + j) % same.length] for j from 1 til Math.min(9, same.length)]
   res.render \font/index.pug, {font, similar, effects: font.effects.map((k) -> effects![k]).filter(-> it)}
+
+# 提詞庫: 全部 ( 依分類 ) 與單一風格. 網址少了結尾的 / 時補上
+app.get \/prompts, (req, res) ->
+  if !/\/$/.test(req.path) => return res.redirect 301, '/prompts/'
+  res.render \prompts/list.pug, {prompts: prompts!}
+app.get \/prompts/:key, (req, res, next) ->
+  {categories, styles} = prompts!
+  if !(style = styles.find -> it.key == req.params.key) => return next!
+  if !/\/$/.test(req.path) => return res.redirect 301, "/prompts/#{style.key}/"
+  related = style.related.map((k) -> styles.find -> it.key == k).filter(-> it)
+  res.render \prompts/index.pug, {style, related, category: categories.find(-> it.key == style.category)}
 
 # 有自己網址的效果的獨立頁. 網址少了結尾的 / 時補上
 app.get '*', (req, res, next) ->
@@ -60,7 +76,8 @@ api.delete \/star/:name, aux.signedin, (req, res) ->
   db.query "delete from star where owner = $1 and effect = $2", [req.user.key, req.params.name]
     .then -> res.send {}
 
-# sitemap: 固定頁面 + 每個效果的獨立頁 + 字型頁 + 文章 ( static/articles/<name>/ ) + 樣版 ( static/templates/<size>/ )
+# sitemap: 固定頁面 + 每個效果的獨立頁 + 字型頁 + 提詞頁 + 文章 ( static/articles/<name>/ ) + 樣版 ( static/templates/<size>/ )
+# + 符號 / 工具 / 占卜區 ( 含語言版本 )
 static-dir = path.join __dirname, '../../frontend/web/static'
 # static/<dir>/ 下有 index.html 的子目錄
 subpages = (dir) ->
@@ -68,10 +85,12 @@ subpages = (dir) ->
     .filter -> fs.exists-sync path.join(static-dir, dir, it, 'index.html')
     .map -> "/#dir/#it/"
 app.get \/sitemap.xml, (req, res) ->
-  urls = <[/ /fancy/ /templates/ /font/ /privacy /tos]>
+  urls = <[/ /fancy/ /templates/ /font/ /prompts/ /privacy /tos]>
   urls ++= [(v.page or "/effect/#k/") for k, v of effects!]
   urls ++= ["/font/#k/" for k of fonts!]
+  urls ++= prompts!styles.map -> "/prompts/#{it.key}/"
   urls ++= subpages(\articles) ++ subpages(\templates)
+  urls ++= sections.urls!
   res.type \application/xml .send """
   <?xml version="1.0" encoding="UTF-8"?>
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

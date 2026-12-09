@@ -15,11 +15,12 @@ block vars
       {key: "monospace", name: "Monospace Fonts"}
     ];
 block body
-  #landing.text-center.mt-effect-hero
+  //- 精簡頂部 ( 同 AI 提詞庫, prompts.styl ), 字型列表在第一屏就看得到
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
     include /modules/mt/carbon.pug
     .inner
-      .subtitle font generator
-      h1 Free Fonts for Text Images
+      .subtitle free fonts for text images
+      h1 Free Font Generator
       .mt-effect-desc #{fonts.length} free fonts to preview with your own text and download as a transparent PNG or SVG. All of them can be used in commercial projects.
   #info: .inner.mt-font-info
     each g in groups
@@ -29,9 +30,9 @@ block body
         .sep
         .mt-font-grid
           each f in list
-            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="--y:-" + (f.i * 50) + "px")
+            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="--y:-" + (f.i * 60) + "px")
               span.sr-only= f.name
         +nbr(2)
-    p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 800+ fonts in the font chooser.
+    p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 1,400+ fonts in the font chooser.
   +nbr(5)
   include /modules/mt/footer.pug

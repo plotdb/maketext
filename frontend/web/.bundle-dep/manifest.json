@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=f38b2e79e3fd",
+    "url": "/css/mt/index.css?v=ba046bdf2856",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=df729ee9184d",
+    "url": "/css/mt/index.min.css?v=7cabe3da90dc",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=8b93d69ead28",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=ef833cd1f1cc",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=3821b158e3a9",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=010ce9750cb6",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -129,7 +129,9 @@
       "frontend/web/src/pug/templates/twitch-banner/index.pug",
       "frontend/web/src/pug/templates/sticker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
     ],
     "generations": []
   },
@@ -167,7 +169,9 @@
       "frontend/web/src/pug/templates/twitch-banner/index.pug",
       "frontend/web/src/pug/templates/sticker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
     ],
     "generations": []
   },
@@ -214,7 +218,9 @@
       "frontend/web/src/pug/templates/twitch-banner/index.pug",
       "frontend/web/src/pug/templates/sticker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
     ],
     "generations": []
   },
@@ -229,12 +235,12 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=4b0f2a66fc97",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=b4c94e4133c5",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=c7bce7b75797",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=7375958c7629",
     "refs": [],
     "generations": []
   },
@@ -624,7 +630,9 @@
       "frontend/web/src/pug/templates/sticker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/list.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/list.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/prompts/index.pug"
     ],
     "generations": []
   },

@@ -1,0 +1,18 @@
+//- module
+//- 符號 / 工具 / 占卜區 ( backend/maketext/sections.ls ) 共用: 區首頁的頁面列表. 各區的 view 可 include 後用 +sectionIndex()
+//- 需要 locals: section, page, pages, lng ( base.pug 的 t / lurl )
+mixin sectionIndex()
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
+    include /modules/mt/carbon.pug
+    .inner
+      h1= t(page.name)
+      .mt-effect-desc= t(page.desc)
+  #info: .inner.mt-section-list
+    if pages.length
+      .mt-section-grid
+        each p in pages
+          a.mt-section-card(href=lurl("/" + section + "/" + p.key + "/"))
+            b= t(p.name)
+            span.text-muted= t(p.desc)
+    else
+      p.text-center.text-muted Coming soon.

@@ -9,16 +9,17 @@
 #    ../xlfont/collection/files/google ): 設計師, 授權, 加入的日期. 沒有這個目錄時這些欄位留空
 #  - 效果 ( static/js/effects/meta.json ): 以該字型為預設字型的效果
 # 輸出到 frontend/web/static/js/fonts/meta.json ( 依清單順序 ), 以及字型名稱的預覽圖
-# frontend/web/static/assets/img/fonts/names.webp ( 不放 /assets/fonts/: 正式機的 nginx 暫時把它導到 v1 的目錄 ): 從 xlfont 字型選擇器用的 sprite 裁出這些字型, 依清單順序排成一欄,
-# 每格 CELL-W x CELL-H ( /font/ 等頁面以 background-position 顯示 ). 裁圖用 puppeteer ( tool/maketext/package.json )
+# frontend/web/static/assets/img/fonts/names.webp ( 不放 /assets/fonts/: 正式機的 nginx 暫時把它導到 v1 的目錄 ): 以各字型的 ttf
+# ( xlfont 的 links ) 寫出字型名稱, 依清單順序排成一欄, 每格 CELL-W x CELL-H, 以 SCALE 倍解析度輸出 ( /font/ 等頁面以 mask 顯示,
+# 見 templates.styl 的 .mt-font-name ). 不再從 xlfont 字型選擇器的 sprite 裁 ( 只有 40px 高、8 色 ). 繪圖用 puppeteer ( tool/maketext/package.json )
 require! <[fs path js-yaml puppeteer]>
 
 web = path.resolve __dirname, '../../frontend/web'
 des = path.join web, 'static/js/fonts'
 XFL-META = 'https://xlfont.maketext.io/meta/meta.json'
-XFL-SPRITE = 'https://xlfont.maketext.io/meta/sprite.webp'
-# xlfont 的 sprite: 每列 5 格, 每格 188 x 50, 依 meta.json 的 family 順序
-[CELL-W, CELL-H, COLS] = [188, 50, 5]
+XFL-LINKS = 'https://xlfont.maketext.io/links'
+# 每格顯示的大小 ( 改了要一起改 templates.styl 的 .mt-font-name 與 pug 的 --y ), 以 SCALE 倍繪製; FSIZE: 字級, 太寬時縮小
+[CELL-W, CELL-H, SCALE, FSIZE] = [240, 60, 2, 34]
 google-dir = process.argv.slice(2).filter(-> !/\.ls$/.test(it)).0 or
   path.resolve(__dirname, '../../../../xlfont/collection/files/google')
 
@@ -67,32 +68,53 @@ main = ->>
     }
   fs.mkdir-sync des, {recursive: true}
   fs.write-file-sync path.join(des, 'meta.json'), JSON.stringify(out)
-  await build-sprite names.map(-> families[it].i)
+  await build-sprite names.map(-> out[slug it])
   console.log "[build-fonts] #{names.length} fonts -> #{path.relative process.cwd!, des}"
 
-# 在頁面內以 canvas 裁圖. sprite 以 data url 傳入 ( 跨網域的圖畫進 canvas 後不能匯出 )
-build-sprite = (indexes) ->>
-  buf = Buffer.from(await (await fetch XFL-SPRITE).arrayBuffer!)
+# 字型名稱用該字型的 400 ( 沒有時用第一個 ) 樣式. xfl 格式 ( 分割的字型 ) 的是目錄, 完整的檔案在 all.ttf
+font-url = (f, x) ->
+  s = f.styles.find(-> it.weight == \400 and it.style == \normal) or f.styles.0
+  "#XFL-LINKS/#{encodeURIComponent f.name}/#{s.style}/#{s.weight}#{if x => '/all.ttf' else '.ttf'}"
+
+# 在頁面內以 canvas 寫出每個字型的名稱. 字型檔以 base64 傳入 ( FontFace 由 ArrayBuffer 載入, 不受跨網域限制 )
+build-sprite = (fonts) ->>
+  [w, h] = [CELL-W * SCALE, CELL-H * SCALE]
+  if h * fonts.length > 16383 => throw new Error "too many fonts for a single webp column ( max #{Math.floor 16383 / h} )"
+  xfl = await (await fetch XFL-META).json!
+  xfont = {}
+  for f in xfl.family when f.x => xfont[f.n] = true
+  files = for f in fonts =>
+    r = await fetch(url = font-url f, xfont[f.name])
+    if !r.ok => throw new Error "#{f.name}: #url #{r.status}"
+    Buffer.from(await r.arrayBuffer!).toString \base64
   browser = await puppeteer.launch!
   try
     page = await browser.new-page!
-    data = await page.evaluate ((src, indexes, w, h, cols) ->
-      new Promise (res, rej) ->
-        img = new Image!
-        img.onerror = rej
-        img.onload = ->
-          canvas = document.createElement 'canvas'
-          canvas.width = w
-          canvas.height = h * indexes.length
-          ctx = canvas.getContext '2d'
-          indexes.forEach (i, j) -> ctx.drawImage img, (i % cols) * w, Math.floor(i / cols) * h, w, h, 0, j * h, w, h
-          # sprite 的空白處 alpha 是 1 ( 不是 0 ), 以 mask 顯示時會看到淡淡的方框, 清成全透明
-          px = ctx.getImageData 0, 0, canvas.width, canvas.height
-          for k from 3 til px.data.length by 4 => if px.data[k] < 8 => px.data[k] = 0
-          ctx.putImageData px, 0, 0
-          res canvas.toDataURL('image/webp', 0.9)
-        img.src = src
-    ), "data:image/webp;base64,#{buf.toString \base64}", indexes, CELL-W, CELL-H, COLS
+    data = await page.evaluate ((names, files, w, h, fsize) ->>
+      canvas = document.createElement 'canvas'
+      canvas.width = w
+      canvas.height = h * names.length
+      ctx = canvas.getContext '2d'
+      ctx.fillStyle = '#000'
+      ctx.textBaseline = 'alphabetic'
+      for name, j in names =>
+        buf = Uint8Array.from(atob(files[j]), -> it.charCodeAt 0).buffer
+        family = "f#j"
+        document.fonts.add(await new FontFace(family, buf).load!)
+        ctx.font = "#{fsize}px #family"
+        m = ctx.measureText name
+        # 太寬時縮小; 依實際的字形外框置中 ( 不用 em box, 各字型的上下留白差很多 )
+        s = Math.min 1, (w * 0.94) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight)
+        s = Math.min s, (h * 0.86) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent)
+        ctx.save!
+        ctx.translate w / 2, j * h + h / 2
+        ctx.scale s, s
+        ctx.fillText name,
+          -(m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+          (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2
+        ctx.restore!
+      canvas.toDataURL('image/webp', 0.9)
+    ), fonts.map(-> it.name), files, w, h, FSIZE * SCALE
     fs.mkdir-sync (d = path.join web, 'static/assets/img/fonts'), {recursive: true}
     fs.write-file-sync path.join(d, 'names.webp'), Buffer.from(data.split(',').1, \base64)
   finally

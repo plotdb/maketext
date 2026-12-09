@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, isApi, libLoader, md5, mtEffectList, mtNav, mtResources, mtSizes, nav, noindex, pageUrl, scriptLoader, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, isApi, libLoader, lng, lngName, lngTag, md5, mtEffectList, mtNav, mtResources, mtSizes, nav, noindex, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -173,7 +173,21 @@ var url = "https://maketext.io/"
 var noindex = false
 var webapp = null
 var nav = true
-pug_html = pug_html + "\u003Chtml lang=\"en\"\u003E";
+var lng = locals.lng || "en"
+var lngTag = {en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", ko: "ko", th: "th"}
+var lngName = {en: "English", "zh-tw": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย"}
+var ogLocale = {en: "en_US", "zh-tw": "zh_TW", ja: "ja_JP", ko: "ko_KR", th: "th_TH"}
+function t(o) { return o == null ? "" : typeof o == "string" ? o : (o[lng] || o.en || ""); }
+function lurl(u, l) { l = l || lng; return (l == "en" ? "" : "/" + l) + u; }
+var alternates = null
+if (locals.section && locals.page) {
+var secPath = "/" + section + "/" + (page.key == "index" ? "" : page.key + "/") + (locals.sub ? sub + "/" : "");
+url = "https://maketext.io" + lurl(secPath);
+if (page.title) { title = t(page.title); }
+if (page.desc) { description = t(page.desc); }
+alternates = ["en"].concat(page.langs || []).map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(secPath, l)}; });
+}
+pug_html = pug_html + "\u003Chtml" + (pug_attr("lang", lngTag[lng] || "en", true, true)) + "\u003E";
 if (!(libLoader || scriptLoader)) {
 if(!scriptLoader) { scriptLoader = {url: {}, config: {}}; }
 if(!decache) { decache = (version? "?v=" + version : ""); }
@@ -293,8 +307,29 @@ pug_html = pug_html + "\u003Cmeta name=\"robots\" content=\"noindex\"\u003E";
 }
 else {
 pug_html = pug_html + "\u003Clink" + (" rel=\"canonical\""+pug_attr("href", url, true, true)) + "\u003E";
+if (alternates && alternates.length > 1) {
+// iterate alternates
+;(function(){
+  var $$obj = alternates;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
+        var a = $$obj[pug_index3];
+pug_html = pug_html + "\u003Clink" + (" rel=\"alternate\""+pug_attr("hreflang", lngTag[a.lng], true, true)+pug_attr("href", a.href, true, true)) + "\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index3 in $$obj) {
+      $$l++;
+      var a = $$obj[pug_index3];
+pug_html = pug_html + "\u003Clink" + (" rel=\"alternate\""+pug_attr("hreflang", lngTag[a.lng], true, true)+pug_attr("href", a.href, true, true)) + "\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003Clink" + (" rel=\"alternate\" hreflang=\"x-default\""+pug_attr("href", alternates[0].href, true, true)) + "\u003E";
 }
-pug_html = pug_html + "\u003Cmeta property=\"og:locale\" content=\"en_US\"\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E";
+}
+pug_html = pug_html + "\u003Cmeta" + (" property=\"og:locale\""+pug_attr("content", ogLocale[lng] || "en_US", true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:type\""+pug_attr("content", thumb.type, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:width\""+pug_attr("content", thumb.width, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:image:height\""+pug_attr("content", thumb.height, true, true)) + "\u003E\u003Cmeta property=\"og:type\" content=\"website\"\u003E\u003Cmeta" + (" property=\"og:url\""+pug_attr("content", url, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" property=\"og:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta name=\"twitter:card\" content=\"summary_large_image\"\u003E\u003Cmeta" + (" name=\"twitter:title\""+pug_attr("content", title, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:description\""+pug_attr("content", description, true, true)) + "\u003E\u003Cmeta" + (" name=\"twitter:image\""+pug_attr("content", thumbnail, true, true)) + "\u003E\u003Clink" + (" rel=\"icon\" type=\"image\u002Fx-icon\""+pug_attr("href", favicon, true, true)) + "\u003E";
 if (webapp && !noindex) {
 pug_html = pug_html + "\u003Cscript type=\"application\u002Fld+json\"\u003E" + (null == (pug_interp = JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")) ? "" : pug_interp) + "\u003C\u002Fscript\u003E";
 }
@@ -317,27 +352,52 @@ pug_mixins["css"]([
     ], {pack: true});
 pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
 if (nav) {
-var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}]
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}, {href: "/fortune/", name: {en: "Fortune", "zh-tw": "占卜", ja: "占い", ko: "운세", th: "ดูดวง"}, lang: true}]
 pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"mt-nav-links\"\u003E";
 // iterate mtNav
 ;(function(){
   var $$obj = mtNav;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index3 = 0, $$l = $$obj.length; pug_index3 < $$l; pug_index3++) {
-        var n = $$obj[pug_index3];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      for (var pug_index4 = 0, $$l = $$obj.length; pug_index4 < $$l; pug_index4++) {
+        var n = $$obj[pug_index4];
+var href = n.lang ? lurl(n.href) : n.href
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(n.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index3 in $$obj) {
+    for (var pug_index4 in $$obj) {
       $$l++;
-      var n = $$obj[pug_index3];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + n.href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", n.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = n.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      var n = $$obj[pug_index4];
+var href = n.lang ? lurl(n.href) : n.href
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([(pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0 ? "active" : "")], [true]), false, true)+pug_attr("href", href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(n.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+if (alternates && alternates.length > 1) {
+pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-lang\"\u003E\u003Ca class=\"dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-globe\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003E" + (pug_escape(null == (pug_interp = lngName[lng]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E";
+// iterate alternates
+;(function(){
+  var $$obj = alternates;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index5 = 0, $$l = $$obj.length; pug_index5 < $$l; pug_index5++) {
+        var a = $$obj[pug_index5];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index5 in $$obj) {
+      $$l++;
+      var a = $$obj[pug_index5];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",a.lng == lng ? "active" : ""], [false,true]), false, true)+pug_attr("href", a.href.replace("https://maketext.io", ""), true, true)+pug_attr("hreflang", lngTag[a.lng], true, true)) + "\u003E" + (pug_escape(null == (pug_interp = lngName[a.lng]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"mt-nav-user\"\u003E\u003Ca class=\"mt-nav-login\" href=\"#\"\u003E\u003Ci class=\"fa fa-user-circle-o\"\u003E\u003C\u002Fi\u003E \u003Cspan\u003ELog in\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown mt-nav-me d-none\"\u003E\u003Ca class=\"mt-nav-me-btn dropdown-toggle\" href=\"#\" data-toggle=\"dropdown\"\u003E\u003Ci class=\"fa fa-user-circle\"\u003E\u003C\u002Fi\u003E \u003Cspan class=\"mt-nav-name\"\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu dropdown-menu-right\"\u003E\u003Cdiv class=\"dropdown-header mt-nav-email\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item\" href=\"\u002F?starred=1\"\u003E\u003Cspan class=\"mt-nav-star\"\u003E&#9733;\u003C\u002Fspan\u003E Starred Effects\u003C\u002Fa\u003E\u003Ca class=\"dropdown-item\" href=\"\u002Fme\u002Fsettings\"\u003ESettings\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-divider\"\u003E\u003C\u002Fdiv\u003E\u003Ca class=\"dropdown-item text-danger mt-nav-logout\" href=\"#\"\u003ELog out\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fnav\u003E\u003Ctemplate id=\"mt-core-scripts\"\u003E";
 pug_mixins["script"]([
     {name: "i18next", path: "dist/umd/i18next.min.js"},
     {name: "i18next-browser-languagedetector", path: "/dist/umd/i18nextBrowserLanguageDetector.min.js"},
@@ -407,15 +467,15 @@ var configs = [["Red", "Green", "Blue", "rgb", "active"], ["Hue", "Saturation", 
 ;(function(){
   var $$obj = configs;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index6 = 0, $$l = $$obj.length; pug_index6 < $$l; pug_index6++) {
-        var config = $$obj[pug_index6];
+      for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
+        var config = $$obj[pug_index8];
 pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["config","g-2",config[4]], [false,false,true]), false, true)+pug_attr("data-tag", config[3], true, true)) + "\u003E\u003Cdiv class=\"w-100\"\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[0]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[0][0].toLowerCase(), true, true)) + "\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[1]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[1][0].toLowerCase(), true, true)) + "\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[2]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[2][0].toLowerCase(), true, true)) + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"w-50\"\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[0][0].toLowerCase(), true, true)) + "\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[1][0].toLowerCase(), true, true)) + "\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[2][0].toLowerCase(), true, true)) + "\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index6 in $$obj) {
+    for (var pug_index8 in $$obj) {
       $$l++;
-      var config = $$obj[pug_index6];
+      var config = $$obj[pug_index8];
 pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["config","g-2",config[4]], [false,false,true]), false, true)+pug_attr("data-tag", config[3], true, true)) + "\u003E\u003Cdiv class=\"w-100\"\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[0]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[0][0].toLowerCase(), true, true)) + "\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[1]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[1][0].toLowerCase(), true, true)) + "\u003E\u003Cdiv class=\"label-group\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = config[2]) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"ldrs sm auto\""+pug_attr("data-tag", config[3] + "-" + config[2][0].toLowerCase(), true, true)) + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"w-50\"\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[0][0].toLowerCase(), true, true)) + "\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[1][0].toLowerCase(), true, true)) + "\u003E\u003Cinput" + (" class=\"value form-control form-control-local-sm\""+pug_attr("data-tag", config[3] + "-" + config[2][0].toLowerCase(), true, true)) + "\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
     }
   }
@@ -438,15 +498,15 @@ pug_html = pug_html + "\u003C\u002Fa\u003E\u003Ca class=\"btn btn-sm btn-outline
 ;(function(){
   var $$obj = [0.3, 0.5, 0.8, 1, 1.5, 2, 3];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
-        var t = $$obj[pug_index7];
+      for (var pug_index9 = 0, $$l = $$obj.length; pug_index9 < $$l; pug_index9++) {
+        var t = $$obj[pug_index9];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"btn btn-sm btn-outline-dark\""+pug_attr("data-ms", t * 1000, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index7 in $$obj) {
+    for (var pug_index9 in $$obj) {
       $$l++;
-      var t = $$obj[pug_index7];
+      var t = $$obj[pug_index9];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"btn btn-sm btn-outline-dark\""+pug_attr("data-ms", t * 1000, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t + "s") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
     }
   }
@@ -469,15 +529,15 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-6 col-sm-2 adv
 ;(function(){
   var $$obj = ['#f00','#0f0','#00f','#0ff'];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
-        var i = $$obj[pug_index8];
+      for (var pug_index10 = 0, $$l = $$obj.length; pug_index10 < $$l; pug_index10++) {
+        var i = $$obj[pug_index10];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"color\""+pug_attr("style", pug_style("background:" + i), true, true)) + "\u003E\u003C\u002Fdiv\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index8 in $$obj) {
+    for (var pug_index10 in $$obj) {
       $$l++;
-      var i = $$obj[pug_index8];
+      var i = $$obj[pug_index10];
 pug_html = pug_html + "\u003Cdiv" + (" class=\"color\""+pug_attr("style", pug_style("background:" + i), true, true)) + "\u003E\u003C\u002Fdiv\u003E";
     }
   }
@@ -501,15 +561,15 @@ pug_html = pug_html + "\u003Cdiv class=\"inline-block text-left mr-3 mt-export-o
 ;(function(){
   var $$obj = mtSizes;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index9 = 0, $$l = $$obj.length; pug_index9 < $$l; pug_index9++) {
-        var s = $$obj[pug_index9];
+      for (var pug_index11 = 0, $$l = $$obj.length; pug_index11 < $$l; pug_index11++) {
+        var s = $$obj[pug_index11];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index9 in $$obj) {
+    for (var pug_index11 in $$obj) {
       $$l++;
-      var s = $$obj[pug_index9];
+      var s = $$obj[pug_index11];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-value", s.key, true, true)+pug_attr("data-name", s.name, true, true)+pug_attr("data-w", s.w, true, true)+pug_attr("data-h", s.h, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + " \u003Csmall class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = s.w) ? "" : pug_interp)) + "×" + (pug_escape(null == (pug_interp = s.h) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -520,15 +580,15 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv
 ;(function(){
   var $$obj = ["png", "jpg", "webp", "gif"];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index10 = 0, $$l = $$obj.length; pug_index10 < $$l; pug_index10++) {
-        var f = $$obj[pug_index10];
+      for (var pug_index12 = 0, $$l = $$obj.length; pug_index12 < $$l; pug_index12++) {
+        var f = $$obj[pug_index12];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-type", f, true, true)+pug_attr("onclick", "convert.raster('" + f + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f.toUpperCase()) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index10 in $$obj) {
+    for (var pug_index12 in $$obj) {
       $$l++;
-      var f = $$obj[pug_index10];
+      var f = $$obj[pug_index12];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_attr("data-type", f, true, true)+pug_attr("onclick", "convert.raster('" + f + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f.toUpperCase()) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
@@ -538,15 +598,15 @@ pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item\""+" href=\"#\""+pug_
 ;(function(){
   var $$obj = ["mp4", "webm"];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index11 = 0, $$l = $$obj.length; pug_index11 < $$l; pug_index11++) {
-        var f = $$obj[pug_index11];
+      for (var pug_index13 = 0, $$l = $$obj.length; pug_index13 < $$l; pug_index13++) {
+        var f = $$obj[pug_index13];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item d-none\""+" href=\"#\""+pug_attr("data-type", f, true, true)+" data-anim=\"\""+pug_attr("onclick", "convert.video('" + f + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f.toUpperCase()) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index11 in $$obj) {
+    for (var pug_index13 in $$obj) {
       $$l++;
-      var f = $$obj[pug_index11];
+      var f = $$obj[pug_index13];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item d-none\""+" href=\"#\""+pug_attr("data-type", f, true, true)+" data-anim=\"\""+pug_attr("onclick", "convert.video('" + f + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f.toUpperCase()) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
@@ -557,15 +617,15 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-frames-menu\" style=\"display:none\"
 ;(function(){
   var $$obj = [["gif", "GIF animation"], ["webp", "WebP animation"], ["mp4", "MP4 video"], ["webm", "WebM video ( transparent )"], ["zip", "PNG images ( zip )"]];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index12 = 0, $$l = $$obj.length; pug_index12 < $$l; pug_index12++) {
-        var f = $$obj[pug_index12];
+      for (var pug_index14 = 0, $$l = $$obj.length; pug_index14 < $$l; pug_index14++) {
+        var f = $$obj[pug_index14];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item mt-frames-item-all\""+" href=\"#\""+pug_attr("data-type", f[0], true, true)+pug_attr("onclick", "mtFrames.export('" + f[0] + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f[1]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index12 in $$obj) {
+    for (var pug_index14 in $$obj) {
       $$l++;
-      var f = $$obj[pug_index12];
+      var f = $$obj[pug_index14];
 pug_html = pug_html + "\u003Ca" + (" class=\"dropdown-item mt-frames-item-all\""+" href=\"#\""+pug_attr("data-type", f[0], true, true)+pug_attr("onclick", "mtFrames.export('" + f[0] + "');return false", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = f[1]) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
@@ -591,15 +651,60 @@ pug_html = pug_html + "\u003Ca" + (" class=\"mt-star\""+" href=\"#\""+pug_attr("
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"widget\"\u003E\u003Cdiv class=\"input-group\"\u003E\u003Cinput class=\"form-control input-lg\" type=\"text\" placeholder=\"type your text here\"\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Cdiv" + (" class=\"btn btn-action btn-block\""+pug_attr("onclick", "openEffect(" + JSON.stringify(effect.key) + ")", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = effect.page ? "Convert" : "Customize") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Ca href=\"\u002F\"\u003Eor, browse all cool text effects\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 }
 else {
-pug_html = pug_html + "\u003Cdiv class=\"text-center\" id=\"landing\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-cbad-mini\" id=\"landing\"\u003E";
 if (!isApi) {
 pug_html = pug_html + "\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E";
 }
-pug_html = pug_html + "\u003Cdiv class=\"share\"\u003E\u003Cspan class=\"mr-2\"\u003Eshare with\u003C\u002Fspan\u003E\u003Ca class=\"mr-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\" style=\"font-size:0.9em;margin-top:-3px\" target=\"_blank\"\u003Efacebook\u003C\u002Fa\u003E\u003Cspan class=\"mr-2\"\u003E\u002F\u003C\u002Fspan\u003E\u003Ca href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io&amp;text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG\" target=\"_blank\"\u003Ex\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003ELet's make text cool again\u003C\u002Fdiv\u003E\u003Ch1\u003E\u003Cspan\u003ECool Text\u003C\u002Fspan\u003E \u003Cspan\u003EGenerator\u003C\u002Fspan\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fcool.png\"\u003E\u003C\u002Fh1\u003E";
-pug_mixins["nbr"](2);
+pug_html = pug_html + "\u003Cdiv class=\"share\"\u003E\u003Cspan class=\"mr-2\"\u003Eshare with\u003C\u002Fspan\u003E\u003Ca class=\"mr-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\" style=\"font-size:0.9em;margin-top:-3px\" target=\"_blank\"\u003Efacebook\u003C\u002Fa\u003E\u003Cspan class=\"mr-2\"\u003E\u002F\u003C\u002Fspan\u003E\u003Ca href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io&amp;text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG\" target=\"_blank\"\u003Ex\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (pug_attr("class", pug_classes(["inner",isApi ? "" : "mt-landing-inner"], [false,true]), false, true)) + "\u003E\u003Cdiv class=\"subtitle\"\u003ELet's make text cool again\u003C\u002Fdiv\u003E\u003Ch1\u003E\u003Cspan\u003ECool Text\u003C\u002Fspan\u003E \u003Cspan\u003EGenerator\u003C\u002Fspan\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fcool.png\"\u003E\u003C\u002Fh1\u003E";
+pug_mixins["nbr"](isApi ? 2 : 1);
 pug_html = pug_html + "\u003Cdiv class=\"widget\"\u003E\u003Cbig\u003EFirst, type some texts to start with:\u003C\u002Fbig\u003E";
 pug_mixins["nbr"](2);
-pug_html = pug_html + "\u003Cdiv class=\"input-group\"\u003E\u003Cinput class=\"form-control input-lg\" type=\"text\" placeholder=\"for example, 'Cool Text!'\"\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Cdiv class=\"btn btn-action btn-block\" onclick=\"scrollto('#top')\"\u003EMake Text \u003Cspan class=\"cool\"\u003ECooler\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Ca href=\"\u002Ffancy\u002F\"\u003Eor, show me more copyable 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!!\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"input-group\"\u003E\u003Cinput class=\"form-control input-lg\" type=\"text\" placeholder=\"for example, 'Cool Text!'\"\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Cdiv class=\"btn btn-action btn-block\" onclick=\"scrollto('#top')\"\u003EMake Text \u003Cspan class=\"cool\"\u003ECooler\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+if (isApi) {
+pug_html = pug_html + "\u003Cbr\u003E\u003Ca href=\"\u002Ffancy\u002F\"\u003Eor, show me more copyable 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!!\u003C\u002Fa\u003E";
+}
+else {
+pug_html = pug_html + "\u003Cdiv class=\"mt-landing-more\"\u003E\u003Ca class=\"mt-landing-card mt-landing-fancy\" href=\"\u002Ffancy\u002F\"\u003E\u003Cdiv class=\"mt-landing-show\"\u003E";
+// iterate ["script", "fraktur", "circled", "sans"]
+;(function(){
+  var $$obj = ["script", "fraktur", "circled", "sans"];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index15 = 0, $$l = $$obj.length; pug_index15 < $$l; pug_index15++) {
+        var f = $$obj[pug_index15];
+pug_html = pug_html + "\u003Cdiv" + (pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fdiv\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index15 in $$obj) {
+      $$l++;
+      var f = $$obj[pug_index15];
+pug_html = pug_html + "\u003Cdiv" + (pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fdiv\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003ECopyable Fancy Text \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003E100+ unicode styles to paste into Instagram, Discord and chats.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Ca class=\"mt-landing-card mt-landing-prompts\" href=\"\u002Fprompts\u002F\"\u003E\u003Cdiv class=\"mt-landing-show\"\u003E";
+// iterate ["fire-1", "balloon-1", "neon-1", "chocolate-1"]
+;(function(){
+  var $$obj = ["fire-1", "balloon-1", "neon-1", "chocolate-1"];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index16 = 0, $$l = $$obj.length; pug_index16 < $$l; pug_index16++) {
+        var k = $$obj[pug_index16];
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/prompts/" + k + ".sm.webp", true, true)+" alt=\"\" width=\"480\" height=\"270\" loading=\"lazy\"") + "\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index16 in $$obj) {
+      $$l++;
+      var k = $$obj[pug_index16];
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/prompts/" + k + ".sm.webp", true, true)+" alt=\"\" width=\"480\" height=\"270\" loading=\"lazy\"") + "\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EAI Text Effect Prompts \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EPrompts to generate 3D, fire, neon and candy text with any AI image generator.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function () {\n  var base = {script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0]};\n  var conv = function (t, k) {\n    return Array.from(t).map(function (c) {\n      var n = c.charCodeAt(0), b = base[k];\n      if (n \u003E= 65 && n \u003C= 90) return String.fromCodePoint(b[0] + n - 65);\n      if (n \u003E= 97 && n \u003C= 122) return String.fromCodePoint(b[1] + n - 97);\n      if (k == \"circled\" && n \u003E= 49 && n \u003C= 57) return String.fromCodePoint(0x2460 + n - 49);\n      if (k == \"circled\" && n == 48) return \"\\u24EA\";\n      return c;\n    }).join(\"\");\n  };\n  var input = document.querySelector(\"#landing .widget input\");\n  var rows = Array.from(document.querySelectorAll(\".mt-landing-fancy [data-fancy]\"));\n  var update = function () {\n    var t = (input.value.trim() || \"Cool Text\").slice(0, 20);\n    rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });\n  };\n  input.addEventListener(\"input\", update);\n  update();\n})();\u003C\u002Fscript\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 }
 pug_html = pug_html + "\u003Cdiv id=\"top\" style=\"transform:translate(0,-80px)\"\u003E\u003C\u002Fdiv\u003E\u003Cbr\u003E\u003Cdiv class=\"text-center\"\u003E\u003Cdiv class=\"big\"\u003EThen, pick an effect you'd like to use\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 if (!isApi) {
@@ -622,15 +727,15 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-resources\"\u003E\u003Ch2\u003EMore 
 ;(function(){
   var $$obj = mtResources;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index13 = 0, $$l = $$obj.length; pug_index13 < $$l; pug_index13++) {
-        var r = $$obj[pug_index13];
+      for (var pug_index17 = 0, $$l = $$obj.length; pug_index17 < $$l; pug_index17++) {
+        var r = $$obj[pug_index17];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index13 in $$obj) {
+    for (var pug_index17 in $$obj) {
       $$l++;
-      var r = $$obj[pug_index13];
+      var r = $$obj[pug_index17];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -644,8 +749,8 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-effect-index d-none\" id=\"all-effec
 ;(function(){
   var $$obj = mtEffectList;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index14 = 0, $$l = $$obj.length; pug_index14 < $$l; pug_index14++) {
-        var d = $$obj[pug_index14];
+      for (var pug_index18 = 0, $$l = $$obj.length; pug_index18 < $$l; pug_index18++) {
+        var d = $$obj[pug_index18];
 pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
 if (effect && d.key == effect.key) {
 pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
@@ -659,15 +764,15 @@ pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
 ;(function(){
   var $$obj = d.tags;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index15 = 0, $$l = $$obj.length; pug_index15 < $$l; pug_index15++) {
-        var t = $$obj[pug_index15];
+      for (var pug_index19 = 0, $$l = $$obj.length; pug_index19 < $$l; pug_index19++) {
+        var t = $$obj[pug_index19];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index15 in $$obj) {
+    for (var pug_index19 in $$obj) {
       $$l++;
-      var t = $$obj[pug_index15];
+      var t = $$obj[pug_index19];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
     }
   }
@@ -679,9 +784,9 @@ pug_html = pug_html + "\u003C\u002Fli\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index14 in $$obj) {
+    for (var pug_index18 in $$obj) {
       $$l++;
-      var d = $$obj[pug_index14];
+      var d = $$obj[pug_index18];
 pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
 if (effect && d.key == effect.key) {
 pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
@@ -695,15 +800,15 @@ pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
 ;(function(){
   var $$obj = d.tags;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index16 = 0, $$l = $$obj.length; pug_index16 < $$l; pug_index16++) {
-        var t = $$obj[pug_index16];
+      for (var pug_index20 = 0, $$l = $$obj.length; pug_index20 < $$l; pug_index20++) {
+        var t = $$obj[pug_index20];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index16 in $$obj) {
+    for (var pug_index20 in $$obj) {
       $$l++;
-      var t = $$obj[pug_index16];
+      var t = $$obj[pug_index20];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
     }
   }
@@ -793,7 +898,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.Array :
         typeof Array !== 'undefined' ? Array : undefined, "JSON" in locals_for_with ?
         locals_for_with.JSON :
-        typeof JSON !== 'undefined' ? JSON : undefined, "asseturl" in locals_for_with ?
+        typeof JSON !== 'undefined' ? JSON : undefined, "alternates" in locals_for_with ?
+        locals_for_with.alternates :
+        typeof alternates !== 'undefined' ? alternates : undefined, "asseturl" in locals_for_with ?
         locals_for_with.asseturl :
         typeof asseturl !== 'undefined' ? asseturl : undefined, "b64img" in locals_for_with ?
         locals_for_with.b64img :
@@ -827,7 +934,13 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.isApi :
         typeof isApi !== 'undefined' ? isApi : undefined, "libLoader" in locals_for_with ?
         locals_for_with.libLoader :
-        typeof libLoader !== 'undefined' ? libLoader : undefined, "md5" in locals_for_with ?
+        typeof libLoader !== 'undefined' ? libLoader : undefined, "lng" in locals_for_with ?
+        locals_for_with.lng :
+        typeof lng !== 'undefined' ? lng : undefined, "lngName" in locals_for_with ?
+        locals_for_with.lngName :
+        typeof lngName !== 'undefined' ? lngName : undefined, "lngTag" in locals_for_with ?
+        locals_for_with.lngTag :
+        typeof lngTag !== 'undefined' ? lngTag : undefined, "md5" in locals_for_with ?
         locals_for_with.md5 :
         typeof md5 !== 'undefined' ? md5 : undefined, "mtEffectList" in locals_for_with ?
         locals_for_with.mtEffectList :
@@ -841,11 +954,21 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.nav :
         typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "pageUrl" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "ogLocale" in locals_for_with ?
+        locals_for_with.ogLocale :
+        typeof ogLocale !== 'undefined' ? ogLocale : undefined, "page" in locals_for_with ?
+        locals_for_with.page :
+        typeof page !== 'undefined' ? page : undefined, "pageUrl" in locals_for_with ?
         locals_for_with.pageUrl :
         typeof pageUrl !== 'undefined' ? pageUrl : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
-        typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "thumb" in locals_for_with ?
+        typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "secPath" in locals_for_with ?
+        locals_for_with.secPath :
+        typeof secPath !== 'undefined' ? secPath : undefined, "section" in locals_for_with ?
+        locals_for_with.section :
+        typeof section !== 'undefined' ? section : undefined, "sub" in locals_for_with ?
+        locals_for_with.sub :
+        typeof sub !== 'undefined' ? sub : undefined, "thumb" in locals_for_with ?
         locals_for_with.thumb :
         typeof thumb !== 'undefined' ? thumb : undefined, "thumbnail" in locals_for_with ?
         locals_for_with.thumbnail :

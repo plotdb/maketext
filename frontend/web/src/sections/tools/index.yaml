@@ -1,0 +1,5 @@
+# 工具區首頁 /tools/ ( 欄位見 backend/maketext/sections.ls )
+langs: [zh-tw, ja]
+name: {en: Tools, zh-tw: 工具, ja: ツール}
+title: {en: "Free Text Tools - QR Code, Barcode & Name Generator · maketext.io", zh-tw: "免費文字工具 - QR Code、條碼、姓名產生器 · maketext.io", ja: "無料テキストツール - QRコード・バーコード・名前ジェネレーター · maketext.io"}
+desc: {en: "Free online text tools that run in your browser: make and scan QR codes and barcodes, and generate names from official name statistics.", zh-tw: "在瀏覽器裡執行的免費文字工具: 產生與掃描 QR Code、條碼, 依各國官方統計產生姓名.", ja: "ブラウザで動く無料のテキストツール: QRコードやバーコードの作成と読み取り、各国の公式統計による名前の生成."}

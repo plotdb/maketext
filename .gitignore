@@ -61,3 +61,4 @@ context/cached
 !frontend/web/.bundle-dep/
 frontend/web/.bundle-dep/*
 !frontend/web/.bundle-dep/manifest.json
+frontend/web/static/js/prompts/.progress.json

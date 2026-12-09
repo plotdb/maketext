@@ -1,0 +1,8 @@
+//- view
+//- /symbols/ 區沒有自己 view 的頁面 ( backend/maketext/sections.ls ). 目前只有區首頁 ( 頁面列表 )
+extends /modules/mt/base.pug
+include /modules/mt/section.pug
+block body
+  +sectionIndex()
+  +nbr(5)
+  include /modules/mt/footer.pug

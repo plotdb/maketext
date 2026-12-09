@@ -1,0 +1,69 @@
+//- view
+//- AI 文字特效提詞庫的列表 /prompts/ ( backend/maketext/index.ls ), 依分類.
+//- locals: prompts ( static/js/prompts/meta.json: categories, styles, tool/maketext/build-prompts.ls 依 src/prompts.yaml 產生 )
+extends /modules/mt/base.pug
+block vars
+  -
+    var styles = prompts.styles;
+    var nExamples = styles.reduce(function(a, s) { return a + s.examples.length; }, 0);
+    title = "AI Text Effect Prompts - " + styles.length + " Tested Prompts for 3D, Fire, Neon & More · maketext.io";
+    description = "Copy-ready AI image prompts for text effects: fire, ice, gold, neon, graffiti, balloon, chocolate and more. Put in your own word, pick the colors, and see real examples for each prompt.";
+    url = "https://maketext.io/prompts/";
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle AI text prompts
+      h1 AI Text Effect Prompts
+      .mt-effect-desc #{styles.length} prompts for typographic art, each tested with #{nExamples} real images. Type your own word, choose colors and copy the prompt into your favorite image generator.
+      //- 搜尋與分類: 篩選下方的卡片 ( 見最後的 script )
+      .mt-prompt-search
+        i.fa.fa-search
+        input.form-control#mt-prompt-q(type="search",placeholder="Search prompts: gold, candy, neon...",aria-label="Search prompts")
+      .mt-prompt-cats
+        .btn.btn-sm.btn-dark(data-cat="") All
+        each c in prompts.categories
+          if styles.some(function(s) { return s.category == c.key; })
+            .btn.btn-sm.btn-outline-dark(data-cat=c.key)= c.name
+  #info: .inner.mt-prompt-info.mt-prompt-list
+    .mt-prompt-grid.mt-prompt-all
+      each s in styles
+        a.mt-prompt-card(href="/prompts/" + s.key + "/",data-cat=s.category,data-q=[s.key, s.name, s.desc].concat(s.tags || []).join(" ").toLowerCase())
+          img(src="/assets/prompts/" + s.examples[0].file.replace(".webp", ".sm.webp"),alt=s.name + " AI prompt example",loading="lazy",width=s.examples[0].width,height=s.examples[0].height)
+          b= s.name
+          span.text-muted= s.desc
+    .mt-prompt-none.text-muted(style="display:none") No prompts match. Try another word, or #[a(href="/prompts/") browse them all].
+    +nbr(3)
+    h2 How These Prompts Work
+    .sep
+    p Every prompt is a template: your text goes inside the quotes, and the colors, font style and background are options you can switch. The example images were made with the same prompts on an open model running on our own machine, so you know what to expect before you spend credits anywhere else.
+    p Need the text itself as a clean shape? #[a(href="/font-to-svg/") Convert your text to SVG or PNG] and use it as a reference image, or #[a(href="/") try 110+ live text effects] that you can edit and download right away.
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script.
+    (function () {
+      var btns = Array.from(document.querySelectorAll(".mt-prompt-cats [data-cat]"));
+      var cards = Array.from(document.querySelectorAll(".mt-prompt-all .mt-prompt-card"));
+      var q = document.getElementById("mt-prompt-q"), none = document.querySelector(".mt-prompt-none"), cat = "";
+      // 分類與搜尋字都符合才顯示; 搜尋字以空白分開, 每個字都要出現
+      var filter = function () {
+        var words = q.value.toLowerCase().split(/\s+/).filter(function (w) { return w; }), n = 0;
+        cards.forEach(function (c) {
+          var on = (!cat || c.dataset.cat == cat) && words.every(function (w) { return c.dataset.q.indexOf(w) >= 0; });
+          c.style.display = on ? "" : "none";
+          if (on) n++;
+        });
+        none.style.display = n ? "none" : "";
+      };
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (n) { n.classList.toggle("btn-dark", n == b); n.classList.toggle("btn-outline-dark", n != b); });
+          cat = b.dataset.cat;
+          filter();
+        });
+      });
+      q.addEventListener("input", filter);
+      // 風格頁的分類連結 ( /prompts/#<category> )
+      var h = btns.filter(function (b) { return b.dataset.cat && "#" + b.dataset.cat == location.hash; })[0];
+      if (h) h.click();
+    })();

@@ -43,7 +43,7 @@ if effect
         br
         a(href="/") or, browse all cool text effects
 else
-  #landing.text-center
+  #landing.text-center.mt-cbad-mini
     if !isApi
       include /modules/mt/carbon.pug
     .share
@@ -51,10 +51,10 @@ else
       a.mr-2(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io",style="font-size:0.9em;margin-top:-3px",target="_blank") facebook
       span.mr-2 /
       a(href="https://x.com/intent/post?url=https://maketext.io&text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG",target="_blank") x
-    .inner
+    .inner(class=isApi ? "" : "mt-landing-inner")
       .subtitle Let's make text cool again
       h1 #[span Cool Text] #[span Generator]#[img(src="/assets/img/landing/cool.png")]
-      +nbr(2)
+      +nbr(isApi ? 2 : 1)
       .widget
         big First, type some texts to start with:
         +nbr(2)
@@ -62,8 +62,47 @@ else
           input.form-control.input-lg(type="text", placeholder="for example, 'Cool Text!'")
           .input-group-append
             .btn.btn-action.btn-block(onclick="scrollto('#top')") Make Text #[span.cool Cooler]
-        br
-        a(href="/fancy/") or, show me more copyable 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!!
+        if isApi
+          br
+          a(href="/fancy/") or, show me more copyable 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!!
+        else
+          //- 導到 fancy text 與 AI 提詞庫. fancy 的範例隨上面輸入的文字改變 ( 見 landing.ls )
+          .mt-landing-more
+            a.mt-landing-card.mt-landing-fancy(href="/fancy/")
+              .mt-landing-show
+                each f in ["script", "fraktur", "circled", "sans"]
+                  div(data-fancy=f)
+              b Copyable Fancy Text #[i.fa.fa-angle-right]
+              span 100+ unicode styles to paste into Instagram, Discord and chats.
+            a.mt-landing-card.mt-landing-prompts(href="/prompts/")
+              .mt-landing-show
+                each k in ["fire-1", "balloon-1", "neon-1", "chocolate-1"]
+                  img(src="/assets/prompts/" + k + ".sm.webp",alt="",width="480",height="270",loading="lazy")
+              b AI Text Effect Prompts #[i.fa.fa-angle-right]
+              span Prompts to generate 3D, fire, neon and candy text with any AI image generator.
+          //- 數學字母的大寫 / 小寫起點 ( 這幾種是連續的, 沒有缺字 ), 圈圈另有數字
+          script.
+            (function () {
+              var base = {script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0]};
+              var conv = function (t, k) {
+                return Array.from(t).map(function (c) {
+                  var n = c.charCodeAt(0), b = base[k];
+                  if (n >= 65 && n <= 90) return String.fromCodePoint(b[0] + n - 65);
+                  if (n >= 97 && n <= 122) return String.fromCodePoint(b[1] + n - 97);
+                  if (k == "circled" && n >= 49 && n <= 57) return String.fromCodePoint(0x2460 + n - 49);
+                  if (k == "circled" && n == 48) return "\u24EA";
+                  return c;
+                }).join("");
+              };
+              var input = document.querySelector("#landing .widget input");
+              var rows = Array.from(document.querySelectorAll(".mt-landing-fancy [data-fancy]"));
+              var update = function () {
+                var t = (input.value.trim() || "Cool Text").slice(0, 20);
+                rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });
+              };
+              input.addEventListener("input", update);
+              update();
+            })();
 #top(style="transform:translate(0,-80px)")
 br
 .text-center: .big Then, pick an effect you'd like to use

@@ -17,7 +17,24 @@ doctype html
 - var webapp = null
 //- 頁首主選單 ( /modules/mt/nav.pug )
 - var nav = true
-html(lang="en")
+//- 多語: 符號 / 工具 / 占卜區 ( backend/maketext/sections.ls ) 的頁面以 locals 給 lng ( en / zh-tw / ja ... ), 其它頁面都是 en.
+//- t( 字串或 {en, zh-tw, ...} ) 取目前語言的文字 ( 沒有時用 en ); lurl( 網址, 語言 ) 加上語言前綴 ( en 不加 )
+- var lng = locals.lng || "en"
+- var lngTag = {en: "en", "zh-tw": "zh-Hant-TW", ja: "ja", ko: "ko", th: "th"}
+- var lngName = {en: "English", "zh-tw": "繁體中文", ja: "日本語", ko: "한국어", th: "ไทย"}
+- var ogLocale = {en: "en_US", "zh-tw": "zh_TW", ja: "ja_JP", ko: "ko_KR", th: "th_TH"}
+- function t(o) { return o == null ? "" : typeof o == "string" ? o : (o[lng] || o.en || ""); }
+- function lurl(u, l) { l = l || lng; return (l == "en" ? "" : "/" + l) + u; }
+//- 其它語言版本 ( hreflang 與選單的語言切換 ): [{lng, href}], 符號 / 工具 / 占卜區自動產生
+- var alternates = null
+if locals.section && locals.page
+  -
+    var secPath = "/" + section + "/" + (page.key == "index" ? "" : page.key + "/") + (locals.sub ? sub + "/" : "");
+    url = "https://maketext.io" + lurl(secPath);
+    if (page.title) { title = t(page.title); }
+    if (page.desc) { description = t(page.desc); }
+    alternates = ["en"].concat(page.langs || []).map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(secPath, l)}; });
+html(lang=lngTag[lng] || "en")
   include @/@loadingio/bootstrap.ext/index.pug
   include /modules/mt/mixins.pug
   block vars
@@ -34,7 +51,11 @@ html(lang="en")
       meta(name="robots", content="noindex")
     else
       link(rel="canonical", href=url)
-    meta(property="og:locale", content="en_US")
+      if alternates && alternates.length > 1
+        each a in alternates
+          link(rel="alternate", hreflang=lngTag[a.lng], href=a.href)
+        link(rel="alternate", hreflang="x-default", href=alternates[0].href)
+    meta(property="og:locale", content=ogLocale[lng] || "en_US")
     meta(property="og:image", content=thumbnail)
     meta(property="og:image:type", content=thumb.type)
     meta(property="og:image:width", content=thumb.width)

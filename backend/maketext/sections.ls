@@ -1,0 +1,69 @@
+require! <[fs path js-yaml]>
+# 符號 ( /symbols/ ), 工具 ( /tools/ ), 占卜 ( /fortune/ ) 三區的頁面, 以及各頁的多語版本 ( /<lng>/<section>/... )
+#
+# 每一頁是 frontend/web/src/sections/<section>/<page>.yaml ( 區首頁的 page 是 index ), 欄位:
+#   langs: 有哪些語言版本 ( en 以外, 例: [zh-tw, ja] ). en 一定有 ( 網址不加語言 )
+#   title / desc / name: 頁面標題 ( <title> ), meta description, 選單與卡片上的名稱. 字串或 {en, zh-tw, ja ...}
+#   subs: 子頁面的 key ( 選填, 例: 各國的姓名產生器 /tools/name-generator/japan/ ). 子頁沿用同一個 view, 以 sub 區分
+#   order: 區首頁列表的順序 ( 小的在前, 預設 100 ); hidden: true 不列在區首頁與 sitemap ( 做到一半的頁面 )
+#   其它欄位是該頁自己的資料 ( 例: 符號的分組 )
+# view: frontend/web/src/pug/<section>/<page>.pug, 沒有時用 <section>/default.pug ( 例: 只有資料的符號頁 )
+# view 的 locals: section, page ( 上述 yaml, 加上 key ), sub, lng ( en / zh-tw / ja ... ), pages ( 同區所有頁面, 依 order )
+# 翻譯以 t() 取 ( base.pug ), 網址以 lurl() 加語言前綴
+LNGS = <[zh-tw ja ko th]>
+SECTIONS = <[symbols tools fortune]>
+
+(backend) <- (->module.exports = it) _
+{app} = backend.route
+web = path.resolve __dirname, '../../frontend/web'
+
+# 讀 yaml, 檔案改變時才重新讀取
+cache = {}
+load = (file) ->
+  if !fs.exists-sync(file) => return null
+  mtime = fs.stat-sync(file).mtime-ms
+  if !cache[file] or cache[file].mtime != mtime =>
+    cache[file] = {mtime, data: js-yaml.load(fs.read-file-sync file, \utf8) or {}}
+  cache[file].data
+
+# 一區的所有頁面, 依 order
+pages-of = (section) ->
+  dir = path.join web, \src/sections, section
+  if !fs.exists-sync(dir) => return []
+  fs.readdir-sync(dir)
+    .filter -> /^[a-z0-9-]+\.yaml$/.test it
+    .map -> {key: it.replace(/\.yaml$/, '')} <<< load(path.join dir, it)
+    .sort (a, b) -> ((a.order ? 100) - (b.order ? 100)) or (if a.key < b.key => -1 else 1)
+
+view-of = (section, page) ->
+  if fs.exists-sync path.join(web, \.view, section, "#page.js") => "#section/#page.pug" else "#section/default.pug"
+
+# 頁面網址 ( 不含語言 )
+url-of = (section, page, sub) ->
+  "/#section/" + (if page == \index => '' else "#page/") + (if sub => "#sub/" else '')
+
+re = new RegExp "^(?:/(#{LNGS.join '|'}))?/(#{SECTIONS.join '|'})(?:/([a-z0-9-]+))?(?:/([a-z0-9-]+))?/?$"
+app.get re, (req, res, next) ->
+  [_, lng, section, page, sub] = re.exec req.path
+  page = page or \index
+  if !(p = load path.join(web, \src/sections, section, "#page.yaml")) => return next!
+  if lng and !((p.langs or []).includes lng) => return next!
+  if sub and !((p.subs or []).includes sub) => return next!
+  u = url-of section, page, sub
+  if req.path != (if lng => "/#lng#u" else u) => return res.redirect 301, (if lng => "/#lng#u" else u)
+  res.render view-of(section, page), {
+    section, sub, lng: lng or \en
+    page: {key: page} <<< p
+    pages: pages-of(section).filter(-> !it.hidden and it.key != \index)
+  }
+
+# sitemap 用: 所有頁面的網址 ( 含語言版本與子頁 )
+module.exports.urls = ->
+  ret = []
+  for section in SECTIONS
+    for p in pages-of(section) when !p.hidden
+      for sub in [null] ++ (p.subs or [])
+        u = url-of section, p.key, sub
+        ret.push u
+        for lng in (p.langs or []) => ret.push "/#lng#u"
+  ret

@@ -53,6 +53,77 @@
       &:focus
         box-shadow: none!important
 
+// 首頁: 輸入框下方導到 fancy text 與 AI 提詞庫的兩張卡片 ( landing.pug ), 內容較高
+#landing
+  // 下方有卡片, 整體重心偏下: 往上移 ( 置中區塊的下緣抬高 ), 上方留白少一點
+  .inner.mt-landing-inner
+    height: 560px
+    bottom: 10vh
+  // 廣告在右上角 ( .mt-cbad-mini ), 分享移到右下
+  .share
+    top: auto
+    bottom: 16px
+    font-size: 1.1em
+  .mt-landing-more
+    display: flex
+    justify-content: center
+    gap: 16px
+    max-width: 720px
+    margin: 40px auto 0
+  .mt-landing-card
+    width: 50%
+    min-width: 0
+    padding: 10px 10px 12px
+    background: #fff
+    border-radius: 10px
+    box-shadow: 0 2px 10px rgba(0,0,0,.08)
+    color: #333
+    text-align: left
+    text-decoration: none
+    line-height: 1.35
+    transition: transform .2s ease-in-out, box-shadow .2s ease-in-out
+    &:hover
+      transform: translateY(-3px)
+      box-shadow: 0 8px 20px rgba(0,0,0,.14)
+    b
+      display: block
+      margin-top: 10px
+      font-size: 1.05em
+      .fa
+        margin-left: 2px
+    span
+      display: block
+      font-size: .85em
+      color: #777
+  .mt-landing-show
+    height: 150px
+    border-radius: 6px
+    overflow: hidden
+  // fancy: 幾種樣式的範例文字
+  .mt-landing-fancy .mt-landing-show
+    display: flex
+    flex-direction: column
+    justify-content: space-around
+    padding: 6px 12px
+    background: linear-gradient(135deg, #f3e8ff, #e0f2ff)
+    font-size: 1.25em
+    div
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
+  // 提詞: 2x2 範例圖
+  .mt-landing-prompts .mt-landing-show
+    display: grid
+    grid-template-columns: 1fr 1fr
+    grid-template-rows: repeat(2, minmax(0, 1fr))
+    gap: 3px
+    img
+      display: block
+      width: 100%
+      height: 100%
+      min-height: 0
+      object-fit: cover
+
 #subscribe
   background: unquote('url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgdmlld0JveD0iMCAwIDEwIDEwIj48cGF0aCBkPSJNLTEwIC0xMEwyMCAyME0tMjAgLTEwTDEwIDIwTS0xMCAtMjBMMjAgMTAiIHN0cm9rZT0iI2ZhZmJmYyIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+)') #fdfffe
   box-shadow: 0 15px 20px rgba(0,0,0,.1)
@@ -100,6 +171,13 @@
         width: 120px
         top: -120px
         margin-left: -80px
+    .inner.mt-landing-inner
+      height: 680px
+    .mt-landing-more
+      flex-direction: column
+      margin: 24px 16px 0
+    .mt-landing-card
+      width: auto
     .inner .input-group
       max-width: 240px
       width: 90%

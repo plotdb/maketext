@@ -1,0 +1,113 @@
+//- view
+//- 單一風格的提詞頁 /prompts/<key>/ ( backend/maketext/index.ls ).
+//- locals: style ( static/js/prompts/meta.json 的一筆, tool/maketext/build-prompts.ls ), related ( 相關的風格 ), category ( 分類 )
+//- 提詞產生器: 文字與參數換進提詞 ( {text} / {<param>} ), 點範例圖則帶入該圖的文字與參數. 見下方 script
+extends /modules/mt/base.pug
+block vars
+  -
+    var ex = style.examples[0];
+    title = style.name + " Prompt - AI Text Effect Prompt with Examples · maketext.io";
+    description = style.desc + " Copy the AI image prompt, put in your own word and see " + style.examples.length + " real examples.";
+    url = "https://maketext.io/prompts/" + style.key + "/";
+    //- 給 script 的資料. < 換掉, 避免內容出現 </script>
+    var data = JSON.stringify({prompt: style.prompt, params: style.params, examples: style.examples.map(function(e) {
+      return {text: e.text, params: e.params, model: e.modelName, size: e.width + "×" + e.height, seed: e.seed};
+    })}).replace(/</g, "\\u003c");
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href="/prompts/#" + category.key) #[i.fa.fa-th-large] #{category.name} · AI text prompts
+      h1 #{style.name} Prompt
+      .mt-effect-desc= style.desc
+      .mt-prompt-stage
+        .mt-prompt-view
+          img.mt-prompt-main(src="/assets/prompts/" + ex.file,alt=style.name + " AI prompt example: " + ex.text,width=ex.width,height=ex.height)
+          .mt-prompt-thumbs
+            each e, i in style.examples
+              img(src="/assets/prompts/" + e.file.replace(".webp", ".sm.webp"),data-src="/assets/prompts/" + e.file,alt=style.name + " example: " + e.text,width=e.width,height=e.height,data-i=i,class=i == 0 ? "active" : "")
+          .mt-prompt-ex-meta.text-muted
+        .mt-prompt-builder.text-left
+          label
+            span Your text
+              i.fa.fa-info-circle.mt-prompt-tip(data-tip="Short words in capitals come out best. If a letter is wrong, just generate again.")
+            input.form-control#mt-prompt-text(type="text",value=ex.text,maxlength="40")
+          each p, k in style.params
+            label
+              span= p.label
+              select.form-control(data-param=k)
+                each o in p.options
+                  option(value=o)= o
+          .mt-prompt-out
+            textarea.form-control#mt-prompt-out(readonly,rows="9")
+            .btn.btn-dark.btn-block#mt-prompt-copy #[i.fa.fa-copy] Copy prompt
+  #info: .inner.mt-prompt-info
+    if related.length
+      h2 Related Prompts
+      .sep
+      .mt-prompt-grid
+        each s in related
+          a.mt-prompt-card(href="/prompts/" + s.key + "/")
+            img(src="/assets/prompts/" + s.examples[0].file.replace(".webp", ".sm.webp"),alt=s.name + " AI prompt example",loading="lazy",width=s.examples[0].width,height=s.examples[0].height)
+            b= s.name
+      +nbr(2)
+    h2 How to Use This Prompt
+    .sep
+    ol
+      li Type your word or short phrase in #[b Your text] and pick the options you like.
+      li Click #[b Copy prompt].
+      li Paste it into any AI image generator, such as ChatGPT, Gemini, Midjourney, FLUX, Ideogram or a model running on your own computer.
+      li Generate a few times and keep the one with the cleanest letters.
+    +nbr(2)
+    h2 The Prompt Template
+    .sep
+    p The words in braces are what the generator above replaces. Use it as a starting point for your own variations.
+    pre.mt-prompt-tpl= style.prompt
+    +nbr(2)
+    h2 Tips for Getting the Text Right
+    .sep
+    ul
+      li Keep it short. One to three words are spelled correctly far more often than a full sentence.
+      li Keep the quotes around your text and the words "exact word" in the prompt; they tell the model to write it letter by letter.
+      li Models that accept a reference image follow the letter shapes much more closely: #[a(href="/font-to-svg/") make your text as a PNG] in any font and attach it.
+      li Prefer a result you can edit? #[a(href="/") Our 110+ text effects] run right in your browser and download as PNG or SVG.
+    p.mt-4: a(href="/prompts/") &larr; all AI text effect prompts
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script#mt-prompt-data(type="application/json")!= data
+  script.
+    (function () {
+      var d = JSON.parse(document.getElementById("mt-prompt-data").textContent);
+      var $ = function (s) { return document.querySelector(s); };
+      var text = $("#mt-prompt-text"), out = $("#mt-prompt-out"), sels = Array.from(document.querySelectorAll("[data-param]"));
+      var update = function () {
+        var v = {text: text.value.trim() || d.examples[0].text};
+        sels.forEach(function (s) { v[s.dataset.param] = s.value; });
+        out.value = d.prompt.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; });
+      };
+      // 範例: 換大圖, 帶入文字與參數
+      var show = function (i) {
+        var e = d.examples[i], t = document.querySelectorAll(".mt-prompt-thumbs img");
+        $(".mt-prompt-main").src = t[i].dataset.src;
+        $(".mt-prompt-main").alt = t[i].alt;
+        t.forEach(function (n, j) { n.classList.toggle("active", i == j); });
+        text.value = e.text;
+        sels.forEach(function (s) { s.value = e.params[s.dataset.param]; });
+        $(".mt-prompt-ex-meta").textContent = "“" + e.text + "” made with " + e.model + " · " + e.size + " · seed " + e.seed;
+        update();
+      };
+      document.querySelector(".mt-prompt-thumbs").addEventListener("click", function (e) {
+        if (e.target.dataset.i) show(+e.target.dataset.i);
+      });
+      text.addEventListener("input", update);
+      sels.forEach(function (s) { s.addEventListener("change", update); });
+      $("#mt-prompt-copy").addEventListener("click", function () {
+        var btn = this;
+        navigator.clipboard.writeText(out.value).then(function () {
+          btn.innerHTML = '<i class="fa fa-check"></i> Copied';
+          setTimeout(function () { btn.innerHTML = '<i class="fa fa-copy"></i> Copy prompt'; }, 1500);
+        }, function () { out.select(); });
+        if (typeof gtag == "function") gtag("event", "prompt_copy", {style: location.pathname.split("/")[2]});
+      });
+      show(0);
+    })();
