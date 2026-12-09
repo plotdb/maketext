@@ -93,13 +93,13 @@ countries:
     surname: single
     h1: {en: American Name Generator, zh-tw: 美國人名產生器, ja: アメリカ人の名前ジェネレーター}
     title:
-      en: "American Name Generator - Random US First & Last Names · maketext.io"
+      en: "American Name Generator - Random US Names by Decade, 1880 to Today · maketext.io"
       zh-tw: "美國人名產生器 - 隨機產生美國英文名字與姓氏 · maketext.io"
       ja: "アメリカ人の名前ジェネレーター - 英語の名前と姓をランダム生成 · maketext.io"
     desc:
-      en: "Generate random American names from US Census data: 2,000 common first names and the top 2,000 of 162,253 surnames, weighted by how many people have them. Copy one or all."
-      zh-tw: "依美國人口普查資料隨機產生美國人名：2,000 個常見名字，以及 162,253 個姓氏中最常見的 2,000 個，依人數加權。可單個或全部複製。"
-      ja: "アメリカの国勢調査のデータから、よくある名前 2,000 件と、162,253 件の姓のうち上位 2,000 件を人数に応じた確率で組み合わせます。1件ずつでも、まとめてでもコピーできます。"
+      en: "Generate random American names from Social Security baby names (1880 to 2025) and the 2010 Census surnames, weighted by how many people have them. Pick the decade of birth, then copy one or all."
+      zh-tw: "依美國社會安全局 1880 到 2025 年的新生兒名字，以及 2010 年人口普查的姓氏，依人數加權隨機產生美國人名。可選出生年代，單個或全部複製。"
+      ja: "アメリカ社会保障局の1880〜2025年の赤ちゃんの名前と、2010年国勢調査の姓から、人数に応じた確率でアメリカ人の名前を作成。生まれた年代を選び、1件ずつでもまとめてでもコピーできます。"
     about:
       - en: "Most Americans have a first name, often a middle name, and a family name, written in that order: John Michael Smith. Children usually take the father's surname, but double-barreled and mother's surnames are legal everywhere."
         zh-tw: "大多數美國人有名字、常有一個中間名，再加上姓，依這個順序書寫，例如 John Michael Smith。孩子通常從父姓，但用雙姓或母姓在各州都合法。"
@@ -107,16 +107,16 @@ countries:
       - en: "The surnames show the country's immigration history: English names like Smith and Johnson lead, Spanish names such as Garcia, Rodriguez and Martinez are in the top 10, and German, Irish, Italian, Polish and Asian names all appear further down. The Census records surnames without accents or punctuation, so names like O'Brien and McDonald are written back with our own rules."
         zh-tw: "姓氏反映了移民的歷史：Smith、Johnson 等英格蘭姓氏居首，Garcia、Rodriguez、Martinez 等西班牙語姓氏也進了前十名，往後還有德國、愛爾蘭、義大利、波蘭與亞洲的姓氏。人口普查記錄的姓氏沒有重音與標點，O'Brien、McDonald 這類姓氏是我們依規則還原的寫法。"
         ja: "姓には移民の歴史が表れています。Smith や Johnson などイングランド系の姓が上位で、Garcia、Rodriguez、Martinez などスペイン語の姓もトップ10に入り、ドイツ系、アイルランド系、イタリア系、ポーランド系、アジア系の姓も続きます。国勢調査の姓にはアクセントや記号がないため、O'Brien や McDonald などは独自のルールで表記を戻しています。"
-      - en: "The first names come from the 1990 Census, which counted people of all ages, so classic names such as James, Mary, Robert and Linda are the most common."
-        zh-tw: "名字來自 1990 年的人口普查，統計的是當時所有年齡的人，所以 James、Mary、Robert、Linda 這類經典名字最常出現。"
-        ja: "名前は1990年の国勢調査によるもので、当時のあらゆる年代の人を数えているため、James、Mary、Robert、Linda のような定番の名前が多く出ます。"
+      - en: "First names follow the decade of birth. Mary and John led the 1880s, Mary, Linda, James and Michael the 1950s, Jessica, Jennifer and Christopher the 1980s, and Olivia, Emma, Liam and Noah lead the 2020s."
+        zh-tw: "名字跟著出生年代走：1880 年代以 Mary、John 最多，1950 年代是 Mary、Linda、James、Michael，1980 年代是 Jessica、Jennifer、Christopher，2020 年代則是 Olivia、Emma、Liam、Noah。"
+        ja: "名前は生まれた年代で大きく変わります。1880年代は Mary と John、1950年代は Mary、Linda、James、Michael、1980年代は Jessica、Jennifer、Christopher、2020年代は Olivia、Emma、Liam、Noah が上位です。"
     data:
-      en: "First names: the 1990 Census list of frequent first names (4,275 female and 1,219 male names; the 1,000 most common of each are used). Last names: the 2010 Census surname list (top 2,000)."
-      zh-tw: "名字：1990 年人口普查的常見名字清單（女生 4,275 個、男生 1,219 個，各取最常見的 1,000 個）。姓氏：2010 年人口普查的姓氏清單（取前 2,000 個）。"
-      ja: "名前：1990年国勢調査のよくある名前のリスト（女性 4,275件、男性 1,219件のうち、それぞれ上位 1,000件）。姓：2010年国勢調査の姓のリスト（上位 2,000件）。"
+      en: "First names: Social Security card applications for babies born in the US from 1880 to 2025 (names given to at least 5 babies a year), grouped by decade; the 533 most common names per decade and gender are used. Last names: the 2010 Census surname list (top 2,000)."
+      zh-tw: "名字：美國社會安全局 1880 到 2025 年在美國出生的新生兒社會安全卡申請資料（每年至少 5 個嬰兒取用的名字），依年代分組，每個年代、性別各取最常見的 533 個。姓氏：2010 年人口普查的姓氏清單（取前 2,000 個）。"
+      ja: "名前：アメリカ社会保障局の、1880〜2025年にアメリカで生まれた赤ちゃんの社会保障カード申請データ（その年に5人以上に付けられた名前）を年代別にまとめ、年代・性別ごとに上位 533件を使用。姓：2010年国勢調査の姓のリスト（上位 2,000件）。"
     sources:
-      - name: "U.S. Census Bureau, 1990 Census Names Files (frequently occurring first names)"
-        url: "https://www.census.gov/topics/population/genealogy/data/1990_census.html"
+      - name: "U.S. Social Security Administration, Popular Baby Names: national data"
+        url: "https://www.ssa.gov/oact/babynames/limits.html"
         license: Public domain (U.S. federal government work)
       - name: "U.S. Census Bureau, Frequently Occurring Surnames from the 2010 Census"
         url: "https://www.census.gov/topics/population/genealogy/data/2010_surnames.html"
