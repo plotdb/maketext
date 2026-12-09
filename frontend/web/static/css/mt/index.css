@@ -4987,6 +4987,12 @@ text {
   border-left: 1px solid #e0405e;
   border-right: 1px solid #e0405e;
 }
+.mt-sym.is-wrap .mt-sym-c {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.15;
+}
 .mt-sym.is-code .mt-sym-c {
   font-size: 11px !important;
   color: #e0405e;
@@ -5042,13 +5048,45 @@ text {
   padding: 0;
 }
 .mt-sym-recent .mt-sym-grid {
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
 }
 .mt-sym-recent .mt-sym {
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+  width: 44px;
+  height: 44px;
   min-height: 44px;
+  overflow: hidden;
 }
 .mt-sym-recent .mt-sym .mt-sym-c {
   font-size: 22px;
+}
+.mt-sym-recent .mt-sym.is-long {
+  width: auto;
+  max-width: 200px;
+  padding: 4px 10px;
+}
+.mt-sym-recent .mt-sym.is-long .mt-sym-c {
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.mt-sym-recent .mt-sym.is-ml {
+  width: auto;
+  max-width: 180px;
+  padding: 3px 8px;
+}
+.mt-sym-recent .mt-sym.is-ml .mt-sym-c {
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: left;
+  overflow: visible;
+}
+.mt-sym-recent .mt-sym.is-fw .mt-sym-c {
+  font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "MingLiU", sans-serif;
 }
 .mt-sym-none {
   font-size: 0.9em;
@@ -5129,9 +5167,41 @@ text {
   line-height: 1;
   white-space: pre;
 }
+.mt-sym-toast .mt-sym-toast-t {
+  flex-shrink: 0;
+  max-width: 50vw;
+}
 .mt-sym-toast small {
   color: #aaa;
   font-family: Menlo, Consolas, monospace;
+}
+.mt-sym-toast.is-long .mt-sym-toast-c {
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mt-sym-toast.is-ml {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+}
+.mt-sym-toast.is-ml .mt-sym-toast-c {
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.mt-sym-toast.is-ml .mt-sym-toast-t {
+  max-width: none;
+}
+.mt-sym-toast.is-fw .mt-sym-toast-c {
+  font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "MingLiU", sans-serif;
 }
 .mt-sym-seo .mt-sym-pre {
   display: inline-block;

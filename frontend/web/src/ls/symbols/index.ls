@@ -3,6 +3,8 @@
 #  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 就只是不顯示
 #  - 搜尋: 比對 data-q ( 字元, 碼位, 各語言名稱與關鍵字 ), 以空白分開的每個字都要出現; 沒有符號的分類一起隱藏
 #  - 分類跳轉: 捲到該分類 ( 扣掉固定在上方的搜尋列 )
+#  - 多行 ( ASCII 圖 ) / 很長的內容: 提示與最近複製改用等寬字型並縮小到放得下, 不列碼位
+#  - 格子 ( +symGroup 的 .mt-sym-c ) 放不下的寬符號 ( ﷽、長顏文字 ): 跨 2~3 格, 再縮小字, 還放不下就換行
 (->
   # 介面文字在最近複製的區塊上 ( +symRecent ), 沒有就不是符號頁
   recent = document.querySelector '.mt-sym-recent[data-copied]'
@@ -29,6 +31,16 @@
 
   # 碼位 ( U+2665 ), 給提示用
   hex = (c) -> Array.from(c).map(-> h = it.codePointAt(0).toString(16).toUpperCase!; "U+" + (\000 + h).slice(-(h.length >? 4))).join ' '
+  # 短的才列碼位, 同 _mixins.pug 的 brief
+  is-ml = (c) -> /\n/.test c
+  brief = (c) -> if is-ml(c) or Array.from(c).length > 8 => '' else hex c
+  # 含全形字的圖用中文字型 ( 每個字一樣寬 ), 否則用等寬字型
+  FW = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/
+  # 以 zoom 縮小到 w x h 之內 ( zoom 會影響排版, transform 不會 )
+  shrink = (n, w, h, min = 0.2) ->
+    n.style.zoom = ''
+    k = Math.min 1, w / (n.scrollWidth or 1), h / (n.scrollHeight or 1)
+    if k < 1 => n.style.zoom = Math.max(min, k)
 
   # 提示: 頁面下方, 1.6 秒後消失
   toast = document.createElement \div
@@ -36,8 +48,12 @@
   toast.setAttribute \role, \status
   document.body.appendChild toast
   handle = null
-  show-toast = (html) ->
+  # cls: is-ml ( 多行 ) / is-long ( 長字串 ) / is-fw ( 全形 )
+  show-toast = (html, cls = '') ->
+    toast.className = "mt-sym-toast #cls"
     toast.innerHTML = html
+    # 多行: 縮小到畫面寬度與 40% 高度之內
+    if (c = toast.querySelector '.is-ml .mt-sym-toast-c') => shrink c, window.innerWidth - 72, window.innerHeight * 0.4
     toast.classList.add \on
     if handle => clearTimeout handle
     handle := set-timeout (-> toast.classList.remove \on), 1600
@@ -54,7 +70,7 @@
     box.innerHTML = ''
     for it in list
       b = document.createElement \button
-      b <<< {type: \button, className: \mt-sym, title: (if it.n => "#{it.n} · " else '') + hex(it.c)}
+      b <<< {type: \button, className: \mt-sym, title: [it.n, brief(it.c)].filter(-> it).join(' · ')}
       b.dataset <<< {c: it.c, n: it.n or ''}
       s = document.createElement \span
       s.className = \mt-sym-c
@@ -63,8 +79,16 @@
         s.textContent = hex(it.c).split(' ').0.slice(2)
         b.classList.add \is-code
       else s.textContent = it.c
+      # 多行的圖: 等寬字型, 縮成小圖
+      if is-ml it.c
+        b.classList.add \is-ml
+        if FW.test it.c => b.classList.add \is-fw
       b.appendChild s
       box.appendChild b
+    # 放不下的 ( 長字串 ) 加寬, 字縮小並以 ... 截斷; 多行的縮到格子高度內. 先全部讀完再改, 避免反覆排版
+    cs = Array.from box.querySelectorAll '.mt-sym:not(.is-ml):not(.is-code) .mt-sym-c'
+    cs.filter(-> it.scrollWidth > it.clientWidth + 1).map(-> it.parentNode.classList.add \is-long)
+    for s in box.querySelectorAll '.is-ml .mt-sym-c' => shrink s, 160, 36
   add-recent = (c, n) ->
     list = [{c, n}] ++ load!.filter(-> it.c != c)
     save list.slice(0, MAX)
@@ -83,13 +107,16 @@
       .then ->
         n.classList.add \copied
         set-timeout (-> n.classList.remove \copied), 800
+        u = brief c
+        cls = if is-ml(c) => "is-ml#{if FW.test c => ' is-fw' else ''}" else if !u => \is-long else ''
         show-toast(
-          "<span class=\"mt-sym-toast-c\">#{esc c}</span><span><b>#{esc recent.dataset.copied}</b>" +
-          (if name => " · #{esc name}" else '') + " <small>#{hex c}</small></span>"
+          "<span class=\"mt-sym-toast-c\">#{esc c}</span><span class=\"mt-sym-toast-t\"><b>#{esc recent.dataset.copied}</b>" +
+          (if name => " · #{esc name}" else '') + (if u => " <small>#{u}</small>" else '') + "</span>",
+          cls
         )
       .catch -> show-toast "<span>#{esc recent.dataset.failed}</span>"
     add-recent c, name
-    if typeof(gtag) == \function => gtag \event, \symbol_copy, {page: location.pathname, symbol: c}
+    if typeof(gtag) == \function => gtag \event, \symbol_copy, {page: location.pathname, symbol: c.slice(0, 100)}
 
   # 搜尋
   input = bar and bar.querySelector 'input[type=search]'
@@ -124,4 +151,35 @@
     top = n.getBoundingClientRect!top + window.pageYOffset - bar.offsetHeight - 12
     window.scrollTo {top, behavior: \smooth}
     if history.replaceState => history.replaceState null, '', a.getAttribute(\href)
+
+  # 格子放不下的寬符號 ( 只處理 +symGroup 的一般格子; list 卡片與其它 view 自己的版面不動 ):
+  # 寬很多的跨 2~3 格, 再把字縮小到放得下 ( 最小 13px ), 還是放不下就換行. 視窗寬度改變 ( 手機轉向 ) 時重算
+  fit = ->
+    cs = Array.from root.querySelectorAll '.mt-sym-groups .mt-sym-grid:not(.mt-sym-list) > .mt-sym:not(.is-inv) > .mt-sym-c'
+    for s in cs when s.dataset.fit =>
+      s.style.fontSize = s.parentNode.style.gridColumn = ''
+      s.parentNode.classList.remove \is-wrap
+      delete s.dataset.fit
+    over = cs.filter(-> it.offsetParent and it.scrollWidth > it.clientWidth + 1).map(-> [it, it.scrollWidth / it.clientWidth])
+    for [s, r] in over
+      s.dataset.fit = 1
+      if r > 1.6 => s.parentNode.style.gridColumn = "span #{Math.min 3, Math.ceil(r / 1.4)}"
+    # 字寬不一定與字級成正比 ( emoji 等 ), 縮小後再量, 最多三次; 到最小字級還放不下就換行
+    for i from 0 til 3
+      over = over.map(([s]) -> s).filter(-> it.scrollWidth > it.clientWidth + 1)
+      if !over.length => break
+      over = over.map(-> [it, it.clientWidth / it.scrollWidth, parseFloat(getComputedStyle(it).fontSize)])
+      for [s, k, f] in over
+        if f <= 13 => s.parentNode.classList.add \is-wrap; continue
+        s.style.fontSize = "#{Math.max 13, Math.floor(f * k * 0.95)}px"
+    for [s] in over when s.scrollWidth > s.clientWidth + 1 => s.parentNode.classList.add \is-wrap
+  fit!
+  if document.fonts and document.fonts.ready => document.fonts.ready.then fit
+  vw = window.innerWidth
+  fit-handle = null
+  window.addEventListener \resize, ->
+    if window.innerWidth == vw => return
+    vw := window.innerWidth
+    clearTimeout fit-handle
+    fit-handle := set-timeout fit, 200
 )!

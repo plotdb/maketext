@@ -94,7 +94,11 @@ mixin symInit()
       // 文字段落: 空行分段
       var paras = function(o) { return t(o).split(/\n\s*\n/).map(function(s) { return s.trim(); }).filter(function(s) { return s; }); };
       var strip = function(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); };
-      return {ui: function(k) { return t(ui[k]); }, items: items, q: q, blocks: blocks, paras: paras, strip: strip, hex: hex};
+      // 短的才列碼位 ( 多行 / 很長的內容, 例: 顏文字、整串字元, 碼位一長串沒有用, 也會撐爆 tooltip ). 同 symbols/index.ls 的 brief
+      var brief = function(it) { return /\n/.test(it.c) || Array.from(it.c).length > 8 ? "" : it.cp; };
+      // tooltip: 名稱 · 碼位 ( 長內容只有名稱 )
+      var tip = function(it, n) { var u = brief(it); return [n, u].filter(function(x) { return x; }).join(" · ") || null; };
+      return {ui: function(k) { return t(ui[k]); }, items: items, q: q, blocks: blocks, paras: paras, strip: strip, hex: hex, brief: brief, tip: tip};
     })();
 
 //- 頂部: 回符號區的連結, h1, 說明. 傳入的 block 放在說明之後
@@ -152,14 +156,14 @@ mixin symGroup(g, level, prefix)
     .mt-sym-grid(class=g.layout == "list" ? "mt-sym-list" : null)
       each it in list
         - var n = t(it.n)
-        button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=S.q(it, g),title=(n ? n + " · " : "") + it.cp,class=it.inv ? "is-inv" : null)
+        button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=S.q(it, g),title=S.tip(it, n),class=it.inv ? "is-inv" : null)
           if it.inv
             span.mt-sym-c: span.mt-sym-w= it.c
           else
             span.mt-sym-c= it.c
           if g.layout == "list"
             span.mt-sym-n= n || it.label || ""
-            span.mt-sym-u #{it.cp}#{it.inv && it.label && n ? " · " + it.label : ""}
+            span.mt-sym-u #{S.brief(it)}#{it.inv && it.label && n ? " · " + it.label : ""}
           else if it.inv
             span.mt-sym-u= it.label || it.cp
 

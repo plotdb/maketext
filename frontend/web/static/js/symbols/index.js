@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, toast, handle, showToast, esc, load, save, renderRecent, addRecent, input, items, groups, blocks, none, filter;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, load, save, renderRecent, addRecent, input, items, groups, blocks, none, filter, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -46,13 +46,39 @@
       return "U+" + ('000' + h).slice(-((ref$ = h.length) > 4 ? ref$ : 4));
     }).join(' ');
   };
+  isMl = function(c){
+    return /\n/.test(c);
+  };
+  brief = function(c){
+    if (isMl(c) || Array.from(c).length > 8) {
+      return '';
+    } else {
+      return hex(c);
+    }
+  };
+  FW = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/;
+  shrink = function(n, w, h, min){
+    var k;
+    min == null && (min = 0.2);
+    n.style.zoom = '';
+    k = Math.min(1, w / (n.scrollWidth || 1), h / (n.scrollHeight || 1));
+    if (k < 1) {
+      return n.style.zoom = Math.max(min, k);
+    }
+  };
   toast = document.createElement('div');
   toast.className = 'mt-sym-toast';
   toast.setAttribute('role', 'status');
   document.body.appendChild(toast);
   handle = null;
-  showToast = function(html){
+  showToast = function(html, cls){
+    var c;
+    cls == null && (cls = '');
+    toast.className = "mt-sym-toast " + cls;
     toast.innerHTML = html;
+    if (c = toast.querySelector('.is-ml .mt-sym-toast-c')) {
+      shrink(c, window.innerWidth - 72, window.innerHeight * 0.4);
+    }
     toast.classList.add('on');
     if (handle) {
       clearTimeout(handle);
@@ -91,7 +117,7 @@
     }
   };
   renderRecent = function(it){
-    var list, box, i$, len$, b, ref$, s, results$ = [];
+    var list, box, i$, len$, b, ref$, s, cs, results$ = [];
     if (!recent) {
       return;
     }
@@ -104,7 +130,7 @@
       b = document.createElement('button');
       b.type = 'button';
       b.className = 'mt-sym';
-      b.title = (it.n ? it.n + " · " : '') + hex(it.c);
+      b.title = [it.n, brief(it.c)].filter(fn$).join(' · ');
       ref$ = b.dataset;
       ref$.c = it.c;
       ref$.n = it.n || '';
@@ -116,10 +142,29 @@
       } else {
         s.textContent = it.c;
       }
+      if (isMl(it.c)) {
+        b.classList.add('is-ml');
+        if (FW.test(it.c)) {
+          b.classList.add('is-fw');
+        }
+      }
       b.appendChild(s);
-      results$.push(box.appendChild(b));
+      box.appendChild(b);
+    }
+    cs = Array.from(box.querySelectorAll('.mt-sym:not(.is-ml):not(.is-code) .mt-sym-c'));
+    cs.filter(function(it){
+      return it.scrollWidth > it.clientWidth + 1;
+    }).map(function(it){
+      return it.parentNode.classList.add('is-long');
+    });
+    for (i$ = 0, len$ = (ref$ = box.querySelectorAll('.is-ml .mt-sym-c')).length; i$ < len$; ++i$) {
+      s = ref$[i$];
+      results$.push(shrink(s, 160, 36));
     }
     return results$;
+    function fn$(it){
+      return it;
+    }
   };
   addRecent = function(c, n){
     var list;
@@ -152,11 +197,16 @@
     c = n.dataset.c;
     name = n.dataset.n || '';
     copy(c).then(function(){
+      var u, cls;
       n.classList.add('copied');
       setTimeout(function(){
         return n.classList.remove('copied');
       }, 800);
-      return showToast(("<span class=\"mt-sym-toast-c\">" + esc(c) + "</span><span><b>" + esc(recent.dataset.copied) + "</b>") + (name ? " · " + esc(name) : '') + (" <small>" + hex(c) + "</small></span>"));
+      u = brief(c);
+      cls = isMl(c)
+        ? "is-ml" + (FW.test(c) ? ' is-fw' : '')
+        : !u ? 'is-long' : '';
+      return showToast(("<span class=\"mt-sym-toast-c\">" + esc(c) + "</span><span class=\"mt-sym-toast-t\"><b>" + esc(recent.dataset.copied) + "</b>") + (name ? " · " + esc(name) : '') + (u ? " <small>" + u + "</small>" : '') + "</span>", cls);
     })['catch'](function(){
       return showToast("<span>" + esc(recent.dataset.failed) + "</span>");
     });
@@ -164,7 +214,7 @@
     if (typeof gtag === 'function') {
       return gtag('event', 'symbol_copy', {
         page: location.pathname,
-        symbol: c
+        symbol: c.slice(0, 100)
       });
     }
   });
@@ -217,7 +267,7 @@
     input.addEventListener('input', filter);
   }
   if (bar) {
-    return bar.querySelector('.mt-sym-chips').addEventListener('click', function(e){
+    bar.querySelector('.mt-sym-chips').addEventListener('click', function(e){
       var a, n, top;
       if (!(a = e.target.closest('a'))) {
         return;
@@ -240,6 +290,78 @@
       }
     });
   }
+  fit = function(){
+    var cs, i$, len$, s, over, ref$, r, i, j$, k, f, results$ = [];
+    cs = Array.from(root.querySelectorAll('.mt-sym-groups .mt-sym-grid:not(.mt-sym-list) > .mt-sym:not(.is-inv) > .mt-sym-c'));
+    for (i$ = 0, len$ = cs.length; i$ < len$; ++i$) {
+      s = cs[i$];
+      if (s.dataset.fit) {
+        s.style.fontSize = s.parentNode.style.gridColumn = '';
+        s.parentNode.classList.remove('is-wrap');
+        delete s.dataset.fit;
+      }
+    }
+    over = cs.filter(function(it){
+      return it.offsetParent && it.scrollWidth > it.clientWidth + 1;
+    }).map(function(it){
+      return [it, it.scrollWidth / it.clientWidth];
+    });
+    for (i$ = 0, len$ = over.length; i$ < len$; ++i$) {
+      ref$ = over[i$], s = ref$[0], r = ref$[1];
+      s.dataset.fit = 1;
+      if (r > 1.6) {
+        s.parentNode.style.gridColumn = "span " + Math.min(3, Math.ceil(r / 1.4));
+      }
+    }
+    for (i$ = 0; i$ < 3; ++i$) {
+      i = i$;
+      over = over.map(fn$).filter(fn1$);
+      if (!over.length) {
+        break;
+      }
+      over = over.map(fn2$);
+      for (j$ = 0, len$ = over.length; j$ < len$; ++j$) {
+        ref$ = over[j$], s = ref$[0], k = ref$[1], f = ref$[2];
+        if (f <= 13) {
+          s.parentNode.classList.add('is-wrap');
+          continue;
+        }
+        s.style.fontSize = Math.max(13, Math.floor(f * k * 0.95)) + "px";
+      }
+    }
+    for (i$ = 0, len$ = over.length; i$ < len$; ++i$) {
+      s = over[i$][0];
+      if (s.scrollWidth > s.clientWidth + 1) {
+        results$.push(s.parentNode.classList.add('is-wrap'));
+      }
+    }
+    return results$;
+    function fn$(arg$){
+      var s;
+      s = arg$[0];
+      return s;
+    }
+    function fn1$(it){
+      return it.scrollWidth > it.clientWidth + 1;
+    }
+    function fn2$(it){
+      return [it, it.clientWidth / it.scrollWidth, parseFloat(getComputedStyle(it).fontSize)];
+    }
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fit);
+  }
+  vw = window.innerWidth;
+  fitHandle = null;
+  return window.addEventListener('resize', function(){
+    if (window.innerWidth === vw) {
+      return;
+    }
+    vw = window.innerWidth;
+    clearTimeout(fitHandle);
+    return fitHandle = setTimeout(fit, 200);
+  });
 })();
 function in$(x, xs){
   var i = -1, l = xs.length >>> 0;
