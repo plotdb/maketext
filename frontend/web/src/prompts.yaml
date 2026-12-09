@@ -326,6 +326,7 @@ styles:
     related: [neon, chrome, stamp]
 
   # ---- Elements ----
+
   - key: water
     name: Water Splash Text
     category: element
@@ -497,6 +498,7 @@ styles:
     related: [neon, hologram, bioluminescent]
 
   # ---- Materials ----
+
   - key: steel
     name: Brushed Steel Text
     category: material
@@ -671,6 +673,7 @@ styles:
     related: [embroidery, wood, western]
 
   # ---- 3D & Inflated ----
+
   - key: clay
     name: Clay Text
     category: 3d
@@ -830,6 +833,7 @@ styles:
     related: [blocks, pixel, low-poly]
 
   # ---- Neon & Light ----
+
   - key: hologram
     name: Hologram Text
     category: light
@@ -994,6 +998,7 @@ styles:
     related: [marquee, pixel, neon]
 
   # ---- Street & Art ----
+
   - key: watercolor
     name: Watercolor Text
     category: art
@@ -1155,6 +1160,7 @@ styles:
     related: [mosaic, glass, diamond]
 
   # ---- Food & Candy ----
+
   - key: frosting
     name: Donut Frosting Text
     category: food
@@ -1316,6 +1322,7 @@ styles:
     related: [chocolate, cheese, gold]
 
   # ---- Retro ----
+
   - key: synthwave
     name: Synthwave Text
     category: retro
@@ -1478,6 +1485,7 @@ styles:
     related: [gold, marble, marquee]
 
   # ---- Nature ( 併在 Elements, tag: nature ) ----
+
   - key: flower
     name: Flower Text
     category: element
@@ -1648,6 +1656,7 @@ styles:
     related: [water, bioluminescent, flower]
 
   # ---- Paper & Craft ( 併在 Materials, tag: craft ) ----
+
   - key: paper-cut
     name: Layered Paper Cut Text
     category: material
@@ -1812,6 +1821,7 @@ styles:
   # ==== 第三批 ( 7 類各 9 個, 加 Holiday & Seasonal 18 個 ) ====
 
   # ---- Elements ----
+
   - key: snow
     name: Snow Text
     category: element
@@ -2039,6 +2049,386 @@ styles:
     related: [moss, autumn, bioluminescent]
 
   # ---- Materials ----
+
+  - key: disintegrate
+    name: Disintegrating Text
+    category: element
+    desc: Letters breaking apart into drifting dust and particles on one side. Dramatic for movie titles, gaming and endings.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, solid {color} letters whose right side disintegrates into thousands of tiny drifting particles and dust flakes blowing away in the wind, the left side still crisp and intact, cinematic lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Letter color
+        options: [charcoal gray, white, gold, glowing orange]
+      background:
+        label: Background
+        options: [dark gray gradient, pure black, misty white]
+    examples:
+      - text: GONE
+      - text: FADE AWAY
+        color: gold
+      - text: THE END
+        background: misty white
+    related: [smoke, sand, shattered]
+
+  - key: raindrop
+    name: Raindrop Text
+    category: element
+    tags: [nature]
+    desc: Letters formed by clear water droplets beaded on glass. Fresh and calm for rainy-day posts, skincare and nature brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by clusters of clear round water droplets beaded on a {color} glass surface, each droplet refracting light, a few tiny drops scattered around, macro photography, shallow depth of field, {background} background behind the glass, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, flowing cursive script, bold sans-serif]
+      color:
+        label: Glass tint
+        options: [clear, blue tinted, green tinted, foggy]
+      background:
+        label: Background
+        options: [gray rainy sky, soft green foliage, blurred city lights]
+    examples:
+      - text: RAIN
+      - text: FRESH
+        color: green tinted
+      - text: CALM
+        background: blurred city lights
+    related: [water, bubble, underwater]
+
+  - key: moon
+    name: Moon Text
+    category: element
+    tags: [space]
+    desc: Letters carved from gray lunar rock with craters and dust. Great for space themes, night events and sci-fi titles.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, chunky 3D letters made of {color} lunar rock, covered with small impact craters, fine moon dust and rough surface texture, harsh sunlight from one side with deep shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy rounded sans-serif, bold geometric sans-serif]
+      color:
+        label: Moon rock
+        options: [pale gray, warm beige, blood red, icy blue]
+      background:
+        label: Background
+        options: [black starry space, earthrise over horizon, dark navy night]
+    examples:
+      - text: LUNAR
+      - text: MOONSHOT
+        background: earthrise over horizon
+      - text: ECLIPSE
+        color: blood red
+    related: [galaxy, constellation, stone]
+
+  - key: feather
+    name: Feather Text
+    category: element
+    tags: [nature]
+    desc: Letters covered in soft layered feathers. Light and elegant for fashion, boho brands and dreamy invitations.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters densely covered in soft overlapping {color} feathers following the letter shapes, delicate fluffy barbs, a few loose feathers floating around, soft diffused light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, elegant serif, bold rounded sans-serif]
+      color:
+        label: Feathers
+        options: [white, peacock blue and green, pink, rainbow parrot]
+      background:
+        label: Background
+        options: [soft cream, pale blue sky, dark charcoal]
+    examples:
+      - text: LIGHT
+      - text: FLY
+        color: peacock blue and green
+      - text: DREAM
+        background: dark charcoal
+    related: [fur, cloud, butterfly]
+
+  - key: butterfly
+    name: Butterfly Text
+    category: element
+    tags: [nature]
+    desc: Letters made of dozens of colorful butterflies, some taking flight. Whimsical for spring, gardens and kids' events.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter formed by dozens of small {color} butterflies densely packed together so the letter shapes stay clear, a few butterflies fluttering away from the edges, delicate wing patterns, soft natural light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold rounded sans-serif, elegant serif]
+      color:
+        label: Butterflies
+        options: [blue morpho, orange monarch, pastel mixed, white]
+      background:
+        label: Background
+        options: [soft white, blurred flower garden, pale green]
+    examples:
+      - text: SPRING
+      - text: FREE
+        color: orange monarch
+      - text: BLOOM
+        background: blurred flower garden
+    related: [flower, feather, cherry-blossom]
+
+  - key: cactus
+    name: Cactus Text
+    category: element
+    tags: [nature]
+    desc: Letters shaped as green desert cacti with spines and a few blooms. Fun for summer, western and plant shop graphics.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter shaped as a ribbed green saguaro cactus with small white spines, a few {color} cactus flowers blooming on top, standing in desert sand, warm sunlight, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy slab serif, bold sans-serif]
+      color:
+        label: Flowers
+        options: [pink, yellow, red, white]
+      background:
+        label: Background
+        options: [desert sunset, pale sand, clear blue sky]
+    examples:
+      - text: DESERT
+      - text: HOLA
+        color: yellow
+      - text: SHARP
+        background: clear blue sky
+    related: [sand, western, grass]
+
+  - key: bamboo
+    name: Bamboo Text
+    category: element
+    tags: [nature]
+    desc: Letters built from green bamboo stalks with leaves. Calm and natural for spas, eco brands and Asian-inspired designs.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters built from segmented {color} bamboo stalks with visible nodes, small bamboo leaves sprouting at the joints, natural texture, soft daylight, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, brush stroke, bold condensed sans-serif]
+      color:
+        label: Bamboo
+        options: [fresh green, dried golden, dark black, green and yellow striped]
+      background:
+        label: Background
+        options: [misty bamboo forest, white, zen sand garden]
+    examples:
+      - text: ZEN
+      - text: NATURE
+        color: dried golden
+      - text: BALANCE
+        background: zen sand garden
+    related: [wood, grass, jungle]
+
+  - key: dandelion
+    name: Dandelion Text
+    category: element
+    tags: [nature]
+    desc: Letters made of fluffy dandelion seeds that drift away in the breeze. Gentle for wishes, quotes and spring posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of countless fluffy {color} dandelion seed heads packed tightly together, some seeds detaching and floating away in the breeze, backlit soft glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, flowing cursive script, bold sans-serif]
+      color:
+        label: Seeds
+        options: [white, golden, pale silver, pastel pink]
+      background:
+        label: Background
+        options: [sunny green meadow, dark teal, golden sunset sky]
+    examples:
+      - text: WISH
+      - text: BREATHE
+        background: golden sunset sky
+      - text: HOPE
+        color: golden
+    related: [flower, cloud, feather]
+
+  - key: constellation
+    name: Constellation Text
+    category: element
+    tags: [space]
+    desc: Letters drawn as star constellations with thin connecting lines. Mystical for astrology, night events and science themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter drawn as a star constellation, bright {color} stars at the corners connected by thin glowing lines, faint star chart grid, scattered tiny stars, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [geometric sans-serif, elegant serif, bold sans-serif]
+      color:
+        label: Stars
+        options: [white, gold, pale blue, pink]
+      background:
+        label: Background
+        options: [deep navy night sky, black, purple twilight]
+    examples:
+      - text: ZODIAC
+      - text: STARS
+        color: gold
+      - text: LEO
+        background: purple twilight
+    related: [galaxy, moon, stardust]
+
+  - key: underwater
+    name: Underwater Text
+    category: element
+    tags: [nature]
+    desc: Letters resting on the sea floor with sun rays, fish and bubbles. Deep and dreamy for ocean, diving and travel themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters resting on a sandy sea floor deep underwater, sun rays streaming down from the surface, small tropical fish and rising bubbles around the letters, a little seaweed, caustic light patterns, {background} water, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy rounded sans-serif, chunky slab serif]
+      color:
+        label: Letters
+        options: [weathered stone, coral pink, sunken gold, white]
+      background:
+        label: Water
+        options: [clear turquoise, deep blue, murky green]
+    examples:
+      - text: DIVE
+      - text: OCEAN
+        background: deep blue
+      - text: TREASURE
+        color: sunken gold
+    related: [water, coral, caustics]
+
+  - key: slime
+    name: Slime Text
+    category: element
+    desc: Gooey dripping slime letters with glossy blobs. Gross-fun for kids, gaming, toxic themes and Halloween.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of thick glossy {color} slime, gooey drips oozing down from the bottom of each letter, small slime puddles and blobs, wet shiny highlights, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy bubble lettering, bold sans-serif]
+      color:
+        label: Slime color
+        options: [toxic green, purple, pink, glow-in-the-dark yellow]
+      background:
+        label: Background
+        options: [black, white, dark purple]
+    examples:
+      - text: SLIME
+      - text: GROSS
+        color: purple
+      - text: TOXIC
+        background: white
+    related: [jelly, lava, halloween]
+
+  - key: mud
+    name: Mud Text
+    category: element
+    desc: Letters splattered in thick wet mud with dirt clumps. Rugged for off-road, sports, outdoor and adventure brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters heavily caked and splattered with thick wet brown mud, dripping mud and dirt clumps, splash marks around, gritty texture, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, heavy stencil, rough distressed sans-serif]
+      color:
+        label: Letter color
+        options: [white, orange, steel gray, army green]
+      background:
+        label: Background
+        options: [muddy ground, dark gray, tire tracks in dirt]
+    examples:
+      - text: OFF ROAD
+      - text: RALLY
+        color: orange
+      - text: DIRTY
+        background: tire tracks in dirt
+    related: [sand, concrete, stone]
+
+  - key: sunset
+    name: Sunset Text
+    category: element
+    desc: Letters filled with a glowing sunset sky over the sea. Warm and nostalgic for travel, summer and inspirational quotes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with a glowing {color} sunset sky, the sun setting into the sea inside the letters, soft clouds and palm silhouettes, warm golden glow around the edges, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, flowing cursive script, heavy rounded sans-serif]
+      color:
+        label: Sky colors
+        options: [orange and pink, purple and gold, red and yellow, pastel peach and lilac]
+      background:
+        label: Background
+        options: [white, dark navy, sandy beige]
+    examples:
+      - text: SUNSET
+      - text: ALOHA
+        color: purple and gold
+      - text: ESCAPE
+        background: dark navy
+    related: [summer, solar, synthwave]
+
+  - key: ink-water
+    name: Ink in Water Text
+    category: element
+    desc: Letters blooming into clouds of ink swirling through water. Artistic and fluid for perfume, music and editorial design.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by {color} ink dropped into clear water, soft billowing ink clouds and delicate swirling tendrils flowing from each letter, fluid motion frozen in time, high speed photography, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold sans-serif, flowing cursive script]
+      color:
+        label: Ink color
+        options: [black, deep blue, crimson red, multicolor]
+      background:
+        label: Background
+        options: [white, pale gray, black]
+    examples:
+      - text: FLOW
+      - text: ESSENCE
+        color: crimson red
+      - text: DRIFT
+        background: black
+    related: [smoke, water, ink-brush]
+
+  - key: cracked-earth
+    name: Cracked Earth Text
+    category: element
+    tags: [nature]
+    desc: Letters split into dry cracked ground under a hot sun. Strong for drought, climate, desert and survival themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} dry cracked earth, deep crack lines splitting each letter into parched clay plates, a few dry grass tufts, harsh hot sunlight, top view, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, heavy slab serif, bold sans-serif]
+      color:
+        label: Earth color
+        options: [sandy brown, red clay, pale gray, dark brown]
+      background:
+        label: Background
+        options: [cracked desert floor, plain sand, dark soil]
+    examples:
+      - text: DROUGHT
+      - text: SURVIVE
+        color: red clay
+      - text: DRY
+        background: dark soil
+    related: [stone, sand, mud]
+
+  - key: seashell
+    name: Seashell Text
+    category: element
+    tags: [nature]
+    desc: Letters arranged from seashells, starfish and pebbles on the beach. Breezy for summer, coastal decor and holiday posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter arranged from small {color} seashells, scallops, tiny starfish and smooth pebbles packed together so the letter shapes stay clear, top view, bright sunlight, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold rounded sans-serif, elegant serif]
+      color:
+        label: Shells
+        options: [cream and pink, white, pearly mixed, orange and coral]
+      background:
+        label: Background
+        options: [wet beach sand, light driftwood, turquoise shallow water]
+    examples:
+      - text: BEACH
+      - text: COAST
+        color: white
+      - text: SUMMER
+        background: turquoise shallow water
+    related: [sand, coral, pearl]
+
   - key: copper
     name: Copper Patina Text
     category: material
@@ -2263,6 +2653,377 @@ styles:
     related: [paper-cut, origami, embroidery]
 
   # ---- 3D ----
+
+  - key: liquid-metal
+    name: Liquid Metal Text
+    category: material
+    desc: Molten mirror-like metal letters flowing and dripping. Sleek for tech, music covers and futuristic brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of flowing liquid {color} metal like mercury, smooth molten surface with perfect mirror reflections, droplets splashing and drips falling from the letters, studio lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, bold sans-serif, flowing cursive script]
+      color:
+        label: Metal
+        options: [silver, gold, iridescent, black chrome]
+      background:
+        label: Background
+        options: [dark gray, white, deep blue]
+    examples:
+      - text: FLUID
+      - text: MOLTEN
+        color: gold
+      - text: FUTURE
+        background: white
+    related: [chrome, ferrofluid, gold]
+
+  - key: brick
+    name: Brick Text
+    category: material
+    desc: Solid letters built from stacked red bricks and mortar. Sturdy for construction, real estate and urban signs.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 3D letters built from stacked {color} bricks with gray mortar lines, realistic weathered brick texture, a few chipped corners, natural daylight with soft shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold blocky sans-serif, heavy slab serif, bold condensed sans-serif]
+      color:
+        label: Bricks
+        options: [classic red, white painted, yellow, dark brown]
+      background:
+        label: Background
+        options: [light concrete, city street, clear sky]
+    examples:
+      - text: BUILD
+      - text: HOME
+        color: white painted
+      - text: STRONG
+        background: city street
+    related: [concrete, stone, blocks]
+
+  - key: felt
+    name: Felt Text
+    category: material
+    tags: [craft]
+    desc: Soft handmade felt letters with visible stitching. Cozy and crafty for kids, nurseries and handmade shops.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters cut from thick soft {color} felt fabric, fuzzy wool fiber texture, visible hand stitching around the edges, layered felt pieces, soft studio light, on {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, chunky slab serif, bold sans-serif]
+      color:
+        label: Felt colors
+        options: [bright rainbow, pastel, red and green, earth tones]
+      background:
+        label: Background
+        options: [white felt, light wood table, gray wool]
+    examples:
+      - text: HELLO
+      - text: BABY
+        color: pastel
+      - text: CRAFT
+        background: light wood table
+    related: [knitted, embroidery, plush]
+
+  - key: cork
+    name: Cork Text
+    category: material
+    desc: Letters cut from natural cork with its speckled grain. Warm and earthy for wine bars, eco brands and boards.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, thick letters cut from natural {color} cork, speckled porous cork grain texture, clean cut edges, soft natural light with gentle shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, chunky slab serif, bold rounded sans-serif]
+      color:
+        label: Cork
+        options: [light natural, dark roasted, mixed light and dark]
+      background:
+        label: Background
+        options: [white, dark green, wine cellar wood]
+    examples:
+      - text: WINE
+      - text: NATURAL
+        color: dark roasted
+      - text: CHEERS
+        background: wine cellar wood
+    related: [wood, cardboard, leather]
+
+  - key: rope
+    name: Rope Text
+    category: material
+    desc: Letters formed from twisted rope with knots and frayed ends. Nautical for sailing, beach bars and rustic signs.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, letters formed from thick twisted {color} rope, visible braided fibers, a few sailor knots and frayed ends, realistic texture, soft daylight, on {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [flowing cursive script, bold sans-serif, bold rounded sans-serif]
+      color:
+        label: Rope
+        options: [natural jute, white cotton, navy and white, red]
+      background:
+        label: Background
+        options: [weathered dock planks, sandy beach, dark navy]
+    examples:
+      - text: SAIL
+      - text: AHOY
+        color: navy and white
+      - text: HARBOR
+        background: sandy beach
+    related: [wicker, knitted, wood]
+
+  - key: wicker
+    name: Wicker Text
+    category: material
+    tags: [craft]
+    desc: Letters woven from rattan and wicker like a basket. Natural and boho for home decor, picnics and summer brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, chunky 3D letters woven from {color} wicker rattan strips in a tight basket weave pattern, natural fiber texture, warm sunlight with soft shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, bold sans-serif, chunky slab serif]
+      color:
+        label: Wicker
+        options: [natural honey, white washed, dark brown, natural and black]
+      background:
+        label: Background
+        options: [cream linen, light terracotta, green garden]
+    examples:
+      - text: PICNIC
+      - text: BOHO
+        color: white washed
+      - text: HOME
+        background: light terracotta
+    related: [rope, bamboo, wood]
+
+  - key: fur
+    name: Furry Text
+    category: material
+    desc: Fluffy letters covered in soft long fur. Cuddly and playful for pets, winter fashion and cute characters.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, puffy 3D letters covered in soft fluffy {color} fur, long individual hairs visible, gently ruffled, soft studio light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy bubble lettering, bold sans-serif]
+      color:
+        label: Fur
+        options: [pink, white, leopard print, rainbow]
+      background:
+        label: Background
+        options: [pastel pink, light gray, black]
+    examples:
+      - text: FLUFFY
+      - text: WILD
+        color: leopard print
+      - text: CUTE
+        background: black
+    related: [plush, feather, velvet]
+
+  - key: jade
+    name: Jade Text
+    category: material
+    desc: Carved translucent jade letters with soft polish. Refined for luxury, Asian-inspired designs and wellness brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters carved from translucent polished {color} jade stone, natural cloudy veins, smooth glossy surface with soft subsurface glow, delicate carved edges, {background} background, soft studio light, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold sans-serif, brush stroke]
+      color:
+        label: Jade
+        options: [imperial green, pale celadon, white mutton fat, lavender]
+      background:
+        label: Background
+        options: [dark wood, black silk, white]
+    examples:
+      - text: FORTUNE
+      - text: SERENE
+        color: pale celadon
+      - text: JADE
+        background: black silk
+    related: [marble, porcelain, pearl]
+
+  - key: amber
+    name: Amber Text
+    category: material
+    desc: Glowing golden amber letters with tiny trapped bubbles. Warm and ancient for natural brands, museums and fantasy.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of translucent polished {color} amber resin, warm light glowing through, tiny trapped air bubbles and small leaf fragments inside, smooth glossy surface, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy serif, bold rounded sans-serif]
+      color:
+        label: Amber
+        options: [golden honey, deep cognac, pale lemon, cherry red]
+      background:
+        label: Background
+        options: [dark charcoal, rough stone, warm white]
+    examples:
+      - text: ANCIENT
+      - text: WARM
+        color: deep cognac
+      - text: FOSSIL
+        background: rough stone
+    related: [honey, glass, jade]
+
+  - key: opal
+    name: Opal Text
+    category: material
+    desc: Polished opal letters flashing with rainbow fire. Magical for jewelry, fantasy and dreamy beauty brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of polished {color} opal gemstone, vivid play of color with flashes of rainbow fire inside, smooth domed glossy surface, sparkling highlights, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold rounded sans-serif, bold sans-serif]
+      color:
+        label: Opal
+        options: [white milky, black, blue fire, pink]
+      background:
+        label: Background
+        options: [black velvet, soft white, deep purple]
+    examples:
+      - text: MAGIC
+      - text: RARE
+        color: black
+      - text: SHINE
+        background: soft white
+    related: [pearl, diamond, geode]
+
+  - key: wax
+    name: Melting Wax Text
+    category: material
+    desc: Candle wax letters slowly melting with thick drips. Moody for horror, art posters and "melting" themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} candle wax melting downward, thick glossy wax drips running off the bottom and pooling below, soft warm light, slightly sagging shapes, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy serif, bold rounded sans-serif]
+      color:
+        label: Wax
+        options: [ivory, deep red, black, pastel pink]
+      background:
+        label: Background
+        options: [dark wood table, black, pale gray]
+    examples:
+      - text: MELT
+      - text: DRIP
+        color: deep red
+      - text: SLOWLY
+        background: pale gray
+    related: [candles, slime, lava]
+
+  - key: crumpled-paper
+    name: Crumpled Paper Text
+    category: material
+    desc: Letters printed on crumpled, wrinkled paper. Raw and handmade for zines, grunge posters and editorial design.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} paper that has been crumpled and flattened again, deep creases and wrinkles across every letter, soft shadows in the folds, realistic paper texture, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, bold sans-serif, typewriter serif]
+      color:
+        label: Paper
+        options: [white, kraft brown, newsprint, bright red]
+      background:
+        label: Background
+        options: [light gray, black, wooden desk]
+    examples:
+      - text: DRAFT
+      - text: REWRITE
+        color: kraft brown
+      - text: IDEAS
+        background: black
+    related: [paper-cut, newspaper, cardboard]
+
+  - key: chain
+    name: Chain Text
+    category: material
+    desc: Letters built from heavy interlocking metal chain links. Tough for streetwear, rock bands and hip-hop covers.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, letters formed from heavy interlocking {color} chain links laid along each stroke, realistic metal reflections, studio lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, flowing cursive script, blackletter]
+      color:
+        label: Metal
+        options: [polished silver, gold, black iron, rusty steel]
+      background:
+        label: Background
+        options: [black, dark concrete, white]
+    examples:
+      - text: LOCKED
+      - text: BOSS
+        color: gold
+      - text: HEAVY
+        background: dark concrete
+    related: [chrome, steel, gold]
+
+  - key: lace
+    name: Lace Text
+    category: material
+    desc: Delicate letters of intricate white lace. Romantic and elegant for weddings, lingerie brands and invitations.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of delicate intricate {color} lace with fine floral patterns and openwork holes, soft fabric texture, gentle shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, flowing cursive script, bold serif]
+      color:
+        label: Lace
+        options: [white, ivory, black, blush pink]
+      background:
+        label: Background
+        options: [soft pink satin, dark navy, cream]
+    examples:
+      - text: BRIDE
+      - text: ROMANCE
+        color: black
+      - text: GRACE
+        background: dark navy
+    related: [embroidery, velvet, wedding]
+
+  - key: terrazzo
+    name: Terrazzo Text
+    category: material
+    desc: Letters in speckled terrazzo with colorful stone chips. Modern and playful for interiors, cafes and design studios.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, thick 3D letters made of polished terrazzo, {color} stone and marble chips set in a smooth base, matte finish, clean soft studio light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, chunky slab serif, bold rounded sans-serif]
+      color:
+        label: Chips
+        options: [colorful pastel, black and gray, terracotta and green, gold flecked]
+      background:
+        label: Background
+        options: [off white, sage green, terracotta]
+    examples:
+      - text: STUDIO
+      - text: MODERN
+        color: black and gray
+      - text: CAFE
+        background: sage green
+    related: [marble, concrete, mosaic]
+
+  - key: circuit-board
+    name: Circuit Board Text
+    category: material
+    desc: Letters etched as printed circuit boards with traces and chips. Techy for engineering, hackathons and electronics.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} printed circuit board, fine copper traces, solder pads, tiny microchips and components, glowing data paths running along the traces, macro detail, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, bold condensed sans-serif, monospace]
+      color:
+        label: Board
+        options: [green, blue, black, purple]
+      background:
+        label: Background
+        options: [dark navy, black, electronic workbench]
+    examples:
+      - text: TECH
+      - text: HACK
+        color: black
+      - text: CODE
+        background: electronic workbench
+    related: [cyberpunk, terminal, copper]
+
   - key: jelly
     name: Jelly Text
     category: 3d
@@ -2477,6 +3238,377 @@ styles:
     related: [balloon, birthday, paper-cut]
 
   # ---- Neon & Light ----
+
+  - key: ribbon
+    name: Ribbon Text
+    category: 3d
+    desc: Letters written with a single flowing 3D ribbon that twists and folds. Elegant for gifts, events and brand logos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, written with one continuous flowing 3D {color} ribbon that twists and folds along each stroke, glossy satin surface, soft shadows, studio lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [flowing cursive script, bold rounded sans-serif, bold sans-serif]
+      color:
+        label: Ribbon
+        options: [red satin, gold, pastel gradient, white and blue]
+      background:
+        label: Background
+        options: [white, soft pink, dark gray]
+    examples:
+      - text: GIFT
+      - text: THANKS
+        color: gold
+      - text: JOY
+        background: dark gray
+    related: [extruded, tube, birthday]
+
+  - key: miniature
+    name: Miniature World Text
+    category: 3d
+    desc: Giant letters with tiny people building, painting and climbing them. Fun tilt-shift look for launches, teamwork and construction.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, large 3D {color} letters surrounded by tiny miniature people working on them, little workers on scaffolding, ladders and cranes, painters and builders, tilt-shift photography, shallow depth of field, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold blocky sans-serif, chunky slab serif, bold rounded sans-serif]
+      color:
+        label: Letters
+        options: [white, bright yellow, red, mint green]
+      background:
+        label: Background
+        options: [light gray, soft blue, wooden table]
+    examples:
+      - text: LAUNCH
+      - text: TEAM
+        color: bright yellow
+      - text: BUILD
+        background: wooden table
+    related: [diorama, isometric, blocks]
+
+  - key: floating-island
+    name: Floating Island Text
+    category: 3d
+    tags: [nature]
+    desc: Letters standing on a floating grassy island with waterfalls. Dreamy fantasy look for games, travel and adventure titles.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 3D {color} letters standing on top of a floating island of grass and rock in the sky, small trees, a waterfall pouring off the edge, hanging roots underneath, soft clouds, magical light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, carved stone serif, bold sans-serif]
+      color:
+        label: Letters
+        options: [white stone, mossy stone, golden, wooden]
+      background:
+        label: Background
+        options: [bright blue sky, sunset sky, starry night sky]
+    examples:
+      - text: DREAM
+      - text: QUEST
+        color: mossy stone
+      - text: AWAY
+        background: sunset sky
+    related: [diorama, cloud, jungle]
+
+  - key: city
+    name: City Buildings Text
+    category: 3d
+    desc: Letters built as city skyscrapers with tiny lit windows. Great for urban brands, real estate and city events.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter built as a tall city building with rows of tiny windows, rooftop details and antennas, surrounded by little streets, cars and trees, aerial view, {color}, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, bold blocky sans-serif, art deco sans-serif]
+      color:
+        label: Time of day
+        options: [bright daylight, warm golden hour, night with glowing windows]
+      background:
+        label: Background
+        options: [soft white, hazy sky, dark blue]
+    examples:
+      - text: CITY
+      - text: URBAN
+        color: night with glowing windows
+      - text: METRO
+        background: hazy sky
+    related: [miniature, isometric, diorama]
+
+  - key: tube
+    name: Tube Text
+    category: 3d
+    desc: Letters made of glossy bent plastic tubes with rounded ends. Bold and modern for posters, apps and playful logos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, letters made of thick glossy {color} plastic tubes bent along each stroke with rounded capped ends, soft reflections, gentle shadows, clean 3D render, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [monoline rounded sans-serif, flowing cursive script, bold geometric sans-serif]
+      color:
+        label: Tube color
+        options: [bright red, multicolor, pastel blue, chrome]
+      background:
+        label: Background
+        options: [light gray, pastel yellow, black]
+    examples:
+      - text: HELLO
+      - text: LOOP
+        color: multicolor
+      - text: FLOW
+        background: pastel yellow
+    related: [ribbon, pop-3d, balloon]
+
+  - key: race-track
+    name: Race Track Text
+    category: 3d
+    desc: Letters shaped as a toy race track with little cars racing along it. Fun for kids, birthdays and racing events.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter shaped as a {color} toy race track with lane markings and red and white curbs, tiny toy race cars driving along the letters, checkered flags, playful 3D render, top view, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, bold sans-serif, bold italic sans-serif]
+      color:
+        label: Track
+        options: [dark asphalt, orange plastic, blue plastic]
+      background:
+        label: Background
+        options: [green grass, white, light wooden floor]
+    examples:
+      - text: RACE
+      - text: GO FAST
+        color: orange plastic
+      - text: WIN
+        background: light wooden floor
+    related: [blocks, cartoon-3d, miniature]
+
+  - key: podium
+    name: Podium Display Text
+    category: 3d
+    desc: Clean 3D letters on product display podiums with soft shadows. Ideal for product launches, ads and sale banners.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, smooth 3D {color} letters standing on round cylinder display podiums of different heights, simple geometric shapes around, soft studio lighting with gentle shadows, minimal product showcase scene, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, elegant serif, bold rounded sans-serif]
+      color:
+        label: Letters
+        options: [white, gold, matching color, chrome]
+      background:
+        label: Background
+        options: [soft beige, pastel pink, deep blue]
+    examples:
+      - text: NEW
+      - text: SALE
+        color: gold
+      - text: SHOP
+        background: deep blue
+    related: [matte-pastel, extruded, marble]
+
+  - key: ferrofluid
+    name: Ferrofluid Text
+    category: 3d
+    desc: Spiky black magnetic fluid letters with glossy points. Striking for tech, sci-fi and experimental music.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of glossy {color} ferrofluid, magnetic liquid rising into rows of sharp spikes along each letter, wet mirror-like surface, dramatic studio lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy rounded sans-serif, bold condensed sans-serif]
+      color:
+        label: Fluid
+        options: [black, iridescent oil-slick, deep blue, gold]
+      background:
+        label: Background
+        options: [white, dark gray, black]
+    examples:
+      - text: FORCE
+      - text: ALIEN
+        color: iridescent oil-slick
+      - text: SPIKE
+        background: dark gray
+    related: [liquid-metal, chrome, slime]
+
+  - key: 3d-printed
+    name: 3D Printed Text
+    category: 3d
+    desc: Plastic letters fresh off a 3D printer with visible layer lines. Maker vibe for tech, makerspaces and product prototypes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 3D printed {color} PLA plastic letters with clearly visible fine horizontal layer lines, slightly matte surface, a few filament strings, sitting on a print bed, soft studio light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, bold blocky sans-serif, bold rounded sans-serif]
+      color:
+        label: Filament
+        options: [orange, white, silk rainbow, translucent blue]
+      background:
+        label: Background
+        options: [printer bed and workshop, light gray, dark gray]
+    examples:
+      - text: MAKER
+      - text: PROTOTYPE
+        color: silk rainbow
+      - text: PRINT
+        background: light gray
+    related: [extruded, low-poly, wireframe]
+
+  - key: sliced
+    name: Sliced Text
+    category: 3d
+    desc: Solid 3D letters cut cleanly in half to reveal a layered inside. Eye-catching for ads, product reveals and art posters.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, solid 3D letters sliced diagonally with a clean cut, the top halves slightly shifted to reveal a {color} interior cross-section, smooth outer surface, precise sharp edges, studio lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy serif, bold geometric sans-serif]
+      color:
+        label: Inside
+        options: [layered rainbow, juicy red fruit, glowing orange core, colorful cake layers]
+      background:
+        label: Background
+        options: [white, pastel blue, black]
+    examples:
+      - text: CUT
+      - text: REVEAL
+        color: glowing orange core
+      - text: SLICE
+        background: black
+    related: [shattered, extruded, fruit]
+
+  - key: shattered
+    name: Shattered Text
+    category: 3d
+    desc: Letters exploding into sharp flying shards frozen mid-air. Intense for action titles, trailers and breaking news.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, solid {color} 3D letters shattering into sharp angular shards, fragments flying outward frozen in mid-air, small debris and dust, high speed photography, dramatic lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, heavy serif, bold sans-serif]
+      color:
+        label: Material
+        options: [glass, black stone, red ceramic, gold]
+      background:
+        label: Background
+        options: [dark gray, black, white]
+    examples:
+      - text: BREAK
+      - text: IMPACT
+        color: black stone
+      - text: SMASH
+        background: white
+    related: [glass, disintegrate, sliced]
+
+  - key: maze
+    name: Maze Text
+    category: 3d
+    desc: Letters carved into a 3D labyrinth of walls and paths. Clever for puzzles, games, escape rooms and strategy themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter formed by a raised 3D labyrinth with intricate maze walls and winding paths inside the letter shape, {color} walls, top-down isometric view, soft shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold blocky sans-serif, bold geometric sans-serif, chunky slab serif]
+      color:
+        label: Walls
+        options: [white plaster, green hedge, stone, colorful plastic]
+      background:
+        label: Background
+        options: [soft gray, green lawn, beige sand]
+    examples:
+      - text: PUZZLE
+      - text: ESCAPE
+        color: green hedge
+      - text: LOST
+        background: green lawn
+    related: [isometric, blocks, diorama]
+
+  - key: domino
+    name: Domino Text
+    category: 3d
+    desc: Letters lined with standing dominoes, some starting to topple. Playful for chain reactions, strategy and game nights.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, each letter traced by rows of standing {color} dominoes placed close together along the strokes, a few loose dominoes scattered beside the word, glossy tiles with dots, soft shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, flowing cursive script, bold geometric sans-serif]
+      color:
+        label: Dominoes
+        options: [white with black dots, black with white dots, rainbow colored]
+      background:
+        label: Background
+        options: [wooden table, light gray, green felt]
+    examples:
+      - text: CHAIN
+      - text: PLAY
+        color: rainbow colored
+      - text: TOPPLE
+        background: green felt
+    related: [blocks, letter-tiles, miniature]
+
+  - key: pop-up-book
+    name: Pop-Up Book Text
+    category: 3d
+    tags: [craft]
+    desc: Paper letters rising out of an open pop-up book. Storybook charm for kids, libraries, education and tales.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 3D paper letters popping up from the pages of an open pop-up book, folded paper tabs and layers, small paper trees and clouds around, {color} paper, warm soft light, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold storybook serif, bold rounded sans-serif, bold sans-serif]
+      color:
+        label: Paper
+        options: [bright colorful, pastel, white and kraft, vintage storybook]
+      background:
+        label: Background
+        options: [wooden desk, soft blue, warm cream]
+    examples:
+      - text: STORY
+      - text: ONCE
+        color: vintage storybook
+      - text: READ
+        background: soft blue
+    related: [paper-cut, origami, diorama]
+
+  - key: embossed
+    name: Embossed Text
+    category: 3d
+    desc: Letters pressed into or raised from a surface with subtle depth. Classy for logos, business cards and packaging.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters embossed and raised from a {color} surface made of the same material, subtle bevel and soft depth, gentle raking side light with fine shadows, minimal and elegant, {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold sans-serif, flowing cursive script]
+      color:
+        label: Surface
+        options: [white paper, black leather, brushed metal, kraft cardboard]
+      background:
+        label: Framing
+        options: [close-up full frame, card on a dark table, card on a light table]
+    examples:
+      - text: ATELIER
+      - text: NOIR
+        color: black leather
+      - text: PREMIUM
+        background: card on a dark table
+    related: [letterpress, leather, paper-cut]
+
+  - key: letter-tiles
+    name: Letter Tiles Text
+    category: 3d
+    desc: The word spelled with wooden board game letter tiles. Friendly for game nights, word puzzles and teachers.
+    prompt: Typographic artwork of the exact word "{text}" spelled out with square {color} board game letter tiles, one capital letter per tile in a {font} typeface, small point numbers in the corners, tiles lined up in a row, soft natural light with shadows, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold serif, bold sans-serif, bold rounded sans-serif]
+      color:
+        label: Tiles
+        options: [light wooden, ivory plastic, black, pastel colored]
+      background:
+        label: Background
+        options: [game board grid, wooden table, white]
+    examples:
+      - text: PLAY
+      - text: WORD
+        color: pastel colored
+      - text: SPELL
+        background: wooden table
+    related: [blocks, fridge-magnet, domino]
+
   - key: light-painting
     name: Light Painting Text
     category: light
@@ -2695,6 +3827,376 @@ styles:
     related: [neon, christmas, wedding]
 
   # ---- Street & Art ----
+
+  - key: plasma
+    name: Plasma Text
+    category: light
+    desc: Letters crackling with electric plasma filaments like a plasma globe. Charged for gaming, tech and energy themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with crackling {color} electric plasma, branching glowing filaments of energy reaching out from the strokes like a plasma globe, intense glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold condensed sans-serif, bold geometric sans-serif]
+      color:
+        label: Plasma
+        options: [purple and pink, electric blue, green, orange]
+      background:
+        label: Background
+        options: [pure black, dark navy, dark smoky]
+    examples:
+      - text: POWER
+      - text: CHARGE
+        color: electric blue
+      - text: SURGE
+        background: dark smoky
+    related: [lightning, energy-blade, neon]
+
+  - key: cinematic
+    name: Cinematic Title Text
+    category: light
+    desc: Movie-poster title letters with lens flares and dramatic light. Epic for trailers, YouTube thumbnails and event posters.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, epic movie title letters with a brushed metallic surface, {color} anamorphic lens flare streaking across, volumetric light, atmospheric haze and floating dust, dramatic cinematic lighting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [wide sans-serif, classic serif, bold condensed sans-serif]
+      color:
+        label: Flare
+        options: [blue, warm gold, red, white]
+      background:
+        label: Background
+        options: [dark blue haze, black, stormy clouds]
+    examples:
+      - text: LEGEND
+      - text: RISE
+        color: warm gold
+      - text: THE LAST
+        background: stormy clouds
+    related: [chrome, spotlight, light-rays]
+
+  - key: lightbox
+    name: Lightbox Sign Text
+    category: light
+    desc: Black letters on a glowing cinema-style lightbox. Cute for home decor, cafes, announcements and party messages.
+    prompt: Typographic artwork of the exact word "{text}" on a glowing {color} lightbox sign, black plastic slot-in letters in a {font} typeface lined up on the lit white panel, simple frame, soft glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold condensed sans-serif, retro sans-serif]
+      color:
+        label: Frame
+        options: [white, black, rose gold, pastel pink]
+      background:
+        label: Background
+        options: [cozy shelf with plants, white wall, dark room]
+    examples:
+      - text: HELLO
+      - text: OPEN
+        color: black
+      - text: PARTY
+        background: dark room
+    related: [marquee, led, neon]
+
+  - key: firefly
+    name: Firefly Text
+    category: light
+    tags: [nature]
+    desc: Letters traced by swarms of glowing fireflies at dusk. Magical for summer nights, fairy tales and quiet quotes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, letters formed by hundreds of tiny glowing {color} fireflies gathered along each stroke, soft light dots and gentle bokeh, a few fireflies drifting free, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [flowing cursive script, bold rounded sans-serif, bold sans-serif]
+      color:
+        label: Glow
+        options: [warm yellow, green, soft blue]
+      background:
+        label: Background
+        options: [dark forest at dusk, starry meadow, deep blue night]
+    examples:
+      - text: GLOW
+      - text: SUMMER
+        color: green
+      - text: MAGIC
+        background: starry meadow
+    related: [bioluminescent, string-lights, stardust]
+
+  - key: candles
+    name: Candle Light Text
+    category: light
+    desc: Letters made of rows of lit candles glowing in the dark. Warm for memorials, celebrations, romance and holidays.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} style, each letter formed by rows of small lit {color} candles placed close together, warm flickering flames, soft golden glow, gentle reflections, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold rounded sans-serif, flowing cursive script]
+      color:
+        label: Candles
+        options: [tea light, tall white, red, colorful birthday]
+      background:
+        label: Background
+        options: [dark room, dark wooden floor, rose petals on dark floor]
+    examples:
+      - text: PEACE
+      - text: LOVE
+        background: rose petals on dark floor
+      - text: WISH
+        color: colorful birthday
+    related: [string-lights, wax, birthday]
+
+  - key: light-rays
+    name: Light Rays Text
+    category: light
+    desc: Letters cut out of a wall with sunbeams pouring through. Divine and dramatic for churches, quotes and reveals.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters cut out of a dark wall with bright {color} light shining through the letter openings, volumetric god rays streaming forward through misty air, dust particles in the beams, {background} atmosphere, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, classic serif, bold condensed sans-serif]
+      color:
+        label: Light
+        options: [warm white, golden, cool blue, rainbow]
+      background:
+        label: Atmosphere
+        options: [dark smoky, foggy forest, dusty attic]
+    examples:
+      - text: HOPE
+      - text: GRACE
+        color: golden
+      - text: ARISE
+        background: foggy forest
+    related: [halo-lit, spotlight, cinematic]
+
+  - key: shadow
+    name: Shadow Play Text
+    category: light
+    desc: Abstract objects that cast the shadow of your word on the wall. Clever for art posters, galleries and brain teasers.
+    prompt: Typographic artwork where a pile of {color} objects on a table casts a sharp shadow on the wall behind that reads the exact word "{text}" in a {font} typeface, single strong spotlight, dramatic contrast between light and shadow, {background}, centered, the shadow forms crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold serif, bold condensed sans-serif]
+      color:
+        label: Objects
+        options: [scrap metal, wooden blocks, household junk, paper cutouts]
+      background:
+        label: Wall
+        options: [white wall, warm beige wall, gray concrete wall]
+    examples:
+      - text: ART
+      - text: IDEA
+        color: wooden blocks
+      - text: DREAM
+        background: warm beige wall
+    related: [spotlight, light-rays, halo-lit]
+
+  - key: caustics
+    name: Caustics Text
+    category: light
+    desc: Letters drawn by shimmering light patterns from water. Fresh and serene for pools, summer and spa brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by shimmering {color} water caustic light patterns, bright wavy light networks rippling across the strokes as if sunlight passes through a pool surface, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold rounded sans-serif, elegant serif]
+      color:
+        label: Light
+        options: [aqua, white, golden, pink]
+      background:
+        label: Background
+        options: [pool tile blue, white sand, dark teal]
+    examples:
+      - text: POOL
+      - text: SPLASH
+        color: golden
+      - text: SERENE
+        background: white sand
+    related: [water, underwater, prism]
+
+  - key: prism
+    name: Prism Light Text
+    category: light
+    desc: Glass letters splitting white light into rainbow beams. Bright and optical for science, design studios and pride posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of clear crystal glass acting as a prism, a beam of white light entering and splitting into a vivid {color} spectrum that spills across the surface, rainbow refractions and sharp highlights, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, bold sans-serif, elegant serif]
+      color:
+        label: Spectrum
+        options: [full rainbow, pastel rainbow, warm sunset, cool blue and violet]
+      background:
+        label: Background
+        options: [black, white, dark navy]
+    examples:
+      - text: SPECTRUM
+      - text: PRIDE
+        color: pastel rainbow
+      - text: OPTICS
+        background: white
+    related: [glass, rainbow, caustics]
+
+  - key: oscilloscope
+    name: Oscilloscope Text
+    category: light
+    desc: Letters traced by a glowing waveform on a vintage oscilloscope screen. Retro-tech for music, audio and science themes.
+    prompt: Typographic artwork of the exact word "{text}" drawn as a glowing {color} oscilloscope waveform trace in a {font} style, thin bright phosphor line with soft bloom, faint measurement grid, slight CRT curvature and scanlines, {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [single line sans-serif, flowing cursive script, geometric sans-serif]
+      color:
+        label: Trace
+        options: [green, amber, cyan, white]
+      background:
+        label: Screen
+        options: [dark round CRT screen, black, vintage lab equipment]
+    examples:
+      - text: SIGNAL
+      - text: WAVE
+        color: amber
+      - text: AUDIO
+        background: vintage lab equipment
+    related: [terminal, laser, vhs]
+
+  - key: stardust
+    name: Stardust Text
+    category: light
+    desc: Letters swirling with sparkling magic dust and tiny stars. Enchanting for fairy tales, beauty brands and wishes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of glowing {color} stardust, swirling trails of glittering magic particles and tiny twinkling stars flowing around each letter, soft glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [flowing cursive script, elegant serif, bold rounded sans-serif]
+      color:
+        label: Sparkles
+        options: [gold, silver and blue, pink and purple, rainbow]
+      background:
+        label: Background
+        options: [deep navy, black, purple night sky]
+    examples:
+      - text: MAGIC
+      - text: WISH
+        color: pink and purple
+      - text: SHINE
+        background: purple night sky
+    related: [glitter, galaxy, magic-spell]
+
+  - key: x-ray
+    name: X-Ray Text
+    category: light
+    desc: Letters as glowing X-ray scans with bones and inner structure. Edgy for medical, science and Halloween designs.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters shown as a glowing {color} X-ray scan, translucent outer shell revealing skeletal inner structure and bones inside each letter, radiograph look, soft glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, bold rounded sans-serif, bold condensed sans-serif]
+      color:
+        label: Scan color
+        options: [cool blue, white, green, purple]
+      background:
+        label: Background
+        options: [black, dark blue lightbox, dark hospital lightbox]
+    examples:
+      - text: SCAN
+      - text: INSIDE
+        color: green
+      - text: BONES
+        background: dark hospital lightbox
+    related: [hologram, thermal, halloween]
+
+  - key: thermal
+    name: Thermal Camera Text
+    category: light
+    desc: Letters glowing in thermal imaging heat colors. Bold for tech, sports, heat waves and spicy product ads.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters seen through a thermal imaging camera, {color} heat map gradient with the hottest white-yellow cores in the center of each stroke fading to cooler colors at the edges, soft blurry heat glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, heavy rounded sans-serif, bold condensed sans-serif]
+      color:
+        label: Palette
+        options: [ironbow purple to yellow, rainbow, red hot, white hot grayscale]
+      background:
+        label: Background
+        options: [cold deep blue, cold black, cold purple]
+    examples:
+      - text: HOT
+      - text: HEAT
+        color: rainbow
+      - text: SPICY
+        background: cold black
+    related: [night-vision, x-ray, fire]
+
+  - key: night-vision
+    name: Night Vision Text
+    category: light
+    desc: Letters glowing through green night-vision goggles with grain. Tactical for military games, stealth and spy themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters seen through night vision goggles, glowing bright {color} monochrome image, heavy film grain and noise, slight vignette, faint scanlines, {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold stencil, bold condensed sans-serif, monospace]
+      color:
+        label: Tint
+        options: [green, white phosphor, amber]
+      background:
+        label: Frame
+        options: [full frame, round goggle view, dark forest scene]
+    examples:
+      - text: STEALTH
+      - text: TARGET
+        color: white phosphor
+      - text: NIGHT OPS
+        background: round goggle view
+    related: [thermal, terminal, glitch]
+
+  - key: bokeh
+    name: Bokeh Text
+    category: light
+    desc: Letters made of soft blurred bokeh light circles. Dreamy and festive for parties, celebrations and city nights.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by soft glowing {color} bokeh circles of out-of-focus lights packed along each stroke, dreamy shallow depth of field, gentle glow, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold sans-serif, flowing cursive script, bold rounded sans-serif]
+      color:
+        label: Lights
+        options: [warm gold, multicolor, pink and purple, cool blue]
+      background:
+        label: Background
+        options: [dark night, black, blurred city]
+    examples:
+      - text: CHEERS
+      - text: PARTY
+        color: multicolor
+      - text: NIGHT
+        background: blurred city
+    related: [string-lights, disco, stardust]
+
+  - key: magic-spell
+    name: Magic Spell Text
+    category: light
+    desc: Letters glowing with arcane energy, runes and magic circles. Epic for fantasy games, RPG titles and wizard themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters glowing with {color} arcane magic energy, a glowing magic circle with runes behind the word, swirling mystical sparks and wisps of light, fantasy spell casting, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [fantasy serif, blackletter, bold sans-serif]
+      color:
+        label: Magic color
+        options: [blue, purple, emerald green, golden]
+      background:
+        label: Background
+        options: [dark stone dungeon, black, misty ancient forest]
+    examples:
+      - text: SPELL
+      - text: ARCANE
+        color: purple
+      - text: QUEST
+        background: misty ancient forest
+    related: [energy-blade, stardust, hologram]
+
   - key: oil-paint
     name: Oil Paint Text
     category: art
@@ -2908,6 +4410,375 @@ styles:
     related: [graffiti, oil-paint, mosaic]
 
   # ---- Food & Candy ----
+
+  - key: ukiyo-e
+    name: Ukiyo-e Woodblock Text
+    category: art
+    desc: Letters in the style of a Japanese woodblock print, with flat colors, fine outlines and curling waves. Striking for Japanese brands, posters and travel.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters styled as a traditional Japanese ukiyo-e woodblock print, flat {color} color fills with fine black outlines, stylized curling waves with foam claws and small clouds around the letters, visible woodgrain paper texture, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold brush serif, heavy rounded sans-serif, bold condensed sans-serif]
+      color:
+        label: Palette
+        options: [prussian blue and cream, vermilion and indigo, muted green and ochre]
+      background:
+        label: Background
+        options: [aged washi paper, pale sunset sky, mount fuji landscape]
+    examples:
+      - text: WAVE
+      - text: TOKYO
+        color: vermilion and indigo
+      - text: ZEN
+        background: mount fuji landscape
+    related: [ink-brush, linocut, sushi]
+
+  - key: calligraphy
+    name: Calligraphy Script Text
+    category: art
+    desc: Elegant pointed-pen calligraphy with swelling strokes and graceful flourishes. Refined for wedding invites, quotes and luxury labels.
+    prompt: Typographic artwork of the exact word "{text}" written in {font} pointed pen calligraphy, {color} ink with thick and thin contrast strokes, graceful swirling flourishes extending from the first and last letters, a fountain pen nib and a few ink drops nearby, {background} background, soft natural light, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Script style
+        options: [copperplate, spencerian, modern bounce]
+      color:
+        label: Ink
+        options: [black, deep blue, gold metallic, burgundy]
+      background:
+        label: Paper
+        options: [cream cotton paper, aged parchment, black card stock]
+    examples:
+      - text: GRACE
+      - text: MERCI
+        color: gold metallic
+      - text: LOVE
+        background: black card stock
+    related: [wedding, letterpress, illuminated]
+
+  - key: illuminated
+    name: Illuminated Manuscript Text
+    category: art
+    desc: Medieval manuscript lettering with gold leaf, painted vines and ornate borders. Majestic for fantasy titles, history and book covers.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters painted as a medieval illuminated manuscript, raised shiny gold leaf with {color} painted details, intricate vines, tiny flowers and knotwork scrolling around the letters, ornate painted border, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [gothic blackletter, uncial, ornate roman serif]
+      color:
+        label: Paint color
+        options: [lapis blue and red, deep green and crimson, purple and blue]
+      background:
+        label: Background
+        options: [aged vellum, dark leather book cover, cream parchment]
+    examples:
+      - text: KINGDOM
+      - text: LEGEND
+        color: deep green and crimson
+      - text: QUEST
+        font: uncial
+    related: [calligraphy, celtic-knot, stained-glass]
+
+  - key: pointillism
+    name: Pointillism Dot Text
+    category: art
+    desc: Letters built from thousands of tiny painted dots in blended colors. Artsy for galleries, creative studios and posters.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters painted entirely with thousands of small round dots of {color} paint in pointillism style, colors blending optically into gradients, surrounding area also dotted in softer contrasting tones, visible dabs of paint, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Palette
+        options: [warm orange and red, blue and violet, spring greens and yellow, rainbow]
+      background:
+        label: Background
+        options: [white canvas, pale cream canvas, dotted pastel field]
+    examples:
+      - text: DOTS
+      - text: SEURAT
+        color: blue and violet
+      - text: ART
+        font: heavy serif
+    related: [oil-paint, risograph, mosaic]
+
+  - key: fluid-art
+    name: Fluid Art Text
+    category: art
+    desc: Glossy acrylic pour paint swirling inside the letters, with marbled cells and lacing. Trendy for creative brands, covers and wallpapers.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with glossy acrylic pour fluid art, swirling {color} paint with marbled cells, lacing and metallic streaks, smooth resin-like shine, {background} background, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Palette
+        options: [teal and gold, pink and purple, ocean blue and white, black and copper]
+      background:
+        label: Background
+        options: [white, matte black, light grey]
+    examples:
+      - text: FLOW
+      - text: DREAM
+        color: pink and purple
+      - text: CALM
+        background: matte black
+    related: [marble, watercolor, paint-splatter]
+
+  - key: brush-lettering
+    name: Brush Lettering Text
+    category: art
+    desc: Modern hand lettering with a brush pen, bouncy strokes and soft color gradients. Friendly for quotes, social posts and planners.
+    prompt: Typographic artwork of the exact word "{text}" in {font} modern brush pen hand lettering, bouncy baseline with thick downstrokes and thin upstrokes, {color} watercolor-like ink gradient blending inside the strokes, a few small hand drawn sparkles and leaves around, {background} background, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Lettering style
+        options: [connected script, bold casual script, upright brush print]
+      color:
+        label: Ink gradient
+        options: [pink to purple, teal to blue, orange to yellow, black]
+      background:
+        label: Background
+        options: [white paper, dotted journal page, pastel pink paper]
+    examples:
+      - text: HELLO
+      - text: THANKS
+        color: teal to blue
+      - text: SMILE
+        background: dotted journal page
+    related: [calligraphy, watercolor, doodle]
+
+  - key: henna
+    name: Henna Mehndi Text
+    category: art
+    desc: Letters filled with intricate mehndi patterns of paisleys, petals and dots. Beautiful for weddings, Eid, Diwali and boho brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with intricate henna mehndi patterns, fine {color} lines forming paisleys, lotus petals, swirls and dotted borders, delicate ornaments flowing around the letters, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold rounded sans-serif, flowing script]
+      color:
+        label: Henna color
+        options: [reddish brown, dark brown, gold, white]
+      background:
+        label: Background
+        options: [warm cream paper, deep maroon, kraft paper]
+    examples:
+      - text: MEHNDI
+      - text: SHAADI
+        color: gold
+      - text: BLESSED
+        background: deep maroon
+    related: [mandala, diwali, wedding]
+
+  - key: zentangle
+    name: Zentangle Pattern Text
+    category: art
+    desc: Black ink letters packed with hand drawn zentangle patterns, each section different. Calm and detailed for coloring pages, posters and journals.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters outlined in {color} fine liner ink and filled with detailed hand drawn zentangle patterns, every section a different pattern of scales, stripes, spirals, grids and orbs, subtle pencil shading, {background} background, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Ink
+        options: [black, navy blue, sepia brown]
+      background:
+        label: Background
+        options: [white paper, ivory sketchbook paper, light grey paper]
+    examples:
+      - text: FOCUS
+      - text: PATTERN
+        color: navy blue
+      - text: ZEN
+        font: heavy serif
+    related: [doodle, mandala, pencil-sketch]
+
+  - key: ransom-note
+    name: Ransom Note Text
+    category: art
+    desc: Mismatched letters cut out of magazines and pasted on paper, each in a different font and color. Edgy for punk zines, mystery and fun posters.
+    prompt: Typographic artwork of the exact word "{text}" in ransom note collage style, each letter cut out of a different magazine page in a {font} mix, {color} letters and paper scraps, uneven rough scissor edges, slightly rotated, glue shadows and paper texture, pasted on {background}, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Letter mix
+        options: [bold serif and sans-serif, newspaper and magazine headline, wild display]
+      color:
+        label: Colors
+        options: [mixed bright, black white and red, pastel]
+      background:
+        label: Background
+        options: [white paper, black paper, crumpled kraft paper]
+    examples:
+      - text: PUNK
+      - text: CLUE
+        color: black white and red
+      - text: SECRET
+        background: black paper
+    related: [newspaper, paper-cut, sticker]
+
+  - key: celtic-knot
+    name: Celtic Knot Text
+    category: art
+    desc: Letters woven from endless interlacing Celtic knotwork bands. Mystical for Irish themes, fantasy games and tattoos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by interlaced Celtic knotwork bands weaving over and under each other, {color} bands with fine outlines and subtle relief, small spirals and triskelion ornaments around, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [uncial, bold rounded sans-serif, heavy serif]
+      color:
+        label: Band color
+        options: [emerald green, antique gold, silver, black]
+      background:
+        label: Background
+        options: [parchment, dark green, carved grey stone]
+    examples:
+      - text: CELTIC
+      - text: ERIN
+        color: antique gold
+      - text: CLAN
+        background: carved grey stone
+    related: [illuminated, st-patricks, tattoo]
+
+  - key: mandala
+    name: Mandala Text
+    category: art
+    desc: Letters filled with symmetrical mandala ornaments and petal patterns. Peaceful for yoga studios, wellness and spiritual posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with intricate symmetrical mandala ornaments, layered petals, dots and radiating lines in {color}, a large faint mandala circle behind the word, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold rounded sans-serif, heavy serif]
+      color:
+        label: Palette
+        options: [gold line art, teal and coral, purple and pink, black line art]
+      background:
+        label: Background
+        options: [deep navy, white, soft beige]
+    examples:
+      - text: NAMASTE
+      - text: PEACE
+        color: teal and coral
+      - text: YOGA
+        background: white
+    related: [henna, zentangle, stained-glass]
+
+  - key: cave-painting
+    name: Cave Painting Text
+    category: art
+    desc: Prehistoric letters painted on a rock wall with ochre and charcoal, next to hand prints and animals. Primal for history, adventure and outdoor brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters painted on a rough cave wall in prehistoric style, {color} pigment with uneven smudged edges, primitive hand prints and simple animal figures like bison and deer around the letters, flickering torch light, {background}, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [rough blocky sans-serif, bold rounded sans-serif, crude hand painted]
+      color:
+        label: Pigment
+        options: [red ochre, charcoal black, yellow ochre]
+      background:
+        label: Rock
+        options: [beige limestone cave wall, dark brown rock, reddish sandstone]
+    examples:
+      - text: HUNT
+      - text: TRIBE
+        color: charcoal black
+      - text: ORIGIN
+        background: reddish sandstone
+    related: [stone, stencil, mural]
+
+  - key: engraving
+    name: Engraving Text
+    category: art
+    desc: Fine line engraved letters with crosshatch shading, like an old banknote or etching. Classic for premium labels, certificates and vintage brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters drawn in a fine line engraving style like a vintage banknote, dense parallel lines and crosshatch shading, guilloche rosette patterns and ornate scroll frame around, {color} ink, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [classic roman serif, bold slab serif, ornate victorian]
+      color:
+        label: Ink
+        options: [dark green, black, deep blue, sepia]
+      background:
+        label: Background
+        options: [cream paper, light green security paper, aged paper]
+    examples:
+      - text: DOLLAR
+      - text: RESERVE
+        color: deep blue
+      - text: ESTATE
+        background: aged paper
+    related: [linocut, letterpress, victorian]
+
+  - key: sidewalk-chalk
+    name: Sidewalk Chalk Text
+    category: art
+    desc: Big colorful chalk letters drawn on the pavement, with hearts and stars around. Playful for kids, summer fun and community events.
+    prompt: Typographic artwork of the exact word "{text}" in {font} hand drawn sidewalk chalk letters, thick {color} chalk strokes with dusty grainy texture filling the rough pavement pores, little hand drawn hearts, stars and a sun around, a few chalk sticks lying nearby, on {background}, sunny daylight, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bubbly rounded, bold blocky, playful handwritten]
+      color:
+        label: Chalk colors
+        options: [rainbow, pastel, pink and blue, yellow and orange]
+      background:
+        label: Ground
+        options: [grey concrete sidewalk, asphalt driveway, red brick path]
+    examples:
+      - text: PLAY
+      - text: HI MOM
+        color: pastel
+      - text: HOPSCOTCH
+        background: asphalt driveway
+    related: [chalk, crayon, doodle]
+
+  - key: tie-dye
+    name: Tie-Dye Text
+    category: art
+    desc: Letters dyed with bright swirling tie-dye spirals on soft cotton fabric. Groovy for festivals, summer camps and apparel.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with a vibrant {color} tie-dye spiral pattern, soft bleeding dye edges, crinkled cotton fabric texture, {background} background, flat lay, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, groovy 70s display, heavy serif]
+      color:
+        label: Dye colors
+        options: [rainbow, pink and blue, purple and teal, orange and yellow]
+      background:
+        label: Background
+        options: [plain white cotton fabric, black t-shirt fabric, light denim]
+    examples:
+      - text: GROOVY
+      - text: CAMP
+        color: purple and teal
+      - text: PEACE
+        background: black t-shirt fabric
+    related: [psychedelic, groovy, denim]
+
+  - key: line-art
+    name: Line Art Text
+    category: art
+    desc: Minimal letters drawn with a single continuous line, with subtle botanical touches. Clean for logos, boutiques and minimalist posters.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters drawn with one continuous thin {color} line in minimal line art style, the line looping smoothly from letter to letter, a few delicate leaves and small dots as accents, lots of empty space, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant script, clean geometric sans-serif, thin serif]
+      color:
+        label: Line color
+        options: [black, gold, terracotta, sage green]
+      background:
+        label: Background
+        options: [off-white, soft beige, pale blush pink]
+    examples:
+      - text: BLOOM
+      - text: STUDIO
+        color: gold
+      - text: SIMPLE
+        background: pale blush pink
+    related: [blueprint, calligraphy, wireframe]
+
   - key: sushi
     name: Sushi Text
     category: food
@@ -3116,6 +4987,375 @@ styles:
     related: [sushi, pizza, bread]
 
   # ---- Retro ----
+
+  - key: bacon
+    name: Bacon Text
+    category: food
+    desc: Sizzling strips of crispy bacon bent into letters. Fun for breakfast menus, BBQ joints and meat lovers.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} strips of bacon with wavy edges, marbled fat streaks and glistening grease, sizzling crispy texture, {background} background, appetizing food photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, bold condensed sans-serif, chunky script]
+      color:
+        label: Doneness
+        options: [crispy golden brown, thick cut juicy, maple glazed]
+      background:
+        label: Background
+        options: [dark slate, rustic wooden board, white plate]
+    examples:
+      - text: BACON
+      - text: BRUNCH
+        color: maple glazed
+      - text: SIZZLE
+        background: rustic wooden board
+    related: [bbq, pancake, burger]
+
+  - key: cereal
+    name: Cereal Text
+    category: food
+    desc: Letters made of colorful breakfast cereal loops floating in milk. Playful for breakfast brands, kids and morning posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by {color} arranged neatly into each letter, a few pieces scattered around, splashes of milk, {background} background, bright morning light, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bold condensed sans-serif, playful bubbly]
+      color:
+        label: Cereal
+        options: [rainbow fruity cereal loops, golden corn flakes, chocolate cereal puffs, marshmallow cereal bits]
+      background:
+        label: Background
+        options: [pastel blue, milk surface in a bowl, white]
+    examples:
+      - text: YUM
+      - text: CRUNCH
+        color: chocolate cereal puffs
+      - text: MORNING
+        background: milk surface in a bowl
+    related: [milk-splash, pancake, candy]
+
+  - key: pretzel
+    name: Pretzel Text
+    category: food
+    desc: Soft baked pretzel dough twisted into letters, sprinkled with coarse salt. Tasty for bakeries, beer gardens and snack brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of twisted soft pretzel dough with a shiny {color} crust, coarse salt crystals sprinkled on top, a small bowl of mustard nearby, {background} background, appetizing food photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded script, bold rounded sans-serif, looping cursive]
+      color:
+        label: Crust
+        options: [deep golden brown, dark mahogany, cinnamon sugar coated]
+      background:
+        label: Background
+        options: [rustic wooden table, blue and white checkered cloth, dark slate]
+    examples:
+      - text: SNACK
+      - text: SWEET
+        color: cinnamon sugar coated
+      - text: PROST
+        background: blue and white checkered cloth
+    related: [bread, oktoberfest, beer]
+
+  - key: cotton-candy
+    name: Cotton Candy Text
+    category: food
+    desc: Fluffy spun sugar letters in soft pastel colors, light as a cloud. Dreamy for kids, carnivals and sweet shops.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of fluffy spun sugar cotton candy, soft wispy fibers, {color} pastel colors blending together, a few loose sugar strands floating, {background} background, soft dreamy lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bubbly display, flowing script]
+      color:
+        label: Colors
+        options: [pink and blue, pink, lavender and mint, rainbow pastel]
+      background:
+        label: Background
+        options: [soft pink, pale blue sky, carnival bokeh]
+    examples:
+      - text: SWEET
+      - text: FLUFFY
+        color: lavender and mint
+      - text: FAIR
+        background: carnival bokeh
+    related: [cloud, candy, marshmallow]
+
+  - key: veggie
+    name: Vegetable Text
+    category: food
+    desc: Letters arranged from fresh, colorful vegetables and herbs. Healthy for salads, farmers markets and vegan brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters arranged from fresh {color} vegetables such as sliced peppers, cucumbers, carrots, peas, radishes and herb leaves, water droplets, {background} background, bright natural food photography, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, bold condensed sans-serif, heavy serif]
+      color:
+        label: Colors
+        options: [mixed colorful, green, red and orange]
+      background:
+        label: Background
+        options: [white marble, rustic wooden board, slate grey]
+    examples:
+      - text: FRESH
+      - text: GREEN
+        color: green
+      - text: SALAD
+        background: rustic wooden board
+    related: [fruit, grass, sushi]
+
+  - key: burger
+    name: Burger Text
+    category: food
+    desc: Juicy burger letters stacked with bun, patty, cheese, lettuce and tomato. Hungry-making for fast food, menus and grill promos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, bold solid 3D letters made of grilled beef patty with a toasted sesame bun crust on top, melted cheddar cheese draping over the letters, bits of lettuce and tomato tucked in, {color}, sauce dripping, {background} background, appetizing fast food photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bold condensed sans-serif, heavy slab serif]
+      color:
+        label: Extras
+        options: [classic ketchup and mustard, crispy bacon and onion rings, pickles and special sauce]
+      background:
+        label: Background
+        options: [warm orange, dark grill smoke, red and white checkered paper]
+    examples:
+      - text: BURGER
+      - text: COMBO
+        color: crispy bacon and onion rings
+      - text: GRILL
+        background: dark grill smoke
+    related: [bacon, fries, cheese]
+
+  - key: fries
+    name: French Fries Text
+    category: food
+    desc: Golden crispy french fries lined up to form letters, with ketchup on the side. Tasty for fast food, snack promos and game day.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by golden crispy french fries lined up neatly, sprinkled with salt, {color} on the side, {background} background, appetizing fast food photography, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold blocky sans-serif, bold condensed sans-serif, chunky rounded sans-serif]
+      color:
+        label: Dip
+        options: [a small dish of ketchup, a small dish of cheese sauce, a small dish of mayo]
+      background:
+        label: Background
+        options: [bright red, yellow, dark slate]
+    examples:
+      - text: FRIES
+      - text: SALTY
+        color: a small dish of cheese sauce
+      - text: SNACK
+        background: yellow
+    related: [burger, popcorn, pizza]
+
+  - key: bubble-tea
+    name: Bubble Tea Text
+    category: food
+    desc: Milky bubble tea letters filled with chewy tapioca pearls. Trendy for boba shops, cafes and sweet drink menus.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters shaped like clear glossy containers filled with {color} and dark chewy tapioca pearls at the bottom, ice cubes, fat drinking straws poking out, condensation droplets, {background} background, bright product photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bubbly display, bold condensed sans-serif]
+      color:
+        label: Tea
+        options: [creamy milk tea, pink strawberry milk, green matcha latte, purple taro]
+      background:
+        label: Background
+        options: [pastel pink, mint green, warm beige]
+    examples:
+      - text: BOBA
+      - text: MATCHA
+        color: green matcha latte
+      - text: SIP
+        background: mint green
+    related: [coffee, gummy, soda]
+
+  - key: waffle
+    name: Waffle Text
+    category: food
+    desc: Golden waffle letters with a crisp grid texture, syrup and toppings. Sweet for brunch spots, dessert shops and breakfast posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of golden crispy waffle with deep square grid pockets, {color} on top, a pat of melting butter, {background} background, warm appetizing food photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bold blocky sans-serif, heavy slab serif]
+      color:
+        label: Topping
+        options: [maple syrup drizzle, fresh berries and whipped cream, chocolate sauce and banana]
+      background:
+        label: Background
+        options: [white plate, light blue, rustic wooden table]
+    examples:
+      - text: WAFFLE
+      - text: SUNDAY
+        color: fresh berries and whipped cream
+      - text: BRUNCH
+        background: rustic wooden table
+    related: [pancake, honey, cookie]
+
+  - key: marshmallow
+    name: Marshmallow Text
+    category: food
+    desc: Soft squishy marshmallow letters dusted with sugar, some toasted. Cozy for campfire treats, hot cocoa and kids.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of soft squishy {color} marshmallow with a light dusting of powdered sugar, puffy rounded edges, {background} background, soft warm lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bubbly display, bold rounded serif]
+      color:
+        label: Marshmallow
+        options: [fluffy white, pastel pink and white, golden toasted, rainbow pastel]
+      background:
+        label: Background
+        options: [soft blue, hot cocoa surface, campfire night]
+    examples:
+      - text: SOFT
+      - text: SMORES
+        color: golden toasted
+      - text: COCOA
+        background: hot cocoa surface
+    related: [cotton-candy, puffer, plush]
+
+  - key: milk-splash
+    name: Milk Splash Text
+    category: food
+    desc: Letters formed by a frozen splash of milk with droplets flying. Fresh for dairy, smoothies and drink ads.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by a frozen moment of splashing {color}, liquid crown splashes and flying droplets around the letters, smooth creamy surface, {background} background, high speed product photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Liquid
+        options: [white milk, chocolate milk, strawberry milk, yogurt smoothie]
+      background:
+        label: Background
+        options: [light blue, pastel pink, dark navy]
+    examples:
+      - text: MILK
+      - text: CHOCO
+        color: chocolate milk
+      - text: SHAKE
+        background: pastel pink
+    related: [water, cereal, ice-cream]
+
+  - key: soda
+    name: Soda Fizz Text
+    category: food
+    desc: Sparkling soda letters full of bubbles with ice and splashes. Refreshing for drink brands, summer menus and parties.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of translucent fizzy {color} soda, rising carbonation bubbles inside, ice cubes, splashes and condensation droplets, a slice of lemon nearby, {background} background, bright refreshing product photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, bold condensed sans-serif, retro script]
+      color:
+        label: Flavor
+        options: [cola brown, orange, lime green, cherry red]
+      background:
+        label: Background
+        options: [bright blue, crushed ice, white]
+    examples:
+      - text: FIZZ
+      - text: POP
+        color: orange
+      - text: COOL
+        background: crushed ice
+    related: [bubble-tea, bubble, ice]
+
+  - key: spice
+    name: Spice Powder Text
+    category: food
+    desc: Letters drawn in colorful ground spices on a dark surface. Aromatic for restaurants, recipe blogs and food markets.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters formed by piles of finely ground {color} spice powder with soft grainy edges, whole spices like star anise, cinnamon sticks and peppercorns scattered around, small wooden spoons, {background} background, moody food photography, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Spice
+        options: [golden turmeric, red paprika, mixed curry colors, green matcha]
+      background:
+        label: Background
+        options: [dark slate, black stone, rustic wood]
+    examples:
+      - text: SPICE
+      - text: HOT
+        color: red paprika
+      - text: CURRY
+        background: rustic wood
+    related: [sand, coffee, diwali]
+
+  - key: bbq
+    name: BBQ Grill Text
+    category: food
+    desc: Letters seared onto a sizzling grill with char marks, smoke and flames. Bold for barbecue joints, cookouts and summer menus.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of {color} with dark crisscross grill marks and glossy barbecue sauce, resting on a hot cast iron grill grate, wisps of smoke and small flames below, {background} background, dramatic appetizing lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [heavy slab serif, bold western display, bold condensed sans-serif]
+      color:
+        label: Grilled food
+        options: [juicy grilled steak, smoky grilled chicken, charred grilled vegetables]
+      background:
+        label: Background
+        options: [dark smoky, glowing charcoal, rustic wood]
+    examples:
+      - text: BBQ
+      - text: GRILL
+        color: smoky grilled chicken
+      - text: SMOKE
+        background: glowing charcoal
+    related: [bacon, fire, western]
+
+  - key: beer
+    name: Beer Text
+    category: food
+    desc: Golden beer letters with rising bubbles and a thick foam head. Cheers for pubs, breweries and game nights.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of translucent {color} beer with rising bubbles inside, a thick creamy foam head on top of each letter, foam dripping down the sides, condensation droplets, {background} background, warm pub lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold slab serif, blackletter, bold condensed sans-serif]
+      color:
+        label: Beer
+        options: [golden lager, amber ale, dark stout, hazy IPA]
+      background:
+        label: Background
+        options: [dark wooden bar, warm pub bokeh, dark green]
+    examples:
+      - text: CHEERS
+      - text: STOUT
+        color: dark stout
+      - text: PUB
+        background: warm pub bokeh
+    related: [oktoberfest, pretzel, soda]
+
+  - key: pie
+    name: Pie Crust Text
+    category: food
+    desc: Flaky golden pie crust letters with a lattice top and fruit filling peeking through. Homey for bakeries, Thanksgiving and autumn.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters made of flaky golden baked pie crust with a woven lattice top, {color} filling bubbling through the gaps, crimped edges, a sprinkle of sugar, {background} background, warm homey food photography, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [chunky rounded sans-serif, heavy serif, bold rounded serif]
+      color:
+        label: Filling
+        options: [cherry red, blueberry, apple cinnamon, pumpkin]
+      background:
+        label: Background
+        options: [rustic wooden table, red gingham cloth, flour dusted counter]
+    examples:
+      - text: BAKE
+      - text: HARVEST
+        color: pumpkin
+      - text: HOME
+        background: red gingham cloth
+    related: [thanksgiving, bread, cookie]
+
   - key: varsity
     name: Varsity Text
     category: retro
@@ -3318,6 +5558,375 @@ styles:
     related: [stamp, linocut, typewriter]
 
   # ---- Holiday & Seasonal ----
+
+  - key: groovy
+    name: Groovy 70s Text
+    category: retro
+    desc: Chunky 70s letters with stacked rainbow stripe outlines in warm earth tones. Retro cool for apparel, festivals and vintage shops.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, thick rounded 1970s letters with multiple stacked outline stripes in {color} tones, smooth flowing curves, subtle grainy print texture, a small retro sun with rays behind, {background} background, flat illustration, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [fat bubbly 70s display, cooper black style serif, wavy groovy display]
+      color:
+        label: Stripes
+        options: [orange mustard and brown, pink and orange, teal and mustard, rainbow]
+      background:
+        label: Background
+        options: [cream, burnt orange, olive green]
+    examples:
+      - text: GROOVY
+      - text: FAR OUT
+        color: pink and orange
+      - text: VIBES
+        background: olive green
+    related: [psychedelic, stacked-retro, disco]
+
+  - key: memphis
+    name: Memphis 80s Text
+    category: retro
+    desc: Bold 80s Memphis design letters surrounded by squiggles, triangles and confetti shapes. Playful for posters, events and youth brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, flat {color} letters with hard black drop shadows, surrounded by Memphis design shapes like squiggles, zigzags, triangles, dots and grid patches, 1980s postmodern style, {background} background, flat graphic illustration, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold geometric sans-serif, chunky rounded sans-serif, heavy slab serif]
+      color:
+        label: Palette
+        options: [pink yellow and teal, red blue and yellow, pastel purple and mint]
+      background:
+        label: Background
+        options: [off-white, pastel pink, black]
+    examples:
+      - text: RADICAL
+      - text: PARTY
+        color: red blue and yellow
+      - text: FUN
+        background: black
+    related: [y2k, pop-3d, bauhaus]
+
+  - key: diner
+    name: 50s Diner Text
+    category: retro
+    desc: Shiny 1950s diner sign letters with chrome trim and checkerboard flair. Nostalgic for burger joints, milkshakes and rock and roll.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 1950s American diner sign lettering, glossy {color} enamel letters with polished chrome trim, a swoosh underline and little starbursts, black and white checkerboard strip below, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [retro script, bold slanted sans-serif, boomerang display]
+      color:
+        label: Color
+        options: [cherry red, turquoise, pastel pink, mint green]
+      background:
+        label: Background
+        options: [pastel turquoise, cream, night sky]
+    examples:
+      - text: DINER
+      - text: SHAKES
+        color: turquoise
+      - text: OPEN
+        background: night sky
+    related: [vintage-sign, atomic, burger]
+
+  - key: bauhaus
+    name: Bauhaus Text
+    category: retro
+    desc: Geometric letters built from circles, squares and triangles in primary colors. Modernist for design studios, posters and architecture.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, Bauhaus style geometric letters constructed from circles, half circles, squares and triangles, flat {color} color blocks, bold black bars and lines in an asymmetric modernist poster layout, subtle paper texture, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [geometric sans-serif, bold geometric display, stencil geometric]
+      color:
+        label: Palette
+        options: [red yellow and blue, black and red, muted mustard and teal]
+      background:
+        label: Background
+        options: [cream paper, off-white, light grey]
+    examples:
+      - text: FORM
+      - text: DESIGN
+        color: black and red
+      - text: MODERN
+        background: light grey
+    related: [memphis, constructivist, art-deco]
+
+  - key: atomic
+    name: Atomic Age Text
+    category: retro
+    desc: Mid-century letters with starbursts, boomerangs and orbiting atoms. Space-age fun for retro brands, menus and motels.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 1950s atomic age googie lettering, {color} letters with slight bevel, surrounded by sparkling starbursts, boomerang shapes and orbiting atom symbols, {background} background, mid-century modern illustration, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bouncy retro display, retro script, bold slanted sans-serif]
+      color:
+        label: Palette
+        options: [turquoise and orange, mustard and teal, red and aqua]
+      background:
+        label: Background
+        options: [cream, dark navy starry, pastel aqua]
+    examples:
+      - text: ATOMIC
+      - text: SPACE AGE
+        color: red and aqua
+      - text: MOTEL
+        background: dark navy starry
+    related: [diner, vintage-sign, tiki]
+
+  - key: constructivist
+    name: Constructivist Poster Text
+    category: retro
+    desc: Bold diagonal letters in red and black, like a 1920s Russian avant-garde poster. Powerful for protests, campaigns and dramatic titles.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, Russian constructivist propaganda poster style, bold {color} letters set on a dynamic diagonal, thick bars, circles and radiating wedges, halftone photo texture, aged print grain, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, heavy geometric sans-serif, blocky stencil]
+      color:
+        label: Palette
+        options: [red and black, black and gold, red and dark grey]
+      background:
+        label: Background
+        options: [aged cream paper, faded beige, off-white]
+    examples:
+      - text: FORWARD
+      - text: UNITE
+        color: black and gold
+      - text: RISE
+        background: faded beige
+    related: [bauhaus, stencil, newspaper]
+
+  - key: victorian
+    name: Victorian Text
+    category: retro
+    desc: Ornate 1800s lettering with flourishes, filigree frames and mixed decorative fonts. Classic for apothecary labels, barbershops and old-world brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, Victorian era ornate lettering with shaded inline details, scrolling filigree flourishes, decorative corner ornaments and a banner ribbon frame, {color} printing, {background} background, antique engraved illustration style, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [ornate tuscan serif, decorative victorian display, elegant engraved script]
+      color:
+        label: Ink
+        options: [black and gold, burgundy and cream, dark green and gold]
+      background:
+        label: Background
+        options: [aged cream paper, dark charcoal, worn parchment]
+    examples:
+      - text: ELIXIR
+      - text: BARBER
+        color: burgundy and cream
+      - text: EMPORIUM
+        background: dark charcoal
+    related: [western, engraving, circus]
+
+  - key: vaporwave
+    name: Vaporwave Text
+    category: retro
+    desc: Dreamy pastel letters with a marble bust, palm trees and old computer windows. Aesthetic for music covers, memes and internet culture.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, vaporwave aesthetic, glossy {color} gradient letters with a slight chromatic offset, a classical marble bust, palm trees, checkered floor and an old 90s computer window frame around, {background}, dreamy nostalgic mood, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [wide extended sans-serif, retro serif italic, bold rounded sans-serif]
+      color:
+        label: Gradient
+        options: [pink and cyan, lavender and teal, peach and purple]
+      background:
+        label: Scene
+        options: [pastel pink sky, teal gradient with grid, purple sunset clouds]
+    examples:
+      - text: AESTHETIC
+      - text: DREAM
+        color: lavender and teal
+      - text: PLAZA
+        background: purple sunset clouds
+    related: [synthwave, y2k, vhs]
+
+  - key: matchbook
+    name: Matchbook Label Text
+    category: retro
+    desc: Lettering printed on a vintage matchbox label with simple bold graphics. Charming for bars, cafes and retro packaging.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, printed on a vintage matchbox label, limited {color} ink colors with slight misregistration, simple bold graphic border and a small starburst, worn edges, a few wooden matches beside the box, on {background}, top view, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, retro script, heavy slab serif]
+      color:
+        label: Ink
+        options: [red and black, blue and cream, green and orange]
+      background:
+        label: Background
+        options: [dark wooden bar top, cream paper, black leather]
+    examples:
+      - text: STRIKE
+      - text: LOUNGE
+        color: blue and cream
+      - text: HOTEL
+        background: cream paper
+    related: [vintage-sign, letterpress, travel-poster]
+
+  - key: travel-poster
+    name: Vintage Travel Poster Text
+    category: retro
+    desc: Big letters on a mid-century travel poster with a sunny scenic landscape. Wanderlust for travel agencies, cities and tourism.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, vintage travel poster style, large flat {color} letters across the top, a scenic {background} illustrated below with simplified shapes, gentle gradients, aged lithograph print texture, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold art deco sans-serif, retro brush script, heavy condensed sans-serif]
+      color:
+        label: Letter color
+        options: [cream white, sunny yellow, deep red]
+      background:
+        label: Scene
+        options: [seaside coast with sailboats, snowy mountain resort, tropical island beach, city skyline at sunset]
+    examples:
+      - text: RIVIERA
+      - text: ALPS
+        background: snowy mountain resort
+      - text: HAWAII
+        color: sunny yellow
+    related: [art-deco, matchbook, summer]
+
+  - key: license-plate
+    name: License Plate Text
+    category: retro
+    desc: Embossed letters stamped onto a worn metal license plate. Fun for road trips, car clubs and personalized gifts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, embossed raised letters stamped onto a vintage metal license plate, {color} paint, mounting bolt holes, scratches, rust spots and worn edges, {background} background, product photo, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, classic license plate gothic, rounded block]
+      color:
+        label: Plate colors
+        options: [black letters on yellow, white letters on blue, dark blue letters on white, white letters on black]
+      background:
+        label: Background
+        options: [weathered garage wall, old wood planks, dark grey]
+    examples:
+      - text: ROADTRIP
+      - text: ROUTE 66
+        color: white letters on blue
+      - text: GARAGE
+        background: old wood planks
+    related: [rust, vintage-sign, western]
+
+  - key: rubber-hose
+    name: Rubber Hose Cartoon Text
+    category: retro
+    desc: Bouncy 1930s cartoon letters with pie-cut eyes, white gloves and wiggly limbs. Charming for kids, retro merch and animation.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 1930s rubber hose cartoon style, bouncy {color} letters with thick black outlines, some letters with pie-cut eyes, big smiles, white gloved hands and wiggly noodle legs, motion lines, {background} background, vintage animation print texture, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bouncy rounded display, chunky rounded sans-serif, wobbly serif]
+      color:
+        label: Colors
+        options: [black and white, red and cream, sepia]
+      background:
+        label: Background
+        options: [cream, faded yellow, light grey]
+    examples:
+      - text: HOWDY
+      - text: CARTOON
+        color: red and cream
+      - text: SILLY
+        background: faded yellow
+    related: [comic, circus, cartoon-3d]
+
+  - key: old-hollywood
+    name: Old Hollywood Text
+    category: retro
+    desc: Glamorous golden-age movie title letters with searchlights and stars. Dramatic for film nights, premieres and award themes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, golden age Hollywood movie title lettering, polished {color} beveled letters with deep 3D extrusion, crossing searchlight beams, a few twinkling stars, {background} background, cinematic glamour lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold art deco serif, tall condensed display, elegant script]
+      color:
+        label: Metal
+        options: [gold, silver, rose gold]
+      background:
+        label: Background
+        options: [dark night sky, red velvet curtain, black]
+    examples:
+      - text: PREMIERE
+      - text: STARRING
+        color: silver
+      - text: CINEMA
+        background: red velvet curtain
+    related: [art-deco, marquee, spotlight]
+
+  - key: pulp
+    name: Pulp Magazine Text
+    category: retro
+    desc: Dramatic slanted letters from a 1940s pulp fiction cover, with bold color and worn paper. Thrilling for mystery, sci-fi and adventure titles.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, 1940s pulp fiction magazine cover title, bold dramatic {color} letters with heavy drop shadow and perspective, painted gouache illustration feel, worn yellowed paper with creases and faded ink, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold slanted sans-serif, heavy condensed serif, jagged action display]
+      color:
+        label: Letter color
+        options: [yellow with red shadow, red with black shadow, white with blue shadow]
+      background:
+        label: Background
+        options: [deep red, dark teal, black]
+    examples:
+      - text: MYSTERY
+      - text: DANGER
+        color: red with black shadow
+      - text: ALIENS
+        background: dark teal
+    related: [comic, newspaper, old-hollywood]
+
+  - key: silent-film
+    name: Silent Film Title Card Text
+    category: retro
+    desc: Elegant letters on a black silent movie title card with an ornate frame and film grain. Classic for vintage themes, quotes and intros.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, silent film intertitle card, {color} letters inside an ornate art nouveau border frame, heavy black and white film grain, scratches, dust specks and soft vignette, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant art nouveau serif, classic roman serif, decorative display]
+      color:
+        label: Letter color
+        options: [white, cream, pale sepia]
+      background:
+        label: Background
+        options: [black, dark sepia, dark grey]
+    examples:
+      - text: THE END
+      - text: MEANWHILE
+        color: cream
+      - text: ACT ONE
+        background: dark sepia
+    related: [art-nouveau, typewriter, old-hollywood]
+
+  - key: label-maker
+    name: Label Maker Text
+    category: retro
+    desc: Raised white letters punched into glossy colored embossing tape. Quirky for organizing, scrapbooks and retro office vibes.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters embossed as raised white characters on a strip of glossy {color} plastic label maker tape, slightly uneven spacing, cut tape ends, subtle stretch marks on the letters, stuck on {background}, close-up product photo, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold condensed sans-serif, rounded block, simple uppercase gothic]
+      color:
+        label: Tape color
+        options: [red, black, blue, green]
+      background:
+        label: Background
+        options: [kraft paper, grey metal drawer, white desk]
+    examples:
+      - text: LABEL
+      - text: TOP SECRET
+        color: black
+      - text: FILES
+        background: grey metal drawer
+    related: [typewriter, stamp, sticker]
+
   - key: christmas
     name: Christmas Text
     category: holiday
@@ -3772,3 +6381,371 @@ styles:
         color: red
         background: lined notebook paper
     related: [chalk, crayon, pencil-sketch]
+
+  - key: new-year
+    name: New Year Text
+    category: holiday
+    desc: Shiny letters with confetti, champagne and a sparkling countdown glow. Perfect for New Year's Eve parties, greetings and sales.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, glossy {color} metallic balloon-like letters, falling confetti, streamers, champagne glasses clinking and sparkling bursts around, {background} background, festive glamorous lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [elegant serif, bold rounded sans-serif, art deco display]
+      color:
+        label: Letter color
+        options: [gold, silver, rose gold]
+      background:
+        label: Background
+        options: [black with gold bokeh, midnight blue, deep purple]
+    examples:
+      - text: CHEERS
+      - text: HAPPY 2027
+        color: silver
+      - text: COUNTDOWN
+        background: midnight blue
+    related: [fireworks, glitter, balloon]
+
+  - key: mothers-day
+    name: Mother's Day Text
+    category: holiday
+    desc: Soft pastel letters with blooming flowers and little hearts. Sweet for Mother's Day cards, gifts and florist promos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, soft {color} letters decorated with blooming roses, peonies and tulips, a few green leaves and tiny hearts, delicate ribbon, {background} background, gentle warm lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [flowing script, elegant serif, bold rounded sans-serif]
+      color:
+        label: Letter color
+        options: [blush pink, lavender, peach, white]
+      background:
+        label: Background
+        options: [cream, pale pink, soft sage green]
+    examples:
+      - text: MOM
+      - text: LOVE YOU
+        color: lavender
+      - text: MAMA
+        background: soft sage green
+    related: [flower, valentine, watercolor]
+
+  - key: fathers-day
+    name: Father's Day Text
+    category: holiday
+    desc: Rugged letters with a tie, mustache and tools around, in classic dad colors. Fun for Father's Day cards, gifts and shop promos.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, sturdy {color} letters, a necktie, a mustache, a wrench and a coffee mug arranged around them, subtle wood grain texture, {background} background, warm lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [heavy slab serif, bold condensed sans-serif, vintage badge display]
+      color:
+        label: Letter color
+        options: [navy blue, brown leather, forest green, charcoal grey]
+      background:
+        label: Background
+        options: [light blue, rustic wood planks, plaid flannel]
+    examples:
+      - text: DAD
+      - text: BEST DAD
+        color: brown leather
+      - text: HERO
+        background: plaid flannel
+    related: [leather, wood, denim]
+
+  - key: independence-day
+    name: Independence Day Text
+    category: holiday
+    desc: Patriotic letters in national colors with stars, ribbons and fireworks. Ready for the 4th of July, national days and holiday sales.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, patriotic letters painted in {color} with stars and stripes patterns, waving ribbon banners and fireworks bursting behind, {background} background, festive celebratory lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold slab serif, bold condensed sans-serif, retro script]
+      color:
+        label: Colors
+        options: [red white and blue, red and white, green white and orange]
+      background:
+        label: Background
+        options: [night sky, navy blue, sunny blue sky]
+    examples:
+      - text: USA
+      - text: FREEDOM
+        font: retro script
+      - text: PROUD
+        background: sunny blue sky
+    related: [fireworks, varsity, stacked-retro]
+
+  - key: carnival
+    name: Carnival Text
+    category: holiday
+    desc: Vibrant letters with feathers, masks, beads and confetti, like Rio Carnival and Mardi Gras. Lively for parades, parties and festivals.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, glittering {color} letters decorated with exotic plumes of feathers, sequins, bead necklaces and a sparkling masquerade mask, confetti and streamers flying, {background} background, vibrant festive lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold decorative display, flowing script, bold rounded sans-serif]
+      color:
+        label: Palette
+        options: [purple green and gold, hot pink and yellow, turquoise and orange]
+      background:
+        label: Background
+        options: [deep purple, night parade bokeh, bright tropical]
+    examples:
+      - text: CARNAVAL
+      - text: RIO
+        color: hot pink and yellow
+      - text: SAMBA
+        background: night parade bokeh
+    related: [glitter, circus, fireworks]
+
+  - key: oktoberfest
+    name: Oktoberfest Text
+    category: holiday
+    desc: Bavarian letters with blue and white diamonds, beer steins and pretzels. Festive for beer fests, pubs and autumn parties.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters with a Bavarian blue and white diamond pattern banner, frothy beer steins, pretzels and gingerbread hearts around, oak leaves, {background} background, warm beer hall lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [blackletter, bold slab serif, rustic hand painted]
+      color:
+        label: Letter color
+        options: [dark brown wood, golden yellow, white with blue outline]
+      background:
+        label: Background
+        options: [wooden beer hall table, blue and white checkered, dark wood]
+    examples:
+      - text: PROST
+      - text: OKTOBERFEST
+        color: golden yellow
+      - text: BEER
+        background: blue and white checkered
+    related: [beer, pretzel, autumn]
+
+  - key: day-of-the-dead
+    name: Day of the Dead Text
+    category: holiday
+    desc: Colorful sugar skull style letters with marigolds, candles and papel picado. Vibrant for Día de Muertos, altars and Mexican celebrations.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters decorated like colorful sugar skulls with ornate {color} patterns, orange marigold flowers, lit candles and papel picado banners around, {background} background, warm glowing atmosphere, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [ornate decorative serif, bold rounded sans-serif, flowing script]
+      color:
+        label: Patterns
+        options: [bright multicolor, pink and turquoise, gold and orange]
+      background:
+        label: Background
+        options: [black, deep purple, dark teal]
+    examples:
+      - text: MUERTOS
+      - text: CATRINA
+        color: pink and turquoise
+      - text: OFRENDA
+        background: deep purple
+    related: [halloween, flower, mural]
+
+  - key: songkran
+    name: Songkran Water Festival Text
+    category: holiday
+    desc: Splashing water letters with flower garlands and tropical colors, celebrating Thai New Year. Fun for Songkran, water fights and summer festivals.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters with water splashing over them, flying droplets and splashes from water guns, jasmine and orchid flower garlands, tropical leaves, {background} background, bright sunny festive mood, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, playful bubbly display, decorative thai inspired display]
+      color:
+        label: Letter color
+        options: [bright yellow, hot pink, turquoise, orange]
+      background:
+        label: Background
+        options: [sunny blue sky, golden temple, tropical turquoise]
+    examples:
+      - text: SONGKRAN
+      - text: SPLASH
+        color: turquoise
+      - text: SAWASDEE
+        background: golden temple
+    related: [water, summer, wave]
+
+  - key: winter
+    name: Winter Wonderland Text
+    category: holiday
+    desc: Cozy wintry letters with snowy pine trees, mittens and a warm cabin glow. Calm for winter sales, ski trips and seasonal posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters capped with snow, standing in a winter wonderland with frosted pine trees, a knitted scarf wrapped around one letter, a pair of mittens and a steaming cup of cocoa, gentle snowfall, {background} background, cozy soft lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, elegant serif, flowing script]
+      color:
+        label: Letter color
+        options: [icy blue, white, red, silver]
+      background:
+        label: Background
+        options: [snowy forest at dusk, pale blue, cabin window glow]
+    examples:
+      - text: WINTER
+      - text: COZY
+        color: red
+      - text: SKI
+        background: pale blue
+    related: [snow, ice, christmas]
+
+  - key: spring
+    name: Spring Text
+    category: holiday
+    desc: Fresh letters sprouting with blossoms, leaves and butterflies. Bright for spring sales, garden events and seasonal posts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, fresh {color} letters with young green sprouts, blossoming branches, tulips and daisies growing around them, small butterflies and ladybugs, {background} background, soft morning sunlight, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, elegant serif, playful script]
+      color:
+        label: Letter color
+        options: [pastel yellow, mint green, soft pink, white]
+      background:
+        label: Background
+        options: [pale blue sky, fresh green meadow, cream]
+    examples:
+      - text: SPRING
+      - text: BLOOM
+        color: soft pink
+      - text: HELLO
+        background: fresh green meadow
+    related: [flower, easter, cherry-blossom]
+
+  - key: holi
+    name: Holi Festival Text
+    category: holiday
+    desc: Letters bursting with clouds of bright colored powder, celebrating the festival of colors. Joyful for Holi, color runs and festivals.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters covered in vibrant colored gulal powder, explosive clouds of {color} powder bursting around them, floating dust particles, {background} background, bright joyful lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, decorative display, heavy serif]
+      color:
+        label: Powder colors
+        options: [pink yellow and blue, rainbow, magenta and orange, green and purple]
+      background:
+        label: Background
+        options: [white, cream, dark navy]
+    examples:
+      - text: HOLI
+      - text: COLORS
+        color: magenta and orange
+      - text: JOY
+        background: dark navy
+    related: [diwali, paint-splatter, smoke]
+
+  - key: pride
+    name: Pride Text
+    category: holiday
+    desc: Bold rainbow-striped letters with confetti and hearts. Proud and joyful for Pride Month, parades and inclusive campaigns.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, letters filled with {color} stripes, glossy finish, colorful confetti, small hearts and waving flags around, {background} background, celebratory parade mood, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy condensed sans-serif, bold script]
+      color:
+        label: Stripes
+        options: [rainbow flag, progress flag, pastel rainbow]
+      background:
+        label: Background
+        options: [white, black, sunny sky]
+    examples:
+      - text: PRIDE
+      - text: LOVE WINS
+        color: progress flag
+      - text: PROUD
+        background: black
+    related: [rainbow, glitter, balloon]
+
+  - key: earth-day
+    name: Earth Day Text
+    category: holiday
+    desc: Green letters covered in leaves and moss with a little globe nearby. Eco friendly for Earth Day, sustainability and green brands.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters covered with fresh leaves and moss, small plants sprouting on top, a little planet Earth globe and a recycling symbol nearby, {background} background, soft natural daylight, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold rounded sans-serif, heavy serif, bold condensed sans-serif]
+      color:
+        label: Greenery
+        options: [leafy green, mossy green, green and blue]
+      background:
+        label: Background
+        options: [light blue sky, recycled kraft paper, forest]
+    examples:
+      - text: EARTH
+      - text: GO GREEN
+        color: green and blue
+      - text: PLANET
+        background: recycled kraft paper
+    related: [moss, grass, jungle]
+
+  - key: black-friday
+    name: Black Friday Text
+    category: holiday
+    desc: Bold sale letters in black and gold with price tags and shopping bags. Loud for Black Friday, Cyber Monday and big discounts.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, glossy black letters with {color} edges and highlights, flying price tags, shopping bags and percent signs around, dramatic sparkle bursts, {background} background, high contrast commercial lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [heavy condensed sans-serif, bold italic sans-serif, heavy slab serif]
+      color:
+        label: Accent
+        options: [gold, red, neon yellow, silver]
+      background:
+        label: Background
+        options: [black, dark red, black with gold bokeh]
+    examples:
+      - text: SALE
+      - text: 50% OFF
+        color: red
+      - text: DEALS
+        background: dark red
+    related: [gold, neon, stamp]
+
+  - key: baby-shower
+    name: Baby Shower Text
+    category: holiday
+    desc: Soft pastel letters with clouds, stars, booties and a little teddy bear. Sweet for baby showers, gender reveals and birth announcements.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, soft puffy {color} letters with fluffy clouds, tiny stars, baby booties, a rattle and a little teddy bear around, {background} background, gentle dreamy lighting, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bubbly rounded sans-serif, playful script, soft rounded serif]
+      color:
+        label: Letter color
+        options: [baby blue, baby pink, mint green, butter yellow]
+      background:
+        label: Background
+        options: [pastel sky, cream, soft white]
+    examples:
+      - text: BABY
+      - text: ITS A GIRL
+        color: baby pink
+      - text: HELLO
+        background: cream
+    related: [cloud, plush, balloon]
+
+  - key: dragon-boat
+    name: Dragon Boat Festival Text
+    category: holiday
+    desc: Letters riding a carved dragon boat on splashing water, with zongzi and paddles. Festive for Duanwu, races and Asian celebrations.
+    prompt: Typographic artwork of the exact word "{text}" in a {font} typeface, {color} letters above a carved dragon boat with a fierce dragon head racing on splashing river water, wooden paddles, rice dumplings wrapped in bamboo leaves and five colored silk threads around, {background} background, centered, crisp legible lettering, no additional words, no watermark.
+    params:
+      font:
+        label: Font style
+        options: [bold brush serif, bold rounded sans-serif, heavy serif]
+      color:
+        label: Letter color
+        options: [red and gold, jade green, gold]
+      background:
+        label: Background
+        options: [river at sunrise, red paper pattern, misty green mountains]
+    examples:
+      - text: DRAGON
+      - text: RACE
+        color: jade green
+      - text: DUANWU
+        background: misty green mountains
+    related: [lunar-new-year, mid-autumn, water]
