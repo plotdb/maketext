@@ -1,0 +1,273 @@
+//- view
+//- 幸運餅乾 /fortune/fortune-cookie/ ( backend/maketext/sections.ls ). 資料: src/sections/fortune/fortune-cookie.yaml
+//- ( 原創籤語, 公有領域名言, 每日一字, 幸運色 ). 掰餅乾的程式寫在本檔最後的 script, 複製 / 分享 / 存圖共用 /js/fortune/tw/share.js
+//- 結果由一個亂數種子決定, 網址 ?s=<種子> 可重現同一顆餅乾
+extends /modules/mt/base.pug
+block vars
+  -
+    function T(en, zh, ja) { return t({en: en, "zh-tw": zh, ja: ja}); }
+    var base = "/fortune/fortune-cookie/";
+    var UI = {
+      crack: T("Crack it open", "掰開餅乾", "クッキーを割る"),
+      again: T("Another cookie", "再拿一顆", "もう1つ割る"),
+      copy: T("Copy text", "複製文字", "テキストをコピー"),
+      copied: T("Copied", "已複製", "コピーしました"),
+      share: T("Share", "分享", "シェア"),
+      png: T("Save image", "存成圖片", "画像を保存"),
+      nums: T("Lucky numbers", "幸運數字", "ラッキーナンバー"),
+      color: T("Lucky color", "幸運色", "ラッキーカラー"),
+      char: T("Learn a Chinese character", "今日一字", "今日の漢字"),
+      title: T("Fortune Cookie", "幸運餅乾", "フォーチュンクッキー"),
+      fun: T("For fun only. Lucky numbers are random and are not a lottery tip.", "僅供娛樂。幸運數字為隨機產生，不是樂透明牌。", "娯楽用です。ラッキーナンバーはランダムで、宝くじの予想ではありません。")
+    };
+    var cl = lng == "en" ? ": " : "：";
+    //- 給程式的資料 ( 目前語言 )
+    var data = JSON.stringify({
+      lng: lng, base: lurl(base), cl: cl,
+      f: page.fortunes.map(function(x) { return x[lng] || x.en; }),
+      q: page.quotes.map(function(x) { return [x[lng] || x.en, x.by[lng] || x.by.en]; }),
+      c: page.chars.map(function(x) { return [x.c, x.pinyin, x[lng] || x.en]; }),
+      k: page.colors.map(function(x) { return [x.hex, x[lng] || x.en]; }),
+      L: UI
+    }).replace(/</g, "\\u003c");
+    var faq = {
+      en: [
+        ["Are these fortunes from real fortune cookies?", "No. The fortunes were written by maketext.io for this page. The quotes come from public-domain classics such as the Analects, the Daodejing, Seneca, Benjamin Franklin and Emerson, and each one shows its source."],
+        ["How are the lucky numbers picked?", "Six different numbers from 1 to 49 are drawn at random in your browser. They are just for fun and do not make any lottery number more likely to win."],
+        ["Can I send the same cookie to a friend?", "Yes. Press Share: the link opens exactly the same fortune, numbers, color and character. You can also copy the text or save the cookie as an image."],
+        ["Why is there a Chinese character in my cookie?", "Many fortune cookies in the US carry a small “Learn Chinese” section on the back of the slip. We keep the tradition with one character, its pinyin and its meaning."],
+        ["Is it free?", "Yes. You can crack as many cookies as you like with no sign-up."]
+      ],
+      "zh-tw": [
+        ["籤語是從真的幸運餅乾來的嗎？", "不是。籤語由本站為這個頁面撰寫；名言則來自《論語》、《道德經》、塞內卡、富蘭克林、愛默生等已進入公有領域的經典，每一句都附上出處。"],
+        ["幸運數字怎麼來的？", "在你的瀏覽器裡從 1 到 49 隨機抽出六個不重複的數字，只是好玩，不會讓任何樂透號碼比較容易中。"],
+        ["可以把同一顆餅乾傳給朋友嗎？", "可以。按「分享」，朋友打開連結會看到同樣的籤語、數字、顏色和字；也可以複製文字或存成圖片。"],
+        ["為什麼餅乾裡有一個中文字？", "美國的幸運餅乾紙條背面常有一小段「Learn Chinese」教一個中文詞。我們保留這個傳統，每次附上一個字的拼音和常用詞。"],
+        ["要錢嗎？", "完全免費，不用註冊，想掰幾顆都可以。"]
+      ],
+      ja: [
+        ["メッセージは本物のフォーチュンクッキーのものですか？", "いいえ。メッセージは当サイトがこのページのために書き下ろしたものです。名言は『論語』『老子』、セネカ、フランクリン、エマソンなどパブリックドメインの古典から選び、出典を添えています。"],
+        ["ラッキーナンバーはどう決まりますか？", "ブラウザの中で1〜49から重ならない6つの数字をランダムに選んでいます。遊びのためのもので、宝くじが当たりやすくなるわけではありません。"],
+        ["同じクッキーを友だちに送れますか？", "はい。「シェア」のリンクを開くと、同じメッセージ・数字・色・漢字が表示されます。テキストのコピーや画像の保存もできます。"],
+        ["なぜ漢字が入っているのですか？", "アメリカのフォーチュンクッキーの紙には、裏に「Learn Chinese」として中国語の単語が書かれていることがよくあります。その習慣にならって、漢字1字とピンイン、意味を載せています。"],
+        ["無料ですか？", "はい。登録不要で、何度でも割れます。"]
+      ]
+    }[lng];
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.fc-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{T("Fortune", "占卜", "占い")}
+      h1 #{T("Fortune Cookie Online", "線上幸運餅乾", "フォーチュンクッキー占い")}
+      .mt-effect-desc #{T("Tap the cookie to crack it open: a fortune or a classic quote, six lucky numbers, a lucky color and one Chinese character to learn.", "點一下餅乾把它掰開：裡面有一張籤語或經典名言、六個幸運數字、幸運色，還有今日一字。", "クッキーをタップして割ってみましょう。メッセージか古典の名言、ラッキーナンバー6つ、ラッキーカラー、今日の漢字が入っています。")}
+      .fc-stage#fc-stage(role="button",tabindex="0",aria-label=UI.crack)
+        //- 餅乾分左右兩半, 掰開時各自旋轉移開, 中間的紙條往外拉出
+        .fc-slip-mini: span
+        svg.fc-half.fc-l(viewBox="0 0 120 150",aria-hidden="true")
+          path.fc-body(d="M118,18 C76,14 30,40 10,96 C8,104 14,110 24,108 C52,100 84,104 104,126 C110,132 118,134 118,134 Z")
+          path.fc-fold(d="M118,40 C92,44 70,64 64,96")
+          path.fc-crack(d="M118,18 L112,40 L119,62 L111,86 L118,108 L113,134")
+        svg.fc-half.fc-r(viewBox="0 0 120 150",aria-hidden="true")
+          path.fc-body(d="M2,18 C44,14 90,40 110,96 C112,104 106,110 96,108 C68,100 36,104 16,126 C10,132 2,134 2,134 Z")
+          path.fc-fold(d="M2,40 C28,44 50,64 56,96")
+          path.fc-crack(d="M2,18 L8,40 L1,62 L9,86 L2,108 L7,134")
+      .fc-btns
+        .btn.btn-dark.btn-lg#fc-go #[i.fa.fa-hand-pointer-o] #{UI.crack}
+      .fc-result#fc-result(hidden)
+        .fc-paper
+          .fc-msg#fc-msg
+          .fc-by#fc-by
+          .fc-row
+            .fc-lab= UI.nums
+            .fc-nums#fc-nums
+          .fc-row
+            .fc-lab= UI.color
+            .fc-color #[span.fc-sw#fc-sw] #[span#fc-cname]
+          .fc-row.fc-learn
+            .fc-lab= UI.char
+            .fc-char #[span.fc-c#fc-c] #[span.fc-py#fc-py] #[span.fc-mean#fc-mean]
+        .fc-acts
+          .btn.btn-dark(data-act="copy") #[i.fa.fa-copy] #{UI.copy}
+          .btn.btn-outline-dark(data-act="share") #[i.fa.fa-share-alt] #{UI.share}
+          .btn.btn-outline-dark(data-act="png") #[i.fa.fa-image] #{UI.png}
+          .btn.btn-outline-dark(data-act="again") #[i.fa.fa-refresh] #{UI.again}
+        p.text-muted.small.mt-3= UI.fun
+  #info: .inner.mt-prompt-info.fc-info
+    if lng == "zh-tw"
+      h2 幸運餅乾是什麼？
+      .sep
+      p 幸運餅乾（fortune cookie）是用麵粉、糖、香草和芝麻油烤成的薄脆餅，趁熱對折成彎月形，裡面夾著一張印有籤語的小紙條。在美國的中式餐廳，結帳時常會附上一顆；紙條上除了一句祝福或格言，通常還有幾個「幸運數字」，背面有時會教一個中文詞。
+      h2 由來：其實不是來自中國
+      .sep
+      p 雖然在美國和中餐連在一起，幸運餅乾在中國幾乎看不到。一般認為它源自日本京都一帶的「辻占煎餅」（つじうらせんべい）：一種夾著籤紙、帶味噌與芝麻味的煎餅。研究者中町泰子找到 1878 年的日本書籍插圖，畫的就是烤這種煎餅的店家。
+      p 二十世紀初，日本移民把它帶到美國加州，舊金山金門公園日本茶園的萩原真（Makoto Hagiwara）常被認為是最早在美國供應的人之一，洛杉磯也有華人與日本人宣稱是自己發明的。二戰期間日裔美國人被強制收容，製作改由華人經營的工廠接手，幸運餅乾從此和中餐館綁在一起。1983 年舊金山還辦過一場半開玩笑的「歷史法庭」，判定發源地是舊金山而不是洛杉磯。
+      h2 怎麼玩
+      .sep
+      ol
+        li 想一件今天在意的事，或什麼都不想。
+        li 點一下餅乾（或按「掰開餅乾」），餅乾裂成兩半，拉出紙條。
+        li 讀籤語，看看幸運數字、幸運色，順便學一個字。
+        li 喜歡就複製、分享給朋友，或存成圖片；想再試就「再拿一顆」。
+    else if lng == "ja"
+      h2 フォーチュンクッキーとは
+      .sep
+      p フォーチュンクッキーは、小麦粉・砂糖・バニラなどで作る薄い焼き菓子を、焼きたてのうちに半月形に折り、中に短いメッセージの紙を挟んだものです。アメリカの中華料理店では食後によく添えられ、紙には一言のメッセージや格言のほか、「ラッキーナンバー」や中国語の単語が書かれていることもあります。
+      h2 ルーツは日本の「辻占煎餅」
+      .sep
+      p アメリカでは中華料理のイメージが強いものの、中国ではほとんど見かけません。起源として有力なのは、京都などで作られてきた、おみくじ入りの「辻占煎餅」です。研究者の中町泰子さんは、この煎餅を焼く店を描いた1878年（明治11年）の本の挿絵を見つけています。
+      p 20世紀初めに日本からの移民がカリフォルニアに伝え、サンフランシスコ・ゴールデンゲートパークの日本庭園で萩原真（Makoto Hagiwara）が出したのが早い例の一つとされます。第二次世界大戦中に日系アメリカ人が強制収容されると、製造は中国系の工場が引き継ぎ、中華料理店の定番になりました。1983年にはサンフランシスコで、発祥地をめぐる半ば冗談の「歴史法廷」も開かれています。
+      h2 遊び方
+      .sep
+      ol
+        li 気になっていることを思い浮かべます（何も考えなくてもかまいません）。
+        li クッキーをタップするか「クッキーを割る」を押すと、クッキーが割れて紙が出てきます。
+        li メッセージを読み、ラッキーナンバーとラッキーカラーを確かめ、漢字を一つ覚えましょう。
+        li 気に入ったらコピー・シェア・画像保存を。もう一度なら「もう1つ割る」。
+    else
+      h2 What Is a Fortune Cookie?
+      .sep
+      p A fortune cookie is a thin, crisp wafer made from flour, sugar and vanilla, folded while still warm around a small slip of paper. In the United States it usually arrives with the bill at Chinese restaurants. The slip carries a short fortune or saying, often a set of “lucky numbers”, and sometimes a Chinese word to learn on the back.
+      h2 Where Fortune Cookies Come From
+      .sep
+      p Despite their link to Chinese food, fortune cookies are almost unknown in China. Their most likely ancestor is the Japanese #[i tsujiura senbei], a cracker with a fortune slip tucked in its fold, made in and around Kyoto. Researcher Yasuko Nakamachi found an illustration of a shop baking them in a Japanese book from 1878.
+      p Japanese immigrants brought the idea to California in the early 1900s. Makoto Hagiwara of the Japanese Tea Garden in San Francisco's Golden Gate Park is often credited with serving some of the first ones, while bakers in Los Angeles made rival claims. When Japanese Americans were forced into internment camps during World War II, Chinese-American manufacturers took over production, and the cookie became a fixture of Chinese restaurants. In 1983 a mock “Court of Historical Review” in San Francisco even ruled the city, not Los Angeles, its birthplace.
+      h2 How to Use This Page
+      .sep
+      ol
+        li Think of something on your mind today, or nothing at all.
+        li Tap the cookie or press “Crack it open”. It breaks in two and the slip slides out.
+        li Read your fortune, note your lucky numbers and color, and learn one Chinese character.
+        li Copy, share or save it as an image if you like it. Press “Another cookie” for a new one.
+    h2 FAQ
+    .sep
+    each q in faq
+      h3.fc-faq-q= q[0]
+      p= q[1]
+    h2 #{T("Sources", "內容來源", "出典")}
+    .sep
+    p #{T("Fortunes, translations of the quotes (except where noted below) and the character meanings are written by maketext.io. Quotes are from public-domain works: Chinese classics (Analects, Daodejing, Mencius, Zhuangzi, Sunzi, Xunzi), Seneca, Epictetus, Aesop, Benjamin Franklin's Poor Richard's Almanack, Emerson and Thoreau. Some Analects lines follow James Legge's 1861 translation and the Marcus Aurelius lines are George Long's 1862 translation, both in the public domain.", "籤語、名言的翻譯與每日一字的解說由本站撰寫。名言取自已進入公有領域的作品：《論語》、《道德經》、《孟子》、《莊子》、《孫子兵法》、《荀子》、塞內卡、愛比克泰德、伊索寓言、富蘭克林《窮理查年鑑》、愛默生與梭羅；英文版部分《論語》句子採 James Legge 1861 年譯文，奧理略的句子採 George Long 1862 年譯文，皆屬公有領域。", "メッセージ、名言の日本語訳、漢字の説明は当サイトによるものです。名言はパブリックドメインの作品（『論語』『老子』『孟子』『荘子』『孫子』『荀子』、セネカ、エピクテトス、イソップ寓話、フランクリン『貧しいリチャードの暦』、エマソン、ソロー）から選びました。")}
+    p.text-muted.small.mt-4= UI.fun
+    script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(function(q) { return {"@type": "Question", name: q[0], acceptedAnswer: {"@type": "Answer", text: q[1]}}; })}).replace(/</g, "\\u003c")
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script#fc-data(type="application/json")!= data
+  script(type="module").
+    // 幸運餅乾: 由種子 ( ?s= ) 產生結果, 掰開動畫, 複製 / 分享 / 存圖
+    import {copyText, shareResult, flash, downloadCanvas} from '/js/fortune/tw/share.js';
+    var D = JSON.parse(document.getElementById('fc-data').textContent), L = D.L;
+    var $ = function(id) { return document.getElementById(id); };
+    var stage = $('fc-stage'), res = $('fc-result'), go = $('fc-go'), cur = null;
+    // mulberry32: 同一個種子得到同一組結果
+    function rng(s) {
+      return function() {
+        s = (s + 0x6D2B79F5) | 0;
+        var t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pick(seed) {
+      var r = rng(seed), n = function(m) { return Math.floor(r() * m); };
+      // 約五分之一是名言
+      var q = r() < 0.2, o = {seed: seed};
+      if(q) { var x = D.q[n(D.q.length)]; o.msg = x[0]; o.by = x[1]; } else { o.msg = D.f[n(D.f.length)]; o.by = ''; }
+      var pool = [], i;
+      for(i = 1; i <= 49; i++) { pool.push(i); }
+      o.nums = [];
+      for(i = 0; i < 6; i++) { o.nums.push(pool.splice(n(pool.length), 1)[0]); }
+      o.nums.sort(function(a, b) { return a - b; });
+      o.color = D.k[n(D.k.length)];
+      o.char = D.c[n(D.c.length)];
+      return o;
+    }
+    function newSeed() { return crypto.getRandomValues(new Uint32Array(1))[0]; }
+    function url(o) { return location.origin + D.base + '?s=' + o.seed.toString(36); }
+    function show(o) {
+      cur = o;
+      $('fc-msg').textContent = o.msg;
+      $('fc-by').textContent = o.by ? '— ' + o.by : '';
+      $('fc-by').hidden = !o.by;
+      $('fc-nums').innerHTML = o.nums.map(function(v) { return '<span>' + v + '</span>'; }).join('');
+      $('fc-sw').style.background = o.color[0];
+      $('fc-cname').textContent = o.color[1];
+      $('fc-c').textContent = o.char[0];
+      $('fc-py').textContent = o.char[1];
+      $('fc-mean').textContent = o.char[2];
+      res.hidden = false;
+    }
+    function crack(seed, instant) {
+      if(stage.classList.contains('open')) { return; }
+      var o = pick(seed);
+      history.replaceState(null, '', D.base + '?s=' + seed.toString(36));
+      stage.classList.add('open');
+      if(instant) { stage.classList.add('instant'); show(o); return; }
+      setTimeout(function() { show(o); res.classList.add('fc-in'); }, 650);
+    }
+    function reset() {
+      stage.classList.remove('open', 'instant');
+      res.hidden = true;
+      res.classList.remove('fc-in');
+      history.replaceState(null, '', D.base);
+    }
+    function text(o) {
+      return [L.title, o.msg + (o.by ? '\n— ' + o.by : ''), L.nums + D.cl + o.nums.join(', '), L.color + D.cl + o.color[1],
+        L.char + D.cl + o.char[0] + (D.lng == 'en' ? ' (' + o.char[1] + ') ' : '（' + o.char[1] + '）') + o.char[2]].join('\n');
+    }
+    // 文字圖 ( 1080 x 1080 ): 米色底, 中間一張紙條
+    var SANS = '"Noto Sans TC", "Noto Sans JP", "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", "Meiryo", sans-serif';
+    var SERIF = '"Noto Serif TC", "Noto Serif JP", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif';
+    function wrap(c, s, w) {
+      var out = [], line = '', tk = /[　-鿿＀-￯]/.test(s) ? Array.from(s) : s.split(/(\s+)/);
+      tk.forEach(function(x) {
+        var t = line + x;
+        if(c.measureText(t).width > w && line.trim()) { out.push(line.trim()); line = x.trim() ? x : ''; } else { line = t; }
+      });
+      if(line.trim()) { out.push(line.trim()); }
+      return out;
+    }
+    function card(o) {
+      var W = 1080, H = 1080, cv = document.createElement('canvas'), c = cv.getContext('2d');
+      cv.width = W; cv.height = H;
+      var g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#f3c77a'); g.addColorStop(1, '#d48b3a');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save(); c.shadowColor = 'rgba(90,50,10,.35)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+      c.fillStyle = '#fdf6e3'; c.fillRect(70, 150, W - 140, 760); c.restore();
+      c.textAlign = 'center'; c.fillStyle = '#7a4a1e';
+      c.font = '600 44px ' + SANS; c.fillText(L.title, W / 2, 110);
+      var fs = o.msg.length > 110 ? 40 : (o.msg.length > 60 ? 46 : 54), lh = Math.round(fs * 1.45);
+      c.font = '600 ' + fs + 'px ' + SERIF; c.fillStyle = '#2a1c12';
+      var ls = wrap(c, o.msg, W - 260).slice(0, 6), y = 250 + (6 - ls.length) * lh / 3;
+      ls.forEach(function(l) { y += lh; c.fillText(l, W / 2, y); });
+      if(o.by) { c.font = '32px ' + SANS; c.fillStyle = '#7a6250'; wrap(c, '— ' + o.by, W - 300).forEach(function(l) { y += 50; c.fillText(l, W / 2, y); }); }
+      c.strokeStyle = '#e2cfa8'; c.lineWidth = 2; c.beginPath(); c.moveTo(130, 660); c.lineTo(W - 130, 660); c.stroke();
+      c.textAlign = 'left'; c.font = '30px ' + SANS; c.fillStyle = '#7a6250';
+      c.fillText(L.nums, 130, 720); c.fillText(L.color, 130, 790); c.fillText(L.char, 130, 860);
+      c.textAlign = 'right'; c.fillStyle = '#b5452b'; c.font = '600 38px ' + SANS;
+      c.fillText(o.nums.join('  '), W - 130, 722);
+      c.fillStyle = '#2a1c12'; c.font = '34px ' + SANS;
+      c.fillText(o.color[1], W - 130, 792);
+      var tw = c.measureText(o.color[1]).width;
+      c.fillStyle = o.color[0]; c.fillRect(W - 130 - tw - 56, 762, 40, 40);
+      c.font = '34px ' + SANS; c.fillStyle = '#2a1c12';
+      var cs = o.char[1] + '  ' + o.char[2], cw = c.measureText(cs).width; c.fillText(cs, W - 130, 862);
+      c.font = '700 56px ' + SERIF; c.fillStyle = '#b5452b';
+      c.fillText(o.char[0], W - 130 - cw - 16, 866);
+      c.textAlign = 'center'; c.fillStyle = '#7a4a1e'; c.font = '600 30px ' + SANS;
+      c.fillText('maketext.io/fortune', W / 2, H - 70);
+      return cv;
+    }
+    stage.addEventListener('click', function() { crack(newSeed()); });
+    stage.addEventListener('keydown', function(e) { if(e.key == 'Enter' || e.key == ' ') { e.preventDefault(); crack(newSeed()); } });
+    go.addEventListener('click', function() { crack(newSeed()); });
+    res.addEventListener('click', function(e) {
+      var b = e.target.closest('[data-act]');
+      if(!b || !cur) { return; }
+      var a = b.dataset.act;
+      if(a == 'copy') { copyText(text(cur) + '\n' + url(cur)).then(function() { flash(b, '<i class="fa fa-check"></i> ' + L.copied); }); }
+      else if(a == 'share') { shareResult({title: L.title, text: text(cur), url: url(cur)}).then(function(r) { if(r == 'copied') { flash(b, '<i class="fa fa-check"></i> ' + L.copied); } }); }
+      else if(a == 'png') { downloadCanvas(card(cur), 'fortune-cookie.png'); }
+      else if(a == 'again') { reset(); stage.scrollIntoView({block: 'center', behavior: 'smooth'}); setTimeout(function() { crack(newSeed()); }, 500); }
+    });
+    var s = parseInt(new URLSearchParams(location.search).get('s') || '', 36);
+    if(s >= 0 && s < 4294967296) { crack(s, true); }
