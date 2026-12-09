@@ -1,0 +1,136 @@
+# 角度、溫度與單位 /symbols/units/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 23
+name: {en: "Degree and Unit Symbols", zh-tw: "角度、溫度與單位符號", ja: "度・温度・単位の記号"}
+h1: {en: "Degree ° and Unit Symbols", zh-tw: "度數 ° 與單位符號", ja: "度 ° と単位の記号"}
+title: {en: "Degree Symbol ° Copy and Paste, ℃ ℉, Units ㎡ ㎏ ㎞ µ Ω · maketext.io", zh-tw: "度符號 ° 複製貼上, 攝氏 ℃ 華氏 ℉ 與單位 ㎡ ㎏ ㎞ · maketext.io", ja: "度記号 ° コピペ, ℃ ℉ と単位記号 ㎡ ㎏ ㎞ · maketext.io"}
+desc: {en: "Copy and paste the degree sign °, Celsius ℃ and Fahrenheit ℉, prime ′ and double prime ″ for angles and feet, and unit symbols for length, area, weight, volume and electricity: ㎜ ㎡ ㎏ ㎖ ㏈ µ Ω.", zh-tw: "點一下複製度 °、攝氏 ℃ 與華氏 ℉、角度的分 ′ 秒 ″, 以及長度、面積、重量、容量、電學單位符號: ㎜ ㎡ ㎏ ㎖ ㏈ µ Ω.", ja: "度 °、摂氏 ℃ と華氏 ℉、角度の分 ′ と秒 ″、長さ・面積・重さ・容量・電気の単位記号 ㎜ ㎡ ㎏ ㎖ ㏈ µ Ω をワンクリックでコピー."}
+groups:
+  - key: degree
+    name: {en: "Degrees and Angles", zh-tw: "度與角度", ja: "度と角度"}
+    layout: list
+    items:
+      - {c: "°", n: {en: "Degree Sign", zh-tw: "度", ja: "度"}, tags: ["degree", "度", "ど"]}
+      - {c: "℃", n: {en: "Degree Celsius", zh-tw: "攝氏度", ja: "摂氏"}, tags: ["celsius", "攝氏", "せっし"]}
+      - {c: "℉", n: {en: "Degree Fahrenheit", zh-tw: "華氏度", ja: "華氏"}, tags: ["fahrenheit", "華氏", "かし"]}
+      - {c: "K", n: {en: "Kelvin Sign", zh-tw: "克耳文 ( 絕對溫度 )", ja: "ケルビン"}, tags: ["kelvin"]}
+      - {c: "′", n: {en: "Prime", zh-tw: "分 ( 角度 ) / 英尺", ja: "分 ( 角度 ) / フィート"}, tags: ["minute", "feet", "arcminute"]}
+      - {c: "″", n: {en: "Double Prime", zh-tw: "秒 ( 角度 ) / 英寸", ja: "秒 ( 角度 ) / インチ"}, tags: ["second", "inch", "arcsecond"]}
+      - {c: "‴", n: {en: "Triple Prime", zh-tw: "三撇", ja: "トリプルプライム"}}
+      - {c: "∠", n: {en: "Angle", zh-tw: "角", ja: "角"}}
+      - {c: "㎭", n: {en: "Radian", zh-tw: "弳 ( 弧度 )", ja: "ラジアン"}, tags: ["radian"]}
+  - key: length
+    name: {en: "Length, Area and Volume", zh-tw: "長度、面積與容量", ja: "長さ・面積・容量"}
+    layout: list
+    items:
+      - {c: "㎜", n: {en: "Millimeter", zh-tw: "公釐", ja: "ミリメートル"}, tags: ["mm"]}
+      - {c: "㎝", n: {en: "Centimeter", zh-tw: "公分", ja: "センチメートル"}, tags: ["cm"]}
+      - {c: "㎞", n: {en: "Kilometer", zh-tw: "公里", ja: "キロメートル"}, tags: ["km"]}
+      - {c: "㎟", n: {en: "Square Millimeter", zh-tw: "平方公釐", ja: "平方ミリメートル"}}
+      - {c: "㎠", n: {en: "Square Centimeter", zh-tw: "平方公分", ja: "平方センチメートル"}}
+      - {c: "㎡", n: {en: "Square Meter", zh-tw: "平方公尺", ja: "平方メートル"}, tags: ["m2", "平方米"]}
+      - {c: "㎢", n: {en: "Square Kilometer", zh-tw: "平方公里", ja: "平方キロメートル"}}
+      - {c: "㎣", n: {en: "Cubic Millimeter", zh-tw: "立方公釐", ja: "立方ミリメートル"}}
+      - {c: "㎤", n: {en: "Cubic Centimeter", zh-tw: "立方公分", ja: "立方センチメートル"}}
+      - {c: "㎥", n: {en: "Cubic Meter", zh-tw: "立方公尺", ja: "立方メートル"}, tags: ["m3"]}
+      - {c: "㏄", n: {en: "Cubic Centimeter (cc)", zh-tw: "立方公分 ( cc )", ja: "シーシー"}, tags: ["cc"]}
+      - {c: "ℓ", n: {en: "Liter (script l)", zh-tw: "公升 ( 草寫 l )", ja: "リットル ( 筆記体 )"}, tags: ["liter", "litre"]}
+      - {c: "㎖", n: {en: "Milliliter", zh-tw: "毫升", ja: "ミリリットル"}, tags: ["ml"]}
+      - {c: "㎗", n: {en: "Deciliter", zh-tw: "分升", ja: "デシリットル"}, tags: ["dl"]}
+      - {c: "㎘", n: {en: "Kiloliter", zh-tw: "公秉 ( 千升 )", ja: "キロリットル"}, tags: ["kl"]}
+      - {c: "µ", n: {en: "Micro Sign", zh-tw: "微", ja: "マイクロ"}, tags: ["micro"]}
+      - {c: "㎛", n: {en: "Micrometer", zh-tw: "微米", ja: "マイクロメートル"}, tags: ["micrometer"]}
+      - {c: "㎚", n: {en: "Nanometer", zh-tw: "奈米", ja: "ナノメートル"}, tags: ["nanometer"]}
+      - {c: "Å", n: {en: "Angstrom Sign", zh-tw: "埃", ja: "オングストローム"}, tags: ["angstrom"]}
+  - key: weight
+    name: {en: "Weight and Time", zh-tw: "重量與時間", ja: "重さと時間"}
+    layout: list
+    items:
+      - {c: "㎎", n: {en: "Milligram", zh-tw: "毫克", ja: "ミリグラム"}, tags: ["mg"]}
+      - {c: "㎏", n: {en: "Kilogram", zh-tw: "公斤", ja: "キログラム"}, tags: ["kg"]}
+      - {c: "㎍", n: {en: "Microgram", zh-tw: "微克", ja: "マイクログラム"}}
+      - {c: "㌧", n: {en: "Ton (Japanese)", zh-tw: "噸 ( 日式 )", ja: "トン"}, tags: ["ton"]}
+      - {c: "㎳", n: {en: "Millisecond", zh-tw: "毫秒", ja: "ミリ秒"}, tags: ["ms"]}
+      - {c: "㎲", n: {en: "Microsecond", zh-tw: "微秒", ja: "マイクロ秒"}}
+      - {c: "㎱", n: {en: "Nanosecond", zh-tw: "奈秒", ja: "ナノ秒"}}
+      - {c: "㏂", n: {en: "a.m.", zh-tw: "上午", ja: "午前"}, tags: ["am"]}
+      - {c: "㏘", n: {en: "p.m.", zh-tw: "下午", ja: "午後"}, tags: ["pm"]}
+  - key: electric
+    name: {en: "Electricity, Sound and Frequency", zh-tw: "電學、聲音與頻率", ja: "電気・音・周波数"}
+    layout: list
+    items:
+      - {c: "Ω", n: {en: "Ohm Sign", zh-tw: "歐姆", ja: "オーム"}, tags: ["ohm", "resistance", "電阻"]}
+      - {c: "℧", n: {en: "Mho (Inverted Ohm)", zh-tw: "姆歐 ( 電導 )", ja: "モー"}, tags: ["mho"]}
+      - {c: "㎐", n: {en: "Hertz", zh-tw: "赫茲", ja: "ヘルツ"}, tags: ["hz", "hertz"]}
+      - {c: "㎑", n: {en: "Kilohertz", zh-tw: "千赫", ja: "キロヘルツ"}, tags: ["khz"]}
+      - {c: "㎒", n: {en: "Megahertz", zh-tw: "百萬赫", ja: "メガヘルツ"}, tags: ["mhz"]}
+      - {c: "㎓", n: {en: "Gigahertz", zh-tw: "吉赫", ja: "ギガヘルツ"}, tags: ["ghz"]}
+      - {c: "㎾", n: {en: "Kilowatt", zh-tw: "千瓦", ja: "キロワット"}, tags: ["kw"]}
+      - {c: "㎿", n: {en: "Megawatt", zh-tw: "百萬瓦", ja: "メガワット"}, tags: ["mw"]}
+      - {c: "㎸", n: {en: "Kilovolt", zh-tw: "千伏特", ja: "キロボルト"}, tags: ["kv"]}
+      - {c: "㎃", n: {en: "Milliampere", zh-tw: "毫安培", ja: "ミリアンペア"}, tags: ["ma"]}
+      - {c: "㏈", n: {en: "Decibel", zh-tw: "分貝", ja: "デシベル"}, tags: ["db", "decibel"]}
+      - {c: "㎩", n: {en: "Pascal", zh-tw: "帕斯卡", ja: "パスカル"}, tags: ["pascal"]}
+      - {c: "㏒", n: {en: "Logarithm (log)", zh-tw: "對數 ( log )", ja: "対数 ( log )"}, tags: ["log"]}
+      - {c: "㏑", n: {en: "Natural Log (ln)", zh-tw: "自然對數 ( ln )", ja: "自然対数 ( ln )"}, tags: ["ln"]}
+  - key: misc
+    name: {en: "Other Unit Signs", zh-tw: "其他單位記號", ja: "その他の単位記号"}
+    layout: list
+    items:
+      - {c: "%", n: {en: "Percent Sign", zh-tw: "百分比", ja: "パーセント"}}
+      - {c: "‰", n: {en: "Per Mille Sign", zh-tw: "千分比", ja: "パーミル"}}
+      - {c: "№", n: {en: "Numero Sign", zh-tw: "編號", ja: "ナンバー"}}
+      - {c: "℮", n: {en: "Estimated Sign (℮)", zh-tw: "預估容量標示", ja: "エスティメートマーク"}, tags: ["e-mark"]}
+      - {c: "㍱", n: {en: "Hectopascal", zh-tw: "百帕", ja: "ヘクトパスカル"}, tags: ["hpa"]}
+      - {c: "㌫", n: {en: "Percent (Japanese)", zh-tw: "百分比 ( 日式 )", ja: "パーセント ( 組文字 )"}}
+      - {c: "㍉", n: {en: "Milli (Japanese)", zh-tw: "毫 ( 日式 )", ja: "ミリ ( 組文字 )"}}
+      - {c: "㌔", n: {en: "Kilo (Japanese)", zh-tw: "千 ( 日式 )", ja: "キロ ( 組文字 )"}}
+      - {c: "㌢", n: {en: "Centi (Japanese)", zh-tw: "公分 ( 日式 )", ja: "センチ ( 組文字 )"}}
+      - {c: "㍍", n: {en: "Meter (Japanese)", zh-tw: "公尺 ( 日式 )", ja: "メートル ( 組文字 )"}}
+      - {c: "㌘", n: {en: "Gram (Japanese)", zh-tw: "克 ( 日式 )", ja: "グラム ( 組文字 )"}}
+      - {c: "㍑", n: {en: "Liter (Japanese)", zh-tw: "公升 ( 日式 )", ja: "リットル ( 組文字 )"}}
+about:
+  - h:
+      en: "Degree Sign or Ring Above?"
+      zh-tw: "度符號 ° 和其他相似字元"
+      ja: "度記号 ° と似た文字"
+    p:
+      en: "The degree sign ° looks a lot like the ring ˚ and the masculine ordinal º, but only ° is read as \"degrees\" and lines up correctly after numbers. For temperatures, most style guides write 25 °C with a regular ° followed by C; the single-character ℃ is common in Chinese, Japanese and Korean text.\n\nFor feet and inches, or minutes and seconds of an angle, use the prime ′ and double prime ″ rather than the straight quotes ' and \"."
+      zh-tw: "度 ° 和 ˚ ( 上方圓圈 )、º ( 西班牙文序數 ) 長得很像, 但只有 ° 會被當成「度」並在數字後正確對齊. 溫度可以寫成 25 °C, 或用單一字元的 ℃, 後者在中日韓文字裡很常見.\n\n角度的分、秒, 或英尺、英寸, 請用 ′ 與 ″, 而不是鍵盤上的直引號 ' 和 \"."
+      ja: "度記号 ° はリング ˚ や序数記号 º とよく似ていますが、「度」として正しく扱われるのは ° だけです. 温度は 25 °C のように書くほか、日本語では 1 文字の ℃ もよく使われます.\n\n角度の分・秒やフィート・インチには、キーボードの ' や \" ではなく ′ と ″ を使います."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Hold <kbd>Alt</kbd> and type <kbd>0176</kbd> (or <kbd>248</kbd>) on the numeric keypad for °. In Word, <code>2103</code> then <kbd>Alt</kbd> + <kbd>X</kbd> gives ℃."
+      zh-tw: "按住 <kbd>Alt</kbd>, 用數字鍵盤輸入 <kbd>0176</kbd> ( 或 <kbd>248</kbd> ) 就是 °. 微軟注音的符號表 (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>) 有 ℃ ㎡ ㎏ 等單位. Word 裡輸入 <code>2103</code> 再按 <kbd>Alt</kbd> + <kbd>X</kbd> 是 ℃."
+      ja: "日本語入力で「ど」→ °、「せっし」→ ℃、「たんい」→ ㎡ ㎏ ㎝ などの単位記号に変換できます. テンキーがあれば <kbd>Alt</kbd> + <kbd>0176</kbd> でも ° が入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "<kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd> types °. (<kbd>Option</kbd> + <kbd>K</kbd> gives the similar-looking ring ˚.)"
+      zh-tw: "<kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd> 是 °. ( <kbd>Option</kbd> + <kbd>K</kbd> 是長得很像的 ˚, 不是度. )"
+      ja: "<kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>8</kbd> で ° が入力できます ( <kbd>Option</kbd> + <kbd>K</kbd> の ˚ は似ていますが別の文字です ). 日本語入力の「ど」「たんい」変換も使えます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "On iPhone, long-press the 0 key on the number and symbols page for °. On Gboard, ° is on the second symbols page."
+      zh-tw: "iPhone 在數字符號頁長按 0 會出現 °; Gboard 的 ° 在第二頁符號裡."
+      ja: "iPhone では数字・記号画面で 0 を長押しすると ° が出ます. 日本語キーボードなら「ど」で変換できます."
+compat: {en: "° ℃ ℉ ′ ″ work everywhere. The square unit symbols (㎡ ㎏ ㏈) come from East Asian character sets and are in all Chinese, Japanese and Korean fonts, but in Western fonts they may look like a different typeface. For international documents, writing m², kg and dB with normal letters is safer.", zh-tw: "° ℃ ℉ ′ ″ 到處都能顯示. ㎡ ㎏ ㏈ 這類方塊單位來自中日韓字元集, 中日韓字型都有, 但在西文字型中可能換成另一種字體. 給國際讀者的文件, 用一般字母寫 m²、kg、dB 比較保險.", ja: "° ℃ ℉ ′ ″ はどこでも表示できます. ㎡ ㎏ ㏈ などの組文字は東アジアの文字コード由来で、日本語フォントには必ずありますが、欧文フォントでは書体が変わることがあります. 海外向けの文書では m²、kg、dB と普通の文字で書く方が確実です."}
+faq:
+  - q:
+      en: "Should I write 25°C or 25 °C?"
+      zh-tw: "25°C 中間要不要空格?"
+      ja: "25°C と 25 °C どちらが正しい?"
+    a:
+      en: "The SI style guide puts a space (25 °C), but 25°C is very common and widely accepted. For angles there is no space: 90°."
+      zh-tw: "國際單位制建議加空格 (25 °C), 但 25°C 也非常普遍. 角度則不空格: 90°."
+      ja: "SI の表記ではスペースを入れます (25 °C) が、25°C も広く使われています. 角度はスペースなしで 90° と書きます."
+related: [math, currency, weather]

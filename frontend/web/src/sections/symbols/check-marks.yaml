@@ -1,0 +1,126 @@
+# 打勾與叉叉 /symbols/check-marks/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 13
+name: {en: "Check Mark and Cross Symbols", zh-tw: "打勾與叉叉符號", ja: "チェックマークとバツ印"}
+h1: {en: "Check Mark ✓ and Cross ✗ Symbols", zh-tw: "打勾 ✓ 與叉叉 ✗ 符號", ja: "チェックマーク ✓ とバツ印 ✗"}
+title: {en: "Check Mark Symbol ✓ ✔ Copy and Paste, Cross ✗ ✘ and Ballot Box ☑ · maketext.io", zh-tw: "打勾符號 ✓ ✔ 複製貼上, 叉叉 ✗ ✘ 與方框 ☑ · maketext.io", ja: "チェックマーク ✓ ✔ コピペ, バツ印 ✗ ✘ とチェックボックス ☑ · maketext.io"}
+desc: {en: "Copy and paste check marks ✓ ✔, crosses ✗ ✘ ×, ballot boxes ☐ ☑ ☒ and circle marks ○ ⭕ for to-do lists, forms and yes / no answers.", zh-tw: "點一下複製打勾 ✓ ✔、叉叉 ✗ ✘ ×、方框 ☐ ☑ ☒ 與圈圈 ○ ⭕, 適合待辦清單、表格與是非題.", ja: "チェックマーク ✓ ✔、バツ印 ✗ ✘ ×、チェックボックス ☐ ☑ ☒、丸印 ○ ⭕ をワンクリックでコピー. ToDo リストや表、〇✕ の回答に."}
+sample: "✓ ✔ ✗ ✘ ☑ ☒ ✅ ❌"
+groups:
+  - key: checks
+    name: {en: "Check Marks", zh-tw: "打勾", ja: "チェックマーク"}
+    items:
+      - {c: "✓", n: {en: "Check Mark", zh-tw: "打勾", ja: "チェックマーク"}, tags: ["tick", "勾", "チェック", "yes"]}
+      - {c: "✔", n: {en: "Heavy Check Mark", zh-tw: "粗打勾", ja: "太いチェックマーク"}, tags: ["tick", "勾", "チェック"]}
+      - {c: "🗸", n: {en: "Light Check Mark", zh-tw: "細打勾", ja: "細いチェックマーク"}, tags: ["tick"]}
+      - {c: "√", n: {en: "Square Root", zh-tw: "根號 ( 常當打勾用 )", ja: "ルート ( チェック代わり )"}, tags: ["tick", "勾"]}
+      - {c: "✅", n: {en: "Check Mark Button", zh-tw: "綠底打勾", ja: "緑のチェックマーク"}, tags: ["done", "完成", "完了"]}
+      - {c: "✔️", n: {en: "Check Mark", zh-tw: "打勾表情", ja: "チェックマーク ( 絵文字 )"}}
+      - {c: "☑", n: {en: "Ballot Box with Check", zh-tw: "方框打勾", ja: "チェック付きボックス"}, tags: ["checkbox", "checked", "核取方塊"]}
+      - {c: "🗹", n: {en: "Ballot Box with Bold Check", zh-tw: "方框粗打勾", ja: "太いチェック付きボックス"}, tags: ["checkbox"]}
+      - {c: "☑️", n: {en: "Check Box with Check", zh-tw: "方框打勾表情", ja: "チェック付きボックス ( 絵文字 )"}}
+      - {c: "⍻", n: {en: "Not Check Mark", zh-tw: "不打勾", ja: "否定のチェック"}}
+  - key: crosses
+    name: {en: "Crosses and X Marks", zh-tw: "叉叉", ja: "バツ印"}
+    items:
+      - {c: "✗", n: {en: "Ballot X", zh-tw: "叉叉", ja: "バツ印"}, tags: ["x", "cross", "no", "叉", "バツ"]}
+      - {c: "✘", n: {en: "Heavy Ballot X", zh-tw: "粗叉叉", ja: "太いバツ印"}, tags: ["x", "cross", "叉", "バツ"]}
+      - {c: "✕", n: {en: "Multiplication X", zh-tw: "乘號叉", ja: "乗算記号のバツ"}, tags: ["x", "close", "關閉"]}
+      - {c: "✖", n: {en: "Heavy Multiplication X", zh-tw: "粗乘號叉", ja: "太い乗算記号のバツ"}, tags: ["x", "close"]}
+      - {c: "×", n: {en: "Multiplication Sign", zh-tw: "乘號", ja: "乗算記号"}, tags: ["times", "乘", "かける"]}
+      - {c: "⨯", n: {en: "Vector or Cross Product", zh-tw: "向量積", ja: "ベクトル積"}}
+      - {c: "🗴", n: {en: "Ballot Script X", zh-tw: "斜叉", ja: "斜めのバツ"}}
+      - {c: "🗶", n: {en: "Ballot Bold Script X", zh-tw: "粗斜叉", ja: "太い斜めのバツ"}}
+      - {c: "☒", n: {en: "Ballot Box with X", zh-tw: "方框叉叉", ja: "バツ付きボックス"}, tags: ["checkbox"]}
+      - {c: "🗷", n: {en: "Ballot Box with Bold Script X", zh-tw: "方框粗叉", ja: "太いバツ付きボックス"}}
+      - {c: "⊠", n: {en: "Squared Times", zh-tw: "方框乘號", ja: "四角に斜めのバツ"}}
+      - {c: "⊗", n: {en: "Circled Times", zh-tw: "圓圈乘號", ja: "丸に斜めのバツ"}}
+      - {c: "╳", n: {en: "Box Drawings Light Diagonal Cross", zh-tw: "斜對角叉", ja: "斜めの十字"}}
+      - {c: "❌", n: {en: "Cross Mark", zh-tw: "紅色叉叉", ja: "赤いバツ"}, tags: ["wrong", "錯", "ダメ"]}
+      - {c: "❎", n: {en: "Cross Mark Button", zh-tw: "綠底叉叉", ja: "緑のバツ"}}
+      - {c: "✖️", n: {en: "Multiply", zh-tw: "叉叉表情", ja: "バツ印 ( 絵文字 )"}}
+  - key: boxes
+    name: {en: "Empty Boxes for Lists", zh-tw: "清單用空白方框", ja: "リスト用の空のボックス"}
+    items:
+      - {c: "☐", n: {en: "Ballot Box", zh-tw: "空白方框", ja: "空のチェックボックス"}, tags: ["checkbox", "todo", "待辦"]}
+      - {c: "□", n: {en: "White Square", zh-tw: "空心方塊", ja: "白い四角"}}
+      - {c: "▢", n: {en: "White Square with Rounded Corners", zh-tw: "圓角方框", ja: "角の丸い四角"}}
+      - {c: "❏", n: {en: "Lower Right Drop-Shadowed White Square", zh-tw: "陰影方框", ja: "影付きの四角"}}
+      - {c: "❑", n: {en: "Lower Right Shadowed White Square", zh-tw: "右下陰影方框", ja: "右下に影のある四角"}}
+      - {c: "⬜", n: {en: "White Large Square", zh-tw: "白色大方塊", ja: "白い大きな四角"}}
+      - {c: "🔲", n: {en: "Black Square Button", zh-tw: "黑框按鈕", ja: "黒い四角ボタン"}}
+      - {c: "🔳", n: {en: "White Square Button", zh-tw: "白框按鈕", ja: "白い四角ボタン"}}
+  - key: circles
+    name: {en: "Circle Marks (O and X)", zh-tw: "圈圈 ( OX )", ja: "丸印 ( 〇✕ )"}
+    desc: {en: "In Taiwan, Japan and Korea, ○ means correct or yes and × means wrong or no. ◎ is \"excellent\" and △ \"so-so\".", zh-tw: "在台灣、日本與韓國, ○ 表示對或可以, × 表示錯或不行; ◎ 是很好, △ 是普通或待定.", ja: "日本では ○ が正解・可、× が不正解・不可を表し、◎ は「とても良い」、△ は「まあまあ・未定」の意味でよく使われます."}
+    items:
+      - {c: "○", n: {en: "White Circle", zh-tw: "圈圈", ja: "白丸"}, tags: ["o", "correct", "對", "圈", "まる"]}
+      - {c: "◯", n: {en: "Large Circle", zh-tw: "大圈圈", ja: "大きな丸"}, tags: ["o", "圈", "まる"]}
+      - {c: "〇", n: {en: "Ideographic Number Zero", zh-tw: "漢字零 ( 圈 )", ja: "漢数字のゼロ ( まる )"}, tags: ["まる", "圈"]}
+      - {c: "⭕", n: {en: "Hollow Red Circle", zh-tw: "紅色圈圈", ja: "赤い丸"}, tags: ["correct", "對", "正解"]}
+      - {c: "◎", n: {en: "Bullseye", zh-tw: "雙圈", ja: "二重丸"}, tags: ["double circle", "雙圈", "二重丸"]}
+      - {c: "●", n: {en: "Black Circle", zh-tw: "實心圓", ja: "黒丸"}}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "三角 ( 普通 )", ja: "三角 ( まあまあ )"}, tags: ["sankaku", "さんかく"]}
+      - {c: "❍", n: {en: "Shadowed White Circle", zh-tw: "陰影圓圈", ja: "影付きの丸"}}
+  - key: lists
+    name: {en: "Ready-made To-Do Lines", zh-tw: "現成的待辦清單", ja: "そのまま使える ToDo リスト"}
+    items:
+      - {c: "☐ ", n: {en: "Empty checkbox with space", zh-tw: "空白方框加空格", ja: "空欄 + スペース"}}
+      - {c: "☑ ", n: {en: "Checked box with space", zh-tw: "打勾方框加空格", ja: "チェック済み + スペース"}}
+      - {c: "☒ ", n: {en: "Crossed box with space", zh-tw: "叉叉方框加空格", ja: "バツ付き + スペース"}}
+      - {c: "✓ Done", n: {en: "Check and \"Done\"", zh-tw: "打勾 Done", ja: "チェック Done"}}
+      - {c: "✅ 完成", n: {en: "Done (Chinese)", zh-tw: "完成", ja: "完成 ( 中国語 )"}}
+      - {c: "✔︎ 済", n: {en: "Done (Japanese)", zh-tw: "完成 ( 日文 )", ja: "済"}}
+about:
+  - h:
+      en: "Which Check Mark Should I Use?"
+      zh-tw: "該用哪一個打勾?"
+      ja: "どのチェックマークを使えばいい?"
+    p:
+      en: "✓ and ✔ are the classic text check marks and follow the color of your text. ✅ is the green emoji version and ☑ puts the check inside a box, which reads well in to-do lists next to ☐. For crosses, ✗ and ✘ look hand-written, while × and ✕ are cleaner and are often used as \"close\" buttons.\n\n√ is actually the square root sign. It looks like a check mark and many keyboards can type it, but screen readers will read it as \"square root\"."
+      zh-tw: "✓ ✔ 是最常見的文字打勾, 會跟著文字顏色; ✅ 是綠色的表情版本; ☑ 是方框裡打勾, 和 ☐ 一起放在待辦清單很清楚. 叉叉的話, ✗ ✘ 像手寫, × ✕ 比較俐落, 也常拿來當「關閉」按鈕.\n\n√ 其實是數學的根號. 它長得像打勾, 很多輸入法也打得出來, 但螢幕閱讀器會念成「根號」."
+      ja: "✓ と ✔ は定番の文字のチェックマークで、文字色で表示されます. ✅ は緑色の絵文字、☑ は四角の中にチェックがあり、☐ と並べると ToDo リストが見やすくなります. バツ印では ✗ ✘ が手書き風、× ✕ はすっきりしていて「閉じる」ボタンにもよく使われます.\n\n√ は本来ルート記号です. チェックに似ていて入力しやすいものの、読み上げソフトでは「ルート」と読まれます."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "In Word, type <code>2713</code> and press <kbd>Alt</kbd> + <kbd>X</kbd> for ✓ (<code>2714</code> for ✔, <code>2717</code> for ✗). With a numeric keypad, <kbd>Alt</kbd> + <kbd>0215</kbd> types ×. The emoji panel (<kbd>Win</kbd> + <kbd>.</kbd>) has ✅ and ❌."
+      zh-tw: "在 Word 裡輸入 <code>2713</code> 再按 <kbd>Alt</kbd> + <kbd>X</kbd> 會變成 ✓ (<code>2714</code> 是 ✔、<code>2717</code> 是 ✗). 有數字鍵盤時 <kbd>Alt</kbd> + <kbd>0215</kbd> 是 ×. 表情面板 (<kbd>Win</kbd> + <kbd>.</kbd>) 裡有 ✅ ❌. 微軟注音的符號表 (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>) 有 ○ ×, 打勾從這裡複製最快."
+      ja: "日本語入力で「まる」と変換すると ○ ◎ 〇、「ばつ」で × が出ます. ✓ は「ちぇっく」で変換できる場合があります. Word では <code>2713</code> と入力して <kbd>Alt</kbd> + <kbd>X</kbd> で ✓ になります."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "<kbd>Option</kbd> + <kbd>V</kbd> types √, which works as a quick check mark. For ✓ ✔ ✗ open the Character Viewer and search for \"check\" or \"ballot\"."
+      zh-tw: "<kbd>Option</kbd> + <kbd>V</kbd> 會打出 √, 可以暫代打勾. 要 ✓ ✔ ✗ 就打開字元檢視器搜尋 check 或 ballot."
+      ja: "<kbd>Option</kbd> + <kbd>V</kbd> で √ が入力できます. ✓ ✔ ✗ は文字ビューアで check や ballot と検索してください. 日本語入力の「まる」「ばつ」の変換も使えます."
+  - h:
+      en: "Phone and Spreadsheets"
+      zh-tw: "手機與試算表"
+      ja: "スマホと表計算"
+    p:
+      en: "✅ ❌ ✔️ ✖️ are on the emoji keyboard. In Excel or Google Sheets, paste ✓ into a cell, or use a formula such as <code>=IF(A1, \"✓\", \"✗\")</code>."
+      zh-tw: "✅ ❌ ✔️ ✖️ 在表情鍵盤裡. Excel 或 Google 試算表可以直接貼上 ✓, 或用公式 <code>=IF(A1, \"✓\", \"✗\")</code>."
+      ja: "✅ ❌ ✔️ ✖️ は絵文字キーボードにあります. Excel や Google スプレッドシートでは ✓ をセルに貼り付けるか、<code>=IF(A1, \"✓\", \"✗\")</code> のような式が使えます."
+compat: {en: "✓ ✔ ✗ ✘ ☐ ☑ ☒ display on all current phones and computers. 🗸 🗴 🗶 🗹 come from a newer block and are missing from many fonts, so use them only where you have checked they show.", zh-tw: "✓ ✔ ✗ ✘ ☐ ☑ ☒ 在目前的手機與電腦都能顯示. 🗸 🗴 🗶 🗹 屬於較新的區塊, 很多字型沒有, 先確認對方看得到再用.", ja: "✓ ✔ ✗ ✘ ☐ ☑ ☒ は現在のスマホやパソコンで表示できます. 🗸 🗴 🗶 🗹 は新しいブロックの文字で、多くのフォントにないため、表示を確認してから使ってください."}
+faq:
+  - q:
+      en: "How do I add a check mark in Word or Google Docs?"
+      zh-tw: "Word 或 Google 文件怎麼插入打勾?"
+      ja: "Word や Google ドキュメントでチェックマークを入れるには?"
+    a:
+      en: "Copy ✓ here and paste it, or use Insert › Symbol (Word) / Insert › Special characters (Google Docs) and search for \"check\"."
+      zh-tw: "從這裡複製 ✓ 貼上, 或用「插入 › 符號」(Word) / 「插入 › 特殊字元」(Google 文件) 搜尋 check."
+      ja: "ここで ✓ をコピーして貼り付けるか、「挿入 › 記号と特殊文字」(Word) / 「挿入 › 特殊文字」(Google ドキュメント) で check と検索します."
+  - q:
+      en: "Is × the same as the letter x?"
+      zh-tw: "× 和英文字母 x 一樣嗎?"
+      ja: "× とアルファベットの x は同じ?"
+    a:
+      en: "No. × is the multiplication sign: it is centered, symmetric and not read as a letter, so it is the better choice for a \"no\" mark."
+      zh-tw: "不一樣. × 是乘號, 置中且對稱, 也不會被當成字母, 用來表示「不行」比 x 好."
+      ja: "違います. × は乗算記号で、中央にそろった対称な形をしており、文字としても扱われないので、バツ印にはこちらが適しています."
+related: [shapes, arrows, math]

@@ -1,0 +1,50 @@
+//- view
+//- 符號區首頁 /symbols/ ( backend/maketext/sections.ls ): 熱門符號 ( 點了就複製 ), 最近複製, 各符號頁的卡片 ( 附幾個範例符號 ).
+//- 卡片的範例符號: 頁面 yaml 的 sample ( 空白分隔, 選填 ), 沒有就取 groups 的前 8 個.
+//- 熱門符號的名稱取自各頁 yaml 的 groups ( 找不到的只顯示碼位 ). index.yaml 的 about / howto / faq 也會顯示在頁尾 ( +symSeo )
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  -
+    var POPULAR = "★ ☆ ♥ ♡ ❤ ✓ ✔ ✗ ✘ → ← ↑ ↓ ⇒ ➜ © ® ™ ° ℃ € £ ¥ … — • · ※ § ① ② ③ ½ × ÷ ± ≠ ≈ ∞ √ π Σ ✦ ♀ ♂ ☀ ☁ ☂ ❄ ■ □ ● ○ ◆ ◇ ▲ △".split(" ");
+    var all = {}, pick = {};
+    pages.forEach(function(p) {
+      (p.groups || []).forEach(function(g) {
+        var list = Array.isArray(g.items) ? g.items : [];
+        list.forEach(function(it) { if (it && typeof it == "object" && it.c != null && !all[it.c]) all[it.c] = it; });
+      });
+    });
+    var popular = {key: "popular", name: {en: "Popular Symbols", "zh-tw": "熱門符號", ja: "よく使う記号", ko: "인기 기호", th: "สัญลักษณ์ยอดนิยม"}, items: POPULAR.map(function(c) { return all[c] || c; })};
+    //- 卡片上的範例: 每頁前幾個看得見的符號 ( 字串寫法以空白分開 )
+    var samples = function(p) {
+      if (p.sample) return String(p.sample).split(/\s+/);
+      var out = [];
+      (p.groups || []).forEach(function(g) {
+        var list = g.items == null ? [] : Array.isArray(g.items) ? g.items : [g.items];
+        list.forEach(function(it) {
+          var cs = typeof it == "string" ? it.split(/\s+/) : it && it.c != null ? [String(it.c)] : [];
+          cs.forEach(function(c) { if (c && c.trim() && out.length < 8 && out.indexOf(c) < 0 && Array.from(c).length <= 3) out.push(c); });
+        });
+      });
+      return out;
+    };
+    var visible = pages.filter(function(p) { return lng == "en" || (p.langs || []).indexOf(lng) >= 0; });
+  +symHero()
+  #info: .inner.mt-sym-info.mt-sym-home
+    +symRecent()
+    .mt-sym-groups
+      +symGroup(popular, 2)
+    h2= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})
+    .mt-sym-cards
+      each p in visible
+        a.mt-sym-card(href=lurl("/" + section + "/" + p.key + "/"))
+          - var sm = samples(p)
+          if sm.length
+            span.mt-sym-card-s= sm.join(" ")
+          b= t(p.name)
+          span.mt-sym-card-d= t(p.desc)
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()

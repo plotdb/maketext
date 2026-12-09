@@ -1,0 +1,17 @@
+//- view
+//- 條碼辨識 /tools/barcode-scanner/ ( 文字見 src/sections/tools/barcode-scanner.yaml 與 code-common.pug, 互動見 src/ls/tools-code/scan.ls )
+extends /modules/mt/base.pug
+block vars
+  include ./code-common.pug
+  - webapp = t(page.name)
+block body
+  +tcHero()
+  #info: .inner.tc-page
+    +tcScanner("barcode")
+    +nbr(3)
+    +tcSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +tcI18n()
+  +script("/js/tools-code/scan.js")

@@ -1,0 +1,43 @@
+# 特殊符號總表 /symbols/all/ ( 以 from 列出其他符號頁的 groups ) ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 1
+name: {en: "All Special Symbols", zh-tw: "特殊符號大全", ja: "特殊記号一覧"}
+h1: {en: "Special Symbols: Copy and Paste Them All", zh-tw: "特殊符號大全: 全部一頁複製", ja: "特殊記号一覧: まとめてコピー"}
+title: {en: "Special Symbols List - Copy and Paste Text Symbols ★ ♥ → ✓ © ° · maketext.io", zh-tw: "特殊符號大全 - 一頁複製所有文字符號 ★ ♥ → ✓ © ° · maketext.io", ja: "特殊記号一覧 - 記号をまとめてコピペ ★ ♥ → ✓ © ° · maketext.io"}
+desc: {en: "Every special symbol on one page, ready to copy and paste: hearts, stars, arrows, check marks, shapes, math, currency, numbers, punctuation, Greek letters, units, game, weather, zodiac, gender and invisible characters. Search by name or code point.", zh-tw: "所有特殊符號一頁看完, 點一下就複製: 愛心、星星、箭頭、打勾、圖形、數學、貨幣、數字、標點、希臘字母、單位、遊戲、天氣、星座、性別與隱形字元, 可用名稱或碼位搜尋.", ja: "特殊記号をすべて 1 ページに. ハート、星、矢印、チェック、図形、数学、通貨、数字、約物、ギリシャ文字、単位、ゲーム、天気、星座、性別、透明文字をワンクリックでコピーでき、名前やコードで検索できます."}
+sample: "★ ♥ → ✓ © ° € ①"
+from: [hearts, stars, cute, arrows, check-marks, shapes, math, currency, numbers, units, greek, punctuation, game, weather, zodiac, music, gender, invisible]
+about:
+  - h:
+      en: "Finding the Symbol You Need"
+      zh-tw: "怎麼快速找到符號"
+      ja: "目的の記号を探すには"
+    p:
+      en: "Type in the search box to filter the whole list. It matches English, Chinese and Japanese names, common uses (\"copyright\", \"degree\", \"refresh\") and code points, so <code>2665</code> or <code>U+2665</code> both find ♥. You can also paste a symbol you have seen elsewhere to find its name.\n\nEach section links to its own page, which has more symbols of that kind, keyboard shortcuts and answers to common questions."
+      zh-tw: "在搜尋框輸入就能篩選整份清單. 搜尋會比對英文、中文、日文名稱, 常見用途 ( 例如「著作權」、「度」、「重新整理」 ) 與碼位, 所以輸入 <code>2665</code> 或 <code>U+2665</code> 都能找到 ♥. 也可以把在別處看到的符號貼進來, 查它的名稱.\n\n每一區都有連到自己的頁面, 那裡有更完整的符號、鍵盤輸入方法與常見問題."
+      ja: "検索欄に入力すると一覧全体を絞り込めます. 英語・中国語・日本語の名前、よくある用途 (「著作権」「度」「更新」など)、コードに一致するので、<code>2665</code> や <code>U+2665</code> でも ♥ が見つかります. よそで見かけた記号を貼り付けて名前を調べることもできます.\n\n各セクションから専用ページに移動でき、そこには記号の追加分、キーボードでの入力方法、よくある質問があります."
+  - h:
+      en: "Will Others See the Same Symbol?"
+      zh-tw: "對方看得到嗎?"
+      ja: "相手にも同じように見える?"
+    p:
+      en: "Copying gives you the character, not a picture. What others see depends on the fonts on their device: common symbols look the same everywhere, rare ones may appear in a different style or as an empty box (☐). Emoji are drawn in color by each system and differ in detail between iPhone, Android and Windows."
+      zh-tw: "複製的是「字元」不是圖片, 對方看到的樣子取決於他裝置上的字型: 常見符號到處都一樣, 少見的可能換成別的字體, 或顯示成空白方框 (☐). 表情符號則由各系統畫成彩色, iPhone、Android、Windows 的細節不同."
+      ja: "コピーされるのは画像ではなく文字です. 相手の見え方は端末のフォント次第で、よく使う記号はどこでも同じですが、珍しい記号は別の書体になったり、空の四角 (☐) になったりします. 絵文字は各 OS がカラーで描くため、iPhone・Android・Windows で細部が異なります."
+faq:
+  - q:
+      en: "Are these symbols free to use?"
+      zh-tw: "這些符號可以免費使用嗎?"
+      ja: "これらの記号は自由に使える?"
+    a:
+      en: "Yes. They are standard Unicode characters, the same ones your keyboard types, so you can use them anywhere text is allowed."
+      zh-tw: "可以. 這些都是標準的 Unicode 字元, 和鍵盤打出來的文字一樣, 能輸入文字的地方都能使用."
+      ja: "はい. 標準の Unicode 文字で、キーボードで入力する文字と同じなので、文字を入力できる場所ならどこでも使えます."
+  - q:
+      en: "Where can I find kaomoji and emoji?"
+      zh-tw: "顏文字和表情符號在哪裡?"
+      ja: "顔文字や絵文字はどこ?"
+    a:
+      en: "They have their own pages in the <a href=\"../\">Symbols section</a>."
+      zh-tw: "在<a href=\"../\">符號區</a>有各自的頁面."
+      ja: "<a href=\"../\">記号のトップ</a>からそれぞれのページに移動できます."

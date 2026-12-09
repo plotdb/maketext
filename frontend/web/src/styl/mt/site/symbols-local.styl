@@ -1,0 +1,34 @@
+//- module
+// 各地特有符號 ( S3 )
+
+// PTT 火柴人 / ASCII 圖 ( symbols/ptt.pug ): 多行的圖, 保留空白. 半形用等寬字型, 全形 ( .is-fw ) 用中文字型讓每個字一樣寬
+.mt-art-note
+  font-size: 14px
+  margin: -4px 0 12px
+.mt-sym-grid.mt-art-grid
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))
+  gap: 8px
+  .mt-sym.mt-art
+    justify-content: space-between
+    min-height: 120px
+    padding: 12px 8px 8px
+  .mt-art-c
+    display: block
+    max-width: 100%
+    overflow: hidden
+    white-space: pre
+    text-align: left
+    font-family: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace
+    font-size: 16px
+    line-height: 1.25
+    color: #222
+  &.is-fw .mt-art-c
+    font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "MingLiU", sans-serif
+    line-height: 1.3
+  .mt-sym-n
+    margin-top: 8px
+@media(max-width: 576px)
+  .mt-sym-grid.mt-art-grid
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))
+    .mt-art-c
+      font-size: 14px

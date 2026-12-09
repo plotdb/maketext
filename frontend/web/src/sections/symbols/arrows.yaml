@@ -1,0 +1,241 @@
+# 箭頭符號 /symbols/arrows/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 12
+name: {en: "Arrow Symbols", zh-tw: "箭頭符號", ja: "矢印記号"}
+title: {en: "Arrow Symbols → Copy and Paste Arrows ← ↑ ↓ ⇒ ➜ · maketext.io", zh-tw: "箭頭符號 → 複製貼上 ← ↑ ↓ ⇒ ➜ 各種箭頭 · maketext.io", ja: "矢印記号 → コピペ ← ↑ ↓ ⇒ ➜ いろいろな矢印 · maketext.io"}
+desc: {en: "Copy and paste arrow symbols: simple arrows ← → ↑ ↓, double arrows ⇐ ⇒ ⇔, curved and circular arrows ↩ ↻, bold dingbat arrows ➜ ➤ and triangle pointers ▶ ◀.", zh-tw: "點一下複製箭頭符號: 基本箭頭 ← → ↑ ↓、雙線箭頭 ⇐ ⇒ ⇔、彎曲與循環箭頭 ↩ ↻、粗箭頭 ➜ ➤ 和三角形 ▶ ◀.", ja: "矢印記号をワンクリックでコピー: 基本の矢印 ← → ↑ ↓、二重矢印 ⇐ ⇒ ⇔、曲がった矢印・回転矢印 ↩ ↻、太い矢印 ➜ ➤、三角 ▶ ◀."}
+groups:
+  - key: basic
+    name: {en: "Basic Arrows", zh-tw: "基本箭頭", ja: "基本の矢印"}
+    items:
+      - {c: "←", n: {en: "Leftwards Arrow", zh-tw: "左箭頭", ja: "左矢印"}, tags: ["left", "左"]}
+      - {c: "→", n: {en: "Rightwards Arrow", zh-tw: "右箭頭", ja: "右矢印"}, tags: ["right", "右"]}
+      - {c: "↑", n: {en: "Upwards Arrow", zh-tw: "上箭頭", ja: "上矢印"}, tags: ["up", "上"]}
+      - {c: "↓", n: {en: "Downwards Arrow", zh-tw: "下箭頭", ja: "下矢印"}, tags: ["down", "下"]}
+      - {c: "↔", n: {en: "Left Right Arrow", zh-tw: "左右箭頭", ja: "左右矢印"}}
+      - {c: "↕", n: {en: "Up Down Arrow", zh-tw: "上下箭頭", ja: "上下矢印"}}
+      - {c: "↖", n: {en: "North West Arrow", zh-tw: "左上箭頭", ja: "左上矢印"}}
+      - {c: "↗", n: {en: "North East Arrow", zh-tw: "右上箭頭", ja: "右上矢印"}}
+      - {c: "↘", n: {en: "South East Arrow", zh-tw: "右下箭頭", ja: "右下矢印"}}
+      - {c: "↙", n: {en: "South West Arrow", zh-tw: "左下箭頭", ja: "左下矢印"}}
+      - {c: "⟵", n: {en: "Long Leftwards Arrow", zh-tw: "長左箭頭", ja: "長い左矢印"}}
+      - {c: "⟶", n: {en: "Long Rightwards Arrow", zh-tw: "長右箭頭", ja: "長い右矢印"}}
+      - {c: "⟷", n: {en: "Long Left Right Arrow", zh-tw: "長左右箭頭", ja: "長い左右矢印"}}
+      - {c: "↚", n: {en: "Leftwards Arrow with Stroke", zh-tw: "左箭頭 ( 劃線 )", ja: "斜線付き左矢印"}}
+      - {c: "↛", n: {en: "Rightwards Arrow with Stroke", zh-tw: "右箭頭 ( 劃線 )", ja: "斜線付き右矢印"}}
+  - key: double
+    name: {en: "Double and Multiple Arrows", zh-tw: "雙線與多重箭頭", ja: "二重矢印・複数の矢印"}
+    items:
+      - {c: "⇐", n: {en: "Leftwards Double Arrow", zh-tw: "左雙箭頭", ja: "左二重矢印"}}
+      - {c: "⇒", n: {en: "Rightwards Double Arrow", zh-tw: "右雙箭頭 ( 推得 )", ja: "右二重矢印 ( ならば )"}, tags: ["implies", "推得", "ならば"]}
+      - {c: "⇑", n: {en: "Upwards Double Arrow", zh-tw: "上雙箭頭", ja: "上二重矢印"}}
+      - {c: "⇓", n: {en: "Downwards Double Arrow", zh-tw: "下雙箭頭", ja: "下二重矢印"}}
+      - {c: "⇔", n: {en: "Left Right Double Arrow", zh-tw: "左右雙箭頭 ( 若且唯若 )", ja: "左右二重矢印 ( 同値 )"}, tags: ["iff", "同値"]}
+      - {c: "⇕", n: {en: "Up Down Double Arrow", zh-tw: "上下雙箭頭", ja: "上下二重矢印"}}
+      - {c: "⟸", n: {en: "Long Leftwards Double Arrow", zh-tw: "長左雙箭頭", ja: "長い左二重矢印"}}
+      - {c: "⟹", n: {en: "Long Rightwards Double Arrow", zh-tw: "長右雙箭頭", ja: "長い右二重矢印"}}
+      - {c: "⟺", n: {en: "Long Left Right Double Arrow", zh-tw: "長左右雙箭頭", ja: "長い左右二重矢印"}}
+      - {c: "⇄", n: {en: "Rightwards Arrow Over Leftwards Arrow", zh-tw: "左右並排箭頭", ja: "左右の矢印"}, tags: ["exchange", "交換"]}
+      - {c: "⇅", n: {en: "Upwards Arrow Leftwards of Downwards Arrow", zh-tw: "上下並排箭頭", ja: "上下の矢印"}}
+      - {c: "⇆", n: {en: "Leftwards Arrow Over Rightwards Arrow", zh-tw: "右左並排箭頭", ja: "右左の矢印"}}
+      - {c: "⇇", n: {en: "Leftwards Paired Arrows", zh-tw: "兩個左箭頭", ja: "二つの左矢印"}}
+      - {c: "⇈", n: {en: "Upwards Paired Arrows", zh-tw: "兩個上箭頭", ja: "二つの上矢印"}}
+      - {c: "⇉", n: {en: "Rightwards Paired Arrows", zh-tw: "兩個右箭頭", ja: "二つの右矢印"}}
+      - {c: "⇊", n: {en: "Downwards Paired Arrows", zh-tw: "兩個下箭頭", ja: "二つの下矢印"}}
+      - {c: "⇋", n: {en: "Leftwards Harpoon Over Rightwards Harpoon", zh-tw: "左右魚叉", ja: "左右の銛"}}
+      - {c: "⇌", n: {en: "Rightwards Harpoon Over Leftwards Harpoon", zh-tw: "右左魚叉 ( 可逆反應 )", ja: "右左の銛 ( 可逆反応 )"}, tags: ["equilibrium", "可逆"]}
+      - {c: "⇶", n: {en: "Three Rightwards Arrows", zh-tw: "三個右箭頭", ja: "三つの右矢印"}}
+  - key: curved
+    name: {en: "Curved and Circular Arrows", zh-tw: "彎曲與循環箭頭", ja: "曲がった矢印・回転矢印"}
+    items:
+      - {c: "↩", n: {en: "Leftwards Arrow with Hook", zh-tw: "向左彎箭頭", ja: "左に曲がる矢印"}, tags: ["return", "back"]}
+      - {c: "↪", n: {en: "Rightwards Arrow with Hook", zh-tw: "向右彎箭頭", ja: "右に曲がる矢印"}}
+      - {c: "↶", n: {en: "Anticlockwise Top Semicircle Arrow", zh-tw: "逆時針半圓箭頭", ja: "反時計回りの半円矢印"}, tags: ["undo"]}
+      - {c: "↷", n: {en: "Clockwise Top Semicircle Arrow", zh-tw: "順時針半圓箭頭", ja: "時計回りの半円矢印"}, tags: ["redo"]}
+      - {c: "↺", n: {en: "Anticlockwise Open Circle Arrow", zh-tw: "逆時針箭頭", ja: "反時計回りの矢印"}}
+      - {c: "↻", n: {en: "Clockwise Open Circle Arrow", zh-tw: "順時針箭頭 ( 重新整理 )", ja: "時計回りの矢印 ( 更新 )"}, tags: ["refresh", "reload", "重新整理", "更新"]}
+      - {c: "⟲", n: {en: "Anticlockwise Gapped Circle Arrow", zh-tw: "逆時針循環箭頭", ja: "反時計回りの回転矢印"}}
+      - {c: "⟳", n: {en: "Clockwise Gapped Circle Arrow", zh-tw: "順時針循環箭頭", ja: "時計回りの回転矢印"}}
+      - {c: "⤴", n: {en: "Arrow Pointing Rightwards Then Curving Upwards", zh-tw: "向右上彎箭頭", ja: "右上に曲がる矢印"}}
+      - {c: "⤵", n: {en: "Arrow Pointing Rightwards Then Curving Downwards", zh-tw: "向右下彎箭頭", ja: "右下に曲がる矢印"}}
+      - {c: "↰", n: {en: "Upwards Arrow with Tip Leftwards", zh-tw: "上轉左箭頭", ja: "上から左に曲がる矢印"}}
+      - {c: "↱", n: {en: "Upwards Arrow with Tip Rightwards", zh-tw: "上轉右箭頭", ja: "上から右に曲がる矢印"}}
+      - {c: "↲", n: {en: "Downwards Arrow with Tip Leftwards", zh-tw: "下轉左箭頭", ja: "下から左に曲がる矢印"}}
+      - {c: "↳", n: {en: "Downwards Arrow with Tip Rightwards", zh-tw: "下轉右箭頭 ( 回覆 )", ja: "下から右に曲がる矢印 ( 返信 )"}, tags: ["reply", "回覆"]}
+      - {c: "↴", n: {en: "Rightwards Arrow with Corner Downwards", zh-tw: "右轉下箭頭", ja: "右から下に曲がる矢印"}}
+      - {c: "↵", n: {en: "Downwards Arrow with Corner Leftwards", zh-tw: "換行箭頭 ( Enter )", ja: "改行の矢印 ( Enter )"}, tags: ["enter", "return", "換行", "改行"]}
+      - {c: "⇠", n: {en: "Leftwards Dashed Arrow", zh-tw: "左虛線箭頭", ja: "左向きの破線矢印"}}
+      - {c: "⇢", n: {en: "Rightwards Dashed Arrow", zh-tw: "右虛線箭頭", ja: "右向きの破線矢印"}}
+      - {c: "⇡", n: {en: "Upwards Dashed Arrow", zh-tw: "上虛線箭頭", ja: "上向きの破線矢印"}}
+      - {c: "⇣", n: {en: "Downwards Dashed Arrow", zh-tw: "下虛線箭頭", ja: "下向きの破線矢印"}}
+      - {c: "⇤", n: {en: "Leftwards Arrow to Bar", zh-tw: "到最左箭頭 ( Tab )", ja: "左端への矢印"}, tags: ["tab"]}
+      - {c: "⇥", n: {en: "Rightwards Arrow to Bar", zh-tw: "到最右箭頭 ( Tab )", ja: "右端への矢印"}, tags: ["tab"]}
+      - {c: "↞", n: {en: "Leftwards Two Headed Arrow", zh-tw: "左雙頭箭頭", ja: "左向き二重頭矢印"}}
+      - {c: "↠", n: {en: "Rightwards Two Headed Arrow", zh-tw: "右雙頭箭頭", ja: "右向き二重頭矢印"}}
+      - {c: "↦", n: {en: "Rightwards Arrow from Bar", zh-tw: "映射箭頭", ja: "写像の矢印"}, tags: ["maps to"]}
+  - key: bold
+    name: {en: "Bold and Decorative Arrows", zh-tw: "粗箭頭與裝飾箭頭", ja: "太い矢印・装飾の矢印"}
+    desc: {en: "Heavy, shaded and feathered arrows from the Dingbats block. Hover or tap one to see its name.", zh-tw: "Dingbats 區的粗箭頭、立體箭頭與羽毛箭頭. 滑過或點一下可以看名稱與碼位.", ja: "Dingbats ブロックの太い矢印、立体的な矢印、羽根付きの矢印. カーソルを合わせると名前とコードが見られます."}
+    items:
+      - {c: "➔", n: {en: "Heavy Wide-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➘", n: {en: "Heavy South East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➙", n: {en: "Heavy Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➚", n: {en: "Heavy North East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➛", n: {en: "Drafting Point Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➜", n: {en: "Heavy Round-Tipped Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➝", n: {en: "Triangle-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➞", n: {en: "Heavy Triangle-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➟", n: {en: "Dashed Triangle-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➠", n: {en: "Heavy Dashed Triangle-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➡", n: {en: "Black Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➢", n: {en: "Three-D Top-Lighted Rightwards Arrowhead", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➣", n: {en: "Three-D Bottom-Lighted Rightwards Arrowhead", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➤", n: {en: "Black Rightwards Arrowhead", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➥", n: {en: "Heavy Black Curved Downwards And Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➦", n: {en: "Heavy Black Curved Upwards And Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➧", n: {en: "Squat Black Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➨", n: {en: "Heavy Concave-Pointed Black Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➩", n: {en: "Right-Shaded White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➪", n: {en: "Left-Shaded White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➫", n: {en: "Back-Tilted Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➬", n: {en: "Front-Tilted Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➭", n: {en: "Heavy Lower Right-Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➮", n: {en: "Heavy Upper Right-Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➯", n: {en: "Notched Lower Right-Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➱", n: {en: "Notched Upper Right-Shadowed White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➲", n: {en: "Circled Heavy White Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➳", n: {en: "White-Feathered Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➴", n: {en: "Black-Feathered South East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➵", n: {en: "Black-Feathered Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➶", n: {en: "Black-Feathered North East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➷", n: {en: "Heavy Black-Feathered South East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➸", n: {en: "Heavy Black-Feathered Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➹", n: {en: "Heavy Black-Feathered North East Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➺", n: {en: "Teardrop-Barbed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➻", n: {en: "Heavy Teardrop-Shanked Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➼", n: {en: "Wedge-Tailed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➽", n: {en: "Heavy Wedge-Tailed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➾", n: {en: "Open-Outlined Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬅", n: {en: "Leftwards Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬆", n: {en: "Upwards Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬇", n: {en: "Downwards Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬈", n: {en: "North East Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬉", n: {en: "North West Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬊", n: {en: "South East Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬋", n: {en: "South West Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬌", n: {en: "Left Right Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⬍", n: {en: "Up Down Black Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭠", n: {en: "Leftwards Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭡", n: {en: "Upwards Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭢", n: {en: "Rightwards Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭣", n: {en: "Downwards Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭤", n: {en: "Left Right Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭥", n: {en: "Up Down Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭦", n: {en: "North West Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭧", n: {en: "North East Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭨", n: {en: "South East Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "⭩", n: {en: "South West Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡐", n: {en: "Leftwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡒", n: {en: "Rightwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡑", n: {en: "Upwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡓", n: {en: "Downwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡨", n: {en: "Wide-Headed Leftwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡪", n: {en: "Wide-Headed Rightwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡩", n: {en: "Wide-Headed Upwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡫", n: {en: "Wide-Headed Downwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡸", n: {en: "Wide-Headed Leftwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡺", n: {en: "Wide-Headed Rightwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡹", n: {en: "Wide-Headed Upwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "🡻", n: {en: "Wide-Headed Downwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
+  - key: triangles
+    name: {en: "Triangle Pointers", zh-tw: "三角形箭頭", ja: "三角の矢印"}
+    items:
+      - {c: "▶", n: {en: "Black Right-Pointing Triangle", zh-tw: "右實心三角", ja: "右向き黒三角"}, tags: ["play", "播放", "再生"]}
+      - {c: "◀", n: {en: "Black Left-Pointing Triangle", zh-tw: "左實心三角", ja: "左向き黒三角"}}
+      - {c: "▲", n: {en: "Black Up-Pointing Triangle", zh-tw: "上實心三角", ja: "上向き黒三角"}}
+      - {c: "▼", n: {en: "Black Down-Pointing Triangle", zh-tw: "下實心三角", ja: "下向き黒三角"}}
+      - {c: "▷", n: {en: "White Right-Pointing Triangle", zh-tw: "右空心三角", ja: "右向き白三角"}}
+      - {c: "◁", n: {en: "White Left-Pointing Triangle", zh-tw: "左空心三角", ja: "左向き白三角"}}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "上空心三角", ja: "上向き白三角"}}
+      - {c: "▽", n: {en: "White Down-Pointing Triangle", zh-tw: "下空心三角", ja: "下向き白三角"}}
+      - {c: "►", n: {en: "Black Right-Pointing Pointer", zh-tw: "右指標", ja: "右向きポインタ"}}
+      - {c: "◄", n: {en: "Black Left-Pointing Pointer", zh-tw: "左指標", ja: "左向きポインタ"}}
+      - {c: "▸", n: {en: "Black Right-Pointing Small Triangle", zh-tw: "右小三角", ja: "右向き小三角"}}
+      - {c: "◂", n: {en: "Black Left-Pointing Small Triangle", zh-tw: "左小三角", ja: "左向き小三角"}}
+      - {c: "▴", n: {en: "Black Up-Pointing Small Triangle", zh-tw: "上小三角", ja: "上向き小三角"}}
+      - {c: "▾", n: {en: "Black Down-Pointing Small Triangle", zh-tw: "下小三角", ja: "下向き小三角"}}
+      - {c: "❯", n: {en: "Heavy Right-Pointing Angle Quotation Mark Ornament", zh-tw: "右尖括號", ja: "右山かっこ ( 太 )"}, tags: ["chevron"]}
+      - {c: "❮", n: {en: "Heavy Left-Pointing Angle Quotation Mark Ornament", zh-tw: "左尖括號", ja: "左山かっこ ( 太 )"}, tags: ["chevron"]}
+      - {c: "›", n: {en: "Single Right-Pointing Angle Quotation Mark", zh-tw: "右單角引號", ja: "右シングルギュメ"}}
+      - {c: "‹", n: {en: "Single Left-Pointing Angle Quotation Mark", zh-tw: "左單角引號", ja: "左シングルギュメ"}}
+  - key: emoji
+    name: {en: "Arrow Emoji", zh-tw: "箭頭表情", ja: "矢印の絵文字"}
+    items:
+      - {c: "⬅️", n: {en: "Left Arrow", zh-tw: "左箭頭", ja: "左矢印"}}
+      - {c: "➡️", n: {en: "Right Arrow", zh-tw: "右箭頭", ja: "右矢印"}}
+      - {c: "⬆️", n: {en: "Up Arrow", zh-tw: "上箭頭", ja: "上矢印"}}
+      - {c: "⬇️", n: {en: "Down Arrow", zh-tw: "下箭頭", ja: "下矢印"}}
+      - {c: "↗️", n: {en: "Up-Right Arrow", zh-tw: "右上箭頭", ja: "右上矢印"}}
+      - {c: "↘️", n: {en: "Down-Right Arrow", zh-tw: "右下箭頭", ja: "右下矢印"}}
+      - {c: "↙️", n: {en: "Down-Left Arrow", zh-tw: "左下箭頭", ja: "左下矢印"}}
+      - {c: "↖️", n: {en: "Up-Left Arrow", zh-tw: "左上箭頭", ja: "左上矢印"}}
+      - {c: "↔️", n: {en: "Left-Right Arrow", zh-tw: "左右箭頭", ja: "左右矢印"}}
+      - {c: "↕️", n: {en: "Up-Down Arrow", zh-tw: "上下箭頭", ja: "上下矢印"}}
+      - {c: "🔄", n: {en: "Counterclockwise Arrows Button", zh-tw: "逆時針箭頭按鈕", ja: "反時計回りの矢印ボタン"}}
+      - {c: "🔃", n: {en: "Clockwise Vertical Arrows", zh-tw: "順時針垂直箭頭", ja: "時計回りの縦矢印"}}
+      - {c: "🔙", n: {en: "Back Arrow", zh-tw: "BACK 箭頭", ja: "BACK 矢印"}}
+      - {c: "🔚", n: {en: "End Arrow", zh-tw: "END 箭頭", ja: "END 矢印"}}
+      - {c: "🔛", n: {en: "On! Arrow", zh-tw: "ON! 箭頭", ja: "ON! 矢印"}}
+      - {c: "🔜", n: {en: "Soon Arrow", zh-tw: "SOON 箭頭", ja: "SOON 矢印"}}
+      - {c: "🔝", n: {en: "Top Arrow", zh-tw: "TOP 箭頭", ja: "TOP 矢印"}}
+      - {c: "⤴️", n: {en: "Right Arrow Curving Up", zh-tw: "向上彎箭頭", ja: "上に曲がる矢印"}}
+      - {c: "⤵️", n: {en: "Right Arrow Curving Down", zh-tw: "向下彎箭頭", ja: "下に曲がる矢印"}}
+      - {c: "👉", n: {en: "Backhand Index Pointing Right", zh-tw: "右指", ja: "右指さし"}}
+      - {c: "👈", n: {en: "Backhand Index Pointing Left", zh-tw: "左指", ja: "左指さし"}}
+      - {c: "👆", n: {en: "Backhand Index Pointing Up", zh-tw: "上指", ja: "上指さし"}}
+      - {c: "👇", n: {en: "Backhand Index Pointing Down", zh-tw: "下指", ja: "下指さし"}}
+about:
+  - h:
+      en: "Arrows in Writing, Math and Menus"
+      zh-tw: "箭頭的常見用法"
+      ja: "矢印のよくある使い方"
+    p:
+      en: "A plain → is the everyday way to say \"leads to\" or \"next\": <i>Tokyo → Osaka</i>, <i>Settings → Privacy</i>. In math and logic ⇒ means \"implies\" and ⇔ \"if and only if\", while ↦ shows how a function maps a value. ⇌ marks a reversible reaction in chemistry.\n\nFor social media bios and buttons, the bold arrows ➜ ➤ ➡ and small triangles ▸ ▶ stand out better than a thin →."
+      zh-tw: "→ 是最常用來表示「到」或「下一步」的符號: <i>台北 → 高雄</i>、<i>設定 → 隱私權</i>. 數學與邏輯裡 ⇒ 表示「推得」, ⇔ 表示「若且唯若」, ↦ 表示函數的對應; 化學的 ⇌ 表示可逆反應.\n\n放在 IG 簡介或按鈕文字時, ➜ ➤ ➡ 這類粗箭頭和 ▸ ▶ 小三角比細的 → 更醒目."
+      ja: "→ は「〜へ」「次へ」を表すいちばん身近な記号です: <i>東京 → 大阪</i>、<i>設定 → プライバシー</i>. 数学や論理では ⇒ が「ならば」、⇔ が「同値」、↦ が関数の対応を表し、化学の ⇌ は可逆反応を表します.\n\nSNS のプロフィールやボタンの文字には、細い → より ➜ ➤ ➡ や ▸ ▶ の方が目立ちます."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "With a numeric keypad, hold <kbd>Alt</kbd> and type <kbd>27</kbd> for ←, <kbd>26</kbd> for →, <kbd>24</kbd> for ↑, <kbd>25</kbd> for ↓ and <kbd>29</kbd> for ↔. The <kbd>Win</kbd> + <kbd>.</kbd> panel also has an arrows section under Ω."
+      zh-tw: "有數字鍵盤時, 按住 <kbd>Alt</kbd> 再輸入 <kbd>27</kbd> 是 ←、<kbd>26</kbd> 是 →、<kbd>24</kbd> 是 ↑、<kbd>25</kbd> 是 ↓、<kbd>29</kbd> 是 ↔. <kbd>Win</kbd> + <kbd>.</kbd> 面板的 Ω 分頁裡也有箭頭. 微軟注音可按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> 從符號表選."
+      ja: "日本語入力で「やじるし」や「みぎ」「ひだり」と入力して変換すると → ← ↑ ↓ ⇒ ⇔ が出ます. テンキーがあれば <kbd>Alt</kbd> + <kbd>26</kbd> で →、<kbd>27</kbd> で ← も入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "Open the Character Viewer (<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>) and choose Arrows in the sidebar, or search for \"arrow\"."
+      zh-tw: "打開字元檢視器 (<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd>), 在側邊欄選「箭頭」, 或搜尋 arrow."
+      ja: "文字ビューア (<kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>) のサイドバーで「矢印」を選ぶか、arrow で検索します. 日本語入力の「やじるし」変換でも入力できます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "The emoji keyboard has ⬅️ ➡️ ⬆️ ⬇️ in its symbols section. For text arrows, copy them here or set up a text replacement such as <code>-></code> → →."
+      zh-tw: "表情鍵盤的符號類有 ⬅️ ➡️ ⬆️ ⬇️. 想要文字箭頭可以從這裡複製, 或設定替代文字, 例如打 <code>-></code> 自動換成 →."
+      ja: "絵文字キーボードの記号に ⬅️ ➡️ ⬆️ ⬇️ があります. 日本語キーボードでは「やじるし」で → などに変換できます."
+compat: {en: "The basic and double arrows (← → ⇒ ⇔) are in almost every font. Dingbat arrows (➜ ➤) are well supported; the newer arrows starting at ⭠ and 🡐 may show as boxes on older Windows and Android systems.", zh-tw: "基本與雙線箭頭 (← → ⇒ ⇔) 幾乎所有字型都有. ➜ ➤ 這類裝飾箭頭支援度也很好; ⭠ 與 🡐 開頭的較新箭頭在舊版 Windows 與 Android 上可能顯示成方框.", ja: "基本の矢印と二重矢印 (← → ⇒ ⇔) はほぼすべてのフォントにあります. ➜ ➤ などの装飾矢印もよく対応していますが、⭠ や 🡐 などの新しい矢印は古い Windows や Android で四角になることがあります."}
+faq:
+  - q:
+      en: "Why does ➡ turn into a blue emoji on my phone?"
+      zh-tw: "為什麼 ➡ 在手機上變成藍色表情?"
+      ja: "➡ がスマホで青い絵文字になるのはなぜ?"
+    a:
+      en: "Some arrows (➡ ⬅ ⬆ ⬇ ↔ ↩) have both text and emoji forms, and phones often pick the emoji. Use a similar arrow such as ➜ or → if you want plain text."
+      zh-tw: "有些箭頭 (➡ ⬅ ⬆ ⬇ ↔ ↩) 同時有文字與表情兩種樣式, 手機常會顯示成表情. 想要純文字時改用 ➜ 或 → 這類相似的箭頭."
+      ja: "➡ ⬅ ⬆ ⬇ ↔ ↩ などは文字と絵文字の両方の形があり、スマホでは絵文字になりがちです. 文字で表示したいときは ➜ や → など似た矢印を使ってください."
+related: [math, shapes, check-marks]

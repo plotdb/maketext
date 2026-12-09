@@ -1,0 +1,95 @@
+# 條碼辨識 /tools/barcode-scanner/ ( view: src/pug/tools/barcode-scanner.pug, js: src/ls/tools-code/scan.ls, 介面文字在 code-common.pug )
+langs: [zh-tw, ja]
+order: 40
+name: {en: Barcode Scanner, zh-tw: 條碼掃描器, ja: バーコードリーダー}
+title:
+  en: "Barcode Scanner Online - Read EAN, UPC, Code 128 from Camera or Image · maketext.io"
+  zh-tw: "線上條碼掃描器 - 用相機或圖片讀取 EAN、UPC、Code 128 · maketext.io"
+  ja: "バーコードリーダー (オンライン) - カメラや画像で JAN・UPC・Code 128 を読み取り · maketext.io"
+desc:
+  en: "Free online barcode reader: scan EAN-13, UPC-A, Code 128, Code 39, ITF, Data Matrix, PDF417 and QR codes with your camera or from an image. Runs in your browser; nothing is uploaded."
+  zh-tw: "免費線上條碼讀取：用相機或圖片掃描 EAN-13、UPC-A、Code 128、Code 39、ITF、Data Matrix、PDF417 與 QR Code。在瀏覽器內執行，不上傳任何資料。"
+  ja: "無料のオンラインバーコードリーダー。JAN (EAN-13)、UPC-A、Code 128、Code 39、ITF、Data Matrix、PDF417、QR コードをカメラや画像から読み取れます。ブラウザ内で動作し、データは送信されません。"
+h1: {en: Barcode Scanner, zh-tw: 條碼掃描器, ja: バーコードリーダー}
+lead:
+  en: "Read product barcodes and 2D codes with your camera, or from a photo or screenshot. Copy the number with one click."
+  zh-tw: "用相機或照片、截圖讀取商品條碼與二維條碼，一鍵複製號碼。"
+  ja: "商品のバーコードや 2 次元コードを、カメラまたは写真・スクリーンショットから読み取り、ワンクリックでコピーできます。"
+seo:
+  - h: {en: How to Scan a Barcode Online, zh-tw: 如何線上掃描條碼, ja: オンラインでバーコードを読み取る方法}
+    html:
+      en: |
+        <ol>
+        <li>Click <b>Scan with camera</b> and hold the barcode flat inside the frame. Move closer until the bars are sharp; good light helps.</li>
+        <li>Or drop, choose or paste (<b>Ctrl+V</b> / <b>⌘V</b>) a photo or screenshot of the barcode.</li>
+        <li>Each barcode found is listed with its format. Click <b>Copy</b> to use the number in a spreadsheet, store system or search.</li>
+        </ol>
+        <p>Scanning runs in your browser. Chrome, Edge and Android browsers use the built-in barcode detector; other browsers use the open-source ZXing library served from this site. Images never leave your device.</p>
+      zh-tw: |
+        <ol>
+        <li>點<b>用相機掃描</b>，把條碼平放在框內。靠近一點讓條紋清楚，光線充足會更容易讀到。</li>
+        <li>或把條碼的照片、截圖拖進來、選擇檔案，或直接貼上 (<b>Ctrl+V</b> / <b>⌘V</b>)。</li>
+        <li>讀到的條碼會連同格式一起列出。按<b>複製</b>就能把號碼貼到試算表、POS 系統或搜尋框。</li>
+        </ol>
+        <p>掃描在你的瀏覽器裡執行。Chrome、Edge 與 Android 瀏覽器使用內建的條碼偵測功能；其它瀏覽器改用本站提供的開源 ZXing 函式庫。圖片不會離開你的裝置。</p>
+      ja: |
+        <ol>
+        <li><b>カメラで読み取る</b>を押し、バーコードを枠の中にまっすぐ合わせます。バーがくっきり見えるまで近づけ、明るい場所で読み取ると確実です。</li>
+        <li>バーコードの写真やスクリーンショットをドロップ・選択・貼り付け (<b>Ctrl+V</b> / <b>⌘V</b>) することもできます。</li>
+        <li>読み取ったバーコードは形式とともに一覧表示されます。<b>コピー</b>で番号を表計算や在庫管理、検索に使えます。</li>
+        </ol>
+        <p>読み取りはブラウザ内で行います。Chrome、Edge、Android のブラウザは内蔵のバーコード検出機能を、それ以外のブラウザは当サイトから配信するオープンソースの ZXing を使います。画像が端末の外に出ることはありません。</p>
+  - h: {en: Supported Barcode Formats, zh-tw: 支援的條碼格式, ja: 対応しているバーコード}
+    html:
+      en: |
+        <ul>
+        <li><b>EAN-13 / EAN-8</b>: retail products worldwide. The first digits are the GS1 country prefix of the company that registered it (for example 471 for Taiwan, 45–49 for Japan), not where it was made.</li>
+        <li><b>UPC-A / UPC-E</b>: retail products in the US and Canada. A UPC-A is an EAN-13 that starts with 0.</li>
+        <li><b>Code 128</b>: shipping labels, logistics and inventory; holds letters and digits.</li>
+        <li><b>Code 39</b>, <b>Code 93</b>, <b>Codabar</b> and <b>ITF / ITF-14</b>: older industrial, library, healthcare and carton codes.</li>
+        <li><b>2D codes</b>: QR Code, Data Matrix, PDF417 (ID cards, boarding passes) and Aztec (tickets).</li>
+        </ul>
+        <p>The exact list depends on your browser. Need to make one? Use the <a href="{bargen}">barcode generator</a>.</p>
+      zh-tw: |
+        <ul>
+        <li><b>EAN-13 / EAN-8</b>：全世界零售商品使用。開頭幾碼是申請廠商所屬的 GS1 國家代碼 (例如台灣是 471、日本是 45–49)，不代表產地。</li>
+        <li><b>UPC-A / UPC-E</b>：美國與加拿大的零售商品。UPC-A 就是以 0 開頭的 EAN-13。</li>
+        <li><b>Code 128</b>：貨運標籤、物流與庫存，可以放英文字母與數字。</li>
+        <li><b>Code 39</b>、<b>Code 93</b>、<b>Codabar</b> 與 <b>ITF / ITF-14</b>：工業、圖書館、醫療與外箱上較舊的條碼。</li>
+        <li><b>二維條碼</b>：QR Code、Data Matrix、PDF417 (證件、登機證) 與 Aztec (票券)。</li>
+        </ul>
+        <p>實際支援的格式依瀏覽器而定。想自己做條碼？請用<a href="{bargen}">條碼產生器</a>。</p>
+      ja: |
+        <ul>
+        <li><b>JAN (EAN-13) / EAN-8</b>：世界中の小売商品。先頭の数字は登録した事業者の GS1 国コード (日本は 45・49、台湾は 471 など) で、製造国ではありません。</li>
+        <li><b>UPC-A / UPC-E</b>：アメリカ・カナダの小売商品。UPC-A は 0 で始まる EAN-13 と同じです。</li>
+        <li><b>Code 128</b>：配送ラベル、物流、在庫管理。英字と数字を入れられます。</li>
+        <li><b>Code 39</b>、<b>Code 93</b>、<b>NW-7 (Codabar)</b>、<b>ITF / ITF-14</b>：工業用、図書館、医療、段ボール箱などの従来型コード。</li>
+        <li><b>2 次元コード</b>：QR コード、Data Matrix、PDF417 (身分証、搭乗券)、Aztec (チケット)。</li>
+        </ul>
+        <p>対応形式はブラウザによって異なります。バーコードを作るなら<a href="{bargen}">バーコード作成ツール</a>をどうぞ。</p>
+faq:
+  - q: {en: Can I look up the product from the barcode?, zh-tw: 可以用條碼查到商品嗎？, ja: バーコードから商品を調べられますか？}
+    a:
+      en: "The barcode only holds a number; the product name lives in the retailer's or GS1's database. Copy the number and search for it, or use the GS1 “Verified by GS1” service to see who registered it."
+      zh-tw: 條碼裡只有一串號碼，商品名稱存在零售商或 GS1 的資料庫裡。可以複製號碼去搜尋，或用 GS1 的「Verified by GS1」查詢登錄的廠商。
+      ja: バーコードに入っているのは番号だけで、商品名は小売店や GS1 のデータベースにあります。番号をコピーして検索するか、GS1 の「Verified by GS1」で登録事業者を確認できます。
+  - q: {en: Are my photos uploaded?, zh-tw: 照片會被上傳嗎？, ja: 写真はアップロードされますか？}
+    a:
+      en: "No. Everything is decoded in your browser, and the page keeps working offline once it has loaded."
+      zh-tw: 不會。全部在你的瀏覽器裡解碼，頁面載入後即使離線也能用。
+      ja: いいえ。すべてブラウザ内でデコードし、ページを読み込んだ後はオフラインでも使えます。
+  - q: {en: Why isn't my barcode detected?, zh-tw: 為什麼讀不到條碼？, ja: バーコードが読み取れないのはなぜ？}
+    a:
+      en: "Hold the barcode flat and parallel to the camera, fill most of the frame and avoid glare. Curved packages and very small codes are hard; a sharp photo taken close up and uploaded often works better."
+      zh-tw: 請讓條碼平整並與鏡頭平行、佔滿大部分畫面，避免反光。彎曲的包裝或很小的條碼比較難讀；近拍一張清楚的照片再上傳，通常會更容易成功。
+      ja: バーコードを平らにしてカメラと平行にし、枠いっぱいに写して反射を避けてください。曲面のパッケージや小さなコードは読みにくいため、近くでくっきり撮った写真をアップロードするとうまくいくことがあります。
+  - q: {en: Does it work on iPhone?, zh-tw: iPhone 可以用嗎？, ja: iPhone で使えますか？}
+    a:
+      en: "Yes. Safari on iPhone can use the camera on this page (allow it when asked); decoding then uses the ZXing library if the built-in detector isn't available."
+      zh-tw: 可以。iPhone 的 Safari 可以在這頁使用相機 (跳出詢問時請按允許)；若沒有內建的條碼偵測功能，會改用 ZXing 函式庫解碼。
+      ja: はい。iPhone の Safari でもこのページでカメラを使えます (確認が出たら許可してください)。内蔵の検出機能がない場合は ZXing でデコードします。
+credits:
+  en: 'Uses your browser''s built-in BarcodeDetector when available, otherwise <a href="https://github.com/zxing-js/library" rel="nofollow noopener" target="_blank">ZXing for JS</a> (Apache License 2.0).'
+  zh-tw: '優先使用瀏覽器內建的 BarcodeDetector，不支援時改用 <a href="https://github.com/zxing-js/library" rel="nofollow noopener" target="_blank">ZXing for JS</a> (Apache License 2.0)。'
+  ja: 'ブラウザ内蔵の BarcodeDetector を優先し、使えない場合は <a href="https://github.com/zxing-js/library" rel="nofollow noopener" target="_blank">ZXing for JS</a> (Apache License 2.0) を使います。'

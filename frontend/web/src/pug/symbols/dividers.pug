@@ -1,0 +1,61 @@
+//- view
+//- 文字分隔線 /symbols/dividers/ ( S2, 資料: src/sections/symbols/dividers.yaml ). 上方是寬度試排工具 ( src/ls/symbols/dividers.ls ):
+//- 選裝置 ( 內容寬度與字級 ) 或輸入字數, 選線條樣式 ( yaml 的 styles ), 自動重複到剛好一行, 預覽並複製.
+//- 下方是 lines layout 的分隔線 ( symbols/_s2.pug ). 複製 / 最近複製 / 搜尋沿用 symbols/index.ls
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  -
+    // 裝置: w 文字區寬度 ( px, 扣掉 App 的左右邊界 ), f 字級. 只是常見 App 的近似值
+    var DEVS = [
+      {k: "iphone", w: 358, f: 15, n: "iPhone", d: {en: "390 px screen", "zh-tw": "390 寬", ja: "幅 390"}},
+      {k: "iphone-max", w: 398, f: 15, n: {en: "iPhone Plus / Max", "zh-tw": "iPhone Plus / Max", ja: "iPhone Plus / Max"}, d: {en: "430 px screen", "zh-tw": "430 寬", ja: "幅 430"}},
+      {k: "android", w: 380, f: 14, n: "Android", d: {en: "412 px screen", "zh-tw": "412 寬", ja: "幅 412"}},
+      {k: "desktop", w: 600, f: 15, n: {en: "Desktop", "zh-tw": "電腦", ja: "パソコン"}, d: {en: "chat / post", "zh-tw": "聊天 / 貼文", ja: "チャット・投稿"}},
+      {k: "count", n: {en: "Characters", "zh-tw": "指定字數", ja: "文字数"}, d: {en: "exact length", "zh-tw": "自己輸入", ja: "数を指定"}}
+    ];
+    var TXT = {
+      h: {en: "Line Fitter: One Line, Exactly", "zh-tw": "分隔線試排: 剛好一行", ja: "ライン調整: 1 行ぴったり"},
+      fit: {en: "Fit to", "zh-tw": "貼到哪裡", ja: "貼る場所"},
+      style: {en: "Style", "zh-tw": "樣式", ja: "スタイル"},
+      count: {en: "Characters", "zh-tw": "字數", ja: "文字数"},
+      copy: {en: "Copy line", "zh-tw": "複製這條線", ja: "この線をコピー"},
+      chars: {en: "%d characters", "zh-tw": "%d 個字", ja: "%d 文字"},
+      note: {en: "Measured with the fonts on this device. Other phones and apps may differ by a character or two.", "zh-tw": "以這台裝置的字型估算, 其他手機或 App 可能差一兩個字.", ja: "この端末のフォントで測っています. ほかの端末やアプリでは 1〜2 文字ずれることがあります."}
+    };
+    var styles = page.styles || [];
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    section.mt-dv-tool(data-chars=t(TXT.chars))
+      h2.mt-dv-h= t(TXT.h)
+      .mt-dv-row
+        .mt-dv-label= t(TXT.fit)
+        .mt-dv-opts.mt-dv-devs
+          each d, i in DEVS
+            button.mt-dv-opt(type="button",data-k=d.k,data-w=d.w,data-f=d.f,class=i == 0 ? "on" : null,aria-pressed=i == 0 ? "true" : "false")
+              b= t(d.n)
+              small= t(d.d)
+        label.mt-dv-count(hidden)
+          span= t(TXT.count)
+          input.form-control(type="number",min="1",max="200",value="20",inputmode="numeric")
+      .mt-dv-row
+        .mt-dv-label= t(TXT.style)
+        .mt-dv-opts.mt-dv-styles
+          each s, i in styles
+            button.mt-dv-opt.mt-dv-style(type="button",data-l=s.l || "",data-m=s.m,data-r=s.r || "",title=t(s.n),aria-label=t(s.n),class=i == 0 ? "on" : null,aria-pressed=i == 0 ? "true" : "false")
+              span= (s.l || "") + s.m + s.m + s.m + (s.r || "")
+      .mt-dv-screen
+        .mt-dv-line
+      .mt-dv-out
+        button.btn.btn-dark.mt-sym.mt-dv-copy(type="button",data-c="",data-n="") #[i.fa.fa-copy] #{t(TXT.copy)}
+        span.mt-dv-len.text-muted
+      p.mt-dv-note.text-muted= t(TXT.note)
+    +s2Groups()
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()
+  +script("/js/symbols/dividers.js")

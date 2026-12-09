@@ -1,0 +1,474 @@
+# PTT 火柴人與 ASCII 圖 /symbols/ptt/ ( S3 ). view 是 src/pug/symbols/ptt.pug: groups 的 layout 為 art ( 半形, 等寬字型 ) / art-fw ( 全形 ) 時畫成多行的圖
+# 由 S3 的產生器初建, 之後直接改這個檔. 多行的圖用 |- 區塊, 開頭有空白時要加縮排指示 ( 例: |2- )
+langs:
+  - zh-tw
+order: 61
+name:
+  en: ASCII Art Stick Figures
+  zh-tw: PTT 火柴人與 ASCII 圖
+h1:
+  en: ASCII Art Stick Figures and Text Art
+  zh-tw: PTT 火柴人與 ASCII 文字圖
+title:
+  en: ASCII Art Stick Figures & Small Text Art - Copy and Paste · maketext.io
+  zh-tw: PTT 火柴人、推文娃娃與 ASCII 文字圖 複製貼上 · maketext.io
+desc:
+  en: 'Copy and paste stick figures and small ASCII art: multi-line stick men, cats, hearts, PTT-style full-width figures and one-line dancing guys for comments.'
+  zh-tw: '整段複製的火柴人與 ASCII 文字圖: 半形與全形 ( PTT 風格 ) 火柴人、推文接力小人、跳舞的推文娃娃 ㄟ(￣▽￣ㄟ), 還有貓、兔子、愛心等小圖.'
+groups:
+  - key: stick
+    layout: art
+    name:
+      en: Stick Figures (ASCII)
+      zh-tw: 火柴人 ( 半形 )
+    desc:
+      en: 'Drawn with plain ASCII characters. They line up in any monospace font, such as code blocks on Discord, GitHub or Reddit.'
+      zh-tw: '只用英文半形字畫的火柴人, 在等寬字型 ( 例如 Discord、GitHub 的程式碼區塊 ) 都會對齊.'
+    items:
+      - c: |2-
+           o
+          /|\
+          / \
+        'n':
+          en: Standing
+          zh-tw: 站著
+        tags:
+          - stand
+      - c: |-
+          \o/
+           |
+          / \
+        'n':
+          en: Cheering
+          zh-tw: 歡呼
+        tags:
+          - cheer
+          - yay
+          - 萬歲
+      - c: |2-
+           o/
+          /|
+          / \
+        'n':
+          en: Waving
+          zh-tw: 揮手
+        tags:
+          - wave
+          - hi
+          - 嗨
+      - c: |2-
+           o
+          /|\
+          / >
+        'n':
+          en: Walking
+          zh-tw: 走路
+        tags:
+          - walk
+      - c: |2-
+           o   o
+          /|\_/|\
+          / \ / \
+        'n':
+          en: Holding hands
+          zh-tw: 牽手
+        tags:
+          - friends
+          - couple
+          - 朋友
+      - c: |-
+          O==\o/==O
+              |
+             / \
+        'n':
+          en: Lifting weights
+          zh-tw: 舉重
+        tags:
+          - gym
+          - 健身
+      - c: |2-
+             __o
+           _ \<_
+          (_)/(_)
+        'n':
+          en: Cycling
+          zh-tw: 騎腳踏車
+        tags:
+          - bike
+          - 單車
+      - c: |2-
+           o
+          <|>
+          / \  ~~~~
+        'n':
+          en: Standing by the sea
+          zh-tw: 看海
+        tags:
+          - sea
+          - 海
+  - key: fullwidth
+    layout: art-fw
+    name:
+      en: PTT-style Figures (Full-width)
+      zh-tw: PTT 火柴人 ( 全形 )
+    desc:
+      en: 'Drawn only with full-width characters, the way art is drawn on the Taiwanese BBS PTT. Every character is two columns wide, so they line up in Chinese and Japanese fonts.'
+      zh-tw: '全部用全形字畫的火柴人, 跟 PTT 上的文字圖一樣每個字佔兩格, 在中文字型下都會對齊.'
+    items:
+      - c: |-
+          　〇
+          ／｜＼
+          ／　＼
+        'n':
+          en: Standing
+          zh-tw: 站著
+        tags:
+          - stand
+      - c: |-
+          ＼〇／
+          　｜
+          ／　＼
+        'n':
+          en: Cheering
+          zh-tw: 歡呼 ( 萬歲 )
+        tags:
+          - cheer
+          - 萬歲
+      - c: |-
+          　〇／
+          ／｜
+          ／　＼
+        'n':
+          en: Fist pump
+          zh-tw: 加油
+        tags:
+          - 加油
+          - fighting
+      - c: |-
+          　〇　　〇
+          ／｜＼／｜＼
+          ／　＼／　＼
+        'n':
+          en: Two friends
+          zh-tw: 好朋友
+        tags:
+          - friends
+          - 朋友
+      - c: |-
+          　　〇
+          　＜｜＞
+          　／　＼
+        'n':
+          en: Dancing
+          zh-tw: 跳舞
+        tags:
+          - dance
+  - key: push
+    layout: art-fw
+    name:
+      en: PTT Push-comment Relay
+      zh-tw: 推文接力小人
+    desc:
+      en: 'On PTT, comments (推文) line up under each other, so people post one line each to build a picture. Copy the whole figure, then post it line by line.'
+      zh-tw: 'PTT 的推文會一行一行對齊排列, 大家常各推一行拼出小人. 可以整段複製, 再一行一行推出去 ( 每行都很短, 不會超過推文長度 ).'
+    items:
+      - c: |-
+          　＼〇／
+          　　｜
+          　／　＼
+        'n':
+          en: 'Cheering, 3 pushes'
+          zh-tw: 歡呼 ( 三行推文 )
+        tags:
+          - 推文
+      - c: |-
+          　　〇
+          　／｜＼
+          　／　＼
+        'n':
+          en: 'Standing, 3 pushes'
+          zh-tw: 站著 ( 三行推文 )
+        tags:
+          - 推文
+      - c: |-
+          　〇　　〇　　〇
+          ／｜＼／｜＼／｜＼
+          ／　＼／　＼／　＼
+        'n':
+          en: Three in a row
+          zh-tw: 排排站 ( 三行推文 )
+        tags:
+          - 推文
+          - 三個人
+  - key: doll
+    layout: list
+    name:
+      en: One-line Dancing Guys for Comments
+      zh-tw: 推文娃娃 ( 一行的小人 )
+    desc:
+      en: Little one-line figures that fit in a single comment.
+      zh-tw: '一行就能推的小人, 推文、留言都好用.'
+    items:
+      - c: ㄟ(￣▽￣ㄟ)
+        'n':
+          en: Dancing to the left
+          zh-tw: 向左跳舞
+        tags:
+          - dance
+          - 跳舞
+      - c: (〜￣▽￣)〜
+        'n':
+          en: Dancing
+          zh-tw: 扭來扭去
+        tags:
+          - dance
+          - 跳舞
+      - c: 'ㄟ( ▔, ▔ )ㄏ'
+        'n':
+          en: 'Shrug, with Bopomofo arms'
+          zh-tw: 攤手 ( 無奈 )
+        tags:
+          - shrug
+          - 攤手
+          - 無奈
+      - c: ヽ(́◕◞౪◟◕‵)ﾉ
+        'n':
+          en: Smug cheer
+          zh-tw: 賤笑歡呼
+        tags:
+          - 賤
+          - 歡呼
+      - c: ┌(_Д_┌ )┐
+        'n':
+          en: Crawling
+          zh-tw: 爬過去
+        tags:
+          - 爬
+      - c: ε=ε=ε=┏(゜ロ゜;)┛
+        'n':
+          en: Running away
+          zh-tw: 逃走
+        tags:
+          - run
+          - 逃
+      - c: (ﾟДﾟ≡ﾟДﾟ)
+        'n':
+          en: Looking around
+          zh-tw: 東張西望
+        tags:
+          - look
+      - c: m(_ _)m
+        'n':
+          en: Bowing
+          zh-tw: 鞠躬拜託
+        tags:
+          - bow
+          - 拜託
+          - 謝謝
+      - c: <(_ _)>
+        'n':
+          en: Deep bow
+          zh-tw: 深深一鞠躬
+        tags:
+          - bow
+          - 鞠躬
+      - c: \(^o^)/
+        'n':
+          en: Hooray
+          zh-tw: 萬歲
+        tags:
+          - cheer
+          - 萬歲
+      - c: o7
+        'n':
+          en: Salute
+          zh-tw: 敬禮
+        tags:
+          - salute
+          - 敬禮
+      - c: '_(:3」∠)_'
+        'n':
+          en: Lying flat
+          zh-tw: 躺平
+        tags:
+          - 躺
+  - key: pics
+    layout: art
+    name:
+      en: Small ASCII Pictures
+      zh-tw: ASCII 小圖
+    items:
+      - c: |2-
+           /\_/\
+          ( o.o )
+           > ^ <
+        'n':
+          en: Cat
+          zh-tw: 貓
+        tags:
+          - cat
+          - 貓
+      - c: |-
+          (\_/)
+          (='.'=)
+          (")_(")
+        'n':
+          en: Bunny
+          zh-tw: 兔子
+        tags:
+          - rabbit
+          - bunny
+          - 兔
+      - c: |2-
+           .:::.   .:::.
+          :::::::.:::::::
+          :::::::::::::::
+          ':::::::::::::'
+            ':::::::::'
+              ':::::'
+                ':'
+        'n':
+          en: Heart
+          zh-tw: 愛心
+        tags:
+          - heart
+          - 愛心
+      - c: |2-
+              *
+             /.\
+            /..*\
+           /.*..*\
+          /_______\
+             |_|
+        'n':
+          en: Christmas tree
+          zh-tw: 聖誕樹
+        tags:
+          - christmas
+          - tree
+          - 聖誕
+      - c: |2-
+             /\
+            /  \
+           /____\
+           | [] |
+           |____|
+        'n':
+          en: House
+          zh-tw: 房子
+        tags:
+          - house
+          - 家
+      - c: |2-
+            ( (
+             ) )
+           ........
+           |      |]
+           \      /
+            `----'
+        'n':
+          en: Coffee
+          zh-tw: 咖啡
+        tags:
+          - coffee
+          - 咖啡
+  - key: oneline
+    layout: list
+    name:
+      en: One-line Pictures
+      zh-tw: 一行小圖
+    items:
+      - c: '=^.^='
+        'n':
+          en: Cat face
+          zh-tw: 貓臉
+        tags:
+          - cat
+          - 貓
+      - c: <°)))><
+        'n':
+          en: Fish
+          zh-tw: 魚
+        tags:
+          - fish
+          - 魚
+      - c: '><>'
+        'n':
+          en: Small fish
+          zh-tw: 小魚
+        tags:
+          - fish
+          - 魚
+      - c: '@}->--'
+        'n':
+          en: Rose
+          zh-tw: 玫瑰
+        tags:
+          - rose
+          - flower
+          - 花
+      - c: 'o==[]::::::::::::>'
+        'n':
+          en: Sword
+          zh-tw: 劍
+        tags:
+          - sword
+          - 劍
+      - c: ʕ•ᴥ•ʔ
+        'n':
+          en: Bear
+          zh-tw: 熊
+        tags:
+          - bear
+          - 熊
+      - c: ~(=^‥^)ノ
+        'n':
+          en: Waving cat
+          zh-tw: 揮手的貓
+        tags:
+          - cat
+          - 貓
+      - c: (っ˘ڡ˘ς)
+        'n':
+          en: Yummy
+          zh-tw: 好吃
+        tags:
+          - food
+          - 好吃
+about:
+  - h:
+      en: About Text Art on PTT
+      zh-tw: 關於 PTT 文字圖
+    p:
+      en: |-
+        PTT is Taiwan's largest bulletin board system (BBS). Because it shows only text, users draw pictures with characters: full-width symbols that are exactly two columns wide, so drawings line up in the terminal. Comments (推文) also line up, so a picture can be built from several comments in a row.
+
+        The drawings on this page were drawn for this site, or are short, widely shared patterns whose original authors are unknown. We do not copy collections from art sites. If you made one of these and want credit or removal, please contact us.
+      zh-tw: |-
+        PTT 是台灣最大的 BBS, 只能顯示文字, 所以大家用字元畫圖: 全形字剛好佔兩格寬, 在終端機裡會整齊對齊; 推文也是一行一行對齊的, 所以能用好幾則推文接力拼出一個小人.
+
+        本頁的圖是本站自己畫的, 或是網路上流傳已久、找不到原作者的短小圖樣, 沒有搬運任何文字圖收藏站的作品. 如果你是其中某張圖的作者, 希望標註或移除, 歡迎與我們聯絡.
+  - h:
+      en: Why Does My Drawing Look Broken?
+      zh-tw: 為什麼貼上後圖歪掉了
+    p:
+      en: 'Art lines up only when every character has the width the artist expected. Proportional fonts (most websites and phone chats) make letters like i and W different widths, so ASCII drawings drift; some fonts also draw symbols such as ○ or ◢ at half width. Paste half-width art inside a code block, and full-width art where a Chinese or Japanese font is used. The previews here use a monospace font.'
+      zh-tw: '文字圖要每個字的寬度都跟作者預期的一樣才會對齊. 一般網頁和手機聊天用的是比例字型, i 和 W 寬度不同, 半形的圖就會歪; 有些字型也會把 ○、◢ 這類符號畫成半形寬. 半形的圖建議貼在程式碼區塊裡, 全形的圖則貼在使用中文字型的地方. 本頁的預覽用的是等寬字型, 在別的字型下可能會變形.'
+faq:
+  - q:
+      en: How do I keep ASCII art aligned on Discord or Reddit?
+      zh-tw: 在 Discord、Reddit 怎麼讓 ASCII 圖不歪?
+    a:
+      en: 'Put it in a code block: wrap it with three backticks (```) on the lines before and after. Code blocks use a monospace font, so every character has the same width.'
+      zh-tw: '放進程式碼區塊: 在圖的前後各加一行三個反引號 (```). 程式碼區塊用等寬字型, 每個字都一樣寬, 半形的圖就不會歪.'
+  - q:
+      en: Why are there two kinds of stick figures?
+      zh-tw: 為什麼火柴人有半形和全形兩種?
+    a:
+      en: 'Half-width (ASCII) figures align in monospace fonts, which is what code blocks and terminals use. Full-width figures align in Chinese and Japanese fonts, which is what PTT, LINE and most chats in Taiwan use. Pick the one that matches where you paste it.'
+      zh-tw: '半形的圖要用等寬字型才會對齊, 適合程式碼區塊、終端機; 全形的圖每個字都一樣寬, 在中文字型下就會對齊, 適合 PTT、LINE 與一般聊天. 依你要貼的地方選擇.'
+related:
+  - taiwan-emoticons
+  - bopomofo
+  - kaomoji
+  - dividers

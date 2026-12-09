@@ -1,0 +1,120 @@
+//- module
+//- QR Code 與條碼工具 ( /tools/qr-code-generator/, qr-code-scanner/, barcode-generator/, barcode-scanner/ ) 共用的頁面區塊.
+//- 頁面資料 ( src/sections/tools/<page>.yaml ): h1 / lead, ui ( 介面文字 ), seo ( [{h, html}] ), faq ( [{q, a}] ), credits.
+//- 文字中的 {qrgen} {qrscan} {bargen} {barscan} 換成各工具的網址 ( 含語言前綴 )
+-
+  var tcPages = {qrgen: "qr-code-generator", qrscan: "qr-code-scanner", bargen: "barcode-generator", barscan: "barcode-scanner"};
+  function tcLinks(s) {
+    return (s || "").replace(/\{(qrgen|qrscan|bargen|barscan|scanner)\}/g, function(m, k) {
+      return lurl("/tools/" + tcPages[k == "scanner" ? "qrscan" : k] + "/");
+    });
+  }
+  //- 共用的介面文字 ( 頁面 yaml 的 ui 可覆蓋 )
+  var tcCommon = {
+    "privacy": {en: "Runs in your browser · nothing is uploaded", "zh-tw": "在瀏覽器執行 · 不上傳任何資料", ja: "ブラウザ内で処理 · データは送信されません"},
+    "copy": {en: "Copy", "zh-tw": "複製", ja: "コピー"},
+    "copied": {en: "Copied", "zh-tw": "已複製", ja: "コピーしました"},
+    "faq": {en: "FAQ", "zh-tw": "常見問題", ja: "よくある質問"},
+    "related": {en: "More code tools", "zh-tw": "其它條碼工具", ja: "そのほかのコードツール"},
+    "all-tools": {en: "Tools", "zh-tw": "工具", ja: "ツール"},
+    //- 掃描頁 ( +tcScanner, src/ls/tools-code/scan.ls )
+    "cam-start": {en: "Scan with camera", "zh-tw": "用相機掃描", ja: "カメラで読み取る"},
+    "cam-stop": {en: "Stop", "zh-tw": "停止", ja: "停止"},
+    "camera": {en: "Camera", "zh-tw": "相機", ja: "カメラ"},
+    "drop": {en: "Drop an image here or click to choose one. You can also paste a screenshot (Ctrl+V / ⌘V).", "zh-tw": "把圖片拖到這裡，或點一下選擇圖片。也可以直接貼上截圖 (Ctrl+V / ⌘V)。", ja: "ここに画像をドロップするか、クリックして選択。スクリーンショットの貼り付け (Ctrl+V / ⌘V) もできます。"},
+    "results": {en: "Results", "zh-tw": "掃描結果", ja: "読み取り結果"},
+    "clear": {en: "Clear", "zh-tw": "清除", ja: "クリア"},
+    "open-link": {en: "Open link", "zh-tw": "開啟連結", ja: "リンクを開く"},
+    "link-check": {en: "Links are never opened automatically. Check the address first:", "zh-tw": "連結不會自動開啟，請先確認網址：", ja: "リンクは自動では開きません。アドレスを確認してください:"},
+    "wifi-ssid": {en: "Network", "zh-tw": "網路名稱", ja: "ネットワーク"},
+    "wifi-pass": {en: "Password", "zh-tw": "密碼", ja: "パスワード"},
+    "wifi-sec": {en: "Security", "zh-tw": "加密方式", ja: "セキュリティ"},
+    "wifi-hidden": {en: "Hidden", "zh-tw": "隱藏網路", ja: "ステルス"},
+    "k-url": {en: "Link", "zh-tw": "網址", ja: "URL"},
+    "k-wifi": {en: "Wi-Fi", "zh-tw": "Wi-Fi", ja: "Wi-Fi"},
+    "k-vcard": {en: "Contact", "zh-tw": "聯絡人", ja: "連絡先"},
+    "k-email": {en: "Email", "zh-tw": "Email", ja: "メール"},
+    "k-phone": {en: "Phone", "zh-tw": "電話", ja: "電話"},
+    "k-sms": {en: "SMS", "zh-tw": "簡訊", ja: "SMS"},
+    "k-geo": {en: "Location", "zh-tw": "地圖位置", ja: "位置情報"},
+    "k-text": {en: "Text", "zh-tw": "文字", ja: "テキスト"},
+    "none-found-qr": {en: "No QR code found in this image. Try a sharper picture, or crop it closer to the code.", "zh-tw": "這張圖片裡找不到 QR Code。請換一張更清楚的圖，或裁切到 QR Code 附近再試。", ja: "この画像から QR コードが見つかりませんでした。鮮明な画像を使うか、コードの周りでトリミングしてお試しください。"},
+    "none-found-barcode": {en: "No barcode found in this image. Try a sharper picture taken straight on, or crop it closer to the barcode.", "zh-tw": "這張圖片裡找不到條碼。請換一張正面拍攝、更清楚的圖，或裁切到條碼附近再試。", ja: "この画像からバーコードが見つかりませんでした。正面から撮った鮮明な画像を使うか、バーコードの周りでトリミングしてお試しください。"},
+    "err-notimg": {en: "That file isn't an image we can read. Try a PNG, JPG, WebP or GIF.", "zh-tw": "無法讀取這個檔案，請改用 PNG、JPG、WebP 或 GIF 圖片。", ja: "このファイルは読み込めません。PNG、JPG、WebP、GIF の画像を使ってください。"},
+    "err-insecure": {en: "The camera only works on a secure (https) page.", "zh-tw": "相機只能在安全連線 (https) 的頁面使用。", ja: "カメラは安全な (https) ページでのみ使えます。"},
+    "err-noapi": {en: "This browser can't access the camera. Upload or paste a photo of the code instead.", "zh-tw": "這個瀏覽器無法使用相機，請改用上傳或貼上照片。", ja: "このブラウザではカメラを使えません。写真をアップロードまたは貼り付けてください。"},
+    "err-denied": {en: "Camera access was blocked. Allow the camera for this site in your browser's address bar or settings and try again, or upload a photo instead.", "zh-tw": "相機權限被拒絕了。請在瀏覽器網址列或設定中允許本站使用相機後再試一次，或改用上傳照片。", ja: "カメラへのアクセスがブロックされました。ブラウザのアドレスバーまたは設定でこのサイトのカメラを許可してから再試行するか、写真をアップロードしてください。"},
+    "err-nocam": {en: "No camera was found on this device. Upload or paste a photo of the code instead.", "zh-tw": "這台裝置找不到相機，請改用上傳或貼上照片。", ja: "この端末にカメラが見つかりません。写真をアップロードまたは貼り付けてください。"},
+    "err-busy": {en: "The camera is being used by another app or tab. Close it and try again.", "zh-tw": "相機正被其它 App 或分頁使用中，請關閉後再試一次。", ja: "カメラが他のアプリやタブで使用中です。閉じてからもう一度お試しください。"},
+    "err-other": {en: "The camera couldn't be started. Try again, or upload a photo instead.", "zh-tw": "無法啟動相機。請再試一次，或改用上傳照片。", ja: "カメラを起動できませんでした。もう一度試すか、写真をアップロードしてください。"}
+  };
+  function tcT(k) { return t((page.ui || {})[k] || tcCommon[k] || k); }
+
+//- 頂部: 回工具區的連結, 標題, 說明, 隱私標示
+mixin tcHero()
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.tc-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl("/tools/")) #[i.fa.fa-th-large] #{tcT("all-tools")}
+      h1= t(page.h1 || page.name)
+      .mt-effect-desc= t(page.lead || page.desc)
+      .tc-privacy #[i.fa.fa-lock] #{tcT("privacy")}
+      block
+
+//- 頁尾 SEO: 說明段落, FAQ ( 含 FAQPage 結構化資料 ), 其它工具, 套件來源
+mixin tcSeo()
+  .tc-seo
+    each s in (page.seo || [])
+      h2= t(s.h)
+      .sep
+      div!= tcLinks(t(s.html))
+      +nbr(2)
+    if page.faq && page.faq.length
+      h2= tcT("faq")
+      .sep
+      .tc-faq
+        each f in page.faq
+          details
+            summary= t(f.q)
+            div!= tcLinks(t(f.a))
+      script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map(function(f) { return {"@type": "Question", name: t(f.q), acceptedAnswer: {"@type": "Answer", text: tcLinks(t(f.a)).replace(/<[^>]+>/g, "")}}; })}).replace(/</g, "\\u003c")
+      +nbr(2)
+    h2= tcT("related")
+    .sep
+    .mt-section-list: .mt-section-grid.tc-related
+      each p in pages.filter(function(p) { return p.key != page.key && /^(qr-code|barcode)-/.test(p.key); })
+        a.mt-section-card(href=lurl("/tools/" + p.key + "/"))
+          b= t(p.name)
+          span.text-muted= t(p.desc)
+    if page.credits
+      p.tc-credits.text-muted!= t(page.credits)
+
+//- 給 js 的介面文字 ( 目前語言 ), 以 #tc-i18n 讀取
+mixin tcI18n()
+  -
+    var tcUi = {};
+    Object.keys(tcCommon).forEach(function(k) { tcUi[k] = t(tcCommon[k]); });
+    Object.keys(page.ui || {}).forEach(function(k) { tcUi[k] = t(page.ui[k]); });
+  script#tc-i18n(type="application/json")!= JSON.stringify(tcUi).replace(/</g, "\\u003c")
+
+//- 掃描介面 ( src/ls/tools-code/scan.ls ). mode: qr / barcode
+mixin tcScanner(mode)
+  #tc-scan.tc-scan(data-mode=mode)
+    .tc-scan-src
+      .btn.btn-dark.tc-cam-start #[i.fa.fa-camera] #{tcT("cam-start")}
+    .tc-cam.d-none(class=mode == "barcode" ? "tc-cam-bar" : "")
+      video(playsinline, muted, autoplay)
+      .tc-aim
+      .tc-cam-bar-ui
+        select.form-control.form-control-sm.d-none(name="camera", aria-label=tcT("camera"))
+        .btn.btn-sm.btn-light.tc-cam-stop #[i.fa.fa-stop] #{tcT("cam-stop")}
+    .tc-drop(tabindex="0", role="button")
+      i.fa.fa-image
+      | #{tcT("drop")}
+    input.d-none(type="file", name="file", accept="image/*")
+    img.tc-shot.d-none(alt="")
+    .tc-msg(role="status")
+    .tc-results-head.d-none
+      h3.m-0.flex-grow-1(style="font-size:16px")= tcT("results")
+      .btn.btn-sm.btn-link.tc-clear= tcT("clear")
+    .tc-results

@@ -1,0 +1,173 @@
+//- view
+//- QR Code 產生器 /tools/qr-code-generator/ ( 文字見 src/sections/tools/qr-code-generator.yaml, 互動見 src/ls/tools-code/qr.ls ).
+//- 左邊: 內容類型與欄位 ( [data-type] 區塊依目前類型顯示 ), 樣式; 右邊: 預覽 ( SVG ), 掃描測試結果, 下載
+extends /modules/mt/base.pug
+block vars
+  include ./code-common.pug
+  - webapp = t(page.name)
+  //- 欄位: [類型, [[name, ui key, input 類型 ( 預設 text ), 其它屬性]]]
+  -
+    var tcTypes = ["url", "text", "wifi", "vcard", "email", "phone", "sms", "geo"];
+mixin field(name, key, type, attrs)
+  label.tc-field
+    span= tcT(key)
+    if type == "textarea"
+      textarea.form-control(name=name, rows="4")&attributes(attrs || {})
+    else
+      input.form-control(name=name, type=type || "text")&attributes(attrs || {})
+mixin pick(name, opts, value)
+  select.form-control(name=name)
+    each o in opts
+      option(value=o[0], selected=o[0] == value)= tcT(o[1])
+mixin color(name, value)
+  input.tc-color(type="color", name=name, value=value)
+block body
+  +tcHero()
+  #info: .inner.tc-page
+    #tc-qr.tc-tool
+      .tc-form
+        .tc-types
+          each k, i in tcTypes
+            .btn.btn-sm(class=i == 0 ? "btn-dark" : "btn-outline-dark", data-type=k)= tcT("t-" + k)
+        .tc-box
+          .tc-fields(data-for="url")
+            +field("url", "url", "url", {placeholder: "https://example.com/", value: "https://maketext.io/", autocomplete: "url"})
+          .tc-fields(data-for="text")
+            +field("text", "text", "textarea", {placeholder: "Hello!"})
+          .tc-fields(data-for="wifi")
+            +field("ssid", "ssid", "text", {autocomplete: "off"})
+            .tc-row
+              +field("pass", "pass", "text", {autocomplete: "off", spellcheck: "false"})
+              label.tc-field
+                span= tcT("enc")
+                +pick("enc", [["WPA", "WPA/WPA2/WPA3"], ["WEP", "WEP"], ["nopass", "enc-none"]], "WPA")
+            label.tc-check #[input(type="checkbox", name="hidden")] #{tcT("hidden")}
+          .tc-fields(data-for="vcard")
+            .tc-row
+              +field("first", "first", "text", {autocomplete: "given-name"})
+              +field("last", "last", "text", {autocomplete: "family-name"})
+            .tc-row
+              +field("org", "org", "text", {autocomplete: "organization"})
+              +field("job", "job", "text", {autocomplete: "organization-title"})
+            .tc-row
+              +field("tel", "tel", "tel", {autocomplete: "tel"})
+              +field("mail", "mail", "email", {autocomplete: "email"})
+            +field("site", "site", "url", {placeholder: "https://"})
+            +field("addr", "addr", "text", {autocomplete: "street-address"})
+          .tc-fields(data-for="email")
+            +field("to", "to", "email", {placeholder: "name@example.com"})
+            +field("subject", "subject")
+            +field("body", "body", "textarea", {rows: 3})
+          .tc-fields(data-for="phone")
+            +field("phone", "number", "tel", {placeholder: "+1 555 123 4567"})
+          .tc-fields(data-for="sms")
+            +field("smsto", "number", "tel", {placeholder: "+1 555 123 4567"})
+            +field("smsbody", "body", "textarea", {rows: 3})
+          .tc-fields(data-for="geo")
+            .tc-row
+              +field("lat", "lat", "text", {inputmode: "decimal", placeholder: "25.0339", value: "25.0339"})
+              +field("lng", "lng", "text", {inputmode: "decimal", placeholder: "121.5645", value: "121.5645"})
+            label.tc-field
+              span= tcT("geo-fmt")
+              +pick("geofmt", [["maps", "geo-maps"], ["geo", "geo-uri"]], "maps")
+            .tc-hint= tcT("geo-tip")
+        .tc-box
+          h3= tcT("design")
+          .tc-colors
+            label #[+color("fg", "#000000")] #[span= tcT("fg")]
+            label #[+color("bg", "#ffffff")] #[span= tcT("bg")]
+            label #[+color("eye", "#000000")] #[span= tcT("eye-color")]
+          .tc-row.tc-checks
+            label.tc-check #[input(type="checkbox", name="transparent")] #{tcT("transparent")}
+            label.tc-check #[input(type="checkbox", name="eyesame", checked)] #{tcT("eye-color")}: #{tcT("same")}
+          .tc-shapes
+            span= tcT("dots")
+            .tc-opts(data-name="dots")
+              each k in ["square", "rounded", "dots", "smooth", "diamond"]
+                .tc-opt(data-v=k, class=k == "square" ? "on" : "", title=tcT("d-" + k))
+                  svg(viewBox="0 0 30 30"): use(href="#tc-ico-d-" + k)
+          .tc-shapes
+            span= tcT("eye-outer")
+            .tc-opts(data-name="eyeOuter")
+              each k in ["square", "rounded", "circle", "leaf"]
+                .tc-opt(data-v=k, class=k == "square" ? "on" : "", title=tcT("e-" + k))
+                  svg(viewBox="0 0 30 30"): use(href="#tc-ico-eo-" + k)
+          .tc-shapes
+            span= tcT("eye-inner")
+            .tc-opts(data-name="eyeInner")
+              each k in ["square", "rounded", "circle", "leaf"]
+                .tc-opt(data-v=k, class=k == "square" ? "on" : "", title=tcT("e-" + k))
+                  svg(viewBox="0 0 30 30"): use(href="#tc-ico-ei-" + k)
+        .tc-box
+          h3= tcT("logo")
+          .tc-logo
+            label.btn.btn-sm.btn-outline-dark.mb-0
+              i.fa.fa-image
+              |  #{tcT("logo-pick")}
+              input.d-none(type="file", name="logo", accept="image/*")
+            img.tc-logo-thumb.d-none(alt="")
+            .btn.btn-sm.btn-link.tc-logo-remove.d-none= tcT("logo-remove")
+          .tc-logo-opts.d-none
+            label.tc-field
+              span #{tcT("logo-size")} #[b.tc-logo-pct 22%]
+              input.custom-range(type="range", name="logoSize", min="10", max="35", value="22")
+            label.tc-check #[input(type="checkbox", name="logoClear", checked)] #{tcT("logo-clear")}
+          .tc-hint= tcT("logo-note")
+        .tc-box
+          h3= tcT("frame")
+          label.tc-field
+            +pick("frame", [["none", "f-none"], ["below", "f-below"], ["bottom", "f-bottom"], ["top", "f-top"]], "none")
+          .tc-frame-opts.d-none
+            +field("frameText", "frame-text", "text", {value: tcT("frame-default"), maxlength: 30})
+            .tc-colors
+              label #[+color("frameColor", "#000000")] #[span= tcT("frame-color")]
+              label #[+color("frameTextColor", "#ffffff")] #[span= tcT("frame-text-color")]
+        .tc-box
+          h3= tcT("advanced")
+          .tc-row
+            label.tc-field
+              span= tcT("ec")
+              +pick("ec", [["L", "ec-L"], ["M", "ec-M"], ["Q", "ec-Q"], ["H", "ec-H"]], "M")
+            label.tc-field
+              span #{tcT("margin")} #[b.tc-margin-v 4]
+              input.custom-range(type="range", name="margin", min="0", max="8", value="4")
+      .tc-side
+        .tc-preview
+          .tc-canvas
+          .tc-empty.d-none= tcT("empty")
+        .tc-status
+        .tc-dl
+          .btn-group.tc-dl-main
+            .btn.btn-dark.tc-dl-png #[i.fa.fa-download] #{tcT("dl-png")}
+            select.form-control.tc-png-size(name="pngSize", aria-label=tcT("png-size"))
+              each s in [512, 1024, 2048]
+                option(value=s, selected=s == 1024) #{s}px
+          .btn.btn-outline-dark.tc-dl-svg #[i.fa.fa-download] #{tcT("dl-svg")}
+          .btn.btn-outline-dark.tc-copy-img(title=tcT("copy-img")) #[i.fa.fa-copy]
+        details.tc-content
+          summary #{tcT("content")} · #[span.tc-info]
+          pre.tc-raw
+    //- 形狀選項的小圖示
+    svg(width="0", height="0", style="position:absolute")
+      defs
+        g#tc-ico-d-square: path(d="M3 3h10v10H3zM17 3h10v10H17zM3 17h10v10H3z")
+        g#tc-ico-d-rounded: path(d="M6 3h4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM20 3h4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM6 17h4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z")
+        g#tc-ico-d-dots: path(d="M8 3a5 5 0 1 1 0 10A5 5 0 1 1 8 3zM22 3a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM8 17a5 5 0 1 1 0 10a5 5 0 1 1 0-10z")
+        g#tc-ico-d-smooth: path(d="M8 3h19v5a5 5 0 0 1-5 5H13v9a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5z")
+        g#tc-ico-d-diamond: path(d="M8 3l5 5-5 5-5-5zM22 3l5 5-5 5-5-5zM8 17l5 5-5 5-5-5z")
+        g#tc-ico-eo-square: path(fill-rule="evenodd", d="M3 3h24v24H3zM7 7v16h16V7z")
+        g#tc-ico-eo-rounded: path(fill-rule="evenodd", d="M10 3h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H10a7 7 0 0 1-7-7V10a7 7 0 0 1 7-7zM10 7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V10a3 3 0 0 0-3-3z")
+        g#tc-ico-eo-circle: path(fill-rule="evenodd", d="M15 3a12 12 0 1 1 0 24a12 12 0 1 1 0-24zM15 7a8 8 0 1 0 0 16a8 8 0 1 0 0-16z")
+        g#tc-ico-eo-leaf: path(fill-rule="evenodd", d="M12 3h15v15a9 9 0 0 1-9 9H3V12a9 9 0 0 1 9-9zM12 7a5 5 0 0 0-5 5v11h11a5 5 0 0 0 5-5V7z")
+        g#tc-ico-ei-square: path(d="M8 8h14v14H8z")
+        g#tc-ico-ei-rounded: path(d="M12 8h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z")
+        g#tc-ico-ei-circle: path(d="M15 8a7 7 0 1 1 0 14a7 7 0 1 1 0-14z")
+        g#tc-ico-ei-leaf: path(d="M14 8h8v8a6 6 0 0 1-6 6H8v-8a6 6 0 0 1 6-6z")
+    +nbr(3)
+    +tcSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +tcI18n()
+  +script("/assets/lib/qrcode-generator/main/qrcode.js")
+  +script("/js/tools-code/qr.js")

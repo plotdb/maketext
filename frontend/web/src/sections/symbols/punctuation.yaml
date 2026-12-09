@@ -1,0 +1,168 @@
+# 標點符號 /symbols/punctuation/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 25
+name: {en: "Punctuation Marks", zh-tw: "標點符號", ja: "句読点・括弧"}
+h1: {en: "Punctuation Marks and Brackets", zh-tw: "標點符號與括號", ja: "句読点・括弧・約物"}
+title: {en: "Punctuation Symbols Copy and Paste: Quotes “ ” Dashes — Brackets 【 】 · maketext.io", zh-tw: "標點符號複製貼上: 引號「」“ ”、破折號 ——、括號【】· maketext.io", ja: "約物コピペ: かぎ括弧「」・ダッシュ —・隅付き括弧【】· maketext.io"}
+desc: {en: "Copy and paste punctuation: curly quotes “ ” ‘ ’, guillemets « », em and en dashes — –, ellipsis …, CJK brackets 「 」 【 】 《 》, and marks like § ¶ † ※ ‽ © ™.", zh-tw: "點一下複製標點符號: 彎引號 “ ” ‘ ’、書名號 《 》、引號 「 」 『 』、破折號 — –、刪節號 …、括號 【 】 〔 〕, 以及 § ¶ † ※ © ™ 等記號.", ja: "約物をワンクリックでコピー: かぎ括弧 「 」 『 』、隅付き括弧 【 】、引用符 “ ” ‘ ’、ダッシュ — –、三点リーダー …、§ ¶ † ※ © ™ などの記号."}
+groups:
+  - key: quotes
+    name: {en: "Quotation Marks", zh-tw: "引號", ja: "引用符"}
+    items:
+      - {c: "“", n: {en: "Left Double Quotation Mark", zh-tw: "左雙引號", ja: "左ダブルクォート"}, tags: ["quote"]}
+      - {c: "”", n: {en: "Right Double Quotation Mark", zh-tw: "右雙引號", ja: "右ダブルクォート"}, tags: ["quote"]}
+      - {c: "‘", n: {en: "Left Single Quotation Mark", zh-tw: "左單引號", ja: "左シングルクォート"}}
+      - {c: "’", n: {en: "Right Single Quotation Mark", zh-tw: "右單引號 ( 撇號 )", ja: "右シングルクォート ( アポストロフィ )"}, tags: ["apostrophe"]}
+      - {c: "„", n: {en: "Double Low-9 Quotation Mark", zh-tw: "德式下引號", ja: "下付きダブルクォート"}}
+      - {c: "‚", n: {en: "Single Low-9 Quotation Mark", zh-tw: "單下引號", ja: "下付きシングルクォート"}}
+      - {c: "«", n: {en: "Left-Pointing Double Angle Quotation Mark", zh-tw: "左雙角引號", ja: "左ギュメ"}, tags: ["guillemet"]}
+      - {c: "»", n: {en: "Right-Pointing Double Angle Quotation Mark", zh-tw: "右雙角引號", ja: "右ギュメ"}, tags: ["guillemet"]}
+      - {c: "‹", n: {en: "Single Left-Pointing Angle Quotation Mark", zh-tw: "左單角引號", ja: "左シングルギュメ"}}
+      - {c: "›", n: {en: "Single Right-Pointing Angle Quotation Mark", zh-tw: "右單角引號", ja: "右シングルギュメ"}}
+      - {c: "「", n: {en: "Left Corner Bracket", zh-tw: "上引號 ( 單 )", ja: "かぎ括弧 ( 始め )"}, tags: ["kagikakko"]}
+      - {c: "」", n: {en: "Right Corner Bracket", zh-tw: "下引號 ( 單 )", ja: "かぎ括弧 ( 終わり )"}}
+      - {c: "『", n: {en: "Left White Corner Bracket", zh-tw: "上引號 ( 雙 )", ja: "二重かぎ括弧 ( 始め )"}}
+      - {c: "』", n: {en: "Right White Corner Bracket", zh-tw: "下引號 ( 雙 )", ja: "二重かぎ括弧 ( 終わり )"}}
+      - {c: "〝", n: {en: "Reversed Double Prime Quotation Mark", zh-tw: "左雙撇引號", ja: "ダブルミニュート ( 始め )"}}
+      - {c: "〞", n: {en: "Double Prime Quotation Mark", zh-tw: "右雙撇引號", ja: "ダブルミニュート ( 終わり )"}}
+      - {c: "＂", n: {en: "Fullwidth Quotation Mark", zh-tw: "全形直引號", ja: "全角ダブルクォート"}}
+  - key: brackets
+    name: {en: "Brackets", zh-tw: "括號", ja: "括弧"}
+    items:
+      - {c: "（", n: {en: "Fullwidth Left Parenthesis", zh-tw: "全形左括號", ja: "全角左丸括弧"}}
+      - {c: "）", n: {en: "Fullwidth Right Parenthesis", zh-tw: "全形右括號", ja: "全角右丸括弧"}}
+      - {c: "【", n: {en: "Left Black Lenticular Bracket", zh-tw: "左粗括號", ja: "左隅付き括弧"}, tags: ["sumitsuki"]}
+      - {c: "】", n: {en: "Right Black Lenticular Bracket", zh-tw: "右粗括號", ja: "右隅付き括弧"}}
+      - {c: "〖", n: {en: "Left White Lenticular Bracket", zh-tw: "左空心粗括號", ja: "左白抜き隅付き括弧"}}
+      - {c: "〗", n: {en: "Right White Lenticular Bracket", zh-tw: "右空心粗括號", ja: "右白抜き隅付き括弧"}}
+      - {c: "〔", n: {en: "Left Tortoise Shell Bracket", zh-tw: "左龜甲括號", ja: "左亀甲括弧"}}
+      - {c: "〕", n: {en: "Right Tortoise Shell Bracket", zh-tw: "右龜甲括號", ja: "右亀甲括弧"}}
+      - {c: "《", n: {en: "Left Double Angle Bracket", zh-tw: "左書名號", ja: "左二重山括弧"}, tags: ["book title", "書名"]}
+      - {c: "》", n: {en: "Right Double Angle Bracket", zh-tw: "右書名號", ja: "右二重山括弧"}}
+      - {c: "〈", n: {en: "Left Angle Bracket", zh-tw: "左篇名號", ja: "左山括弧"}}
+      - {c: "〉", n: {en: "Right Angle Bracket", zh-tw: "右篇名號", ja: "右山括弧"}}
+      - {c: "｛", n: {en: "Fullwidth Left Curly Bracket", zh-tw: "全形左大括號", ja: "全角左波括弧"}}
+      - {c: "｝", n: {en: "Fullwidth Right Curly Bracket", zh-tw: "全形右大括號", ja: "全角右波括弧"}}
+      - {c: "［", n: {en: "Fullwidth Left Square Bracket", zh-tw: "全形左中括號", ja: "全角左角括弧"}}
+      - {c: "］", n: {en: "Fullwidth Right Square Bracket", zh-tw: "全形右中括號", ja: "全角右角括弧"}}
+      - {c: "⟨", n: {en: "Mathematical Left Angle Bracket", zh-tw: "數學左角括號", ja: "数学用左山括弧"}}
+      - {c: "⟩", n: {en: "Mathematical Right Angle Bracket", zh-tw: "數學右角括號", ja: "数学用右山括弧"}}
+      - {c: "⟦", n: {en: "Mathematical Left White Square Bracket", zh-tw: "左雙中括號", ja: "左二重角括弧"}}
+      - {c: "⟧", n: {en: "Mathematical Right White Square Bracket", zh-tw: "右雙中括號", ja: "右二重角括弧"}}
+      - {c: "⦅", n: {en: "Left White Parenthesis", zh-tw: "左雙括號", ja: "左二重丸括弧"}}
+      - {c: "⦆", n: {en: "Right White Parenthesis", zh-tw: "右雙括號", ja: "右二重丸括弧"}}
+      - {c: "꒰", n: {en: "Yi Radical Shy", zh-tw: "左花括號 ( 彝文 )", ja: "左の飾り括弧 ( イ文字 )"}, tags: ["kawaii"]}
+      - {c: "꒱", n: {en: "Yi Radical Vep", zh-tw: "右花括號 ( 彝文 )", ja: "右の飾り括弧 ( イ文字 )"}, tags: ["kawaii"]}
+  - key: dashes
+    name: {en: "Dashes and Dots", zh-tw: "破折號與點", ja: "ダッシュ・点"}
+    items:
+      - {c: "—", n: {en: "Em Dash", zh-tw: "破折號 ( Em dash )", ja: "全角ダッシュ ( Em ダッシュ )"}, tags: ["dash"]}
+      - {c: "–", n: {en: "En Dash", zh-tw: "連接號 ( En dash )", ja: "半角ダッシュ ( En ダッシュ )"}, tags: ["dash", "range"]}
+      - {c: "‒", n: {en: "Figure Dash", zh-tw: "數字連接號", ja: "数字用ダッシュ"}}
+      - {c: "―", n: {en: "Horizontal Bar", zh-tw: "水平線", ja: "水平線"}}
+      - {c: "‐", n: {en: "Hyphen", zh-tw: "連字號", ja: "ハイフン"}}
+      - {c: "‑", n: {en: "Non-Breaking Hyphen", zh-tw: "不換行連字號", ja: "改行しないハイフン"}}
+      - {c: "⁓", n: {en: "Swung Dash", zh-tw: "波浪號", ja: "スワングダッシュ"}}
+      - {c: "〜", n: {en: "Wave Dash", zh-tw: "波浪號 ( 中日 )", ja: "波ダッシュ"}}
+      - {c: "～", n: {en: "Fullwidth Tilde", zh-tw: "全形波浪號", ja: "全角チルダ"}}
+      - {c: "…", n: {en: "Horizontal Ellipsis", zh-tw: "刪節號", ja: "三点リーダー"}, tags: ["ellipsis"]}
+      - {c: "‥", n: {en: "Two Dot Leader", zh-tw: "兩點刪節號", ja: "二点リーダー"}}
+      - {c: "⋯", n: {en: "Midline Horizontal Ellipsis", zh-tw: "置中刪節號", ja: "中央の三点"}}
+      - {c: "⋮", n: {en: "Vertical Ellipsis", zh-tw: "直的刪節號", ja: "縦の三点"}}
+      - {c: "·", n: {en: "Middle Dot", zh-tw: "間隔號", ja: "中点"}}
+      - {c: "‧", n: {en: "Hyphenation Point", zh-tw: "連字點", ja: "ハイフネーションポイント"}}
+      - {c: "・", n: {en: "Katakana Middle Dot", zh-tw: "片假名中點", ja: "中黒"}, tags: ["nakaguro"]}
+      - {c: "•", n: {en: "Bullet", zh-tw: "項目符號", ja: "ビュレット"}}
+      - {c: "◦", n: {en: "White Bullet", zh-tw: "空心項目符號", ja: "白いビュレット"}}
+      - {c: "⁃", n: {en: "Hyphen Bullet", zh-tw: "連字號項目符號", ja: "ハイフンビュレット"}}
+  - key: marks
+    name: {en: "Reference and Special Marks", zh-tw: "參考與特殊記號", ja: "参照記号・特殊記号"}
+    items:
+      - {c: "§", n: {en: "Section Sign", zh-tw: "章節符號", ja: "セクション記号"}, tags: ["section"]}
+      - {c: "¶", n: {en: "Pilcrow Sign", zh-tw: "段落符號", ja: "段落記号"}, tags: ["paragraph"]}
+      - {c: "†", n: {en: "Dagger", zh-tw: "劍號 ( 註腳 )", ja: "ダガー"}, tags: ["footnote"]}
+      - {c: "‡", n: {en: "Double Dagger", zh-tw: "雙劍號", ja: "ダブルダガー"}}
+      - {c: "※", n: {en: "Reference Mark", zh-tw: "參考符號 ( 米字號 )", ja: "米印"}, tags: ["kome", "米"]}
+      - {c: "⁂", n: {en: "Asterism", zh-tw: "三星號", ja: "アステリズム"}}
+      - {c: "‽", n: {en: "Interrobang", zh-tw: "疑問驚嘆號", ja: "インテロバング"}}
+      - {c: "⸘", n: {en: "Inverted Interrobang", zh-tw: "倒疑問驚嘆號", ja: "逆さインテロバング"}}
+      - {c: "¡", n: {en: "Inverted Exclamation Mark", zh-tw: "倒驚嘆號", ja: "逆感嘆符"}, tags: ["spanish"]}
+      - {c: "¿", n: {en: "Inverted Question Mark", zh-tw: "倒問號", ja: "逆疑問符"}, tags: ["spanish"]}
+      - {c: "‼", n: {en: "Double Exclamation Mark", zh-tw: "雙驚嘆號", ja: "二重感嘆符"}}
+      - {c: "⁇", n: {en: "Double Question Mark", zh-tw: "雙問號", ja: "二重疑問符"}}
+      - {c: "⁈", n: {en: "Question Exclamation Mark", zh-tw: "問號驚嘆號", ja: "疑問感嘆符"}}
+      - {c: "⁉", n: {en: "Exclamation Question Mark", zh-tw: "驚嘆號問號", ja: "感嘆疑問符"}}
+      - {c: "©", n: {en: "Copyright Sign", zh-tw: "著作權", ja: "著作権記号"}, tags: ["copyright"]}
+      - {c: "®", n: {en: "Registered Sign", zh-tw: "註冊商標", ja: "登録商標"}, tags: ["registered"]}
+      - {c: "™", n: {en: "Trade Mark Sign", zh-tw: "商標", ja: "商標"}, tags: ["trademark"]}
+      - {c: "℠", n: {en: "Service Mark", zh-tw: "服務標章", ja: "サービスマーク"}}
+      - {c: "℗", n: {en: "Sound Recording Copyright", zh-tw: "錄音著作權", ja: "レコード著作権"}}
+      - {c: "№", n: {en: "Numero Sign", zh-tw: "編號", ja: "ナンバー記号"}, tags: ["number"]}
+      - {c: "℡", n: {en: "Telephone Sign", zh-tw: "電話", ja: "電話記号"}, tags: ["tel"]}
+      - {c: "〃", n: {en: "Ditto Mark", zh-tw: "同上符號", ja: "同じく記号"}, tags: ["ditto"]}
+      - {c: "々", n: {en: "Ideographic Iteration Mark", zh-tw: "疊字符號", ja: "踊り字 ( 々 )"}}
+      - {c: "〆", n: {en: "Ideographic Closing Mark", zh-tw: "締", ja: "しめ"}}
+      - {c: "¦", n: {en: "Broken Bar", zh-tw: "斷開的直線", ja: "破線の縦棒"}}
+      - {c: "‖", n: {en: "Double Vertical Line", zh-tw: "雙直線", ja: "二重縦線"}}
+      - {c: "‸", n: {en: "Caret", zh-tw: "插入符號", ja: "キャレット"}}
+      - {c: "⁊", n: {en: "Tironian Sign Et", zh-tw: "提洛符號", ja: "ティロ式記号"}}
+      - {c: "&", n: {en: "Ampersand", zh-tw: "和 ( & )", ja: "アンパサンド"}, tags: ["and"]}
+  - key: cjk
+    name: {en: "Full-Width CJK Punctuation", zh-tw: "全形中文標點", ja: "全角の句読点"}
+    items:
+      - {c: "，", n: {en: "Fullwidth Comma", zh-tw: "全形逗號", ja: "全角コンマ"}}
+      - {c: "、", n: {en: "Ideographic Comma", zh-tw: "頓號", ja: "読点"}}
+      - {c: "。", n: {en: "Ideographic Full Stop", zh-tw: "句號", ja: "句点"}}
+      - {c: "．", n: {en: "Fullwidth Full Stop", zh-tw: "全形句點", ja: "全角ピリオド"}}
+      - {c: "：", n: {en: "Fullwidth Colon", zh-tw: "全形冒號", ja: "全角コロン"}}
+      - {c: "；", n: {en: "Fullwidth Semicolon", zh-tw: "全形分號", ja: "全角セミコロン"}}
+      - {c: "！", n: {en: "Fullwidth Exclamation Mark", zh-tw: "全形驚嘆號", ja: "全角感嘆符"}}
+      - {c: "？", n: {en: "Fullwidth Question Mark", zh-tw: "全形問號", ja: "全角疑問符"}}
+      - {c: "﹏", n: {en: "Wavy Low Line", zh-tw: "波浪底線", ja: "波線のアンダーライン"}}
+      - {c: "＿", n: {en: "Fullwidth Low Line", zh-tw: "全形底線", ja: "全角アンダーライン"}}
+      - {c: "￣", n: {en: "Fullwidth Macron", zh-tw: "全形上橫線", ja: "全角オーバーライン"}}
+about:
+  - h:
+      en: "Hyphen, En Dash or Em Dash?"
+      zh-tw: "連字號、連接號、破折號怎麼分?"
+      ja: "ハイフン・En ダッシュ・Em ダッシュの使い分け"
+    p:
+      en: "The hyphen - joins words (<i>well-known</i>). The en dash – shows a range (<i>pages 10–20</i>, <i>9:00–17:00</i>). The em dash — sets off a thought in a sentence, like a stronger comma. Keyboards only have the hyphen, which is why people type -- and why it is handy to copy the real dashes.\n\nCurly quotes “ ” and the apostrophe ’ are what printed books use; the straight quotes \" ' from the keyboard are for code."
+      zh-tw: "英文的連字號 - 用來連接單字 (<i>well-known</i>), 連接號 – 表示範圍 (<i>10–20 頁</i>、<i>9:00–17:00</i>), 破折號 — 則在句中插入說明. 鍵盤上只有連字號, 所以真正的破折號需要另外複製.\n\n中文的破折號是兩個 — 連在一起 (——), 刪節號是兩個 … (……). 台灣慣用的引號是「」與『』, 書名用《》, 篇名用〈〉."
+      ja: "英語ではハイフン - が語をつなぎ (<i>well-known</i>)、En ダッシュ – が範囲 (<i>10–20 ページ</i>) を表し、Em ダッシュ — が文中の補足を区切ります. キーボードにはハイフンしかないため、ダッシュはコピーすると便利です.\n\n日本語では会話や引用に「」、その中の引用や書名に『』を使い、強調や見出しには【】がよく使われます. ダッシュ ―― や三点リーダー …… は 2 つ続けて書くのが一般的です."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Numeric keypad: <kbd>Alt</kbd> + <kbd>0151</kbd> —, <kbd>0150</kbd> –, <kbd>0133</kbd> …, <kbd>0147</kbd> “, <kbd>0148</kbd> ”, <kbd>0167</kbd> §, <kbd>0182</kbd> ¶, <kbd>0134</kbd> †, <kbd>0169</kbd> ©, <kbd>0174</kbd> ®, <kbd>0153</kbd> ™."
+      zh-tw: "微軟注音: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> 叫出符號表, 引號、書名號與各種括號都在裡面. 數字鍵盤 <kbd>Alt</kbd> + <kbd>0151</kbd> 是 —、<kbd>0133</kbd> 是 …."
+      ja: "日本語入力では「かっこ」で 【】 〔〕 《》 などのいろいろな括弧、「こめ」で ※、「だっしゅ」で ― —、「…」は「てん」の変換で出ます. 英語の — は <kbd>Alt</kbd> + <kbd>0151</kbd> でも入力できます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "With <kbd>Option</kbd>: <kbd>-</kbd> –, <kbd>Shift</kbd> + <kbd>-</kbd> —, <kbd>;</kbd> …, <kbd>[</kbd> “, <kbd>Shift</kbd> + <kbd>[</kbd> ”, <kbd>]</kbd> ‘, <kbd>Shift</kbd> + <kbd>]</kbd> ’, <kbd>6</kbd> §, <kbd>7</kbd> ¶, <kbd>T</kbd> †, <kbd>G</kbd> ©, <kbd>R</kbd> ®, <kbd>2</kbd> ™."
+      zh-tw: "中文標點可在字元檢視器的「標點符號」分類找到. 英文輸入時 <kbd>Option</kbd> + <kbd>-</kbd> 是 –、<kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>-</kbd> 是 —、<kbd>Option</kbd> + <kbd>;</kbd> 是 …."
+      ja: "英字入力で <kbd>Option</kbd> + <kbd>-</kbd> で –、<kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>-</kbd> で —、<kbd>Option</kbd> + <kbd>;</kbd> で …. 日本語入力では「かっこ」「こめ」などの変換が使えます."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "Long-press the hyphen for – and —, the period for …, and the quote keys for curly quotes and « »."
+      zh-tw: "長按減號可選 – —, 長按句點有 …, 注音鍵盤的標點頁裡有「」『』《》."
+      ja: "日本語キーボードでは「かっこ」と入力すると候補に 「」 『』 【】 などが出ます. 英語キーボードではハイフンの長押しで – — が出ます."
+compat: {en: "Everything here is in standard system fonts. ꒰ ꒱ come from the Yi script and are used as cute brackets; they show on phones but may be missing on some desktop systems.", zh-tw: "本頁的符號都在系統內建字型裡. ꒰ ꒱ 原本是彝文, 被拿來當可愛括號用, 手機都能顯示, 但部分電腦可能沒有.", ja: "このページの記号はすべて標準フォントにあります. ꒰ ꒱ はもともとイ文字で、かわいい括弧として使われます. スマホでは表示できますが、一部のパソコンでは表示されないことがあります."}
+faq:
+  - q:
+      en: "What is the difference between ～ and 〜?"
+      zh-tw: "～ 和 〜 有什麼不同?"
+      ja: "～ と 〜 の違いは?"
+    a:
+      en: "〜 is the wave dash used in Japanese for ranges; ～ is the full-width tilde. They look alike, and Windows and Mac sometimes swap them, so pick whichever displays as expected for your readers."
+      zh-tw: "〜 是日文常用的波浪號, ～ 是全形波浪號 ( tilde ). 兩者很像, Windows 與 Mac 有時會互換, 選對方看起來正常的那一個即可."
+      ja: "〜 は波ダッシュ、～ は全角チルダです. 見た目が似ており、Windows と Mac で入れ替わることがあるので、相手の環境で正しく見える方を使ってください."
+related: [shapes, numbers, invisible]

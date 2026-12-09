@@ -1,5 +1,6 @@
 # 符號區首頁 /symbols/ ( 欄位見 backend/maketext/sections.ls )
 langs: [zh-tw, ja]
 name: {en: Symbols, zh-tw: 符號, ja: 記号}
+h1: {en: "Copy and Paste Symbols", zh-tw: "特殊符號複製", ja: "記号コピー"}
 title: {en: "Copy and Paste Symbols - Text Symbols, Kaomoji & Emoji · maketext.io", zh-tw: "特殊符號複製 - 顏文字、表情符號、分隔線 · maketext.io", ja: "記号コピー - 顔文字・特殊記号・絵文字 · maketext.io"}
 desc: {en: "Copy and paste text symbols with one click: hearts, stars, arrows, kaomoji, emoji, dividers, music notes and more.", zh-tw: "點一下就複製的特殊符號: 愛心、星星、箭頭、顏文字、表情符號、分隔線、音樂符號等.", ja: "ワンクリックでコピーできる記号: ハート、星、矢印、顔文字、絵文字、区切り線、音楽記号など."}

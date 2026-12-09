@@ -1,0 +1,123 @@
+# 星座符號 /symbols/zodiac/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 32
+name: {en: "Zodiac Symbols", zh-tw: "星座符號", ja: "星座記号"}
+h1: {en: "Zodiac Sign Symbols ♈ ♉ ♊", zh-tw: "星座符號 ♈ ♉ ♊", ja: "星座の記号 ♈ ♉ ♊"}
+title: {en: "Zodiac Symbols ♈ ♉ ♊ ♋ ♌ Copy and Paste, Planet Symbols ☉ ☽ ♀ ♂ · maketext.io", zh-tw: "星座符號 ♈ ♉ ♊ ♋ ♌ 複製貼上, 行星符號 ☉ ☽ ♀ ♂ 與十二生肖 · maketext.io", ja: "星座記号 ♈ ♉ ♊ ♋ ♌ コピペ, 惑星記号 ☉ ☽ ♀ ♂ と十二支 · maketext.io"}
+desc: {en: "Copy and paste the 12 zodiac sign symbols ♈ to ♓ with their dates, in text and emoji style, astrology planet and aspect symbols ☉ ☿ ♀ ♂ ♃ ♄, and Chinese zodiac animals.", zh-tw: "點一下複製 12 星座符號 ♈ 到 ♓ ( 附日期, 有文字與表情兩種樣式 )、占星的行星與相位符號 ☉ ☿ ♀ ♂ ♃ ♄, 以及十二生肖.", ja: "12 星座の記号 ♈ 〜 ♓ ( 期間付き、文字と絵文字の 2 種類 )、占星術の惑星・アスペクト記号 ☉ ☿ ♀ ♂ ♃ ♄、十二支をワンクリックでコピー."}
+groups:
+  - key: signs
+    name: {en: "Zodiac Signs (Text Style)", zh-tw: "12 星座 ( 文字樣式 )", ja: "12 星座 ( 文字表示 )"}
+    desc: {en: "These copies include an invisible variation selector that asks for the plain text look, so they stay small and match your text color where supported.", zh-tw: "這裡複製的符號帶有一個看不見的「文字樣式選擇符」, 在支援的地方會顯示成跟著文字顏色的單色符號.", ja: "ここでコピーする記号には文字表示を指定する見えない文字が付いているため、対応環境では文字色の単色記号として表示されます."}
+    layout: list
+    items:
+      - {c: "♈︎", n: {en: "Aries (3/21–4/19)", zh-tw: "牡羊座 (3/21–4/19)", ja: "おひつじ座 (3/21–4/19)"}, tags: ["aries", "牡羊座", "おひつじ座", "horoscope", "星座"]}
+      - {c: "♉︎", n: {en: "Taurus (4/20–5/20)", zh-tw: "金牛座 (4/20–5/20)", ja: "おうし座 (4/20–5/20)"}, tags: ["taurus", "金牛座", "おうし座", "horoscope", "星座"]}
+      - {c: "♊︎", n: {en: "Gemini (5/21–6/21)", zh-tw: "雙子座 (5/21–6/21)", ja: "ふたご座 (5/21–6/21)"}, tags: ["gemini", "雙子座", "ふたご座", "horoscope", "星座"]}
+      - {c: "♋︎", n: {en: "Cancer (6/22–7/22)", zh-tw: "巨蟹座 (6/22–7/22)", ja: "かに座 (6/22–7/22)"}, tags: ["cancer", "巨蟹座", "かに座", "horoscope", "星座"]}
+      - {c: "♌︎", n: {en: "Leo (7/23–8/22)", zh-tw: "獅子座 (7/23–8/22)", ja: "しし座 (7/23–8/22)"}, tags: ["leo", "獅子座", "しし座", "horoscope", "星座"]}
+      - {c: "♍︎", n: {en: "Virgo (8/23–9/22)", zh-tw: "處女座 (8/23–9/22)", ja: "おとめ座 (8/23–9/22)"}, tags: ["virgo", "處女座", "おとめ座", "horoscope", "星座"]}
+      - {c: "♎︎", n: {en: "Libra (9/23–10/23)", zh-tw: "天秤座 (9/23–10/23)", ja: "てんびん座 (9/23–10/23)"}, tags: ["libra", "天秤座", "てんびん座", "horoscope", "星座"]}
+      - {c: "♏︎", n: {en: "Scorpio (10/24–11/22)", zh-tw: "天蠍座 (10/24–11/22)", ja: "さそり座 (10/24–11/22)"}, tags: ["scorpio", "天蠍座", "さそり座", "horoscope", "星座"]}
+      - {c: "♐︎", n: {en: "Sagittarius (11/23–12/21)", zh-tw: "射手座 (11/23–12/21)", ja: "いて座 (11/23–12/21)"}, tags: ["sagittarius", "射手座", "いて座", "horoscope", "星座"]}
+      - {c: "♑︎", n: {en: "Capricorn (12/22–1/19)", zh-tw: "摩羯座 (12/22–1/19)", ja: "やぎ座 (12/22–1/19)"}, tags: ["capricorn", "摩羯座", "やぎ座", "horoscope", "星座"]}
+      - {c: "♒︎", n: {en: "Aquarius (1/20–2/18)", zh-tw: "水瓶座 (1/20–2/18)", ja: "みずがめ座 (1/20–2/18)"}, tags: ["aquarius", "水瓶座", "みずがめ座", "horoscope", "星座"]}
+      - {c: "♓︎", n: {en: "Pisces (2/19–3/20)", zh-tw: "雙魚座 (2/19–3/20)", ja: "うお座 (2/19–3/20)"}, tags: ["pisces", "雙魚座", "うお座", "horoscope", "星座"]}
+      - {c: "⛎", n: {en: "Ophiuchus", zh-tw: "蛇夫座", ja: "へびつかい座"}, tags: ["ophiuchus"]}
+  - key: emoji
+    name: {en: "Zodiac Emoji", zh-tw: "星座表情", ja: "星座の絵文字"}
+    items:
+      - {c: "♈️", n: {en: "Aries", zh-tw: "牡羊座", ja: "おひつじ座"}, tags: ["aries"]}
+      - {c: "♉️", n: {en: "Taurus", zh-tw: "金牛座", ja: "おうし座"}, tags: ["taurus"]}
+      - {c: "♊️", n: {en: "Gemini", zh-tw: "雙子座", ja: "ふたご座"}, tags: ["gemini"]}
+      - {c: "♋️", n: {en: "Cancer", zh-tw: "巨蟹座", ja: "かに座"}, tags: ["cancer"]}
+      - {c: "♌️", n: {en: "Leo", zh-tw: "獅子座", ja: "しし座"}, tags: ["leo"]}
+      - {c: "♍️", n: {en: "Virgo", zh-tw: "處女座", ja: "おとめ座"}, tags: ["virgo"]}
+      - {c: "♎️", n: {en: "Libra", zh-tw: "天秤座", ja: "てんびん座"}, tags: ["libra"]}
+      - {c: "♏️", n: {en: "Scorpio", zh-tw: "天蠍座", ja: "さそり座"}, tags: ["scorpio"]}
+      - {c: "♐️", n: {en: "Sagittarius", zh-tw: "射手座", ja: "いて座"}, tags: ["sagittarius"]}
+      - {c: "♑️", n: {en: "Capricorn", zh-tw: "摩羯座", ja: "やぎ座"}, tags: ["capricorn"]}
+      - {c: "♒️", n: {en: "Aquarius", zh-tw: "水瓶座", ja: "みずがめ座"}, tags: ["aquarius"]}
+      - {c: "♓️", n: {en: "Pisces", zh-tw: "雙魚座", ja: "うお座"}, tags: ["pisces"]}
+  - key: planets
+    name: {en: "Planets and Astrology", zh-tw: "行星與占星符號", ja: "惑星と占星術の記号"}
+    items:
+      - {c: "☉", n: {en: "Sun", zh-tw: "太陽", ja: "太陽"}, tags: ["sun"]}
+      - {c: "☽", n: {en: "First Quarter Moon", zh-tw: "月亮", ja: "月"}, tags: ["moon"]}
+      - {c: "☿", n: {en: "Mercury", zh-tw: "水星", ja: "水星"}, tags: ["mercury"]}
+      - {c: "♀", n: {en: "Female Sign", zh-tw: "金星", ja: "金星"}, tags: ["venus"]}
+      - {c: "♁", n: {en: "Earth", zh-tw: "地球", ja: "地球"}, tags: ["earth"]}
+      - {c: "♂", n: {en: "Male Sign", zh-tw: "火星", ja: "火星"}, tags: ["mars"]}
+      - {c: "♃", n: {en: "Jupiter", zh-tw: "木星", ja: "木星"}, tags: ["jupiter"]}
+      - {c: "♄", n: {en: "Saturn", zh-tw: "土星", ja: "土星"}, tags: ["saturn"]}
+      - {c: "♅", n: {en: "Uranus", zh-tw: "天王星", ja: "天王星"}, tags: ["uranus"]}
+      - {c: "♆", n: {en: "Neptune", zh-tw: "海王星", ja: "海王星"}, tags: ["neptune"]}
+      - {c: "♇", n: {en: "Pluto", zh-tw: "冥王星", ja: "冥王星"}, tags: ["pluto"]}
+      - {c: "⚳", n: {en: "Ceres", zh-tw: "穀神星", ja: "ケレス"}, tags: ["ceres"]}
+      - {c: "☊", n: {en: "Ascending Node", zh-tw: "北交點", ja: "ドラゴンヘッド"}, tags: ["north node"]}
+      - {c: "☋", n: {en: "Descending Node", zh-tw: "南交點", ja: "ドラゴンテイル"}, tags: ["south node"]}
+      - {c: "☌", n: {en: "Conjunction", zh-tw: "合相", ja: "コンジャンクション"}, tags: ["conjunction"]}
+      - {c: "☍", n: {en: "Opposition", zh-tw: "對分相", ja: "オポジション"}, tags: ["opposition"]}
+      - {c: "⚹", n: {en: "Sextile", zh-tw: "六分相", ja: "セクスタイル"}, tags: ["sextile"]}
+      - {c: "□", n: {en: "White Square", zh-tw: "四分相", ja: "スクエア"}, tags: ["square"]}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "三分相", ja: "トライン"}, tags: ["trine"]}
+  - key: chinese
+    name: {en: "Chinese Zodiac", zh-tw: "十二生肖", ja: "十二支"}
+    items:
+      - {c: "🐭", n: {en: "Mouse Face", zh-tw: "鼠 ( 子 )", ja: "子 ( ね )"}, tags: ["rat"]}
+      - {c: "🐮", n: {en: "Cow Face", zh-tw: "牛 ( 丑 )", ja: "丑 ( うし )"}, tags: ["ox"]}
+      - {c: "🐯", n: {en: "Tiger Face", zh-tw: "虎 ( 寅 )", ja: "寅 ( とら )"}, tags: ["tiger"]}
+      - {c: "🐰", n: {en: "Rabbit Face", zh-tw: "兔 ( 卯 )", ja: "卯 ( う )"}, tags: ["rabbit"]}
+      - {c: "🐲", n: {en: "Dragon Face", zh-tw: "龍 ( 辰 )", ja: "辰 ( たつ )"}, tags: ["dragon"]}
+      - {c: "🐍", n: {en: "Snake", zh-tw: "蛇 ( 巳 )", ja: "巳 ( み )"}, tags: ["snake"]}
+      - {c: "🐴", n: {en: "Horse Face", zh-tw: "馬 ( 午 )", ja: "午 ( うま )"}, tags: ["horse"]}
+      - {c: "🐑", n: {en: "Ewe", zh-tw: "羊 ( 未 )", ja: "未 ( ひつじ )"}, tags: ["goat", "sheep"]}
+      - {c: "🐵", n: {en: "Monkey Face", zh-tw: "猴 ( 申 )", ja: "申 ( さる )"}, tags: ["monkey"]}
+      - {c: "🐔", n: {en: "Chicken", zh-tw: "雞 ( 酉 )", ja: "酉 ( とり )"}, tags: ["rooster"]}
+      - {c: "🐶", n: {en: "Dog Face", zh-tw: "狗 ( 戌 )", ja: "戌 ( いぬ )"}, tags: ["dog"]}
+      - {c: "🐷", n: {en: "Pig Face", zh-tw: "豬 ( 亥 )", ja: "亥 ( い )"}, tags: ["pig", "boar"]}
+about:
+  - h:
+      en: "Text Style vs. Emoji Style"
+      zh-tw: "文字樣式與表情樣式"
+      ja: "文字表示と絵文字表示"
+    p:
+      en: "Every zodiac sign is both a text symbol and an emoji. On most phones ♈ on its own becomes a purple tile; adding the invisible text-style selector (U+FE0E) asks for the classic glyph instead. Not every app honors it, so if you need a guaranteed plain look, check the result where you paste it.\n\nThe dates are the usual tropical-astrology ranges. They can shift by a day depending on the year."
+      zh-tw: "每個星座符號同時是文字也是表情. 多數手機上單獨的 ♈ 會變成紫色方塊; 加上看不見的文字樣式選擇符 (U+FE0E) 則會要求顯示成傳統的單色符號. 不是每個 App 都支援, 貼上後請確認一下.\n\n日期採一般西洋占星的範圍, 依年份可能差一天."
+      ja: "星座記号はどれも文字であり絵文字でもあります. 多くのスマホでは ♈ 単体だと紫色のタイルになり、見えない文字表示指定 (U+FE0E) を付けると従来の単色の字形が表示されます. すべてのアプリが対応しているわけではないので、貼り付け先で確認してください.\n\n期間は一般的な西洋占星術の区切りで、年によって 1 日ずれることがあります."
+howto:
+  - h:
+      en: "Windows"
+      zh-tw: "Windows"
+      ja: "Windows"
+    p:
+      en: "Press <kbd>Win</kbd> + <kbd>.</kbd> and search for the sign name in English, such as \"leo\"."
+      zh-tw: "按 <kbd>Win</kbd> + <kbd>.</kbd>, 用英文星座名搜尋, 例如 leo."
+      ja: "日本語入力で「せいざ」や「おひつじざ」と入力して変換すると ♈ などが出ることがあります. <kbd>Win</kbd> + <kbd>.</kbd> の絵文字パネルでも探せます."
+  - h:
+      en: "Mac"
+      zh-tw: "Mac"
+      ja: "Mac"
+    p:
+      en: "Open the Character Viewer and search for the sign name or \"zodiac\"."
+      zh-tw: "打開字元檢視器搜尋星座英文名稱或 zodiac."
+      ja: "文字ビューアで星座の英語名や zodiac を検索します."
+  - h:
+      en: "Phone"
+      zh-tw: "手機"
+      ja: "スマートフォン"
+    p:
+      en: "The emoji keyboard has all twelve in the Symbols section. Typing the sign name with emoji suggestions on also works."
+      zh-tw: "表情鍵盤的「符號」類裡有 12 星座; 開啟表情建議時輸入星座名稱也會出現."
+      ja: "絵文字キーボードの「記号」に 12 星座がそろっています. 「おひつじざ」などと入力して変換しても出てきます."
+compat: {en: "The twelve signs and the planet symbols display everywhere. ⚳ and the node symbols ☊ ☋ are in fewer fonts. Whether a sign appears as text or emoji depends on the app.", zh-tw: "12 星座與行星符號到處都能顯示. ⚳ 與交點符號 ☊ ☋ 較少字型收錄. 星座會顯示成文字還是表情, 取決於各個 App.", ja: "12 星座と惑星記号はどこでも表示できます. ⚳ やノードの記号 ☊ ☋ は対応フォントが少なめです. 文字と絵文字のどちらで表示されるかはアプリ次第です."}
+faq:
+  - q:
+      en: "Why is my zodiac sign a purple square?"
+      zh-tw: "為什麼星座符號變成紫色方塊?"
+      ja: "星座記号が紫の四角になるのはなぜ?"
+    a:
+      en: "That is the emoji style. Copy from the Text Style group above; it includes a selector that asks for the plain look."
+      zh-tw: "那是表情樣式. 改從上方「文字樣式」那一組複製, 它帶有要求單色顯示的選擇符."
+      ja: "それは絵文字表示です. 上の「文字表示」のグループからコピーしてください. 単色表示を指定する文字が付いています."
+related: [weather, stars, gender]

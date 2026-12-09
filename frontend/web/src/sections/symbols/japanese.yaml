@@ -1,0 +1,137 @@
+# 日本特有的記號 /symbols/japanese/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
+langs: [ja, zh-tw]
+order: 65
+name: {en: "Japanese Symbols", zh-tw: "日文特殊符號", ja: "日本の記号"}
+h1: {en: "Japanese Symbols 〒 〆 々 ※ ㊗", zh-tw: "日文特殊符號 〒 〆 々 ※ ㊗", ja: "日本の記号 〒 〆 々 ※ ㊗"}
+title: {en: "Japanese Symbols 〒 〆 々 ※ ㊗ - Meanings and Copy and Paste · maketext.io", zh-tw: "日文特殊符號 〒 〆 々 ※ ㊗ 意思、讀法與複製 · maketext.io", ja: "日本の記号 〒 〆 々 ※ 〽 コピペ・読み方と変換方法 · maketext.io"}
+desc:
+  en: "Copy and paste symbols used in Japan with their names, meanings and how to type them: postal mark 〒, shime 〆, iteration marks 々 ゝ ヽ, kome ※, circled kanji ㊤ ㊗, era names ㋿ ㍻ and squared units ㌔ ㍍."
+  zh-tw: "日本特有的記號, 附讀法、用途與日文輸入法的打法: 郵便符號 〒、〆、重複符號 々 ゝ ヽ、米印 ※、圈圈漢字 ㊤ ㊗、年號 ㋿ ㍻ 與方塊單位 ㌔ ㍍, 點一下就複製."
+  ja: "日本独特の記号を読み方・意味・変換方法つきでまとめました. 郵便記号 〒、しめ 〆、踊り字 々 ゝ ヽ、米印 ※、丸囲み文字 ㊤ ㊗、元号 ㋿ ㍻、単位記号 ㌔ ㍍ などをワンクリックでコピー."
+groups:
+  - key: common
+    name: {en: "Everyday Marks", zh-tw: "常用記號", ja: "よく使う記号"}
+    layout: list
+    items:
+      - {c: "〒", n: {en: "Postal mark · yūbin", zh-tw: "郵便符號 ( 郵遞區號前 ) · ゆうびん", ja: "郵便記号 · ゆうびん"}, tags: ["postal", "zip", "郵便", "ゆうびん", "郵遞"]}
+      - {c: "〶", n: {en: "Circled postal mark", zh-tw: "圓圈郵便符號", ja: "丸付き郵便記号"}, tags: ["postal", "郵便"]}
+      - {c: "〠", n: {en: "Postal mark face", zh-tw: "郵便符號臉", ja: "郵便マークの顔"}, tags: ["postal", "郵便"]}
+      - {c: "〆", n: {en: "Shime: closed, deadline, total · しめ", zh-tw: "〆 ( 截止、封緘、合計 ) · しめ", ja: "しめ ( 締め・〆切・封緘 )"}, tags: ["shime", "deadline", "しめ", "締め", "截止"]}
+      - {c: "※", n: {en: "Reference mark · kome", zh-tw: "米印 ( 附註 ) · こめ", ja: "米印 · こめ"}, tags: ["kome", "note", "こめ", "米印", "注意"]}
+      - {c: "〇", n: {en: "Ideographic zero / circle · maru", zh-tw: "〇 ( 零、圓圈 ) · まる", ja: "漢数字のゼロ・丸 · まる"}, tags: ["maru", "zero", "まる", "ゼロ", "零"]}
+      - {c: "◯", n: {en: "Large circle (correct) · maru", zh-tw: "大圓圈 ( 正確 ) · まる", ja: "大きい丸 ( 正解 ) · まる"}, tags: ["maru", "correct", "まる", "正解"]}
+      - {c: "〓", n: {en: "Geta mark (missing character) · geta", zh-tw: "下駄符號 ( 缺字 ) · げた", ja: "ゲタ記号 ( 欠字 ) · げた"}, tags: ["geta", "げた"]}
+      - {c: "〜", n: {en: "Wave dash (from ... to) · kara", zh-tw: "波浪號 ( 從…到 ) · から", ja: "波ダッシュ · から"}, tags: ["wave", "から", "波"]}
+      - {c: "・", n: {en: "Middle dot · nakaguro", zh-tw: "中黑點 · なかぐろ", ja: "中黒 · なかぐろ"}, tags: ["dot", "なかぐろ", "中黒"]}
+      - {c: "〄", n: {en: "JIS mark", zh-tw: "JIS 標誌", ja: "JIS マーク"}, tags: ["jis"]}
+      - {c: "〽", n: {en: "Part alternation mark (song start) · iori-ten", zh-tw: "庵點 ( 歌曲開頭 ) · いおりてん", ja: "庵点 · いおりてん"}, tags: ["iori", "庵点", "いおりてん", "歌"]}
+      - {c: "〼", n: {en: "Masu mark (masu ending) · masu", zh-tw: "ます符號 ( 敬語 ます ) · ます", ja: "ます記号 · ます"}, tags: ["masu", "ます", "枡"]}
+  - key: iteration
+    name: {en: "Iteration Marks", zh-tw: "重複符號 ( 踊り字 )", ja: "踊り字 ( 繰り返し記号 )"}
+    desc: {en: "Marks that repeat the previous character, as in 人々 (hitobito) or いすゞ.", zh-tw: "表示重複前一個字的符號, 例如 人々、時々、いすゞ.", ja: "直前の文字をくり返す記号. 人々・時々・いすゞ など."}
+    layout: list
+    items:
+      - {c: "々", n: {en: "Kanji repeat (noma) · onaji", zh-tw: "漢字重複 ( 人々 ) · おなじ", ja: "同の字点 ( ノマ ) · おなじ"}, tags: ["noma", "repeat", "おなじ", "ノマ", "重複"]}
+      - {c: "〻", n: {en: "Vertical kanji repeat", zh-tw: "二の字點 ( 直書重複 )", ja: "二の字点 ( ゆすり点 )"}, tags: ["repeat", "ゆすり点"]}
+      - {c: "ゝ", n: {en: "Hiragana repeat", zh-tw: "平假名重複", ja: "一の字点 ( ひらがな )"}, tags: ["repeat", "くりかえし"]}
+      - {c: "ゞ", n: {en: "Hiragana repeat, voiced", zh-tw: "平假名重複 ( 濁音 )", ja: "一の字点 ( ひらがな・濁点 )"}, tags: ["repeat", "いすゞ"]}
+      - {c: "ヽ", n: {en: "Katakana repeat", zh-tw: "片假名重複", ja: "一の字点 ( カタカナ )"}, tags: ["repeat"]}
+      - {c: "ヾ", n: {en: "Katakana repeat, voiced", zh-tw: "片假名重複 ( 濁音 )", ja: "一の字点 ( カタカナ・濁点 )"}, tags: ["repeat"]}
+      - {c: "〃", n: {en: "Ditto mark · onaji", zh-tw: "同上符號 · おなじ", ja: "ノノ字点 ( 同上 ) · おなじ"}, tags: ["ditto", "おなじ", "同上"]}
+      - {c: "〱", n: {en: "Vertical kana repeat (kunojiten)", zh-tw: "くの字點 ( 直書 )", ja: "くの字点"}, tags: ["repeat", "くの字点"]}
+      - {c: "〲", n: {en: "Vertical kana repeat, voiced", zh-tw: "くの字點 ( 濁音 )", ja: "くの字点 ( 濁点 )"}, tags: ["repeat", "くの字点"]}
+  - key: ligatures
+    name: {en: "Kana Ligatures", zh-tw: "假名合字", ja: "合略仮名"}
+    layout: list
+    items:
+      - {c: "ゟ", n: {en: "Yori (より)", zh-tw: "より 的合字", ja: "より ( 合字 )"}, tags: ["yori", "より"]}
+      - {c: "ヿ", n: {en: "Koto (コト)", zh-tw: "コト 的合字", ja: "コト ( 合字 )"}, tags: ["koto", "こと"]}
+  - key: circled
+    name: {en: "Circled Kanji", zh-tw: "圈圈漢字", ja: "丸囲み文字"}
+    desc: {en: "Used on price tags, documents and calendars: ㊤㊥㊦ for volumes 1–3, ㊗ for celebration, ㊙ for confidential.", zh-tw: "常見於標價、文件與月曆: ㊤㊥㊦ 是上中下集, ㊗ 是慶祝, ㊙ 是機密.", ja: "上巻・中巻・下巻の ㊤㊥㊦、お祝いの ㊗、社外秘の ㊙ など. 書類やカレンダー、値札でよく使われます."}
+    items:
+      - {c: "㊤", n: {en: "Upper / volume 1", zh-tw: "上", ja: "上 ( うえ )"}, tags: ["上", "うえ"]}
+      - {c: "㊥", n: {en: "Middle / volume 2", zh-tw: "中", ja: "中 ( なか )"}, tags: ["中", "なか"]}
+      - {c: "㊦", n: {en: "Lower / volume 3", zh-tw: "下", ja: "下 ( した )"}, tags: ["下", "した"]}
+      - {c: "㊧", n: {en: "Left", zh-tw: "左", ja: "左"}, tags: ["左"]}
+      - {c: "㊨", n: {en: "Right", zh-tw: "右", ja: "右"}, tags: ["右"]}
+      - {c: "㊗", n: {en: "Congratulations", zh-tw: "祝", ja: "祝 ( いわい )"}, tags: ["congratulation", "祝", "いわい"]}
+      - {c: "㊙", n: {en: "Secret", zh-tw: "秘 ( 機密 )", ja: "秘 ( ひ )"}, tags: ["secret", "秘"]}
+      - {c: "㊚", n: {en: "Male", zh-tw: "男", ja: "男"}, tags: ["male", "男"]}
+      - {c: "㊛", n: {en: "Female", zh-tw: "女", ja: "女"}, tags: ["female", "女"]}
+      - {c: "㊝", n: {en: "Excellent", zh-tw: "優", ja: "優"}, tags: ["優"]}
+      - {c: "㊞", n: {en: "Seal (sign here)", zh-tw: "印 ( 蓋章處 )", ja: "印 ( いん )"}, tags: ["seal", "印"]}
+      - {c: "㊟", n: {en: "Attention", zh-tw: "注 ( 注意 )", ja: "注"}, tags: ["注意", "注"]}
+      - {c: "㊡", n: {en: "Rest / closed", zh-tw: "休 ( 休息 )", ja: "休 ( 休業 )"}, tags: ["休"]}
+      - {c: "㊊", n: {en: "Monday", zh-tw: "月 ( 星期一 )", ja: "月曜日"}, tags: ["曜日", "月"]}
+      - {c: "㊋", n: {en: "Tuesday", zh-tw: "火 ( 星期二 )", ja: "火曜日"}, tags: ["曜日", "火"]}
+      - {c: "㊌", n: {en: "Wednesday", zh-tw: "水 ( 星期三 )", ja: "水曜日"}, tags: ["曜日", "水"]}
+      - {c: "㊍", n: {en: "Thursday", zh-tw: "木 ( 星期四 )", ja: "木曜日"}, tags: ["曜日", "木"]}
+      - {c: "㊎", n: {en: "Friday", zh-tw: "金 ( 星期五 )", ja: "金曜日"}, tags: ["曜日", "金"]}
+      - {c: "㊏", n: {en: "Saturday", zh-tw: "土 ( 星期六 )", ja: "土曜日"}, tags: ["曜日", "土"]}
+      - {c: "㊐", n: {en: "Sunday", zh-tw: "日 ( 星期日 )", ja: "日曜日"}, tags: ["曜日", "日"]}
+  - key: company
+    name: {en: "Company Abbreviations", zh-tw: "公司簡寫", ja: "会社の略号"}
+    layout: list
+    items:
+      - {c: "㈱", n: {en: "Kabushiki-gaisha (Co., Ltd.) · kabu", zh-tw: "株式會社 · かぶ", ja: "株式会社 · かぶ"}, tags: ["kabu", "かぶ", "株式会社"]}
+      - {c: "㍿", n: {en: "Kabushiki-gaisha, squared", zh-tw: "株式會社 ( 方塊 )", ja: "株式会社 ( 組文字 )"}, tags: ["kabu", "株式会社"]}
+      - {c: "㈲", n: {en: "Yūgen-gaisha (limited company)", zh-tw: "有限會社 · ゆう", ja: "有限会社 · ゆう"}, tags: ["有限会社"]}
+      - {c: "㈹", n: {en: "Representative", zh-tw: "代表 · だい", ja: "代表 · だい"}, tags: ["代表"]}
+  - key: era
+    name: {en: "Era Names", zh-tw: "年號", ja: "元号"}
+    layout: list
+    items:
+      - {c: "㋿", n: {en: "Reiwa (2019–)", zh-tw: "令和 ( 2019– )", ja: "令和 · れいわ"}, tags: ["reiwa", "令和", "れいわ"]}
+      - {c: "㍻", n: {en: "Heisei (1989–2019)", zh-tw: "平成", ja: "平成 · へいせい"}, tags: ["heisei", "平成", "へいせい"]}
+      - {c: "㍼", n: {en: "Shōwa (1926–1989)", zh-tw: "昭和", ja: "昭和 · しょうわ"}, tags: ["showa", "昭和", "しょうわ"]}
+      - {c: "㍽", n: {en: "Taishō (1912–1926)", zh-tw: "大正", ja: "大正 · たいしょう"}, tags: ["taisho", "大正"]}
+      - {c: "㍾", n: {en: "Meiji (1868–1912)", zh-tw: "明治", ja: "明治 · めいじ"}, tags: ["meiji", "明治"]}
+  - key: units
+    name: {en: "Squared Katakana Units", zh-tw: "方塊片假名單位", ja: "単位記号 ( 組文字 )"}
+    desc: {en: "Katakana packed into one square, common in old documents and price lists.", zh-tw: "把片假名縮進一個方格的單位, 常見於日本的表格與價目表.", ja: "カタカナを一文字分に組んだ単位記号."}
+    layout: list
+    items:
+      - {c: "㌔", n: {en: "Kilo", zh-tw: "公斤 / 公里 ( キロ )", ja: "キロ"}, tags: ["kilo", "キロ"]}
+      - {c: "㌘", n: {en: "Gram", zh-tw: "公克 ( グラム )", ja: "グラム"}, tags: ["gram", "グラム"]}
+      - {c: "㍍", n: {en: "Metre", zh-tw: "公尺 ( メートル )", ja: "メートル"}, tags: ["meter", "メートル"]}
+      - {c: "㌢", n: {en: "Centi", zh-tw: "公分 ( センチ )", ja: "センチ"}, tags: ["centi", "センチ"]}
+      - {c: "㍉", n: {en: "Milli", zh-tw: "毫 ( ミリ )", ja: "ミリ"}, tags: ["milli", "ミリ"]}
+      - {c: "㌧", n: {en: "Ton", zh-tw: "噸 ( トン )", ja: "トン"}, tags: ["ton", "トン"]}
+      - {c: "㌫", n: {en: "Percent", zh-tw: "百分比 ( パーセント )", ja: "パーセント"}, tags: ["percent", "パーセント"]}
+      - {c: "㌦", n: {en: "Dollar", zh-tw: "美元 ( ドル )", ja: "ドル"}, tags: ["dollar", "ドル"]}
+      - {c: "㌣", n: {en: "Cent", zh-tw: "分 ( セント )", ja: "セント"}, tags: ["cent", "セント"]}
+      - {c: "㌻", n: {en: "Page", zh-tw: "頁 ( ページ )", ja: "ページ"}, tags: ["page", "ページ"]}
+      - {c: "㍑", n: {en: "Litre", zh-tw: "公升 ( リットル )", ja: "リットル"}, tags: ["liter", "リットル"]}
+      - {c: "㌍", n: {en: "Calorie", zh-tw: "卡路里 ( カロリー )", ja: "カロリー"}, tags: ["calorie", "カロリー"]}
+      - {c: "℡", n: {en: "Telephone · denwa", zh-tw: "電話 · でんわ", ja: "電話 · でんわ"}, tags: ["tel", "phone", "でんわ"]}
+      - {c: "№", n: {en: "Numero", zh-tw: "編號", ja: "ナンバー"}, tags: ["number", "no"]}
+  - key: brackets
+    name: {en: "Japanese Brackets", zh-tw: "日文括號", ja: "かっこ"}
+    items: "「 」 『 』 【 】 〔 〕 〈 〉 《 》 〖 〗 〘 〙 〚 〛 ｢ ｣"
+about:
+  - h: {en: "Where These Symbols Are Used", zh-tw: "這些符號用在哪裡", ja: "記号の意味と使い方"}
+    p:
+      en: "〒 is written before a Japanese postal code (〒100-0001) and marks post offices on maps. 〆 means \"closed\" or \"deadline\" (〆切) and is written across the flap of an envelope to show it is sealed. ※ is the Japanese asterisk for notes and warnings. 々 repeats the previous kanji: 人々, 時々, 色々.\n\n〽 marks the start of a song or a singer's part, and 〼 is an old shorthand for the polite ending ます seen on shop signs. The circled and squared characters were made for vertical, fixed-width Japanese text; they are still used on forms, calendars and price tags."
+      zh-tw: "〒 寫在日本郵遞區號前面 ( 〒100-0001 ), 地圖上也代表郵局. 〆 是「截止」(〆切) 或「封緘」的意思, 日本人會在信封封口寫上 〆. ※ 是日文的附註、注意符號. 々 表示重複前一個漢字, 例如 人々 ( 人們 )、時々 ( 有時 ).\n\n〽 標示歌曲或唱段的開頭, 〼 是招牌上常見的「ます」簡寫. 圈圈與方塊字是為直書、等寬的日文排版設計的, 現在仍常見於表格、月曆和標價."
+      ja: "〒 は郵便番号の前に付けるほか、地図記号として郵便局を表します. 〆 は「締め」「〆切」の意味で、封筒の封じ目に書いて封をしたしるしにも使います. ※ は注記や注意書きに使う米印、々 は直前の漢字をくり返す「同の字点」で、人々・時々・色々 のように使います.\n\n〽 は歌や謡の始まりを示す庵点、〼 は看板などで見かける「ます」の略記です. 丸囲み文字や組文字は書類・カレンダー・値札などで今もよく使われます."
+howto:
+  - h: {en: "Japanese IME (Windows, Mac, phones)", zh-tw: "日文輸入法", ja: "日本語入力 ( IME )"}
+    p:
+      en: "Most symbols on this page can be typed by their reading in a Japanese input method and converted: ゆうびん → 〒, しめ → 〆, こめ → ※, おなじ → 々 〃 ゝ ヽ, まる → 〇 ◯, から → 〜, かぶ → ㈱, へいせい → ㍻, でんわ → ℡, きろ → ㌔. The readings are shown next to each symbol. Which ones appear depends on the IME, so if a symbol is missing, try きごう (\"symbol\") or copy it here."
+      zh-tw: "這頁的符號大多可以用日文輸入法打讀音再轉換: ゆうびん → 〒、しめ → 〆、こめ → ※、おなじ → 々 〃 ゝ ヽ、まる → 〇 ◯、から → 〜、かぶ → ㈱、へいせい → ㍻、でんわ → ℡、きろ → ㌔. 每個符號旁邊都標了讀音. 候選字依輸入法而不同, 找不到時可以打 きごう ( 記號 ) 或直接在這裡複製."
+      ja: "このページの記号の多くは、読みを入力して変換できます. ゆうびん → 〒、しめ → 〆、こめ → ※、おなじ → 々 〃 ゝ ヽ、まる → 〇 ◯、から → 〜、かぶ → ㈱、へいせい → ㍻、でんわ → ℡、きろ → ㌔ など. 各記号の横に読みを書いています. 出てくる候補は IME によって異なるので、見つからないときは「きごう」で変換するか、ここからコピーしてください."
+  - h: {en: "Without a Japanese keyboard", zh-tw: "沒有日文輸入法時", ja: "日本語入力がない環境"}
+    p:
+      en: "On Windows press <kbd>Win</kbd> + <kbd>.</kbd> and open the symbols tab; on Mac press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> and search by name, such as \"postal\" or \"iteration\". Or simply copy from this page."
+      zh-tw: "Windows 按 <kbd>Win</kbd> + <kbd>.</kbd> 開啟符號面板; Mac 按 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd>, 用英文名稱 ( 例如 postal、iteration ) 搜尋. 或直接在本頁點一下複製."
+      ja: "Windows は <kbd>Win</kbd> + <kbd>.</kbd> の記号パネル、Mac は <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> の文字ビューアから探せます. このページでクリックしてコピーするのが一番簡単です."
+compat: {en: "Most symbols here are in JIS fonts and show on any device with Japanese support. ㋿ (Reiwa) was added in 2019 and may appear as a box on older systems. Circled and squared characters are \"environment-dependent characters\" (機種依存文字) in old Japanese encodings, so avoid them in plain-text email to older systems.", zh-tw: "大部分符號在支援日文的裝置上都能顯示. ㋿ ( 令和 ) 是 2019 年加入的, 舊系統可能顯示成方框. 圈圈與方塊字在舊的日文編碼裡屬於「機種依存文字」, 寄給舊系統的純文字信件最好避免.", ja: "ほとんどの記号は日本語に対応した端末で表示できます. ㋿ ( 令和 ) は 2019 年追加のため、古い環境では表示できないことがあります. 丸囲み文字や組文字はいわゆる「機種依存文字 ( 環境依存文字 )」なので、古いシステム向けのメールなどでは避けるのが無難です."}
+faq:
+  - q: {en: "How do you read 々?", zh-tw: "々 怎麼念?", ja: "「々」の読み方は?"}
+    a: {en: "々 has no reading of its own; it takes the reading of the kanji before it (人々 = hitobito). It is called noma because it looks like ノ and マ, and you can type it with おなじ or どう.", zh-tw: "々 本身沒有讀音, 跟前一個漢字同音 ( 人々 念 ひとびと ). 因為形狀像 ノ 和 マ, 日本人稱它「ノマ」; 輸入法打 おなじ 或 どう 就能轉換.", ja: "々 自体に読みはなく、前の漢字と同じように読みます ( 人々 = ひとびと ). 形が「ノ」と「マ」に見えるので「ノマ」とも呼ばれます. 「おなじ」や「どう」で変換できます."}
+  - q: {en: "What does 〆 mean on an envelope?", zh-tw: "信封上的 〆 是什麼意思?", ja: "封筒の「〆」の意味は?"}
+    a: {en: "It shows the envelope has been sealed by the sender, so the recipient can tell it was not opened on the way.", zh-tw: "表示寄件人已經封好信封, 收件人可以看出信件沒被拆開過.", ja: "差出人が封をしたしるしです. 途中で開封されていないことを示します. 「封」や「緘」と書くこともあります."}
+  - q: {en: "Is ※ the same as an asterisk?", zh-tw: "※ 和星號 * 一樣嗎?", ja: "※ とアスタリスク ( * ) の違いは?"}
+    a: {en: "It plays the same role. In Japanese text ※ is preferred for notes and warnings, written before the note: ※ Prices include tax.", zh-tw: "用途相同. 日文的附註、注意事項習慣用 ※, 寫在說明的前面, 例如「※ 價格含稅」.", ja: "役割はほぼ同じですが、日本語の文書では注記や注意書きに ※ を使うのが一般的です. 「※ 価格は税込みです」のように注記の前に置きます."}
+related: [kaomoji, korean, taiwan-emoticons, bopomofo]

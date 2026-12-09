@@ -1,0 +1,375 @@
+//- module
+// 顏文字 / emoji / 分隔線 / 名字裝飾等 ( S2 ): src/pug/symbols/_s2.pug 與各頁的 view. 共用的格子樣式在 symbols.styl
+
+// 分類很多的頁面 ( 顏文字 ): 分類跳轉固定為一列橫向捲動, 搜尋列不會太高
+.mt-s2-many .mt-sym-bar .mt-sym-chips
+  flex-wrap: nowrap
+  overflow-x: auto
+  padding-bottom: 4px
+  scrollbar-width: thin
+
+// 寬度不一的格子 ( layout: km / lines / tpl )
+.mt-s2-grid
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  .mt-sym
+    min-height: 44px
+    padding: 6px 12px
+  .mt-s2-c
+    white-space: pre
+    font-size: 18px
+// 顏文字: 依內容寬度, 很長的可以換行
+.mt-s2-grid.mt-s2-km
+  .mt-sym
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: auto
+    max-width: 100%
+  .mt-s2-c
+    white-space: pre-wrap
+    word-break: break-word
+// 一整行的分隔線: 每個一列 ( 寬螢幕兩列 ), 不裁切
+.mt-s2-grid.mt-s2-lines
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))
+  .mt-sym
+    align-items: flex-start
+    text-align: left
+  .mt-s2-c
+    max-width: 100%
+    overflow: hidden
+    text-overflow: clip
+  .mt-sym-n
+    font-size: 12px
+    color: #888
+// 多行模板: 靠左, 保留換行
+.mt-s2-grid.mt-s2-tpl
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
+  gap: 10px
+  .mt-sym
+    align-items: stretch
+    justify-content: flex-start
+    text-align: left
+    padding: 12px 14px
+  .mt-s2-c
+    white-space: pre-wrap
+    font-size: 15px
+    line-height: 1.55
+    word-break: break-word
+  .mt-sym-n
+    margin-top: 8px
+    padding-top: 6px
+    border-top: 1px dashed #e2e5e8
+    font-size: 12px
+    color: #888
+    text-align: left
+@media(max-width: 576px)
+  .mt-s2-grid
+    gap: 5px
+    .mt-sym
+      min-height: 40px
+      padding: 5px 9px
+    .mt-s2-c
+      font-size: 16px
+  .mt-s2-grid.mt-s2-lines
+    grid-template-columns: 1fr
+
+// emoji ( pug/symbols/emoji.pug ): 精簡的格子. 小分類在畫面外時不排版 ( content-visibility ), 上千個 emoji 捲動也順
+.mt-emo-page
+  // symBar 的一般提示換成 emoji 自己的 ( 多了複製框說明 )
+  > .mt-sym-hint:not(.mt-emo-hint)
+    display: none
+  .mt-emo-count
+    margin-left: 6px
+    color: #aaa
+  .mt-emo-sub
+    margin-bottom: 14px
+    content-visibility: auto
+    contain-intrinsic-size: auto 200px
+  .mt-emo-sname
+    font-size: 14px !important
+    font-weight: normal
+    color: #777
+    margin-bottom: 6px
+.mt-emo-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr))
+  gap: 4px
+  .mt-emo
+    min-height: 48px
+    padding: 0
+    border-color: transparent
+    background: transparent
+    font-size: 30px
+    line-height: 1
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
+    transition: none
+    &:hover, &:focus-visible
+      transform: none
+      box-shadow: none
+      background: #f1f3f5
+      border-color: #dee2e6
+
+// 複製框與膚色: 捲動時固定在畫面下方
+.mt-emo-dock
+  position: sticky
+  bottom: 0
+  z-index: 9
+  margin: 0 -12px 24px
+  padding: 8px 12px
+  background: rgba(255,255,255,.96)
+  backdrop-filter: blur(6px)
+  border-radius: 12px 12px 0 0
+  box-shadow: 0 -4px 14px rgba(0,0,0,.08)
+  .mt-emo-tones
+    display: flex
+    align-items: center
+    gap: 4px
+    margin-bottom: 6px
+  .mt-emo-tl
+    font-size: 13px
+    color: #666
+    margin-right: 4px
+  .mt-emo-tone
+    width: 34px
+    height: 34px
+    padding: 0
+    border: 2px solid transparent
+    border-radius: 50%
+    background: transparent
+    font-size: 20px
+    line-height: 1
+    cursor: pointer
+    &.on
+      border-color: #343a40
+      background: #f1f3f5
+  .mt-emo-box
+    display: flex
+    gap: 6px
+    align-items: flex-start
+    textarea
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+      min-height: 38px
+      font-size: 20px
+      line-height: 1.3
+      resize: none
+      &::placeholder
+        font-size: 14px
+  .mt-emo-btns
+    display: flex
+    gap: 4px
+    flex-shrink: 0
+    .btn
+      height: 38px
+      white-space: nowrap
+// emoji 頁的複製提示移到複製框上方
+body.mt-emo-on .mt-sym-toast
+  bottom: 140px
+@media(max-width: 576px)
+  .mt-emo-grid
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr))
+    gap: 2px
+    .mt-emo
+      min-height: 42px
+      font-size: 27px
+  .mt-emo-dock
+    .mt-emo-tl
+      display: none
+    .mt-emo-box
+      flex-wrap: wrap
+    .mt-emo-btns
+      width: 100%
+      .mt-emo-copy
+        flex-grow: 1
+
+// 分隔線試排工具 ( pug/symbols/dividers.pug ) 與名字裝飾產生器共用的工具面板
+.mt-dv-tool, .mt-nm-tool
+  margin: 4px 0 28px
+  padding: 16px 18px
+  background: #fff
+  border-radius: 12px
+  box-shadow: 0 2px 12px rgba(0,0,0,.07)
+  font-size: 15px
+.mt-dv-tool
+  .mt-dv-h
+    font-size: 1.3rem !important
+    margin-bottom: 12px
+  .mt-dv-row
+    display: flex
+    align-items: flex-start
+    gap: 10px
+    margin-bottom: 10px
+  .mt-dv-label
+    flex-shrink: 0
+    width: 72px
+    padding-top: 8px
+    color: #666
+    font-size: 14px
+  .mt-dv-opts
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+  .mt-dv-opt
+    display: inline-flex
+    flex-direction: column
+    align-items: center
+    padding: 4px 12px
+    border: 1px solid #ccc
+    border-radius: 10px
+    background: #fff
+    color: #333
+    line-height: 1.25
+    cursor: pointer
+    small
+      color: #999
+      font-size: 11px
+    &:hover
+      border-color: #343a40
+    &.on
+      border-color: #343a40
+      background: #343a40
+      color: #fff
+      small
+        color: #ccc
+  .mt-dv-style
+    min-width: 64px
+    padding: 6px 10px
+    span
+      white-space: pre
+      font-size: 15px
+  .mt-dv-count
+    display: flex
+    align-items: center
+    gap: 6px
+    margin: 6px 0 0 8px
+    input
+      width: 84px
+  // 預覽: 模擬手機的文字區 ( 寬度由 script 設定, 比裝置寬就橫向捲動 )
+  .mt-dv-screen
+    max-width: 100%
+    margin: 14px 0 10px
+    padding: 12px
+    border: 2px solid #343a40
+    border-radius: 14px
+    background: #fafbfc
+    overflow-x: auto
+  .mt-dv-line, .mt-dv-probe
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans TC", sans-serif
+    white-space: pre
+    line-height: 1.5
+  .mt-dv-probe
+    position: absolute
+    visibility: hidden
+    left: -9999px
+    top: 0
+  .mt-dv-out
+    display: flex
+    align-items: center
+    gap: 12px
+    .mt-dv-copy
+      display: inline-block
+      min-height: 0
+      padding: 6px 18px
+      border-radius: 8px
+      background: #343a40
+      color: #fff
+      font-size: 15px
+      &:hover
+        transform: none
+        background: #000
+      &.copied
+        background: #28a745
+  .mt-dv-len
+    font-size: 13px
+  .mt-dv-note
+    margin: 8px 0 0
+    font-size: 12px
+@media(max-width: 576px)
+  .mt-dv-tool, .mt-nm-tool
+    padding: 12px
+  .mt-dv-tool
+    .mt-dv-row
+      flex-direction: column
+      gap: 4px
+    .mt-dv-label
+      width: auto
+      padding-top: 0
+    .mt-dv-opt
+      padding: 3px 9px
+
+// 名字裝飾產生器 ( pug/symbols/stylish-name.pug )
+.mt-nm-tool
+  .mt-nm-label, .mt-nm-flabel
+    display: block
+    margin-bottom: 6px
+    color: #666
+    font-size: 14px
+  input
+    height: 48px
+    font-size: 20px
+    border-radius: 10px
+  .mt-nm-flabel
+    margin-top: 12px
+  .mt-nm-fonts
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+  .mt-nm-font
+    display: inline-flex
+    flex-direction: column
+    align-items: center
+    max-width: 180px
+    padding: 4px 10px
+    border: 1px solid #ccc
+    border-radius: 10px
+    background: #fff
+    color: #333
+    line-height: 1.3
+    cursor: pointer
+    .mt-nm-fs
+      max-width: 100%
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+      font-size: 16px
+    small
+      color: #999
+      font-size: 11px
+    &:hover
+      border-color: #343a40
+    &.on
+      border-color: #343a40
+      background: #343a40
+      color: #fff
+      small
+        color: #ccc
+.mt-nm-list
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  gap: 8px
+  margin-bottom: 32px
+  .mt-sym
+    min-height: 56px
+    padding: 8px 12px
+  .mt-s2-c
+    font-size: 19px
+    white-space: pre-wrap
+    word-break: break-word
+    text-align: center
+.mt-nm-h
+  margin-top: 8px
+@media(max-width: 576px)
+  .mt-nm-list
+    grid-template-columns: 1fr 1fr
+    gap: 6px
+    .mt-s2-c
+      font-size: 16px
+  .mt-nm-tool .mt-nm-font
+    padding: 3px 8px
+    .mt-nm-fs
+      font-size: 14px

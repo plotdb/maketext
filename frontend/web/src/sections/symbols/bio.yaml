@@ -1,0 +1,135 @@
+# IG / 社群自介符號 /symbols/bio/ ( view: src/pug/symbols/bio.pug; 格式見 src/pug/symbols/_s2.pug )
+# templates: layout tpl, c 為多行模板 ( 多語物件, 範例文字依語言 ), n 為名稱
+# 其它 groups: 一般符號格子或 lines ( 一行一個 )
+langs: [zh-tw, ja]
+order: 25
+name: {en: "Bio Symbols", zh-tw: "IG 自介符號", ja: "プロフィール記号"}
+h1: {en: "Instagram Bio Symbols and Templates", zh-tw: "IG 自介符號與排版模板", ja: "インスタのプロフィール記号とテンプレート"}
+title: {en: "Instagram Bio Symbols ✦ Aesthetic Bio Templates Copy and Paste · maketext.io", zh-tw: "IG 自介符號 ✦ 可愛自我介紹排版模板複製 · maketext.io", ja: "インスタ プロフィール 記号 ✦ おしゃれな自己紹介テンプレート コピペ · maketext.io"}
+desc: {en: "Aesthetic Instagram, TikTok and Threads bio ideas: ready-made bio layouts you can copy whole, small icons for birthday, location and links, bullets, arrows and short dividers. Click to copy.", zh-tw: "IG、TikTok、Threads 自介排版靈感: 可以整段複製的自介模板、生日 / 地點 / 連結小圖示、項目符號、箭頭與短分隔線, 點一下就複製.", ja: "Instagram・TikTok・Threads のプロフィールに使える記号. まるごとコピーできる自己紹介テンプレート、誕生日・場所・リンクの小さなアイコン、行頭記号、矢印、短い区切り線. クリックでコピー."}
+sample: "⋆ ✦ ⤷ ☾ ꒰ ꒱ 𓂃"
+groups:
+  - key: templates
+    name: {en: "Bio Templates", zh-tw: "自介模板", ja: "プロフィールテンプレート"}
+    desc: {en: "Copy a whole layout, then replace the sample text with your own. Line breaks are kept.", zh-tw: "整段複製後把範例文字換成自己的, 換行會保留.", ja: "まるごとコピーして、例の文字を自分の内容に書き換えてください. 改行もそのままです."}
+    layout: tpl
+    items:
+      - n: {en: "Soft and simple", zh-tw: "簡單柔和", ja: "シンプル"}
+        c:
+          en: "꒰ ♡ ꒱ Mia ⋆ 22\n⋆ ˚｡⋆ coffee & film photos\n⋆ ˚｡⋆ 📍 Seoul → Taipei\n⤷ links below"
+          zh-tw: "꒰ ♡ ꒱ 小米 ⋆ 22\n⋆ ˚｡⋆ 咖啡 & 底片攝影\n⋆ ˚｡⋆ 📍 台北 → 首爾\n⤷ 連結在下面"
+          ja: "꒰ ♡ ꒱ みあ ⋆ 22\n⋆ ˚｡⋆ カフェ & フィルム写真\n⋆ ˚｡⋆ 📍 東京 → ソウル\n⤷ リンクはこちら"
+      - n: {en: "Birthday and place", zh-tw: "生日與地點", ja: "誕生日と場所"}
+        c:
+          en: "✦ Leo\n🎂 03.14 ♓︎\n📍 Tokyo\n🎧 indie / city pop\n✉ DM for collabs"
+          zh-tw: "✦ 阿哲\n🎂 03.14 ♓︎\n📍 台中\n🎧 獨立音樂 / city pop\n✉ 合作請私訊"
+          ja: "✦ れお\n🎂 03.14 ♓︎\n📍 大阪\n🎧 インディー / シティポップ\n✉ お仕事は DM へ"
+      - n: {en: "Tree", zh-tw: "樹狀", ja: "ツリー"}
+        c:
+          en: "Lily ˚₊‧꒰ა ☆ ໒꒱ ‧₊˚\n├ 19 · art student\n├ 🖌 illustration\n└ 🔗 portfolio ↓"
+          zh-tw: "莉莉 ˚₊‧꒰ა ☆ ໒꒱ ‧₊˚\n├ 19 · 美術系\n├ 🖌 插畫\n└ 🔗 作品集 ↓"
+          ja: "りり ˚₊‧꒰ა ☆ ໒꒱ ‧₊˚\n├ 19 · 美大生\n├ 🖌 イラスト\n└ 🔗 ポートフォリオ ↓"
+      - n: {en: "Arrows", zh-tw: "箭頭", ja: "矢印"}
+        c:
+          en: "Sam ⋆｡˚\n╰┈➤ ux designer\n╰┈➤ cats & coffee\n╰┈➤ shop ⇣"
+          zh-tw: "Sam ⋆｡˚\n╰┈➤ UI/UX 設計師\n╰┈➤ 貓派 & 咖啡\n╰┈➤ 商店 ⇣"
+          ja: "さむ ⋆｡˚\n╰┈➤ UI/UX デザイナー\n╰┈➤ 猫 & コーヒー\n╰┈➤ ショップ ⇣"
+      - n: {en: "Framed", zh-tw: "框線", ja: "枠"}
+        c:
+          en: "┊ ┊ ┊ ┊ ⋆˚✿˖°\n┊ ┊ ✧ Nina\n┊ ⋆ 🎀 baker\n✧ 📍 Paris"
+          zh-tw: "┊ ┊ ┊ ┊ ⋆˚✿˖°\n┊ ┊ ✧ 妮娜\n┊ ⋆ 🎀 甜點師\n✧ 📍 台南"
+          ja: "┊ ┊ ┊ ┊ ⋆˚✿˖°\n┊ ┊ ✧ にな\n┊ ⋆ 🎀 パティシエ\n✧ 📍 京都"
+      - n: {en: "Minimal", zh-tw: "極簡", ja: "ミニマル"}
+        c:
+          en: "Alex ⸺ writer\nwords · walks · tea\n↓"
+          zh-tw: "阿凱 ⸺ 寫字的人\n文字 · 散步 · 茶\n↓"
+          ja: "あきら ⸺ 書く人\nことば · 散歩 · お茶\n↓"
+      - n: {en: "Business", zh-tw: "商家", ja: "お店"}
+        c:
+          en: "🌿 Green Cup Café\n☕ specialty coffee & cake\n⏰ 10:00-19:00 · closed Mon\n📍 12 Main St.\n🛒 order online ⇣"
+          zh-tw: "🌿 綠杯咖啡\n☕ 精品咖啡 & 手作甜點\n⏰ 10:00-19:00 · 週一公休\n📍 台北市大安區\n🛒 線上訂購 ⇣"
+          ja: "🌿 グリーンカップ カフェ\n☕ スペシャルティコーヒー & ケーキ\n⏰ 10:00-19:00 · 月曜定休\n📍 渋谷区神南\n🛒 オンラインショップ ⇣"
+      - n: {en: "Gamer / streamer", zh-tw: "遊戲實況主", ja: "ゲーム実況"}
+        c:
+          en: "꧁ NOVA ꧂\n🎮 FPS · RPG\n🔴 live Tue / Fri 9pm\n🏆 ranked diamond\n⇣ twitch & discord"
+          zh-tw: "꧁ NOVA ꧂\n🎮 FPS · RPG\n🔴 每週二 / 五 晚上 9 點直播\n🏆 鑽石牌位\n⇣ Twitch & Discord"
+          ja: "꧁ NOVA ꧂\n🎮 FPS · RPG\n🔴 火・金 21時から配信\n🏆 ランク ダイヤ\n⇣ Twitch & Discord"
+      - n: {en: "Night sky", zh-tw: "夜空", ja: "夜空"}
+        c:
+          en: "⋆⁺₊⋆ ☾ ⋆⁺₊⋆\nluna ⋆ 2003\nstargazing & poems\n⋆⁺₊⋆ ☾ ⋆⁺₊⋆"
+          zh-tw: "⋆⁺₊⋆ ☾ ⋆⁺₊⋆\n月月 ⋆ 2003\n看星星 & 寫詩\n⋆⁺₊⋆ ☾ ⋆⁺₊⋆"
+          ja: "⋆⁺₊⋆ ☾ ⋆⁺₊⋆\nるな ⋆ 2003\n星空と詩が好き\n⋆⁺₊⋆ ☾ ⋆⁺₊⋆"
+      - n: {en: "Coquette", zh-tw: "蝴蝶結", ja: "リボン"}
+        c:
+          en: "ᥫ᭡ Chloe 🎀\n𐙚 pink things & ballet\n𐙚 ♡ 05.20\n⊹ ࣪ ˖ shop ⇣"
+          zh-tw: "ᥫ᭡ 可可 🎀\n𐙚 粉紅控 & 芭蕾\n𐙚 ♡ 05.20\n⊹ ࣪ ˖ 小舖 ⇣"
+          ja: "ᥫ᭡ ここ 🎀\n𐙚 ピンクとバレエが好き\n𐙚 ♡ 05.20\n⊹ ࣪ ˖ ショップ ⇣"
+  - key: icons
+    name: {en: "Bio Icons", zh-tw: "自介小圖示", ja: "プロフィールのアイコン"}
+    items:
+      - {c: "📍", n: {en: "Location", zh-tw: "地點", ja: "場所"}, tags: [place, 地點, 場所]}
+      - {c: "🎂", n: {en: "Birthday", zh-tw: "生日", ja: "誕生日"}, tags: [birthday, 生日, 誕生日]}
+      - {c: "✉", n: {en: "Email / DM", zh-tw: "信件 / 私訊", ja: "メール・DM"}, tags: [mail, contact, 聯絡, 連絡]}
+      - {c: "☎", n: {en: "Phone", zh-tw: "電話", ja: "電話"}}
+      - {c: "🔗", n: {en: "Link", zh-tw: "連結", ja: "リンク"}, tags: [link]}
+      - {c: "📷", n: {en: "Camera", zh-tw: "相機", ja: "カメラ"}}
+      - {c: "🎧", n: {en: "Music", zh-tw: "音樂", ja: "音楽"}}
+      - {c: "☕", n: {en: "Coffee", zh-tw: "咖啡", ja: "コーヒー"}}
+      - {c: "🎨", n: {en: "Art", zh-tw: "藝術", ja: "アート"}}
+      - {c: "📚", n: {en: "Books", zh-tw: "書", ja: "本"}}
+      - {c: "💻", n: {en: "Work / Tech", zh-tw: "工作 / 科技", ja: "仕事・IT"}}
+      - {c: "🎓", n: {en: "School", zh-tw: "學校", ja: "学校"}}
+      - {c: "✈", n: {en: "Travel", zh-tw: "旅行", ja: "旅行"}}
+      - {c: "🎮", n: {en: "Games", zh-tw: "遊戲", ja: "ゲーム"}}
+      - {c: "🛒", n: {en: "Shop", zh-tw: "購物", ja: "ショップ"}}
+      - {c: "⏰", n: {en: "Opening hours", zh-tw: "營業時間", ja: "営業時間"}}
+      - {c: "🌿", n: {en: "Nature", zh-tw: "自然", ja: "自然"}}
+      - {c: "🎀", n: {en: "Ribbon", zh-tw: "蝴蝶結", ja: "リボン"}}
+      - "⌂ ☏ ✆ ✎ ✐ ✂ ⌨ ✈︎ ☼ ☾ ♫ ⚲ ⌖ ⚐ ⚑ ✓ ☑ ♡ ☺︎ 𓂃 𓍯 𓆸 ᰔ ᥫ᭡ 𐙚 ⊹ ⟡"
+  - key: bullets
+    name: {en: "Bullets and Arrows", zh-tw: "項目符號與箭頭", ja: "行頭記号・矢印"}
+    items: "⋆ ✦ ✧ ⊹ ⟡ ◦ • ‣ ▸ ▹ ► ❥ ➳ ➵ ➶ ⤷ ↳ ↪ ⇢ ⇣ ↓ ⬇︎ ➥ ➤ ⌲ ╰┈➤ ╰➤ ⤿ ⤾ ⇨ ⟶ ⇝ ˗ˏˋ ˎˊ˗ ⌗ ⑅ ⁺₊ ꒰ ꒱ ├ └ ┊ ╰ ╭"
+  - key: lines
+    name: {en: "Short Dividers", zh-tw: "短分隔線", ja: "短い区切り線"}
+    desc: {en: "Short enough for a phone bio. For longer lines, use the <a href=\"/symbols/dividers/\">text dividers</a> page and its line fitter.", zh-tw: "長度適合手機自介. 需要整行的請用<a href=\"/zh-tw/symbols/dividers/\">分隔線符號</a>頁的試排工具.", ja: "スマホのプロフィール向けの短めの線です. 1 行ぴったりの線は<a href=\"/ja/symbols/dividers/\">区切り線</a>のツールで."}
+    layout: lines
+    items: |
+      ⋆｡˚ ☁︎ ˚｡⋆｡˚☽˚｡⋆
+      ─── ⋆⋅☆⋅⋆ ───
+      ୨୧ ┈┈┈┈┈┈ ୨୧
+      ︶꒦꒷︶꒷꒦︶
+      ✦ ──────── ✦
+      ⋆ ˚｡⋆୨୧˚ ˚୨୧⋆｡˚ ⋆
+      ┈┈┈┈ ⋆ ┈┈┈┈
+      ･ﾟ✧*:･ﾟ✧ ･ﾟ✧*:･ﾟ✧
+      ⊹ ࣪ ˖ ┈┈┈┈ ˖ ࣪ ⊹
+      ♡ ┈┈┈┈┈┈ ♡
+  - key: link
+    name: {en: "Link in Bio", zh-tw: "連結在下面", ja: "リンクはこちら"}
+    layout: lines
+    items:
+      - {c: "⇣ link in bio ⇣", tags: [link]}
+      - {c: "╰┈➤ link below", tags: [link]}
+      - {c: "↓ ↓ ↓", tags: [link]}
+      - {c: "⬇︎ shop here ⬇︎", tags: [shop]}
+      - {c: "👇🏻 👇🏻 👇🏻", tags: [link]}
+      - {c: "⤷ 連結在下面", tags: [link, 連結]}
+      - {c: "⇣ リンクはこちら ⇣", tags: [link, リンク]}
+about:
+  - h: {en: "Making an Aesthetic Bio", zh-tw: "怎麼排出好看的自介", ja: "おしゃれなプロフィールの作り方"}
+    p:
+      en: "A good bio is short and easy to scan: one line for who you are, one or two for what you do or like, and a pointer to your link. Put one small icon or symbol at the start of each line and keep the same symbol style throughout. Instagram bios allow 150 characters, TikTok 80, and Threads 150, and every symbol counts.\n\nCopy a template, paste it into the bio field, then edit the text. Line breaks are kept on all three apps. If a line wraps on your phone, shorten it or use a <a href=\"/symbols/dividers/\">shorter divider</a>."
+      zh-tw: "好看的自介要短、好讀: 一行介紹自己, 一兩行寫你做什麼或喜歡什麼, 最後指向連結. 每行開頭放一個小圖示或符號, 整段用同一種風格. IG 自介上限 150 字, TikTok 80 字, Threads 150 字, 符號也算字數.\n\n複製模板、貼到自介欄, 再把文字改成自己的. 三個 App 都會保留換行. 如果手機上某一行折行了, 縮短文字或換成<a href=\"/zh-tw/symbols/dividers/\">短一點的分隔線</a>."
+      ja: "読みやすいプロフィールは短めが基本. 1 行目に自分のこと、1〜2 行で好きなことや活動、最後にリンクへの案内. 各行の頭に小さなアイコンや記号を置き、記号のテイストをそろえるとまとまります. 文字数の上限は Instagram が 150、TikTok が 80、Threads が 150 で、記号も 1 文字に数えられます.\n\nテンプレートをコピーしてプロフィール欄に貼り、文字を書き換えましょう. どのアプリでも改行はそのまま残ります. スマホで折り返してしまう行は、短くするか<a href=\"/ja/symbols/dividers/\">短い区切り線</a>に替えてください."
+faq:
+  - q: {en: "How do I add line breaks to my Instagram bio?", zh-tw: "IG 自介怎麼換行?", ja: "インスタのプロフィールで改行するには?"}
+    a:
+      en: "In the Instagram app, edit your profile and press Return in the bio field. If you paste a template, the line breaks come with it. Avoid ending a line with a space, since some versions remove the break after it."
+      zh-tw: "在 IG App 編輯個人檔案, 在自介欄按換行鍵即可. 貼上模板時換行也會一起帶進去. 行尾不要留空白, 部分版本會把空白後的換行吃掉."
+      ja: "Instagram アプリでプロフィールを編集し、自己紹介欄で改行キーを押します. テンプレートを貼り付けた場合も改行はそのまま入ります. 行末にスペースがあると改行が消えることがあるので注意してください."
+  - q: {en: "Do symbols count toward the character limit?", zh-tw: "符號會算進字數嗎?", ja: "記号も文字数に入りますか?"}
+    a:
+      en: "Yes. Most symbols count as one character, and many emoji count as two or more (an emoji with a skin tone or a flag is several characters). Leave some room if your bio is close to the limit."
+      zh-tw: "會. 大部分符號算一個字, 很多 emoji 算兩個以上 ( 有膚色的 emoji 和國旗是好幾個字元組成的 ). 快到上限時記得留一點空間."
+      ja: "入ります. ほとんどの記号は 1 文字ですが、絵文字は 2 文字以上になることが多く、肌の色付きの絵文字や国旗は数文字分になります. 上限ぎりぎりのときは少し余裕を持たせてください."
+related: [dividers, cute, stylish-name, kaomoji, emoji, invisible]

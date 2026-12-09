@@ -1,0 +1,334 @@
+# 姓名產生器 /tools/name-generator/ 與各國子頁 /tools/name-generator/<country>/ ( view: src/pug/tools/name-generator.pug,
+# js: src/ls/tools-names/index.ls, 資料: static/js/names/<country>.json 由 tool/maketext/build-names.ls 產生 )
+# 子頁的 title / desc / h1 在 countries.<sub> ( view 的 block vars 覆蓋 page 層的 ), 各國資料:
+#   name: 國名 ( 選單與卡片 ); code: 卡片上的兩字代碼; h1 / title / desc: 子頁用
+#   surname: single ( 一個姓 ) / spanish ( 父姓 + 母姓 ) / 不寫 ( 沒有姓氏資料, 只產生名字 ); middle: true 有中間名資料 ( 芬蘭 )
+#   about: 命名習慣 ( 段落陣列 ); data: 用了哪些資料 ( 一段 ); sources: [{name, url, license, licenseUrl}], credit: 授權要求的標示文字
+# ui: 介面文字 ( pug 與 js 共用, js 由 #ng-i18n 取得 ); faq: 主頁的常見問題 ( 也輸出 FAQPage 結構化資料 )
+langs: [zh-tw, ja]
+order: 30
+name: {en: Name Generator, zh-tw: 姓名產生器, ja: 名前ジェネレーター}
+title:
+  en: "Random Name Generator - Real Names by Country & Decade · maketext.io"
+  zh-tw: "外國名字產生器 - 依各國官方統計隨機產生英文名字 · maketext.io"
+  ja: "外国人の名前ジェネレーター - 各国の公式統計からランダム生成 · maketext.io"
+desc:
+  en: "Generate random first and last names from official name statistics of the US, UK, Ireland, France, Spain, Québec, Norway and Finland. Pick gender, decade and how common the names are, then copy them."
+  zh-tw: "依美國、英國、愛爾蘭、法國、西班牙、魁北克、挪威、芬蘭的官方姓名統計，隨機產生名字與姓氏。可選性別、出生年代與常見程度，一鍵複製。"
+  ja: "アメリカ、イギリス、アイルランド、フランス、スペイン、ケベック、ノルウェー、フィンランドの公式な名前の統計から、名前と姓をランダムに作成。性別や生まれた年代、よくある名前かどうかを選んでコピーできます。"
+h1: {en: Random Name Generator, zh-tw: 外國名字產生器, ja: 外国人の名前ジェネレーター}
+lead:
+  en: "Real first and last names, drawn from official birth and population records. Common names come up more often, just like in real life."
+  zh-tw: "從各國官方的出生與人口統計抽出真實的名字與姓氏，越常見的名字越容易出現，跟現實生活一樣。"
+  ja: "各国の公式な出生・人口の統計から、実在する名前と姓を選びます。よくある名前ほど出やすく、実際の分布に近い結果になります。"
+subs: [usa, uk, ireland, france, spain, quebec, norway, finland]
+
+ui:
+  country: {en: Country, zh-tw: 國家, ja: 国}
+  gender: {en: Gender, zh-tw: 性別, ja: 性別}
+  female: {en: Female, zh-tw: 女生, ja: 女性}
+  male: {en: Male, zh-tw: 男生, ja: 男性}
+  any: {en: Any, zh-tw: 不限, ja: 指定なし}
+  era: {en: Born in, zh-tw: 出生年代, ja: 生まれた年代}
+  era-range: {en: "%s", zh-tw: "%s 年", ja: "%s年"}
+  era-pre: {en: "Before %s", zh-tw: "%s 年以前", ja: "%s年より前"}
+  style: {en: Names, zh-tw: 名字, ja: 名前の傾向}
+  popular: {en: Popular, zh-tw: 常見, ja: よくある名前}
+  mixed: {en: Mixed, zh-tw: 混合, ja: ほどほど}
+  rare: {en: Unusual, zh-tw: 少見, ja: 珍しい名前}
+  format: {en: Format, zh-tw: 格式, ja: 形式}
+  full: {en: First + last name, zh-tw: 名 + 姓, ja: 名 + 姓}
+  first: {en: First name only, zh-tw: 只要名字, ja: 名のみ}
+  middle: {en: Add a middle name, zh-tw: 加中間名, ja: ミドルネームを付ける}
+  count: {en: How many, zh-tw: 數量, ja: 件数}
+  generate: {en: Generate names, zh-tw: 產生名字, ja: 名前を生成}
+  again: {en: Generate again, zh-tw: 再產生一次, ja: もう一度生成}
+  copy: {en: Copy, zh-tw: 複製, ja: コピー}
+  copy-all: {en: Copy all, zh-tw: 全部複製, ja: すべてコピー}
+  copied: {en: Copied, zh-tw: 已複製, ja: コピーしました}
+  failed: {en: "Copy failed, please select and copy it manually", zh-tw: "無法複製，請手動選取複製", ja: "コピーできませんでした。手動で選択してコピーしてください"}
+  loading: {en: Loading name data..., zh-tw: 正在載入姓名資料..., ja: 名前のデータを読み込み中...}
+  load-failed: {en: "Could not load the name data. Please reload the page.", zh-tw: "無法載入姓名資料，請重新整理頁面。", ja: "名前のデータを読み込めませんでした。ページを再読み込みしてください。"}
+  hint: {en: "Click a name to copy it.", zh-tw: "點一下名字就會複製。", ja: "名前をクリックするとコピーされます。"}
+  open: {en: "Open the %s page", zh-tw: "前往%s頁面", ja: "%sのページへ"}
+  countries: {en: Name Generators by Country, zh-tw: 各國名字產生器, ja: 国別の名前ジェネレーター}
+  about: {en: "Naming Customs", zh-tw: 命名習慣, ja: 名前の習慣}
+  data: {en: "Data Source & License", zh-tw: 資料來源與授權, ja: データの出典とライセンス}
+  sources: {en: "Data Sources", zh-tw: 資料來源, ja: データの出典}
+  license: {en: License, zh-tw: 授權, ja: ライセンス}
+  how: {en: How It Works, zh-tw: 運作方式, ja: しくみ}
+  how-text:
+    en: "Each country's name list comes from its official statistics office, with the number of people who have each name. A name is picked at random in proportion to that number, so a name given to 5,000 babies shows up 100 times more often than one given to 50. Choose Unusual to give every name in the list the same chance instead. Last names are picked the same way and combined at random, so the people are made up, but every name is real."
+    zh-tw: "每個國家的名單都來自該國的官方統計機構，並附上取這個名字的人數。產生時依人數比例隨機抽選：5,000 個嬰兒取的名字，出現機率是 50 個嬰兒取的名字的 100 倍。選「少見」則讓名單裡每個名字的機率相同。姓氏也用同樣的方式抽選再隨機組合，所以人物是虛構的，但每個名字和姓氏都真實存在。"
+    ja: "各国の名前リストは、その国の統計機関が公開しているもので、それぞれの名前を持つ人数が付いています。名前はその人数に比例してランダムに選ばれるので、5,000人の赤ちゃんに付けられた名前は、50人の名前より100倍出やすくなります。「珍しい名前」を選ぶと、リスト内のすべての名前が同じ確率になります。姓も同じ方法で選んでランダムに組み合わせるため、人物は架空ですが、名前と姓はどれも実在するものです。"
+  faq: {en: FAQ, zh-tw: 常見問題, ja: よくある質問}
+  related: {en: "More Name Generators", zh-tw: 其他國家的名字產生器, ja: ほかの国の名前ジェネレーター}
+
+faq:
+  - q: {en: "Are these real names?", zh-tw: "這些是真實的名字嗎？", ja: "実在する名前ですか？"}
+    a:
+      en: "Yes. Every first and last name appears in official statistics, which only list names given to at least a few people (usually 3 to 5) to protect privacy. The combinations are random, so any match with a real person is a coincidence."
+      zh-tw: "是的。每個名字和姓氏都出現在官方統計中；為了保護隱私，官方只公布至少有幾個人（通常 3 到 5 人）使用的名字。名與姓是隨機組合的，若和真實人物同名純屬巧合。"
+      ja: "はい。名前と姓はすべて公式の統計に載っているものです。統計はプライバシー保護のため、数人（通常3〜5人）以上が使っている名前だけを公開しています。名前と姓の組み合わせはランダムなので、実在の人物と一致しても偶然です。"
+  - q: {en: "What can I use the generated names for?", zh-tw: "產生的名字可以用在哪裡？", ja: "生成した名前は何に使えますか？"}
+    a:
+      en: "Characters in novels, games and role-play, sample data for testing software, placeholder names in designs and mock-ups, or ideas when naming a baby or a pet. Pick the decade a character was born in to make the name fit their age."
+      zh-tw: "小說、遊戲、角色扮演的角色名字，測試軟體用的假資料，設計稿的範例姓名，或替寶寶、寵物取名時找靈感。選擇角色的出生年代，名字會更符合他的年紀。"
+      ja: "小説やゲーム、TRPG のキャラクター名、ソフトウェアのテスト用データ、デザインのサンプル名、赤ちゃんやペットの名前のアイデアなどに。キャラクターの生まれた年代を選ぶと、年齢に合った名前になります。"
+  - q: {en: "Why do some countries only give first names?", zh-tw: "為什麼有些國家只能產生名字？", ja: "名前だけで姓がない国があるのはなぜですか？"}
+    a:
+      en: "We only use data that the statistics office publishes under an open license. England and Wales, Ireland, France and Québec publish baby names every year but no surname statistics, so those pages generate first names only."
+      zh-tw: "我們只使用官方以開放授權公布的資料。英格蘭與威爾斯、愛爾蘭、法國和魁北克每年公布新生兒名字，但沒有公布姓氏統計，所以這幾頁只產生名字。"
+      ja: "統計機関がオープンライセンスで公開しているデータだけを使っています。イングランドとウェールズ、アイルランド、フランス、ケベックは毎年赤ちゃんの名前を公開していますが、姓の統計はないため、名前のみの生成になります。"
+  - q: {en: "Is anything sent to a server?", zh-tw: "會把資料傳到伺服器嗎？", ja: "データはサーバーに送信されますか？"}
+    a:
+      en: "No. The name list is downloaded once and the names are picked in your browser."
+      zh-tw: "不會。名單只會下載一次，名字是在你的瀏覽器裡抽選的。"
+      ja: "いいえ。名前のリストを一度ダウンロードしたら、名前の選択はすべてブラウザ内で行います。"
+
+countries:
+  usa:
+    code: US
+    name: {en: United States, zh-tw: 美國, ja: アメリカ}
+    surname: single
+    h1: {en: American Name Generator, zh-tw: 美國人名產生器, ja: アメリカ人の名前ジェネレーター}
+    title:
+      en: "American Name Generator - Random US First & Last Names · maketext.io"
+      zh-tw: "美國人名產生器 - 隨機產生美國英文名字與姓氏 · maketext.io"
+      ja: "アメリカ人の名前ジェネレーター - 英語の名前と姓をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random American names from US Census data: 2,000 common first names and the top 2,000 of 162,253 surnames, weighted by how many people have them. Copy one or all."
+      zh-tw: "依美國人口普查資料隨機產生美國人名：2,000 個常見名字，以及 162,253 個姓氏中最常見的 2,000 個，依人數加權。可單個或全部複製。"
+      ja: "アメリカの国勢調査のデータから、よくある名前 2,000 件と、162,253 件の姓のうち上位 2,000 件を人数に応じた確率で組み合わせます。1件ずつでも、まとめてでもコピーできます。"
+    about:
+      - en: "Most Americans have a first name, often a middle name, and a family name, written in that order: John Michael Smith. Children usually take the father's surname, but double-barreled and mother's surnames are legal everywhere."
+        zh-tw: "大多數美國人有名字、常有一個中間名，再加上姓，依這個順序書寫，例如 John Michael Smith。孩子通常從父姓，但用雙姓或母姓在各州都合法。"
+        ja: "アメリカ人の多くは、名前、ミドルネーム（ない人もいます）、姓の順に書きます。例：John Michael Smith。子どもはふつう父親の姓を受け継ぎますが、二重姓や母親の姓も認められています。"
+      - en: "The surnames show the country's immigration history: English names like Smith and Johnson lead, Spanish names such as Garcia, Rodriguez and Martinez are in the top 10, and German, Irish, Italian, Polish and Asian names all appear further down. The Census records surnames without accents or punctuation, so names like O'Brien and McDonald are written back with our own rules."
+        zh-tw: "姓氏反映了移民的歷史：Smith、Johnson 等英格蘭姓氏居首，Garcia、Rodriguez、Martinez 等西班牙語姓氏也進了前十名，往後還有德國、愛爾蘭、義大利、波蘭與亞洲的姓氏。人口普查記錄的姓氏沒有重音與標點，O'Brien、McDonald 這類姓氏是我們依規則還原的寫法。"
+        ja: "姓には移民の歴史が表れています。Smith や Johnson などイングランド系の姓が上位で、Garcia、Rodriguez、Martinez などスペイン語の姓もトップ10に入り、ドイツ系、アイルランド系、イタリア系、ポーランド系、アジア系の姓も続きます。国勢調査の姓にはアクセントや記号がないため、O'Brien や McDonald などは独自のルールで表記を戻しています。"
+      - en: "The first names come from the 1990 Census, which counted people of all ages, so classic names such as James, Mary, Robert and Linda are the most common."
+        zh-tw: "名字來自 1990 年的人口普查，統計的是當時所有年齡的人，所以 James、Mary、Robert、Linda 這類經典名字最常出現。"
+        ja: "名前は1990年の国勢調査によるもので、当時のあらゆる年代の人を数えているため、James、Mary、Robert、Linda のような定番の名前が多く出ます。"
+    data:
+      en: "First names: the 1990 Census list of frequent first names (4,275 female and 1,219 male names; the 1,000 most common of each are used). Last names: the 2010 Census surname list (top 2,000)."
+      zh-tw: "名字：1990 年人口普查的常見名字清單（女生 4,275 個、男生 1,219 個，各取最常見的 1,000 個）。姓氏：2010 年人口普查的姓氏清單（取前 2,000 個）。"
+      ja: "名前：1990年国勢調査のよくある名前のリスト（女性 4,275件、男性 1,219件のうち、それぞれ上位 1,000件）。姓：2010年国勢調査の姓のリスト（上位 2,000件）。"
+    sources:
+      - name: "U.S. Census Bureau, Frequently Occurring Surnames from the 1990 Census (first names)"
+        url: "https://www.census.gov/topics/population/genealogy/data/1990_census.html"
+        license: Public domain (U.S. federal government work)
+      - name: "U.S. Census Bureau, Frequently Occurring Surnames from the 2010 Census"
+        url: "https://www.census.gov/topics/population/genealogy/data/2010_surnames.html"
+        license: Public domain (U.S. federal government work)
+  uk:
+    code: GB
+    name: {en: England & Wales, zh-tw: 英國（英格蘭與威爾斯）, ja: イギリス（イングランドとウェールズ）}
+    h1: {en: British Name Generator, zh-tw: 英國名字產生器, ja: イギリス人の名前ジェネレーター}
+    title:
+      en: "British Name Generator - Random English Baby Names by Decade · maketext.io"
+      zh-tw: "英國名字產生器 - 隨機產生英國英文名字 · maketext.io"
+      ja: "イギリス人の名前ジェネレーター - 英国の名前をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random British first names from every baby registered in England and Wales from 1996 to 2025 (ONS). Choose girl or boy, the decade of birth, and popular or unusual names."
+      zh-tw: "依英國國家統計局（ONS）1996 到 2025 年英格蘭與威爾斯所有新生兒的名字，隨機產生英國名字。可選男女、出生年代，以及常見或少見的名字。"
+      ja: "イングランドとウェールズで1996〜2025年に登録された赤ちゃんの名前（英国統計局 ONS）から、イギリス人の名前をランダムに作成。性別、生まれた年代、よくある名前か珍しい名前かを選べます。"
+    about:
+      - en: "In England and Wales a child gets one or more given names and a surname, and middle names are very common. There are no official rules on which names are allowed, so spellings vary a lot: the statistics count Muhammad, Mohammed and Mohammad as different names."
+        zh-tw: "在英格蘭與威爾斯，孩子有一個或多個名字加上姓氏，有中間名的人非常多。英國沒有規定哪些名字可以用，拼法也五花八門：統計裡 Muhammad、Mohammed、Mohammad 是分開計算的。"
+        ja: "イングランドとウェールズでは、子どもに1つ以上の名前と姓を付け、ミドルネームを持つ人もとても多いです。使える名前に公式の決まりはなく、つづりもさまざまで、統計では Muhammad、Mohammed、Mohammad は別の名前として数えられています。"
+      - en: "Popular names change fast. In the 2020s Olivia, Amelia and Isla lead for girls and Muhammad, Noah and Oliver for boys, while the late 1990s were the years of Jack, Thomas, Chloe and Emily."
+        zh-tw: "熱門名字變化很快。2020 年代女生以 Olivia、Amelia、Isla 最多，男生則是 Muhammad、Noah、Oliver；1990 年代後期則是 Jack、Thomas、Chloe、Emily 的天下。"
+        ja: "人気の名前は移り変わりが早く、2020年代は女の子が Olivia、Amelia、Isla、男の子が Muhammad、Noah、Oliver の順に多い一方、1990年代後半は Jack、Thomas、Chloe、Emily の時代でした。"
+    data:
+      en: "First names of babies born in England and Wales, 1996 to 2025, by exact spelling. Names given to fewer than 3 babies in a year are not published. There are no official surname statistics for the UK, so this page generates first names only."
+      zh-tw: "1996 到 2025 年英格蘭與威爾斯新生兒的名字，依實際拼法統計，一年少於 3 人的名字不公布。英國沒有官方的姓氏統計，所以這頁只產生名字。"
+      ja: "1996〜2025年にイングランドとウェールズで生まれた赤ちゃんの名前（つづりごとの集計）。1年に3人未満の名前は公開されていません。イギリスには公式な姓の統計がないため、名前のみを生成します。"
+    sources:
+      - name: "Office for National Statistics (ONS), Baby names in England and Wales: from 1996"
+        url: "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996"
+        license: Open Government Licence v3.0
+        licenseUrl: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    credit: "Contains public sector information licensed under the Open Government Licence v3.0."
+  ireland:
+    code: IE
+    name: {en: Ireland, zh-tw: 愛爾蘭, ja: アイルランド}
+    h1: {en: Irish Name Generator, zh-tw: 愛爾蘭名字產生器, ja: アイルランド人の名前ジェネレーター}
+    title:
+      en: "Irish Name Generator - Random Irish First Names by Decade · maketext.io"
+      zh-tw: "愛爾蘭名字產生器 - 隨機產生愛爾蘭名字 · maketext.io"
+      ja: "アイルランド人の名前ジェネレーター - アイルランドの名前をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random Irish first names, from Seán and Aoife to Oisín and Fiadh, using official baby name statistics from 1964 to 2025 (CSO). Pick girl or boy and the decade of birth."
+      zh-tw: "依愛爾蘭中央統計局（CSO）1964 到 2025 年的新生兒名字統計，隨機產生愛爾蘭名字，從 Seán、Aoife 到 Oisín、Fiadh。可選男女與出生年代。"
+      ja: "アイルランド中央統計局（CSO）の1964〜2025年の赤ちゃんの名前の統計から、Seán や Aoife、Oisín、Fiadh などのアイルランドの名前をランダムに作成。性別と生まれた年代を選べます。"
+    about:
+      - en: "Irish parents pick from English names and from Irish-language names such as Oisín, Cillian, Fionn, Éabha and Fiadh, which keep the accent mark called the fada. The statistics count spellings separately, so Sean and Seán, Aoife and Aoibhe each have their own entry."
+        zh-tw: "愛爾蘭的父母會從英文名字和愛爾蘭語名字中挑選，像 Oisín、Cillian、Fionn、Éabha、Fiadh，愛爾蘭語名字會保留稱為 fada 的重音符號。統計依拼法分開計算，所以 Sean 和 Seán、Aoife 和 Aoibhe 各自是不同的名字。"
+        ja: "アイルランドでは英語の名前と、Oisín、Cillian、Fionn、Éabha、Fiadh などのアイルランド語の名前が使われ、アイルランド語の名前には fada（ファダ）と呼ばれるアクセント記号が付きます。統計はつづりごとに分かれているため、Sean と Seán、Aoife と Aoibhe はそれぞれ別の名前です。"
+      - en: "Jack was the top boys' name of both the 2000s and the 2010s. For girls, Emma and Sarah led the 2000s, Emily and Sophie the 2010s, and Grace the 2020s. Older generations are full of Mary, Patrick, John and Michael."
+        zh-tw: "2000 與 2010 年代男生最熱門的名字都是 Jack；女生在 2000 年代以 Emma、Sarah 最多，2010 年代是 Emily、Sophie，2020 年代則是 Grace。年長的世代則多半叫 Mary、Patrick、John、Michael。"
+        ja: "男の子は2000年代も2010年代も Jack が1位でした。女の子は2000年代が Emma と Sarah、2010年代が Emily と Sophie、2020年代は Grace が最も多くなっています。上の世代には Mary、Patrick、John、Michael がとても多くいます。"
+    data:
+      en: "First names of babies registered in Ireland, 1964 to 2025, with at least 3 occurrences in a year. There are no official surname statistics, so this page generates first names only."
+      zh-tw: "1964 到 2025 年愛爾蘭登記的新生兒名字，只含一年至少 3 人的名字。愛爾蘭沒有官方的姓氏統計，所以這頁只產生名字。"
+      ja: "1964〜2025年にアイルランドで登録された赤ちゃんの名前（1年に3人以上のもの）。公式な姓の統計がないため、名前のみを生成します。"
+    sources:
+      - name: "Central Statistics Office (CSO), Irish Babies' Names: tables VSA50 (boys) and VSA60 (girls)"
+        url: "https://data.cso.ie/"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Source: Central Statistics Office, Ireland. Names are sampled and combined at random by maketext.io."
+  france:
+    code: FR
+    name: {en: France, zh-tw: 法國, ja: フランス}
+    h1: {en: French Name Generator, zh-tw: 法國名字產生器, ja: フランス人の名前ジェネレーター}
+    title:
+      en: "French Name Generator - Random French First Names by Decade · maketext.io"
+      zh-tw: "法國名字產生器 - 隨機產生法文名字 · maketext.io"
+      ja: "フランス人の名前ジェネレーター - フランス語の名前をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random French first names from every birth registered in France since 1900 (INSEE). Choose girl or boy and a decade, from the Marie and Jean of the 1900s to the Louise and Gabriel of today."
+      zh-tw: "依法國國家統計局（INSEE）1900 年以來所有出生登記的名字，隨機產生法國名字。可選男女與年代，從 1900 年代的 Marie、Jean 到現在的 Louise、Gabriel。"
+      ja: "フランス国立統計経済研究所（INSEE）の1900年以降の出生記録から、フランス人の名前をランダムに作成。性別と年代を選べます。1900年代の Marie や Jean から、今の Louise や Gabriel まで。"
+    about:
+      - en: "A French person has one or more prénoms and a nom de famille. Compound first names joined with a hyphen, like Jean-Pierre, Marie-Claire and Anne-Sophie, count as a single name and were especially popular in the mid-20th century. Since 2005 parents can give their child the father's surname, the mother's, or both."
+        zh-tw: "法國人有一個或多個名字（prénom）和一個姓（nom de famille）。用連字號連接的複合名字，例如 Jean-Pierre、Marie-Claire、Anne-Sophie，算是一個名字，在 20 世紀中期特別流行。從 2005 年起，孩子可以從父姓、母姓或兩個姓都用。"
+        ja: "フランス人は1つ以上の名前（prénom）と姓（nom de famille）を持ちます。Jean-Pierre、Marie-Claire、Anne-Sophie のようにハイフンでつないだ複合名は1つの名前として扱われ、20世紀半ばに特に流行しました。2005年からは、子どもの姓を父の姓、母の姓、または両方から選べます。"
+      - en: "INSEE records names in capital letters, and civil registers often leave out accents on capitals, so both Emilie and Émilie appear in the data. We keep each spelling as recorded."
+        zh-tw: "INSEE 以大寫字母記錄名字，而戶籍登記常省略大寫字母的重音，所以資料中 Emilie 和 Émilie 都有。我們保留每一種登記的拼法。"
+        ja: "INSEE は名前を大文字で記録しており、戸籍では大文字のアクセントが省かれることが多いため、データには Emilie と Émilie の両方があります。ここでは登録されたつづりをそのまま使っています。"
+    data:
+      en: "First names given to babies born in France from 1900 to 2024, by decade. Counts are rounded to the nearest 5 and rare names are grouped out. INSEE no longer publishes surname statistics, so this page generates first names only."
+      zh-tw: "1900 到 2024 年法國出生嬰兒的名字，依年代統計。人數四捨五入到 5 的倍數，罕見的名字不列出。INSEE 已不再公布姓氏統計，所以這頁只產生名字。"
+      ja: "1900〜2024年にフランスで生まれた赤ちゃんの名前を年代別に集計。人数は5の倍数に丸められ、まれな名前は除外されています。INSEE は姓の統計を公開していないため、名前のみを生成します。"
+    sources:
+      - name: "Insee, Fichier des prénoms (état civil), edition 2025"
+        url: "https://www.insee.fr/fr/statistiques/8894961"
+        license: Licence Ouverte / Open Licence 2.0 (Etalab)
+        licenseUrl: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    credit: "Source : Insee, Fichier des prénoms, mise à jour juin 2025. Names are sampled and combined at random by maketext.io."
+  spain:
+    code: ES
+    name: {en: Spain, zh-tw: 西班牙, ja: スペイン}
+    surname: spanish
+    h1: {en: Spanish Name Generator, zh-tw: 西班牙名字產生器, ja: スペイン人の名前ジェネレーター}
+    title:
+      en: "Spanish Name Generator - Random Names with Two Surnames · maketext.io"
+      zh-tw: "西班牙名字產生器 - 隨機產生西班牙文名字與雙姓 · maketext.io"
+      ja: "スペイン人の名前ジェネレーター - 名前と2つの姓をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random Spanish names with two surnames, like Lucía García Martínez, from Spain's official statistics (INE). Pick girl or boy and the decade of birth, from before 1930 to the 2020s."
+      zh-tw: "依西班牙國家統計局（INE）的官方統計，隨機產生帶有兩個姓氏的西班牙名字，例如 Lucía García Martínez。可選男女與出生年代，從 1930 年以前到 2020 年代。"
+      ja: "スペイン国家統計局（INE）の公式統計から、Lucía García Martínez のように2つの姓を持つスペイン人の名前をランダムに作成。性別と生まれた年代（1930年より前〜2020年代）を選べます。"
+    about:
+      - en: "Spaniards have one or two given names and two surnames: traditionally the father's first surname followed by the mother's first surname, so the children of Juan García López and María Martínez Ruiz are García Martínez. Since 2017 parents may choose the order. Women keep their own surnames after marriage."
+        zh-tw: "西班牙人有一到兩個名字和兩個姓：傳統上第一個姓取自父親的第一個姓，第二個姓取自母親的第一個姓，所以 Juan García López 和 María Martínez Ruiz 的孩子姓 García Martínez。從 2017 年起父母可以自行決定順序。女性婚後也保留自己的姓。"
+        ja: "スペイン人は1〜2個の名前と2つの姓を持ちます。伝統的には父親の第1姓、母親の第1姓の順で、Juan García López と María Martínez Ruiz の子どもの姓は García Martínez になります。2017年からは両親が順番を選べるようになりました。女性は結婚後も自分の姓をそのまま使います。"
+      - en: "Compound names such as José Luis, María Carmen and Juan Carlos are very common among older generations, while today's babies get short names like Lucía, Martina, Hugo and Mateo. You will also see Catalan (Jordi, Laia, Marc) and Basque (Iker, Ainhoa, Nerea) names."
+        zh-tw: "José Luis、María Carmen、Juan Carlos 這類複合名字在年長世代非常普遍，現在的嬰兒則多取 Lucía、Martina、Hugo、Mateo 這樣簡短的名字。你也會看到加泰隆尼亞語（Jordi、Laia、Marc）與巴斯克語（Iker、Ainhoa、Nerea）的名字。"
+        ja: "José Luis、María Carmen、Juan Carlos のような複合名は上の世代にとても多く、今の赤ちゃんには Lucía、Martina、Hugo、Mateo など短い名前が人気です。カタルーニャ語（Jordi、Laia、Marc）やバスク語（Iker、Ainhoa、Nerea）の名前も出てきます。"
+    data:
+      en: "Given names: the 50 most frequent names for each decade of birth among residents of Spain (Padrón, 1 January 2022). Surnames: the most frequent first surnames (1 January 2025), about the top 600. INE publishes names in capitals without accents; we added the accents (José, María, García) for the names used here."
+      zh-tw: "名字：西班牙居民中各出生年代最常見的 50 個名字（2022 年 1 月 1 日的住民登記）。姓氏：最常見的第一姓（2025 年 1 月 1 日），約前 600 個。INE 以不含重音的大寫字母公布名字，這裡用到的名字已由我們補上重音（José、María、García）。"
+      ja: "名前：スペインの住民のうち、生まれた年代ごとに最も多い50の名前（2022年1月1日の住民登録）。姓：最も多い第1姓（2025年1月1日）の上位約600件。INE はアクセントなしの大文字で公開しているため、ここで使う名前と姓には当サイトでアクセントを付けています（José、María、García）。"
+    sources:
+      - name: "INE (Instituto Nacional de Estadística), Nombres y apellidos: nombres más frecuentes por fecha de nacimiento, frecuencia de apellidos"
+        url: "https://www.ine.es/daco/daco42/nombyapel/nombyapel2.htm"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Fuente: Sitio web del INE: www.ine.es (elaboración propia: accents added, names combined at random)."
+  quebec:
+    code: QC
+    name: {en: Québec (Canada), zh-tw: 魁北克（加拿大）, ja: ケベック（カナダ）}
+    h1: {en: French Canadian Name Generator, zh-tw: 法裔加拿大名字產生器, ja: フランス系カナダ人の名前ジェネレーター}
+    title:
+      en: "French Canadian Name Generator - Random Québec Names · maketext.io"
+      zh-tw: "法裔加拿大名字產生器 - 隨機產生魁北克名字 · maketext.io"
+      ja: "フランス系カナダ人の名前ジェネレーター - ケベックの名前をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random French Canadian first names from every baby born in Québec since 1980 (Retraite Québec): Marie-Ève and Jean-François to Florence and Édouard. Pick girl or boy and the decade."
+      zh-tw: "依魁北克退休局（Retraite Québec）1980 年以來所有新生兒的名字，隨機產生法裔加拿大名字：從 Marie-Ève、Jean-François 到 Florence、Édouard。可選男女與年代。"
+      ja: "ケベック州（Retraite Québec）の1980年以降に生まれた赤ちゃんの名前から、フランス系カナダ人の名前をランダムに作成。Marie-Ève や Jean-François から Florence、Édouard まで。性別と年代を選べます。"
+    about:
+      - en: "Québec names mix French traditions with English ones. Hyphenated names like Marie-Ève, Marie-Pier, Jean-François and Marc-André were everywhere in the 1980s, and many are unique to Québec. Recent favourites include Florence, Alice, Charlotte, Édouard, Arthur and Émile, alongside William, Liam and Noah."
+        zh-tw: "魁北克的名字融合了法語與英語的傳統。Marie-Ève、Marie-Pier、Jean-François、Marc-André 這類連字號名字在 1980 年代隨處可見，很多是魁北克特有的。近年熱門的有 Florence、Alice、Charlotte、Édouard、Arthur、Émile，也有 William、Liam、Noah。"
+        ja: "ケベックの名前はフランス語と英語の伝統が混ざっています。Marie-Ève、Marie-Pier、Jean-François、Marc-André のようなハイフン付きの名前は1980年代にとても多く、ケベック独特のものも少なくありません。最近は Florence、Alice、Charlotte、Édouard、Arthur、Émile のほか、William、Liam、Noah も人気です。"
+      - en: "Since 1981 women in Québec keep their birth name after marriage, and a child may get one parent's surname or a hyphenated double surname such as Tremblay-Gagnon."
+        zh-tw: "自 1981 年起，魁北克的女性婚後保留原本的姓，孩子可以從父母其中一方的姓，或用連字號連接的雙姓，例如 Tremblay-Gagnon。"
+        ja: "ケベックでは1981年から、女性は結婚後も生まれたときの姓を使い続けます。子どもの姓は両親のどちらかの姓、または Tremblay-Gagnon のようにハイフンでつないだ二重姓にできます。"
+    data:
+      en: "First names of babies born in Québec, 1980 to 2025 (names given fewer than 5 times a year are left out). The source list is in capitals without accents; we restore the accents from the most likely French spelling (Léa, Émile, Marie-Ève), which may be wrong for a few names. There are no surname statistics, so this page generates first names only."
+      zh-tw: "1980 到 2025 年魁北克出生嬰兒的名字（一年少於 5 人的名字不列出）。原始清單是不含重音的大寫字母，我們依最可能的法文拼法補上重音（Léa、Émile、Marie-Ève），少數名字可能不正確。沒有姓氏統計，所以這頁只產生名字。"
+      ja: "1980〜2025年にケベックで生まれた赤ちゃんの名前（1年に5人未満の名前は除外）。元のリストはアクセントなしの大文字のため、最も一般的なフランス語のつづりからアクセントを補っています（Léa、Émile、Marie-Ève）。一部の名前では正しくない場合があります。姓の統計がないため、名前のみを生成します。"
+    sources:
+      - name: "Retraite Québec, Banque de prénoms – Filles / Garçons (Données Québec)"
+        url: "https://www.donneesquebec.ca/recherche/dataset/banque-de-prenoms-filles"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Source: Retraite Québec, Banque de prénoms. Accents restored and names sampled at random by maketext.io."
+  norway:
+    code: NO
+    name: {en: Norway, zh-tw: 挪威, ja: ノルウェー}
+    surname: single
+    h1: {en: Norwegian Name Generator, zh-tw: 挪威名字產生器, ja: ノルウェー人の名前ジェネレーター}
+    title:
+      en: "Norwegian Name Generator - Random First & Last Names · maketext.io"
+      zh-tw: "挪威名字產生器 - 隨機產生挪威名字與姓氏 · maketext.io"
+      ja: "ノルウェー人の名前ジェネレーター - 名前と姓をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random Norwegian names like Ingrid Hansen or Magnus Berg from Statistics Norway: baby names by decade since 1945 and the 2,000 most common surnames. Copy one or all."
+      zh-tw: "依挪威統計局（SSB）的資料隨機產生挪威人名，例如 Ingrid Hansen、Magnus Berg：1945 年以來各年代的新生兒名字，以及最常見的 2,000 個姓氏。可單個或全部複製。"
+      ja: "ノルウェー統計局（SSB）のデータから、Ingrid Hansen や Magnus Berg のようなノルウェー人の名前をランダムに作成。1945年以降の年代別の赤ちゃんの名前と、よくある姓 2,000件を使います。"
+    about:
+      - en: "Norwegians have a first name, sometimes a middle name, and a surname. The most common surnames end in -sen (Hansen, Johansen, Olsen), left over from patronymics meaning son of Hans or son of Johan. Many others are old farm names such as Haugen, Berg, Bakken and Dahl."
+        zh-tw: "挪威人有名字、有時有中間名，再加上姓。最常見的姓以 -sen 結尾（Hansen、Johansen、Olsen），源自「Hans 之子」、「Johan 之子」的父名；另有許多來自古老農莊的名稱，例如 Haugen、Berg、Bakken、Dahl。"
+        ja: "ノルウェー人は名前、場合によってはミドルネーム、そして姓を持ちます。最も多い姓は -sen で終わるもの（Hansen、Johansen、Olsen）で、「Hans の息子」「Johan の息子」という父称の名残です。そのほか Haugen、Berg、Bakken、Dahl のような古い農場の名前に由来する姓も多くあります。"
+      - en: "Norwegian names use the letters æ, ø and å. Emma, Nora and Olivia lead for girls and Noah, Emil and Oliver for boys in the 2020s, while the 1950s were full of Anne, Kari, Jan and Per."
+        zh-tw: "挪威名字會用到 æ、ø、å 這幾個字母。2020 年代女生以 Emma、Nora、Olivia 居首，男生則是 Noah、Emil、Oliver；1950 年代則到處都是 Anne、Kari、Jan、Per。"
+        ja: "ノルウェーの名前には æ、ø、å の文字が使われます。2020年代は女の子が Emma、Nora、Olivia、男の子が Noah、Emil、Oliver の順に多く、1950年代は Anne、Kari、Jan、Per がとても多くいました。"
+    data:
+      en: "First names: names given to at least 4 babies a year in Norway, 1945 to 2025, by decade. Surnames: names used by 200 or more people (latest year), top 2,000."
+      zh-tw: "名字：1945 到 2025 年挪威一年至少 4 個嬰兒取的名字，依年代統計。姓氏：最新一年 200 人以上使用的姓，取前 2,000 個。"
+      ja: "名前：1945〜2025年にノルウェーで1年に4人以上の赤ちゃんに付けられた名前（年代別）。姓：最新の年に200人以上が使っている姓の上位 2,000件。"
+    sources:
+      - name: "Statistics Norway (SSB), table 10467: Born persons, by girls' name and boys' name"
+        url: "https://www.ssb.no/en/statbank/table/10467"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+      - name: "Statistics Norway (SSB), table 12891: Last names used by 200 persons or more"
+        url: "https://www.ssb.no/en/statbank/table/12891"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Source: Statistics Norway. Names are sampled and combined at random by maketext.io."
+  finland:
+    code: FI
+    name: {en: Finland, zh-tw: 芬蘭, ja: フィンランド}
+    surname: single
+    middle: true
+    h1: {en: Finnish Name Generator, zh-tw: 芬蘭名字產生器, ja: フィンランド人の名前ジェネレーター}
+    title:
+      en: "Finnish Name Generator - Random Finnish First & Last Names · maketext.io"
+      zh-tw: "芬蘭名字產生器 - 隨機產生芬蘭名字與姓氏 · maketext.io"
+      ja: "フィンランド人の名前ジェネレーター - 名前と姓をランダム生成 · maketext.io"
+    desc:
+      en: "Generate random Finnish names like Juha Tapani Korhonen from the Finnish population register (DVV): first names, middle names and the 2,000 most common surnames. Copy one or all."
+      zh-tw: "依芬蘭人口登記（DVV）的資料隨機產生芬蘭人名，例如 Juha Tapani Korhonen：包含名字、中間名與最常見的 2,000 個姓氏。可單個或全部複製。"
+      ja: "フィンランドの住民登録（DVV）のデータから、Juha Tapani Korhonen のようなフィンランド人の名前をランダムに作成。名前、ミドルネーム、よくある姓 2,000件を使います。"
+    about:
+      - en: "Most Finns have two or three given names, but only the first one is used day to day; the others work like middle names. Turn on Add a middle name to get names like Anne Marjatta Virtanen."
+        zh-tw: "大多數芬蘭人有兩到三個名字，但平常只用第一個，其他的就像中間名。勾選「加中間名」就會產生像 Anne Marjatta Virtanen 這樣的名字。"
+        ja: "フィンランド人の多くは2〜3個の名前を持ちますが、ふだん使うのは最初の1つで、残りはミドルネームのような扱いです。「ミドルネームを付ける」をオンにすると Anne Marjatta Virtanen のような名前になります。"
+      - en: "Typical Finnish surnames end in -nen (Korhonen, Virtanen, Mäkinen) or -la / -lä (Mäkelä), and use the letters ä and ö. Many Finnish families took these names in the early 1900s, when Swedish surnames were replaced with Finnish ones."
+        zh-tw: "典型的芬蘭姓氏以 -nen（Korhonen、Virtanen、Mäkinen）或 -la / -lä（Mäkelä）結尾，並會用到 ä、ö 兩個字母。許多芬蘭家庭在 1900 年代初期把瑞典語的姓改成芬蘭語，才有了這些姓。"
+        ja: "フィンランドの典型的な姓は -nen（Korhonen、Virtanen、Mäkinen）や -la / -lä（Mäkelä）で終わり、ä や ö の文字が使われます。こうした姓の多くは、1900年代初めにスウェーデン語の姓をフィンランド語に改めた際に生まれました。"
+    data:
+      en: "The Finnish Population Information System counts first names, other given names and surnames of everyone registered, all ages together (extract of 4 August 2026), so classic names like Juha, Timo, Anne and Päivi come up often. Names with fewer than 5 holders (20 for surnames) are not published."
+      zh-tw: "芬蘭人口資訊系統統計所有登記者的第一個名字、其他名字與姓氏，不分年齡（2026 年 8 月 4 日的資料），所以 Juha、Timo、Anne、Päivi 這類經典名字很常出現。少於 5 人（姓氏少於 20 人）的名字不公布。"
+      ja: "フィンランドの住民情報システムに登録された全員の第1名、その他の名前、姓を年齢を問わず集計したもの（2026年8月4日時点）なので、Juha、Timo、Anne、Päivi のような定番の名前がよく出ます。5人未満の名前（姓は20人未満）は公開されていません。"
+    sources:
+      - name: "Digital and Population Data Services Agency (DVV), Väestötietojärjestelmän suomalaisten nimiaineistot"
+        url: "https://www.avoindata.fi/data/en_GB/dataset/none"
+        license: CC BY 4.0
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    credit: "Source: Digital and Population Data Services Agency, name data of 4 August 2026. Names are sampled and combined at random by maketext.io."

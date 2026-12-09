@@ -1,0 +1,373 @@
+//- module
+// 符號區共用模板 ( S1 ): src/pug/symbols/_mixins.pug, 一般符號頁與區首頁. 互動在 src/ls/symbols/index.ls
+// 頂部沿用 .mt-prompt-hero ( prompts.styl ), 這裡只調整說明的寬度
+#landing.mt-sym-hero
+  .mt-effect-desc
+    max-width: 720px
+    margin-left: auto
+    margin-right: auto
+
+// 內容: 比一般 #info 的字小 ( 符號格子多, 需要寬一點 )
+#info > .inner.mt-sym-info
+  font-size: 1.25em
+  max-width: 1120px
+  h2
+    font-size: 1.7rem
+  h3
+    font-size: 1.25rem
+@media(max-width: 576px)
+  #info > .inner.mt-sym-info
+    width: auto
+    padding: 0 12px
+    font-size: 1.05em
+    h2
+      font-size: 1.4rem
+
+// 搜尋時以 hidden 隱藏 ( .mt-sym 等設了 display, 要蓋過 )
+.mt-sym-info [hidden]
+  display: none !important
+
+// 搜尋框與分類跳轉: 捲動時固定在上方
+.mt-sym-bar
+  position: sticky
+  top: 0
+  z-index: 10
+  margin: -8px -12px 12px
+  padding: 10px 12px 8px
+  background: rgba(255,255,255,.94)
+  backdrop-filter: blur(6px)
+  border-radius: 0 0 12px 12px
+  box-shadow: 0 4px 14px rgba(0,0,0,.06)
+  .mt-sym-search
+    position: relative
+    .fa
+      position: absolute
+      left: 14px
+      top: 50%
+      transform: translateY(-50%)
+      color: #999
+      font-size: 16px
+    input
+      height: 42px
+      padding-left: 38px
+      border-radius: 21px
+      font-size: 16px
+  .mt-sym-chips
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    margin-top: 8px
+    a
+      display: inline-block
+      padding: 2px 12px
+      border: 1px solid #ccc
+      border-radius: 14px
+      background: #fff
+      color: #333
+      font-size: 14px
+      line-height: 22px
+      white-space: nowrap
+      text-decoration: none
+      &:hover
+        border-color: #343a40
+        background: #343a40
+        color: #fff
+// 手機: 分類改為橫向捲動的一列, 不佔太多高度
+@media(max-width: 576px)
+  .mt-sym-bar
+    margin-left: -12px
+    margin-right: -12px
+    .mt-sym-chips
+      flex-wrap: nowrap
+      overflow-x: auto
+      padding-bottom: 4px
+      -webkit-overflow-scrolling: touch
+
+.mt-sym-hint
+  font-size: 14px
+  margin: 0 0 8px
+
+// 分類與符號格子
+.mt-sym-group, .mt-sym-block
+  scroll-margin-top: 130px
+.mt-sym-group
+  margin-bottom: 28px
+  .mt-sym-gname
+    margin-bottom: 4px
+  .mt-sym-gdesc
+    font-size: .8em
+    color: #666
+    margin-bottom: 10px
+.mt-sym-block
+  margin-bottom: 20px
+  .mt-sym-bname
+    display: flex
+    align-items: baseline
+    justify-content: space-between
+    padding-bottom: 6px
+    border-bottom: 2px solid #343a40
+    margin-bottom: 14px
+    a
+      color: inherit
+    .mt-sym-more
+      font-size: 15px
+      font-weight: normal
+      color: #007bff
+.mt-sym-grid
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr))
+  gap: 6px
+.mt-sym
+  position: relative
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  min-height: 56px
+  padding: 4px
+  border: 1px solid #e2e5e8
+  border-radius: 8px
+  background: #fff
+  color: #222
+  cursor: pointer
+  font: inherit
+  line-height: 1.2
+  transition: transform .15s, box-shadow .15s, border-color .15s, background .15s
+  &:hover, &:focus-visible
+    border-color: #343a40
+    box-shadow: 0 4px 10px rgba(0,0,0,.12)
+    transform: translateY(-2px)
+    outline: none
+  &.copied
+    background: #e8f7ee
+    border-color: #28a745
+  .mt-sym-c
+    font-size: 28px
+    // 組合字 / 很寬的符號不要撐開格子
+    max-width: 100%
+    overflow: hidden
+    white-space: pre
+  .mt-sym-n
+    margin-top: 2px
+    font-size: 13px
+    color: #444
+    text-align: center
+    line-height: 1.25
+  .mt-sym-u
+    font-size: 11px
+    color: #999
+    font-family: Menlo, Consolas, monospace
+  // 看不見的字元: 以底色標出寬度 ( 寬度為 0 時是一條線 )
+  &.is-inv .mt-sym-c
+    font-size: 28px
+    line-height: 1
+  .mt-sym-w
+    display: inline-block
+    min-width: 2px
+    min-height: 28px
+    vertical-align: middle
+    background: rgba(255, 99, 132, .35)
+    border-left: 1px solid #e0405e
+    border-right: 1px solid #e0405e
+  // 最近複製裡的看不見字元以碼位顯示
+  &.is-code .mt-sym-c
+    font-size: 11px !important
+    color: #e0405e
+    font-family: Menlo, Consolas, monospace
+// 寬的卡片 ( layout: list ): 符號, 名稱, 碼位
+.mt-sym-grid.mt-sym-list
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))
+  gap: 8px
+  .mt-sym
+    min-height: 104px
+    padding: 8px 6px
+
+@media(max-width: 576px)
+  .mt-sym-grid
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr))
+    gap: 5px
+  .mt-sym
+    min-height: 48px
+    .mt-sym-c
+      font-size: 24px
+  .mt-sym-grid.mt-sym-list
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr))
+    gap: 6px
+    .mt-sym
+      min-height: 88px
+      padding: 6px 4px
+    .mt-sym-n
+      font-size: 12px
+
+// 最近複製
+.mt-sym-recent
+  margin-bottom: 16px
+  padding: 10px 12px
+  border-radius: 10px
+  background: rgba(255,255,255,.7)
+  border: 1px dashed #ccc
+  .mt-sym-recent-head
+    display: flex
+    align-items: center
+    justify-content: space-between
+    margin-bottom: 6px
+    font-size: 15px
+  .mt-sym-clear
+    font-size: 14px
+    padding: 0
+  .mt-sym-grid
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr))
+  .mt-sym
+    min-height: 44px
+    .mt-sym-c
+      font-size: 22px
+
+.mt-sym-none
+  font-size: .9em
+  text-align: center
+  padding: 24px 0
+
+// 頁尾說明
+.mt-sym-seo
+  margin-top: 48px
+  h2
+    margin-top: 36px
+  h3
+    margin-top: 20px
+  p
+    font-size: .9em
+  kbd
+    font-size: .8em
+.mt-sym-related
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  a
+    padding: 6px 14px
+    border-radius: 18px
+    background: #fff
+    border: 1px solid #ddd
+    font-size: .8em
+    color: #333
+    text-decoration: none
+    &:hover
+      border-color: #343a40
+
+// 複製提示: 畫面下方中央
+.mt-sym-toast
+  position: fixed
+  left: 50%
+  bottom: 72px
+  z-index: 2000
+  display: flex
+  align-items: center
+  gap: 12px
+  max-width: calc(100vw - 32px)
+  padding: 10px 18px
+  border-radius: 12px
+  background: #222
+  color: #fff
+  font-size: 15px
+  box-shadow: 0 8px 24px rgba(0,0,0,.25)
+  opacity: 0
+  pointer-events: none
+  transform: translate(-50%, 16px)
+  transition: opacity .2s, transform .2s
+  &.on
+    opacity: 1
+    transform: translate(-50%, 0)
+  .mt-sym-toast-c
+    font-size: 28px
+    line-height: 1
+    white-space: pre
+  small
+    color: #aaa
+    font-family: Menlo, Consolas, monospace
+// 說明裡的純文字範例 ( 框線等 )
+.mt-sym-seo .mt-sym-pre
+  display: inline-block
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace
+  font-size: .85em
+  line-height: 1.2
+  padding: 10px 14px
+  background: #fff
+  border: 1px solid #ddd
+  border-radius: 8px
+// 空白與隱形字元頁的「重複複製」 ( pug/symbols/invisible.pug )
+.mt-sym-repeat
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 8px
+  margin-bottom: 20px
+  padding: 10px 12px
+  background: #fff
+  border-radius: 10px
+  box-shadow: 0 2px 10px rgba(0,0,0,.06)
+  font-size: 15px
+  select
+    width: auto
+    max-width: 100%
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 200px
+  input
+    width: 72px
+  .mt-sym
+    display: inline-block
+    min-height: 0
+    padding: 4px 14px
+    border: 0
+    background: #343a40
+    color: #fff
+    &:hover
+      transform: none
+      background: #000
+    &.copied
+      background: #28a745
+// 區首頁 ( pug/symbols/index.pug ): 各符號頁的卡片, 上面是幾個範例符號
+.mt-sym-home > h2
+  margin-top: 12px
+.mt-sym-cards
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+  gap: 14px
+  margin-bottom: 20px
+.mt-sym-card
+  display: block
+  padding: 14px 16px
+  background: #fff
+  border-radius: 10px
+  box-shadow: 0 2px 10px rgba(0,0,0,.08)
+  color: #333
+  font-size: .8em
+  line-height: 1.4
+  text-decoration: none
+  transition: transform .2s, box-shadow .2s
+  &:hover
+    color: #333
+    text-decoration: none
+    transform: translateY(-3px)
+    box-shadow: 0 8px 18px rgba(0,0,0,.14)
+  b, span
+    display: block
+  .mt-sym-card-s
+    font-size: 1.5em
+    letter-spacing: .1em
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+    margin-bottom: 4px
+  .mt-sym-card-d
+    font-size: .85em
+    color: #777
+    display: -webkit-box
+    -webkit-line-clamp: 2
+    -webkit-box-orient: vertical
+    overflow: hidden
+@media(max-width: 576px)
+  .mt-sym-cards
+    grid-template-columns: 1fr 1fr
+    gap: 10px
+  .mt-sym-card
+    padding: 10px 12px

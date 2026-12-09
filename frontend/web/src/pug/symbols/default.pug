@@ -1,8 +1,16 @@
 //- view
-//- /symbols/ 區沒有自己 view 的頁面 ( backend/maketext/sections.ls ). 目前只有區首頁 ( 頁面列表 )
+//- /symbols/ 區沒有自己 view 的頁面 ( backend/maketext/sections.ls ): 只有資料的符號頁 ( 愛心, 箭頭 ... ).
+//- 資料格式與 mixin 用法見 symbols/_mixins.pug; 要加自己的區塊時另寫 symbols/<page>.pug 組合那些 mixin
 extends /modules/mt/base.pug
 include /modules/mt/section.pug
+include /symbols/_mixins.pug
 block body
-  +sectionIndex()
-  +nbr(5)
-  include /modules/mt/footer.pug
+  if page.key == "index"
+    +sectionIndex()
+    +nbr(5)
+    include /modules/mt/footer.pug
+  else
+    +symPage()
+block script
+  if page.key != "index"
+    +symScript()

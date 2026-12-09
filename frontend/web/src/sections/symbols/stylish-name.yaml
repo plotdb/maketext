@@ -1,0 +1,108 @@
+# 名字裝飾產生器 /symbols/stylish-name/ ( view: src/pug/symbols/stylish-name.pug, 產生器: src/ls/symbols/stylish-name.ls )
+# decos: 前後裝飾, %s 是名字的位置 ( 可含空白 ). 產生器把名字 ( 套用選的字型 ) 放進每一個裝飾
+# groups: 下方的裝飾符號 ( 一般符號頁格式, 見 src/pug/symbols/_mixins.pug )
+langs: [zh-tw, ja]
+order: 15
+name: {en: "Stylish Name Generator", zh-tw: "名字裝飾產生器", ja: "名前デコ"}
+h1: {en: "Stylish Name Generator: Fancy Name Symbols", zh-tw: "名字裝飾產生器: 遊戲暱稱花式符號", ja: "名前デコ ジェネレーター: おしゃれな名前の記号"}
+title: {en: "Stylish Name Generator ꧁༺ Fancy Name Symbols for Games ༻꧂ · maketext.io", zh-tw: "名字裝飾產生器 ꧁༺ 遊戲暱稱花式符號複製 ༻꧂ · maketext.io", ja: "名前 装飾 記号ジェネレーター ꧁꧂ おしゃれなニックネーム作成 · maketext.io"}
+desc: {en: "Type your name and get dozens of stylish versions: ꧁ Name ꧂, ★彡 Name 彡★, 『 Name 』 with fancy letters like 𝓝𝓪𝓶𝓮 and 𝐍𝐚𝐦𝐞. For game nicknames, Free Fire, PUBG, Discord and Instagram. Click to copy.", zh-tw: "輸入名字, 馬上產生幾十種花式暱稱: ꧁ 名字 ꧂、★彡 名字 彡★、『 名字 』, 英文還能換成 𝓝𝓪𝓶𝓮、𝐍𝐚𝐦𝐞 等字體. 適合遊戲暱稱、Discord、IG, 點一下就複製.", ja: "名前を入力すると ꧁ 名前 ꧂、★彡 名前 彡★、『 名前 』 などのおしゃれな飾り付きの名前がたくさんできます. 英字は 𝓝𝓪𝓶𝓮 や 𝐍𝐚𝐦𝐞 などの書体にも. ゲームのニックネームや Discord、Instagram に. クリックでコピー."}
+sample: "꧁ ꧂ ★彡 『 』 ༺ ༻"
+decos:
+  - "꧁ %s ꧂"
+  - "꧁༺ %s ༻꧂"
+  - "꧁★ %s ★꧂"
+  - "༺ %s ༻"
+  - "★彡 %s 彡★"
+  - "☆彡 %s 彡☆"
+  - "『 %s 』"
+  - "「 %s 」"
+  - "【 %s 】"
+  - "〖 %s 〗"
+  - "《 %s 》"
+  - "꒰ %s ꒱"
+  - "꒰ა %s ໒꒱"
+  - "ʚ %s ɞ"
+  - "ʚ♡ɞ %s ʚ♡ɞ"
+  - "♡ %s ♡"
+  - "❥ %s"
+  - "⋆˚✿˖° %s ⋆˚✿˖°"
+  - "✿ %s ✿"
+  - "❀ %s ❀"
+  - "✧ %s ✧"
+  - "✦ %s ✦"
+  - "⋆｡˚ %s ˚｡⋆"
+  - "☾ %s ☽"
+  - "⸜ %s ⸝"
+  - "୨୧ %s ୨୧"
+  - "ᰔ %s ᰔ"
+  - "⊹ %s ⊹"
+  - "•°• %s •°•"
+  - "°˖✧ %s ✧˖°"
+  - "▄︻デ %s ══━一"
+  - "︻╦̵̵͇̿̿̿̿╤── %s"
+  - "⚔ %s ⚔"
+  - "☠ %s ☠"
+  - "♛ %s ♛"
+  - "♔ %s ♔"
+  - "⚡ %s ⚡"
+  - "×͜× %s ×͜×"
+  - "乂 %s 乂"
+  - "亗 %s 亗"
+  - "ツ %s ツ"
+  - "ᴮᴼˢˢ %s"
+  - "ᴾᴿᴼ ✓ %s"
+  - "≛ %s ≛"
+  - "»» %s ««"
+  - "•´¯`•. %s .•´¯`•"
+  - "·.¸¸.·♩♪♫ %s ♫♪♩·.¸¸.·"
+  - ".•°¤*(¯`★´¯)*¤° %s °¤*(¯´★`¯)*¤°•."
+  - "▀▄▀▄ %s ▄▀▄▀"
+  - "◥ %s ◤"
+  - "〘 %s 〙"
+  - "⫷ %s ⫸"
+  - "ılıll %s llılı"
+groups:
+  - key: wings
+    name: {en: "Wings and Ornaments", zh-tw: "翅膀與花飾", ja: "羽・飾り"}
+    items:
+      - {c: "꧁", n: {en: "Javanese Left Rerenggan", zh-tw: "爪哇文左花飾", ja: "ジャワ文字 左飾り"}, tags: [wing, 翅膀, 羽]}
+      - {c: "꧂", n: {en: "Javanese Right Rerenggan", zh-tw: "爪哇文右花飾", ja: "ジャワ文字 右飾り"}, tags: [wing, 翅膀, 羽]}
+      - {c: "༺", n: {en: "Tibetan Ang Khang Gyon", zh-tw: "藏文左括號", ja: "チベット文字 左括弧"}}
+      - {c: "༻", n: {en: "Tibetan Ang Khang Gyas", zh-tw: "藏文右括號", ja: "チベット文字 右括弧"}}
+      - "꧁༺ ༻꧂ ꧁★ ★꧂ ༒ ࿐ ࿔ ࿇ ࿈ ⸙ ⚜ ❦ ❧ ☙ ꕥ ꕤ ✾"
+  - key: stars
+    name: {en: "Stars and Crowns", zh-tw: "星星與皇冠", ja: "星・王冠"}
+    items: "★彡 彡★ ☆彡 彡☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ⋆ ✶ ✵ ♛ ♚ ♔ ♕ ♜ 👑 ♤ ♧ ♡ ♢ ♠ ♣ ♥ ♦"
+  - key: brackets
+    name: {en: "Brackets", zh-tw: "括號", ja: "括弧"}
+    items: "『 』 「 」 【 】 〖 〗 《 》 〈 〉 〘 〙 〚 〛 ⟦ ⟧ ⟪ ⟫ ⦃ ⦄ ⦅ ⦆ ꒰ ꒱ ⸜ ⸝ ⫷ ⫸ ⌈ ⌋ « » ‹ ›"
+  - key: gamer
+    name: {en: "Gamer Symbols", zh-tw: "遊戲常用", ja: "ゲーム向け"}
+    items: "乂 亗 ツ 彡 ×͜× ⚔ ☠ ⚡ ♆ ☬ ⚚ ♰ ✞ ✟ ⛧ ⸸ ☯ ⌖ ◥ ◤ ▄︻デ══━一 ︻╦̵̵͇̿̿̿̿╤── ᴮᴼˢˢ ᴾᴿᴼ ᴳᴼᴰ ᴷᴵᴺᴳ ᵀᴴᴱ ˢᴴᴼᵀ ✓ ✔ ≛ »» ««"
+  - key: cute
+    name: {en: "Cute", zh-tw: "可愛", ja: "かわいい"}
+    items: "ʚ ɞ ʚ♡ɞ ꒰ა ໒꒱ ୨୧ ᰔ ⊹ ˚ ₊ ⋆ ˖ ° ✿ ❀ ♡ ❥ ღ ε♡з ⑅ ꕤ ☾ ☽ ˗ˏˋ ˎˊ˗"
+about:
+  - h: {en: "How the Name Generator Works", zh-tw: "名字產生器怎麼用", ja: "名前デコの使い方"}
+    p:
+      en: "Type your name in the box. Each card shows your name inside a different decoration; click a card to copy it. The letter style buttons turn English letters and numbers into Unicode look-alikes such as 𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽, 𝐁𝐨𝐥𝐝 or ꜱᴍᴀʟʟ ᴄᴀᴘꜱ. Chinese, Japanese and Korean characters stay as they are, but all the decorations still work with them.\n\nFor more letter styles see the <a href=\"/fancy/\">fancy text generator</a>; for single symbols see <a href=\"/symbols/cute/\">cute symbols</a> and the symbols below."
+      zh-tw: "在輸入框打上名字, 每張卡片會把名字放進不同的裝飾, 點一下就複製. 字型按鈕會把英文字母和數字換成 Unicode 裡長得像的字元, 例如 𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽、𝐁𝐨𝐥𝐝、ꜱᴍᴀʟʟ ᴄᴀᴘꜱ. 中文、日文、韓文不會被轉換, 但所有裝飾一樣可以用.\n\n更多英文字體請看<a href=\"/fancy/\">花式文字產生器</a>, 單一符號可以看<a href=\"/zh-tw/symbols/cute/\">可愛符號</a>和下方的符號."
+      ja: "入力欄に名前を入れると、カードごとに違う飾りで名前が表示されます. クリックするとコピーできます. 書体ボタンを押すと英字と数字が 𝓑𝓸𝓵𝓭 𝓢𝓬𝓻𝓲𝓹𝓽、𝐁𝐨𝐥𝐝、ꜱᴍᴀʟʟ ᴄᴀᴘꜱ のような Unicode の似た文字に変わります. 日本語・中国語・韓国語の文字はそのままですが、飾りはすべて使えます.\n\nほかの書体は<a href=\"/fancy/\">おしゃれ文字ジェネレーター</a>、記号単体は<a href=\"/ja/symbols/cute/\">かわいい記号</a>と下の一覧をどうぞ."
+faq:
+  - q: {en: "Can I use these names in Free Fire, PUBG or other games?", zh-tw: "可以用在 Free Fire、PUBG 等遊戲嗎?", ja: "荒野行動や PUBG などのゲームで使えますか?"}
+    a:
+      en: "Most games accept many of these symbols, but each game has its own name length limit and list of allowed characters. If the game rejects a name, try a shorter decoration, or one made of common symbols like ★ 『 』 or 彡."
+      zh-tw: "多數遊戲接受大部分符號, 但每款遊戲都有自己的長度限制和可用字元. 如果名字被拒絕, 改用短一點的裝飾, 或 ★、『 』、彡 這類常見符號."
+      ja: "多くのゲームで使えますが、名前の長さや使える文字はゲームごとに違います. 名前が通らない場合は短い飾りや、★・『 』・彡 のような一般的な記号を使ってみてください."
+  - q: {en: "Why do some letters not change?", zh-tw: "為什麼有些字沒有變?", ja: "変わらない文字があるのはなぜ?"}
+    a:
+      en: "Unicode only has look-alike versions for A to Z and 0 to 9 (and not every style has numbers or every letter), so other characters are kept as they are."
+      zh-tw: "Unicode 只有 A 到 Z 和 0 到 9 的花式版本 ( 而且不是每種字型都有數字或每個字母 ), 其他字元就保持原樣."
+      ja: "Unicode に似た文字があるのは A〜Z と 0〜9 だけで (書体によっては数字や一部の文字がありません)、それ以外の文字はそのまま残ります."
+  - q: {en: "Will the name look the same for other players?", zh-tw: "其他玩家看到的會一樣嗎?", ja: "ほかの人にも同じように見えますか?"}
+    a:
+      en: "Usually yes on phones. Rare symbols can show as boxes on older devices or in games with limited fonts, so check how it looks after you save it."
+      zh-tw: "手機上通常一樣. 少見的符號在舊裝置或字型有限的遊戲裡可能變成方框, 存好名字後看一下比較保險."
+      ja: "スマホならほぼ同じに見えます. 珍しい記号は古い端末やフォントが少ないゲームでは □ になることがあるので、保存後に確認してください."
+related: [cute, kaomoji, bio, dividers, stars, hearts]

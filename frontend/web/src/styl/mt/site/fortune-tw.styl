@@ -1,0 +1,402 @@
+//- module
+// 擲筊與求籤 ( F1: /fortune/moon-blocks/, /fortune/fortune-sticks/ 與每首籤詩頁, src/pug/fortune/ )
+// 頁面骨架沿用 prompts.styl 的精簡頂部 ( .mt-prompt-hero ) 與內文 ( .mt-prompt-info ), 這裡只有工具區與籤詩
+$fw-red = #8e1b10
+$fw-gold = #b8862b
+$fw-paper = #f6ead2
+
+#landing.fw-hero
+  .fw-tool
+    display: flex
+    gap: 20px
+    max-width: 1100px
+    margin: 0 auto
+    align-items: flex-start
+  // 擲筊畫面 ( canvas 由 js 放進來, 填滿這個區塊 )
+  .fw-stage
+    position: relative
+    flex-grow: 1
+    flex-shrink: 1
+    min-width: 0
+    aspect-ratio: 16 / 10
+    border-radius: 12px
+    overflow: hidden
+    background: #3b130c
+    box-shadow: 0 6px 24px rgba(0,0,0,.25)
+    cursor: pointer
+    outline: none
+    -webkit-tap-highlight-color: transparent
+    &:focus-visible
+      box-shadow: 0 0 0 3px $fw-gold, 0 6px 24px rgba(0,0,0,.25)
+    &.busy
+      cursor: progress
+  .fw-stage-hint
+    position: absolute
+    left: 50%
+    bottom: 14px
+    transform: translateX(-50%)
+    padding: 4px 14px
+    border-radius: 16px
+    background: rgba(0,0,0,.45)
+    color: #fff
+    font-size: 14px
+    pointer-events: none
+    transition: opacity .4s
+  .fw-stage.tossed .fw-stage-hint
+    opacity: 0
+  .fw-sound
+    position: absolute
+    right: 10px
+    top: 10px
+    width: 36px
+    height: 36px
+    border: 0
+    border-radius: 50%
+    background: rgba(0,0,0,.4)
+    color: #fff
+    font-size: 16px
+    cursor: pointer
+    &:hover
+      background: rgba(0,0,0,.6)
+  .fw-panel
+    width: 360px
+    flex-shrink: 0
+    background: #fff
+    border-radius: 12px
+    padding: 16px
+    box-shadow: 0 2px 12px rgba(0,0,0,.1)
+    font-size: 16px
+    color: #333
+  .fw-label
+    display: block
+    font-size: 14px
+    color: #666
+    margin-bottom: 4px
+  .form-control
+    border-radius: 8px
+  .fw-mode
+    display: flex
+    gap: 16px
+    margin: 10px 0
+    font-size: 15px
+    label
+      margin: 0
+      cursor: pointer
+    input
+      margin-right: 5px
+  .fw-go
+    background: $fw-red
+    border-color: $fw-red
+    color: #fff
+    font-size: 18px
+    font-weight: 600
+    border-radius: 8px
+    padding: 10px
+    &:hover
+      background: #a8241a
+    &:disabled
+      opacity: .7
+  .fw-result
+    margin-top: 12px
+    min-height: 120px
+    transition: opacity .2s
+    &.fw-wait
+      opacity: .35
+  .fw-empty
+    color: #999
+    text-align: center
+    padding: 40px 0
+  .fw-r
+    border-radius: 10px
+    padding: 12px 14px
+    background: $fw-paper
+    border: 1px solid #e5d3ae
+    p
+      margin: 6px 0 0
+  .fw-r-name
+    font-size: 30px
+    font-weight: 900
+    font-family: "Noto Serif TC", "Noto Serif JP", "Songti TC", serif
+    color: $fw-red
+    line-height: 1.2
+  .fw-r-yin .fw-r-name
+    color: #4a3a30
+  .fw-r-xiao .fw-r-name
+    color: #b46a12
+  .fw-r-face
+    font-size: 14px
+    color: #7a6655
+  .fw-r-three
+    font-size: 20px
+    letter-spacing: 4px
+    color: $fw-red
+  .fw-r-short
+    font-weight: 600
+  .fw-r-desc
+    font-size: 14px
+    line-height: 1.55
+    color: #555
+  .fw-hist
+    display: flex
+    flex-wrap: wrap
+    gap: 4px
+    margin-top: 8px
+  .fw-dot
+    width: 12px
+    height: 12px
+    border-radius: 50%
+    background: #ccc
+    &.fw-sheng
+      background: $fw-red
+    &.fw-xiao
+      background: #e3a33b
+    &.fw-yin
+      background: #4a3a30
+    &.fw-li
+      background: $fw-gold
+  .fw-actions
+    display: flex
+    gap: 6px
+    flex-wrap: wrap
+    margin-top: 10px
+    .btn
+      border-radius: 8px
+  .fw-note
+    margin-top: 10px
+    font-size: 12px
+    color: #999
+  // 求籤: 步驟
+  .fw-steps
+    display: flex
+    gap: 4px
+    margin: 0 0 12px
+    padding: 0
+    list-style: none
+    font-size: 13px
+    li
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      text-align: center
+      padding: 4px 0
+      border-radius: 6px
+      background: #f1ede6
+      color: #999
+      &.on
+        background: $fw-red
+        color: #fff
+      &.done
+        background: #ead9c0
+        color: #7a6655
+  .fw-msg
+    font-size: 15px
+    line-height: 1.55
+    margin: 10px 0
+    min-height: 2.6em
+  .fw-skip
+    display: block
+    margin-top: 8px
+    font-size: 13px
+    text-align: center
+    color: #888
+@media(max-width: 900px)
+  #landing.fw-hero
+    .fw-tool
+      display: block
+    .fw-stage
+      aspect-ratio: 4 / 3
+    .fw-panel
+      width: auto
+      margin-top: 14px
+
+// 籤詩 ( 結果卡與每首的子頁共用 )
+.fw-poem-card
+  background: $fw-paper
+  border: 1px solid #e5d3ae
+  border-radius: 10px
+  padding: 14px
+  color: #2a1c12
+  .fw-poem-no
+    font-size: 22px
+    font-weight: 900
+    font-family: "Noto Serif TC", "Noto Serif JP", "Songti TC", serif
+    color: $fw-red
+  .fw-poem-tone
+    display: inline-block
+    margin-left: 6px
+    padding: 0 8px
+    border-radius: 10px
+    background: $fw-red
+    color: #fff
+    font-size: 13px
+    vertical-align: 4px
+  .fw-poem-lines
+    margin: 10px 0
+    font-family: "Noto Serif TC", "Noto Serif JP", "Songti TC", serif
+    font-size: 20px
+    line-height: 1.7
+    font-weight: 600
+  .fw-poem-plain
+    font-size: 14px
+    line-height: 1.6
+    color: #4a3a30
+    margin: 0
+  a
+    color: $fw-red
+// 子頁: 直排的籤詩紙
+.fw-poem-page
+  display: flex
+  gap: 30px
+  max-width: 980px
+  margin: 0 auto
+  align-items: flex-start
+  text-align: left
+  .fw-paper
+    flex-shrink: 0
+    background: $fw-paper
+    border: 6px double $fw-gold
+    border-radius: 6px
+    padding: 20px 24px
+    box-shadow: 0 6px 24px rgba(0,0,0,.18)
+    color: #2a1c12
+    text-align: center
+    .fw-paper-no
+      font-size: 20px
+      font-weight: 900
+      color: $fw-red
+      font-family: "Noto Serif TC", "Noto Serif JP", "Songti TC", serif
+      margin-bottom: 10px
+    .fw-vert
+      writing-mode: vertical-rl
+      font-family: "Noto Serif TC", "Noto Serif JP", "Songti TC", serif
+      font-size: 30px
+      line-height: 1.9
+      font-weight: 700
+      letter-spacing: 6px
+      height: 290px
+      margin: 0 auto
+  .fw-poem-body
+    flex-grow: 1
+    flex-shrink: 1
+    min-width: 0
+    font-size: 17px
+    line-height: 1.65
+    h2
+      font-size: 20px
+      margin: 18px 0 6px
+      &:first-child
+        margin-top: 0
+    .fw-en-lines
+      font-style: italic
+      color: #4a3a30
+  .fw-actions
+    display: flex
+    gap: 6px
+    flex-wrap: wrap
+    margin-top: 16px
+    .btn
+      border-radius: 8px
+@media(max-width: 760px)
+  .fw-poem-page
+    display: block
+    .fw-paper
+      margin: 0 auto 20px
+      display: table
+      .fw-vert
+        font-size: 26px
+        height: 250px
+
+.fw-info
+  .fw-table
+    font-size: .75em
+    background: #fff
+    td, th
+      vertical-align: top
+  h3.fw-q
+    font-size: 1.15rem
+    font-weight: 700
+    margin-top: 1.2em
+  // 籤詩列表 ( 求籤頁頁尾 / 子頁 )
+  .fw-list
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr))
+    gap: 8px
+    font-size: .7em
+    a
+      display: block
+      padding: 6px 10px
+      border-radius: 8px
+      background: #fff
+      border: 1px solid #eee
+      color: #333
+      text-decoration: none
+      &:hover
+        border-color: $fw-red
+        color: $fw-red
+      b
+        color: $fw-red
+        margin-right: 4px
+      span
+        display: block
+        color: #888
+        font-size: .9em
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+  .fw-src
+    font-size: .7em
+    color: #666
+
+// 吉 / 平 / 宜守 標籤 ( 本站解讀 )
+.fw-tone-tag
+  display: inline-block
+  padding: 0 10px
+  border-radius: 10px
+  background: $fw-red
+  color: #fff
+  font-size: 14px
+  font-weight: 600
+.fw-tone-tag, .fw-poem-card .fw-poem-tone
+  &.fw-tone-1
+    background: $fw-gold
+  &.fw-tone-0
+    background: #5b4636
+.fw-poem-card
+  .fw-poem-en
+    font-size: 14px
+    font-style: italic
+    line-height: 1.5
+    color: #5b4636
+    margin: 0 0 8px
+// 子頁
+#landing.fw-hero.fw-sub
+  h1
+    margin-bottom: 20px
+  .fw-pager
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 8px
+    margin-top: 18px
+    font-size: 15px
+    a
+      color: $fw-red
+    .fw-go-sm
+      background: $fw-red
+      color: #fff
+      border-radius: 8px
+      padding: 6px 16px
+      &:hover
+        background: #a8241a
+  .fw-note
+    margin-top: 12px
+    font-size: 12px
+    color: #999
+.fw-info .fw-list a[aria-current]
+  border-color: $fw-red
+  background: $fw-paper
+@media(max-width: 760px)
+  #landing.fw-hero.fw-sub .fw-pager
+    font-size: 13px
+    .fw-go-sm
+      padding: 6px 10px

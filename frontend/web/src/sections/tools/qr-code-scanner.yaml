@@ -1,0 +1,97 @@
+# QR Code 掃描 /tools/qr-code-scanner/ ( view: src/pug/tools/qr-code-scanner.pug, js: src/ls/tools-code/scan.ls, 介面文字在 code-common.pug )
+langs: [zh-tw, ja]
+order: 20
+name: {en: QR Code Scanner, zh-tw: QR Code 掃描器, ja: QRコードリーダー}
+title:
+  en: "QR Code Scanner Online - Scan from Camera or Image, Free · maketext.io"
+  zh-tw: "線上 QR Code 掃描器 - 用相機或圖片讀取，免費 · maketext.io"
+  ja: "QRコードリーダー (オンライン) - カメラや画像から無料で読み取り · maketext.io"
+desc:
+  en: "Scan QR codes online with your camera, or read them from an uploaded or pasted image or screenshot. Shows Wi-Fi details and links without opening them. Free, private, runs in your browser."
+  zh-tw: "線上掃描 QR Code：用相機掃，或上傳、貼上圖片與截圖都能讀。會顯示 Wi-Fi 資訊與網址但不自動開啟。免費、在瀏覽器內執行，圖片不會上傳。"
+  ja: "カメラで QR コードを読み取ったり、画像やスクリーンショットをアップロード・貼り付けして読み取れます。Wi-Fi 情報やリンクは表示するだけで勝手に開きません。無料、ブラウザ内で動作し画像は送信されません。"
+h1: {en: QR Code Scanner, zh-tw: QR Code 掃描器, ja: QRコードリーダー}
+lead:
+  en: "Read a QR code with your camera, or from a photo or screenshot. Links are shown, never opened for you, so you can check them first."
+  zh-tw: "用相機掃描 QR Code，或從照片、截圖讀取。網址只會顯示、不會自動打開，讓你先確認再決定。"
+  ja: "カメラで、または写真やスクリーンショットから QR コードを読み取ります。リンクは表示するだけで自動では開かないので、先に確認できます。"
+seo:
+  - h: {en: How to Scan a QR Code Online, zh-tw: 如何線上掃描 QR Code, ja: オンラインで QR コードを読み取る方法}
+    html:
+      en: |
+        <ol>
+        <li><b>Camera:</b> click <b>Scan with camera</b>, allow access, and hold the code inside the frame. Each code found is added to the results; the camera keeps running so you can scan several in a row.</li>
+        <li><b>Image or screenshot:</b> drop an image on the box, click it to choose a file, or press <b>Ctrl+V</b> (<b>⌘V</b> on a Mac) to paste a screenshot you just took.</li>
+        <li>Copy the content with one click. For links, check the address shown before you press <b>Open link</b>.</li>
+        </ol>
+        <p>The images and the camera stream are processed entirely in your browser. Nothing is uploaded, so it is safe for Wi-Fi passwords, tickets and private documents.</p>
+      zh-tw: |
+        <ol>
+        <li><b>相機：</b>點<b>用相機掃描</b>並允許使用相機，把 QR Code 對準框內。每讀到一個就會加到結果裡，相機會持續開著，可以連續掃好幾個。</li>
+        <li><b>圖片或截圖：</b>把圖片拖到框內、點一下選擇檔案，或按 <b>Ctrl+V</b> (Mac 為 <b>⌘V</b>) 直接貼上剛截的圖。</li>
+        <li>一鍵複製內容。如果是網址，請先看清楚顯示的網域，再按<b>開啟連結</b>。</li>
+        </ol>
+        <p>圖片與相機畫面都在你的瀏覽器裡處理，不會上傳，所以掃 Wi-Fi 密碼、票券或私人文件也很安心。</p>
+      ja: |
+        <ol>
+        <li><b>カメラ：</b><b>カメラで読み取る</b>を押してカメラを許可し、枠の中に QR コードを合わせます。読み取るたびに結果へ追加され、カメラはそのまま動くので続けて何枚も読めます。</li>
+        <li><b>画像・スクリーンショット：</b>枠に画像をドロップする、クリックしてファイルを選ぶ、または <b>Ctrl+V</b> (Mac は <b>⌘V</b>) で撮ったばかりのスクリーンショットを貼り付けます。</li>
+        <li>内容はワンクリックでコピー。リンクの場合は表示されたドメインを確認してから<b>リンクを開く</b>を押してください。</li>
+        </ol>
+        <p>画像もカメラ映像もブラウザ内だけで処理され、アップロードされません。Wi-Fi のパスワードやチケット、個人的な書類でも安心です。</p>
+  - h: {en: What You Can Find in a QR Code, zh-tw: QR Code 裡可能是什麼, ja: QR コードに入っているもの}
+    html:
+      en: |
+        <ul>
+        <li><b>Links</b> (<code>https://…</code>): shown with the domain highlighted. QR codes are a common phishing trick (“quishing”), so make sure the domain is the one you expect.</li>
+        <li><b>Wi-Fi</b> (<code>WIFI:T:WPA;S:…;P:…;;</code>): we split out the network name, password and security type so you can type them on a device without a camera.</li>
+        <li><b>Contacts</b> (<code>BEGIN:VCARD</code>), <b>email</b> (<code>mailto:</code>), <b>phone</b> (<code>tel:</code>), <b>SMS</b> (<code>SMSTO:</code>) and <b>locations</b> (<code>geo:</code>): shown as text you can copy.</li>
+        <li><b>Plain text</b>: anything else, such as serial numbers, tickets or messages.</li>
+        </ul>
+        <p>Want to make your own? Try the <a href="{qrgen}">QR code generator</a>. For product barcodes, use the <a href="{barscan}">barcode scanner</a>.</p>
+      zh-tw: |
+        <ul>
+        <li><b>網址</b> (<code>https://…</code>)：會特別標出網域。QR Code 常被拿來做釣魚詐騙 (quishing)，請確認網域是你預期的那一個。</li>
+        <li><b>Wi-Fi</b> (<code>WIFI:T:WPA;S:…;P:…;;</code>)：會拆出網路名稱、密碼與加密方式，方便在沒有相機的裝置上手動輸入。</li>
+        <li><b>聯絡人</b> (<code>BEGIN:VCARD</code>)、<b>Email</b> (<code>mailto:</code>)、<b>電話</b> (<code>tel:</code>)、<b>簡訊</b> (<code>SMSTO:</code>) 與<b>地圖位置</b> (<code>geo:</code>)：以文字顯示，可以複製。</li>
+        <li><b>純文字</b>：其它內容，例如序號、票券或留言。</li>
+        </ul>
+        <p>想自己做一個？請用 <a href="{qrgen}">QR Code 產生器</a>。商品條碼請用<a href="{barscan}">條碼掃描器</a>。</p>
+      ja: |
+        <ul>
+        <li><b>リンク</b> (<code>https://…</code>)：ドメインを強調して表示します。QR コードはフィッシング (クイッシング) によく使われるので、ドメインが想定どおりか確認しましょう。</li>
+        <li><b>Wi-Fi</b> (<code>WIFI:T:WPA;S:…;P:…;;</code>)：ネットワーク名、パスワード、セキュリティを分けて表示するので、カメラのない端末にも手入力できます。</li>
+        <li><b>連絡先</b> (<code>BEGIN:VCARD</code>)、<b>メール</b> (<code>mailto:</code>)、<b>電話</b> (<code>tel:</code>)、<b>SMS</b> (<code>SMSTO:</code>)、<b>位置情報</b> (<code>geo:</code>)：テキストで表示し、コピーできます。</li>
+        <li><b>テキスト</b>：シリアル番号、チケット、メッセージなどその他の内容。</li>
+        </ul>
+        <p>自分で作るなら <a href="{qrgen}">QR コード作成ツール</a>、商品のバーコードは<a href="{barscan}">バーコードリーダー</a>をどうぞ。</p>
+faq:
+  - q: {en: Are my images uploaded?, zh-tw: 我的圖片會被上傳嗎？, ja: 画像はアップロードされますか？}
+    a:
+      en: "No. Decoding happens in your browser with its built-in barcode detector or, where that isn't available, with the open-source jsQR library served from this site. The camera stream and images never leave your device."
+      zh-tw: 不會。解碼是在你的瀏覽器裡完成，使用瀏覽器內建的條碼偵測功能；不支援時改用本站提供的開源 jsQR 函式庫。相機畫面與圖片都不會離開你的裝置。
+      ja: いいえ。デコードはブラウザ内で、ブラウザ内蔵のバーコード検出機能 (使えない場合は当サイトから配信するオープンソースの jsQR) を使って行います。カメラ映像や画像が端末の外に出ることはありません。
+  - q: {en: Why doesn't the camera start?, zh-tw: 為什麼相機打不開？, ja: カメラが起動しないのはなぜ？}
+    a:
+      en: "The browser needs your permission. If you blocked it earlier, click the camera icon in the address bar (or check the site settings) and allow it. On a phone, the camera may also be busy in another app. You can always upload or paste a photo instead."
+      zh-tw: 瀏覽器需要你的允許。如果之前按了封鎖，請點網址列上的相機圖示 (或到網站設定) 改成允許。手機上也可能是相機正被其它 App 使用。也可以改用上傳或貼上照片。
+      ja: ブラウザの許可が必要です。以前にブロックした場合は、アドレスバーのカメラアイコン (またはサイトの設定) から許可してください。スマホでは他のアプリがカメラを使用中のこともあります。写真のアップロードや貼り付けでも読み取れます。
+  - q: {en: Why can't it read my QR code?, zh-tw: 為什麼讀不到我的 QR Code？, ja: QR コードが読み取れないのはなぜ？}
+    a:
+      en: "Make sure the whole code, including a little blank border, is in the picture and in focus. Very small, blurry, low-contrast or heavily styled codes are harder to read. Crop a screenshot closer to the code and try again."
+      zh-tw: 請確認整個 QR Code (含四周一點留白) 都在畫面內且對焦清楚。太小、模糊、對比低或設計太花俏的 QR Code 比較難讀。可以把截圖裁切到 QR Code 附近再試一次。
+      ja: 周りの余白も含めてコード全体が写っていて、ピントが合っているか確認してください。小さすぎる、ぼやけている、コントラストが低い、デザインが凝りすぎたコードは読みにくくなります。スクリーンショットをコードの周りでトリミングして再度お試しください。
+  - q: {en: Is it safe to open a QR code link?, zh-tw: 打開 QR Code 裡的連結安全嗎？, ja: QR コードのリンクを開いても大丈夫？}
+    a:
+      en: "Treat it like any link from a stranger. We never open links automatically: check that the domain is the real one (for example on parking meters or in emails), and never enter passwords or card details on a site you reached from an unexpected QR code."
+      zh-tw: 請把它當成陌生人給的連結。我們不會自動開啟連結：請先確認網域是真的 (例如停車繳費機或電子郵件上的 QR Code)，也不要在透過來路不明的 QR Code 進入的網站輸入密碼或卡號。
+      ja: 知らない人からのリンクと同じように扱いましょう。当サイトはリンクを自動では開きません。ドメインが本物か (駐車場の精算機やメールに貼られたコードなど) を確認し、心当たりのない QR コードから開いたサイトでパスワードやカード番号を入力しないでください。
+  - q: {en: Can it read barcodes too?, zh-tw: 也能讀一般條碼嗎？, ja: バーコードも読めますか？}
+    a:
+      en: 'This page reads QR codes only. Use the <a href="{barscan}">barcode scanner</a> for EAN, UPC, Code 128, Data Matrix and other formats.'
+      zh-tw: '這頁只讀 QR Code。EAN、UPC、Code 128、Data Matrix 等格式請用<a href="{barscan}">條碼掃描器</a>。'
+      ja: 'このページは QR コード専用です。EAN、UPC、Code 128、Data Matrix などは<a href="{barscan}">バーコードリーダー</a>をお使いください。'
+credits:
+  en: 'Uses your browser''s built-in BarcodeDetector when available, otherwise <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0). QR Code is a registered trademark of DENSO WAVE INCORPORATED.'
+  zh-tw: '優先使用瀏覽器內建的 BarcodeDetector，不支援時改用 <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0)。QR Code 是 DENSO WAVE INCORPORATED 的註冊商標。'
+  ja: 'ブラウザ内蔵の BarcodeDetector を優先し、使えない場合は <a href="https://github.com/cozmo/jsQR" rel="nofollow noopener" target="_blank">jsQR</a> (Apache License 2.0) を使います。QR コードは株式会社デンソーウェーブの登録商標です。'

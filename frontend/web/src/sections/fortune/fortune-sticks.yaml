@@ -1,0 +1,564 @@
+# 求籤 ( 六十甲子籤 ) /fortune/fortune-sticks/ 與每首籤的子頁 /fortune/fortune-sticks/<n>/ ( 欄位見 backend/maketext/sections.ls )
+# view: src/pug/fortune/fortune-sticks.pug, 互動: static/js/fortune/tw/fortune-sticks.js
+# poems: 六十甲子籤 ( 台灣媽祖廟等常見的籤詩, 清代以前流傳的民間籤詩, 作者不詳, 公共領域 )
+#   原文: 以網路上三個轉錄版本逐首比對, 取多數 / 文意通順的用字 ( 各廟用字略有出入 ). 籤序: 第 n 籤的干支見 gz
+#   n: 籤號, gz: 干支, poem: 四句原文, tone: 本站的解讀 ( 2 吉 / 1 平 / 0 宜守 )
+#   zh: 白話解釋, en.lines: 英譯四句, en.text: 英文解釋, ja: 日文解說 — 全部為本站撰寫 ( 不引用現代解籤書或網站 )
+# 注意: 字串一律用雙引號, 裡面不要再用雙引號 ( 改用「」或單引號 )
+langs: [zh-tw, ja]
+order: 20
+name: {en: Fortune Sticks, zh-tw: 求籤, ja: 台湾のおみくじ（求籤）}
+title:
+  en: "Chinese Fortune Sticks Online - Kau Cim with 60 Jiazi Temple Poems · maketext.io"
+  zh-tw: "線上求籤 - 六十甲子籤詩與白話解籤，擲筊確認籤號 · maketext.io"
+  ja: "台湾式おみくじ（求籤）オンライン - 六十甲子籤の籤詩と意味 · maketext.io"
+desc:
+  en: "Shake a cup of fortune sticks online the Taiwanese temple way: draw a number, confirm it with the moon blocks, and read one of the 60 Jiazi temple poems with an English translation and meaning."
+  zh-tw: "線上求籤：搖籤筒抽出籤號，再擲筊確認，得到六十甲子籤的籤詩原文與白話解釋。六十首籤詩各有解說頁，結果可複製、分享或存成圖片。"
+  ja: "台湾の寺廟のおみくじ「求籤」をオンラインで。籤筒を振って番号を引き、ポエ（擲筊）で確かめてから、六十甲子籤の籤詩と日本語の解説を読めます。"
+tones:
+  "2": {en: Favorable, zh-tw: 吉, ja: 吉}
+  "1": {en: Mixed, zh-tw: 平, ja: 平}
+  "0": {en: Hold steady, zh-tw: 宜守, ja: 守}
+subs: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60"]
+poems:
+  - n: 1
+    gz: 甲子
+    tone: 2
+    poem: [日出便見風雲散, 光明清淨照世間, 一向前途通大道, 萬事清吉保平安]
+    zh: "太陽一出來，遮天的風雲就散了，光明乾淨地照遍人間。眼前的路一路通往大道，凡事順利平安。這是六十甲子籤的第一首，象徵撥雲見日：原本的疑慮會漸漸消散，按著正道往前走就好。"
+    en:
+      lines: ["The sun comes up and the wind and clouds scatter;", "clear, clean light shines over the world.", "The road ahead runs straight onto the great way;", "all things go well, and you are kept safe."]
+      text: "The first stick is a picture of clouds clearing at sunrise. Whatever has been clouding the matter will lift on its own. Keep to an honest, straightforward path and things should go smoothly."
+    ja: "日が昇れば風も雲も散り、清らかな光が世の中を照らす。行く先の道は大きな通りへまっすぐ続き、何事も順調で無事に過ごせる、という籤です。六十甲子籤の第一首で、雲が晴れて日が差すように、迷いや心配は自然に消えていくとされます。まっすぐな道を進みましょう。"
+  - n: 2
+    gz: 甲寅
+    tone: 2
+    poem: [於今此景正當時, 看看欲吐百花魁, 若能遇得春色到, 一灑清吉脫塵埃]
+    zh: "眼前的情勢正是時候，就像花苞眼看就要綻放成百花之首。只要等到春天來臨，一切煩擾就會一掃而空，乾乾淨淨、順順利利。事情已經接近成熟，差的只是時機，耐心等待對的時刻，不要急著硬推。"
+    en:
+      lines: ["The scene before you is right on time;", "the bud is about to open, first of a hundred flowers.", "Once the colors of spring arrive,", "one wash leaves you clean and free of dust."]
+      text: "Things are nearly ripe, like a bud about to bloom. What is missing is only the right season. Be patient, prepare well, and when the moment comes your worries will be washed away."
+    ja: "今の状況はちょうど良い時期で、つぼみがまさに百花の王として咲こうとしている。春が来れば、わずらわしさはひと洗いで消え、すっきりと開ける、という意味です。物事はほぼ熟していて、足りないのはタイミングだけ。焦らず、時が来るのを待ちましょう。"
+  - n: 3
+    gz: 甲辰
+    tone: 2
+    poem: [勸君把定心莫虛, 天註姻緣自有餘, 和合重重常吉慶, 時來終遇得明珠]
+    zh: "勸你把心定下來，不要搖擺不定。上天安排的姻緣自然豐足，和睦美滿、喜事連連；時候到了，終究會遇到如明珠般的好對象或好機會。問感情、婚姻特別好，關鍵是心意要堅定，不要三心二意。"
+    en:
+      lines: ["Hold your heart steady and don't let it waver;", "the match heaven has written for you is more than enough.", "Harmony upon harmony, one happy event after another;", "when the time comes you will find your bright pearl."]
+      text: "A good stick for love and marriage. Stay steady and sincere instead of second-guessing. What is meant for you will come, and when it does it will be something precious."
+    ja: "心をしっかり定め、迷わないようにと勧める籤です。天が定めた縁は十分にあり、仲むつまじく、おめでたいことが重なる。時が来れば、明珠のようなすばらしい相手や機会にきっと出会えます。恋愛・結婚に特に良い籤で、大切なのは気持ちをぶらさないことです。"
+  - n: 4
+    gz: 甲午
+    tone: 2
+    poem: [風恬浪靜可行船, 恰是中秋月一輪, 凡事不須多憂慮, 福祿自有慶家門]
+    zh: "風平浪靜，正好開船出發，就像中秋夜一輪明月，圓滿明亮。凡事不必想太多、擔心太多，福氣與財祿自然會降臨家中。整體平順圓滿，適合出發、開始新的計畫。"
+    en:
+      lines: ["The wind is gentle, the waves are still: you can set sail;", "it is just like the single full moon of mid-autumn.", "There's no need to worry over every matter;", "blessings and fortune will come to your home on their own."]
+      text: "Calm seas and a full moon: a picture of things running smoothly and coming full circle. It is a good time to set out or start something. Worry less; good things are already on their way."
+    ja: "風も波も穏やかで、船を出すのにちょうど良い。まるで中秋の満月のように円満です。あれこれ心配しなくても、福と禄は自然に家にやって来る、という籤。全体に順調で、出発や新しい計画を始めるのに向いています。"
+  - n: 5
+    gz: 甲申
+    tone: 1
+    poem: [只恐前途命有變, 勸君作急可宜先, 且守長江無大事, 命逢太白守身邊]
+    zh: "怕的是前面的路會有變數，所以勸你該做的事要趁早、搶在前頭。只要守住本分、穩穩地走，就不會出大事，而且命中有太白星守在身邊保佑。這籤提醒：先做準備、早點行動，不要拖。"
+    en:
+      lines: ["I fear that fate may shift on the road ahead,", "so act quickly and be the first to move.", "Hold to the long river and nothing serious will happen;", "the star Taibai keeps watch at your side."]
+      text: "There may be changes ahead, so don't put things off: prepare early and move first. Keep to a steady course and you will be protected. The danger lies in delay, not in the plan itself."
+    ja: "行く先で運命が変わるおそれがあるので、やるべきことは早めに、先手を打つようにという籤です。本分を守って落ち着いて進めば大きな問題はなく、太白星（金星）がそばで守ってくれます。準備は早く、ぐずぐずしないことが大切です。"
+  - n: 6
+    gz: 甲戌
+    tone: 0
+    poem: [風雲致雨落洋洋, 天災時氣必有傷, 命內此事難和合, 更逢一足出外鄉]
+    zh: "風雲聚集，大雨下個不停；天災與流行的病氣，難免帶來損傷。這件事在命裡不容易談攏、合得來，再加上可能要遠走他鄉。這籤要你小心身體、避開風險，不適合勉強成事或貿然遠行，先守住現狀。"
+    en:
+      lines: ["Wind and clouds bring rain that pours and pours;", "the weather and the season are sure to do some harm.", "In your fate this matter is hard to bring together,", "and on top of that, one foot is heading off to a distant place."]
+      text: "A stormy picture. Look after your health and avoid unnecessary risks. The matter you're asking about is unlikely to come together right now, and a move or long trip may add trouble. Wait for clearer weather."
+    ja: "風雲が集まって雨が降り続き、天候や流行り病で痛手を受ける。この件は縁がまとまりにくく、さらに遠くへ出かけることになるかもしれない、という籤です。体調に気をつけ、無理に事を進めたり、軽はずみに遠出したりせず、今は守りに徹しましょう。"
+  - n: 7
+    gz: 乙丑
+    tone: 2
+    poem: [雲開月出正分明, 不須進退問前程, 婚姻皆由天註定, 和合清吉萬事成]
+    zh: "雲散開，月亮出來，一切看得清清楚楚。不必再猶豫進退、反覆問前途；婚姻緣分都是上天注定的，和和氣氣、順順利利，事情自然都能成。問感情、合作都很好，放下猶豫，順其自然。"
+    en:
+      lines: ["The clouds part, the moon comes out, and all is clear;", "no need to keep asking whether to go forward or back.", "Marriage is something heaven has already decided;", "in harmony and good fortune, everything will work out."]
+      text: "The fog is lifting. Stop going back and forth: what belongs together will come together. A good sign for relationships, partnerships and any plan that depends on two sides agreeing."
+    ja: "雲が開けて月が出て、すべてがはっきり見える。進むか退くか迷って何度も先行きを尋ねる必要はない。結婚の縁は天が定めたもので、仲良く穏やかに、すべてうまくいく、という籤です。恋愛や協力関係にも良く、迷いを手放して自然に任せましょう。"
+  - n: 8
+    gz: 乙卯
+    tone: 2
+    poem: [禾稻看看結成完, 此事必定兩相全, 回到家中寬心坐, 妻兒鼓舞樂團圓]
+    zh: "稻子眼看就要結穗成熟，這件事一定能兩全其美。回到家裡安心坐著，妻子兒女歡歡喜喜地團圓。努力已經快到收成的時候，結果圓滿，家庭和樂。"
+    en:
+      lines: ["The rice is about to ripen in full;", "this matter will surely turn out well for both sides.", "Go home and sit down with an easy heart;", "your spouse and children celebrate, the family together."]
+      text: "Harvest time is close. Your effort is about to pay off, and the outcome should satisfy everyone involved. A warm sign for family matters and for anything you've been working on patiently."
+    ja: "稲がまもなく実りを迎え、この件はきっと双方にとって満足のいく形になる。家に帰って心安らかに座れば、妻子が喜び、家族がそろって楽しく過ごせる、という籤です。これまでの努力が実る時期で、家庭円満のしるしでもあります。"
+  - n: 9
+    gz: 乙巳
+    tone: 0
+    poem: [龍虎相隨在深山, 君爾何須背後看, 不知此去相愛悞, 他日與我卻無干]
+    zh: "龍與虎一同待在深山裡，你又何必一直回頭看？沒想到這一去，彼此的情意反而被耽誤了，日後也就各不相干。這籤說的是雙方強強相遇卻難以相容，關係容易錯過或走散；與其留戀，不如看清、放下，不要再回頭糾纏。"
+    en:
+      lines: ["Dragon and tiger keep company deep in the mountains;", "why do you keep looking back over your shoulder?", "Who knew that leaving would let the love go astray?", "Someday it will have nothing more to do with me."]
+      text: "Two strong forces side by side rarely settle into peace. This stick suggests a bond that is drifting apart or a chance that has passed. Rather than looking back, see it clearly and let it go."
+    ja: "龍と虎が深い山で連れ立っているのに、なぜ後ろばかり振り返るのか。ここで離れれば互いの思いはすれ違い、いずれ無関係になってしまう、という籤です。強い者同士は相容れにくく、関係がこじれたり縁が切れたりしやすい時。未練を残すより、はっきり見極めて手放しましょう。"
+  - n: 10
+    gz: 乙未
+    tone: 0
+    poem: [花開結子一半枯, 可惜今年汝虛度, 漸漸日落西山去, 勸君不用向前途]
+    zh: "花開了也結了果，卻有一半枯萎，可惜今年白白度過。太陽漸漸往西山落下，勸你先不要再往前衝。這籤表示時機已過或力有未逮，與其勉強，不如收手休息、檢討，等待下一個季節。"
+    en:
+      lines: ["The flowers bloomed and set seed, but half have withered;", "what a pity that this year has slipped away from you.", "Little by little the sun sinks behind the western hills;", "my advice: don't press on down this road."]
+      text: "The moment has passed for now, or the effort isn't bearing the fruit you hoped. Instead of pushing harder, rest, take stock and wait for the next season."
+    ja: "花が咲いて実をつけたのに半分は枯れてしまい、惜しいことに今年は空しく過ぎてしまった。日はしだいに西の山へ沈んでいくので、これ以上先へ進まないほうがよい、という籤です。時機を逃したか力が足りない時。無理をせず、休んで見直し、次の季節を待ちましょう。"
+  - n: 11
+    gz: 乙酉
+    tone: 2
+    poem: [靈雞漸漸見分明, 凡事且看子丑寅, 雲開月出照天下, 郎君即便見太平]
+    zh: "靈雞一啼，天色漸漸分明；凡事先看子、丑、寅這幾個時辰，也就是黎明前最暗的時候，過了就亮了。雲開月出照遍天下，你很快就會看到太平。眼前雖然還在等待，但轉機近了。"
+    en:
+      lines: ["The spirit rooster crows and things grow clear;", "in every matter, wait through the hours before dawn.", "The clouds part, the moon comes out and lights the world;", "and you, sir, will soon see peace."]
+      text: "It's the darkest hour just before dawn. The answer is not quite here yet, but the turn is close. Hold on a little longer and things will become clear and settled."
+    ja: "霊鶏が鳴けば、空はしだいに明るくなる。何事も子・丑・寅の刻、つまり夜明け前のいちばん暗い時間を越えればよい。雲が開けて月が天下を照らし、まもなく平穏が訪れる、という籤です。今はまだ待つ時ですが、好転は近いでしょう。"
+  - n: 12
+    gz: 乙亥
+    tone: 2
+    poem: [長江風浪漸漸靜, 於今得進可安寧, 必有貴人相扶助, 凶事脫出見太平]
+    zh: "長江上的風浪慢慢平息了，現在可以往前走，也能安穩下來。一定會有貴人出手幫忙，讓你從不好的事情裡脫身，看見太平。過去的風波已經過去，可以放心前進。"
+    en:
+      lines: ["The wind and waves on the long river slowly calm;", "now you may go forward and find peace.", "Someone of good standing is sure to lend you a hand;", "you will get clear of trouble and see better days."]
+      text: "The rough part is behind you. You can move ahead now, and help will come from someone you may not expect. A good stick for getting out of a difficult situation."
+    ja: "長江の風波はしだいに静まり、今なら前へ進んでも安らかでいられる。必ず助けてくれる人が現れ、悪い出来事から抜け出して平穏を見る、という籤です。荒波はもう過ぎました。安心して前へ進みましょう。"
+  - n: 13
+    gz: 丙子
+    tone: 0
+    poem: [命中正逢羅孛關, 用盡心機總未休, 作福問神難得過, 恰是行舟上高灘]
+    zh: "命裡正好碰上羅睺、孛星這類凶星把關，費盡心思也沒個停歇；就算祈福問神，也難以順利度過，好比逆水撐船要上險灘。這段時間運勢低，做事事倍功半，宜放慢腳步、穩住自己，不要硬闖。"
+    en:
+      lines: ["Your fate has run into the gate of baleful stars;", "you rack your brains and still find no rest.", "Prayers and offerings won't easily get you through;", "it's like pushing a boat up onto a high shoal."]
+      text: "A hard stretch, like poling a boat upstream over rapids. Effort brings little result right now. Slow down, protect what you have, and don't force your way through."
+    ja: "運命がちょうど羅睺星・孛星といった凶星の関所にさしかかり、知恵を尽くしても休まる時がない。祈っても神に問うても乗り越えにくく、まるで舟で浅瀬をさかのぼるよう、という籤です。運気が低く、努力が実りにくい時期。歩みをゆるめ、無理に押し通さないようにしましょう。"
+  - n: 14
+    gz: 丙寅
+    tone: 2
+    poem: [財中漸漸見分明, 花開花謝結子成, 寬心且看月中桂, 郎君即便見太平]
+    zh: "財運方面漸漸明朗，花開花謝之後，終於結成果實。放寬心，等著看月中的桂花，也就是功成名就的時候，你很快就會看到太平。事情循序漸進，一步一步會有收穫。"
+    en:
+      lines: ["In money matters things are slowly becoming clear;", "flowers open and fall, and the fruit sets.", "Be at ease and watch for the laurel in the moon;", "and you, sir, will soon see peace."]
+      text: "A steady, step-by-step improvement, especially in money and work. The blossoms have done their part and fruit is forming. Relax and let things ripen; success is on its way."
+    ja: "金運はしだいにはっきりしてきて、花が咲いて散ったあとに実を結ぶ。心をゆったり構えて月の桂、つまり成功の時を待てば、まもなく平穏が訪れる、という籤です。物事は一歩ずつ進み、着実に実りを得られるでしょう。"
+  - n: 15
+    gz: 丙辰
+    tone: 1
+    poem: [八十原來是太公, 看看晚景遇文王, 目下緊事休相問, 勸君且守待運通]
+    zh: "姜太公到了八十歲，晚年才遇上周文王而受到重用。眼前急著想知道的事，先別問了，勸你守住本分，等運勢通達。這籤表示大器晚成：現在還不是時候，但耐心等待，總有被賞識的一天。"
+    en:
+      lines: ["Jiang Taigong was already eighty years old", "when, late in life, he finally met King Wen.", "Don't ask now about the matter that feels so urgent;", "hold your ground and wait for your luck to open up."]
+      text: "Jiang Taigong fished by the river until eighty before King Wen made him his chief adviser. Your moment will come, just not right now. Be patient and keep preparing."
+    ja: "太公望（姜太公）は八十歳になってようやく周の文王に見いだされた。今急いでいることは尋ねるのをやめ、本分を守って運が開けるのを待ちなさい、という籤です。大器晩成の意味で、今はまだ時期ではありませんが、待てば必ず認められる日が来ます。"
+  - n: 16
+    gz: 丙午
+    tone: 0
+    poem: [不須作福不須求, 用盡心機總未休, 陽世不知陰世事, 官法如爐不自由]
+    zh: "不必祈福，也不必苦求，費盡心機還是不得安寧。人世間看不清冥冥中的安排，而官府的法律像熔爐一樣，一旦捲入就身不由己。這籤常被解讀為要小心官司、契約與規定上的麻煩：凡事守法、按規矩來，不要投機，事情已定的部分就坦然面對。"
+    en:
+      lines: ["No need for offerings, no need for pleading;", "you exhaust your schemes and still find no rest.", "The world of the living can't see the affairs of the unseen;", "the law of the court is a furnace, and in it you are not free."]
+      text: "Often read as a warning about legal trouble, contracts or rules. Scheming and pleading won't help now. Keep everything above board, follow the rules carefully, and face what is already settled calmly."
+    ja: "祈る必要も願う必要もなく、知恵を尽くしても休まらない。この世の人には見えない世界のことはわからず、お上の法は炉のように厳しく、巻き込まれれば身動きが取れない、という籤です。訴訟や契約、規則がらみのトラブルに注意。ずるい手は使わず、ルールを守って堂々と向き合いましょう。"
+  - n: 17
+    gz: 丙申
+    tone: 1
+    poem: [舊恨重重未改為, 家中禍患不臨身, 須當謹防宜作福, 龍蛇交會得和合]
+    zh: "舊的心結一層又一層，還沒化解；但家中的災禍不會落到你身上。要小心提防，多行善積福，等到龍蛇交會（辰、巳的時候）就能和好、事情談成。這籤先難後易：先化解舊怨，謹慎行事，時機到了自然和合。"
+    en:
+      lines: ["Old grievances pile up, layer on layer, not yet mended;", "still, the troubles at home won't fall on you.", "Be careful and on guard, and do some good;", "when dragon meets snake, things will come together."]
+      text: "Old resentments still need work, but you yourself are protected. Be cautious, be generous, and give it time: in the dragon and snake months (around the third and fourth lunar months) things can be reconciled."
+    ja: "古いわだかまりが幾重にも重なり、まだ解けていない。それでも家の災いが身に降りかかることはない。よく用心して善い行いを積めば、龍と蛇が出会う時（辰・巳の時期）に和解し、まとまる、という籤です。まず古い恨みをほどき、慎重に動けば、時が来て丸く収まります。"
+  - n: 18
+    gz: 丙戌
+    tone: 2
+    poem: [君問中間此言因, 看看祿馬拱前程, 若得貴人多得利, 和合自有兩分明]
+    zh: "你問的這件事，眼看著官祿與驛馬（升遷、財運、外出奔走）都在前方簇擁著你。若能得到貴人相助，收穫更多；雙方合作也會清清楚楚、各得其所。適合求職、升遷、做生意與合作。"
+    en:
+      lines: ["You ask about the reasons behind this matter:", "see how rank and fortune gather round the road ahead.", "If you find a good patron, you will gain a great deal;", "the partnership will be clear and fair to both."]
+      text: "Promotion, income and opportunity are lining up in front of you. A mentor or patron can multiply the gains. A good stick for job hunting, business and partnerships, as long as the terms are clear."
+    ja: "あなたが尋ねるこの件は、官禄と駅馬（出世・財運・活躍）が前途を取り囲んでいる。引き立ててくれる人がいればさらに利益が多く、協力関係もはっきりと双方納得のいく形になる、という籤です。就職や昇進、商売、共同事業に良い時です。"
+  - n: 19
+    gz: 丁丑
+    tone: 1
+    poem: [富貴由命天註定, 心高必然誤君期, 不然且回依舊路, 雲開月出自分明]
+    zh: "富貴是命中注定的，心比天高反而會錯過你的時機。不如先回到原來的路上，等雲開月出，一切自然明朗。這籤勸人不要好高騖遠，守著熟悉、踏實的做法，時候到了答案自己會出現。"
+    en:
+      lines: ["Wealth and honor are written by heaven in your fate;", "aim too high and you will surely miss your time.", "Otherwise, go back the way you came for now;", "when the clouds part and the moon comes out, all will be clear."]
+      text: "Don't overreach. Ambition beyond your current footing will make you miss the real opportunity. Return to what you know works, keep at it, and the answer will show itself in time."
+    ja: "富も地位も天が定めたもの。望みが高すぎればかえって好機を逃す。それならいったん元の道に戻りなさい、雲が開けて月が出れば自然にはっきりする、という籤です。背伸びをせず、慣れた堅実なやり方を守っていれば、時が来て答えが見えてきます。"
+  - n: 20
+    gz: 丁卯
+    tone: 0
+    poem: [前途功名未得意, 只恐命內有交加, 兩家必定防損失, 勸君且退莫咨嗟]
+    zh: "前途與功名還不如意，只怕命中正有波折糾纏。雙方都要提防損失，勸你先退一步，不要唉聲嘆氣。現在不是進取的時候：合作、投資、談判宜保守，退一步反而能保住實力。"
+    en:
+      lines: ["On the road ahead, success and recognition aren't yet yours;", "I fear your fate is tangled up right now.", "Both sides must guard against loss;", "step back for now, and don't sigh over it."]
+      text: "Not a time to push forward. Partnerships, investments and negotiations carry risk of loss for both sides. Step back, protect what you have, and don't waste energy on regret."
+    ja: "前途も功名もまだ思うようにいかず、運命に何かともつれがあるようだ。双方とも損失に気をつけ、いったん退いて嘆かないように、という籤です。今は攻める時ではありません。共同事業や投資、交渉は控えめにし、一歩引いて力を温存しましょう。"
+  - n: 21
+    gz: 丁巳
+    tone: 2
+    poem: [十方佛法有靈通, 大難禍患不相同, 紅日當空常照耀, 還有貴人到家堂]
+    zh: "十方佛法靈驗通達，大災大難不會找上你。紅日高掛天空，時時照耀，還會有貴人來到家中。這籤表示有神佛庇佑、逢凶化吉，正氣當頭，也會有人主動來幫忙。"
+    en:
+      lines: ["The teachings of the Buddhas in all ten directions are powerful;", "great disasters and troubles will not be yours.", "The red sun stands high and always shines,", "and a helpful patron will come to your home."]
+      text: "A protective stick: whatever trouble is around, it passes you by. Like the midday sun, your situation is bright and in the open, and help will come to your door."
+    ja: "十方の仏法は霊験あらたかで、大きな災難はあなたには及ばない。真っ赤な太陽が空高く照り続け、さらに引き立ててくれる人が家にやって来る、という籤です。神仏の加護で凶を吉に変え、助けてくれる人も現れるでしょう。"
+  - n: 22
+    gz: 丁未
+    tone: 2
+    poem: [太公家業八十成, 月出光輝四海明, 命內自然逢大吉, 茅屋中間百事亨]
+    zh: "姜太公到八十歲才成就家業，如同月亮升起，光輝照亮四海。命中自然會遇到大吉，即使身在茅屋，也百事亨通。這籤表示晚成而大成：不必在意起點簡陋，堅持下去，終有光明。"
+    en:
+      lines: ["Jiang Taigong built his fortune at eighty;", "the moon rises and its light brightens the four seas.", "Great luck will come to you in the course of things;", "even in a thatched hut, everything goes well."]
+      text: "A late but great success. Humble beginnings don't matter here; keep at it and your moment will light everything up. A strong sign for long-term efforts."
+    ja: "太公望は八十歳で家業を成した。月が昇ってその光が四海を照らすように、運命の中で自然に大吉に出会い、茅葺きの家にいても万事うまくいく、という籤です。遅咲きでも大きく成功する意味。出発点が質素でも気にせず、続けていれば必ず明るくなります。"
+  - n: 23
+    gz: 丁酉
+    tone: 0
+    poem: [欲去長江水闊茫, 前途未遂運未通, 如今絲綸常在手, 只恐魚水不相逢]
+    zh: "想去長江，卻見江水寬闊茫茫；前途還沒達成，運也還沒通。現在釣線一直握在手裡，只怕魚和水就是碰不上頭。準備已經做好了，但機會或對象還沒出現，不宜強求，先等待並保持準備。"
+    en:
+      lines: ["You want to set out for the long river, but its waters are vast;", "the road ahead isn't open yet, your luck not yet through.", "Even now the fishing line is always in your hand;", "I only fear the fish and the water won't meet."]
+      text: "You are ready and waiting, line in hand, but the right opportunity or person hasn't come along. Don't force it. Keep your gear ready and wait for the fish to come."
+    ja: "長江へ行こうとしても、川幅は広く果てしない。前途はまだかなわず、運も開けていない。今も釣り糸は手にあるが、魚と水がめぐり合わないのが心配だ、という籤です。準備はできていても、機会や相手がまだ来ない時。無理に求めず、備えたまま待ちましょう。"
+  - n: 24
+    gz: 丁亥
+    tone: 2
+    poem: [月出光輝四海明, 前途祿位見太平, 浮雲掃退終無事, 可保禍患不臨身]
+    zh: "月亮升起，光輝照亮四海；前途的祿位與工作都將平穩順利。遮眼的浮雲被掃開，最後平安無事，也能保佑災禍不會上身。這籤表示誤會與阻礙會消散，前途光明。"
+    en:
+      lines: ["The moon rises and its light brightens the four seas;", "ahead lie a good position and peaceful days.", "The drifting clouds are swept away and all is well;", "you are kept safe from harm."]
+      text: "Whatever has been in the way, whether rumors, misunderstandings or worries, will be swept aside. Your work and standing look secure, and you are protected from trouble."
+    ja: "月が昇り、その光が四海を照らす。前途の地位や仕事も平穏で、浮雲が払われてついには何事もなく、災いが身に及ぶこともない、という籤です。誤解や障害は消え、前途は明るいでしょう。"
+  - n: 25
+    gz: 戊子
+    tone: 1
+    poem: [總是前途莫心勞, 求神問聖枉是多, 但看雞犬日過後, 不須作福事如何]
+    zh: "說到底，前途不必太勞心；一直求神問卜反而是多此一舉。等過了雞日、犬日（酉、戌的時候），不必特別祈福，事情自然會有結果。這籤勸你別過度焦慮，時間到了自然見分曉。"
+    en:
+      lines: ["When it comes to the road ahead, don't wear out your heart;", "asking the gods again and again is too much.", "Just wait until the days of the rooster and the dog have passed;", "no offerings are needed for things to work out."]
+      text: "Stop worrying it to death and stop asking over and over. Give it a little time, around the rooster and dog days or months, and the matter will sort itself out."
+    ja: "結局のところ、前途のことで気をもむ必要はない。何度も神に尋ねるのはかえって余計なこと。鶏の日と犬の日（酉・戌の時期）が過ぎれば、祈らなくても自然に結果が出る、という籤です。心配しすぎず、時が来るのを待ちましょう。"
+  - n: 26
+    gz: 戊寅
+    tone: 2
+    poem: [選出牡丹第一枝, 勸君折取莫遲疑, 世間若問相知處, 萬事逢春正及時]
+    zh: "選出最好的那一枝牡丹，勸你立刻折下，不要遲疑。人家若問知心人在哪裡，萬事遇上春天，正是時候。機會就在眼前，好的人選或選項已經出現，把握當下。問感情、求職都很好。"
+    en:
+      lines: ["The finest peony has been picked out:", "go ahead and take it without hesitating.", "If anyone asks where true understanding is found,", "everything meets its spring, and right on time."]
+      text: "The best option is right in front of you. Whether it's a person, a job or a deal, take it now rather than waiting for something better. A strong yes for love and opportunities."
+    ja: "いちばん見事な牡丹の枝を選び出した。ためらわずに折り取りなさい。心通う人はどこにと問われれば、万事が春に出会う、まさに今がその時、という籤です。良い相手や選択肢はすでに目の前に。迷わずつかみましょう。恋愛や仕事探しに良い籤です。"
+  - n: 27
+    gz: 戊辰
+    tone: 2
+    poem: [君爾寬心且自由, 門庭清吉家無憂, 財寶自然終吉利, 凡事無傷不用求]
+    zh: "放寬心，自在一點；家中清淨吉祥，沒有什麼好擔憂。財物自然會順利到手，凡事都不會受損，不必刻意強求。這籤表示平安順遂，順其自然就好。"
+    en:
+      lines: ["Set your heart at ease and feel free;", "your home is clean and lucky, your family without worries.", "Money and treasure will in the end come out well;", "nothing will be harmed, and nothing needs to be begged for."]
+      text: "A peaceful stick. There's no need to push or plead: home life is stable, money will work out, and nothing is at risk. Relax and let things take their course."
+    ja: "心をゆったりと、自由に構えなさい。家は清らかでめでたく、家族の心配もない。財宝も自然に手に入り、何事も損なわれることはないので、無理に求める必要はない、という籤です。平穏で順調、自然の流れに任せればよい時です。"
+  - n: 28
+    gz: 戊午
+    tone: 0
+    poem: [於今莫作此當時, 虎落平陽被犬欺, 世間凡事何難定, 千山萬水也遲疑]
+    zh: "現在別以為正是時候。就像老虎落到平地上，連狗都敢欺負牠，處境不利，有本事也施展不開。世事難以預料，千山萬水的路也讓人遲疑。這籤勸你暫時低調、忍耐，避免與人爭鋒，等回到適合自己的位置再出手。"
+    en:
+      lines: ["Don't act now as if the time were ripe;", "a tiger come down to the plains gets bullied by dogs.", "In this world, what is ever easy to settle?", "Before a thousand hills and ten thousand rivers, you hesitate."]
+      text: "You're out of your element, like a tiger on flat ground where even dogs dare to bark at it. Keep a low profile, avoid confrontation, and wait until you're back on ground that suits you."
+    ja: "今がその時だと思って動いてはいけない。虎も平地に下りれば犬にいじめられるように、立場が悪く力を発揮できない。世の中のことは定めがたく、千山万水を前にためらうばかり、という籤です。しばらくは目立たず辛抱し、争いを避け、自分に合った場所に戻ってから動きましょう。"
+  - n: 29
+    gz: 戊申
+    tone: 1
+    poem: [枯木可惜未逢春, 如今還在暗中藏, 寬心且守風霜退, 還君依舊作乾坤]
+    zh: "可惜枯木還沒遇上春天，現在仍藏在暗處。放寬心，守住自己，等風霜退去，你依舊能重整天地、恢復原有的局面。這籤表示目前低潮，但只是暫時的，熬過寒冬就會回春。"
+    en:
+      lines: ["A pity: the bare tree has not yet met its spring,", "and for now it still waits hidden in the dark.", "Be at ease and hold on until wind and frost retreat;", "then the world will be yours to shape again, as before."]
+      text: "You're in a low season, but it's temporary. Like a tree in winter, the life is still inside. Hold on calmly until the cold passes, and you'll regain your footing."
+    ja: "枯れ木は惜しくもまだ春に出会わず、今も暗がりに隠れている。心をゆったりと守り、風霜が去るのを待てば、また元のように天地を動かせる、という籤です。今は低迷期ですが一時的なもの。冬を越えれば、再び芽吹きます。"
+  - n: 30
+    gz: 戊戌
+    tone: 0
+    poem: [漸漸看此月中和, 過後須防未得高, 改變顏色前途去, 凡事必定見重勞]
+    zh: "眼前看似像月中一樣圓滿和順，但過了之後要提防，未必能更上一層。前途會有變化，臉色、局勢都可能改變，凡事一定要費更多辛勞。這籤提醒：好景不一定長，順利時更要謹慎，預留後路。"
+    en:
+      lines: ["Little by little things look as harmonious as mid-month;", "afterward, beware: you may not rise higher.", "As you go on, the colors will change;", "every matter will surely take heavy toil."]
+      text: "Things look fine at the moment, but the good stretch may not last. Expect changes and extra work ahead. Use the calm time now to prepare and keep a fallback plan."
+    ja: "今は月の半ばのように円満に見えるが、その後は用心が必要で、これ以上は上がらないかもしれない。先へ行けば様子が変わり、何事にも苦労が重なる、という籤です。好調は長く続かないかもしれません。順調な今こそ慎重に、備えを残しておきましょう。"
+  - n: 31
+    gz: 己丑
+    tone: 2
+    poem: [綠柳蒼蒼正當時, 任君此去作乾坤, 花果結實無殘謝, 福祿自有慶家門]
+    zh: "綠柳青翠茂盛，正是好時節，任你放手去開創一番天地。花開結果，沒有凋零，福氣與財祿自然會來慶賀你家。這籤表示時機成熟，適合大膽行動、開創事業。"
+    en:
+      lines: ["The green willows are lush: the time is right;", "go forth and shape heaven and earth as you will.", "The flowers set fruit and none of them wither;", "blessings and fortune will come to celebrate your home."]
+      text: "Everything is in season. This is the moment to act boldly and build something of your own. Efforts started now are likely to bear fruit that lasts."
+    ja: "柳が青々と茂り、まさに好機。思うままに出かけて天地を切り開きなさい。花は実を結んで散ることなく、福禄が自然に家を祝ってくれる、という籤です。機は熟しています。大胆に動き、事業を始めるのに向いています。"
+  - n: 32
+    gz: 己卯
+    tone: 0
+    poem: [龍虎相交在門前, 此事必定兩相連, 黃金忽然變成鐵, 何用作福問神仙]
+    zh: "龍與虎在家門前交鋒，這件事兩方一定牽扯糾纏。黃金忽然變成了鐵，原本看好的事突然變質，這時候祈福問神也沒有用。宜冷靜評估，避免衝突與投機，不要把希望全押在一處。"
+    en:
+      lines: ["Dragon and tiger clash right before your gate;", "this matter will surely bind the two sides together.", "Gold suddenly turns into iron;", "what use are offerings or asking the immortals?"]
+      text: "Two strong parties are locked together, and something that looked like gold may turn out to be iron. Stay level-headed, avoid fights and speculation, and don't put all your hopes in one place."
+    ja: "龍と虎が門の前でぶつかり合い、この件は両者がからみ合って離れない。黄金がたちまち鉄に変わり、福を祈っても神仙に尋ねても役に立たない、という籤です。良く見えたものが急に変わることも。冷静に見極め、争いや投機を避け、一つに賭けすぎないようにしましょう。"
+  - n: 33
+    gz: 己巳
+    tone: 1
+    poem: [欲去長江水闊茫, 行舟把定未遭風, 戶內用心再作福, 看看魚水得相逢]
+    zh: "想去長江，江水寬闊茫茫；好在穩穩地把住船舵，沒有遇上風浪。在家裡多用心、多行善，眼看魚和水就要相逢。前路雖然遼闊不易，只要穩住方向、從身邊做起，好的緣分或機會就快到了。"
+    en:
+      lines: ["You want to set out for the long river, and its waters are vast;", "steer the boat steadily and you'll meet no storm.", "At home, take care and do some more good;", "soon the fish and the water will meet."]
+      text: "The journey is long, but with a steady hand you'll avoid trouble. Tend to things close to home and keep doing good; the opportunity or person you're waiting for is near."
+    ja: "長江へ向かえば川幅は広く果てしないが、舵をしっかり握っていれば風に遭うことはない。家の中で心を尽くし、さらに善を積めば、まもなく魚と水がめぐり合う、という籤です。道は長くても、方向を定めて身近なことから努めれば、良い縁や機会はすぐそこです。"
+  - n: 34
+    gz: 己未
+    tone: 2
+    poem: [危險高山行過盡, 莫嫌此路有重重, 若見蘭桂漸漸發, 長蛇反轉變成龍]
+    zh: "危險的高山都已經走過了，別嫌這條路重重疊疊、不好走。等到看見蘭花與桂花漸漸開放，長蛇也會翻身變成龍。最難的階段已經過去，接下來會慢慢好轉，甚至有大翻身的機會。"
+    en:
+      lines: ["The dangerous high mountains are all behind you;", "don't resent this road for its many twists and turns.", "When you see the orchid and the laurel starting to bloom,", "the long snake will turn and become a dragon."]
+      text: "The hardest part is over. The road may still wind, but things are improving step by step, and a real transformation is ahead: the snake becomes a dragon."
+    ja: "危険な高い山はもう越えた。道が幾重にも曲がりくねっていても嫌がらないこと。蘭や桂がしだいに花開くのを見れば、長い蛇も身を翻して龍になる、という籤です。いちばん苦しい時期は過ぎました。これから少しずつ良くなり、大きく飛躍するチャンスもあります。"
+  - n: 35
+    gz: 己酉
+    tone: 2
+    poem: [此事何須用心機, 前途變怪自然知, 看看此去得和合, 漸漸脫出見太平]
+    zh: "這件事何必用盡心機？前面會有什麼變化，到時候自然會知道。看樣子此行能夠和合順利，漸漸擺脫困境，見到太平。不必算計太多，以誠相待，事情會慢慢變好。"
+    en:
+      lines: ["Why wear yourself out scheming over this?", "Whatever surprises lie ahead, you'll know them when they come.", "It looks as though this path will bring things together;", "little by little you'll get free and see peace."]
+      text: "Don't overthink or try to outmaneuver anyone. Be straightforward and things will come together; any difficulties will ease gradually."
+    ja: "この件で策をめぐらす必要があるだろうか。先にどんな変化があるかは、その時になれば自然にわかる。この先はうまくまとまり、しだいに困難から抜け出して平穏を見る、という籤です。あれこれ計算せず、誠実に向き合えば、物事は少しずつ良くなります。"
+  - n: 36
+    gz: 己亥
+    tone: 2
+    poem: [福如東海壽如山, 君爾何須嘆苦難, 命內自然逢大吉, 祈保分明得平安]
+    zh: "福氣像東海一樣深廣，壽命像山一樣長久，你又何必感嘆苦難？命中自然會遇上大吉，誠心祈求，明明白白能得到平安。這是一首大吉籤，眼前的辛苦不會長久，問健康、家運都好。"
+    en:
+      lines: ["Blessings as deep as the eastern sea, a life as long as the mountains;", "why should you sigh over hardship?", "Great good luck will come to you in the course of things;", "pray for protection, and peace will clearly be yours."]
+      text: "A very good stick, especially for health, long life and family. Whatever hardship you're feeling now won't last. Keep faith and peace will follow."
+    ja: "福は東海のように深く、寿命は山のように長い。苦難を嘆く必要はない。運命の中で自然に大吉に出会い、祈れば間違いなく平安を得られる、という籤です。大吉の籤で、今の苦労は長く続きません。健康や家運にも良い籤です。"
+  - n: 37
+    gz: 庚子
+    tone: 2
+    poem: [運逢得意身顯變, 君爾身中皆有益, 一向前途無難事, 決意之中保清吉]
+    zh: "運勢正得意，身分地位也會有明顯的轉變，對你本身處處有益。前途一路沒有難事，只要下定決心去做，就能保持平順吉祥。適合做決定、轉換跑道或爭取升遷。"
+    en:
+      lines: ["Luck is with you, and your standing will visibly change;", "everything about it does you good.", "On the road ahead there is nothing hard;", "once you make up your mind, all stays clear and lucky."]
+      text: "A good time for decisions and change, such as a new role, a new direction or a promotion. The way ahead is open; what it needs is your firm decision."
+    ja: "運が向いて思いどおりになり、立場にもはっきりと良い変化がある。あなた自身にとって何もかもためになる。前途に難しいことはなく、決心すれば順調でめでたい、という籤です。決断や転職、昇進を目指すのに良い時です。"
+  - n: 38
+    gz: 庚寅
+    tone: 2
+    poem: [名顯有意在中央, 不須祈禱心自安, 看看早晚日過後, 即時得意在其間]
+    zh: "名聲顯揚，心願正中目標，不必刻意祈禱，心自然安定。再過些日子，很快就能稱心如意。這籤表示事情已經在對的方向上，耐心等幾天，好消息就會到。"
+    en:
+      lines: ["Your name will be known, and your wish sits right at the center;", "no need to pray: your heart can be at rest.", "In a little while, once some days have passed,", "you'll find yourself getting just what you wanted."]
+      text: "You're already on target. Things are heading in the right direction, so there's no need for anxious prayers. Give it a few days and good news will arrive."
+    ja: "名が知られ、望みは的の真ん中にある。祈らなくても心は自然に落ち着く。しばらく日が過ぎれば、すぐに思いどおりになる、という籤です。物事はすでに正しい方向に進んでいます。数日待てば、良い知らせが届くでしょう。"
+  - n: 39
+    gz: 庚辰
+    tone: 1
+    poem: [意中若問神仙路, 勸爾且退望高樓, 寬心且守寬心坐, 必然遇得貴人扶]
+    zh: "你心中若想問通往神仙般理想境界的路，勸你先退一步，登上高樓遠望。放寬心，守住本分，安心坐著，必然會遇到貴人扶持。現在不宜躁進，先退後看清全局，自然有人來幫。"
+    en:
+      lines: ["If in your heart you're asking about the road to the immortals,", "step back for now and look out from a high tower.", "Keep an easy heart, hold steady, and sit at ease;", "a good patron is sure to come and help you."]
+      text: "Your goal is a lofty one. Rather than rushing at it, step back and look at the bigger picture. Stay calm and steady; the right person will appear to help you up."
+    ja: "心の中で神仙への道（大きな理想）を尋ねるなら、いったん退いて高い楼から遠くを眺めなさい。心をゆったり保ち、落ち着いて座っていれば、必ず引き立ててくれる人に出会う、という籤です。今は焦って進まず、全体を見渡すこと。助けは自然にやって来ます。"
+  - n: 40
+    gz: 庚午
+    tone: 2
+    poem: [平生富貴成祿位, 君家門戶定光輝, 此中必定無損失, 夫妻百歲喜相隨]
+    zh: "一生富貴，功名祿位有成，家門必定光彩耀眼。這件事一定不會有損失，夫妻也能白頭偕老、歡喜相伴。問婚姻、家庭與事業都很好。"
+    en:
+      lines: ["A life of wealth and honor, with rank and income achieved;", "the gate of your house will surely shine.", "In this matter there will be no loss at all;", "husband and wife will be happy together for a hundred years."]
+      text: "A stick of lasting good fortune for home, marriage and career. Nothing will be lost in the matter you're asking about, and partnerships, especially marriage, look long and happy."
+    ja: "一生を通じて富貴で、地位も得て、家の門はきっと光り輝く。この件で損をすることは決してなく、夫婦は百歳まで仲良く連れ添う、という籤です。結婚、家庭、仕事のいずれにも良い籤です。"
+  - n: 41
+    gz: 庚申
+    tone: 2
+    poem: [今行到手實難推, 歌歌暢飲自徘徊, 雞犬相聞消息近, 婚姻夙世結成雙]
+    zh: "這次的事已經到手，推都推不掉；可以唱歌暢飲，自在徜徉。雞鳴狗吠都聽得到，表示消息就在附近，很快會來。婚姻是前世就結下的緣分，自然成雙。問感情、等消息都是好籤。"
+    en:
+      lines: ["What's come into your hands this time is hard to push away;", "sing and drink freely, and wander at your ease.", "Chickens and dogs can be heard nearby: news is close;", "this marriage was paired in a former life."]
+      text: "What you hoped for is practically in hand. News you've been waiting for is close by, and a relationship looks meant to be. Relax and enjoy it."
+    ja: "今度のことはもう手に入っていて、断ろうとしても断れない。歌い、思うまま飲み、のんびり過ごせばよい。鶏や犬の声が聞こえるほど知らせは近く、結婚は前世からの縁で結ばれる、という籤です。恋愛や知らせを待つ人に良い籤です。"
+  - n: 42
+    gz: 庚戌
+    tone: 0
+    poem: [一重江水一重山, 誰知此去路又難, 任他改救終不過, 是非終久未得安]
+    zh: "過了一條江又是一座山，誰知道這一去路又這麼難走。不管怎麼補救、改變，最後還是過不去；是非糾紛拖得很久，仍不得安寧。這籤提醒你目前阻礙重重，宜避開爭執，暫緩行動，不要硬碰。"
+    en:
+      lines: ["One river after another, one mountain after another;", "who knew the road ahead would be so hard again?", "However you try to change or rescue it, you won't get through;", "the quarrels drag on and give you no peace."]
+      text: "Obstacle after obstacle. Patching things up won't get you past this one, and disputes may drag on. Avoid arguments, put big moves on hold, and don't force a breakthrough now."
+    ja: "川を一つ越えればまた山が一つ。この先の道がまたこんなに難しいとは。どう手直ししても結局は越えられず、もめごとが長引いて落ち着かない、という籤です。今は障害が重なる時。争いを避け、動くのを控えて、無理に突破しようとしないこと。"
+  - n: 43
+    gz: 辛丑
+    tone: 1
+    poem: [一年作事急如飛, 君爾寬心莫遲疑, 貴人還在千里外, 音信月中漸漸知]
+    zh: "這一年做事急得像飛一樣，但勸你放寬心，不要猶豫。能幫你的貴人還在千里之外，消息要到月中才會漸漸明朗。這籤表示方向沒錯，但助力與結果需要時間，先穩住步調，耐心等消息。"
+    en:
+      lines: ["All year, your affairs rush by as if flying;", "keep your heart easy and don't hesitate.", "The patron who can help is still a thousand miles away;", "news will slowly arrive around the middle of the month."]
+      text: "You're moving fast, and that's fine, but the help and the answer you need are still on their way. Keep a steady pace and expect news around mid-month."
+    ja: "この一年、物事は飛ぶように慌ただしく過ぎる。心をゆったりと、ためらわないように。助けてくれる人はまだ千里の彼方にいて、知らせは月の半ばにしだいにわかってくる、という籤です。方向は合っていますが、助けや結果には時間がかかります。落ち着いて知らせを待ちましょう。"
+  - n: 44
+    gz: 辛卯
+    tone: 2
+    poem: [客到前途多得利, 君爾何故兩相疑, 雖是中間逢進退, 月出光輝得運時]
+    zh: "出門在外、往前走都會有不少收穫，你又何必兩頭猜疑？雖然中間會有些進退波折，等到月亮出來、光輝照耀，就是好運到來的時候。適合外出、做生意、與人往來，不要因為小挫折而動搖。"
+    en:
+      lines: ["As a traveler on the road ahead, you'll gain much;", "why are you doubting it both ways?", "Though there will be some back-and-forth along the way,", "when the moon comes out and shines, your luck will arrive."]
+      text: "Going out, traveling and dealing with others bring gains. Stop second-guessing. There may be a few setbacks in the middle, but they don't change the outcome."
+    ja: "旅に出て先へ進めば多くの利益がある。なぜあれこれ疑うのか。途中で進んだり退いたりすることはあっても、月が出て光り輝けば運が開ける時が来る、という籤です。外出や商売、人づきあいに良く、小さなつまずきで迷わないことが大切です。"
+  - n: 45
+    gz: 辛巳
+    tone: 2
+    poem: [花開今已結成果, 富貴榮華終到老, 君子小人相會合, 萬事清吉莫煩惱]
+    zh: "花已經開過，如今結成果實，榮華富貴一直到老。君子與小人都能相處融洽，萬事順利吉祥，不必煩惱。這籤表示努力已有成果，人際上也能化解，是安穩長久的好籤。"
+    en:
+      lines: ["The flowers have bloomed and now the fruit is set;", "wealth and honor will last you into old age.", "Gentlemen and lesser folk alike come together in peace;", "all is well and lucky, so don't worry."]
+      text: "Your efforts have already borne fruit, and the good times look lasting. Even difficult people will get along with you. A calm, long-term good stick."
+    ja: "花はすでに咲き、今は実を結んだ。富貴と栄華は老いるまで続く。君子も小人も和やかに集まり、万事順調でめでたいので悩むことはない、という籤です。努力はもう実を結び、人間関係も円満に。穏やかで長続きする良い籤です。"
+  - n: 46
+    gz: 辛未
+    tone: 2
+    poem: [功名得位與君顯, 前途富貴喜安然, 若遇一輪明月照, 十五團圓照滿天]
+    zh: "功名與地位都會讓你顯達，前途富貴，歡喜安穩。就像遇上一輪明月高照，十五月圓，光輝灑滿天空。這籤表示事業有成、家庭團圓，時機在月圓前後最好。"
+    en:
+      lines: ["Success and position will bring you renown;", "the road ahead holds wealth, joy and ease.", "When a single bright moon shines down on you,", "on the fifteenth it is full and fills the whole sky."]
+      text: "Career success and family togetherness. Things come round to completion, like the full moon on the fifteenth day; around that time is especially favorable."
+    ja: "功名と地位があなたを引き立て、前途は富貴で喜ばしく安らか。一輪の明月に照らされれば、十五夜には満月となって空いっぱいに輝く、という籤です。仕事の成功と家族の団らんを表し、満月のころが特に良い時期です。"
+  - n: 47
+    gz: 辛酉
+    tone: 2
+    poem: [君爾何須問聖跡, 自己心中皆有益, 於今且看月中旬, 凶事脫出化成吉]
+    zh: "你何必再去求神明的跡象？自己心裡的打算其實都是有益的。等到這個月的中旬看看，不好的事情會脫離、轉為吉利。這籤表示答案在你心中，相信自己的判斷，逢凶化吉。"
+    en:
+      lines: ["Why do you need to ask for holy signs?", "What's in your own heart will do you good.", "For now, just wait until the middle of the month;", "bad things will fall away and turn into good."]
+      text: "You already know the answer; trust your own judgment. Whatever looks troubling now should turn around by mid-month."
+    ja: "どうして神のしるしを求める必要があるだろう。自分の心の中にあるものは、すべてためになる。今月の中旬まで待てば、悪いことから抜け出して吉に変わる、という籤です。答えはあなたの心の中に。自分の判断を信じれば、凶も吉に転じます。"
+  - n: 48
+    gz: 辛亥
+    tone: 0
+    poem: [陽世作事未和同, 雲遮月色正朦朧, 心中意欲前途去, 只恐命內運未通]
+    zh: "在世間做事，與人還沒有同心；雲遮住月亮，一片朦朧看不清。心裡很想往前走，只怕現在命中的運勢還不通。這籤表示情況不明、人心不齊，宜先溝通、看清楚，不要急著出發。"
+    en:
+      lines: ["In the affairs of this world, people aren't yet of one mind;", "clouds hide the moon and everything is hazy.", "In your heart you want to go forward,", "but I fear your luck hasn't opened up yet."]
+      text: "The situation is unclear and the people around you aren't aligned. Talk things through and wait until you can see clearly before you set out."
+    ja: "世の中で事を行っても、人と心がまだ一つにならない。雲が月を隠して、ぼんやりとかすんでいる。心は前へ進みたがっているが、運がまだ開けていないのが心配だ、という籤です。状況がはっきりせず、人の気持ちもそろわない時。まず話し合い、よく見極めてから動きましょう。"
+  - n: 49
+    gz: 壬子
+    tone: 1
+    poem: [言語雖多不可從, 風雲靜處未行龍, 暗中終得明消息, 君爾何須問重重]
+    zh: "旁人的話雖然很多，卻不能盲從；風雲還靜止的地方，龍也還不會飛起。暗中終究會得到明確的消息，你又何必一問再問？這籤勸你別被流言左右，耐心等待，答案自然會出現。"
+    en:
+      lines: ["People say a great deal, but don't follow it;", "where wind and clouds are still, the dragon doesn't fly.", "Out of the dark, clear news will come in the end;", "why keep asking over and over?"]
+      text: "Don't be swayed by gossip or other people's advice. The moment for action hasn't stirred yet. Wait quietly; a clear answer will come on its own."
+    ja: "人の話は多いが、従ってはいけない。風雲が静かなところでは、龍はまだ飛ばない。人知れぬうちにやがてはっきりした知らせが届くのだから、何度も尋ねる必要はない、という籤です。うわさに振り回されず、静かに待てば、答えは自然に現れます。"
+  - n: 50
+    gz: 壬寅
+    tone: 2
+    poem: [佛前發誓無異心, 且看前途得好音, 此物原來本是鐵, 也能變化得成金]
+    zh: "在佛前發誓，一心一意沒有二心，就等著前途傳來好消息。這東西原本只是鐵，也能變化成黃金。只要真心誠意、堅持到底，平凡的事也能有好結果，甚至反敗為勝。"
+    en:
+      lines: ["Before the Buddha you vow there's no other in your heart;", "now watch for good news on the road ahead.", "This thing was nothing but iron to begin with,", "yet it too can be changed and turned into gold."]
+      text: "Sincerity and commitment are the key. Stay true to your word, and even something ordinary, or a situation that looked like a loss, can turn into gold."
+    ja: "仏前で二心はないと誓えば、前途から良い知らせが届く。もとはただの鉄でも、金に変わることができる、という籤です。誠実に、最後まで貫くことが鍵。平凡なものや負けに見えた状況も、黄金に変わります。"
+  - n: 51
+    gz: 壬辰
+    tone: 1
+    poem: [東西南北不堪行, 前途此事正可當, 勸君把定莫煩惱, 家門自有保安康]
+    zh: "東南西北哪裡都不好走，但眼前這件事你還承擔得起。勸你把心定住，不要煩惱，家裡自然會平安健康。這籤表示不宜四處奔波、輕易改變，守在原地、專心處理眼前的事最好。"
+    en:
+      lines: ["East, west, south or north, no way is easy to travel;", "yet the matter in front of you is one you can handle.", "Hold steady and don't fret;", "your home will be kept safe and well."]
+      text: "Not a time for running around or making big moves. Stay where you are and handle the matter in front of you; you're up to it, and your home is protected."
+    ja: "東西南北どこへ行くのも難しいが、目の前のこの件には十分立ち向かえる。心をしっかり定めて悩まないこと、家は自然に安らかで健やかに守られる、という籤です。あちこち動き回ったり、急に変えたりせず、今いる場所で目の前のことに集中しましょう。"
+  - n: 52
+    gz: 壬午
+    tone: 2
+    poem: [功名事業本由天, 不須掛念意懸懸, 若問中間遲與速, 風雲際會在眼前]
+    zh: "功名與事業本來就由天安排，不必一直掛在心上、七上八下。如果問什麼時候會成，快了，風雲際會就在眼前。這籤表示好機會即將來臨，安心準備，迎接它。"
+    en:
+      lines: ["Success and career are, in the end, up to heaven;", "no need to keep them hanging on your mind.", "If you ask whether it will be slow or quick:", "the meeting of wind and clouds is right before your eyes."]
+      text: "Stop fretting about when. The big chance, the moment when everything lines up, is just ahead. Be ready to take it."
+    ja: "功名も事業ももともと天が決めるもので、気にかけてそわそわする必要はない。遅いか早いかと問うなら、風雲の出会い（好機）はもう目の前、という籤です。大きなチャンスはすぐそこ。安心して準備をしておきましょう。"
+  - n: 53
+    gz: 壬申
+    tone: 2
+    poem: [看君來問心中事, 積善之家慶有餘, 運亨財子雙雙至, 指日喜氣溢門閭]
+    zh: "看你來問心裡的事：行善積德的人家，福氣必定有餘。運勢亨通，財富與子嗣雙雙到來，不久之後喜氣就會滿溢家門。這籤肯定你平日的善行，問財運、求子、家運都很吉利。"
+    en:
+      lines: ["I see you've come to ask about what's in your heart:", "a family that stores up good deeds has blessings to spare.", "Luck runs smoothly, and wealth and children both arrive;", "any day now, joy will overflow your gate."]
+      text: "Your past kindness is paying off. A very good stick for money, for hoping for a child, and for the family as a whole. Happy news is close."
+    ja: "心の中のことを尋ねに来たあなたへ。善を積んだ家には必ず余りある喜びがある。運は開け、財と子宝がそろってやって来て、近いうちに家の門に喜びがあふれる、という籤です。日ごろの善行が報われる時。金運、子宝、家運のいずれにも良い籤です。"
+  - n: 54
+    gz: 壬戌
+    tone: 1
+    poem: [孤燈寂寂夜沉沉, 萬事清吉萬事成, 若逢陰中有善果, 燒得好香達神明]
+    zh: "一盞孤燈，寂靜的深夜，看似冷清，其實萬事順利、萬事可成。若在暗中默默行善，自然會有好的結果，誠心燒香也能上達神明。這籤表示現在雖然孤單辛苦，但默默耕耘終有回報。"
+    en:
+      lines: ["A single lamp, all quiet, the night deep and dark;", "yet all things are clear and lucky, all things succeed.", "If in the dark you do good where no one sees,", "the incense you burn will reach the gods."]
+      text: "It may feel lonely and unnoticed right now, but quiet, sincere effort will be rewarded. Keep doing good without needing anyone to see it."
+    ja: "ひとつ灯る明かり、静まり返った深い夜。それでも万事は順調で、すべて成就する。人知れず善い行いをすれば良い実りがあり、心を込めて焚いた香は神様に届く、という籤です。今は孤独で報われないように感じても、こつこつ努力すれば必ず実ります。"
+  - n: 55
+    gz: 癸丑
+    tone: 0
+    poem: [須知進退總虛言, 看看發暗未必全, 珠玉深藏還未變, 心中但得枉徒然]
+    zh: "要知道，關於進退的那些話都只是空話；眼看事情變得晦暗，未必能夠圓滿。珍珠美玉深藏著，還沒有顯露出來，心裡想得到，恐怕也只是白費心機。這籤提醒你別輕信承諾，時機未到，先保留實力。"
+    en:
+      lines: ["Know that all the talk of going forward or back is empty;", "things are growing dark and may not come out whole.", "The pearls and jade lie deep and haven't yet come to light;", "what your heart hopes to gain will be in vain."]
+      text: "Don't trust promises or big talk right now. The real value is still hidden and the timing isn't right. Hold back, keep your resources, and wait."
+    ja: "進むか退くかという話はどれも空言だと知りなさい。物事は暗くなりつつあり、うまく収まるとは限らない。珠玉は深くしまわれたままで、心で得ようとしても徒労に終わる、という籤です。約束や大きな話を信じすぎないこと。時機はまだ来ていません。力を温存して待ちましょう。"
+  - n: 56
+    gz: 癸卯
+    tone: 1
+    poem: [病中若得苦心勞, 到底完全總未遭, 去後不須回頭問, 心中事務盡消磨]
+    zh: "像生病一樣辛苦勞心，到頭來還是沒能事事圓滿。過去的就不必回頭追問，心裡掛念的事情，終究會慢慢消磨淡去。這籤勸你放下執著，不要一直回頭檢討，先照顧好自己的身心，煩惱自然會過去。"
+    en:
+      lines: ["As if sick, you labor and wear out your heart,", "and in the end it never quite comes out whole.", "Once it's gone, there's no need to look back and ask;", "the cares in your heart will wear away in time."]
+      text: "You've been working and worrying hard, and not everything turned out perfectly. Let it go instead of going over it again. Look after your health; the worries will fade on their own."
+    ja: "病の中のように苦しみ心を労しても、結局すべてが完全にはいかない。過ぎたことは振り返って問う必要はなく、心の中の気がかりはやがてすっかり薄れていく、という籤です。こだわりを手放し、何度も振り返らないこと。まず心身を大切にすれば、悩みは自然に過ぎていきます。"
+  - n: 57
+    gz: 癸巳
+    tone: 2
+    poem: [勸君把定心莫虛, 前途清吉喜安然, 到底中間無大事, 又遇神仙守安居]
+    zh: "勸你把心定下來，不要浮動。前途順利吉祥，歡喜安穩；到頭來中間不會有什麼大事，還有神仙守護家宅平安。這籤表示只要心志堅定，一路平安順遂。"
+    en:
+      lines: ["Hold your heart steady and don't let it waver;", "the road ahead is clear and lucky, joyful and calm.", "In the end nothing serious will happen along the way,", "and the immortals will keep your home safe."]
+      text: "Stay steady and the way ahead is calm and lucky. No major trouble is in sight, and your home is protected."
+    ja: "心をしっかり定めて揺らがないように。前途は順調でめでたく、喜ばしく安らか。途中で大きなことは起こらず、さらに神仙が住まいを守ってくれる、という籤です。気持ちさえぶれなければ、道中は平穏で順調です。"
+  - n: 58
+    gz: 癸未
+    tone: 0
+    poem: [蛇身意欲變成龍, 只恐命內運未通, 久病且作寬心坐, 言語雖多不可從]
+    zh: "蛇想要變成龍，只怕命中運勢還沒通達。久病的人要放寬心、好好休養；旁人的話雖多，卻不能盲從。這籤表示心比實力大、時機未到，宜修養、充實自己，不要聽信各種建議就冒進。"
+    en:
+      lines: ["The snake longs to turn into a dragon,", "but I fear your luck hasn't opened up yet.", "Like someone long ill, sit down and ease your heart;", "people say a great deal, but don't follow it."]
+      text: "Your ambition is running ahead of your circumstances. Rest, build up your strength and skills, and don't let a crowd of opinions push you into acting too soon."
+    ja: "蛇は龍になりたがっているが、運がまだ開けていないのが心配だ。長患いの人のように心をゆったりと休め、人の話がいくら多くても従ってはいけない、という籤です。志が実力より先走っている時。力を蓄え、あれこれの助言に流されて焦らないようにしましょう。"
+  - n: 59
+    gz: 癸酉
+    tone: 2
+    poem: [有心作福莫遲疑, 求名清吉正當時, 此事必能成會合, 財寶自然喜相隨]
+    zh: "有心做好事就不要遲疑；求功名正是時候，順利吉祥。這件事一定能夠談成、聚合，財富也會自然跟著來。適合考試、求職、合作與做善事。"
+    en:
+      lines: ["If you mean to do good, don't hesitate;", "seeking success now is lucky and well timed.", "This matter will surely come together,", "and wealth will follow along happily."]
+      text: "Go ahead. It's the right time for exams, job applications, partnerships and doing good for others. The matter will come together and the rewards will follow."
+    ja: "善いことをしようと思うならためらわないこと。名を求めるのも今がちょうど良い時でめでたい。この件はきっとまとまり、財宝も自然についてくる、という籤です。試験や就職、共同事業、人助けに良い時です。"
+  - n: 60
+    gz: 癸亥
+    tone: 1
+    poem: [月出光輝本清吉, 浮雲總是蔽陰色, 戶內用心再作福, 當官分理便有益]
+    zh: "月亮出來，光輝本來清朗吉祥，只是浮雲常常遮住月色。在家裡多用心、多行善積福；若遇到需要公斷的事，到官方或第三方面前把道理講清楚，就會對你有利。這籤表示本質是好的，但有小人或誤會遮蔽，按部就班、講道理就能撥雲見月。"
+    en:
+      lines: ["The moon comes out, its light by nature clear and lucky;", "but drifting clouds keep casting their shadow over it.", "At home, take care and do some more good;", "lay out your case plainly before the authorities and you'll gain."]
+      text: "Things are fundamentally good, but misunderstandings or other people's interference keep getting in the way. Look after home, and if it comes to a dispute, set out the facts clearly before a fair third party."
+    ja: "月が出て、その光はもともと清らかでめでたいのに、浮雲がいつも影を落とす。家では心を尽くして善を積み、公の場で筋道を立てて訴えれば得をする、という籤です。本来は良いのに、誤解や人の邪魔が入りやすい時。順序よく、道理を説けば、雲は晴れて月が見えます。"

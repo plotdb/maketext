@@ -1,0 +1,233 @@
+//- view
+//- 擲筊 /fortune/moon-blocks/ ( src/sections/fortune/moon-blocks.yaml ). locals 見 backend/maketext/sections.ls
+//- 擲筊場景: static/js/fortune/webgl/jiaobei/ ( WebGL2 SDF + 物理, 不支援時 2D ), 頁面互動: static/js/fortune/tw/moon-blocks.js
+//- 給 script 的文字放在 #fw-data ( 依語言 ), 頁尾為擲筊的說明與 FAQ
+extends /modules/mt/base.pug
+block vars
+  -
+    var T = function(en, zh, ja) { return lng == "zh-tw" ? zh : lng == "ja" ? ja : en; };
+    webapp = T("Moon Blocks Online", "線上擲筊", "オンライン擲筊");
+    var R = {
+      sheng: {
+        name: T("Holy Answer", "聖筊", "聖筊（イエス）"),
+        face: T("One flat side up, one round side up", "一平一凸", "平らな面と丸い面がひとつずつ"),
+        short: T("Yes. The gods agree.", "神明同意。", "神様は「はい」と答えています。"),
+        desc: T("One flat and one round side mean yin and yang are in balance: the gods agree, and what you asked about can go ahead.", "一平一凸，陰陽相合，表示神明同意、事情可以進行。求籤時，也是用聖筊確認籤號。", "平らな面（陽）と丸い面（陰）がそろい、陰陽が調和した形です。神様が同意し、物事を進めてよいというしるし。おみくじの番号を確かめるときも聖筊が必要です。")
+      },
+      xiao: {
+        name: T("Laughing Answer", "笑筊", "笑筊（保留）"),
+        face: T("Both flat sides up", "兩面平面朝上", "平らな面が両方とも上"),
+        short: T("The gods smile and give no answer.", "神明笑而不答。", "神様は笑って答えません。"),
+        desc: T("Maybe the question isn't clear, you already know the answer, or it's not yet time to ask. Say it more clearly and toss again.", "可能是問題不夠清楚、答案其實你心裡已經有了，或還不到問的時候。把問題說清楚再擲一次。", "質問があいまい、答えはもう自分の中にある、あるいはまだ聞くタイミングではない、などと解釈されます。質問をはっきりさせてもう一度投げましょう。")
+      },
+      yin: {
+        name: T("Yin Answer", "陰筊", "陰筊（ノー）"),
+        face: T("Both round sides up", "兩面凸面朝上", "丸い面が両方とも上"),
+        short: T("No, or not now.", "神明不同意，或時機未到。", "神様は「いいえ」、または今ではないと答えています。"),
+        desc: T("Both blocks face down: the gods don't agree, or the timing or the approach isn't right. It isn't a curse — think it over, change the plan or the question, and ask again later.", "兩面都蓋著，表示神明不同意，或時機、做法不對。不一定是壞事，可以重新想想，換個方法或問法，過一陣子再問。", "両方とも伏せた形で、神様が同意していない、あるいは時期ややり方が合っていないという意味。悪いことが起きるという意味ではないので、考え直して聞き方を変え、時間をおいてまた尋ねましょう。")
+      },
+      li: {
+        name: T("Standing Block", "立筊", "立筊"),
+        face: T("A block landed standing on its edge", "筊杯立起來", "ポエが立った"),
+        short: T("Very rare. Toss again.", "極為罕見，請再擲一次。", "とても珍しい形。もう一度投げましょう。"),
+        desc: T("One block landed on its edge. It's extremely rare and readings differ; most people take it as a sign to calm down and toss again.", "筊杯立起來極為罕見，各地說法不一，一般視為神明另有指示，靜下心來再擲一次。", "ポエが立つのはごくまれで、解釈は地域によって違います。一般には神様から別のお告げがあるとして、心を落ち着けてもう一度投げます。")
+      }
+    };
+    var S = {
+      lng: lng, url: url, R: R,
+      toss: T("Toss the blocks", "擲筊", "ポエを投げる"),
+      again: T("Toss again", "再擲一次", "もう一度投げる"),
+      tossing: T("Tossing…", "擲筊中…", "投げています…"),
+      restart: T("Start over", "重新開始", "最初から"),
+      asked: T("Question", "所問", "質問"),
+      three: T("Three in a row", "連續三聖筊", "3回連続の聖筊"),
+      threeOk: T("Three holy answers in a row: a clear yes.", "連續三個聖筊，神明明確應允。", "聖筊が3回続きました。はっきりとした「はい」です。"),
+      threeProgress: T("Holy answer {n} of 3. Toss again.", "聖筊 {n} / 3，請再擲。", "聖筊 {n} / 3。もう一度どうぞ。"),
+      threeBreak: T("The streak is broken. In three-in-a-row mode this counts as not yet confirmed.", "沒有連續，這次不算確定。", "連続が途切れました。今回は確定しなかったことになります。"),
+      cardTitle: T("Moon Blocks Reading", "擲筊結果", "ポエ占いの結果"),
+      shareTitle: T("My moon blocks answer", "我的擲筊結果", "ポエ占いの結果"),
+      textTitle: T("Moon blocks (jiaobei)", "擲筊結果", "ポエ占い（擲筊）"),
+      textFoot: T("Toss yours at", "線上擲筊", "オンラインで投げる"),
+      copied: T("Copied", "已複製", "コピーしました"),
+      linkCopied: T("Text & link copied", "已複製文字與連結", "テキストとリンクをコピーしました"),
+      foot: T("For fun and reflection only", "僅供娛樂與參考", "エンターテインメントとしてお楽しみください"),
+      file: T("moon-blocks", "擲筊結果", "ポエ占い")
+    };
+    var data = JSON.stringify(S).replace(/</g, "\\u003c");
+    var faq = [
+      [T("Is online moon block tossing accurate?", "線上擲筊準嗎？", "オンラインのポエ占いは当たりますか？"),
+       T("The blocks on this page are physically simulated: they really tumble and bounce, so each toss is as unpredictable as a real one. Whether there is a divine message in it is up to your own belief. This page is for fun and reflection; make important decisions with your own judgment.", "這裡的筊杯是物理模擬的，真的在畫面裡翻滾、彈跳後落地，每一次都跟實際擲筊一樣無法預測。結果有沒有神意，取決於你的信仰；本頁僅供娛樂與參考，重要的決定請自己判斷。", "このページのポエは物理シミュレーションで、実際に転がって跳ねてから止まるため、本物と同じく結果は予測できません。そこに神意があるかどうかは信じる人しだい。このページは娯楽・参考用です。大切な判断はご自身で。")],
+      [T("What are the odds of a holy answer?", "聖筊的機率是多少？", "聖筊が出る確率は？"),
+       T("In theory, if each block landed flat side up exactly half the time, you'd get a holy answer half the time and the other two a quarter each. Real blocks aren't symmetric, and on this page they're simulated with their real shape: the flat side tends to end up on top a little more often, so a holy answer comes up a bit less than half the time, laughing answers are fairly common, and yin answers are the rarest of the three. Each toss is still random.", "理論上，如果每片筊杯正反面機會各半，聖筊占一半，笑筊、陰筊各占四分之一。但真的筊杯形狀不對稱，本頁也是照筊杯形狀做物理模擬：平面朝上的機會稍微多一些，所以聖筊略少於一半、笑筊相當常見，陰筊是三種裡最少的。每一次結果仍然是隨機的。", "1枚のポエが表裏ちょうど半々で出るなら、聖筊が半分、笑筊と陰筊が4分の1ずつになります。ただ実際のポエは形が非対称で、このページもその形のまま物理シミュレーションしているため、平らな面が上になりやすい傾向があります。そのため聖筊は半分よりやや少なめ、笑筊はわりと多く、陰筊がいちばん出にくくなります。毎回の結果はランダムです。")],
+      [T("What does three holy answers in a row mean?", "連續三個聖筊代表什麼？", "聖筊が3回続くとどういう意味？"),
+       T("Many temples ask for three holy answers in a row before treating an answer — or a fortune stick — as confirmed. The chance is less than one in eight (roughly one in ten), so it's read as a very clear yes.", "很多廟宇在求籤或重要的請示時，要連續三個聖筊才算確定。機率不到八分之一（約十分之一），所以被視為神明很明確的應允。", "多くの寺廟では、大事な問いやおみくじの確認に聖筊3回連続を求めます。確率は8分の1以下（およそ10回に1回）なので、とてもはっきりした「はい」とされます。")],
+      [T("I keep getting laughing answers. What should I do?", "一直擲出笑筊怎麼辦？", "笑筊ばかり出るときは？"),
+       T("Rephrase the question so it can be answered yes or no, and ask about one thing at a time. Repeated laughing answers are often read as: you already know the answer, or there's no need to ask.", "把問題改成可以用「是／不是」回答，一次只問一件事。一直笑筊，常被解讀成答案你心裡早就有了，或這件事不必問。", "「はい／いいえ」で答えられる形に言い直し、一度にひとつだけ聞きましょう。笑筊が続くのは「答えはもう分かっている」「聞くまでもない」というサインとも言われます。")],
+      [T("Is a yin answer bad luck?", "陰筊是不好的意思嗎？", "陰筊は悪い意味ですか？"),
+       T("Not necessarily. It usually means \"not now\" or \"not this way\". Change the plan or the question and try again another time.", "不一定。多半是「現在不行」或「這個做法不對」，換個方法或問法，改天再問。", "必ずしもそうではありません。たいていは「今ではない」「そのやり方ではない」という意味。方法や聞き方を変えて、日を改めて聞いてみましょう。")]
+    ];
+block head
+  script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(function(q) { return {"@type": "Question", name: q[0], acceptedAnswer: {"@type": "Answer", text: q[1]}}; })}).replace(/</g, "\\u003c")
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-cbad-mini.fw-hero
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle: a(href=lurl("/fortune/")) #[i.fa.fa-th-large] #{T("Fortune", "占卜", "占い")}
+      h1= T("Moon Blocks Online", "線上擲筊", "オンライン・ポエ占い（擲筊）")
+      .mt-effect-desc= T("Hold a yes-or-no question in mind and toss the two crescent blocks, the way people ask the gods in Taiwanese temples.", "心中默念一個可以用「是／不是」回答的問題，擲出兩片筊杯，看神明怎麼回答。", "「はい／いいえ」で答えられる質問を心に思い浮かべ、台湾の寺廟のように三日月形の2枚のポエを投げてみましょう。")
+      .fw-tool
+        .fw-stage#fw-stage(role="button",tabindex="0",aria-label=S.toss)
+          .fw-stage-hint= T("Tap to toss", "點一下擲筊", "タップで投げる")
+          button.fw-sound#fw-sound(type="button",title=T("Sound", "音效", "効果音"),aria-label=T("Sound", "音效", "効果音")): i.fa.fa-volume-up
+        .fw-panel.text-left
+          label.fw-label(for="fw-q")= T("Your question (optional — you can just think it)", "想問的事（可留白，心中默念即可）", "質問（空欄のまま心の中で唱えてもOK）")
+          input.form-control#fw-q(type="text",maxlength="60",placeholder=T("e.g. Should I take this job?", "例：這份工作可以接嗎？", "例：この仕事を引き受けてもいい？"))
+          .fw-mode
+            label
+              input(type="radio",name="fw-mode",value="1",checked)
+              span= T("Single toss", "單次擲筊", "1回")
+            label
+              input(type="radio",name="fw-mode",value="3")
+              span= S.three
+          button.btn.btn-block.fw-go#fw-go(type="button")= S.toss
+          .fw-result#fw-result(aria-live="polite")
+            .fw-empty= T("Your answer will appear here.", "結果會顯示在這裡。", "ここに結果が表示されます。")
+          .fw-hist#fw-hist
+          .fw-actions#fw-actions(hidden)
+            button.btn.btn-sm.btn-outline-dark#fw-copy(type="button") #[i.fa.fa-copy] #{T("Copy", "複製", "コピー")}
+            button.btn.btn-sm.btn-outline-dark#fw-share(type="button") #[i.fa.fa-share-alt] #{T("Share", "分享", "シェア")}
+            button.btn.btn-sm.btn-outline-dark#fw-img(type="button") #[i.fa.fa-image] #{T("Image", "存成圖片", "画像で保存")}
+          .fw-note= T("For fun and reflection only.", "僅供娛樂與參考。", "エンターテインメント・参考用です。")
+  #info: .inner.mt-prompt-info.fw-info
+    if lng == "zh-tw"
+      h2 怎麼擲筊
+      .sep
+      ol
+        li 先在心裡（或在上方輸入框）說清楚自己是誰、想問什麼。一次只問一件事，並問成可以用「是／不是」回答的問題。
+        li 按「擲筊」或直接點畫面，兩片筊杯落地後看正反面。
+        li 聖筊表示可以；笑筊就把問題說得更清楚再擲；陰筊表示不宜，可以換個方向再問。
+        li 重要的事選「連續三聖筊」，三次都是聖筊才算確定，中途斷了就表示還沒有定論。
+      +nbr(2)
+      h2 聖筊、笑筊、陰筊的意思
+      .sep
+      table.table.fw-table
+        thead: tr
+          th 結果
+          th 筊面
+          th 意思
+        tbody
+          each k in ["sheng", "xiao", "yin", "li"]
+            tr
+              td: b= R[k].name
+              td= R[k].face
+              td= R[k].desc
+      p 筊杯的平面為「陽」、凸面為「陰」。聖筊也叫允筊；陰筊也有人叫怒筊、蓋筊，各地叫法略有不同。
+      +nbr(2)
+      h2 擲筊的由來
+      .sep
+      p 擲筊又叫「跋桮」（台語 pua̍h-pue）、「博杯」、「卜杯」，是華人民間信仰向神明請示的方法，在台灣、福建、廣東與東南亞華人的廟宇都很常見。筊杯多用竹根或木頭削成，兩片一組，形狀像彎月，所以英文叫 moon blocks。
+      p 一般認為擲筊源自古代以蚌殼、竹片占卜的習俗：兩片合起來是一個整體，擲出後一陰一陽，正好對應「陰陽相合才能成事」的想法。到了今天，求籤、問事、決定神明遶境的日期，很多事都還是靠擲筊請示。
+      +nbr(2)
+      h2 擲筊的規矩
+      .sep
+      ul
+        li 先雙手合十，向神明報上姓名、出生日期與住址，再說出想問的事。
+        li 雙手捧著筊杯，平面相對合起，舉到胸前稍作禮敬後，輕輕往前拋落地面。
+        li 同一件事不要一直重擲，擲到想要的答案為止就失去了請示的意義。
+        li 筊杯落地後撿起來，放回原處，給下一個人用。
+        li 求籤時，抽到的籤號要擲出聖筊（有些廟要連續三個）才算數，可以試試#[a(href=lurl("/fortune/fortune-sticks/")) 線上求籤]。
+      +nbr(2)
+      h2 常見問題
+      .sep
+    else if lng == "ja"
+      h2 ポエの投げ方
+      .sep
+      ol
+        li 心の中で（または上の入力欄に）名前と聞きたいことを伝えます。質問は一度にひとつ、「はい／いいえ」で答えられる形にします。
+        li 「ポエを投げる」を押すか画面をタップ。2枚が止まったら表裏を見ます。
+        li 聖筊なら「はい」。笑筊なら質問をはっきりさせてもう一度。陰筊なら「いいえ」なので、方向を変えて聞き直します。
+        li 大事なことは「3回連続の聖筊」モードで。3回続けて聖筊が出たときだけ確定です。
+      +nbr(2)
+      h2 聖筊・笑筊・陰筊の意味
+      .sep
+      table.table.fw-table
+        thead: tr
+          th 結果
+          th 出方
+          th 意味
+        tbody
+          each k in ["sheng", "xiao", "yin", "li"]
+            tr
+              td: b= R[k].name
+              td= R[k].face
+              td= R[k].desc
+      p ポエの平らな面は「陽」、丸くふくらんだ面は「陰」とされます。呼び名は地域によって少しずつ違います。
+      +nbr(2)
+      h2 擲筊（ポエ）とは
+      .sep
+      p 擲筊（台湾語で「跋桮 pua̍h-pue」）は、中華圏の民間信仰で神様にお伺いを立てる方法です。台湾や福建、広東、東南アジアの華人寺院で広く行われていて、日本では「ポエ」の名で知られています。竹の根や木を削った三日月形の2枚1組の道具で、英語では moon blocks と呼ばれます。
+      p 古くは貝殻や竹片を使った占いが起源とされ、2枚を合わせたものが投げると陰と陽に分かれる、という陰陽の考え方につながっています。今でも台湾ではおみくじを引くとき、何かを決めるとき、祭りの日取りを決めるときまで、ポエで神様の意向を確かめます。
+      +nbr(2)
+      h2 ポエのマナー
+      .sep
+      ul
+        li 手を合わせ、神様に名前・生年月日・住所を伝えてから質問します。
+        li 2枚の平らな面を合わせて両手で持ち、胸の前で軽く拝んでから、前の床へそっと落とします。
+        li 望む答えが出るまで同じ質問を繰り返すのはやめましょう。
+        li 投げたポエは拾って元の場所に戻します。
+        li 台湾のおみくじは、引いた番号を聖筊で確かめてから受け取ります。#[a(href=lurl("/fortune/fortune-sticks/")) オンラインおみくじ（六十甲子籤）]もどうぞ。
+      +nbr(2)
+      h2 よくある質問
+      .sep
+    else
+      h2 How to Toss Moon Blocks
+      .sep
+      ol
+        li Say who you are and what you want to ask, silently or in the box above. Ask one thing at a time, phrased so it can be answered yes or no.
+        li Press #[b Toss the blocks] or tap the scene, and wait for the two blocks to settle.
+        li A holy answer means yes. A laughing answer means ask more clearly. A yin answer means no, or not now.
+        li For something important, switch to #[b Three in a row]: only three holy answers in a row count as a firm yes.
+      +nbr(2)
+      h2 What the Three Answers Mean
+      .sep
+      table.table.fw-table
+        thead: tr
+          th Answer
+          th How the blocks land
+          th Meaning
+        tbody
+          each k in ["sheng", "xiao", "yin", "li"]
+            tr
+              td
+                b= R[k].name
+                br
+                span.text-muted= {sheng: "聖筊 shèng jiǎo", xiao: "笑筊 xiào jiǎo", yin: "陰筊 yīn jiǎo", li: "立筊 lì jiǎo"}[k]
+              td= R[k].face
+              td= R[k].desc
+      p The flat side of a block stands for yang and the round side for yin. Names vary from place to place: the holy answer is also called the "yes" or "permitted" answer, and the yin answer the "angry" or "covered" answer.
+      +nbr(2)
+      h2 Where Moon Blocks Come From
+      .sep
+      p Tossing moon blocks — 擲筊 #[i zhì jiǎo], or #[i pua̍h-pue] in Taiwanese — is how people ask the gods a question in Chinese folk religion. You'll see it in almost every temple in Taiwan, Fujian, Guangdong and Chinese communities across Southeast Asia. The blocks are a pair of crescent-shaped pieces of bamboo root or wood, flat on one side and rounded on the other; the crescent shape gives them their English name.
+      p The practice is usually traced back to divination with shells or split bamboo: two halves of one whole that fall as yin and yang. Today people still use the blocks to confirm a fortune stick, to decide on a plan, or even to pick the dates of a temple procession.
+      +nbr(2)
+      h2 Temple Etiquette
+      .sep
+      ul
+        li Put your palms together and tell the deity your name, date of birth and address, then ask your question.
+        li Hold the two blocks with their flat sides together, raise them briefly in respect, and let them drop gently onto the floor in front of you.
+        li Don't keep tossing the same question until you get the answer you want.
+        li Pick the blocks up and put them back for the next person.
+        li When you draw a fortune stick, its number has to be confirmed with a holy answer (some temples ask for three). Try #[a(href=lurl("/fortune/fortune-sticks/")) Chinese fortune sticks online].
+      +nbr(2)
+      h2 FAQ
+      .sep
+    each q in faq
+      h3.fw-q= q[0]
+      p= q[1]
+    p.text-muted.mt-4= T("For entertainment and reflection only. The 3D moon block scene is simulated in your browser with WebGL.", "本頁僅供娛樂與參考。擲筊畫面以 WebGL 在瀏覽器中即時模擬。", "このページは娯楽・参考用です。ポエの3D画面はWebGLでブラウザ上でシミュレーションしています。")
+    p: a(href=lurl("/fortune/")) &larr; #{T("All fortune telling", "所有占卜", "占い一覧")}
+  +nbr(5)
+  include /modules/mt/footer.pug
+  script#fw-data(type="application/json")!= data
+  script(type="module",src="/js/fortune/tw/moon-blocks.js")

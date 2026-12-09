@@ -1,0 +1,140 @@
+# 條碼產生器 /tools/barcode-generator/ ( view: src/pug/tools/barcode-generator.pug, js: src/ls/tools-code/barcode.ls )
+# ui 的 h-<格式> 是格式說明, p-<格式> 是範例 ( 也是 placeholder )
+langs: [zh-tw, ja]
+order: 30
+name: {en: Barcode Generator, zh-tw: 條碼產生器, ja: バーコード作成}
+title:
+  en: "Barcode Generator - EAN-13, UPC-A, Code 128, Free PNG & SVG · maketext.io"
+  zh-tw: "條碼產生器 - EAN-13、UPC-A、Code 128，免費下載 PNG 與 SVG · maketext.io"
+  ja: "バーコード作成 - JAN (EAN-13)・UPC-A・Code 128 を無料で PNG / SVG に · maketext.io"
+desc:
+  en: "Free barcode generator for EAN-13, UPC-A, EAN-8, Code 128, Code 39 and ITF-14. The check digit is calculated and verified for you. Download PNG or SVG; runs in your browser."
+  zh-tw: "免費條碼產生器：EAN-13、UPC-A、EAN-8、Code 128、Code 39、ITF-14。自動計算並驗證檢查碼，可下載 PNG 或 SVG，全部在瀏覽器執行。"
+  ja: "JAN (EAN-13)、UPC-A、EAN-8、Code 128、Code 39、ITF-14 に対応した無料のバーコード作成ツール。チェックデジットを自動で計算・検証し、PNG / SVG で保存できます。ブラウザ内で動作します。"
+h1: {en: Barcode Generator, zh-tw: 條碼產生器, ja: バーコード作成ツール}
+lead:
+  en: "Type a number, pick the format and download a crisp PNG or SVG barcode. Check digits are added and verified automatically."
+  zh-tw: "輸入號碼、選擇格式，就能下載清晰的 PNG 或 SVG 條碼。檢查碼會自動補上並驗證。"
+  ja: "番号を入力して形式を選ぶだけで、くっきりした PNG / SVG のバーコードをダウンロード。チェックデジットは自動で付けて検証します。"
+ui:
+  format: {en: Format, zh-tw: 格式, ja: 形式}
+  content: {en: Content, zh-tw: 內容, ja: 内容}
+  mod43: {en: Add mod 43 check character, zh-tw: 加上 mod 43 檢查字元, ja: モジュラス 43 のチェック文字を付ける}
+  design: {en: Design, zh-tw: 樣式, ja: デザイン}
+  fg: {en: Bars, zh-tw: 線條, ja: バー}
+  bg: {en: Background, zh-tw: 背景, ja: 背景}
+  transparent: {en: Transparent, zh-tw: 透明, ja: 透明}
+  bar-width: {en: Bar width, zh-tw: 線條寬度, ja: バーの幅}
+  bar-height: {en: Height, zh-tw: 高度, ja: 高さ}
+  show-text: {en: Show the number below, zh-tw: 在下方顯示號碼, ja: 下に番号を表示}
+  font-size: {en: Text size, zh-tw: 文字大小, ja: 文字サイズ}
+  margin: {en: Quiet zone (border), zh-tw: 留白 (邊界), ja: 余白}
+  png-scale: {en: PNG scale, zh-tw: PNG 倍率, ja: PNG の倍率}
+  dl-png: {en: Download PNG, zh-tw: 下載 PNG, ja: PNG を保存}
+  dl-svg: {en: SVG, zh-tw: SVG, ja: SVG}
+  copy-img: {en: Copy image, zh-tw: 複製圖片, ja: 画像をコピー}
+  empty: {en: Type the content above to make a barcode., zh-tw: 在上方輸入內容就會產生條碼。, ja: 上に内容を入力するとバーコードが作られます。}
+  h-CODE128: {en: "Letters, digits and symbols (ASCII). The usual choice for shipping labels, inventory and internal IDs.", zh-tw: 英文字母、數字與符號 (ASCII)。貨運標籤、庫存與內部編號最常用。, ja: 英字・数字・記号 (ASCII)。配送ラベル、在庫管理、社内番号で最もよく使われます。}
+  h-EAN13: {en: "Retail products worldwide (JAN in Japan). Enter 12 digits and the 13th, the check digit, is added for you.", zh-tw: 全世界的零售商品 (日本稱 JAN)。輸入 12 碼，第 13 碼檢查碼會自動算出。, ja: 世界中の小売商品 (日本では JAN コード)。12 桁を入力すると 13 桁目のチェックデジットを自動で付けます。}
+  h-UPC: {en: "Retail products in the US and Canada. Enter 11 digits; the 12th is the check digit.", zh-tw: 美國與加拿大的零售商品。輸入 11 碼，第 12 碼是檢查碼。, ja: アメリカ・カナダの小売商品。11 桁を入力すると 12 桁目がチェックデジットになります。}
+  h-EAN8: {en: "Short retail code for small packages. Enter 7 digits; the 8th is the check digit.", zh-tw: 小包裝商品用的短條碼。輸入 7 碼，第 8 碼是檢查碼。, ja: 小さな商品向けの短縮コード (短縮 JAN)。7 桁を入力すると 8 桁目がチェックデジットになります。}
+  h-ITF14: {en: "Outer cartons and cases (GTIN-14). Enter 13 digits; the 14th is the check digit.", zh-tw: 外箱與整箱商品 (GTIN-14)。輸入 13 碼，第 14 碼是檢查碼。, ja: 段ボール箱やケース (GTIN-14)。13 桁を入力すると 14 桁目がチェックデジットになります。}
+  h-CODE39: {en: "Uppercase letters, digits and - . $ / + % space. Common in industry, ID badges and older systems.", zh-tw: 大寫英文字母、數字與 - . $ / + % 空白。工業、識別證與較舊的系統常用。, ja: 英大文字・数字と - . $ / + % スペース。工業用途や社員証、従来のシステムでよく使われます。}
+  p-CODE128: {en: MAKETEXT-2026, zh-tw: MAKETEXT-2026, ja: MAKETEXT-2026}
+  p-EAN13: {en: "400638133393", zh-tw: "471000000001", ja: "490000000001"}
+  p-UPC: {en: "03600029145", zh-tw: "03600029145", ja: "03600029145"}
+  p-EAN8: {en: "9638507", zh-tw: "9638507", ja: "4901234"}
+  p-ITF14: {en: "1540014128876", zh-tw: "1540014128876", ja: "1490000000001"}
+  p-CODE39: {en: CODE-39, zh-tw: CODE-39, ja: CODE-39}
+  note-added: {en: "Check digit {d} added.", zh-tw: "已自動補上檢查碼 {d}。", ja: "チェックデジット {d} を付けました。"}
+  note-ok: {en: "Check digit {d} is correct.", zh-tw: "檢查碼 {d} 正確。", ja: "チェックデジット {d} は正しいです。"}
+  note-upper: {en: Converted to uppercase (Code 39 has no lowercase letters)., zh-tw: 已轉成大寫 (Code 39 沒有小寫字母)。, ja: 大文字に変換しました (Code 39 に小文字はありません)。}
+  err-digits: {en: This format only takes digits., zh-tw: 這個格式只能輸入數字。, ja: この形式は数字のみです。}
+  err-len: {en: "Enter {n} digits (or {m} with the check digit).", zh-tw: "請輸入 {n} 碼 (含檢查碼為 {m} 碼)。", ja: "{n} 桁 (チェックデジット込みなら {m} 桁) で入力してください。"}
+  err-check: {en: "The check digit should be {c}, not {d}. Did you mean {v}?", zh-tw: "檢查碼應該是 {c}，不是 {d}。是不是要輸入 {v}？", ja: "チェックデジットは {d} ではなく {c} です。{v} ではありませんか？"}
+  err-ascii: {en: "Code 128 only supports English letters, digits and basic symbols (ASCII).", zh-tw: Code 128 只能放英文字母、數字與基本符號 (ASCII)。, ja: Code 128 に入れられるのは英字・数字・基本的な記号 (ASCII) だけです。}
+  err-code39: {en: "Code 39 only supports A–Z, 0–9, space and - . $ / + %.", zh-tw: Code 39 只能放 A–Z、0–9、空白與 - . $ / + %。, ja: Code 39 で使えるのは A〜Z、0〜9、スペース、- . $ / + % だけです。}
+  err-invalid: {en: This content can't be encoded in the selected format., zh-tw: 這個內容無法用目前的格式產生條碼。, ja: この内容は選んだ形式ではバーコードにできません。}
+seo:
+  - h: {en: How to Make a Barcode, zh-tw: 如何製作條碼, ja: バーコードの作り方}
+    html:
+      en: |
+        <ol>
+        <li>Choose the format. Use the one your retailer, warehouse or software asks for; if you just need a barcode for your own labels, <b>Code 128</b> is the most flexible.</li>
+        <li>Type the number or text. For EAN, UPC and ITF-14 you can leave out the last digit and the check digit is calculated for you; if you type it, it is verified.</li>
+        <li>Adjust the bar width, height, colors and text, then download a PNG (pick 2× or 4× for print) or an SVG for design software.</li>
+        </ol>
+        <p>Barcodes are drawn in your browser and nothing is sent to our server.</p>
+      zh-tw: |
+        <ol>
+        <li>選擇格式。請用通路、倉庫或軟體要求的格式；如果只是自己的標籤要用，<b>Code 128</b> 最有彈性。</li>
+        <li>輸入號碼或文字。EAN、UPC 與 ITF-14 可以不打最後一碼，檢查碼會自動算出；有打的話會幫你驗證。</li>
+        <li>調整線條寬度、高度、顏色與文字，下載 PNG (印刷請選 2 倍或 4 倍) 或給設計軟體用的 SVG。</li>
+        </ol>
+        <p>條碼在你的瀏覽器裡產生，不會傳送任何資料到我們的伺服器。</p>
+      ja: |
+        <ol>
+        <li>形式を選びます。取引先や倉庫、ソフトウェアに指定された形式を使いましょう。自社ラベル用なら <b>Code 128</b> が最も柔軟です。</li>
+        <li>番号や文字を入力します。JAN (EAN)・UPC・ITF-14 は最後の 1 桁を省略するとチェックデジットを自動で計算し、入力した場合は正しいか検証します。</li>
+        <li>バーの幅・高さ・色・文字を調整し、PNG (印刷用は 2 倍か 4 倍) またはデザインソフト向けの SVG をダウンロードします。</li>
+        </ol>
+        <p>バーコードはブラウザ内で描画され、サーバーには何も送信されません。</p>
+  - h: {en: How the Check Digit Works, zh-tw: 檢查碼怎麼算, ja: チェックデジットの計算方法}
+    html:
+      en: |
+        <p>EAN-13, EAN-8, UPC-A and ITF-14 end with a check digit that lets scanners catch misreads. Starting from the rightmost digit (before the check digit), multiply the digits alternately by 3 and 1, add them up, and the check digit is whatever brings the total to the next multiple of 10.</p>
+        <p>Example for <code>400638133393</code>: the weighted sum is 89, so the check digit is 1 and the full EAN-13 is <code>4006381333931</code>.</p>
+      zh-tw: |
+        <p>EAN-13、EAN-8、UPC-A 與 ITF-14 最後一碼是檢查碼，讓掃描器能發現讀錯。從檢查碼前面最右邊的數字開始，依序乘以 3、1、3、1⋯⋯後相加，檢查碼就是讓總和補到下一個 10 的倍數所需要的數字。</p>
+        <p>以 <code>471000000001</code> 為例：由右往左是 1×3 + 0 + … + 1×1 + 7×3 + 4×1 = 29，補到 30 要 1，所以檢查碼是 1，完整的 EAN-13 是 <code>4710000000011</code>。</p>
+      ja: |
+        <p>JAN (EAN-13)、EAN-8、UPC-A、ITF-14 の最後の桁はチェックデジットで、スキャナーが読み間違いに気づけるようにするものです。チェックデジットの手前の右端の桁から、3・1・3・1… と交互に掛けて合計し、次の 10 の倍数までの差がチェックデジットになります。</p>
+        <p>例：<code>490000000001</code> の場合、右から 1×3 + 0 + … + 9×3 + 4×1 = 34 で、40 までの差 6 がチェックデジット。JAN コード全体は <code>4900000000016</code> です。</p>
+  - h: {en: Which Barcode Format Should I Use?, zh-tw: 該用哪一種條碼？, ja: どの形式を使えばいい？}
+    html:
+      en: |
+        <ul>
+        <li><b>Selling in stores:</b> EAN-13 (or UPC-A in North America) with a number licensed from your local GS1 office. A barcode you make up yourself won't be recognized by retailers.</li>
+        <li><b>Shipping cartons:</b> ITF-14, derived from the product's GTIN.</li>
+        <li><b>Your own labels, assets and tickets:</b> Code 128. It is compact, reads reliably and can hold letters.</li>
+        <li><b>A link or more text:</b> use a <a href="{qrgen}">QR code</a> instead; phones scan it without an app.</li>
+        </ul>
+      zh-tw: |
+        <ul>
+        <li><b>要在店裡販售：</b>使用 EAN-13 (北美為 UPC-A)，號碼需向當地 GS1 (台灣為 GS1 Taiwan) 申請。自己編的號碼通路不會承認。</li>
+        <li><b>貨運外箱：</b>ITF-14，由商品的 GTIN 衍生。</li>
+        <li><b>自用標籤、資產管理、票券：</b>Code 128，短小、好讀，也能放英文字母。</li>
+        <li><b>網址或較多文字：</b>改用 <a href="{qrgen}">QR Code</a>，手機不用裝 App 就能掃。</li>
+        </ul>
+      ja: |
+        <ul>
+        <li><b>店頭で販売する：</b>JAN (EAN-13)、北米なら UPC-A。番号は GS1 Japan などの GS1 機関から取得したものが必要で、自分で決めた番号は小売店では使えません。</li>
+        <li><b>出荷用の段ボール：</b>商品の GTIN から作る ITF-14。</li>
+        <li><b>自社ラベル・備品管理・チケット：</b>Code 128。コンパクトで読み取りが確実、英字も入れられます。</li>
+        <li><b>URL や長いテキスト：</b><a href="{qrgen}">QR コード</a>がおすすめです。スマホならアプリなしで読み取れます。</li>
+        </ul>
+faq:
+  - q: {en: Can I use these barcodes on products I sell?, zh-tw: 可以用在要販售的商品上嗎？, ja: 販売する商品に使えますか？}
+    a:
+      en: "Yes, the images are free for commercial use with no attribution. For retail, though, the number itself must be one assigned to your company by GS1; this tool draws the barcode, it doesn't issue numbers."
+      zh-tw: 可以，產生的圖片可以免費商用，不需標示來源。不過要在零售通路販售，號碼本身必須是 GS1 核發給你公司的；這個工具只負責畫條碼，不會核發號碼。
+      ja: はい、画像は無料で商用利用でき、クレジット表記も不要です。ただし小売で使う番号は GS1 から自社に割り当てられたものである必要があります。このツールはバーコードを描くだけで、番号の発行はしません。
+  - q: {en: What size should I print a barcode?, zh-tw: 條碼要印多大？, ja: どのくらいの大きさで印刷すればいい？}
+    a:
+      en: "An EAN-13 is about 37 × 26 mm at 100% size and can be scaled down to about 80%. Keep the blank margins on both sides, use dark bars on a light background and test-scan a printed sample before a large run."
+      zh-tw: EAN-13 的標準尺寸約為 37 × 26 mm，最小可縮到約 80%。兩側的留白要保留，使用淺底深色線條，大量印刷前請先印一張樣品測試掃描。
+      ja: JAN (EAN-13) の標準サイズは約 37 × 26 mm (倍率 100%) で、80% 程度まで縮小できます。左右の余白を残し、明るい背景に暗いバーで印刷し、大量印刷の前にサンプルを読み取って確認しましょう。
+  - q: {en: Is my data uploaded?, zh-tw: 資料會被上傳嗎？, ja: データは送信されますか？}
+    a:
+      en: "No. The barcode is generated by JavaScript in your browser, and the page works offline once loaded."
+      zh-tw: 不會。條碼由你瀏覽器裡的 JavaScript 產生，頁面載入後離線也能用。
+      ja: いいえ。バーコードはブラウザ内の JavaScript で作られ、ページを読み込んだ後はオフラインでも使えます。
+  - q: {en: How do I check that a barcode scans?, zh-tw: 怎麼確認條碼掃得到？, ja: 読み取れるか確認するには？}
+    a:
+      en: 'Download it and drop the image on our <a href="{barscan}">barcode scanner</a>, or print it and try a phone or the scanner you will use.'
+      zh-tw: '下載後把圖片拖進我們的<a href="{barscan}">條碼掃描器</a>，或印出來用手機或實際要用的掃描器測試。'
+      ja: 'ダウンロードした画像を<a href="{barscan}">バーコードリーダー</a>にドロップするか、印刷してスマホや実際に使うスキャナーで試してください。'
+credits:
+  en: 'Barcodes are drawn with <a href="https://github.com/lindell/JsBarcode" rel="nofollow noopener" target="_blank">JsBarcode</a> by Johan Lindell (MIT License).'
+  zh-tw: '條碼由 Johan Lindell 的 <a href="https://github.com/lindell/JsBarcode" rel="nofollow noopener" target="_blank">JsBarcode</a> (MIT 授權) 繪製。'
+  ja: 'バーコードの描画には Johan Lindell 氏の <a href="https://github.com/lindell/JsBarcode" rel="nofollow noopener" target="_blank">JsBarcode</a> (MIT License) を使っています。'

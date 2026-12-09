@@ -1,0 +1,109 @@
+# 泰文符號與泰式表情 /symbols/thai/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
+langs: [th]
+order: 63
+name: {en: "Thai Symbols", th: "สัญลักษณ์ภาษาไทย"}
+h1: {en: "Thai Symbols ฿ ๆ ฯ and Thai Numerals ๑๒๓", th: "สัญลักษณ์ภาษาไทย ฿ ๆ ฯ และเลขไทย ๑๒๓"}
+title: {en: "Thai Symbols ฿ ๆ ฯ ๏ & Thai Numerals ๑๒๓ - Copy and Paste · maketext.io", th: "สัญลักษณ์ภาษาไทย ฿ ๆ ฯ เลขไทย ๑๒๓ และ 555 คัดลอกวาง · maketext.io"}
+desc:
+  en: "Copy and paste Thai symbols with their names and uses: baht sign ฿, mai yamok ๆ, paiyannoi ฯ, fongman ๏, angkhankhu ๚, khomut ๛, Thai numerals ๐–๙, tone marks, Thai chat slang like 555 and cute kaomoji with ฅ and ๑."
+  th: "คัดลอกสัญลักษณ์ภาษาไทยได้ในคลิกเดียว พร้อมชื่อและวิธีใช้: ฿ ไม้ยมก ๆ ไปยาลน้อย ฯ ฟองมัน ๏ อังคั่นคู่ ๚ โคมูตร ๛ เลขไทย ๐–๙ วรรณยุกต์ ศัพท์แชต 555 และอีโมติคอนน่ารัก ฅ^•ﻌ•^ฅ"
+groups:
+  - key: marks
+    name: {en: "Thai Punctuation and Special Marks", th: "เครื่องหมายพิเศษในภาษาไทย"}
+    layout: list
+    items:
+      - {c: "฿", n: {en: "Baht sign (Thai currency)", th: "สัญลักษณ์เงินบาท"}, tags: ["baht", "money", "บาท", "เงิน"]}
+      - {c: "ๆ", n: {en: "Mai yamok: repeat the previous word", th: "ไม้ยมก (ซ้ำคำ)"}, tags: ["mai yamok", "repeat", "ไม้ยมก"]}
+      - {c: "ฯ", n: {en: "Paiyannoi: abbreviation (กรุงเทพฯ)", th: "ไปยาลน้อย (ละคำ เช่น กรุงเทพฯ)"}, tags: ["paiyannoi", "abbreviation", "ไปยาลน้อย"]}
+      - {c: "ฯลฯ", n: {en: "Paiyanyai: et cetera", th: "ไปยาลใหญ่ (และอื่น ๆ)"}, tags: ["etc", "ไปยาลใหญ่", "และอื่นๆ"]}
+      - {c: "๏", n: {en: "Fongman: start of a verse or paragraph", th: "ฟองมัน (ขึ้นต้นบทหรือย่อหน้า)"}, tags: ["fongman", "ฟองมัน"]}
+      - {c: "๚", n: {en: "Angkhankhu: end of a section", th: "อังคั่นคู่ (จบตอน)"}, tags: ["angkhankhu", "อังคั่นคู่"]}
+      - {c: "๚ะ", n: {en: "Angkhankhu with visarga: end of a section", th: "อังคั่นวิสรรชนีย์ (จบตอน)"}, tags: ["angkhankhu", "อังคั่น"]}
+      - {c: "๛", n: {en: "Khomut: end of a chapter or document", th: "โคมูตร (จบเรื่อง)"}, tags: ["khomut", "โคมูตร", "end"]}
+      - {c: "๚ะ๛", n: {en: "End of a whole text, in old style", th: "จบเรื่องแบบโบราณ"}, tags: ["end", "จบ"]}
+      - {c: "ๅ", n: {en: "Lakkhangyao (long vowel sign)", th: "ลากข้าง"}, tags: ["ลากข้าง"]}
+  - key: digits
+    name: {en: "Thai Numerals", th: "เลขไทย"}
+    desc: {en: "Thai has its own digits. They are used on official documents, banknotes, temples and in traditional designs.", th: "เลขไทยใช้ในเอกสารราชการ ธนบัตร ป้ายวัด และงานออกแบบแบบไทย"}
+    layout: list
+    items:
+      - {c: "๐", n: {en: "0 · sun", th: "ศูนย์"}, tags: ["0", "zero", "ศูนย์"]}
+      - {c: "๑", n: {en: "1 · nueng", th: "หนึ่ง"}, tags: ["1", "one", "หนึ่ง"]}
+      - {c: "๒", n: {en: "2 · song", th: "สอง"}, tags: ["2", "two", "สอง"]}
+      - {c: "๓", n: {en: "3 · sam", th: "สาม"}, tags: ["3", "three", "สาม"]}
+      - {c: "๔", n: {en: "4 · si", th: "สี่"}, tags: ["4", "four", "สี่"]}
+      - {c: "๕", n: {en: "5 · ha", th: "ห้า"}, tags: ["5", "five", "ห้า"]}
+      - {c: "๖", n: {en: "6 · hok", th: "หก"}, tags: ["6", "six", "หก"]}
+      - {c: "๗", n: {en: "7 · chet", th: "เจ็ด"}, tags: ["7", "seven", "เจ็ด"]}
+      - {c: "๘", n: {en: "8 · paet", th: "แปด"}, tags: ["8", "eight", "แปด"]}
+      - {c: "๙", n: {en: "9 · kao", th: "เก้า"}, tags: ["9", "nine", "เก้า"]}
+      - {c: "๐๑๒๓๔๕๖๗๘๙", n: {en: "All ten numerals", th: "เลขไทยทั้งหมด"}, tags: ["all", "ทั้งหมด"]}
+  - key: tones
+    name: {en: "Tone Marks and Diacritics", th: "วรรณยุกต์และเครื่องหมายกำกับ"}
+    desc: {en: "These marks sit above or below a consonant. Paste them right after the consonant they belong to.", th: "เครื่องหมายเหล่านี้ต้องวางหลังพยัญชนะ วางต่อท้ายพยัญชนะที่ต้องการได้เลย"}
+    layout: list
+    items:
+      - {c: "่", n: {en: "Mai ek (1st tone mark)", th: "ไม้เอก"}, tags: ["mai ek", "tone", "ไม้เอก"]}
+      - {c: "้", n: {en: "Mai tho (2nd tone mark)", th: "ไม้โท"}, tags: ["mai tho", "tone", "ไม้โท"]}
+      - {c: "๊", n: {en: "Mai tri (3rd tone mark)", th: "ไม้ตรี"}, tags: ["mai tri", "tone", "ไม้ตรี"]}
+      - {c: "๋", n: {en: "Mai chattawa (4th tone mark)", th: "ไม้จัตวา"}, tags: ["mai chattawa", "tone", "ไม้จัตวา"]}
+      - {c: "์", n: {en: "Thanthakhat (silent letter mark)", th: "ไม้ทัณฑฆาต (การันต์)"}, tags: ["thanthakhat", "karan", "การันต์"]}
+      - {c: "็", n: {en: "Mai taikhu (short vowel)", th: "ไม้ไต่คู้"}, tags: ["mai taikhu", "ไม้ไต่คู้"]}
+      - {c: "ํ", n: {en: "Nikhahit", th: "นิคหิต"}, tags: ["nikhahit", "นิคหิต"]}
+      - {c: "ฺ", n: {en: "Phinthu (used in Pali)", th: "พินทุ"}, tags: ["phinthu", "พินทุ"]}
+      - {c: "๎", n: {en: "Yamakkan", th: "ยามักการ"}, tags: ["yamakkan", "ยามักการ"]}
+  - key: slang
+    name: {en: "Thai Chat Slang", th: "ศัพท์แชตยอดฮิต"}
+    desc: {en: "In Thai the number 5 is pronounced \"ha\", so 555 reads as \"hahaha\".", th: "เลข 5 อ่านว่า \"ห้า\" คล้ายเสียงหัวเราะ 555 จึงแปลว่า ฮ่า ฮ่า ฮ่า"}
+    layout: list
+    items:
+      - {c: "555", n: {en: "Hahaha (5 = \"ha\")", th: "ฮ่าฮ่าฮ่า"}, tags: ["lol", "haha", "ขำ", "หัวเราะ"]}
+      - {c: "55555+", n: {en: "Laughing really hard", th: "ขำมาก ขำไม่หยุด"}, tags: ["lol", "ขำ"]}
+      - {c: "ถถถ", n: {en: "555 typed with the keyboard still in Thai mode", th: "555 ที่พิมพ์ตอนลืมเปลี่ยนภาษา"}, tags: ["lol", "555", "ขำ"]}
+      - {c: "อิอิ", n: {en: "Giggle, hehe", th: "หัวเราะคิกคัก"}, tags: ["hehe", "หัวเราะ"]}
+      - {c: "คิคิ", n: {en: "Cute giggle", th: "หัวเราะน่ารัก ๆ"}, tags: ["hehe", "หัวเราะ"]}
+      - {c: "งง", n: {en: "Confused", th: "งง ไม่เข้าใจ"}, tags: ["confused", "งง"]}
+      - {c: "แงงง", n: {en: "Wah! (whining or crying)", th: "ร้องไห้ งอแง"}, tags: ["cry", "ร้องไห้"]}
+      - {c: "ฮือๆ", n: {en: "Sobbing", th: "สะอื้น"}, tags: ["cry", "ร้องไห้"]}
+      - {c: "TT", n: {en: "Crying eyes", th: "ร้องไห้"}, tags: ["cry", "ร้องไห้"]}
+      - {c: "เย้", n: {en: "Yay!", th: "ดีใจ"}, tags: ["yay", "ดีใจ"]}
+      - {c: "สู้ๆ", n: {en: "Fighting! You can do it", th: "เป็นกำลังใจให้"}, tags: ["fighting", "สู้"]}
+      - {c: "จุ๊บๆ", n: {en: "Kiss kiss", th: "หอมแก้ม ส่งจูบ"}, tags: ["kiss", "จุ๊บ"]}
+      - {c: "บ๊ายบาย", n: {en: "Bye-bye", th: "ลาก่อน"}, tags: ["bye", "บาย"]}
+      - {c: "ชิมิ", n: {en: "Right? (cute form of ใช่มั้ย)", th: "ใช่มั้ย (แบบน่ารัก)"}, tags: ["right", "ใช่มั้ย"]}
+  - key: kaomoji
+    name: {en: "Kaomoji with Thai Characters", th: "อีโมติคอนจากตัวอักษรไทย"}
+    desc: {en: "ฅ looks like a little paw and ๑ like rosy cheeks, so they turn up in kaomoji all over the world.", th: "ตัว ฅ ดูเหมือนอุ้งเท้าแมว ส่วน ๑ ดูเหมือนแก้มแดง ๆ จึงถูกใช้ในอีโมติคอนทั่วโลก"}
+    layout: list
+    items:
+      - {c: "ฅ^•ﻌ•^ฅ", n: {en: "Cat with paws up", th: "แมวยกเท้า"}, tags: ["cat", "แมว"]}
+      - {c: "(ฅ'ω'ฅ)", n: {en: "Paws up", th: "ยกอุ้งเท้า"}, tags: ["cat", "แมว"]}
+      - {c: "ฅ(＾・ω・＾ฅ)", n: {en: "Kitty", th: "เหมียว"}, tags: ["cat", "แมว"]}
+      - {c: "(๑˃ᴗ˂)ﻭ", n: {en: "Excited", th: "ตื่นเต้น"}, tags: ["happy", "ดีใจ"]}
+      - {c: "(๑•̀ㅂ•́)و✧", n: {en: "Fighting!", th: "สู้ๆ"}, tags: ["fighting", "สู้"]}
+      - {c: "(๑´ڡ`๑)", n: {en: "Yummy", th: "อร่อย"}, tags: ["yummy", "อร่อย"]}
+      - {c: "(๑•́ ₃ •̀๑)", n: {en: "Pouting", th: "งอน"}, tags: ["pout", "งอน"]}
+      - {c: "(๑>◡<๑)", n: {en: "Delighted", th: "ยิ้มแก้มปริ"}, tags: ["happy", "ยิ้ม"]}
+about:
+  - h: {en: "About the Thai Symbols", th: "เกี่ยวกับสัญลักษณ์ภาษาไทย"}
+    p:
+      en: "Thai script has its own punctuation. ๆ (mai yamok) repeats the word before it: เด็กๆ means \"children\". ฯ (paiyannoi) shortens a long name, most famously กรุงเทพฯ for Bangkok's full ceremonial name, and ฯลฯ means \"and so on\".\n\n๏, ๚ and ๛ come from old manuscripts and poetry: ๏ opens a verse, ๚ closes a section and ๛ marks the end of the text. Today they appear mostly in traditional designs, temple signs and royal documents. Thai numerals ๐–๙ are used on official papers and banknotes alongside Arabic numerals."
+      th: "อักษรไทยมีเครื่องหมายเฉพาะของตัวเอง ไม้ยมก ๆ ใช้ซ้ำคำข้างหน้า เช่น เด็ก ๆ ไปยาลน้อย ฯ ใช้ละคำที่ยาว เช่น กรุงเทพฯ ส่วน ฯลฯ แปลว่า และอื่น ๆ\n\n๏ ๚ และ ๛ มาจากหนังสือและบทกลอนโบราณ ๏ ใช้ขึ้นต้นบท ๚ ใช้จบตอน และ ๛ ใช้จบเรื่อง ปัจจุบันพบในงานออกแบบแบบไทย ป้ายวัด และเอกสารพระราชพิธี ส่วนเลขไทย ๐–๙ ยังใช้ในเอกสารราชการคู่กับเลขอารบิก"
+howto:
+  - h: {en: "Thai keyboard (Kedmanee)", th: "แป้นพิมพ์เกษมณี"}
+    p:
+      en: "On the standard Thai keyboard, ๆ and ฯ are on the main keys and most Thai numerals are on the number row with <kbd>Shift</kbd>. This is also why Thai people type ถถถ by accident: the <kbd>5</kbd> key gives ถ when the keyboard is in Thai mode."
+      th: "บนแป้นพิมพ์ไทยมาตรฐาน (เกษมณี) ไม้ยมก ๆ และ ไปยาลน้อย ฯ อยู่บนแป้นหลัก ส่วนเลขไทยส่วนใหญ่อยู่ที่แถวตัวเลขเมื่อกด <kbd>Shift</kbd> และนี่คือที่มาของ ถถถ เพราะปุ่ม <kbd>5</kbd> จะเป็นตัว ถ เมื่อยังอยู่ในโหมดภาษาไทย"
+  - h: {en: "Without a Thai keyboard", th: "ไม่มีแป้นพิมพ์ไทย"}
+    p:
+      en: "Click any symbol on this page to copy it. On Windows you can also press <kbd>Win</kbd> + <kbd>.</kbd>, and on Mac press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> and search for \"Thai\"."
+      th: "คลิกสัญลักษณ์ในหน้านี้เพื่อคัดลอกได้ทันที หรือบน Mac กด <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> แล้วค้นหาคำว่า Thai"
+compat: {en: "Any device with a Thai font shows these symbols. Tone marks are combining characters: on their own they may appear over a dotted circle, which is normal.", th: "อุปกรณ์ที่มีฟอนต์ไทยแสดงสัญลักษณ์เหล่านี้ได้ทั้งหมด วรรณยุกต์ที่วางเดี่ยว ๆ อาจแสดงพร้อมวงกลมจุด ซึ่งเป็นเรื่องปกติ"}
+faq:
+  - q: {en: "Why do Thai people write 555?", th: "ทำไมคนไทยพิมพ์ 555"}
+    a: {en: "Because 5 is pronounced \"ha\" in Thai, so 555 sounds like \"hahaha\". Adding more fives or a plus sign (5555+) means it is even funnier.", th: "เพราะเลข 5 อ่านว่า ห้า คล้ายเสียงหัวเราะ ยิ่งพิมพ์ 5 เยอะหรือเติม + (5555+) ก็ยิ่งแปลว่าขำมาก"}
+  - q: {en: "How do I type the baht sign ฿?", th: "พิมพ์สัญลักษณ์ ฿ อย่างไร"}
+    a: {en: "Copy it from this page. On Mac you can also search for \"baht\" in the Character Viewer.", th: "คัดลอกจากหน้านี้ได้เลย หรือบน Mac ค้นหาคำว่า baht ในตัวแสดงอักขระ"}
+  - q: {en: "Do Thai people still use Thai numerals?", th: "ปัจจุบันยังใช้เลขไทยอยู่ไหม"}
+    a: {en: "Yes, but less in daily life. Arabic numerals are more common; Thai numerals appear on government documents, banknotes, license plates of some vehicles and traditional designs.", th: "ยังใช้อยู่ โดยเฉพาะในหนังสือราชการ ธนบัตร และงานออกแบบแบบไทย แต่ในชีวิตประจำวันนิยมใช้เลขอารบิกมากกว่า"}
+related: [korean, japanese, kaomoji]

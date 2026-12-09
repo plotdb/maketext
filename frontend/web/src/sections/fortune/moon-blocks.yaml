@@ -1,0 +1,12 @@
+# 擲筊 /fortune/moon-blocks/ ( 欄位見 backend/maketext/sections.ls, view: src/pug/fortune/moon-blocks.pug )
+langs: [zh-tw, ja]
+order: 10
+name: {en: Moon Blocks, zh-tw: 擲筊, ja: ポエ占い（擲筊）}
+title:
+  en: "Moon Blocks Online - Toss Jiaobei (Poe) Divination Blocks · maketext.io"
+  zh-tw: "線上擲筊 - 免費擲筊問神明，聖筊、笑筊、陰筊解說 · maketext.io"
+  ja: "ポエ占い（擲筊）オンライン - 台湾式の神様へのYes/No · maketext.io"
+desc:
+  en: "Toss a pair of moon blocks (jiaobei) online and ask a yes-or-no question the Taiwanese temple way. Holy, laughing or yin answer explained, with a three-in-a-row mode. Copy or share the result."
+  zh-tw: "線上擲筊：心中默念問題，擲出聖筊、笑筊或陰筊，附結果解釋與連續三聖筊模式，結果可複製、分享或存成圖片。另有擲筊的由來與規矩說明。"
+  ja: "台湾の寺廟で神様に問いかける「ポエ（擲筊）」をオンラインで。聖筊・笑筊・陰筊の意味を解説し、3回連続の聖筊モードも。結果はコピー・シェア・画像保存できます。"

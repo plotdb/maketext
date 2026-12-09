@@ -1,0 +1,164 @@
+# emoji /symbols/emoji/ ( view: src/pug/symbols/emoji.pug, 互動: src/ls/symbols/emoji.ls )
+# emoji 本身與名稱 / 關鍵字在 src/pug/symbols/_emoji-data.pug ( tool/maketext/build-emoji.ls 由 Unicode emoji-test.txt 與 CLDR annotations 產生 )
+# 這裡只有介面文字: groups ( Unicode 的大分類, g 對應資料裡的名稱 ) 與 subs ( 小分類名稱 ), 以及頁尾說明
+# emoji 數量多, 不加進總表 ( all.yaml )
+langs: [zh-tw, ja]
+order: 4
+name: {en: "Emoji", zh-tw: "Emoji 表情符號", ja: "絵文字"}
+h1: {en: "Emoji Copy and Paste: Full Emoji List", zh-tw: "Emoji 表情符號大全: 複製貼上", ja: "絵文字 コピペ: 絵文字一覧"}
+title: {en: "Emoji Copy and Paste 😀 Full Emoji List with Skin Tones and Search · maketext.io", zh-tw: "Emoji 表情符號大全 😀 複製貼上, 可搜尋、選膚色 · maketext.io", ja: "絵文字 コピペ 😀 絵文字一覧 (肌の色・検索つき) · maketext.io"}
+desc: {en: "Every standard emoji on one page: smileys, people, animals, food, travel, objects, symbols and flags. Search by name, pick a skin tone, and collect several emoji in the copy box to paste them all at once.", zh-tw: "所有標準 emoji 一頁看完: 表情、人物、動物、食物、旅遊、物品、符號與國旗. 可用中文名稱搜尋、選膚色, 也能把多個 emoji 收進複製框一次貼上.", ja: "標準の絵文字をすべて 1 ページに. 顔・人・動物・食べ物・旅行・物・記号・国旗. 日本語の名前で検索でき、肌の色を選んだり、複数の絵文字をコピーボックスに集めてまとめて貼り付けたりできます."}
+sample: "😀 😂 🥰 👍 🔥 ✨ 🎉 🐱"
+groups:
+  - {key: smileys, g: "Smileys & Emotion", name: {en: "Smileys & Emotion", zh-tw: "表情與情緒", ja: "顔と感情"}}
+  - {key: people, g: "People & Body", name: {en: "People & Body", zh-tw: "人物與身體", ja: "人と体"}}
+  - {key: animals, g: "Animals & Nature", name: {en: "Animals & Nature", zh-tw: "動物與自然", ja: "動物と自然"}}
+  - {key: food, g: "Food & Drink", name: {en: "Food & Drink", zh-tw: "食物與飲料", ja: "食べ物と飲み物"}}
+  - {key: travel, g: "Travel & Places", name: {en: "Travel & Places", zh-tw: "旅遊與地點", ja: "旅行と場所"}}
+  - {key: activities, g: "Activities", name: {en: "Activities", zh-tw: "活動", ja: "活動"}}
+  - {key: objects, g: "Objects", name: {en: "Objects", zh-tw: "物品", ja: "物"}}
+  - {key: symbols, g: "Symbols", name: {en: "Symbols", zh-tw: "符號", ja: "記号"}}
+  - {key: flags, g: "Flags", name: {en: "Flags", zh-tw: "旗幟", ja: "旗"}}
+subs:
+  face-smiling: {en: "Smiling Faces", zh-tw: "笑臉", ja: "笑顔"}
+  face-affection: {en: "Affection", zh-tw: "愛意", ja: "愛情"}
+  face-tongue: {en: "Tongue Out", zh-tw: "吐舌頭", ja: "舌を出した顔"}
+  face-hand: {en: "Faces with Hands", zh-tw: "有手的臉", ja: "手のある顔"}
+  face-neutral-skeptical: {en: "Neutral and Skeptical", zh-tw: "面無表情與懷疑", ja: "無表情・疑い"}
+  face-sleepy: {en: "Sleepy", zh-tw: "想睡", ja: "眠い"}
+  face-unwell: {en: "Unwell", zh-tw: "不舒服", ja: "体調不良"}
+  face-hat: {en: "Faces with Hats", zh-tw: "戴帽子", ja: "帽子の顔"}
+  face-glasses: {en: "Faces with Glasses", zh-tw: "戴眼鏡", ja: "メガネの顔"}
+  face-concerned: {en: "Concerned", zh-tw: "擔心與難過", ja: "心配・悲しい"}
+  face-negative: {en: "Angry and Negative", zh-tw: "生氣", ja: "怒り"}
+  face-costume: {en: "Costume Faces", zh-tw: "角色臉", ja: "キャラクター"}
+  cat-face: {en: "Cat Faces", zh-tw: "貓臉", ja: "猫の顔"}
+  monkey-face: {en: "Monkey Faces", zh-tw: "猴子臉", ja: "猿の顔"}
+  heart: {en: "Hearts", zh-tw: "愛心", ja: "ハート"}
+  emotion: {en: "Emotion", zh-tw: "情緒", ja: "感情"}
+  hand-fingers-open: {en: "Open Hands", zh-tw: "張開的手", ja: "開いた手"}
+  hand-fingers-partial: {en: "Hand Signs", zh-tw: "手勢", ja: "ハンドサイン"}
+  hand-single-finger: {en: "Pointing", zh-tw: "單指", ja: "指さし"}
+  hand-fingers-closed: {en: "Fists", zh-tw: "握拳", ja: "握りこぶし"}
+  hands: {en: "Hands", zh-tw: "雙手", ja: "両手"}
+  hand-prop: {en: "Hands with Props", zh-tw: "手與物品", ja: "手と物"}
+  body-parts: {en: "Body Parts", zh-tw: "身體部位", ja: "体の部位"}
+  person: {en: "People", zh-tw: "人", ja: "人"}
+  person-gesture: {en: "Gestures", zh-tw: "姿勢", ja: "ジェスチャー"}
+  person-role: {en: "Jobs and Roles", zh-tw: "職業與角色", ja: "職業・役割"}
+  person-fantasy: {en: "Fantasy", zh-tw: "奇幻人物", ja: "ファンタジー"}
+  person-activity: {en: "Activities", zh-tw: "活動中的人", ja: "活動する人"}
+  person-sport: {en: "Sports", zh-tw: "運動中的人", ja: "スポーツする人"}
+  person-resting: {en: "Resting", zh-tw: "休息", ja: "休む人"}
+  family: {en: "Couples and Families", zh-tw: "情侶與家庭", ja: "カップル・家族"}
+  person-symbol: {en: "Person Symbols", zh-tw: "人物符號", ja: "人の記号"}
+  animal-mammal: {en: "Mammals", zh-tw: "哺乳類", ja: "哺乳類"}
+  animal-bird: {en: "Birds", zh-tw: "鳥類", ja: "鳥"}
+  animal-amphibian: {en: "Amphibians", zh-tw: "兩棲類", ja: "両生類"}
+  animal-reptile: {en: "Reptiles", zh-tw: "爬蟲類", ja: "爬虫類"}
+  animal-marine: {en: "Sea Animals", zh-tw: "海洋生物", ja: "海の生き物"}
+  animal-bug: {en: "Bugs", zh-tw: "昆蟲", ja: "虫"}
+  plant-flower: {en: "Flowers", zh-tw: "花", ja: "花"}
+  plant-other: {en: "Plants", zh-tw: "植物", ja: "植物"}
+  food-fruit: {en: "Fruit", zh-tw: "水果", ja: "果物"}
+  food-vegetable: {en: "Vegetables", zh-tw: "蔬菜", ja: "野菜"}
+  food-prepared: {en: "Prepared Food", zh-tw: "料理", ja: "料理"}
+  food-asian: {en: "Asian Food", zh-tw: "亞洲料理", ja: "アジア料理"}
+  food-sweet: {en: "Sweets", zh-tw: "甜點", ja: "お菓子"}
+  drink: {en: "Drinks", zh-tw: "飲料", ja: "飲み物"}
+  dishware: {en: "Dishware", zh-tw: "餐具", ja: "食器"}
+  place-map: {en: "Maps", zh-tw: "地圖", ja: "地図"}
+  place-geographic: {en: "Geography", zh-tw: "地形", ja: "地形"}
+  place-building: {en: "Buildings", zh-tw: "建築", ja: "建物"}
+  place-religious: {en: "Religious Places", zh-tw: "宗教建築", ja: "宗教施設"}
+  place-other: {en: "Other Places", zh-tw: "其他地點", ja: "その他の場所"}
+  transport-ground: {en: "Ground Transport", zh-tw: "陸上交通", ja: "陸の乗り物"}
+  transport-water: {en: "Water Transport", zh-tw: "水上交通", ja: "水の乗り物"}
+  transport-air: {en: "Air Transport", zh-tw: "航空", ja: "空の乗り物"}
+  hotel: {en: "Hotel", zh-tw: "飯店", ja: "ホテル"}
+  time: {en: "Time", zh-tw: "時間", ja: "時間"}
+  sky & weather: {en: "Sky and Weather", zh-tw: "天空與天氣", ja: "空と天気"}
+  event: {en: "Events", zh-tw: "節慶", ja: "イベント"}
+  award-medal: {en: "Awards", zh-tw: "獎牌", ja: "メダル"}
+  sport: {en: "Sports", zh-tw: "運動", ja: "スポーツ"}
+  game: {en: "Games", zh-tw: "遊戲", ja: "ゲーム"}
+  arts & crafts: {en: "Arts and Crafts", zh-tw: "藝術與手作", ja: "アート・手芸"}
+  clothing: {en: "Clothing", zh-tw: "衣物", ja: "服"}
+  sound: {en: "Sound", zh-tw: "聲音", ja: "音"}
+  music: {en: "Music", zh-tw: "音樂", ja: "音楽"}
+  musical-instrument: {en: "Instruments", zh-tw: "樂器", ja: "楽器"}
+  phone: {en: "Phones", zh-tw: "電話", ja: "電話"}
+  computer: {en: "Computers", zh-tw: "電腦", ja: "コンピューター"}
+  light & video: {en: "Light and Video", zh-tw: "燈光與影像", ja: "光と映像"}
+  book-paper: {en: "Books and Paper", zh-tw: "書與紙", ja: "本と紙"}
+  money: {en: "Money", zh-tw: "金錢", ja: "お金"}
+  mail: {en: "Mail", zh-tw: "郵件", ja: "郵便"}
+  writing: {en: "Writing", zh-tw: "書寫", ja: "筆記具"}
+  office: {en: "Office", zh-tw: "辦公", ja: "事務用品"}
+  lock: {en: "Locks", zh-tw: "鎖", ja: "鍵"}
+  tool: {en: "Tools", zh-tw: "工具", ja: "道具"}
+  science: {en: "Science", zh-tw: "科學", ja: "科学"}
+  medical: {en: "Medical", zh-tw: "醫療", ja: "医療"}
+  household: {en: "Household", zh-tw: "居家", ja: "日用品"}
+  other-object: {en: "Other Objects", zh-tw: "其他物品", ja: "その他の物"}
+  transport-sign: {en: "Transport Signs", zh-tw: "交通標誌", ja: "交通標識"}
+  warning: {en: "Warnings", zh-tw: "警告", ja: "注意"}
+  arrow: {en: "Arrows", zh-tw: "箭頭", ja: "矢印"}
+  religion: {en: "Religion", zh-tw: "宗教", ja: "宗教"}
+  zodiac: {en: "Zodiac", zh-tw: "星座", ja: "星座"}
+  av-symbol: {en: "Audio and Video", zh-tw: "播放控制", ja: "再生操作"}
+  gender: {en: "Gender", zh-tw: "性別", ja: "性別"}
+  math: {en: "Math", zh-tw: "數學", ja: "数学"}
+  punctuation: {en: "Punctuation", zh-tw: "標點", ja: "約物"}
+  currency: {en: "Currency", zh-tw: "貨幣", ja: "通貨"}
+  other-symbol: {en: "Other Symbols", zh-tw: "其他符號", ja: "その他の記号"}
+  keycap: {en: "Keycaps", zh-tw: "按鍵", ja: "キーキャップ"}
+  alphanum: {en: "Letters and Numbers", zh-tw: "英數字", ja: "英数字"}
+  geometric: {en: "Shapes", zh-tw: "圖形", ja: "図形"}
+  flag: {en: "Flags", zh-tw: "旗子", ja: "旗"}
+  country-flag: {en: "Country Flags", zh-tw: "國旗", ja: "国旗"}
+  subdivision-flag: {en: "Regional Flags", zh-tw: "地區旗", ja: "地域の旗"}
+about:
+  - h: {en: "How to Use This Emoji List", zh-tw: "怎麼使用這份 emoji 清單", ja: "この絵文字一覧の使い方"}
+    p:
+      en: "Click an emoji to copy it. Each emoji you click is also added to the copy box at the bottom of the screen, so you can collect a few, edit the text there, and copy them together with one button.\n\nThe skin tone buttons change every hand and person that supports skin tones. Your choice is remembered on this device. Search matches the official English names, CLDR keywords and the names in your language, so words like \"party\", \"cat\" or \"thank you\" all work."
+      zh-tw: "點一下 emoji 就會複製. 點過的 emoji 也會加進畫面下方的複製框, 可以先收集好幾個、在框裡修改, 再按一個按鈕全部複製.\n\n膚色按鈕會把所有支援膚色的手勢和人物換成該膚色, 選擇會記在這台裝置上. 搜尋會比對英文正式名稱、CLDR 關鍵字和中文名稱, 輸入「派對」、「貓」、「謝謝」都找得到."
+      ja: "絵文字をクリックするとコピーされます. クリックした絵文字は画面下のコピーボックスにも追加されるので、いくつか集めて編集し、ボタン一つでまとめてコピーできます.\n\n肌の色ボタンで、肌の色に対応する手や人の絵文字がすべて切り替わります. 選択はこの端末に保存されます. 検索は英語の正式名称、CLDR のキーワード、日本語の名前に一致するので、「パーティー」「猫」「ありがとう」などで探せます."
+  - h: {en: "Why Emoji Look Different on Each Device", zh-tw: "為什麼 emoji 在不同手機上長得不一樣", ja: "端末によって絵文字の見た目が違う理由"}
+    p:
+      en: "Unicode defines which emoji exist and what they mean, but each company draws its own pictures. The same 😀 looks different on iPhone, Android, Windows and in apps with their own emoji sets. Newer emoji only show on systems that support that emoji version; older devices show a box or two separate emoji instead. This list includes emoji up to version 16.0 (2024), which current phones and computers support."
+      zh-tw: "Unicode 規定有哪些 emoji 與它們的意思, 但圖案是各家公司自己畫的, 所以同一個 😀 在 iPhone、Android、Windows 和有自己 emoji 的 App 裡長得不同. 比較新的 emoji 只有支援該版本的系統才看得到, 舊裝置會顯示成方框或拆成兩個 emoji. 這裡收錄到 Emoji 16.0 ( 2024 年 ), 目前的手機和電腦都支援."
+      ja: "どんな絵文字があり何を意味するかは Unicode が決めますが、絵柄は各社が独自に描いています. 同じ 😀 でも iPhone・Android・Windows や独自の絵文字を持つアプリで見た目が違います. 新しい絵文字はそのバージョンに対応した OS でしか表示されず、古い端末では □ や 2 つの絵文字に分かれて表示されます. この一覧は現在のスマホや PC が対応している Emoji 16.0 (2024年) までを収録しています."
+  - h: {en: "Data Source and License", zh-tw: "資料來源與授權", ja: "データの出典とライセンス"}
+    p:
+      en: "The emoji list, order and categories come from the Unicode emoji test data (<a href=\"https://www.unicode.org/Public/emoji/latest/emoji-test.txt\" rel=\"nofollow\">emoji-test.txt</a>); English, Chinese and Japanese names and keywords come from the <a href=\"https://cldr.unicode.org/\" rel=\"nofollow\">Unicode CLDR</a> annotations. Copyright © 1991-2026 Unicode, Inc. Used under the <a href=\"/assets/symbols/unicode-license.txt\">Unicode License v3</a>. Unicode and the Unicode Logo are registered trademarks of Unicode, Inc."
+      zh-tw: "emoji 清單、順序與分類取自 Unicode 的 emoji 測試資料 ( <a href=\"https://www.unicode.org/Public/emoji/latest/emoji-test.txt\" rel=\"nofollow\">emoji-test.txt</a> ), 英文、中文、日文名稱與關鍵字取自 <a href=\"https://cldr.unicode.org/\" rel=\"nofollow\">Unicode CLDR</a> 的 annotations. Copyright © 1991-2026 Unicode, Inc. 依 <a href=\"/assets/symbols/unicode-license.txt\">Unicode License v3</a> 授權使用. Unicode 與 Unicode 標誌是 Unicode, Inc. 的註冊商標."
+      ja: "絵文字の一覧・並び順・分類は Unicode の絵文字テストデータ (<a href=\"https://www.unicode.org/Public/emoji/latest/emoji-test.txt\" rel=\"nofollow\">emoji-test.txt</a>)、英語・中国語・日本語の名前とキーワードは <a href=\"https://cldr.unicode.org/\" rel=\"nofollow\">Unicode CLDR</a> の annotations によります. Copyright © 1991-2026 Unicode, Inc. <a href=\"/assets/symbols/unicode-license.txt\">Unicode License v3</a> に基づいて使用しています. Unicode および Unicode ロゴは Unicode, Inc. の登録商標です."
+howto:
+  - h: {en: "iPhone and Android", zh-tw: "iPhone / Android", ja: "iPhone・Android"}
+    p:
+      en: "Tap the smiley or globe key on the keyboard to open the emoji panel, then search by word. To change the skin tone, press and hold an emoji that has tones."
+      zh-tw: "點鍵盤上的笑臉或地球鍵打開 emoji 面板, 可以用文字搜尋. 長按有膚色的 emoji 可以換膚色. 用注音輸入時, 有些輸入法打字後也會建議相關 emoji."
+      ja: "キーボードの絵文字キー (または地球儀キー) で絵文字パネルを開き、キーワードで検索できます. 肌の色は対応する絵文字を長押しして選びます. 日本語入力で「ねこ」などと入力すると変換候補にも絵文字が出ます."
+  - h: {en: "Windows and Mac", zh-tw: "Windows / Mac", ja: "Windows・Mac"}
+    p:
+      en: "Windows: press <kbd>Win</kbd> + <kbd>.</kbd> (period) to open the emoji panel. Mac: press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd>, or the <kbd>fn</kbd> / globe key. Type to search in both."
+      zh-tw: "Windows: 按 <kbd>Win</kbd> + <kbd>.</kbd> ( 句點 ) 打開表情符號面板. Mac: 按 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd>, 或 <kbd>fn</kbd> / 地球鍵. 兩者都可以打字搜尋."
+      ja: "Windows: <kbd>Win</kbd> + <kbd>.</kbd> (ピリオド) で絵文字パネルを開きます. Mac: <kbd>control</kbd> + <kbd>command</kbd> + <kbd>スペース</kbd> か <kbd>fn</kbd> / 地球儀キー. どちらも文字を入力して検索できます."
+faq:
+  - q: {en: "Why do some emoji show as a box or two emoji?", zh-tw: "為什麼有些 emoji 顯示成方框或變成兩個?", ja: "絵文字が □ になったり 2 つに分かれたりするのはなぜ?"}
+    a:
+      en: "The device does not support that emoji yet. Many emoji are sequences of several characters joined together (for example a family, or a person with a job). Older systems show the parts separately. Updating the system usually fixes it."
+      zh-tw: "代表該裝置還不支援這個 emoji. 很多 emoji 是好幾個字元組成的 ( 例如家庭、各種職業的人 ), 舊系統會把它拆開顯示. 更新系統通常就能正常顯示."
+      ja: "その端末がまだ絵文字に対応していないためです. 家族や職業の人などは複数の文字をつなげた絵文字で、古い OS では部品ごとに分かれて表示されます. OS を更新すると多くの場合直ります."
+  - q: {en: "How do skin tones work?", zh-tw: "膚色是怎麼運作的?", ja: "肌の色はどういう仕組み?"}
+    a:
+      en: "A skin tone is a separate modifier character placed right after the emoji, such as 👋 + 🏽 = 👋🏽. Only people and hands support it. The tone buttons on this page apply the same modifier to every emoji that supports it."
+      zh-tw: "膚色是接在 emoji 後面的「膚色修飾字元」, 例如 👋 + 🏽 = 👋🏽, 只有人物和手勢支援. 這頁的膚色按鈕會把同一個膚色套用到所有支援的 emoji 上."
+      ja: "肌の色は絵文字の直後に付ける修飾文字で、例えば 👋 + 🏽 = 👋🏽 となります. 人や手の絵文字だけが対応しています. このページの肌の色ボタンは、対応するすべての絵文字に同じ色を適用します."
+  - q: {en: "Can I use emoji in names, bios and posts?", zh-tw: "可以用在暱稱、自介和貼文嗎?", ja: "名前やプロフィール、投稿に使えますか?"}
+    a:
+      en: "Yes. Emoji are text, so they paste into almost any app. Some games and forms do not accept emoji in names; in that case try a text symbol from the other symbol pages."
+      zh-tw: "可以. emoji 也是文字, 幾乎所有 App 都能貼上. 部分遊戲或表單的名稱欄位不接受 emoji, 這時可以改用其他符號頁的文字符號."
+      ja: "使えます. 絵文字も文字なので、ほとんどのアプリに貼り付けられます. ゲームやフォームの名前欄が絵文字に対応していない場合は、ほかの記号ページの文字記号を試してください."
+related: [kaomoji, hearts, cute, stars, weather, zodiac]

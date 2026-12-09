@@ -1,0 +1,135 @@
+//- view
+//- 姓名產生器: 主頁 /tools/name-generator/ ( 可選國家 ) 與各國子頁 /tools/name-generator/<sub>/ ( 國家固定 ).
+//- 文字與各國資料見 src/sections/tools/name-generator.yaml, 互動見 src/ls/tools-names/index.ls ( 讀 static/js/names/<country>.json,
+//- 由 tool/maketext/build-names.ls 產生 ). 子頁的 title / desc / h1 以 countries.<sub> 覆蓋 page 層的
+extends /modules/mt/base.pug
+block vars
+  -
+    var C = sub ? page.countries[sub] : null;
+    if (C) { title = t(C.title); description = t(C.desc); }
+    webapp = t(C ? C.h1 : page.h1);
+    var ngT = function(k) { return t(page.ui[k]); };
+    var ngKeys = page.subs || [];
+    var ngHref = function(k) { return lurl("/tools/name-generator/" + (k ? k + "/" : "")); };
+mixin ngSource(c)
+  each s in c.sources
+    p.mt-ng-src
+      a(href=s.url, target="_blank", rel="noopener")= s.name
+      br
+      span.text-muted #{ngT("license")}:
+      if s.licenseUrl
+        a(href=s.licenseUrl, target="_blank", rel="noopener")= s.license
+      else
+        span= s.license
+  if c.credit
+    p.mt-ng-credit.text-muted= c.credit
+block body
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-ng-hero.mt-cbad-mini
+    include /modules/mt/carbon.pug
+    .inner
+      .subtitle
+        if C
+          a(href=ngHref()) #[i.fa.fa-th-large] #{t(page.h1)}
+        else
+          a(href=lurl("/tools/")) #[i.fa.fa-th-large] #{t({en: "Tools", "zh-tw": "工具", ja: "ツール"})}
+      h1= t(C ? C.h1 : page.h1)
+      .mt-effect-desc= t(C ? C.desc : page.lead)
+  #info: .inner.mt-ng-info
+    //- 產生器: 選項由 script 依國家資料調整 ( 年代清單, 有沒有姓 / 中間名 )
+    .mt-ng-tool(data-country=sub || "")
+      .mt-ng-opts
+        if !C
+          label.mt-ng-field
+            span= ngT("country")
+            select.form-control(name="country")
+              each k in ngKeys
+                option(value=k)= t(page.countries[k].name)
+        .mt-ng-field
+          span= ngT("gender")
+          .mt-ng-seg(data-name="sex")
+            button.btn.btn-sm.btn-outline-dark(type="button", data-v="f")= ngT("female")
+            button.btn.btn-sm.btn-outline-dark(type="button", data-v="m")= ngT("male")
+            button.btn.btn-sm.btn-dark(type="button", data-v="any")= ngT("any")
+        label.mt-ng-field.mt-ng-era(hidden)
+          span= ngT("era")
+          select.form-control(name="era")
+        .mt-ng-field
+          span= ngT("style")
+          .mt-ng-seg(data-name="style")
+            button.btn.btn-sm.btn-dark(type="button", data-v="popular")= ngT("popular")
+            button.btn.btn-sm.btn-outline-dark(type="button", data-v="mixed")= ngT("mixed")
+            button.btn.btn-sm.btn-outline-dark(type="button", data-v="rare")= ngT("rare")
+        .mt-ng-field.mt-ng-format(hidden)
+          span= ngT("format")
+          .mt-ng-seg(data-name="format")
+            button.btn.btn-sm.btn-dark(type="button", data-v="full")= ngT("full")
+            button.btn.btn-sm.btn-outline-dark(type="button", data-v="first")= ngT("first")
+        label.mt-ng-field
+          span= ngT("count")
+          select.form-control(name="count")
+            each n in [1, 5, 10, 20, 50]
+              option(value=n, selected=n == 10)= n
+        label.mt-ng-check.mt-ng-middle(hidden)
+          input(type="checkbox", name="middle")
+          span= ngT("middle")
+      .mt-ng-actions
+        button.btn.btn-primary.mt-ng-go(type="button") #[i.fa.fa-refresh] #{ngT("generate")}
+        button.btn.btn-outline-dark.mt-ng-all(type="button", disabled) #[i.fa.fa-copy] #{ngT("copy-all")}
+      .mt-ng-list(aria-live="polite")
+        p.mt-ng-msg.text-muted= ngT("loading")
+      p.mt-ng-hint.text-muted= ngT("hint")
+    if C
+      h2= ngT("about")
+      .sep
+      each x in C.about
+        p= t(x)
+      h2= ngT("data")
+      .sep
+      p= t(C.data)
+      +ngSource(C)
+      h2= ngT("how")
+      .sep
+      p= ngT("how-text")
+      h2= ngT("related")
+      .sep
+      .mt-ng-cards
+        each k in ngKeys
+          if k != sub
+            a.mt-ng-card(href=ngHref(k))
+              span.mt-ng-code= page.countries[k].code
+              b= t(page.countries[k].h1)
+              span.text-muted= t(page.countries[k].name)
+    else
+      h2= ngT("countries")
+      .sep
+      .mt-ng-cards
+        each k in ngKeys
+          a.mt-ng-card(href=ngHref(k))
+            span.mt-ng-code= page.countries[k].code
+            b= t(page.countries[k].h1)
+            span.text-muted= t(page.countries[k].name)
+      h2= ngT("how")
+      .sep
+      p= ngT("how-text")
+      if page.faq
+        h2= ngT("faq")
+        .sep
+        each f in page.faq
+          h3= t(f.q)
+          p= t(f.a)
+        script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map(function(f) { return {"@type": "Question", name: t(f.q), acceptedAnswer: {"@type": "Answer", text: t(f.a)}}; })}).replace(/</g, "\\u003c")
+      h2= ngT("sources")
+      .sep
+      each k in ngKeys
+        h3= t(page.countries[k].name)
+        +ngSource(page.countries[k])
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  //- 介面文字與各國設定 ( 有沒有姓 / 中間名 ), 給 src/ls/tools-names/index.ls
+  -
+    var ngCfg = {ui: {}, countries: {}};
+    Object.keys(page.ui).forEach(function(k) { ngCfg.ui[k] = t(page.ui[k]); });
+    ngKeys.forEach(function(k) { var c = page.countries[k]; ngCfg.countries[k] = {name: t(c.name), surname: c.surname || null, middle: !!c.middle}; });
+  script#ng-cfg(type="application/json")!= JSON.stringify(ngCfg).replace(/</g, "\\u003c")
+  +script("/js/tools-names/index.js")

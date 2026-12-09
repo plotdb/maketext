@@ -1,0 +1,165 @@
+# 注音符號 /symbols/bopomofo/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
+langs: [zh-tw]
+order: 60
+name: {en: "Bopomofo (Zhuyin) Symbols", zh-tw: "注音符號"}
+h1: {en: "Bopomofo Symbols ㄅㄆㄇㄈ", zh-tw: "注音符號 ㄅㄆㄇㄈ"}
+title: {en: "Bopomofo Symbols ㄅㄆㄇㄈ Copy and Paste - Zhuyin Letters & Tone Marks · maketext.io", zh-tw: "注音符號複製 ㄅㄆㄇㄈ 全部注音、聲調 ˊˇˋ˙ 與台語注音 · maketext.io"}
+desc: {en: "Copy and paste every Bopomofo (Zhuyin) letter ㄅ ㄆ ㄇ ㄈ with its pinyin and keyboard key, the tone marks ˉ ˊ ˇ ˋ ˙ and the extended Bopomofo used for Taiwanese and Hakka.", zh-tw: "點一下就複製注音符號: 37 個注音 ㄅㄆㄇㄈ ( 附漢語拼音與鍵盤位置 )、聲調符號 ˉ ˊ ˇ ˋ ˙, 以及台語、客語用的擴充注音 ㆠ ㆣ ㆬ."}
+groups:
+  - key: all
+    name: {en: "All 37 Letters at Once", zh-tw: "整串複製"}
+    desc: {en: "The full set in the standard order, ready to paste.", zh-tw: "依標準順序排好的全部注音, 一次複製."}
+    layout: list
+    items:
+      - {c: "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ", n: {en: "All 37 Bopomofo letters", zh-tw: "全部 37 個注音"}, tags: ["all", "全部"]}
+      - {c: "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ", n: {en: "21 initials", zh-tw: "21 個聲母"}, tags: ["initials", "聲母"]}
+      - {c: "ㄧㄨㄩ", n: {en: "3 medials", zh-tw: "3 個介音"}, tags: ["medials", "介音"]}
+      - {c: "ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ", n: {en: "13 finals", zh-tw: "13 個韻母"}, tags: ["finals", "韻母"]}
+      - {c: "ˉˊˇˋ˙", n: {en: "5 tone marks", zh-tw: "5 個聲調"}, tags: ["tones", "聲調"]}
+  - key: initials
+    name: {en: "Initials", zh-tw: "聲母"}
+    desc: {en: "Consonants at the start of a syllable. Each card shows the pinyin, a sample character and the key on the standard (Dachen) Zhuyin keyboard.", zh-tw: "音節開頭的子音. 卡片上是漢語拼音、代表字與標準 ( 大千 ) 注音鍵盤上的按鍵."}
+    layout: list
+    items:
+      - {c: "ㄅ", n: {en: "b · 玻 · key 1", zh-tw: "b · 玻 · 鍵盤 1"}, tags: ["b", "玻", "key 1"]}
+      - {c: "ㄆ", n: {en: "p · 坡 · key q", zh-tw: "p · 坡 · 鍵盤 q"}, tags: ["p", "坡", "key q"]}
+      - {c: "ㄇ", n: {en: "m · 摸 · key a", zh-tw: "m · 摸 · 鍵盤 a"}, tags: ["m", "摸", "key a"]}
+      - {c: "ㄈ", n: {en: "f · 佛 · key z", zh-tw: "f · 佛 · 鍵盤 z"}, tags: ["f", "佛", "key z"]}
+      - {c: "ㄉ", n: {en: "d · 得 · key 2", zh-tw: "d · 得 · 鍵盤 2"}, tags: ["d", "得", "key 2"]}
+      - {c: "ㄊ", n: {en: "t · 特 · key w", zh-tw: "t · 特 · 鍵盤 w"}, tags: ["t", "特", "key w"]}
+      - {c: "ㄋ", n: {en: "n · 訥 · key s", zh-tw: "n · 訥 · 鍵盤 s"}, tags: ["n", "訥", "key s"]}
+      - {c: "ㄌ", n: {en: "l · 勒 · key x", zh-tw: "l · 勒 · 鍵盤 x"}, tags: ["l", "勒", "key x"]}
+      - {c: "ㄍ", n: {en: "g · 哥 · key e", zh-tw: "g · 哥 · 鍵盤 e"}, tags: ["g", "哥", "key e"]}
+      - {c: "ㄎ", n: {en: "k · 科 · key d", zh-tw: "k · 科 · 鍵盤 d"}, tags: ["k", "科", "key d"]}
+      - {c: "ㄏ", n: {en: "h · 喝 · key c", zh-tw: "h · 喝 · 鍵盤 c"}, tags: ["h", "喝", "key c"]}
+      - {c: "ㄐ", n: {en: "j · 基 · key r", zh-tw: "j · 基 · 鍵盤 r"}, tags: ["j", "基", "key r"]}
+      - {c: "ㄑ", n: {en: "q · 欺 · key f", zh-tw: "q · 欺 · 鍵盤 f"}, tags: ["q", "欺", "key f"]}
+      - {c: "ㄒ", n: {en: "x · 希 · key v", zh-tw: "x · 希 · 鍵盤 v"}, tags: ["x", "希", "key v"]}
+      - {c: "ㄓ", n: {en: "zh · 知 · key 5", zh-tw: "zh · 知 · 鍵盤 5"}, tags: ["zh", "知", "key 5"]}
+      - {c: "ㄔ", n: {en: "ch · 蚩 · key t", zh-tw: "ch · 蚩 · 鍵盤 t"}, tags: ["ch", "蚩", "key t"]}
+      - {c: "ㄕ", n: {en: "sh · 詩 · key g", zh-tw: "sh · 詩 · 鍵盤 g"}, tags: ["sh", "詩", "key g"]}
+      - {c: "ㄖ", n: {en: "r · 日 · key b", zh-tw: "r · 日 · 鍵盤 b"}, tags: ["r", "日", "key b"]}
+      - {c: "ㄗ", n: {en: "z · 資 · key y", zh-tw: "z · 資 · 鍵盤 y"}, tags: ["z", "資", "key y"]}
+      - {c: "ㄘ", n: {en: "c · 雌 · key h", zh-tw: "c · 雌 · 鍵盤 h"}, tags: ["c", "雌", "key h"]}
+      - {c: "ㄙ", n: {en: "s · 思 · key n", zh-tw: "s · 思 · 鍵盤 n"}, tags: ["s", "思", "key n"]}
+  - key: medials
+    name: {en: "Medials", zh-tw: "介音"}
+    desc: {en: "ㄧ ㄨ ㄩ can stand alone or sit between an initial and a final, as in ㄐㄧㄚ (jia).", zh-tw: "ㄧ ㄨ ㄩ 可以單獨成音, 也可以放在聲母與韻母之間, 例如 ㄐㄧㄚ ( 家 )."}
+    layout: list
+    items:
+      - {c: "ㄧ", n: {en: "i · 衣 · key u", zh-tw: "i · 衣 · 鍵盤 u"}, tags: ["i", "衣", "key u"]}
+      - {c: "ㄨ", n: {en: "u · 烏 · key j", zh-tw: "u · 烏 · 鍵盤 j"}, tags: ["u", "烏", "key j"]}
+      - {c: "ㄩ", n: {en: "ü · 迂 · key m", zh-tw: "ü · 迂 · 鍵盤 m"}, tags: ["ü", "迂", "key m"]}
+  - key: finals
+    name: {en: "Finals", zh-tw: "韻母"}
+    layout: list
+    items:
+      - {c: "ㄚ", n: {en: "a · 啊 · key 8", zh-tw: "a · 啊 · 鍵盤 8"}, tags: ["a", "啊", "key 8"]}
+      - {c: "ㄛ", n: {en: "o · 喔 · key i", zh-tw: "o · 喔 · 鍵盤 i"}, tags: ["o", "喔", "key i"]}
+      - {c: "ㄜ", n: {en: "e · 鵝 · key k", zh-tw: "e · 鵝 · 鍵盤 k"}, tags: ["e", "鵝", "key k"]}
+      - {c: "ㄝ", n: {en: "ê · 欸 · key ,", zh-tw: "ê · 欸 · 鍵盤 ,"}, tags: ["ê", "欸", "key ,"]}
+      - {c: "ㄞ", n: {en: "ai · 哀 · key 9", zh-tw: "ai · 哀 · 鍵盤 9"}, tags: ["ai", "哀", "key 9"]}
+      - {c: "ㄟ", n: {en: "ei · 誒 · key o", zh-tw: "ei · 誒 · 鍵盤 o"}, tags: ["ei", "誒", "key o"]}
+      - {c: "ㄠ", n: {en: "ao · 熬 · key l", zh-tw: "ao · 熬 · 鍵盤 l"}, tags: ["ao", "熬", "key l"]}
+      - {c: "ㄡ", n: {en: "ou · 歐 · key .", zh-tw: "ou · 歐 · 鍵盤 ."}, tags: ["ou", "歐", "key ."]}
+      - {c: "ㄢ", n: {en: "an · 安 · key 0", zh-tw: "an · 安 · 鍵盤 0"}, tags: ["an", "安", "key 0"]}
+      - {c: "ㄣ", n: {en: "en · 恩 · key p", zh-tw: "en · 恩 · 鍵盤 p"}, tags: ["en", "恩", "key p"]}
+      - {c: "ㄤ", n: {en: "ang · 昂 · key ;", zh-tw: "ang · 昂 · 鍵盤 ;"}, tags: ["ang", "昂", "key ;"]}
+      - {c: "ㄥ", n: {en: "eng · 鞥 · key /", zh-tw: "eng · 鞥 · 鍵盤 /"}, tags: ["eng", "鞥", "key /"]}
+      - {c: "ㄦ", n: {en: "er · 兒 · key -", zh-tw: "er · 兒 · 鍵盤 -"}, tags: ["er", "兒", "key -"]}
+  - key: tones
+    name: {en: "Tone Marks", zh-tw: "聲調符號"}
+    desc: {en: "Mandarin has four tones plus the neutral tone. In writing the first tone is usually left unmarked; ˉ is used in dictionaries and teaching material.", zh-tw: "國語有四聲與輕聲. 一聲平常不標, 字典和課本才會寫出 ˉ; 輕聲的 ˙ 寫在注音前面."}
+    layout: list
+    items:
+      - {c: "ˉ", n: {en: "1st tone (high level)", zh-tw: "一聲 ( 陰平 ) · 鍵盤空白鍵"}, tags: ["tone 1", "一聲", "陰平", "macron"]}
+      - {c: "ˊ", n: {en: "2nd tone (rising) · key 6", zh-tw: "二聲 ( 陽平 ) · 鍵盤 6"}, tags: ["tone 2", "二聲", "陽平"]}
+      - {c: "ˇ", n: {en: "3rd tone (dipping) · key 3", zh-tw: "三聲 ( 上聲 ) · 鍵盤 3"}, tags: ["tone 3", "三聲", "上聲"]}
+      - {c: "ˋ", n: {en: "4th tone (falling) · key 4", zh-tw: "四聲 ( 去聲 ) · 鍵盤 4"}, tags: ["tone 4", "四聲", "去聲"]}
+      - {c: "˙", n: {en: "Neutral tone · key 7", zh-tw: "輕聲 · 鍵盤 7"}, tags: ["neutral", "輕聲"]}
+  - key: dialect
+    name: {en: "Dialect Letters", zh-tw: "方言用注音"}
+    desc: {en: "Letters in the main Bopomofo block that are not used for Mandarin: they write sounds of other Chinese languages. Some need a recent font.", zh-tw: "注音區塊裡國語用不到的字母, 用來拼寫其它方言的音. 部分需要較新的字型才看得到."}
+    layout: list
+    items:
+      - {c: "ㄪ", n: {en: "v", zh-tw: "萬 ( v )"}, tags: ["v"]}
+      - {c: "ㄫ", n: {en: "ng", zh-tw: "兀 ( ng )"}, tags: ["ng"]}
+      - {c: "ㄬ", n: {en: "gn", zh-tw: "广 ( gn )"}, tags: ["gn"]}
+      - {c: "ㄭ", n: {en: "Apical vowel ɿ", zh-tw: "帀 ( 舌尖元音 )"}}
+      - {c: "ㄮ", n: {en: "O with dot above", zh-tw: "加點的 ㄛ"}}
+      - {c: "ㄯ", n: {en: "nn", zh-tw: "nn"}}
+  - key: extended
+    name: {en: "Extended Bopomofo (Taiwanese and Hakka)", zh-tw: "擴充注音 ( 台語、客語 )"}
+    desc: {en: "Letters added for Taiwanese Hokkien and Hakka, including nasal vowels and the entering-tone finals ㆴ ㆵ ㆶ ㆷ.", zh-tw: "為台語 ( 閩南語 ) 與客語增加的注音, 包含鼻化韻與入聲韻尾 ㆴ ㆵ ㆶ ㆷ. 最後五個 ( ㆻ ~ ㆿ ) 是 2020 年才加入 Unicode 的, 舊系統可能看不到."}
+    layout: list
+    items:
+      - {c: "ㆠ", n: {en: "bb", zh-tw: "bb ( 台語濁音 b )"}, tags: ["bb", "台語"]}
+      - {c: "ㆡ", n: {en: "zz", zh-tw: "zz ( 濁音 z )"}, tags: ["zz"]}
+      - {c: "ㆢ", n: {en: "jj", zh-tw: "jj ( 濁音 j )"}, tags: ["jj"]}
+      - {c: "ㆣ", n: {en: "gg", zh-tw: "gg ( 濁音 g )"}, tags: ["gg", "台語"]}
+      - {c: "ㆤ", n: {en: "ee", zh-tw: "ee ( 台語的 e )"}, tags: ["ee"]}
+      - {c: "ㆥ", n: {en: "enn (nasal)", zh-tw: "enn ( 鼻化 )"}, tags: ["enn", "鼻化"]}
+      - {c: "ㆦ", n: {en: "oo", zh-tw: "oo ( 台語的 o͘ )"}, tags: ["oo"]}
+      - {c: "ㆧ", n: {en: "onn (nasal)", zh-tw: "onn ( 鼻化 )"}, tags: ["onn", "鼻化"]}
+      - {c: "ㆨ", n: {en: "ir", zh-tw: "ir"}, tags: ["ir"]}
+      - {c: "ㆩ", n: {en: "ann (nasal)", zh-tw: "ann ( 鼻化 )"}, tags: ["ann", "鼻化"]}
+      - {c: "ㆪ", n: {en: "inn (nasal)", zh-tw: "inn ( 鼻化 )"}, tags: ["inn", "鼻化"]}
+      - {c: "ㆫ", n: {en: "unn (nasal)", zh-tw: "unn ( 鼻化 )"}, tags: ["unn", "鼻化"]}
+      - {c: "ㆬ", n: {en: "im", zh-tw: "im"}, tags: ["im"]}
+      - {c: "ㆭ", n: {en: "ngg", zh-tw: "ngg ( 成音節的 ng )"}, tags: ["ng"]}
+      - {c: "ㆮ", n: {en: "ainn (nasal)", zh-tw: "ainn ( 鼻化 )"}, tags: ["ainn", "鼻化"]}
+      - {c: "ㆯ", n: {en: "aunn (nasal)", zh-tw: "aunn ( 鼻化 )"}, tags: ["aunn", "鼻化"]}
+      - {c: "ㆰ", n: {en: "am", zh-tw: "am"}, tags: ["am"]}
+      - {c: "ㆱ", n: {en: "om", zh-tw: "om"}, tags: ["om"]}
+      - {c: "ㆲ", n: {en: "ong", zh-tw: "ong"}, tags: ["ong"]}
+      - {c: "ㆳ", n: {en: "innn", zh-tw: "innn"}}
+      - {c: "ㆴ", n: {en: "Final p (entering tone)", zh-tw: "入聲韻尾 p"}, tags: ["入聲"]}
+      - {c: "ㆵ", n: {en: "Final t (entering tone)", zh-tw: "入聲韻尾 t"}, tags: ["入聲"]}
+      - {c: "ㆶ", n: {en: "Final k (entering tone)", zh-tw: "入聲韻尾 k"}, tags: ["入聲"]}
+      - {c: "ㆷ", n: {en: "Final h (entering tone)", zh-tw: "入聲韻尾 h"}, tags: ["入聲"]}
+      - {c: "ㆸ", n: {en: "gh", zh-tw: "gh"}}
+      - {c: "ㆹ", n: {en: "lh", zh-tw: "lh"}}
+      - {c: "ㆺ", n: {en: "zy", zh-tw: "zy"}}
+      - {c: "ㆻ", n: {en: "Final g", zh-tw: "韻尾 g"}}
+      - {c: "ㆼ", n: {en: "gw", zh-tw: "gw"}}
+      - {c: "ㆽ", n: {en: "kw", zh-tw: "kw"}}
+      - {c: "ㆾ", n: {en: "oe", zh-tw: "oe"}}
+      - {c: "ㆿ", n: {en: "ah", zh-tw: "ah"}}
+  - key: tone-ext
+    name: {en: "Tone Marks for Taiwanese and Hakka", zh-tw: "台語、客語聲調符號"}
+    layout: list
+    items:
+      - {c: "˪", n: {en: "Yin departing tone", zh-tw: "陰去調"}, tags: ["台語", "聲調"]}
+      - {c: "˫", n: {en: "Yang departing tone", zh-tw: "陽去調"}, tags: ["台語", "聲調"]}
+      - {c: "˥", n: {en: "Extra-high tone bar", zh-tw: "調值符號 ( 高 )"}, tags: ["tone letter", "調值"]}
+      - {c: "˦", n: {en: "High tone bar", zh-tw: "調值符號 ( 半高 )"}, tags: ["tone letter", "調值"]}
+      - {c: "˧", n: {en: "Mid tone bar", zh-tw: "調值符號 ( 中 )"}, tags: ["tone letter", "調值"]}
+      - {c: "˨", n: {en: "Low tone bar", zh-tw: "調值符號 ( 半低 )"}, tags: ["tone letter", "調值"]}
+      - {c: "˩", n: {en: "Extra-low tone bar", zh-tw: "調值符號 ( 低 )"}, tags: ["tone letter", "調值"]}
+about:
+  - h: {en: "What Is Bopomofo?", zh-tw: "什麼是注音符號"}
+    p:
+      en: "Bopomofo, also called Zhuyin (注音符號), is the phonetic alphabet used in Taiwan to spell Mandarin. Its name comes from the first four letters ㄅ ㄆ ㄇ ㄈ (b, p, m, f). There are 37 letters (21 initials, 3 medials and 13 finals) and 5 tone marks.\n\nChildren in Taiwan learn to read with Bopomofo before characters, and most people in Taiwan type Chinese with a Zhuyin keyboard. The extended letters in the second half of the page were added so the same system can write Taiwanese Hokkien and Hakka."
+      zh-tw: "注音符號是台灣用來標示國語讀音的符號, 名稱「ㄅㄆㄇㄈ」就是取最前面四個字母. 一共有 37 個字母 ( 21 個聲母、3 個介音、13 個韻母 ) 與 5 個聲調符號.\n\n除了國語, 注音也擴充出台語、客語用的「台灣方音符號」, 例如鼻化韻 ㆩ、濁音 ㆠ ㆣ 與入聲韻尾 ㆴ ㆵ ㆶ ㆷ, 本頁後半都有收錄. 想打出 ㄅㄆㄇ 本身 ( 而不是要打國字 ), 直接點上面的符號就能複製."
+howto:
+  - h: {en: "Windows", zh-tw: "Windows"}
+    p:
+      en: "Add the Microsoft Bopomofo keyboard in Settings › Time & language › Language & region (Chinese, Traditional, Taiwan). To insert a bare letter like ㄅ instead of a character, open the input method's symbol table with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd>."
+      zh-tw: "在「設定 › 時間與語言 › 語言與地區」加入中文 ( 台灣 ) 的「微軟注音」. 要打出單獨的注音符號 ( 例如 ㄅ ) 而不是國字, 可以按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> 開啟符號表, 在「注音符號」分類裡選."
+  - h: {en: "Mac", zh-tw: "Mac"}
+    p:
+      en: "Add Zhuyin in System Settings › Keyboard › Input Sources. For a bare letter, press <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Space</kbd> and search for \"bopomofo\"."
+      zh-tw: "在「系統設定 › 鍵盤 › 輸入方式」加入「注音」. 要打單獨的注音符號, 按 <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>空白鍵</kbd> 開啟字元檢視器, 搜尋 bopomofo."
+  - h: {en: "Phones", zh-tw: "手機"}
+    p:
+      en: "iPhone and Gboard both offer a Zhuyin keyboard. For bare letters, copy them from this page and save them as a text replacement."
+      zh-tw: "iPhone 與 Gboard 都有注音鍵盤. 常用的注音 ( 例如 ㄎㄎ、ㄏㄏ ) 可以從這裡複製, 再存成「替代文字」或個人字典, 之後就能直接叫出來."
+compat: {en: "The 37 Mandarin letters and tone marks display on every system. ㄮ, ㄯ and ㆻ – ㆿ were added to Unicode in 2017–2020 and may appear as boxes on older devices.", zh-tw: "國語的 37 個注音與聲調在所有系統都能顯示. ㄮ、ㄯ 與 ㆻ ~ ㆿ 是 2017 ~ 2020 年才加入 Unicode 的, 較舊的裝置可能顯示成方框."}
+faq:
+  - q: {en: "What is the order of the Bopomofo letters?", zh-tw: "注音符號的順序是什麼?"}
+    a: {en: "ㄅㄆㄇㄈ ㄉㄊㄋㄌ ㄍㄎㄏ ㄐㄑㄒ ㄓㄔㄕㄖ ㄗㄘㄙ ㄧㄨㄩ ㄚㄛㄜㄝ ㄞㄟㄠㄡ ㄢㄣㄤㄥ ㄦ — the same order used on this page.", zh-tw: "ㄅㄆㄇㄈ ㄉㄊㄋㄌ ㄍㄎㄏ ㄐㄑㄒ ㄓㄔㄕㄖ ㄗㄘㄙ ㄧㄨㄩ ㄚㄛㄜㄝ ㄞㄟㄠㄡ ㄢㄣㄤㄥ ㄦ, 本頁也照這個順序排列."}
+  - q: {en: "Where is the first tone key?", zh-tw: "一聲要怎麼打?"}
+    a: {en: "On a Zhuyin keyboard the first tone is the space bar. The visible mark ˉ is rarely written outside dictionaries; copy it here if you need it.", zh-tw: "注音輸入法裡一聲是按空白鍵, 一般不會寫出 ˉ. 需要寫出一聲符號 ( 例如做注音教材 ) 時可以在這裡複製."}
+  - q: {en: "What do ㄎㄎ and ㄏㄏ mean in chat?", zh-tw: "聊天時的 ㄎㄎ、ㄏㄏ 是什麼意思?"}
+    a: {en: "They are Bopomofo shorthand for laughter: ㄎㄎ is \"keke\" and ㄏㄏ is \"hehe\". See <a href=\"../taiwan-emoticons/\">Taiwanese internet emoticons</a> for more.", zh-tw: "這是用注音代替的笑聲, ㄎㄎ 是「科科」, ㄏㄏ 是「呵呵」. 更多用法見 <a href=\"../taiwan-emoticons/\">台灣網路表情</a>."}
+related: [taiwan-emoticons, ptt, japanese, korean]

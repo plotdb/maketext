@@ -1,0 +1,245 @@
+//- module
+//- 符號區共用模板 ( S1 ). 一般符號頁 ( symbols/default.pug ) 與其它符號頁 ( 顏文字 / emoji ... ) 共用.
+//- 互動 ( 搜尋 / 複製 / 最近複製 ) 在 src/ls/symbols/index.ls ( /js/symbols/index.js ), 樣式在 styl/mt/site/symbols.styl
+//-
+//- 頁面資料 ( src/sections/symbols/<page>.yaml, 共通欄位見 backend/maketext/sections.ls ). 文字欄位都可以是字串或 {en, zh-tw, ja ...}:
+//-   h1: 標題 ( 選填, 預設用 name ). 要與 title 的主詞一致
+//-   groups: [{key, name, desc, layout, items}]
+//-     key: 英數 ( 分類跳轉的錨點 #g-<key> ); name / desc: 分類名稱與說明 ( desc 可含 HTML )
+//-     layout: 預設是字元格子; list 為較寬的卡片, 顯示名稱與碼位 ( 希臘字母 / 空白字元這類要看名稱的 )
+//-     items: 每個符號. 可以混用:
+//-       - 字串: 以空白分隔的多個符號 ( 快速寫法, 沒有名稱 ), 例: "♥ ♡ ❤"
+//-       - {c, n, tags, label}: c 字元 ( 可以是多個碼位, 例: 組合字 ), n 名稱, tags 搜尋關鍵字 ( 字串 / 陣列 / {en: [..], zh-tw: [..]} ),
+//-         label 顯示用的替代文字 ( 看不見的字元, 例: ZWSP ). 空白 / 看不見的字元一定要用這種寫法
+//-       items 本身也可以直接是一個字串
+//-   from: [page key ...]: 總表. 依序列出這些頁面的 groups ( 每頁一個區塊, 附連結 ), 不另外寫 groups
+//-   about: [{h, p}]: 說明段落 ( p 可含 HTML, 空行分段 ). 放在頁尾 SEO 區最前面
+//-   howto: [{h, p}]: 怎麼打 ( Windows / Mac / 手機 ... ). 標題自動為「How to Type <name>」
+//-   compat: 相容性說明 ( 字串, 可含 HTML )
+//-   faq: [{q, a}]: 常見問題 ( 也輸出 FAQPage 結構化資料 )
+//-   related: [page key ...]: 相關頁面
+//-
+//- 用法: 一般頁面直接用 symbols/default.pug. 要加自己的區塊時, 寫自己的 view ( symbols/<page>.pug ):
+//-   extends /modules/mt/base.pug
+//-   include /symbols/_mixins.pug
+//-   block body
+//-     +symHero()                    //- 頂部: 標題 / 說明 ( block 內容會接在說明後面 )
+//-     #info: .inner.mt-sym-info
+//-       +symBar()                   //- 搜尋框, 分類跳轉 ( 會固定在畫面上方 ), 最近複製. 不要搜尋時至少要 +symRecent()
+//-       //- 自己的區塊. 加上 .mt-sym 與 data-c ( 複製的內容 ), data-n ( 名稱 ) 的元素點了就會複製並記入最近複製;
+//-       //- 也可以用 +symGroup(g) 畫一組 ( g 的格式同上 )
+//-       +symGroups()                //- yaml 的 groups ( 或 from )
+//-       +symSeo()                   //- 頁尾: about / howto / compat / faq / related
+//-     +nbr(5)
+//-     include /modules/mt/footer.pug
+//-   block script
+//-     +symScript()
+//- 也可以整頁用 +symPage() ( 等於上面的 body ), 以 block 傳入的內容放在 groups 之後, SEO 區之前
+//- 參數都從 locals 取 ( page / pages / section / lng ), 不必傳.
+
+//- 共用的函式與介面文字, 存在 locals.__sym ( 每次 render 各自一份 ). 其它 mixin 開頭先呼叫
+mixin symInit()
+  -
+    if (!locals.__sym) locals.__sym = (function() {
+      var ui = {
+        section: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"},
+        search: {en: "Search symbols: name, meaning or U+code", "zh-tw": "搜尋符號: 名稱、用途或 U+碼位", ja: "記号を検索: 名前・用途・U+コード", ko: "기호 검색: 이름, 용도, U+코드", th: "ค้นหาสัญลักษณ์: ชื่อ ความหมาย หรือ U+โค้ด"},
+        hint: {en: "Click a symbol to copy it.", "zh-tw": "點一下符號就會複製.", ja: "記号をクリックするとコピーされます.", ko: "기호를 클릭하면 복사됩니다.", th: "คลิกที่สัญลักษณ์เพื่อคัดลอก"},
+        recent: {en: "Recently copied", "zh-tw": "最近複製", ja: "最近コピーした記号", ko: "최근 복사", th: "คัดลอกล่าสุด"},
+        clear: {en: "Clear", "zh-tw": "清除", ja: "消去", ko: "지우기", th: "ล้าง"},
+        copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました", ko: "복사됨", th: "คัดลอกแล้ว"},
+        failed: {en: "Copy failed, please select and copy it manually", "zh-tw": "無法複製, 請手動選取複製", ja: "コピーできませんでした. 手動で選択してコピーしてください", ko: "복사하지 못했습니다. 직접 선택해 복사하세요", th: "คัดลอกไม่สำเร็จ กรุณาเลือกและคัดลอกเอง"},
+        none: {en: "No symbols match.", "zh-tw": "找不到符合的符號.", ja: "一致する記号がありません.", ko: "일치하는 기호가 없습니다.", th: "ไม่พบสัญลักษณ์ที่ตรงกัน"},
+        more: {en: "More", "zh-tw": "更多", ja: "もっと見る", ko: "더 보기", th: "ดูเพิ่ม"},
+        howto: {en: "How to Type %s", "zh-tw": "%s怎麼打", ja: "%sの入力方法", ko: "%s 입력 방법", th: "วิธีพิมพ์%s"},
+        compat: {en: "Compatibility", "zh-tw": "相容性", ja: "対応環境", ko: "호환성", th: "ความเข้ากันได้"},
+        faq: {en: "FAQ", "zh-tw": "常見問題", ja: "よくある質問", ko: "자주 묻는 질문", th: "คำถามที่พบบ่อย"},
+        related: {en: "Related Symbols", "zh-tw": "相關符號", ja: "関連する記号", ko: "관련 기호", th: "สัญลักษณ์ที่เกี่ยวข้อง"}
+      };
+      // 看不見 ( 或只是空白 ) 的字元: 顯示時加底色與標籤, 才看得出寬度
+      var inv = /^[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u2800\u3000\u3164\uFEFF\uFFA0]+$/;
+      var hex = function(c) { return Array.from(c).map(function(x) { var h = x.codePointAt(0).toString(16).toUpperCase(); return "U+" + ("0000" + h).slice(-Math.max(4, h.length)); }).join(" "); };
+      // 多語物件的所有值 ( 搜尋用, 任何語言的關鍵字都找得到 )
+      var all = function(o) {
+        if (o == null) return [];
+        if (typeof o != "object") return [String(o)];
+        return Array.isArray(o) ? o.reduce(function(a, x) { return a.concat(all(x)); }, []) : Object.keys(o).reduce(function(a, k) { return a.concat(all(o[k])); }, []);
+      };
+      // items 正規化為 [{c, n, tags, label, inv, cp}]
+      var items = function(g) {
+        var src = g.items == null ? [] : Array.isArray(g.items) ? g.items : [g.items], ret = [];
+        src.forEach(function(it) {
+          if (typeof it == "string" || typeof it == "number") {
+            String(it).split(/\s+/).filter(function(c) { return c; }).forEach(function(c) { ret.push({c: c}); });
+          } else if (it && it.c != null) { ret.push(Object.assign({}, it, {c: String(it.c)})); }
+        });
+        return ret.map(function(it) {
+          it.inv = inv.test(it.c);
+          it.cp = hex(it.c);
+          return it;
+        });
+      };
+      // 搜尋字串: 字元, 碼位, 各語言名稱與關鍵字, 所屬分類名稱
+      var q = function(it, g) {
+        return [it.c, it.cp, it.cp.replace(/U\+/g, ""), it.label].concat(all(it.n), all(it.tags), all(g.name)).filter(function(x) { return x; }).join(" ").toLowerCase();
+      };
+      // 頁面要畫的區塊: 一般頁面是一個沒有標題的區塊, 總表 ( from ) 是每頁一個
+      var blocks = function() {
+        if (!page.from) return [{key: "", groups: page.groups || []}];
+        return page.from.map(function(k) {
+          var p = (locals.pages || []).filter(function(x) { return x.key == k; })[0];
+          return p && {key: p.key, name: p.name, desc: p.desc, href: lurl("/" + section + "/" + p.key + "/"), groups: p.groups || []};
+        }).filter(function(b) { return b; });
+      };
+      // 文字段落: 空行分段
+      var paras = function(o) { return t(o).split(/\n\s*\n/).map(function(s) { return s.trim(); }).filter(function(s) { return s; }); };
+      var strip = function(s) { return String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); };
+      return {ui: function(k) { return t(ui[k]); }, items: items, q: q, blocks: blocks, paras: paras, strip: strip, hex: hex};
+    })();
+
+//- 頂部: 回符號區的連結, h1, 說明. 傳入的 block 放在說明之後
+mixin symHero()
+  +symInit()
+  - var S = locals.__sym
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-sym-hero.mt-cbad-mini
+    include /modules/mt/carbon.pug
+    .inner
+      if page.key != "index"
+        .subtitle: a(href=lurl("/" + section + "/")) #[i.fa.fa-th-large] #{S.ui("section")}
+      h1= t(page.h1 || page.name)
+      .mt-effect-desc= t(page.desc)
+      if block
+        block
+
+//- 搜尋框, 分類跳轉 ( 捲動時固定在上方 ), 最近複製 ( 由 script 填入 ). 介面文字以 data-* 給 script
+mixin symBar()
+  +symInit()
+  - var S = locals.__sym, bs = S.blocks()
+  .mt-sym-bar
+    .mt-sym-search
+      i.fa.fa-search
+      input.form-control(type="search",placeholder=S.ui("search"),aria-label=S.ui("search"),autocomplete="off")
+    .mt-sym-chips
+      if page.from
+        each b in bs
+          a(href="#p-" + b.key)= t(b.name)
+      else
+        each g in bs[0].groups
+          if g.key && g.name
+            a(href="#g-" + g.key)= t(g.name)
+  +symRecent()
+  p.mt-sym-hint.text-muted= S.ui("hint")
+
+//- 最近複製 ( 由 script 填入 ). 介面文字以 data-* 給 script, 所以每個符號頁都要有這個區塊 ( symBar 已包含 )
+mixin symRecent()
+  +symInit()
+  - var S = locals.__sym
+  .mt-sym-recent(hidden,data-copied=S.ui("copied"),data-failed=S.ui("failed"))
+    .mt-sym-recent-head
+      b= S.ui("recent")
+      button.btn.btn-sm.btn-link.mt-sym-clear(type="button")= S.ui("clear")
+    .mt-sym-grid.mt-sym-recent-list
+
+//- 一組符號. g: {key, name, desc, layout, items}; level: 標題層級 ( 預設 2 ); prefix: 錨點前綴 ( 總表用, 避免重複 )
+mixin symGroup(g, level, prefix)
+  +symInit()
+  - var S = locals.__sym, list = S.items(g), lv = level || 2
+  section.mt-sym-group(id=g.key ? "g-" + (prefix || "") + g.key : null)
+    if g.name
+      #{"h" + lv}.mt-sym-gname= t(g.name)
+    if g.desc
+      p.mt-sym-gdesc!= t(g.desc)
+    .mt-sym-grid(class=g.layout == "list" ? "mt-sym-list" : null)
+      each it in list
+        - var n = t(it.n)
+        button.mt-sym(type="button",data-c=it.c,data-n=n,data-q=S.q(it, g),title=(n ? n + " · " : "") + it.cp,class=it.inv ? "is-inv" : null)
+          if it.inv
+            span.mt-sym-c: span.mt-sym-w= it.c
+          else
+            span.mt-sym-c= it.c
+          if g.layout == "list"
+            span.mt-sym-n= n || it.label || ""
+            span.mt-sym-u #{it.cp}#{it.inv && it.label && n ? " · " + it.label : ""}
+          else if it.inv
+            span.mt-sym-u= it.label || it.cp
+
+//- yaml 的 groups; 總表 ( from ) 時每頁一個區塊, 附「更多」連結
+mixin symGroups()
+  +symInit()
+  - var S = locals.__sym
+  .mt-sym-groups
+    each b in S.blocks()
+      if b.key
+        .mt-sym-block(id="p-" + b.key)
+          h2.mt-sym-bname
+            a(href=b.href)= t(b.name)
+            a.mt-sym-more(href=b.href) #{S.ui("more")} &rarr;
+          each g in b.groups
+            +symGroup(g, 3, b.key + "-")
+      else
+        each g in b.groups
+          +symGroup(g, 2)
+    p.mt-sym-none.text-muted(hidden)= S.ui("none")
+
+//- 一段說明: 以區塊標籤開頭 ( pre / ul / ol / table / div ) 的不包在 p 裡
+mixin symPara(x)
+  if /^<(pre|ul|ol|table|div)[\s>]/.test(x)
+    | !{x}
+  else
+    p!= x
+
+//- 頁尾 SEO 區: about, howto, compat, faq, related
+mixin symSeo()
+  +symInit()
+  - var S = locals.__sym
+  .mt-sym-seo
+    each s in (page.about || [])
+      h2= t(s.h)
+      .sep
+      each x in S.paras(s.p)
+        +symPara(x)
+    if page.howto
+      h2= S.ui("howto").replace("%s", t(page.h1 || page.name))
+      .sep
+      each s in page.howto
+        if s.h
+          h3= t(s.h)
+        each x in S.paras(s.p)
+          +symPara(x)
+    if page.compat
+      h2= S.ui("compat")
+      .sep
+      each x in S.paras(page.compat)
+        +symPara(x)
+    if page.faq
+      h2= S.ui("faq")
+      .sep
+      each f in page.faq
+        h3= t(f.q)
+        each x in S.paras(f.a)
+          +symPara(x)
+      script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faq.map(function(f) { return {"@type": "Question", name: S.strip(t(f.q)), acceptedAnswer: {"@type": "Answer", text: S.strip(t(f.a))}}; })}).replace(/</g, "\\u003c")
+    if page.related
+      - var rel = page.related.map(function(k) { return (locals.pages || []).filter(function(p) { return p.key == k; })[0]; }).filter(function(p) { return p && (lng == "en" || (p.langs || []).indexOf(lng) >= 0); })
+      if rel.length
+        h2= S.ui("related")
+        .sep
+        .mt-sym-related
+          each p in rel
+            a(href=lurl("/" + section + "/" + p.key + "/"))= t(p.name)
+
+//- 整頁 ( 頂部到頁尾 ). 傳入的 block 放在 groups 之後
+mixin symPage()
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    +symGroups()
+    if block
+      block
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+
+//- 符號頁的 script ( 放在 block script )
+mixin symScript()
+  +script("/js/symbols/index.js")
