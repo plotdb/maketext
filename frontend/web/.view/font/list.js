@@ -448,14 +448,14 @@ pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = g.nam
   if ('number' == typeof $$obj.length) {
       for (var pug_index7 = 0, $$l = $$obj.length; pug_index7 < $$l; pug_index7++) {
         var f = $$obj[pug_index7];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.i * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index7 in $$obj) {
       $$l++;
       var f = $$obj[pug_index7];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.i * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
@@ -478,14 +478,14 @@ pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = g.nam
   if ('number' == typeof $$obj.length) {
       for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
         var f = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.i * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index8 in $$obj) {
       $$l++;
       var f = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-font-name\""+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.i * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["mt-font-name",f.sprite ? "s" + f.sprite : null], [false,true]), false, true)+pug_attr("href", "/font/" + f.slug + "/", true, true)+pug_attr("title", f.name + " font", true, true)+pug_attr("style", pug_style("--y:-" + (f.row * 60) + "px"), true, true)) + "\u003E\u003Cspan class=\"sr-only\"\u003E" + (pug_escape(null == (pug_interp = f.name) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
     }
   }
 }).call(this);

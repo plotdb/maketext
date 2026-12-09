@@ -9,8 +9,9 @@
 #    ../xlfont/collection/files/google ): 設計師, 授權, 加入的日期. 沒有這個目錄時這些欄位留空
 #  - 效果 ( static/js/effects/meta.json ): 以該字型為預設字型的效果
 # 輸出到 frontend/web/static/js/fonts/meta.json ( 依清單順序 ), 以及字型名稱的預覽圖
-# frontend/web/static/assets/img/fonts/names.webp ( 不放 /assets/fonts/: 正式機的 nginx 暫時把它導到 v1 的目錄 ): 以各字型的 ttf
-# ( xlfont 的 links ) 寫出字型名稱, 依清單順序排成一欄, 每格 CELL-W x CELL-H, 以 SCALE 倍解析度輸出 ( /font/ 等頁面以 mask 顯示,
+# frontend/web/static/assets/img/fonts/names.webp, names-1.webp ... ( 不放 /assets/fonts/: 正式機的 nginx 暫時把它導到 v1 的目錄 ): 以各字型的 ttf
+# ( xlfont 的 links ) 寫出字型名稱, 依清單順序排成一欄, 每張 ROWS 格 ( webp 高度上限 16383 ), 每格 CELL-W x CELL-H, 以 SCALE 倍解析度輸出
+# ( 字型的 sprite / row 欄位: 第幾張的第幾格. /font/ 等頁面以 mask 顯示,
 # 見 templates.styl 的 .mt-font-name ). 不再從 xlfont 字型選擇器的 sprite 裁 ( 只有 40px 高、8 色 ). 繪圖用 puppeteer ( tool/maketext/package.json )
 require! <[fs path js-yaml puppeteer]>
 
@@ -19,7 +20,7 @@ des = path.join web, 'static/js/fonts'
 XFL-META = 'https://xlfont.maketext.io/meta/meta.json'
 XFL-LINKS = 'https://xlfont.maketext.io/links'
 # 每格顯示的大小 ( 改了要一起改 templates.styl 的 .mt-font-name 與 pug 的 --y ), 以 SCALE 倍繪製; FSIZE: 字級, 太寬時縮小
-[CELL-W, CELL-H, SCALE, FSIZE] = [240, 60, 2, 34]
+[CELL-W, CELL-H, SCALE, FSIZE, ROWS] = [240, 60, 2, 34, 120]
 google-dir = process.argv.slice(2).filter(-> !/\.ls$/.test(it)).0 or
   path.resolve(__dirname, '../../../../xlfont/collection/files/google')
 
@@ -55,9 +56,10 @@ main = ->>
     styles = f.fonts.map(-> {style: idx.style[it.s], weight: idx.weight[it.w]})
       .sort (a, b) -> (+a.weight - +b.weight) or (if a.style == \italic => 1 else -1)
     g = google[name] or {}
+    n = Object.keys(out).length
     out[s] = {
-      # i: 在清單 ( 與 names.webp ) 中的位置
-      slug: s, name, i: Object.keys(out).length
+      # i: 在清單中的位置; sprite / row: 名稱預覽圖的第幾張 ( 0: names.webp, 1: names-1.webp ... ) 的第幾格
+      slug: s, name, i: n, sprite: Math.floor(n / ROWS), row: n % ROWS
       category: idx.category[f.c]
       styles
       subsets: f.s.map(-> idx.subset[it]).filter(-> it and it != \menu).sort!
@@ -68,7 +70,9 @@ main = ->>
     }
   fs.mkdir-sync des, {recursive: true}
   fs.write-file-sync path.join(des, 'meta.json'), JSON.stringify(out)
-  await build-sprite names.map(-> out[slug it])
+  list = names.map(-> out[slug it])
+  for j from 0 til Math.ceil(list.length / ROWS) =>
+    await build-sprite list.slice(j * ROWS, (j + 1) * ROWS), (if j => "names-#j.webp" else 'names.webp')
   console.log "[build-fonts] #{names.length} fonts -> #{path.relative process.cwd!, des}"
 
 # 字型名稱用該字型的 400 ( 沒有時用第一個 ) 樣式. xfl 格式 ( 分割的字型 ) 的是目錄, 完整的檔案在 all.ttf
@@ -77,9 +81,8 @@ font-url = (f, x) ->
   "#XFL-LINKS/#{encodeURIComponent f.name}/#{s.style}/#{s.weight}#{if x => '/all.ttf' else '.ttf'}"
 
 # 在頁面內以 canvas 寫出每個字型的名稱. 字型檔以 base64 傳入 ( FontFace 由 ArrayBuffer 載入, 不受跨網域限制 )
-build-sprite = (fonts) ->>
+build-sprite = (fonts, file) ->>
   [w, h] = [CELL-W * SCALE, CELL-H * SCALE]
-  if h * fonts.length > 16383 => throw new Error "too many fonts for a single webp column ( max #{Math.floor 16383 / h} )"
   xfl = await (await fetch XFL-META).json!
   xfont = {}
   for f in xfl.family when f.x => xfont[f.n] = true
@@ -116,7 +119,7 @@ build-sprite = (fonts) ->>
       canvas.toDataURL('image/webp', 0.9)
     ), fonts.map(-> it.name), files, w, h, FSIZE * SCALE
     fs.mkdir-sync (d = path.join web, 'static/assets/img/fonts'), {recursive: true}
-    fs.write-file-sync path.join(d, 'names.webp'), Buffer.from(data.split(',').1, \base64)
+    fs.write-file-sync path.join(d, file), Buffer.from(data.split(',').1, \base64)
   finally
     await browser.close!
 

@@ -30,7 +30,7 @@ block body
         .sep
         .mt-font-grid
           each f in list
-            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",style="--y:-" + (f.i * 60) + "px")
+            a.mt-font-name(href="/font/" + f.slug + "/",title=f.name + " font",class=f.sprite ? "s" + f.sprite : null,style="--y:-" + (f.row * 60) + "px")
               span.sr-only= f.name
         +nbr(2)
     p Can't find the font you want? Open the #[a(href="/font-to-svg/") font to SVG converter] and pick from all 1,400+ fonts in the font chooser.

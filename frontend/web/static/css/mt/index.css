@@ -4119,6 +4119,10 @@ text {
   -o-transition: transform 0.2s, background-color 0.2s;
   transition: transform 0.2s, background-color 0.2s;
 }
+.mt-font-info .mt-font-name.s1 {
+  -webkit-mask-image: url("/assets/img/fonts/names-1.webp");
+  mask-image: url("/assets/img/fonts/names-1.webp");
+}
 .mt-font-info .mt-font-name:hover {
   background: #2f9bff;
   -ms-transform: translateY(-4px) scale(1.08);
