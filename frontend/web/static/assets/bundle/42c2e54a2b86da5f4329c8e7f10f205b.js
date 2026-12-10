@@ -82,7 +82,9 @@ $(document).ready(function(){
   gallery = {
     state: {
       fontSize: 64,
-      font: null
+      font: null,
+      lineHeight: 1.2,
+      letterSpacing: 0
     },
     ver: 0,
     queue: [],
@@ -101,7 +103,7 @@ $(document).ready(function(){
         return null;
       })
     ]).then(function(arg$){
-      var e, font, inner, ref$, text, fontSize, background;
+      var e, font, inner, ref$, text, fontSize, background, letterSpacing;
       e = arg$[0], font = arg$[1];
       inner = item.querySelector('.inner');
       if (!inner.querySelector('svg')) {
@@ -111,12 +113,18 @@ $(document).ready(function(){
         mtFont.apply(item, font);
       }
       item.classList.add('live');
-      ref$ = this$.state, text = ref$.text, fontSize = ref$.fontSize, background = ref$.background;
-      if (text != null) {
-        Array.from(item.querySelectorAll('text')).map(function(it){
-          return mtSetText(it, text);
-        });
-      }
+      ref$ = this$.state, text = ref$.text, fontSize = ref$.fontSize, background = ref$.background, letterSpacing = ref$.letterSpacing;
+      Array.from(item.querySelectorAll('text')).map(function(it){
+        var ref$;
+        return mtSetText(it, text != null
+          ? text
+          : (ref$ = it.dataset.mtText) != null
+            ? ref$
+            : it.textContent);
+      });
+      Array.from(item.querySelectorAll('text')).map(function(it){
+        return it.style.letterSpacing = +letterSpacing ? letterSpacing + "em" : '';
+      });
       if (fontSize != null) {
         Array.from(item.querySelectorAll('text')).map(function(it){
           return it.style.fontSize = fontSize + "px";
@@ -261,7 +269,10 @@ $(document).ready(function(){
       mtFrame.refresh();
       return;
     }
-    if (name === 'fontSize' || name === 'background') {
+    if (name === 'lineHeight') {
+      mtTextStyle.lineHeight = value;
+    }
+    if (name === 'fontSize' || name === 'background' || name === 'lineHeight' || name === 'letterSpacing') {
       return gallery.set(name, value);
     }
   };

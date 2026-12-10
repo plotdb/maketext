@@ -18190,7 +18190,7 @@ body.editing #cooltext.dragging {
   z-index: 10;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
-#editor:focus-within {
+#editor:has(.mt-text-box.open) {
   overflow: visible;
 }
 #share-panel .base {

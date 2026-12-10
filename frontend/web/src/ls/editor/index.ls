@@ -26,7 +26,7 @@ window.editor = editor = do
 # 因此被 clusterize 用原始 html 重建的項目也會被視為過期而補上.
 # 一開始顯示的是預先 render 的縮圖 ( 固定文字 / 預設字型 ), 第一次真正的改動才把項目切成即時 render.
 # state 的初始值對應縮圖的狀態, set 相同的值 ( 例: 載入時的字級 64 ) 不會讓縮圖失效.
-gallery = state: {fontSize: 64, font: null}, ver: 0, queue: [], timer: null, running: false
+gallery = state: {fontSize: 64, font: null, lineHeight: 1.2, letterSpacing: 0}, ver: 0, queue: [], timer: null, running: false
 gallery.stale = (item) -> +(item.dataset.v or 0) != @ver
 gallery.sync = (item) ->
   ver = @ver
@@ -38,8 +38,10 @@ gallery.sync = (item) ->
       if !inner.querySelector(\svg) => inner.insertAdjacentHTML \beforeend, svg-html(e)
       if font => mt-font.apply item, font
       item.classList.add \live
-      {text, font-size, background} = @state
-      if text? => Array.from(item.querySelectorAll \text).map -> mt-set-text it, text
+      {text, font-size, background, letter-spacing} = @state
+      # 行距在 mt-set-text 裡套用 ( mt-text-style.line-height ), 只改行距時也要重排一次
+      Array.from(item.querySelectorAll \text).map -> mt-set-text it, (text ? it.dataset.mt-text ? it.textContent)
+      Array.from(item.querySelectorAll \text).map -> it.style.letterSpacing = if +letter-spacing => "#{letter-spacing}em" else ''
       if font-size? => Array.from(item.querySelectorAll \text).map -> it.style.fontSize = "#{font-size}px"
       if background? => item.querySelector(\svg).style.background = background
       item.dataset.v = ver
@@ -118,9 +120,10 @@ editor.update = (name, value) ->
     mt-pattern.apply svg
     mt-frame.refresh!
     return
-  # gallery 只同步字級與背景. 舊版這裡另有一段呼叫各效果 watch 的迴圈, 但條件檢查的是
+  # gallery 只同步字級 / 背景 / 行距 / 字距. 舊版這裡另有一段呼叫各效果 watch 的迴圈, 但條件檢查的是
   # effects[type].watch ( watch 實際在 .js 底下 ) 而從未執行, 移植時拿掉, 行為不變.
-  if name in <[fontSize background]> => gallery.set name, value
+  if name == \lineHeight => mt-text-style.line-height = value
+  if name in <[fontSize background lineHeight letterSpacing]> => gallery.set name, value
 
 # 每行幾個效果: 依視窗寬度 3 / 2 / 1 ( css: .line.c<n>, gallery.styl ). 視窗縮放跨過門檻時重排
 gallery.cols = -> if window.innerWidth >= 992 => 3 else if window.innerWidth >= 576 => 2 else 1

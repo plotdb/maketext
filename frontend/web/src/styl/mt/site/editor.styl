@@ -358,7 +358,8 @@ body.editing #cooltext
     z-index: 10
     box-shadow: 0 4px 12px rgba(0,0,0,.15)
 // 上方收合的設定列 ( overflow: hidden ) 也要讓展開的文字欄露出來
-#editor:focus-within
+// ( 只在文字欄展開時; 用 :focus-within 的話拖滑桿也會讓下一排的選項露出來蓋在頁面上 )
+#editor:has(.mt-text-box.open)
   overflow: visible
 
 #share-panel .base
