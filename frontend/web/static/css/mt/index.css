@@ -2417,16 +2417,31 @@ h6.tag {
 }
 #landing .mt-landing-fancy .mt-landing-show {
   display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  padding: 6px 12px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0 10px;
+  padding: 4px 6px;
   background: linear-gradient(135deg, #f3e8ff, #e0f2ff);
-  font-size: 1.1em;
+  line-height: 1.25;
 }
-#landing .mt-landing-fancy .mt-landing-show div {
+#landing .mt-landing-fancy .mt-landing-show span {
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1em;
+  color: #4c3a8a;
+}
+#landing .mt-landing-fancy .mt-landing-show .s1 {
+  font-size: 1.3em;
+  color: #2563eb;
+}
+#landing .mt-landing-fancy .mt-landing-show .s2 {
+  font-size: 0.85em;
+  color: #a21caf;
+}
+#landing .mt-landing-fancy .mt-landing-show .s3 {
+  font-size: 1.15em;
+  color: #333;
 }
 #landing .mt-landing-prompts .mt-landing-show {
   display: grid;

@@ -1,0 +1,251 @@
+#!/usr/bin/env lsc
+# 產生各區頁面的分享圖 ( og:image, 1200 x 630 jpg ), 輸出到 frontend/web/static/assets/og/ 下:
+#
+#   prompts/<style>.jpg          AI 提詞單頁: 該風格的第一張範例圖
+#   prompts/index.jpg            提詞列表: 範例圖拼貼
+#   templates/<size>.jpg         樣版尺寸頁: 該尺寸的樣版並排; templates/index.jpg 為全部樣版拼貼
+#   <section>/<page>.<lng>.jpg   符號 / 工具 / 占卜區 ( src/sections ), 每種語言一張 ( 標題用該語言 )
+#   fortune/tarot/<card>.<lng>.jpg  塔羅各牌的牌義頁
+#
+# 效果頁的分享圖由 build-thumbs.ls 產生. 頁面引用的方式見 src/pug/modules/mt/base.pug ( thumbnail ).
+#
+#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune ...]   # 不給就全部重產
+#
+# 依賴放在 tool/maketext/package.json ( 先在此目錄 npm install ); js-yaml 用根目錄的.
+# 標題字型用系統字型 ( macOS 的 PingFang / Hiragino / Apple SD Gothic / Thonburi ), 在其它系統產生的話中日韓泰文要另裝字型.
+require! <[fs path http puppeteer js-yaml]>
+
+web = path.resolve __dirname, '../../frontend/web'
+root = path.join web, 'static'
+des = path.join root, 'assets/og'
+[W, H] = [1200, 630]
+LNG-TAG = en: \en, 'zh-tw': \zh-Hant-TW, ja: \ja, ko: \ko, th: \th
+
+mime = '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml'
+serve = -> new Promise (res) ->
+  server = http.create-server (req, rsp) ->
+    f = path.join root, decodeURIComponent(req.url.split('?').0)
+    if !(f.indexOf(root) == 0 and fs.exists-sync(f) and fs.stat-sync(f).is-file!) => return rsp.end!
+    rsp.write-head 200, {'Content-Type': mime[path.extname f] or 'application/octet-stream'}
+    fs.create-read-stream(f).pipe rsp
+  server.listen 0, '127.0.0.1', -> res server
+
+esc = -> "#it".replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+t = (o, lng) -> if !o? => '' else if typeof o == \string => o else (o[lng] or o.en or '')
+
+# 共用樣式. 版型: photo ( 滿版圖 ) / grid ( 拼貼 ) / show ( 淺色底, 上方放圖 ) / sym ( 符號 ) / card ( 塔羅牌 ),
+# 下方 ( 或中間 ) 是標題, 右下角為網站名稱
+CSS = """
+* { box-sizing: border-box; }
+html, body { margin: 0; width: #{W}px; height: #{H}px; overflow: hidden; }
+body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", Thonburi, sans-serif; color: #222; }
+.brand { position: absolute; right: 36px; bottom: 26px; font-size: 26px; font-weight: 700; letter-spacing: .02em; }
+.brand b { color: #7c3aed; }
+.title { font-size: 64px; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.sub { font-size: 28px; font-weight: 600; opacity: .75; margin-top: 10px; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* photo */
+.photo .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+.photo .text { position: absolute; left: 48px; right: 260px; bottom: 34px; color: \#fff; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.photo .brand { color: \#fff; }
+.photo .brand b { color: \#fde047; }
+/* grid */
+.grid { display: grid; gap: 6px; position: absolute; inset: 0; background: #111; }
+.grid > div { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,.95); border-radius: 22px;
+  padding: 30px 52px 32px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.45); white-space: nowrap; }
+.pill .title { font-size: 60px; }
+.pill .sub { font-size: 26px; }
+.pill .brand-in { margin-top: 14px; font-size: 22px; font-weight: 700; color: #7c3aed; }
+/* show */
+.show { position: absolute; inset: 0; background: linear-gradient(135deg, \#f3e8ff, \#e0f2ff 60%, \#dcfce7); }
+.show .imgs { position: absolute; left: 40px; right: 40px; top: 40px; height: 380px; display: flex; gap: 18px; align-items: center; justify-content: center; }
+.show .imgs.one img { height: 100%; max-height: none; width: auto; }
+.show .imgs img { max-height: 100%; max-width: 100%; min-width: 0; border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.22); display: block; }
+.show .text { position: absolute; left: 48px; right: 260px; bottom: 34px; }
+/* sym */
+.sym { position: absolute; inset: 0; background: linear-gradient(135deg, \#fdf2f8, \#ede9fe 50%, \#e0f2fe); }
+.sym .chars { position: absolute; left: 40px; right: 40px; top: 30px; height: 390px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+  gap: 10px 34px; overflow: hidden; color: #3b2f7a; line-height: 1.15; }
+.sym .chars span { white-space: pre; }
+.sym .chars .inv { border: 3px dashed \#a78bfa; border-radius: 10px; padding: 0 18px; font-size: .5em; color: #7c3aed; line-height: 1.8; }
+.sym .text { position: absolute; left: 48px; right: 260px; bottom: 34px; }
+/* card */
+.card { position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, #3b2a5c, #120c1f 75%); color: \#f5e6c4; }
+.card img { position: absolute; left: 90px; top: 35px; height: 560px; border-radius: 16px; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
+.card .text { position: absolute; left: 520px; right: 48px; top: 50%; transform: translateY(-50%); }
+.card .title { font-size: 72px; }
+.card .brand { color: \#f5e6c4; }
+.show .imgs .tile { background: \#fff; border-radius: 18px; padding: 22px; box-shadow: 0 10px 28px rgba(0,0,0,.18); position: relative;
+  display: flex; align-items: center; justify-content: center; }
+.show .imgs .qr { width: 320px; height: 320px; }
+.show .imgs .qr svg { display: block; width: 100%; height: 100%; }
+.show .imgs svg.bc { display: block; height: 300px; width: auto; max-width: 1000px; }
+.show .imgs .tile.names { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 32px; font-weight: 600; height: 364px; white-space: nowrap; flex-shrink: 0; color: \#3b2f7a; line-height: 1.5; padding: 22px 40px; }
+.scan:before { content: ""; position: absolute; inset: 10px; border: 6px solid \#ef4444; border-radius: 14px;
+  -webkit-mask: conic-gradient(at 50px 50px, transparent 75%, \#000 0) 0 0 / calc(100% - 50px) calc(100% - 50px); }
+.scan:after { content: ""; position: absolute; left: 24px; right: 24px; top: 50%; height: 4px; background: \#ef4444; box-shadow: 0 0 12px \#ef4444; }
+.card .brand b { color: \#fbbf24; }
+"""
+
+brand = '<div class="brand">maketext<b>.io</b></div>'
+text-block = (title, sub) -> """<div class="text"><div class="title">#{esc title}</div>#{if sub => '<div class="sub">' + esc(sub) + '</div>' else ''}</div>"""
+
+layout =
+  photo: ({img, title, sub}) -> """<div class="photo"><img class="cover" src="#img"><div class="shade"></div>#{text-block title, sub}#brand</div>"""
+  grid: ({imgs, cols, rows, title, sub}) ->
+    cells = imgs.map(-> """<div><img src="#it"></div>""").join('')
+    """<div class="grid" style="grid-template-columns:repeat(#cols,1fr);grid-template-rows:repeat(#rows,1fr)">#cells</div>
+    <div class="pill"><div class="title">#{esc title}</div><div class="sub">#{esc sub}</div><div class="brand-in">maketext.io</div></div>"""
+  # items: 直接給 html ( 例: QR code / 條碼的方塊 ), 沒有時用 imgs
+  show: ({imgs = [], items, title, sub}) ->
+    inner = items or imgs.map(-> '<img src="' + it + '">')
+    """<div class="show"><div class="imgs#{if inner.length == 1 and !items => ' one' else ''}">#{inner.join('')}</div>#{text-block title, sub}#brand</div>"""
+  sym: ({chars, size, title, sub}) ->
+    spans = chars.map(-> if it.inv => """<span class="inv">#{esc it.inv}</span>""" else "<span>#{esc it}</span>").join('')
+    """<div class="sym"><div class="chars" style="font-size:#{size}px">#spans</div>#{text-block title, sub}#brand</div>"""
+  card: ({img, title, sub}) -> """<div class="card"><img src="#img">#{text-block title, sub}#brand</div>"""
+
+# 每個工作: {out: 相對 des 的路徑, lng, type, ...layout 參數}
+jobs = []
+add = -> jobs.push it
+yaml = -> js-yaml.load fs.read-file-sync(it, \utf8)
+
+build-prompts = ->
+  {categories, styles} = JSON.parse fs.read-file-sync(path.join(root, 'js/prompts/meta.json'), \utf8)
+  for s in styles =>
+    add out: "prompts/#{s.key}.jpg", type: \photo, img: "/assets/prompts/#{s.examples.0.file}", title: s.name, sub: 'AI text effect prompt + examples'
+  # 每個分類輪流取, 拼 4 x 4
+  picks = []
+  for i from 0 til 16 =>
+    c = categories[i % categories.length]
+    list = styles.filter(-> it.category == c.key)
+    if s = list[Math.floor(i / categories.length) * 3 % list.length] => picks.push "/assets/prompts/#{s.examples.0.file.replace '.webp', '.sm.webp'}"
+  add out: 'prompts/index.jpg', type: \grid, imgs: picks, cols: 4, rows: 4, title: 'AI Text Effect Prompts', sub: "#{styles.length} styles · copy-ready prompts with real examples"
+
+build-templates = ->
+  src = fs.read-file-sync path.join(web, 'src/pug/modules/mt/template-list.pug'), \utf8
+  tpls = JSON.parse src.match(/var mtTemplates = (\[.*\])\s*$/m).1
+  pages = JSON.parse src.match(/var mtTemplatePages = (\{.*\})\s*$/m).1
+  for k, p of pages =>
+    list = tpls.filter(-> it.size == k)
+    # 直式的 ( story ) 放五張, 其它的放到排得下為止
+    n = if list.0.w / list.0.h < 1 => 5 else if list.0.w / list.0.h > 2 => 2 else 3
+    add out: "templates/#k.jpg", type: \show, imgs: list.slice(0, n).map(-> "/assets/templates/#{it.key}.webp"), title: p.h1, sub: "Free #{list.0.w}×#{list.0.h} text templates"
+  sq = tpls.filter(-> it.w == it.h)
+  wide = tpls.filter(-> it.w > it.h)
+  imgs = [wide.0, sq.0, wide.5, sq.5, sq.1, wide.10, sq.6, wide.1, wide.6, sq.2, wide.11, sq.7].filter(-> it).map(-> "/assets/templates/#{it.key}.webp")
+  add out: 'templates/index.jpg', type: \grid, imgs: imgs, cols: 4, rows: 3, title: 'Text Templates', sub: 'YouTube, Instagram, stories, headers & stickers'
+
+# 符號頁: sample 欄位, 不夠再從各組的 items 取單一符號
+sym-chars = (p, key) ->
+  if key == \invisible => return [{inv: 'ZWSP'}, {inv: 'ㅤ HF'}, {inv: '⠀ Braille'}, {inv: 'EM SP'}, {inv: 'NBSP'}, {inv: '　 Ideographic'}]
+  out = if p.sample => p.sample.split(/\s+/).filter(-> it) else []
+  push = (c) -> if c and c.trim! and !(c in out) and Array.from(c).length <= 6 and !/\n/.test(c) => out.push c.trim!
+  for g in (p.groups or []) =>
+    items = g.items
+    if typeof items == \string => items = items.split '\n'
+    for x in (items or []) =>
+      if typeof x == \string => x.split(/\s+/).map push
+      else if typeof x.c == \string => push x.c
+    if out.length >= 40 => break
+  out.slice 0, 40
+
+# 工具頁: QR code / 條碼在頁面裡用站上的函式庫畫 ( RENDER ), 名字產生器列幾個名字
+LIBS = '<script src="/assets/lib/qrcode-generator/main/qrcode.js"></script><script src="/assets/lib/jsbarcode/main/JsBarcode.all.min.js"></script>'
+RENDER = """
+document.querySelectorAll('.qr').forEach(function (el) {
+  var q = qrcode(0, 'M'); q.addData(el.dataset.text); q.make();
+  el.innerHTML = q.createSvgTag({cellSize: 8, margin: 1, scalable: true}).replace('fill="black"', 'fill="' + el.dataset.color + '"');
+});
+document.querySelectorAll('svg.bc').forEach(function (el) {
+  JsBarcode(el, el.dataset.text, {format: el.dataset.format, width: +(el.dataset.width || 4), height: 200, fontSize: 34, margin: 6, lineColor: '#1e1b4b'});
+});
+"""
+tile =
+  qr: (text, color = '#3b2f7a', scan) -> """<div class="tile#{if scan => ' scan' else ''}"><div class="qr" data-text="#{esc text}" data-color="#color"></div></div>"""
+  bc: (text, format, scan, width = 4) -> """<div class="tile#{if scan => ' scan' else ''}"><svg class="bc" data-text="#{esc text}" data-format="#format" data-width="#width"></svg></div>"""
+  names: -> '<div class="tile names">' + ['Olivia Bennett', '王小明', 'Lucas Martin', '佐藤 陽菜', '김민준', 'Sofia Rossi'].map(-> "<div>#it</div>").join('') + '</div>'
+
+# 占卜 / 工具各頁的圖 ( 塔羅另外處理 )
+VISUAL =
+  'i-ching': type: \sym, size: 92, chars: [0 til 24].map(-> String.fromCodePoint 0x4DC0 + it * 2)
+  omikuji: type: \sym, size: 96, chars: <[⛩️ 大吉 中吉 小吉 吉 末吉 凶]>
+  'fortune-sticks': type: \sym, size: 96, chars: <[🎋 上上籤 上籤 中籤 下籤 🙏]>
+  'moon-blocks': type: \sym, size: 96, chars: <[🌙 聖筊 笑筊 陰筊 🌙]>
+  'fortune-cookie': type: \sym, size: 96, chars: ['🥠', '🥠', '🥠', '7 · 18 · 23 · 42']
+  'qr-code-generator': type: \show, items: [tile.qr('https://maketext.io/'), tile.qr('WIFI:S:maketext;T:WPA;P:cooltext;;', '#be185d')]
+  'qr-code-scanner': type: \show, items: [tile.qr('https://maketext.io/tools/qr-code-scanner/', '#1e1b4b', true)]
+  'barcode-generator': type: \show, items: [tile.bc('MAKETEXT-2026', \CODE128)]
+  'barcode-scanner': type: \show, items: [tile.bc('4006381333931', \EAN13, true)]
+  'name-generator': type: \show, items: [tile.names!]
+
+build-section = (section) ->
+  dir = path.join web, 'src/sections', section
+  index = yaml path.join(dir, 'index.yaml')
+  files = fs.readdir-sync(dir).filter(-> /^[a-z0-9-]+\.yaml$/.test it)
+  pages = files.map(-> {key: it.replace /\.yaml$/, ''} <<< yaml path.join(dir, it))
+  pages.sort (a, b) -> (a.order or 0) - (b.order or 0)
+  index-jobs = []
+  for p in pages =>
+    for lng in [\en] ++ (p.langs or []) =>
+      out = "#section/#{p.key}.#lng.jpg"
+      sec-name = t index.name, lng
+      title = t p.name, lng
+      if section == \symbols
+        if p.key == \index
+          # 區首頁: 各頁的 sample 各取兩個
+          chars = pages.filter(-> it.key != \index).flatMap(-> sym-chars(it, it.key).filter((c) -> typeof c == \string).slice(0, 2))
+          add {out, lng, type: \sym, chars: chars.slice(0, 44), size: 54, title, sub: 'Copy & paste · maketext.io'}
+        else
+          chars = sym-chars p, p.key
+          long = chars.some(-> Array.from(it.inv or it).length > 3)
+          add {out, lng, type: \sym, chars, size: (if long => 56 else 80), title, sub: sec-name}
+      else
+        if p.key == \index => index-jobs.push {p, lng, out, title, sec-name}
+        else if p.key == \tarot
+          # 牌陣般三張並排
+          add {out, lng, type: \show, imgs: <[the-star the-sun the-moon]>.map(-> "/assets/fortune/tarot/#it.webp"), title, sub: sec-name}
+          for card in p.subs =>
+            add {out: "fortune/tarot/#card.#lng.jpg", lng, type: \card, img: "/assets/fortune/tarot/#card.webp", title: t(p.cards[card].name, lng), sub: title}
+        else if VISUAL[p.key] => add {out, lng, title, sub: sec-name} <<< VISUAL[p.key]
+  # 區首頁
+  for {p, lng, out, title, sec-name} in index-jobs =>
+    sub = pages.filter(-> it.key != \index).map(-> t it.name, lng).slice(0, 3).join(' · ')
+    if section == \fortune
+      add {out, lng, type: \show, imgs: <[the-magician the-star wheel-of-fortune the-sun the-world]>.map(-> "/assets/fortune/tarot/#it.webp"), title, sub}
+    else
+      add {out, lng, type: \show, items: [tile.qr('https://maketext.io/tools/'), tile.bc('MT-2026', \CODE128, false, 3), tile.names!], title, sub}
+
+builders = prompts: build-prompts, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
+
+main = ->>
+  # lsc 執行時 argv 含 script 本身
+  names = process.argv.slice(2).filter -> !/\.ls$/.test(it)
+  if !names.length => names = Object.keys builders
+  names.map -> builders[it]!
+  server = await serve!
+  url = "http://127.0.0.1:#{server.address!port}"
+  browser = await puppeteer.launch!
+  try
+    page = await browser.new-page!
+    page.on \pageerror, -> console.error "page error:", it.message
+    await page.set-viewport {width: W, height: H, device-scale-factor: 1}
+    await page.goto "#url/"
+    for job, i in jobs =>
+      html = """<!doctype html><html lang="#{LNG-TAG[job.lng or \en]}"><head><meta charset="utf-8"><base href="#url/"><style>#CSS</style>
+      #{if job.items => LIBS else ''}</head>
+      <body>#{layout[job.type] job}#{if job.items => '<script>' + RENDER + '</script>' else ''}</body></html>"""
+      await page.set-content html, {wait-until: \load}
+      await page.evaluate -> Promise.all(Array.from(document.images).map(-> it.decode!.catch(->))).then(-> document.fonts.ready)
+      f = path.join des, job.out
+      fs.mkdir-sync path.dirname(f), {recursive: true}
+      await page.screenshot {path: f, type: \jpeg, quality: 82}
+      if i % 50 == 0 => console.log "#{i + 1} / #{jobs.length} #{job.out}"
+    console.log "done: #{jobs.length} images"
+  finally
+    await browser.close!
+    server.close!
+
+main!

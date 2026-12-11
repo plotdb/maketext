@@ -69,9 +69,10 @@ else
           //- 導到 fancy text 與 AI 提詞庫. fancy 的範例隨上面輸入的文字改變 ( 見 landing.ls )
           .mt-landing-more
             a.mt-landing-card.mt-landing-fancy(href="/fancy/")
+              //- 各種樣式排滿整格 ( 字級 / 顏色交錯 ), 超出的部分裁掉
               .mt-landing-show
-                each f in ["script", "fraktur", "circled", "sans"]
-                  div(data-fancy=f)
+                each f, i in ["script", "fraktur", "circled", "boldsans", "negsquared", "mono", "sans", "smallcaps", "double", "fullwidth", "bolditalic", "negcircled", "strike", "bold", "squared", "underline", "script", "fraktur"]
+                  span(data-fancy=f,class="s" + (i % 4))
               b Copyable Fancy Text #[i.fa.fa-angle-right]
               span 100+ unicode styles to paste into Instagram, Discord and chats.
             a.mt-landing-card.mt-landing-prompts(href="/prompts/")
@@ -83,10 +84,23 @@ else
           //- 數學字母的大寫 / 小寫起點 ( 這幾種是連續的, 沒有缺字 ), 圈圈另有數字
           script.
             (function () {
-              var base = {script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0]};
+              //  ( 方框 / 實心圈只有大寫, 小寫也對到大寫 ); 雙線體 ( double ) 有幾個字母在別的區段, 另外處理
+              var base = {
+                script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0],
+                boldsans: [0x1D5D4, 0x1D5EE], mono: [0x1D670, 0x1D68A], bold: [0x1D400, 0x1D41A], bolditalic: [0x1D468, 0x1D482],
+                fullwidth: [0xFF21, 0xFF41], double: [0x1D538, 0x1D552],
+                negsquared: [0x1F170, 0x1F170], squared: [0x1F130, 0x1F130], negcircled: [0x1F150, 0x1F150]
+              };
+              var doubleCap = {C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124};
+              var small = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ";
+              var mark = {strike: "\u0336", underline: "\u0332"};
               var conv = function (t, k) {
                 return Array.from(t).map(function (c) {
                   var n = c.charCodeAt(0), b = base[k];
+                  if (mark[k]) return c == " " ? c : c + mark[k];
+                  if (k == "smallcaps") return n >= 97 && n <= 122 ? small[n - 97] : c;
+                  if (k == "double" && doubleCap[c]) return String.fromCodePoint(doubleCap[c]);
+                  if (k == "fullwidth" && c == " ") return "\u3000";
                   if (n >= 65 && n <= 90) return String.fromCodePoint(b[0] + n - 65);
                   if (n >= 97 && n <= 122) return String.fromCodePoint(b[1] + n - 97);
                   if (k == "circled" && n >= 49 && n <= 57) return String.fromCodePoint(0x2460 + n - 49);

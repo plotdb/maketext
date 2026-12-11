@@ -9,6 +9,9 @@ block vars
     title = style.name + " Prompt - AI Text Effect Prompt with Examples · maketext.io";
     description = style.desc + " Copy the AI image prompt, put in your own word and see " + style.examples.length + " real examples.";
     url = "https://maketext.io/prompts/" + style.key + "/";
+    //- 分享圖: 第一張範例圖 ( tool/maketext/build-og.ls )
+    thumbnail = "https://maketext.io/assets/og/prompts/" + style.key + ".jpg";
+    thumb = {type: "image/jpeg", width: "1200", height: "630"};
     //- 給 script 的資料. < 換掉, 避免內容出現 </script>
     var data = JSON.stringify({prompt: style.prompt, params: style.params, examples: style.examples.map(function(e) {
       return {text: e.text, params: e.params, model: e.modelName, size: e.width + "×" + e.height, seed: e.seed};

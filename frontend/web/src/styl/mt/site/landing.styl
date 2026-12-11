@@ -103,15 +103,26 @@
   // fancy: 幾種樣式的範例文字
   .mt-landing-fancy .mt-landing-show
     display: flex
-    flex-direction: column
-    justify-content: space-around
-    padding: 6px 12px
+    flex-wrap: wrap
+    align-content: center
+    justify-content: center
+    gap: 0 10px
+    padding: 4px 6px
     background: linear-gradient(135deg, #f3e8ff, #e0f2ff)
-    font-size: 1.1em
-    div
+    line-height: 1.25
+    span
       white-space: nowrap
-      overflow: hidden
-      text-overflow: ellipsis
+      font-size: 1em
+      color: #4c3a8a
+    .s1
+      font-size: 1.3em
+      color: #2563eb
+    .s2
+      font-size: .85em
+      color: #a21caf
+    .s3
+      font-size: 1.15em
+      color: #333
   // 提詞: 2x2 範例圖
   .mt-landing-prompts .mt-landing-show
     display: grid

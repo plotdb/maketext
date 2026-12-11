@@ -6,6 +6,8 @@ block vars
   - url = "https://maketext.io/templates/youtube-thumbnail/"
   - title = mtTemplatePages[tplKey].title
   - description = mtTemplatePages[tplKey].description
+  - thumbnail = "https://maketext.io/assets/og/templates/" + tplKey + ".jpg"
+  - thumb = {type: "image/jpeg", width: "1200", height: "630"}
 block body
   include /modules/mt/templates.pug
   +nbr(5)

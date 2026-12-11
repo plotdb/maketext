@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, isApi, libLoader, lng, lngName, lngShort, lngTag, md5, mtEffectList, mtNav, mtResources, mtSizes, nav, noindex, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, effect, escape, favicon, gaIds, hashfile, isApi, libLoader, lng, lngName, lngShort, lngTag, md5, mtEffectList, mtNav, mtResources, mtSizes, nav, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -187,6 +187,10 @@ url = "https://maketext.io" + lurl(secPath);
 if (page.title) { title = t(page.title); }
 if (page.desc) { description = t(page.desc); }
 alternates = ["en"].concat(page.langs || []).map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(secPath, l)}; });
+//- 分享圖 ( tool/maketext/build-og.ls ), 每種語言一張; 塔羅各牌另有一張, 其它子頁用所屬頁面的
+var ogLng = lng == "en" || (page.langs || []).indexOf(lng) >= 0 ? lng : "en";
+thumbnail = "https://maketext.io/assets/og/" + section + "/" + (locals.sub && page.key == "tarot" ? "tarot/" + sub : page.key) + "." + ogLng + ".jpg";
+thumb = {type: "image/jpeg", width: "1200", height: "630"};
 }
 pug_html = pug_html + "\u003Chtml" + (pug_attr("lang", lngTag[lng] || "en", true, true)) + "\u003E";
 if (!(libLoader || scriptLoader)) {
@@ -677,20 +681,20 @@ pug_html = pug_html + "\u003Cbr\u003E\u003Ca href=\"\u002Ffancy\u002F\"\u003Eor,
 }
 else {
 pug_html = pug_html + "\u003Cdiv class=\"mt-landing-more\"\u003E\u003Ca class=\"mt-landing-card mt-landing-fancy\" href=\"\u002Ffancy\u002F\"\u003E\u003Cdiv class=\"mt-landing-show\"\u003E";
-// iterate ["script", "fraktur", "circled", "sans"]
+// iterate ["script", "fraktur", "circled", "boldsans", "negsquared", "mono", "sans", "smallcaps", "double", "fullwidth", "bolditalic", "negcircled", "strike", "bold", "squared", "underline", "script", "fraktur"]
 ;(function(){
-  var $$obj = ["script", "fraktur", "circled", "sans"];
+  var $$obj = ["script", "fraktur", "circled", "boldsans", "negsquared", "mono", "sans", "smallcaps", "double", "fullwidth", "bolditalic", "negcircled", "strike", "bold", "squared", "underline", "script", "fraktur"];
   if ('number' == typeof $$obj.length) {
-      for (var pug_index15 = 0, $$l = $$obj.length; pug_index15 < $$l; pug_index15++) {
-        var f = $$obj[pug_index15];
-pug_html = pug_html + "\u003Cdiv" + (pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fdiv\u003E";
+      for (var i = 0, $$l = $$obj.length; i < $$l; i++) {
+        var f = $$obj[i];
+pug_html = pug_html + "\u003Cspan" + (pug_attr("class", pug_classes(["s" + (i % 4)], [true]), false, true)+pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fspan\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index15 in $$obj) {
+    for (var i in $$obj) {
       $$l++;
-      var f = $$obj[pug_index15];
-pug_html = pug_html + "\u003Cdiv" + (pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fdiv\u003E";
+      var f = $$obj[i];
+pug_html = pug_html + "\u003Cspan" + (pug_attr("class", pug_classes(["s" + (i % 4)], [true]), false, true)+pug_attr("data-fancy", f, true, true)) + "\u003E\u003C\u002Fspan\u003E";
     }
   }
 }).call(this);
@@ -714,7 +718,7 @@ pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/prompts/" + k + ".
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EAI Text Effect Prompts \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EPrompts to generate 3D, fire, neon and candy text with any AI image generator.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function () {\n  var base = {script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0]};\n  var conv = function (t, k) {\n    return Array.from(t).map(function (c) {\n      var n = c.charCodeAt(0), b = base[k];\n      if (n \u003E= 65 && n \u003C= 90) return String.fromCodePoint(b[0] + n - 65);\n      if (n \u003E= 97 && n \u003C= 122) return String.fromCodePoint(b[1] + n - 97);\n      if (k == \"circled\" && n \u003E= 49 && n \u003C= 57) return String.fromCodePoint(0x2460 + n - 49);\n      if (k == \"circled\" && n == 48) return \"\\u24EA\";\n      return c;\n    }).join(\"\");\n  };\n  var input = document.querySelector(\"#landing .widget input\");\n  var rows = Array.from(document.querySelectorAll(\".mt-landing-fancy [data-fancy]\"));\n  var update = function () {\n    var t = (input.value.trim() || \"Cool Text\").slice(0, 20);\n    rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });\n  };\n  input.addEventListener(\"input\", update);\n  update();\n})();\u003C\u002Fscript\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EAI Text Effect Prompts \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EPrompts to generate 3D, fire, neon and candy text with any AI image generator.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function () {\n  \u002F\u002F  ( 方框 \u002F 實心圈只有大寫, 小寫也對到大寫 ); 雙線體 ( double ) 有幾個字母在別的區段, 另外處理\n  var base = {\n    script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0],\n    boldsans: [0x1D5D4, 0x1D5EE], mono: [0x1D670, 0x1D68A], bold: [0x1D400, 0x1D41A], bolditalic: [0x1D468, 0x1D482],\n    fullwidth: [0xFF21, 0xFF41], double: [0x1D538, 0x1D552],\n    negsquared: [0x1F170, 0x1F170], squared: [0x1F130, 0x1F130], negcircled: [0x1F150, 0x1F150]\n  };\n  var doubleCap = {C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124};\n  var small = \"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ\";\n  var mark = {strike: \"\\u0336\", underline: \"\\u0332\"};\n  var conv = function (t, k) {\n    return Array.from(t).map(function (c) {\n      var n = c.charCodeAt(0), b = base[k];\n      if (mark[k]) return c == \" \" ? c : c + mark[k];\n      if (k == \"smallcaps\") return n \u003E= 97 && n \u003C= 122 ? small[n - 97] : c;\n      if (k == \"double\" && doubleCap[c]) return String.fromCodePoint(doubleCap[c]);\n      if (k == \"fullwidth\" && c == \" \") return \"\\u3000\";\n      if (n \u003E= 65 && n \u003C= 90) return String.fromCodePoint(b[0] + n - 65);\n      if (n \u003E= 97 && n \u003C= 122) return String.fromCodePoint(b[1] + n - 97);\n      if (k == \"circled\" && n \u003E= 49 && n \u003C= 57) return String.fromCodePoint(0x2460 + n - 49);\n      if (k == \"circled\" && n == 48) return \"\\u24EA\";\n      return c;\n    }).join(\"\");\n  };\n  var input = document.querySelector(\"#landing .widget input\");\n  var rows = Array.from(document.querySelectorAll(\".mt-landing-fancy [data-fancy]\"));\n  var update = function () {\n    var t = (input.value.trim() || \"Cool Text\").slice(0, 20);\n    rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });\n  };\n  input.addEventListener(\"input\", update);\n  update();\n})();\u003C\u002Fscript\u003E";
 }
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 }
@@ -970,7 +974,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.nav :
         typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "ogLocale" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "ogLng" in locals_for_with ?
+        locals_for_with.ogLng :
+        typeof ogLng !== 'undefined' ? ogLng : undefined, "ogLocale" in locals_for_with ?
         locals_for_with.ogLocale :
         typeof ogLocale !== 'undefined' ? ogLocale : undefined, "page" in locals_for_with ?
         locals_for_with.page :

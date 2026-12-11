@@ -36,6 +36,10 @@ if locals.section && locals.page
     if (page.title) { title = t(page.title); }
     if (page.desc) { description = t(page.desc); }
     alternates = ["en"].concat(page.langs || []).map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(secPath, l)}; });
+    //- 分享圖 ( tool/maketext/build-og.ls ), 每種語言一張; 塔羅各牌另有一張, 其它子頁用所屬頁面的
+    var ogLng = lng == "en" || (page.langs || []).indexOf(lng) >= 0 ? lng : "en";
+    thumbnail = "https://maketext.io/assets/og/" + section + "/" + (locals.sub && page.key == "tarot" ? "tarot/" + sub : page.key) + "." + ogLng + ".jpg";
+    thumb = {type: "image/jpeg", width: "1200", height: "630"};
 html(lang=lngTag[lng] || "en")
   include @/@loadingio/bootstrap.ext/index.pug
   include /modules/mt/mixins.pug

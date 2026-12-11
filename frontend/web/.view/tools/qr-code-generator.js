@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, noindex, ogLocale, page, pageUrl, pages, scriptLoader, secPath, section, sub, tcCommon, tcPages, tcTypes, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, noindex, ogLng, ogLocale, page, pageUrl, pages, scriptLoader, secPath, section, sub, tcCommon, tcPages, tcTypes, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["field"] = pug_interp = function(name, key, type, attrs){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_html = pug_html + "\u003Clabel class=\"tc-field\"\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = tcT(key)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
@@ -225,6 +225,10 @@ url = "https://maketext.io" + lurl(secPath);
 if (page.title) { title = t(page.title); }
 if (page.desc) { description = t(page.desc); }
 alternates = ["en"].concat(page.langs || []).map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(secPath, l)}; });
+//- 分享圖 ( tool/maketext/build-og.ls ), 每種語言一張; 塔羅各牌另有一張, 其它子頁用所屬頁面的
+var ogLng = lng == "en" || (page.langs || []).indexOf(lng) >= 0 ? lng : "en";
+thumbnail = "https://maketext.io/assets/og/" + section + "/" + (locals.sub && page.key == "tarot" ? "tarot/" + sub : page.key) + "." + ogLng + ".jpg";
+thumb = {type: "image/jpeg", width: "1200", height: "630"};
 }
 pug_html = pug_html + "\u003Chtml" + (pug_attr("lang", lngTag[lng] || "en", true, true)) + "\u003E";
 if (!(libLoader || scriptLoader)) {
@@ -853,7 +857,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.nav :
         typeof nav !== 'undefined' ? nav : undefined, "noindex" in locals_for_with ?
         locals_for_with.noindex :
-        typeof noindex !== 'undefined' ? noindex : undefined, "ogLocale" in locals_for_with ?
+        typeof noindex !== 'undefined' ? noindex : undefined, "ogLng" in locals_for_with ?
+        locals_for_with.ogLng :
+        typeof ogLng !== 'undefined' ? ogLng : undefined, "ogLocale" in locals_for_with ?
         locals_for_with.ogLocale :
         typeof ogLocale !== 'undefined' ? ogLocale : undefined, "page" in locals_for_with ?
         locals_for_with.page :
