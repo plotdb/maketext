@@ -14437,9 +14437,15 @@ h6.tag {
 }
 .mt-nav-lang .dropdown-menu {
   min-width: 8rem;
-  border: 0;
-  border-radius: 8px;
+  padding: 6px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
   font-size: 0.95em;
+}
+.mt-nav-lang .dropdown-item {
+  border-radius: 6px;
+  padding: 6px 12px;
 }
 .mt-nav-lang .dropdown-item.active {
   background: #343a40;
