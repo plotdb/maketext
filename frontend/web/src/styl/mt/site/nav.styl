@@ -24,13 +24,10 @@
     img
       margin-right: 8px
       border-radius: 6px
+  // 寬螢幕一定放得下 ( 再窄就是漢堡選單 ), 不裁切: 下拉選單 ( .mt-nav-group ) 要能伸出去
   .mt-nav-links
     display: flex
     gap: 4px
-    overflow-x: auto
-    scrollbar-width: none
-    &::-webkit-scrollbar
-      display: none
     a
       padding: 5px 12px
       border-radius: 20px
@@ -42,6 +39,31 @@
         color: #fff
   .mt-nav-toggle
     display: none
+  // 下拉選單 ( Fonts ): 外觀同語言選單
+  // 標題要跟其它連結一樣是 block ( a 預設 inline, 高度與基線會差一點 ); 點開後不顯示 focus 外框, 改以底色表示
+  .mt-nav-group
+    .dropdown-toggle
+      display: block
+      &:focus
+        outline: none
+      &::after
+        vertical-align: .15em
+    &.show .dropdown-toggle
+      background: #f1f3f4
+    .dropdown-menu
+      min-width: 10rem
+      padding: 6px
+      border: 1px solid rgba(0,0,0,.08)
+      border-radius: 10px
+      box-shadow: 0 6px 20px rgba(0,0,0,.12)
+      font-size: 1em
+    .dropdown-item
+      display: block
+      border-radius: 6px
+      padding: 6px 12px
+      &.active
+        background: #343a40
+        color: #fff
 // 首頁的 hero 佔滿一個畫面, 扣掉選單的高度
 .mt-nav + #landing
   height: calc(100% - 52px)
@@ -89,6 +111,11 @@
           padding: 8px 12px
           font-size: .95em
           white-space: normal
+        // 下拉選單在面板裡攤開: 標題不顯示, 子連結直接成為格子裡的項目
+        .mt-nav-group, .mt-nav-group .dropdown-menu
+          display: contents
+        .mt-nav-group .dropdown-toggle
+          display: none
 
 @media(max-width: 576px)
   .mt-nav

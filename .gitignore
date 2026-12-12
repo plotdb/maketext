@@ -62,3 +62,6 @@ context/cached
 frontend/web/.bundle-dep/*
 !frontend/web/.bundle-dep/manifest.json
 frontend/web/static/js/prompts/.progress.json
+
+# tool/maketext/check-font-maker.ls 的驗證輸出
+tool/maketext/out

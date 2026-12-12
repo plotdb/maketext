@@ -14,6 +14,8 @@ cached-json = (file) ->
 effects = cached-json path.join(__dirname, '../../frontend/web/static/js/effects/meta.json')
 # 字型頁的資料由 tool/maketext/build-fonts.ls 產生 ( 依 src/fonts.yaml 的順序 )
 fonts = cached-json path.join(__dirname, '../../frontend/web/static/js/fonts/meta.json')
+# Font Maker 的效果資料由 tool/maketext/build-font-maker.ls 產生 ( 依 src/font-maker.yaml 的順序 )
+font-maker = cached-json path.join(__dirname, '../../frontend/web/static/js/font-maker/meta.json')
 # AI 文字特效提詞庫的資料由 tool/maketext/build-prompts.ls 產生 ( 依 src/prompts.yaml 的順序 )
 prompts = cached-json path.join(__dirname, '../../frontend/web/static/js/prompts/meta.json')
 
@@ -44,6 +46,17 @@ app.get \/font/:slug, (req, res, next) ->
   res.render \font/index.pug, {font, similar, effects: font.effects.map((k) -> effects![k]).filter(-> it)}
 
 # 提詞庫: 全部 ( 依分類 ) 與單一風格. 網址少了結尾的 / 時補上
+# Font Maker: 效果列表與各效果頁. 網址少了結尾的 / 時補上
+app.get \/font-maker, (req, res) ->
+  if !/\/$/.test(req.path) => return res.redirect 301, '/font-maker/'
+  {effects, showcase} = font-maker!
+  res.render \font-maker/index.pug, {effects, showcase}
+app.get \/font-maker/:slug, (req, res, next) ->
+  {effects, showcase} = font-maker!
+  if !(effect = effects.find -> it.slug == req.params.slug) => return next!
+  if !/\/$/.test(req.path) => return res.redirect 301, "/font-maker/#{effect.slug}/"
+  res.render \font-maker/effect.pug, {effect, effects, showcase}
+
 app.get \/prompts, (req, res) ->
   if !/\/$/.test(req.path) => return res.redirect 301, '/prompts/'
   res.render \prompts/list.pug, {prompts: prompts!}
@@ -79,6 +92,7 @@ api.delete \/star/:name, aux.signedin, (req, res) ->
     .then -> res.send {}
 
 # sitemap: 固定頁面 + 每個效果的獨立頁 + 字型頁 + 提詞頁 + 文章 ( static/articles/<name>/ ) + 樣版 ( static/templates/<size>/ )
+# + Font Maker 各效果頁
 # + 符號 / 工具 / 占卜區 ( 含語言版本 )
 static-dir = path.join __dirname, '../../frontend/web/static'
 # static/<dir>/ 下有 index.html 的子目錄
@@ -87,10 +101,11 @@ subpages = (dir) ->
     .filter -> fs.exists-sync path.join(static-dir, dir, it, 'index.html')
     .map -> "/#dir/#it/"
 app.get \/sitemap.xml, (req, res) ->
-  urls = <[/ /fancy/ /templates/ /font/ /prompts/ /privacy /tos]>
+  urls = <[/ /fancy/ /templates/ /font/ /font-maker/ /prompts/ /privacy /tos]>
   urls ++= [(v.page or "/effect/#k/") for k, v of effects!]
   urls ++= ["/font/#k/" for k of fonts!]
   urls ++= prompts!styles.map -> "/prompts/#{it.key}/"
+  urls ++= font-maker!effects.map -> "/font-maker/#{it.slug}/"
   urls ++= subpages(\articles) ++ subpages(\templates)
   urls ++= sections.urls!
   res.type \application/xml .send """

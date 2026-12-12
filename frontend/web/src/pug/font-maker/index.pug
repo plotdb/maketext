@@ -1,0 +1,67 @@
+//- view
+//- Font Maker 首頁 /font-maker/ ( backend/maketext/index.ls ): 每種效果以展示字型 ( showcase ) 預先改造好的字型檔即時顯示輸入的文字,
+//- 點卡片進各效果頁 ( /font-maker/<slug>/ ) 選字型產生. locals: effects / showcase ( static/js/font-maker/meta.json ).
+//- 互動見 src/ls/font-maker/index.ls
+extends /modules/mt/base.pug
+block vars
+  -
+    var fmEffects = effects, fmShowcase = showcase;
+    //- 分類 ( 篩選選單 ): 每個效果的 group ( {key, label, order}, src/font-maker.yaml 的 groups ), 記下每類的個數
+    var fmGroups = [];
+    fmEffects.forEach(function(e) {
+      if (!e.group) return;
+      var g = fmGroups.find(function(g) { return g.key == e.group.key; });
+      if (!g) fmGroups.push(g = {key: e.group.key, label: e.group.label, order: e.group.order, count: 0});
+      g.count++;
+    });
+    fmGroups.sort(function(a, b) { return a.order - b.order; });
+    title = "Font Maker - Turn Any Free Font into a New Font Online · maketext.io";
+    description = "Remix free fonts into new ones with " + fmEffects.length + " effects like " + fmEffects.slice(0, 4).map(function(e) { return e.name.toLowerCase(); }).join(", ") + ". Preview with your words and download as OTF. Free, runs in your browser.";
+    url = "https://maketext.io/font-maker/";
+    webapp = "maketext.io Font Maker";
+//- 卡片的展示字型 ( 共約 750 KB ) 不先宣告: 卡片捲到附近才由 index.ls 載入 ( data-font )
+block body
+  .fm-home
+    h1 Font Maker
+    //- 說明 ( 左 ) 與試打的輸入框 ( 右 ) 並列, 窄螢幕上下排
+    .fm-home-top
+      .fm-lead
+        | A free font generator: apply an effect you like to an existing font, then generate and download it as your own new font,
+        | ready to use anywhere. Everything is made in your browser.
+      .fm-home-try-box
+        //- 分類篩選 ( src/font-maker.yaml 的 groups ), 網址的 #<分類> 會記住選的分類
+        .fm-home-filter(role="group",aria-label="filter effects")
+          button.active(type="button",data-group="") All #[span= fmEffects.length]
+          each g in fmGroups
+            button(type="button",data-group=g.key) #{g.label} #[span= g.count]
+        label.fm-home-try(for="fm-home-input") Try some text to preview
+        .input-group.input-group-lg.fm-home-input
+          input#fm-home-input.form-control(type="text",value="ANY TEXT ANY PLACE",maxlength="40",placeholder="Type something",aria-label="preview text")
+          .input-group-append
+            //- 骰子: 隨機換一段文字 ( src/ls/font-maker/index.ls )
+            button.btn.btn-outline-secondary.fm-home-dice(type="button",title="Random text",aria-label="random text")
+              svg(viewBox="0 0 24 24",width="22",height="22",aria-hidden="true")
+                rect(x="3",y="3",width="18",height="18",rx="4",fill="none",stroke="currentColor",stroke-width="2")
+                circle(cx="8",cy="8",r="1.6",fill="currentColor")
+                circle(cx="16",cy="8",r="1.6",fill="currentColor")
+                circle(cx="12",cy="12",r="1.6",fill="currentColor")
+                circle(cx="8",cy="16",r="1.6",fill="currentColor")
+                circle(cx="16",cy="16",r="1.6",fill="currentColor")
+    .fm-home-grid
+      each e in fmEffects
+        a.fm-home-card(href="/font-maker/" + e.slug + "/",data-group=e.group && e.group.key)
+          .fm-home-sample(data-key=e.key,data-src="/assets/font-maker/" + e.key + ".woff2?v=" + e.card): span ANY TEXT ANY PLACE
+          .fm-home-info
+            .fm-home-name
+              b= e.name
+              if e.group
+                span.fm-home-tag= e.group.label
+            small.fm-home-font with #{e.font.label}#{e.font.weight != "400" ? " " + e.font.weight : ""}
+            p= e.desc
+            span.btn.btn-action.fm-home-go Make this font #[i.fa.fa-angle-right]
+    .fm-home-note
+      | Each preview uses the font that suits the effect best. On each effect page you can choose another font, tune the effect and download it as an OTF file.
+      | The fonts are free fonts under the SIL Open Font License or Apache License; the new font gets its own name and keeps the original license.
+  include /modules/mt/footer.pug
+block script
+  +script("/js/font-maker/index.js")

@@ -4,7 +4,8 @@
 //- 窄螢幕 ( < 1200px, 見 nav.styl ) 連結收進漢堡選單: .mt-nav-toggle 切換 .mt-nav.is-open, 同步 aria-expanded; Esc / 點外面關閉
 //- 占卜區 ( /fortune/ ) 不放連結: 各頁列在 /tools/ 區首頁 ( backend/maketext/sections.ls 的 MERGE )
 //- 名稱可為 {en, zh-tw, ...} ( 多語的頁面, 見 base.pug 的 t ); 有多語版本的區 ( lang: true ) 連到目前語言的網址
-- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/templates/", name: "Text Templates"}, {href: "/font/", name: "Free Fonts"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
+//- 有 items 的是下拉選單 ( 字型相關的頁面收在 Fonts 下 ); 窄螢幕的漢堡面板裡直接攤開成連結 ( nav.styl )
+- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
 nav.mt-nav
   a.mt-nav-logo(href="/",title="maketext.io - cool text generator")
     img(src="/assets/img/favicon.png",width="28",height="28",alt="")
@@ -12,9 +13,17 @@ nav.mt-nav
   button.mt-nav-toggle(type="button",aria-controls="mt-nav-links",aria-expanded="false",aria-label=t({en: "Menu", "zh-tw": "選單", ja: "メニュー", ko: "메뉴", th: "เมนู"}))
     i.fa.fa-bars(aria-hidden="true")
   .mt-nav-links#mt-nav-links
+    - var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0; }
     each n in mtNav
-      - var href = n.lang ? lurl(n.href) : n.href
-      a(href=href,class=(pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0 ? "active" : ""))= t(n.name)
+      if n.items
+        .dropdown.mt-nav-group
+          a.dropdown-toggle(href="#",data-toggle="dropdown",aria-haspopup="true",aria-expanded="false",class=n.items.some(function(i) { return navActive(i.href); }) ? "active" : "")= t(n.name)
+          .dropdown-menu
+            each i in n.items
+              a.dropdown-item(href=i.href,class=navActive(i.href) ? "active" : "")= t(i.name)
+      else
+        - var href = n.lang ? lurl(n.href) : n.href
+        a(href=href,class=navActive(href) ? "active" : "")= t(n.name)
   //- 右上角: 未登入是登入按鈕, 登入後是名稱與下拉選單 ( src/ls/user.ls )
   //- 語言切換: 每頁都有. 這頁沒有的語言版本顯示為停用 ( 目前只有符號 / 工具 / 占卜區有多語 )
   .dropdown.mt-nav-lang

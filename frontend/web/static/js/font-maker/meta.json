@@ -1,0 +1,3061 @@
+{
+ "showcase": {
+  "name": "Poppins",
+  "weight": "700",
+  "label": "Poppins Bold"
+ },
+ "effects": [
+  {
+   "key": "pearl",
+   "version": 2,
+   "needs": [],
+   "font": {
+    "name": "Righteous",
+    "weight": "400",
+    "style": "normal",
+    "label": "Righteous",
+    "license": "OFL",
+    "sw": 0.11875
+   },
+   "slug": "pearl-dots",
+   "name": "Pearl Dots",
+   "zh": "珍珠點陣",
+   "desc": "Turns every letter into a grid of round dots, like an LED sign or a string of pearls.",
+   "features": [
+    "Each letter is rebuilt from round dots, so it reads like an LED sign, a marquee or a row of pearls.",
+    "Grid sets how many dots fit in the height of a letter: small grids give chunky, bold dots, large grids keep more of the original shape.",
+    "Dot size sets how big each dot is in its cell, from a light, airy dot matrix to dots that almost touch.",
+    "Threshold decides how much of a cell has to be inside the letter to get a dot, making the letters thinner or bolder."
+   ],
+   "how": "Every glyph is rasterized onto a square grid and the program measures how much of each cell is covered by the letter. Cells above the threshold become a circle, and the circles are written back as the new outline, so the result is still a real vector font.",
+   "samples": [
+    {
+     "font": "Bebas Neue",
+     "weight": "400",
+     "text": "OPEN 24H",
+     "caption": "Bebas Neue, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "700",
+     "text": "Pearl",
+     "params": {
+      "grid": 12,
+      "size": 80
+     },
+     "caption": "Poppins Bold, grid 12, dot size 80%"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "珍珠點點",
+     "params": {
+      "grid": 16
+     },
+     "caption": "jf Open Huninn, grid 16"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 40,
+     "step": 1,
+     "value": 20
+    },
+    "size": {
+     "name": "Dot size",
+     "min": 30,
+     "max": 100,
+     "step": 1,
+     "value": 94,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 45,
+     "unit": "%"
+    },
+    "pulse": {
+     "name": "Pulse",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "anim": true
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "9b4ace95",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "block",
+   "version": 2,
+   "needs": [],
+   "font": {
+    "name": "Bungee",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bungee",
+    "license": "OFL",
+    "sw": 0.19735
+   },
+   "slug": "pixel-blocks",
+   "name": "Pixel Blocks",
+   "zh": "方塊積木",
+   "desc": "Rebuilds each letter from small square tiles with a gap between them, a crisp pixel-art look.",
+   "features": [
+    "Letters become square tiles on a grid, a clean pixel-art or mosaic look that still keeps the character of the original font.",
+    "Grid sets the resolution: low values give retro 8-bit letters, high values look like a fine mosaic.",
+    "Gap adds space between tiles. Set it to 0 for solid pixel letters.",
+    "Threshold makes strokes thinner or bolder by changing how full a cell has to be to become a tile."
+   ],
+   "how": "Like Pearl Dots, every glyph is sampled on a grid, but each filled cell becomes a square tile. The gap is taken from every side of the cell, so the tiles never touch unless the gap is 0.",
+   "samples": [
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Pixel",
+     "caption": "Lobster, default settings"
+    },
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "GAME",
+     "params": {
+      "grid": 10,
+      "gap": 8
+     },
+     "caption": "Archivo Black, grid 10, gap 8%"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "方塊字",
+     "params": {
+      "grid": 18,
+      "gap": 0
+     },
+     "caption": "jf Open Huninn, grid 18, no gap"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 40,
+     "step": 1,
+     "value": 24
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 16,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 50,
+     "unit": "%"
+    },
+    "bounce": {
+     "name": "Bounce",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "anim": true
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "3168f8ff",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "hollow",
+   "version": 2,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Bangers",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bangers",
+    "license": "OFL",
+    "sw": 0.12758
+   },
+   "slug": "hollow-outline",
+   "name": "Hollow Outline",
+   "zh": "空心描邊",
+   "desc": "Traces the outline of each letter with a clean line and leaves the inside empty. Can be dashed too.",
+   "features": [
+    "Keeps only the outline of every letter, for an outline font that looks good on top of photos or as a layered title.",
+    "Line width goes from a hairline to a heavy outline.",
+    "Dash turns the outline into a dashed line, like stitching or a cut-out guide.",
+    "Works with any font, including script and Chinese fonts, because it follows the original shape exactly."
+   ],
+   "how": "The program strokes the original outline with a line of the chosen width ( using Skia's path engine, compiled to WebAssembly as PathKit ) and keeps only the stroke. For dashes, the outline is first turned into a dashed path, then stroked the same way.",
+   "samples": [
+    {
+     "font": "Abril Fatface",
+     "weight": "400",
+     "text": "Outline",
+     "caption": "Abril Fatface, default settings"
+    },
+    {
+     "font": "Pacifico",
+     "weight": "400",
+     "text": "Stitch",
+     "params": {
+      "width": 20,
+      "dash": 60
+     },
+     "caption": "Pacifico, line width 20‰, dash 60‰"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "空心字",
+     "params": {
+      "width": 45
+     },
+     "caption": "jf Open Huninn, line width 45‰"
+    }
+   ],
+   "params": {
+    "width": {
+     "name": "Line width",
+     "min": 5,
+     "max": 80,
+     "step": 1,
+     "value": 30,
+     "unit": "‰"
+    },
+    "dash": {
+     "name": "Dash",
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "value": 0,
+     "unit": "‰"
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "1bfc2d78",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "stripe",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Rubik Mono One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Rubik Mono One",
+    "license": "OFL",
+    "sw": 0.21487
+   },
+   "slug": "candy-stripe",
+   "name": "Candy Stripe",
+   "zh": "糖果條紋",
+   "desc": "Fills letters with diagonal stripes. Change the width, spacing and angle of the stripes.",
+   "features": [
+    "Fills every letter with stripes, like candy canes, warning tape or a retro sports logo.",
+    "Stripe and Spacing set the width of the stripes and of the gaps between them.",
+    "Angle turns the stripes from horizontal through diagonal to vertical.",
+    "The stripes are centered on each letter, so every letter gets the same clean pattern."
+   ],
+   "how": "The outline of each glyph is turned into polygons and cut by a set of parallel bands, rotated around the center of the letter. Only the parts inside both the letter and a band are kept, and they become the new outline.",
+   "samples": [
+    {
+     "font": "Bangers",
+     "weight": "400",
+     "text": "CANDY",
+     "caption": "Bangers, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "700",
+     "text": "Stripe",
+     "params": {
+      "bar": 30,
+      "gap": 30,
+      "angle": 0
+     },
+     "caption": "Poppins Bold, horizontal stripes"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "條紋字",
+     "params": {
+      "bar": 60,
+      "gap": 40,
+      "angle": -45
+     },
+     "caption": "jf Open Huninn, wide stripes at -45°"
+    }
+   ],
+   "params": {
+    "bar": {
+     "name": "Stripe",
+     "min": 10,
+     "max": 120,
+     "step": 1,
+     "value": 45,
+     "unit": "‰"
+    },
+    "gap": {
+     "name": "Spacing",
+     "min": 10,
+     "max": 120,
+     "step": 1,
+     "value": 30,
+     "unit": "‰"
+    },
+    "angle": {
+     "name": "Angle",
+     "min": -90,
+     "max": 90,
+     "step": 5,
+     "value": 45,
+     "unit": "°"
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "23fb0c83",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "slice",
+   "version": 2,
+   "needs": [],
+   "font": {
+    "name": "Anton",
+    "weight": "400",
+    "style": "normal",
+    "label": "Anton",
+    "license": "OFL",
+    "sw": 0.14763
+   },
+   "slug": "slice-shift",
+   "name": "Slice Shift",
+   "zh": "錯位切片",
+   "desc": "Cuts every letter horizontally and slides the middle slice sideways, a glitchy split look.",
+   "features": [
+    "Cuts the letters into horizontal slices and shifts them sideways, a glitch or split-screen look for posters and titles.",
+    "Cuts sets how many slices each letter has.",
+    "Shift is how far the slices move, Cut gap is the empty space between slices.",
+    "Every other slice moves and the cut positions vary a little from letter to letter, so the text looks glitched but stays readable."
+   ],
+   "how": "Every glyph is cut into horizontal bands across its height, with the cut positions slightly randomized per letter. Every other band is moved left or right by the shift amount, and a thin strip is removed at each cut for the cut gap. The pieces together form the outline of the new glyph.",
+   "samples": [
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "GLITCH",
+     "caption": "Anton, default settings"
+    },
+    {
+     "font": "Montserrat",
+     "weight": "400",
+     "text": "Split",
+     "params": {
+      "cuts": 1,
+      "shift": 120,
+      "gap": 20
+     },
+     "caption": "Montserrat, one cut, shift 120‰"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "錯位",
+     "params": {
+      "cuts": 4,
+      "shift": 40
+     },
+     "caption": "jf Open Huninn, 4 cuts"
+    }
+   ],
+   "params": {
+    "cuts": {
+     "name": "Cuts",
+     "min": 1,
+     "max": 6,
+     "step": 1,
+     "value": 2
+    },
+    "shift": {
+     "name": "Shift",
+     "min": 0,
+     "max": 200,
+     "step": 1,
+     "value": 60,
+     "unit": "‰"
+    },
+    "gap": {
+     "name": "Cut gap",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "value": 14,
+     "unit": "‰"
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 25,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "95c6b5ab",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "jelly",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Chewy",
+    "weight": "400",
+    "style": "normal",
+    "label": "Chewy",
+    "license": "APACHE2",
+    "sw": 0.14429
+   },
+   "slug": "jelly-wobble",
+   "name": "Jelly Wobble",
+   "zh": "果凍搖擺",
+   "desc": "Bends the outline with a soft wave so letters look wobbly, like jelly or a drawing by hand.",
+   "features": [
+    "Bends every letter with a soft wave, so text looks wobbly, melted or drawn by hand.",
+    "Amplitude sets how strong the wobble is, from a slight hand-drawn feel to letters that look like they are underwater.",
+    "Wavelength sets how long the waves are: short waves look shaky, long waves look like soft jelly.",
+    "Letters keep their spacing, so wobbly text stays easy to read."
+   ],
+   "how": "The outline of each glyph is first split into many short curve segments, then every point is moved by a smooth sine wave: horizontal positions shift with the height and vertical positions with the width. Because the segments are short, straight strokes bend into soft curves.",
+   "samples": [
+    {
+     "font": "Fredoka",
+     "weight": "400",
+     "text": "Jelly",
+     "caption": "Fredoka, default settings"
+    },
+    {
+     "font": "Roboto Slab",
+     "weight": "400",
+     "text": "Melting",
+     "params": {
+      "amp": 40,
+      "wave": 600
+     },
+     "caption": "Roboto Slab, amplitude 40‰, long waves"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "果凍字",
+     "params": {
+      "amp": 15,
+      "wave": 200
+     },
+     "caption": "jf Open Huninn, short waves"
+    }
+   ],
+   "params": {
+    "amp": {
+     "name": "Amplitude",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "value": 22,
+     "unit": "‰"
+    },
+    "wave": {
+     "name": "Wavelength",
+     "min": 100,
+     "max": 800,
+     "step": 10,
+     "value": 340,
+     "unit": "‰"
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "7152f346",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "inline",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Archivo Black",
+    "weight": "400",
+    "style": "normal",
+    "label": "Archivo Black",
+    "license": "OFL",
+    "sw": 0.16491
+   },
+   "slug": "neon-inline",
+   "name": "Neon Inline",
+   "zh": "霓虹內線",
+   "desc": "Carves a thin line inside every letter, following its edge, like a neon sign or a vintage poster title.",
+   "features": [
+    "A thin line runs inside each letter, parallel to its outline, the classic inline look of vintage posters and neon signs.",
+    "Depth sets how far from the edge the line sits.",
+    "Line sets how wide the carved line is.",
+    "Works best on bold fonts, where the strokes are wide enough to hold the line."
+   ],
+   "how": "The program draws a band at a fixed distance inside the outline: a wide stroke along the outline minus a narrower one leaves a ring at the chosen depth. That ring is subtracted from the letter with a path boolean ( paper.js ), so the carved line follows every curve of the original shape.",
+   "samples": [
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "Inline",
+     "caption": "Archivo Black, default settings"
+    },
+    {
+     "font": "Bungee",
+     "weight": "400",
+     "text": "NEON",
+     "params": {
+      "depth": 60,
+      "line": 12
+     },
+     "caption": "Bungee, deeper and thinner line"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "霓虹燈",
+     "params": {
+      "depth": 25,
+      "line": 14
+     },
+     "caption": "jf Open Huninn, line close to the edge"
+    }
+   ],
+   "params": {
+    "depth": {
+     "name": "Depth",
+     "min": 10,
+     "max": 120,
+     "step": 1,
+     "value": 40,
+     "unit": "‰"
+    },
+    "line": {
+     "name": "Line",
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "value": 18,
+     "unit": "‰"
+    }
+   },
+   "card": "0ca69de2",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "extrude",
+   "version": 2,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Bungee",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bungee",
+    "license": "OFL",
+    "sw": 0.19735
+   },
+   "slug": "3d-extrude",
+   "name": "3D Extrude",
+   "zh": "立體厚度",
+   "desc": "Gives every letter a solid 3D side, as if it were cut from a thick block, with a thin gap between the face and the side.",
+   "features": [
+    "Each letter gets a solid side that extends in one direction, like block letters cut from wood or a retro game title.",
+    "Depth sets how thick the letters look.",
+    "Angle sets the direction of the side, for example down and to the right.",
+    "Gap keeps a thin line between the front face and the side, so the letters stay readable in a single color."
+   ],
+   "how": "Copies of the letter are placed in small steps along the chosen direction and merged into one shape with a path boolean ( paper.js ). The front letter, slightly expanded, is subtracted from that shape to make the gap, and the face is added back on top. Because a font has only one color, the gap is what separates the face from the side.",
+   "samples": [
+    {
+     "font": "Bungee",
+     "weight": "400",
+     "text": "3D",
+     "caption": "Bungee, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "800",
+     "text": "Block",
+     "params": {
+      "depth": 140,
+      "angle": -30
+     },
+     "caption": "Poppins ExtraBold, deeper side"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "立體字",
+     "params": {
+      "depth": 70,
+      "angle": -60
+     },
+     "caption": "jf Open Huninn, side going down"
+    }
+   ],
+   "params": {
+    "depth": {
+     "name": "Depth",
+     "min": 20,
+     "max": 200,
+     "step": 5,
+     "value": 90,
+     "unit": "‰"
+    },
+    "angle": {
+     "name": "Angle",
+     "min": -180,
+     "max": 180,
+     "step": 15,
+     "value": -45,
+     "unit": "°"
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 14,
+     "unit": "‰"
+    }
+   },
+   "card": "6a470609",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "shadow",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Lobster",
+    "weight": "400",
+    "style": "normal",
+    "label": "Lobster",
+    "license": "OFL",
+    "sw": 0.10718
+   },
+   "slug": "offset-shadow",
+   "name": "Offset Shadow",
+   "zh": "錯位陰影",
+   "desc": "Adds a solid shadow behind every letter, offset to the side with a thin gap, a bold retro sign look.",
+   "features": [
+    "A solid copy of each letter sits behind it, shifted to one side, like a hand-painted sign or a retro sticker.",
+    "Offset sets how far the shadow moves away from the letter.",
+    "Angle sets the direction of the shadow.",
+    "Gap keeps a clean line between the letter and its shadow, so they read as two layers in a single color."
+   ],
+   "how": "The letter is moved by the offset to make the shadow. The original letter, expanded by the gap, is subtracted from the shadow with a path boolean ( paper.js ), and the letter is added back on top, so the shadow only shows around the edges.",
+   "samples": [
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Shadow",
+     "caption": "Lobster, default settings"
+    },
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "RETRO",
+     "params": {
+      "offset": 90,
+      "angle": -30,
+      "gap": 20
+     },
+     "caption": "Anton, longer shadow"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "陰影字",
+     "params": {
+      "offset": 50,
+      "angle": -135
+     },
+     "caption": "jf Open Huninn, shadow to the left"
+    }
+   ],
+   "params": {
+    "offset": {
+     "name": "Offset",
+     "min": 10,
+     "max": 160,
+     "step": 5,
+     "value": 60,
+     "unit": "‰"
+    },
+    "angle": {
+     "name": "Angle",
+     "min": -180,
+     "max": 180,
+     "step": 15,
+     "value": -45,
+     "unit": "°"
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 16,
+     "unit": "‰"
+    }
+   },
+   "card": "36faeb82",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "halftone",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Archivo Black",
+    "weight": "400",
+    "style": "normal",
+    "label": "Archivo Black",
+    "license": "OFL",
+    "sw": 0.16491
+   },
+   "slug": "halftone-fade",
+   "name": "Halftone Fade",
+   "zh": "網點漸層",
+   "desc": "Fills letters with halftone dots that grow from tiny at the top to full at the bottom, like an old printed comic.",
+   "features": [
+    "Letters are made of dots that change size from top to bottom, the halftone gradient of comics and pop-art prints.",
+    "Grid sets how many dots fit in the height of a letter.",
+    "Top and Bottom set the dot size at the top and at the bottom of the letters, so the fade can also go the other way.",
+    "The fade is measured from the baseline to the cap height, so all letters in a word fade the same way."
+   ],
+   "how": "Every glyph is rasterized onto a square grid. Cells covered by the letter get a circle whose size depends on the height of the cell: it is interpolated between the Top and Bottom sizes, from the cap height down to the baseline.",
+   "samples": [
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "Halftone",
+     "caption": "Archivo Black, default settings"
+    },
+    {
+     "font": "Bangers",
+     "weight": "400",
+     "text": "POP ART",
+     "params": {
+      "grid": 16,
+      "top": 100,
+      "bottom": 30
+     },
+     "caption": "Bangers, fading downward"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "網點字",
+     "params": {
+      "grid": 18
+     },
+     "caption": "jf Open Huninn, grid 18"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 10,
+     "max": 40,
+     "step": 1,
+     "value": 22
+    },
+    "top": {
+     "name": "Top",
+     "min": 0,
+     "max": 120,
+     "step": 1,
+     "value": 25,
+     "unit": "%"
+    },
+    "bottom": {
+     "name": "Bottom",
+     "min": 0,
+     "max": 120,
+     "step": 1,
+     "value": 105,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "1f2b7890",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "sunset",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Righteous",
+    "weight": "400",
+    "style": "normal",
+    "label": "Righteous",
+    "license": "OFL",
+    "sw": 0.11875
+   },
+   "slug": "retro-sunset",
+   "name": "Retro Sunset",
+   "zh": "復古日落",
+   "desc": "Cuts the lower part of every letter with horizontal lines that get wider toward the bottom, the 80s sunset look.",
+   "features": [
+    "The bottom of each letter is cut by horizontal gaps that grow wider downward, like an 80s synthwave sunset.",
+    "Start sets how high on the letter the lines begin.",
+    "Lines sets how many gaps there are, and Gap sets how wide the widest one is.",
+    "The lines are measured from the baseline, so they line up across every letter in a word."
+   ],
+   "how": "The outline of each glyph is turned into polygons and clipped by horizontal bands. Below the start height, the space is divided into bands with gaps between them; each gap is wider than the one above. Only the bands are kept, so the letter is cut into stripes that line up from letter to letter.",
+   "samples": [
+    {
+     "font": "Righteous",
+     "weight": "400",
+     "text": "Sunset",
+     "caption": "Righteous, default settings"
+    },
+    {
+     "font": "Bebas Neue",
+     "weight": "400",
+     "text": "SYNTHWAVE",
+     "params": {
+      "start": 70,
+      "lines": 6,
+      "gap": 30
+     },
+     "caption": "Bebas Neue, more lines from higher up"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "日落",
+     "params": {
+      "start": 50,
+      "lines": 4
+     },
+     "caption": "jf Open Huninn, 4 lines"
+    }
+   ],
+   "params": {
+    "start": {
+     "name": "Start",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 55,
+     "unit": "%"
+    },
+    "lines": {
+     "name": "Lines",
+     "min": 1,
+     "max": 10,
+     "step": 1,
+     "value": 5
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 5,
+     "max": 60,
+     "step": 1,
+     "value": 40,
+     "unit": "‰"
+    }
+   },
+   "card": "bfd07768",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "bubble",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Fredoka",
+    "weight": "400",
+    "style": "normal",
+    "label": "Fredoka",
+    "license": "OFL",
+    "sw": 0.05455
+   },
+   "slug": "bubble-inflate",
+   "name": "Bubble Inflate",
+   "zh": "膨脹泡泡",
+   "desc": "Puffs every letter up with soft round edges, like a balloon or a bubble sticker.",
+   "features": [
+    "Letters swell outward with round corners, so any font turns soft, bold and bubbly.",
+    "Inflate sets how much the letters grow. Small values just round the corners, large values make chunky balloon letters.",
+    "Sharp serifs and corners become round, so even elegant fonts turn playful.",
+    "Small holes inside letters close up at high values, which is part of the bubble look."
+   ],
+   "how": "The outline is stroked with a wide round line ( PathKit ) and the stroke is merged with the letter using a path boolean ( paper.js ). The result is the letter grown by half the stroke width in every direction, with every corner rounded.",
+   "samples": [
+    {
+     "font": "Fredoka",
+     "weight": "400",
+     "text": "Bubble",
+     "caption": "Fredoka, default settings"
+    },
+    {
+     "font": "Playfair Display",
+     "weight": "400",
+     "text": "Puffy",
+     "params": {
+      "inflate": 60
+     },
+     "caption": "Playfair Display, a serif font inflated"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "泡泡",
+     "params": {
+      "inflate": 25
+     },
+     "caption": "jf Open Huninn, inflate 25‰"
+    }
+   ],
+   "params": {
+    "inflate": {
+     "name": "Inflate",
+     "min": 5,
+     "max": 120,
+     "step": 1,
+     "value": 30,
+     "unit": "‰"
+    }
+   },
+   "card": "1e7c531b",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "stencil",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Anton",
+    "weight": "400",
+    "style": "normal",
+    "label": "Anton",
+    "license": "OFL",
+    "sw": 0.14763
+   },
+   "slug": "stencil-cut",
+   "name": "Stencil Cut",
+   "zh": "噴漆鏤空",
+   "desc": "Cuts thin vertical gaps through every letter, like letters sprayed through a stencil on a crate.",
+   "features": [
+    "Each letter is split by thin vertical gaps, the look of military crates, shipping labels and spray-painted signs.",
+    "Bridge sets how wide the gaps are.",
+    "Spacing sets the distance between gaps, so narrow letters get one gap and wide letters get more.",
+    "The gaps are centered on each letter, so every letter keeps a balanced shape."
+   ],
+   "how": "The outline of each glyph is turned into polygons and clipped into vertical bands. The gaps are placed at regular spacing, centered on the middle of the letter, and only the parts between the gaps are kept.",
+   "samples": [
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "STENCIL",
+     "caption": "Anton, default settings"
+    },
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "Cargo",
+     "params": {
+      "bridge": 40,
+      "spacing": 200
+     },
+     "caption": "Archivo Black, more and wider gaps"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "鏤空",
+     "params": {
+      "bridge": 25,
+      "spacing": 260
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "bridge": {
+     "name": "Bridge",
+     "min": 5,
+     "max": 80,
+     "step": 1,
+     "value": 40,
+     "unit": "‰"
+    },
+    "spacing": {
+     "name": "Spacing",
+     "min": 100,
+     "max": 600,
+     "step": 10,
+     "value": 320,
+     "unit": "‰"
+    }
+   },
+   "card": "b598247e",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "cross",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Poppins",
+    "weight": "800",
+    "style": "normal",
+    "label": "Poppins",
+    "license": "OFL",
+    "sw": 0.15901
+   },
+   "slug": "cross-stitch",
+   "name": "Cross Stitch",
+   "zh": "十字繡",
+   "desc": "Rebuilds every letter from little x-shaped stitches on a grid, like embroidery on a sampler.",
+   "features": [
+    "Letters are stitched from small crosses on a grid, the look of cross-stitch embroidery and handmade samplers.",
+    "Grid sets how many stitches fit in the height of a letter.",
+    "Thread sets how thick each stitch is.",
+    "Threshold decides how much of a cell has to be inside the letter to get a stitch."
+   ],
+   "how": "Every glyph is rasterized onto a square grid. Each cell covered by the letter gets a cross made of two thin diagonal bars. The bars overlap in the same direction, so the font renderer fills them as one shape without any extra merging.",
+   "samples": [
+    {
+     "font": "Poppins",
+     "weight": "800",
+     "text": "Stitch",
+     "caption": "Poppins ExtraBold, default settings"
+    },
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Home",
+     "params": {
+      "grid": 26,
+      "thread": 30
+     },
+     "caption": "Lobster, finer grid"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "十字繡",
+     "params": {
+      "grid": 18
+     },
+     "caption": "jf Open Huninn, grid 18"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 36,
+     "step": 1,
+     "value": 18
+    },
+    "thread": {
+     "name": "Thread",
+     "min": 10,
+     "max": 60,
+     "step": 1,
+     "value": 26,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 45,
+     "unit": "%"
+    }
+   },
+   "card": "c01aaf75",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "rough",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Bebas Neue",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bebas Neue",
+    "license": "OFL",
+    "sw": 0.0981
+   },
+   "slug": "rough-cut",
+   "name": "Rough Cut",
+   "zh": "剪紙毛邊",
+   "desc": "Roughens the edges of every letter, as if it were cut out of paper with scissors or torn by hand.",
+   "features": [
+    "Smooth outlines become uneven and jagged, the look of paper cut-outs, rubber stamps and DIY zines.",
+    "Rough sets how far the edge can wander from the original outline.",
+    "Detail sets how often the edge changes direction: small values look torn, large values look cut with scissors.",
+    "The roughness is random but fixed for each character, so the same letter always looks the same."
+   ],
+   "how": "The outline of each glyph is turned into a polygon with points at regular spacing. Every point is pushed in or out along the direction perpendicular to the edge by a random amount, using a random seed taken from the character, so the result is repeatable.",
+   "samples": [
+    {
+     "font": "Bebas Neue",
+     "weight": "400",
+     "text": "CUT OUT",
+     "caption": "Bebas Neue, default settings"
+    },
+    {
+     "font": "Playfair Display",
+     "weight": "400",
+     "text": "Torn",
+     "params": {
+      "rough": 8,
+      "detail": 10
+     },
+     "caption": "Playfair Display, fine torn edge"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "剪紙",
+     "params": {
+      "rough": 14
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "rough": {
+     "name": "Rough",
+     "min": 2,
+     "max": 40,
+     "step": 1,
+     "value": 20,
+     "unit": "‰"
+    },
+    "detail": {
+     "name": "Detail",
+     "min": 6,
+     "max": 60,
+     "step": 1,
+     "value": 22,
+     "unit": "‰"
+    }
+   },
+   "card": "cee2a4a9",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "star",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Sniglet",
+    "weight": "800",
+    "style": "normal",
+    "label": "Sniglet",
+    "license": "OFL",
+    "sw": 0.23501
+   },
+   "slug": "star-sprinkle",
+   "name": "Star Sprinkle",
+   "zh": "星星點點",
+   "desc": "Builds every letter from little stars, each turned a bit differently, like glitter or a starry night.",
+   "features": [
+    "Letters are made of small five-pointed stars, a sparkly look for party invitations, kids themes and holiday cards.",
+    "Grid sets how many stars fit in the height of a letter.",
+    "Star size sets how big each star is; above 100% neighboring stars overlap and the letters look denser.",
+    "Spin turns each star by a random angle, from neat rows of stars to a playful scattered look."
+   ],
+   "how": "Every glyph is rasterized onto a square grid. Each covered cell gets a five-pointed star. The rotation of each star is random but seeded by the character and the cell position, so the same letter always comes out the same.",
+   "samples": [
+    {
+     "font": "Sniglet",
+     "weight": "800",
+     "text": "Stars",
+     "caption": "Sniglet ExtraBold, default settings"
+    },
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "Party",
+     "params": {
+      "grid": 22,
+      "size": 90,
+      "spin": 0
+     },
+     "caption": "Archivo Black, neat rows of stars"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "星星",
+     "params": {
+      "grid": 18
+     },
+     "caption": "jf Open Huninn, grid 18"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 32,
+     "step": 1,
+     "value": 13
+    },
+    "size": {
+     "name": "Star size",
+     "min": 50,
+     "max": 160,
+     "step": 1,
+     "value": 130,
+     "unit": "%"
+    },
+    "spin": {
+     "name": "Spin",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 60,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "9e09fa57",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "heart",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Chewy",
+    "weight": "400",
+    "style": "normal",
+    "label": "Chewy",
+    "license": "APACHE2",
+    "sw": 0.14429
+   },
+   "slug": "heart-sprinkle",
+   "name": "Heart Sprinkle",
+   "zh": "愛心點點",
+   "desc": "Builds every letter from little hearts, a sweet look for love notes, Valentine cards and wedding invitations.",
+   "features": [
+    "Letters are made of small hearts on a grid, cute and romantic for Valentine posts, love letters and baby showers.",
+    "Grid sets how many hearts fit in the height of a letter.",
+    "Heart size sets how big each heart is; above 100% neighboring hearts overlap and the letters look fuller.",
+    "Tilt turns each heart by a small random angle, from neat rows to a playful hand-sprinkled look."
+   ],
+   "how": "Every glyph is rasterized onto a square grid. Each cell covered by the letter gets a heart drawn with smooth curves. The tilt of each heart is random but seeded by the character and the cell position, so the same letter always comes out the same.",
+   "samples": [
+    {
+     "font": "Chewy",
+     "weight": "400",
+     "text": "Love",
+     "caption": "Chewy, default settings"
+    },
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Sweet",
+     "params": {
+      "grid": 22,
+      "size": 110,
+      "tilt": 0
+     },
+     "caption": "Lobster, neat rows of small hearts"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "愛你",
+     "params": {
+      "grid": 18
+     },
+     "caption": "jf Open Huninn, grid 18"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 32,
+     "step": 1,
+     "value": 11
+    },
+    "size": {
+     "name": "Heart size",
+     "min": 50,
+     "max": 160,
+     "step": 1,
+     "value": 100,
+     "unit": "%"
+    },
+    "tilt": {
+     "name": "Tilt",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "bd3b692a",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "hexa",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Bungee",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bungee",
+    "license": "OFL",
+    "sw": 0.19735
+   },
+   "slug": "honeycomb",
+   "name": "Honeycomb",
+   "zh": "蜂巢格",
+   "desc": "Builds every letter from hexagon cells packed like a honeycomb, with thin gaps between the cells.",
+   "features": [
+    "Letters are made of hexagons in a honeycomb pattern, a techy, sci-fi or bee-themed look for games, logos and posters.",
+    "Grid sets how many rows of hexagons fit in the height of a letter.",
+    "Gap sets the width of the lines between the cells, from a tight honeycomb to scattered tiles.",
+    "Threshold decides how much of a cell must be inside the letter before the hexagon is drawn."
+   ],
+   "how": "Every glyph is rasterized onto a fine square grid. Hexagon centers are laid out in rows, every other row shifted by half a cell. Each hexagon measures how much of its area is covered by the letter and is drawn, shrunk by the gap, when that coverage passes the threshold.",
+   "samples": [
+    {
+     "font": "Bungee",
+     "weight": "400",
+     "text": "HONEY",
+     "caption": "Bungee, default settings"
+    },
+    {
+     "font": "Russo One",
+     "weight": "400",
+     "text": "Hexa",
+     "params": {
+      "grid": 20,
+      "gap": 6
+     },
+     "caption": "Russo One, fine cells with thin gaps"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "蜂巢",
+     "params": {
+      "grid": 18
+     },
+     "caption": "jf Open Huninn, grid 18"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 6,
+     "max": 30,
+     "step": 1,
+     "value": 14
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 10,
+     "unit": "‰"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "d267f23e",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "brick",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Alfa Slab One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Alfa Slab One",
+    "license": "OFL",
+    "sw": 0.18985
+   },
+   "slug": "brick-wall",
+   "name": "Brick Wall",
+   "zh": "磚牆",
+   "desc": "Cuts every letter into rows of bricks with mortar lines between them, as if the letters were built from a brick wall.",
+   "features": [
+    "Letters are cut into bricks laid in running bond, every other row shifted by half a brick, like a real wall.",
+    "Brick height and Brick length set the size of the bricks.",
+    "Mortar sets the width of the gaps between the bricks.",
+    "The bricks are laid on one wall shared by all letters, so the rows line up across a whole word."
+   ],
+   "how": "The outline of each glyph is turned into polygons and cut into horizontal rows. Each row is cut again into bricks, with every other row shifted by half a brick length. The mortar gap is left out on every side of a brick, and tiny slivers at the edges of the letter are dropped.",
+   "samples": [
+    {
+     "font": "Alfa Slab One",
+     "weight": "400",
+     "text": "Brick",
+     "caption": "Alfa Slab One, default settings"
+    },
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "WALL",
+     "params": {
+      "height": 50,
+      "length": 140,
+      "gap": 12
+     },
+     "caption": "Anton, small bricks"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "磚牆",
+     "params": {
+      "height": 60,
+      "length": 150
+     },
+     "caption": "jf Open Huninn, bricks 60‰ tall"
+    }
+   ],
+   "params": {
+    "height": {
+     "name": "Brick height",
+     "min": 30,
+     "max": 200,
+     "step": 1,
+     "value": 80,
+     "unit": "‰"
+    },
+    "length": {
+     "name": "Brick length",
+     "min": 60,
+     "max": 400,
+     "step": 1,
+     "value": 200,
+     "unit": "‰"
+    },
+    "gap": {
+     "name": "Mortar",
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "value": 16,
+     "unit": "‰"
+    },
+    "min": {
+     "name": "Drop slivers",
+     "min": 0,
+     "max": 50,
+     "step": 1,
+     "value": 20,
+     "unit": "%"
+    }
+   },
+   "card": "d3a57506",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "diamond",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Paytone One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Paytone One",
+    "license": "OFL",
+    "sw": 0.16499
+   },
+   "slug": "diamond-tiles",
+   "name": "Diamond Tiles",
+   "zh": "菱格磁磚",
+   "desc": "Builds every letter from small diamond tiles, like a harlequin pattern or a tiled floor.",
+   "features": [
+    "Letters are made of rotated squares on a grid, a crisp geometric look for posters, fashion and Art Deco themes.",
+    "Grid sets how many diamonds fit in the height of a letter.",
+    "Tile size sets how big each diamond is: at 100% the tiles fit edge to edge, below that thin gaps open between them.",
+    "Threshold decides how much of a diamond must be inside the letter before it is drawn."
+   ],
+   "how": "Every glyph is rasterized onto a fine square grid. The diamonds sit on a lattice turned 45 degrees, so at full size they tile the plane edge to edge. Each diamond measures how much of it is covered by the letter and is drawn when that passes the threshold.",
+   "samples": [
+    {
+     "font": "Paytone One",
+     "weight": "400",
+     "text": "Diamond",
+     "caption": "Paytone One, default settings"
+    },
+    {
+     "font": "Abril Fatface",
+     "weight": "400",
+     "text": "Deco",
+     "params": {
+      "grid": 22,
+      "size": 100
+     },
+     "caption": "Abril Fatface, small diamonds fitted edge to edge"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "菱格",
+     "params": {
+      "grid": 20
+     },
+     "caption": "jf Open Huninn, grid 20"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 8,
+     "max": 40,
+     "step": 1,
+     "value": 12
+    },
+    "size": {
+     "name": "Tile size",
+     "min": 40,
+     "max": 130,
+     "step": 1,
+     "value": 84,
+     "unit": "%"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "6d77144b",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "mosaic",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Russo One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Russo One",
+    "license": "OFL",
+    "sw": 0.14326
+   },
+   "slug": "triangle-mosaic",
+   "name": "Triangle Mosaic",
+   "zh": "三角馬賽克",
+   "desc": "Builds every letter from small triangles with thin gaps, a low-poly mosaic look.",
+   "features": [
+    "Letters are made of triangular tiles, a faceted low-poly look for tech, gaming and modern geometric designs.",
+    "Grid sets how many cells fit in the height of a letter; every cell is split into two triangles.",
+    "Gap sets the width of the lines between the triangles, from a solid faceted letter to loose shards.",
+    "The diagonal of each cell is picked at random, but seeded by the character, so the same letter always comes out the same."
+   ],
+   "how": "Every glyph is rasterized onto a square grid at twice the resolution of the cells. Each cell is split along one of its diagonals, chosen at random, into two triangles. A triangle is kept when the letter covers enough of it, measured from the four quarter-cells, and is shrunk toward its center by half the gap.",
+   "samples": [
+    {
+     "font": "Russo One",
+     "weight": "400",
+     "text": "Mosaic",
+     "caption": "Russo One, default settings"
+    },
+    {
+     "font": "Black Ops One",
+     "weight": "400",
+     "text": "POLY",
+     "params": {
+      "grid": 20,
+      "gap": 8
+     },
+     "caption": "Black Ops One, fine triangles with thin gaps"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "馬賽克",
+     "params": {
+      "grid": 20
+     },
+     "caption": "jf Open Huninn, grid 20"
+    }
+   ],
+   "params": {
+    "grid": {
+     "name": "Grid",
+     "min": 6,
+     "max": 32,
+     "step": 1,
+     "value": 12
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 12,
+     "unit": "‰"
+    },
+    "cut": {
+     "name": "Threshold",
+     "min": 10,
+     "max": 90,
+     "step": 1,
+     "value": 45,
+     "unit": "%"
+    }
+   },
+   "card": "23994997",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "double",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Bungee",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bungee",
+    "license": "OFL",
+    "sw": 0.19735
+   },
+   "slug": "double-outline",
+   "name": "Double Outline",
+   "zh": "雙線空心",
+   "desc": "Traces every letter with two parallel lines and a gap between them, a hollow double-line look like a vintage sign.",
+   "features": [
+    "Each letter becomes two parallel outlines, one just inside the original edge and one just outside, with the inside left empty.",
+    "Line sets how wide each of the two lines is.",
+    "Gap sets the space between them, centered on the original outline, so the letter keeps its size and spacing.",
+    "Works best on bold fonts; on thin fonts the inner line has no room and the letter turns into a single clean outline."
+   ],
+   "how": "The outline is stroked twice with round joins ( PathKit ): once with a wide line and once with a narrower one. Subtracting the narrow stroke from the wide one with a path boolean ( paper.js ) leaves a band on each side of the original edge, which are the two parallel lines.",
+   "samples": [
+    {
+     "font": "Bungee",
+     "weight": "400",
+     "text": "DOUBLE",
+     "caption": "Bungee, default settings"
+    },
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Motel",
+     "params": {
+      "line": 10,
+      "gap": 24
+     },
+     "caption": "Lobster, thin lines and a wider gap"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "雙線字",
+     "params": {
+      "line": 12,
+      "gap": 14
+     },
+     "caption": "jf Open Huninn, finer lines"
+    }
+   ],
+   "params": {
+    "line": {
+     "name": "Line",
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "value": 18,
+     "unit": "‰"
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 4,
+     "max": 100,
+     "step": 1,
+     "value": 26,
+     "unit": "‰"
+    }
+   },
+   "card": "8291e460",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "halo",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Lobster",
+    "weight": "400",
+    "style": "normal",
+    "label": "Lobster",
+    "license": "OFL",
+    "sw": 0.10718
+   },
+   "slug": "halo-outline",
+   "name": "Halo Outline",
+   "zh": "光暈外框",
+   "desc": "Keeps every letter solid and adds an outline ring around it with a small gap, like a die-cut sticker or a neon halo.",
+   "features": [
+    "The solid letter is surrounded by a thin ring that follows its shape, the classic sticker and neon sign look.",
+    "Gap sets the space between the letter and the ring.",
+    "Line sets how wide the ring is.",
+    "Rings of neighboring letters can run into each other, so words read as one connected sign."
+   ],
+   "how": "The outline is stroked twice with round joins ( PathKit ) and the narrower stroke is subtracted from the wider one, leaving a band at the chosen distance from the edge. The band is merged with the original letter using a path boolean ( paper.js ); the part of the band inside the letter disappears into it, the part outside becomes the halo.",
+   "samples": [
+    {
+     "font": "Lobster",
+     "weight": "400",
+     "text": "Halo",
+     "caption": "Lobster, default settings"
+    },
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "STICKER",
+     "params": {
+      "gap": 30,
+      "line": 25
+     },
+     "caption": "Anton, wider gap and ring"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "光暈字",
+     "params": {
+      "gap": 18,
+      "line": 14
+     },
+     "caption": "jf Open Huninn, a closer ring"
+    }
+   ],
+   "params": {
+    "gap": {
+     "name": "Gap",
+     "min": 4,
+     "max": 80,
+     "step": 1,
+     "value": 22,
+     "unit": "‰"
+    },
+    "line": {
+     "name": "Line",
+     "min": 4,
+     "max": 60,
+     "step": 1,
+     "value": 18,
+     "unit": "‰"
+    }
+   },
+   "card": "37acf8dc",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "soft",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Archivo Black",
+    "weight": "400",
+    "style": "normal",
+    "label": "Archivo Black",
+    "license": "OFL",
+    "sw": 0.16491
+   },
+   "slug": "soft-round",
+   "name": "Soft Round",
+   "zh": "圓角軟糖",
+   "desc": "Rounds off every corner of every letter for a soft, friendly look, while keeping the weight of the strokes.",
+   "features": [
+    "Sharp corners, serifs and stroke ends turn round, like soft candy or rounded signage lettering.",
+    "Outer corners sets how round the corners sticking out of the letter become.",
+    "Inner corners rounds the corners pointing into the letter too, filling the sharp joints where strokes meet.",
+    "Stroke weight stays the same, so the font keeps its spacing and readability; corners on thin strokes round as much as the stroke allows."
+   ],
+   "how": "For outer corners, the letter is first shrunk and then grown back by the same radius ( morphological opening ): growing with a round stroke turns every corner into an arc. For inner corners the order is reversed ( closing ). Each step is a stroke along the outline ( PathKit ) merged with or subtracted from the letter by a path boolean ( paper.js ). If shrinking would remove thin parts of a letter, the radius is reduced for that letter.",
+   "samples": [
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "SOFT",
+     "caption": "Archivo Black, default settings"
+    },
+    {
+     "font": "Playfair Display",
+     "weight": "700",
+     "text": "Candy",
+     "params": {
+      "outer": 15,
+      "inner": 20
+     },
+     "caption": "Playfair Display Bold, serifs rounded"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "圓角軟糖",
+     "params": {
+      "outer": 20,
+      "inner": 15
+     },
+     "caption": "jf Open Huninn, rounder"
+    }
+   ],
+   "params": {
+    "outer": {
+     "name": "Outer corners",
+     "min": 0,
+     "max": 80,
+     "step": 1,
+     "value": 50,
+     "unit": "‰"
+    },
+    "inner": {
+     "name": "Inner corners",
+     "min": 0,
+     "max": 80,
+     "step": 1,
+     "value": 25,
+     "unit": "‰"
+    }
+   },
+   "card": "597b5037",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "slim",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Titan One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Titan One",
+    "license": "OFL",
+    "sw": 0.2059
+   },
+   "slug": "skinny",
+   "name": "Skinny",
+   "zh": "瘦身細字",
+   "desc": "Makes every letter thinner by shaving the same amount off each side of the strokes, optionally with rounded stroke ends.",
+   "features": [
+    "Turns a heavy font into a lighter version of itself, keeping the letter shapes, size and spacing.",
+    "Thinning sets how much is shaved off each side of every stroke.",
+    "Round ends softens stroke ends and corners, for a light, rounded monoline feel.",
+    "Thin parts are never shaved away: if a letter would lose a stroke, it is thinned less, so every letter stays readable."
+   ],
+   "how": "The outline is stroked with a line twice the thinning amount ( PathKit ) and the stroke is subtracted from the letter with a path boolean ( paper.js ), moving every edge inward. For round ends, the letter is shrunk a little more and grown back with a round stroke. The program then checks the result against the original letter on a fine grid: if part of a stroke went missing, it tries again with less thinning.",
+   "samples": [
+    {
+     "font": "Titan One",
+     "weight": "400",
+     "text": "Skinny",
+     "caption": "Titan One, default settings"
+    },
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "LIGHT",
+     "params": {
+      "thin": 30,
+      "round": 20
+     },
+     "caption": "Anton, thinner with round ends"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "瘦身字",
+     "params": {
+      "thin": 15
+     },
+     "caption": "jf Open Huninn, thinning 15‰"
+    }
+   ],
+   "params": {
+    "thin": {
+     "name": "Thinning",
+     "min": 2,
+     "max": 80,
+     "step": 1,
+     "value": 40,
+     "unit": "‰"
+    },
+    "round": {
+     "name": "Round ends",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "value": 0,
+     "unit": "‰"
+    }
+   },
+   "card": "46128d0c",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "dotline",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Paytone One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Paytone One",
+    "license": "OFL",
+    "sw": 0.16499
+   },
+   "slug": "bead-outline",
+   "name": "Bead Outline",
+   "zh": "串珠外框",
+   "desc": "Traces the outline of every letter with evenly spaced round dots, like a string of beads or marquee lights.",
+   "features": [
+    "Each letter is outlined by a row of round beads, like a bead necklace, a string of lights or a dotted cut line.",
+    "Dot size sets how big each bead is.",
+    "Spacing sets the space between beads, from beads that almost touch to an airy dotted line.",
+    "Fill adds a solid inner letter inside the ring of beads, for a lit-up sign look."
+   ],
+   "how": "The outline of each glyph ( with overlapping parts merged first ) is flattened into polygons, and beads are placed along each contour at an even distance, adjusted so every contour closes without a gap. Beads that would touch a bead from another part of the letter are skipped. With fill, the letter is shrunk ( a stroke subtracted with paper.js ) so the inner shape stays clear of the beads.",
+   "samples": [
+    {
+     "font": "Paytone One",
+     "weight": "400",
+     "text": "Beads",
+     "caption": "Paytone One, default settings"
+    },
+    {
+     "font": "Bungee",
+     "weight": "400",
+     "text": "MARQUEE",
+     "params": {
+      "size": 40,
+      "space": 40,
+      "fill": 1
+     },
+     "caption": "Bungee, beads around a filled letter"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "珍珠字",
+     "params": {
+      "size": 30,
+      "space": 40
+     },
+     "caption": "jf Open Huninn, smaller beads"
+    }
+   ],
+   "params": {
+    "size": {
+     "name": "Dot size",
+     "min": 10,
+     "max": 80,
+     "step": 1,
+     "value": 50,
+     "unit": "‰"
+    },
+    "space": {
+     "name": "Spacing",
+     "min": 10,
+     "max": 200,
+     "step": 5,
+     "value": 40,
+     "unit": "%"
+    },
+    "fill": {
+     "name": "Fill",
+     "min": 0,
+     "max": 1,
+     "step": 1,
+     "value": 0
+    }
+   },
+   "card": "798e70b6",
+   "group": {
+    "key": "outline",
+    "label": "Outline & 3D",
+    "order": 1
+   }
+  },
+  {
+   "key": "wave",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Lilita One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Lilita One",
+    "license": "OFL",
+    "sw": 0.16348
+   },
+   "slug": "wavy-baseline",
+   "name": "Wavy Baseline",
+   "zh": "波浪字",
+   "desc": "Bends every letter up and down along a sine wave, so a line of text ripples like a flag in the wind.",
+   "features": [
+    "Every letter rides on a smooth wave, so headlines look like a waving flag, a ribbon or water.",
+    "The wave starts and ends at the same height in every letter, so the waves of neighboring letters join into one long ripple.",
+    "Height sets how far the letters move up and down, from a gentle sway to a bouncy wave.",
+    "Wavelength sets how long each wave is: about one letter wide for a ripple, longer for a slow swell. Tilt turns the letters along the slope of the wave."
+   ],
+   "how": "The outline of each glyph is split into short curve segments, then every point is moved up or down by a sine wave over the width of the letter ( the advance width ). Each letter gets a whole number of waves ( the number closest to the wavelength ), so every letter starts and ends at the same height and the waves line up across a word. Tilt also shifts points sideways along the slope, so the letters lean with the wave.",
+   "samples": [
+    {
+     "font": "Lilita One",
+     "weight": "400",
+     "text": "Waves",
+     "caption": "Lilita One, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "700",
+     "text": "Summer",
+     "params": {
+      "amp": 60,
+      "wave": 300
+     },
+     "caption": "Poppins Bold, short waves"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "波浪字",
+     "params": {
+      "amp": 50
+     },
+     "caption": "jf Open Huninn, height 50‰"
+    }
+   ],
+   "params": {
+    "amp": {
+     "name": "Height",
+     "min": 0,
+     "max": 150,
+     "step": 1,
+     "value": 80,
+     "unit": "‰"
+    },
+    "wave": {
+     "name": "Wavelength",
+     "min": 200,
+     "max": 1500,
+     "step": 10,
+     "value": 600,
+     "unit": "‰"
+    },
+    "tilt": {
+     "name": "Tilt",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 60,
+     "unit": "%"
+    },
+    "phase": {
+     "name": "Phase",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0,
+     "unit": "%",
+     "loop": true
+    }
+   },
+   "card": "ab5bc3cc",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "taper",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Anton",
+    "weight": "400",
+    "style": "normal",
+    "label": "Anton",
+    "license": "OFL",
+    "sw": 0.14763
+   },
+   "slug": "perspective-taper",
+   "name": "Perspective Taper",
+   "zh": "透視漸窄",
+   "desc": "Narrows every letter toward the top or the bottom, so text looks like it is tilted back into the distance.",
+   "features": [
+    "Letters get narrower toward the top, like a title crawl receding into space or words painted on a road.",
+    "Amount sets how strong the taper is; negative values narrow the letters toward the bottom instead, as if seen from below.",
+    "Foreshorten also squeezes the far end of each letter vertically, the way real perspective does.",
+    "Every letter is tapered around its own center and keeps its spacing, so words stay easy to read."
+   ],
+   "how": "The outline of each glyph is split into short curve segments and every point is scaled horizontally around the center of the letter. The scale follows a perspective curve, 1 / ( 1 + a × height ), measured in em so all letters in a word taper alike. With foreshortening, heights are also mapped through the integral of the same curve, so the far end of the letter gets shorter.",
+   "samples": [
+    {
+     "font": "Anton",
+     "weight": "400",
+     "text": "GALAXY",
+     "caption": "Anton, default settings"
+    },
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "Road",
+     "params": {
+      "amount": 70,
+      "fore": 80
+     },
+     "caption": "Archivo Black, strong taper"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "遠方",
+     "params": {
+      "amount": -40
+     },
+     "caption": "jf Open Huninn, narrower at the bottom"
+    }
+   ],
+   "params": {
+    "amount": {
+     "name": "Amount",
+     "min": -80,
+     "max": 80,
+     "step": 1,
+     "value": 50,
+     "unit": "%"
+    },
+    "fore": {
+     "name": "Foreshorten",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 40,
+     "unit": "%"
+    }
+   },
+   "card": "8235b06b",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "bulge",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Russo One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Russo One",
+    "license": "OFL",
+    "sw": 0.14326
+   },
+   "slug": "bulge",
+   "name": "Bulge",
+   "zh": "魚眼膨脹",
+   "desc": "Swells the middle of every letter outward like a balloon or a fisheye lens, while the edges stay in place.",
+   "features": [
+    "The middle of each letter puffs up as if seen through a fisheye lens or blown up like a balloon.",
+    "Amount sets how strong the swelling is; negative values pinch the middle in instead.",
+    "Size sets how large the swollen area is compared with the letter.",
+    "The distortion is centered on each letter, so every letter bulges on its own and the text stays readable."
+   ],
+   "how": "The outline of each glyph is split into short curve segments. Each point is moved away from the center of the letter ( the middle of its bounding box ) by a factor that is largest at the center and fades smoothly toward the edges of the bounding box, so the middle swells while the outer edges stay where they were and letters do not run into each other. The fading is gentle enough that the outline never folds over itself.",
+   "samples": [
+    {
+     "font": "Russo One",
+     "weight": "400",
+     "text": "Bulge",
+     "caption": "Russo One, default settings"
+    },
+    {
+     "font": "Playfair Display",
+     "weight": "400",
+     "text": "Pinch",
+     "params": {
+      "amount": -40
+     },
+     "caption": "Playfair Display, pinched inward"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "膨脹",
+     "params": {
+      "amount": 80
+     },
+     "caption": "jf Open Huninn, amount 80%"
+    }
+   ],
+   "params": {
+    "amount": {
+     "name": "Amount",
+     "min": -50,
+     "max": 150,
+     "step": 1,
+     "value": 110,
+     "unit": "%"
+    },
+    "size": {
+     "name": "Size",
+     "min": 40,
+     "max": 120,
+     "step": 1,
+     "value": 80,
+     "unit": "%"
+    }
+   },
+   "card": "c427dd23",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "twist",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Bebas Neue",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bebas Neue",
+    "license": "OFL",
+    "sw": 0.0981
+   },
+   "slug": "twist",
+   "name": "Twist",
+   "zh": "扭轉",
+   "desc": "Twists every letter around its vertical axis like a ribbon, turning more and more from the bottom to the top.",
+   "features": [
+    "Each letter turns around its own vertical center line, more toward the top, like a twisted ribbon or a spinning sign.",
+    "Twist sets how far the top turns relative to the bottom, from a subtle turn to a strong spiral.",
+    "Perspective makes the side turning toward you bigger and the side turning away smaller, so the twist looks three-dimensional.",
+    "Letters keep their spacing and height, so the twist works for headlines and logos."
+   ],
+   "how": "The outline of each glyph is split into short curve segments. Every horizontal slice of the letter is rotated around the vertical center line of the letter by an angle that grows with the height, then projected back to the page with a simple perspective: points turned toward the viewer get a bit bigger, points turned away a bit smaller.",
+   "samples": [
+    {
+     "font": "Bebas Neue",
+     "weight": "400",
+     "text": "TWIST",
+     "caption": "Bebas Neue, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "800",
+     "text": "Spin",
+     "params": {
+      "twist": 150,
+      "persp": 100
+     },
+     "caption": "Poppins ExtraBold, strong twist"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "扭轉",
+     "params": {
+      "twist": 100
+     },
+     "caption": "jf Open Huninn, twist 100°"
+    }
+   ],
+   "params": {
+    "twist": {
+     "name": "Twist",
+     "min": -160,
+     "max": 160,
+     "step": 1,
+     "value": 120,
+     "unit": "°"
+    },
+    "persp": {
+     "name": "Perspective",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 90,
+     "unit": "%"
+    }
+   },
+   "card": "5fb93567",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "melt",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Titan One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Titan One",
+    "license": "OFL",
+    "sw": 0.2059
+   },
+   "slug": "drip-melt",
+   "name": "Drip Melt",
+   "zh": "融化滴落",
+   "desc": "Adds rounded drips hanging from the bottom edges of every letter, like melting paint, wax or slime.",
+   "features": [
+    "Drips of different lengths hang from the bottoms of the letters, a fun look for Halloween, ice cream, slime and paint themes.",
+    "Amount sets how many places drip, Length how far the drips run down.",
+    "Width sets how thick the drips are; each drip ends in a round drop and widens smoothly where it leaves the letter.",
+    "The drips are random but seeded by the character, so the same letter always melts the same way."
+   ],
+   "how": "For a row of vertical lines across each glyph, the outline is intersected with the line to find where the letter has a bottom edge and how much empty space is below it. At randomly chosen edges a drip is added: a rounded shape that flares out where it meets the letter, runs straight down and ends in a round drop. Drips inside a counter stop before they reach the stroke below. The drips wind the same way as the letter, so they merge with it when filled.",
+   "samples": [
+    {
+     "font": "Titan One",
+     "weight": "400",
+     "text": "Melt",
+     "caption": "Titan One, default settings"
+    },
+    {
+     "font": "Creepster",
+     "weight": "400",
+     "text": "SLIME",
+     "params": {
+      "amount": 70,
+      "length": 300
+     },
+     "caption": "Creepster, more and longer drips"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "融化",
+     "params": {
+      "width": 60
+     },
+     "caption": "jf Open Huninn, thinner drips"
+    }
+   ],
+   "params": {
+    "amount": {
+     "name": "Amount",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 50,
+     "unit": "%"
+    },
+    "length": {
+     "name": "Length",
+     "min": 50,
+     "max": 500,
+     "step": 10,
+     "value": 260,
+     "unit": "‰"
+    },
+    "width": {
+     "name": "Width",
+     "min": 20,
+     "max": 150,
+     "step": 1,
+     "value": 95,
+     "unit": "‰"
+    },
+    "seed": {
+     "name": "Seed",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 0
+    }
+   },
+   "card": "f45b4d7e",
+   "group": {
+    "key": "shape",
+    "label": "Shape",
+    "order": 2
+   }
+  },
+  {
+   "key": "crack",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Alfa Slab One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Alfa Slab One",
+    "license": "OFL",
+    "sw": 0.18985
+   },
+   "slug": "shattered",
+   "name": "Shattered",
+   "zh": "碎裂",
+   "desc": "Breaks every letter into sharp shards with thin cracks between them, like shattered glass or split stone.",
+   "features": [
+    "Each letter is broken into angular pieces separated by thin cracks, the look of broken glass, cracked stone and action movie titles.",
+    "Pieces sets how many shards a letter breaks into.",
+    "Crack sets the width of the gaps between the shards.",
+    "Shift moves every shard a little, as if the letter had just been hit. The pattern is random but fixed for each character."
+   ],
+   "how": "Random points are scattered over each glyph, using a seed taken from the character. Every point owns the area closer to it than to any other point ( a Voronoi cell ), so the cells are convex polygons that tile the letter. The outline is clipped by each cell, with half the crack width trimmed from every cell edge, and each shard is moved by a small random offset.",
+   "samples": [
+    {
+     "font": "Alfa Slab One",
+     "weight": "400",
+     "text": "BROKEN",
+     "caption": "Alfa Slab One, default settings"
+    },
+    {
+     "font": "Bebas Neue",
+     "weight": "400",
+     "text": "SHATTER",
+     "params": {
+      "pieces": 10,
+      "crack": 10,
+      "shift": 0
+     },
+     "caption": "Bebas Neue, more pieces, no shift"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "碎裂",
+     "params": {
+      "pieces": 5,
+      "crack": 14
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "pieces": {
+     "name": "Pieces",
+     "min": 2,
+     "max": 30,
+     "step": 1,
+     "value": 7
+    },
+    "crack": {
+     "name": "Crack",
+     "min": 2,
+     "max": 60,
+     "step": 1,
+     "value": 16,
+     "unit": "‰"
+    },
+    "shift": {
+     "name": "Shift",
+     "min": 0,
+     "max": 40,
+     "step": 1,
+     "value": 8,
+     "unit": "‰"
+    }
+   },
+   "card": "0ceb9c52",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "split",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Russo One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Russo One",
+    "license": "OFL",
+    "sw": 0.14326
+   },
+   "slug": "diagonal-split",
+   "name": "Diagonal Split",
+   "zh": "斜切錯位",
+   "desc": "Slices every letter along one diagonal line and slides the two halves apart along the cut, like a sword cut.",
+   "features": [
+    "Each letter is cut in two by a single slanted line and the halves slide past each other, a sharp look for action, gaming and sports titles.",
+    "Angle sets the slope of the cut, from flat to steep.",
+    "Shift sets how far the two halves slide along the cut.",
+    "Gap opens a thin empty space between the halves."
+   ],
+   "how": "A straight line is drawn at the chosen angle through the middle of each glyph, at half the cap height, so every letter in a word is cut at the same height. The outline is turned into polygons and clipped twice, once on each side of the line, with half the gap removed from each side. The upper half moves one way along the line and the lower half the other way.",
+   "samples": [
+    {
+     "font": "Russo One",
+     "weight": "400",
+     "text": "SLASH",
+     "caption": "Russo One, default settings"
+    },
+    {
+     "font": "Poppins",
+     "weight": "700",
+     "text": "Split",
+     "params": {
+      "angle": 10,
+      "shift": 140,
+      "gap": 8
+     },
+     "caption": "Poppins Bold, flat cut and a long shift"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "斜切",
+     "params": {
+      "angle": 35,
+      "gap": 16
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "angle": {
+     "name": "Angle",
+     "min": -75,
+     "max": 75,
+     "step": 5,
+     "value": 25,
+     "unit": "°"
+    },
+    "shift": {
+     "name": "Shift",
+     "min": 0,
+     "max": 150,
+     "step": 1,
+     "value": 90,
+     "unit": "‰"
+    },
+    "gap": {
+     "name": "Gap",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "value": 18,
+     "unit": "‰"
+    }
+   },
+   "card": "ace6fa2b",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "hatch",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Ultra",
+    "weight": "400",
+    "style": "normal",
+    "label": "Ultra",
+    "license": "APACHE2",
+    "sw": 0.20087
+   },
+   "slug": "cross-hatch",
+   "name": "Cross Hatch",
+   "zh": "交叉排線",
+   "desc": "Draws every letter as a pen sketch: a thin outline filled with diagonal hatch lines, in one or two directions.",
+   "features": [
+    "Letters are drawn with an outline and filled with fine parallel lines, the look of pen sketches, engravings and old banknotes.",
+    "Directions switches between simple hatching and cross hatching with a second set of lines.",
+    "Line and Spacing set the width of the hatch lines and the space between them; Angle turns them.",
+    "Outline sets the width of the line around the letter, or removes it for hatching only."
+   ],
+   "how": "Overlapping parts of each glyph are merged first ( paper.js ). The outline is then turned into polygons and clipped by sets of thin parallel bands, rotated around the middle of the letter; for cross hatching a second set is turned 90 degrees. Finally the outline is stroked with a line of the chosen width ( PathKit ) and added on top.",
+   "samples": [
+    {
+     "font": "Ultra",
+     "weight": "400",
+     "text": "Engrave",
+     "caption": "Ultra, default settings"
+    },
+    {
+     "font": "Abril Fatface",
+     "weight": "400",
+     "text": "Sketch",
+     "params": {
+      "dirs": 1,
+      "angle": 60,
+      "spacing": 34
+     },
+     "caption": "Abril Fatface, one direction"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "排線",
+     "params": {
+      "spacing": 36,
+      "outline": 18
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "dirs": {
+     "name": "Directions",
+     "min": 1,
+     "max": 2,
+     "step": 1,
+     "value": 2
+    },
+    "line": {
+     "name": "Line",
+     "min": 3,
+     "max": 40,
+     "step": 1,
+     "value": 9,
+     "unit": "‰"
+    },
+    "spacing": {
+     "name": "Spacing",
+     "min": 10,
+     "max": 120,
+     "step": 1,
+     "value": 38,
+     "unit": "‰"
+    },
+    "angle": {
+     "name": "Angle",
+     "min": -90,
+     "max": 90,
+     "step": 5,
+     "value": 45,
+     "unit": "°"
+    },
+    "outline": {
+     "name": "Outline",
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "value": 18,
+     "unit": "‰"
+    }
+   },
+   "card": "e110b570",
+   "group": {
+    "key": "pattern",
+    "label": "Pattern",
+    "order": 0
+   }
+  },
+  {
+   "key": "spray",
+   "version": 1,
+   "needs": [],
+   "font": {
+    "name": "Bowlby One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Bowlby One",
+    "license": "OFL",
+    "sw": 0.2154
+   },
+   "slug": "spray-paint",
+   "name": "Spray Paint",
+   "zh": "噴漆",
+   "desc": "Gives every letter a soft speckled edge: fine dots of overspray scatter around the outline and thin out with distance.",
+   "features": [
+    "Each letter gets a cloud of tiny specks around its edges, like spray paint on a wall, chalk on a board or a stencil sprayed in a hurry.",
+    "Spread sets how far from the edge the specks can fly.",
+    "Density sets how many specks there are, from a light dusting to a heavy fuzz.",
+    "Speck size sets how big the dots are. The pattern is random but fixed for each character."
+   ],
+   "how": "Points are picked at random along the outline of each glyph, using a seed taken from the character. Each point is pushed outward, away from the letter, by a random distance that is usually short and only sometimes long, so the specks are dense near the edge and sparse further away. Every speck is a tiny dot, a little smaller the further it flies, added to the original letter.",
+   "samples": [
+    {
+     "font": "Bowlby One",
+     "weight": "400",
+     "text": "GRAFFITI",
+     "caption": "Bowlby One, default settings"
+    },
+    {
+     "font": "Permanent Marker",
+     "weight": "400",
+     "text": "Spray",
+     "params": {
+      "spread": 40,
+      "density": 160,
+      "size": 5
+     },
+     "caption": "Permanent Marker, short dense spray"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "噴漆",
+     "params": {
+      "spread": 45,
+      "density": 50
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "spread": {
+     "name": "Spread",
+     "min": 10,
+     "max": 150,
+     "step": 1,
+     "value": 70,
+     "unit": "‰"
+    },
+    "density": {
+     "name": "Density",
+     "min": 10,
+     "max": 300,
+     "step": 5,
+     "value": 80
+    },
+    "size": {
+     "name": "Speck size",
+     "min": 2,
+     "max": 30,
+     "step": 1,
+     "value": 8,
+     "unit": "‰"
+    }
+   },
+   "card": "6729e428",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  },
+  {
+   "key": "notch",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Titan One",
+    "weight": "400",
+    "style": "normal",
+    "label": "Titan One",
+    "license": "OFL",
+    "sw": 0.2059
+   },
+   "slug": "bitten",
+   "name": "Bitten",
+   "zh": "咬一口",
+   "desc": "Takes round bites out of the edges of every letter, with little tooth marks, like cookies someone has been nibbling.",
+   "features": [
+    "Each letter loses a few round bites from its edges, a playful look for food, kids and snack brands.",
+    "Bite size sets how big the bites are.",
+    "Bites sets how many bites a letter gets; bigger letters get a few more.",
+    "Teeth adds a scalloped edge inside each bite, from a smooth cut to clear tooth marks. The bites are random but fixed for each character."
+   ],
+   "how": "Overlapping parts of each glyph are merged first. Points are then picked at random along the outline, using a seed taken from the character, and kept apart so bites do not overlap. At each point a round bite shape with a scalloped rim is placed slightly outside the edge and subtracted from the letter with a path boolean ( paper.js ).",
+   "samples": [
+    {
+     "font": "Titan One",
+     "weight": "400",
+     "text": "Cookie",
+     "caption": "Titan One, default settings"
+    },
+    {
+     "font": "Luckiest Guy",
+     "weight": "400",
+     "text": "SNACK",
+     "params": {
+      "size": 180,
+      "count": 1,
+      "teeth": 0
+     },
+     "caption": "Luckiest Guy, one big smooth bite"
+    },
+    {
+     "font": "jf-openhuninn-1-1",
+     "weight": "400",
+     "text": "餅乾",
+     "params": {
+      "size": 90,
+      "count": 2
+     },
+     "caption": "jf Open Huninn"
+    }
+   ],
+   "params": {
+    "size": {
+     "name": "Bite size",
+     "min": 20,
+     "max": 250,
+     "step": 1,
+     "value": 130,
+     "unit": "‰"
+    },
+    "count": {
+     "name": "Bites",
+     "min": 1,
+     "max": 12,
+     "step": 1,
+     "value": 2
+    },
+    "teeth": {
+     "name": "Teeth",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 50,
+     "unit": "%"
+    }
+   },
+   "card": "7d925986",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
+  }
+ ]
+}

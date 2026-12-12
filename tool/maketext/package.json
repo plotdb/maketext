@@ -4,6 +4,7 @@
   "description": "maketext build tools ( effects packing, thumbnail prerender )",
   "dependencies": {
     "puppeteer": "^25.17.0",
+    "wawoff2": "^2.0.1",
     "xlsx": "^0.18.5"
   }
 }

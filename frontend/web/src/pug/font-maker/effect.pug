@@ -1,0 +1,151 @@
+//- view
+//- Font Maker 的效果頁 /font-maker/<slug>/ ( backend/maketext/index.ls ).
+//- locals: effect ( static/js/font-maker/meta.json 的一筆, 由 tool/maketext/build-font-maker.ls 從效果檔整理 ),
+//- effects ( 全部效果, 依 src/font-maker.yaml 的順序 ), showcase ( 預設的展示字型 ).
+//- 第一個畫面是工具 ( .fm-app, 佔滿畫面 ): 字型 / 預覽大小 / 預覽文字 / 參數, 即時預覽, 下方產生並下載字型檔 ( .otf ).
+//- 往下是這個效果的說明: 特色, 範例 ( 捲到時才畫 ), 做法. 互動見 src/ls/font-maker/tool.ls, 效果見 core.ls 與 effects/<key>.ls
+extends /modules/mt/base.pug
+block vars
+  -
+    var fm = effect, fmEffects = effects, fmShowcase = showcase;
+    title = fm.name + " Font Generator - Make a " + fm.name + " Font from Any Free Font · maketext.io";
+    description = fm.desc + " Choose from 250 free fonts, preview with your text and download it as an OTF font file. Free, runs in your browser.";
+    url = "https://maketext.io/font-maker/" + fm.slug + "/";
+    webapp = "maketext.io " + fm.name + " Font Generator";
+    //- 頁尾的其它效果: 清單裡接在這個效果後面的 12 個 ( 繞回開頭 )
+    var at = fmEffects.findIndex(function(e) { return e.key == fm.key; });
+    var more = [];
+    for (var i = 1; i < fmEffects.length && more.length < 12; i++) more.push(fmEffects[(at + i) % fmEffects.length]);
+block head
+  script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{"@type": "ListItem", position: 1, name: "Font Maker", item: "https://maketext.io/font-maker/"}, {"@type": "ListItem", position: 2, name: fm.name, item: url}]})
+block body
+  include @/@xlfont/choose/index.pug
+  //- 字型選擇器 ( @xlfont/choose ), 第一次打開前複製進遮罩, 外觀同編輯器 ( src/styl/mt/site/font.styl )
+  template#fm-xfc-tpl: .mt-xfc-panel: +xfc
+  //- 預設字型: 效果指定的 ( font, build-font-maker.ls 已補上預設值 )
+  #fm.fm(data-effect=fm.key,data-showcase=fm.font.name,data-weight=fm.font.weight,data-style=fm.font.style,data-sw=fm.font.sw)
+    .fm-app
+      .fm-head
+        //- 麵包屑: 回到效果列表 ( /font-maker/ )
+        nav.fm-crumb(aria-label="breadcrumb")
+          a(href="/font-maker/") #[i.fa.fa-angle-left] Font Maker
+          span /
+        h1 #{fm.name} Font Generator
+        .fm-lead
+          | #{fm.desc}
+          | #[a(href="#fm-about") How it works]
+      .fm-panel
+        .fm-controls
+          .fm-field.fm-field-font
+            small Font
+            .input-group
+              button.btn.btn-outline-secondary.dropdown-toggle.fm-font-btn(type="button",aria-label="choose font")
+                span.fm-font-name= fm.font.label
+              //- 字重選單與斜體開關 ( 只有一個字重 / 沒有斜體時藏起來, 見 tool.ls 的 set-font )
+              .input-group-append
+                select.custom-select(name="weight",aria-label="font weight")
+                button.btn.btn-outline-secondary.fm-italic(type="button",title="Italic",aria-label="italic",aria-pressed="false") #[i.fa.fa-italic]
+          //- 預覽的字級: 只影響畫面, 不影響字型檔
+          .fm-field.fm-field-size
+            small Preview size
+            .ldrs.tone
+          .fm-field.fm-field-text
+            small Preview text
+            input.form-control(name="text",type="text",maxlength="60",aria-label="preview text")
+        .fm-params
+      //- 預覽: 字太大時 .fm-stage 可左右捲動
+      .fm-preview
+        .fm-stage
+        .fm-loader
+      //- 預覽下方: 左邊是目前的字型與授權 ( 授權連到授權全文 ), 右邊是字元範圍 ( drop-up ) 與下載
+      .fm-bar
+        .fm-info
+          .fm-status
+          a.fm-license(target="_blank",rel="noopener license")
+        .fm-actions
+          .btn-group.dropup.fm-charset
+            button.btn.btn-outline-secondary.dropdown-toggle(type="button",data-toggle="dropdown",aria-label="characters to include")
+              span.fm-charset-name Whole font
+            .dropdown-menu.dropdown-menu-right
+              a.dropdown-item(href="#",data-value="full") Whole font#[span.fm-charset-count]
+              a.dropdown-item(href="#",data-value="common") Common characters ( Latin letters, accents, punctuation )
+              a.dropdown-item(href="#",data-value="text") Only the preview text ( + A-Z, 0-9 )
+          button.btn.btn-dark.fm-download(type="button") #[i.fa.fa-download] Download font ( .otf )
+          button.btn.btn-link.fm-license-btn(type="button",data-toggle="modal",data-target="#fm-license-modal") #[i.fa.fa-question-circle] About license
+      .fm-try-box
+        small Try it: this text uses the font file you just downloaded. Click to edit.
+        .fm-try(contenteditable="true")
+    //- 授權與命名的說明 ( 下載按鈕旁的 About license ). .fm-lic-* 由 tool.ls 依目前的字型與設定填入
+    #fm-license-modal.modal.fade(tabindex="-1",role="dialog",aria-labelledby="fm-license-title")
+      .modal-dialog.modal-dialog-centered(role="document")
+        .modal-content
+          .modal-header
+            h5#fm-license-title.modal-title About license
+            button.close(type="button",data-dismiss="modal",aria-label="close") #[span(aria-hidden="true") &times;]
+          .modal-body.fm-license-body
+            p
+              | Your new font is made from #[b.fm-lic-font] and is free to use under the same license,
+              | the #[a.fm-lic-license(target="_blank",rel="noopener license")]. Please follow these guidelines:
+            ol
+              li
+                b Keep the name.
+                |  Your font will be named #[code.fm-lic-family]. The code is calculated from the original font, the effect,
+                |  its settings and the characters included: the same settings always make exactly the same font.
+                |  So the name tells anyone what the font is and where it comes from, and two different fonts never share a name.
+              li
+                b Never use the original font's name.
+                |  A modified font can't be released under the name of the font it was made from.
+              li
+                b Keep the copyright notice.
+                |  The font file includes the original copyright and license. If you share the font file, keep it and include the license text.
+              li
+                b Use it anywhere.
+                |  The font can be used in personal and commercial work, such as logos, posters, videos and websites.
+                |  Fonts under the Open Font License can't be sold on their own.
+          .modal-footer
+            button.btn.btn-dark(type="button",data-dismiss="modal") Got it
+    #fm-about.fm-about
+      h2 About the #{fm.name} effect
+      ul.fm-features
+        each f in fm.features
+          li= f
+      h3 Examples
+      .fm-samples
+        each s in fm.samples
+          figure.fm-sample(data-font=s.font,data-weight=s.weight,data-text=s.text,data-params=JSON.stringify(s.params || {}))
+            .fm-sample-img(aria-label=s.text + " in " + fm.name)
+            figcaption= s.caption
+      h3 How it works
+      p= fm.how
+      p
+        | Everything happens in your browser, nothing is uploaded. The font is read with
+        | #[a(href="https://github.com/opentypejs/opentype.js",target="_blank",rel="noopener") opentype.js],
+        | the outline of every character is changed by the effect, using
+        | #[a(href="https://skia.org/docs/user/modules/pathkit/",target="_blank",rel="noopener") PathKit] ( Skia's path engine in WebAssembly ) where it needs to,
+        | and the new outlines are written into a new OpenType font file that you can install like any other font.
+      p
+        | Chinese and other large fonts are stored in parts, so for them the new font only includes the characters in the preview text ( plus basic letters and digits ).
+      h3 License
+      p
+        | All fonts here are free under the SIL Open Font License or the Apache License. The new font
+        | keeps the original copyright notice and license, and can be used under the same license.
+      //- 改過的字型不能用原名再釋出 ( OFL 的 Reserved Font Name ), 所以產生時自動命名, 見 core.ls 的 family
+      p.fm-about-warn
+        | #[b Please note:] once a font has been modified, it can't be released under the original font's name.
+        | Every font made here is named automatically, like #[code maketext-gen-a3f9c21e07b4]: the code is calculated from the original font,
+        | the effect and its settings, so the same settings always make the same font. Please keep this name when you share the font,
+        | and never use the name of the original font.
+      h3 More effects
+      .fm-more
+        each e in more
+          a(href="/font-maker/" + e.slug + "/")= e.name
+        a(href="/font-maker/") All effects #[i.fa.fa-angle-right]
+  include /modules/mt/footer.pug
+block script
+  +script("/assets/lib/pathkit-wasm/main/pathkit.js")
+  //- 路徑合成 ( core.ls 的 bool ): 只有宣告 needs paper 的效果才載入
+  if (fm.needs || []).indexOf("paper") >= 0
+    +script("/assets/lib/paper/main/paper-core.min.js")
+  +script("/js/font-maker/core.js")
+  +script("/js/font-maker/effects/" + fm.key + ".js")
+  +script("/js/font-maker/tool.js")

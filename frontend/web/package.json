@@ -73,6 +73,8 @@
     "ldview": "^1.2.1",
     "marked": "^7.0.0",
     "mediabunny": "^1.61.3",
+    "paper": "0.12.18",
+    "pathkit-wasm": "^1.0.0",
     "proxise": "^1.0.1",
     "qrcode-generator": "^2.0.4",
     "zmgr": "^2.2.3"
@@ -192,6 +194,14 @@
       {
         "name": "@zxing/library",
         "dir": "umd"
+      },
+      {
+        "name": "pathkit-wasm",
+        "dir": "bin"
+      },
+      {
+        "name": "paper",
+        "dir": "dist"
       }
     ]
   },

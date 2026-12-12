@@ -142,6 +142,15 @@ gallery-rows = (keys) ->
     item = """<div class="item" data-type="#{d.0}"><div class="inner" style="background:#{d.1.bk}">#thumb</div>#link</div>"""
     desc = """<div class="mt-tool-desc" data-type="#{d.0}"><div class="mt-tool-name">#{d.1.name or d.0}</div><div>#{d.1.desc or ''}</div></div>"""
     html.push """<div class="line c#cols mt-tool-line" style="visibility:hidden">#item#desc</div>"""
+  # Font Maker ( /font-maker/ ) 的廣告: 原字型 -> 箭頭 -> 改造後的字型 ( 圖由 tool/maketext/build-font-maker-ad.ls 產生 ), 右邊是說明.
+  # 整格是連結 ( gallery 的 click 遇到連結不打開 editor ), 不用 .item ( gallery 會當成效果去重畫 ). 只在首頁 ( 有 #mt-core-scripts ) 顯示全部時放
+  if !keys and has-star
+    demo = """<a class="mt-fm-demo" href="/font-maker/" aria-label="Font Maker">
+    <img src="/assets/img/landing/font-maker-before.svg" alt="original font"><span class="mt-fm-arrow"></span>
+    <img src="/assets/img/landing/font-maker-after.svg" alt="the same font with a slice effect"></a>"""
+    desc = """<a class="mt-tool-desc mt-fm-desc" href="/font-maker/"><div class="mt-tool-name">Font Maker <span class="mt-fm-new">new</span></div>
+    <div>Remix any font into a new one: cut, outline, bend or fill it with patterns, then download it as a font file you can install.</div></a>"""
+    html.push """<div class="line c#cols mt-tool-line mt-fm-line" style="visibility:hidden">#demo#desc</div>"""
   list = list.filter -> !it.1.page
   for i from 0 til list.length by cols =>
     code = ""

@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=62ec1c404991",
+    "url": "/css/mt/index.css?v=eb14e9898fe3",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=b60871712fa5",
+    "url": "/css/mt/index.min.css?v=7d3b2dbdbd62",
     "refs": [],
     "generations": []
   },
@@ -42,12 +42,12 @@
     "generations": []
   },
   "/js/editor/index.js": {
-    "url": "/js/editor/index.js?v=a2ffe0aa6138",
+    "url": "/js/editor/index.js?v=fae59b0653cb",
     "refs": [],
     "generations": []
   },
   "/js/editor/index.min.js": {
-    "url": "/js/editor/index.min.js?v=b33e6aff9ea4",
+    "url": "/js/editor/index.min.js?v=b6d7817325b7",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=26cd81fa23ca",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=3f4ab933b5ee",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=9940e38efc88",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=97b7d8580cf0",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -151,7 +151,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/invisible.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
+      "frontend/web/src/pug/lab/font-remix/index.pug",
+      "frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
     ],
     "generations": []
   },
@@ -211,7 +215,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/invisible.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
+      "frontend/web/src/pug/lab/font-remix/index.pug",
+      "frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
     ],
     "generations": []
   },
@@ -280,7 +288,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/invisible.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
+      "frontend/web/src/pug/lab/font-remix/index.pug",
+      "frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
     ],
     "generations": []
   },
@@ -295,32 +307,32 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=66f89ad7f342",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=03c865eb195a",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=24800252cd3d",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=b446aa3a728a",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js": {
-    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js?v=e7d9093c5863",
+    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.js?v=54d817b6f69b",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js": {
-    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js?v=e3dda0581cc0",
+    "url": "/assets/bundle/892f3b9b586be27241d89b2ff9bc49a8.min.js?v=71ac9c05c79c",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js": {
-    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js?v=b7224b137cbe",
+    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.js?v=e7e455731715",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js": {
-    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js?v=006a7759b6e6",
+    "url": "/assets/bundle/b56c3fa815f2a166e4150ca98c5d5aac.min.js?v=93bd565cbcf9",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -328,12 +340,12 @@
     "generations": []
   },
   "/assets/bundle/d733ec846614e70279bf8b803b72f660.js": {
-    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.js?v=f50d4331436e",
+    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.js?v=64840106649e",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js": {
-    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js?v=9f7ab6e456b8",
+    "url": "/assets/bundle/d733ec846614e70279bf8b803b72f660.min.js?v=911afe6188cd",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
@@ -545,14 +557,14 @@
     "generations": []
   },
   "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js": {
-    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js?v=545b2384b520",
+    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.min.js?v=f6c87f60003f",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js": {
-    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js?v=7bf7d1bf24ad",
+    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.min.js?v=bbc72be2e317",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -560,12 +572,12 @@
     "generations": []
   },
   "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js": {
-    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js?v=d892db333154",
+    "url": "/assets/bundle/d3ca42e672edd4c705dbe9ef2d3f10ab.js?v=38463110714d",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js": {
-    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js?v=13a5aa716d5b",
+    "url": "/assets/bundle/42c2e54a2b86da5f4329c8e7f10f205b.js?v=e909d53d40ef",
     "refs": [],
     "generations": []
   },
@@ -580,14 +592,14 @@
     "generations": []
   },
   "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js": {
-    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js?v=19ebe3ddae1b",
+    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.min.js?v=ce57d1f993fa",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js": {
-    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js?v=a81df70f834b",
+    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.min.js?v=5a2a695295fc",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -595,12 +607,12 @@
     "generations": []
   },
   "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js": {
-    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js?v=4652f5900d7c",
+    "url": "/assets/bundle/4afce53d34d9bc08d41dbae87dcd2c6d.js?v=b73c3635d18a",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/68a0587ca442d67d5714724de10ef366.js": {
-    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.js?v=fe3e6bce13ab",
+    "url": "/assets/bundle/68a0587ca442d67d5714724de10ef366.js?v=915641ee8b11",
     "refs": [],
     "generations": []
   },
@@ -615,14 +627,14 @@
     "generations": []
   },
   "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js": {
-    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js?v=6be5f430930d",
+    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.min.js?v=9266cbc87357",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug"
     ],
     "generations": []
   },
   "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js": {
-    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js?v=e55e02150810",
+    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.min.js?v=5ee6c055f0d8",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -630,12 +642,12 @@
     "generations": []
   },
   "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js": {
-    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js?v=c67b6cb5b212",
+    "url": "/assets/bundle/5731fd83e63ba3e248fa2c4d6504d5a8.js?v=d85e1838905e",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js": {
-    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js?v=35868906b579",
+    "url": "/assets/bundle/bdbd1949e80f72b0f2641ff91a2007ad.js?v=b1084096a9f2",
     "refs": [],
     "generations": []
   },
@@ -650,7 +662,7 @@
     "generations": []
   },
   "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.min.js": {
-    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.min.js?v=8d7920b9de78",
+    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.min.js?v=ab989bbb53ce",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug"
@@ -668,7 +680,7 @@
     "generations": []
   },
   "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.js": {
-    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.js?v=278105e346c2",
+    "url": "/assets/bundle/00e4aee174b12433e7cd77f9bf1c2f2c.js?v=e039114fac41",
     "refs": [],
     "generations": []
   },
@@ -712,7 +724,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/invisible.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
+      "frontend/web/src/pug/lab/font-remix/index.pug",
+      "frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
     ],
     "generations": []
   },
@@ -880,6 +896,480 @@
   "/css/mt/site/tools-index.min.css": {
     "url": "/css/mt/site/tools-index.min.css?v=b3c90929a54f",
     "refs": [],
+    "generations": []
+  },
+  "/assets/lib/pathkit-wasm/main/pathkit.js": {
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ]
+  },
+  "/js/font-maker/core.js": {
+    "url": "/js/font-maker/core.js?v=a6a3630e3ddc",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/core.min.js": {
+    "url": "/js/font-maker/core.min.js?v=d4b7a812b3c0",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/index.js": {
+    "url": "/js/font-maker/index.js?v=5b35f8726359",
+    "refs": [
+      "frontend/web/src/pug/font-maker/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/index.min.js": {
+    "url": "/js/font-maker/index.min.js?v=748dd40ca698",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/tool.js": {
+    "url": "/js/font-maker/tool.js?v=ac207bb8e5da",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/tool.min.js": {
+    "url": "/js/font-maker/tool.min.js?v=2671a0a96007",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/pearl.js": {
+    "url": "/js/font-maker/effects/pearl.js?v=f0d9fefea58b",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/pearl.min.js": {
+    "url": "/js/font-maker/effects/pearl.min.js?v=d0727bd0f720",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/block.js": {
+    "url": "/js/font-maker/effects/block.js?v=9984ba591c04",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/block.min.js": {
+    "url": "/js/font-maker/effects/block.min.js?v=511f0b26f661",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/hollow.js": {
+    "url": "/js/font-maker/effects/hollow.js?v=593a73b59eac",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/hollow.min.js": {
+    "url": "/js/font-maker/effects/hollow.min.js?v=8990a1f4fa06",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/stripe.js": {
+    "url": "/js/font-maker/effects/stripe.js?v=7d276dc5f71e",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/stripe.min.js": {
+    "url": "/js/font-maker/effects/stripe.min.js?v=8a13e3f2c2a3",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/slice.js": {
+    "url": "/js/font-maker/effects/slice.js?v=5f16aadbd1dd",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/slice.min.js": {
+    "url": "/js/font-maker/effects/slice.min.js?v=b216d2844994",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/jelly.js": {
+    "url": "/js/font-maker/effects/jelly.js?v=acbafbc7510d",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/jelly.min.js": {
+    "url": "/js/font-maker/effects/jelly.min.js?v=1ede7389ed8b",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/inline.js": {
+    "url": "/js/font-maker/effects/inline.js?v=b9d85a3f6adb",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/inline.min.js": {
+    "url": "/js/font-maker/effects/inline.min.js?v=f095ff29e15b",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/extrude.js": {
+    "url": "/js/font-maker/effects/extrude.js?v=55a622ed0b8f",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/extrude.min.js": {
+    "url": "/js/font-maker/effects/extrude.min.js?v=e70958aaae7f",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/shadow.js": {
+    "url": "/js/font-maker/effects/shadow.js?v=0828da55262d",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/shadow.min.js": {
+    "url": "/js/font-maker/effects/shadow.min.js?v=3f7973c41668",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/halftone.js": {
+    "url": "/js/font-maker/effects/halftone.js?v=2ace54ed208b",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/halftone.min.js": {
+    "url": "/js/font-maker/effects/halftone.min.js?v=e74411cf4d74",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/sunset.js": {
+    "url": "/js/font-maker/effects/sunset.js?v=de77087da888",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/sunset.min.js": {
+    "url": "/js/font-maker/effects/sunset.min.js?v=0ce7c31e36fd",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/bubble.js": {
+    "url": "/js/font-maker/effects/bubble.js?v=7ed07cef278f",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/bubble.min.js": {
+    "url": "/js/font-maker/effects/bubble.min.js?v=c23dee6b7b14",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/stencil.js": {
+    "url": "/js/font-maker/effects/stencil.js?v=d8d5593a0282",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/stencil.min.js": {
+    "url": "/js/font-maker/effects/stencil.min.js?v=51727bc1b410",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/cross.js": {
+    "url": "/js/font-maker/effects/cross.js?v=96d48a568bf7",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/cross.min.js": {
+    "url": "/js/font-maker/effects/cross.min.js?v=e1c50c0dd93a",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/rough.js": {
+    "url": "/js/font-maker/effects/rough.js?v=e94e36bd2b0e",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/rough.min.js": {
+    "url": "/js/font-maker/effects/rough.min.js?v=00b52db9d7be",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/star.js": {
+    "url": "/js/font-maker/effects/star.js?v=5dd28c01359c",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/star.min.js": {
+    "url": "/js/font-maker/effects/star.min.js?v=c3cea269494a",
+    "refs": [],
+    "generations": []
+  },
+  "/assets/lib/paper/main/paper-core.min.js": {
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ]
+  },
+  "/js/font-maker/effects/heart.js": {
+    "url": "/js/font-maker/effects/heart.js?v=2ede8dc73d28",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/heart.min.js": {
+    "url": "/js/font-maker/effects/heart.min.js?v=9e32d7ea767b",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/diamond.js": {
+    "url": "/js/font-maker/effects/diamond.js?v=2fb54a5c991c",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/diamond.min.js": {
+    "url": "/js/font-maker/effects/diamond.min.js?v=746a766d8da8",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/double.js": {
+    "url": "/js/font-maker/effects/double.js?v=2c046824414c",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/double.min.js": {
+    "url": "/js/font-maker/effects/double.min.js?v=1c550a572c5d",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/halo.js": {
+    "url": "/js/font-maker/effects/halo.js?v=79e690f41c26",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/halo.min.js": {
+    "url": "/js/font-maker/effects/halo.min.js?v=4f19ee8f8389",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/hexa.js": {
+    "url": "/js/font-maker/effects/hexa.js?v=939fbe3d0110",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/hexa.min.js": {
+    "url": "/js/font-maker/effects/hexa.min.js?v=671376ca69d8",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/soft.js": {
+    "url": "/js/font-maker/effects/soft.js?v=7e3139271f69",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/soft.min.js": {
+    "url": "/js/font-maker/effects/soft.min.js?v=0d560c380432",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/slim.js": {
+    "url": "/js/font-maker/effects/slim.js?v=1b7a034fa3cf",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/slim.min.js": {
+    "url": "/js/font-maker/effects/slim.min.js?v=abd43391f719",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/wave.js": {
+    "url": "/js/font-maker/effects/wave.js?v=47b3a2046190",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/wave.min.js": {
+    "url": "/js/font-maker/effects/wave.min.js?v=ad5cc96b8ec0",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/dotline.js": {
+    "url": "/js/font-maker/effects/dotline.js?v=cb6fe7d9ef95",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/dotline.min.js": {
+    "url": "/js/font-maker/effects/dotline.min.js?v=b1ef57e2a450",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/brick.js": {
+    "url": "/js/font-maker/effects/brick.js?v=8b43fbaf653b",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/brick.min.js": {
+    "url": "/js/font-maker/effects/brick.min.js?v=d4208d06cc21",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/mosaic.js": {
+    "url": "/js/font-maker/effects/mosaic.js?v=38a8294ee5b2",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/mosaic.min.js": {
+    "url": "/js/font-maker/effects/mosaic.min.js?v=52adb0c211c6",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/crack.js": {
+    "url": "/js/font-maker/effects/crack.js?v=8982a441556e",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/crack.min.js": {
+    "url": "/js/font-maker/effects/crack.min.js?v=1e99e2db884f",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/split.js": {
+    "url": "/js/font-maker/effects/split.js?v=a7ce8dd53ccb",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/split.min.js": {
+    "url": "/js/font-maker/effects/split.min.js?v=561c5b949d66",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/taper.js": {
+    "url": "/js/font-maker/effects/taper.js?v=c9e29929773f",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/taper.min.js": {
+    "url": "/js/font-maker/effects/taper.min.js?v=0f9a62ea93bc",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/bulge.js": {
+    "url": "/js/font-maker/effects/bulge.js?v=3f3b21ded4a2",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/bulge.min.js": {
+    "url": "/js/font-maker/effects/bulge.min.js?v=0167a3c8afba",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/hatch.js": {
+    "url": "/js/font-maker/effects/hatch.js?v=fe2247a5d5f7",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/hatch.min.js": {
+    "url": "/js/font-maker/effects/hatch.min.js?v=e1dfbd4d87c7",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/spray.js": {
+    "url": "/js/font-maker/effects/spray.js?v=54a2dc4b1504",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/spray.min.js": {
+    "url": "/js/font-maker/effects/spray.min.js?v=e563ffd84692",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/notch.js": {
+    "url": "/js/font-maker/effects/notch.js?v=cd6207cd91fc",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/notch.min.js": {
+    "url": "/js/font-maker/effects/notch.min.js?v=a04b18c9b83d",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/twist.js": {
+    "url": "/js/font-maker/effects/twist.js?v=bb4c66124d6c",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
+    "generations": []
+  },
+  "/js/font-maker/effects/twist.min.js": {
+    "url": "/js/font-maker/effects/twist.min.js?v=6851c487ecf1",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font-maker/effects/melt.js": {
+    "url": "/js/font-maker/effects/melt.js?v=d41d8cd98f00",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+    ],
     "generations": []
   }
 }

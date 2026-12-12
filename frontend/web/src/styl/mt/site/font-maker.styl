@@ -1,0 +1,553 @@
+//- module
+// flex 不用簡寫: nib 會把 flex: 0 0 130px 這類寫法壓成 flex: 0
+// Font Maker: 首頁 ( /font-maker/, .fm-home ) 與各效果頁 ( /font-maker/<slug>/, .fm ). 見 src/pug/font-maker/ 與 modules/mt/font-maker-tool.pug
+.fm-home, .fm
+  max-width: 1080px
+  margin: 0 auto
+  padding: 32px 16px 64px
+  .subtitle
+    color: #888
+    font-size: .9rem
+    text-transform: uppercase
+    letter-spacing: .06em
+    a
+      color: inherit
+  h1
+    font-size: 2.2rem
+    margin: .1em 0 .3em
+  .fm-lead
+    color: #555
+    font-size: 1.05rem
+    margin-bottom: 20px
+
+// ---- 首頁 ----
+.fm-home
+  .fm-home-top
+    display: flex
+    align-items: flex-end
+    gap: 16px 40px
+    margin-bottom: 24px
+    .fm-lead
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      margin-bottom: 0
+  .fm-home-try-box
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: 480px
+    max-width: 100%
+  .fm-home-try
+    display: block
+    color: #888
+    font-size: .9rem
+    margin-bottom: 6px
+  .fm-home-input
+    .fm-home-dice
+      display: flex
+      align-items: center
+      padding: 0 14px
+      svg
+        transition: transform .3s
+      &:hover svg
+        transform: rotate(20deg)
+  // 分類篩選 ( 試打框上面 )
+  .fm-home-filter
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    margin-bottom: 14px
+    button
+      padding: 2px 10px
+      border: 1px solid rgba(0,0,0,.15)
+      border-radius: 20px
+      background: #fff
+      color: #555
+      font-size: .8rem
+      cursor: pointer
+      span
+        color: #aaa
+        margin-left: 2px
+      &:hover
+        background: #f1f3f4
+      &.active
+        background: #343a40
+        border-color: #343a40
+        color: #fff
+        span
+          color: rgba(255,255,255,.6)
+  // 一列兩張 ( 窄螢幕一張 )
+  .fm-home-grid
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 16px
+  .fm-home-card
+    display: flex
+    flex-direction: column
+    border: 1px solid rgba(0,0,0,.1)
+    border-radius: 14px
+    overflow: hidden
+    color: #222
+    text-decoration: none
+    background: #fff
+    transition: box-shadow .2s, transform .2s
+    &:hover
+      box-shadow: 0 8px 24px rgba(0,0,0,.1)
+      transform: translateY(-2px)
+      .fm-home-go
+        background: linear-gradient(to right, #4ea06d, #0a5037)
+  .fm-home-sample
+    display: flex
+    align-items: center
+    justify-content: center
+    height: 170px
+    padding: 0 16px
+    background: #f6f7f9
+    font-size: 60px
+    line-height: 1.1
+    // 卡片的字用紫紅到紫的淡漸層 ( 只在首頁; 效果頁用黑色, 免得以為下載的字型有顏色 )
+    color: #b0339f
+    span
+      background: linear-gradient(135deg, #d62f9b, #8b3fd9)
+      -webkit-background-clip: text
+      background-clip: text
+      color: transparent
+    text-align: center
+    overflow: hidden
+    word-break: break-word
+    // 展示字型載入前 ( 捲到附近才載入, 見 index.ls ) 不顯示替代字型的字
+    span
+      opacity: 0
+      transition: opacity .3s
+    &.loaded span
+      opacity: 1
+  .fm-home-name
+    display: flex
+    align-items: center
+    flex-wrap: wrap
+    gap: 4px 10px
+  .fm-home-tag
+    padding: 1px 8px
+    border-radius: 10px
+    background: #f1eaf7
+    color: #7a4aa8
+    font-size: .72rem
+    letter-spacing: .02em
+  // 卡片等高, 說明長短不一: 按鈕靠下對齊
+  .fm-home-font
+    color: #999
+    font-size: .8rem
+  .fm-home-info
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    flex-grow: 1
+    flex-shrink: 0
+    flex-basis: auto
+    padding: 14px 18px 16px
+    b
+      font-size: 1.15rem
+    p
+      color: #666
+      font-size: .9rem
+      line-height: 1.45
+      margin: 4px 0 14px
+  .fm-home-go
+    margin-top: auto
+    padding: 5px 16px
+    border-radius: 20px
+    font-size: .9rem
+  .fm-home-note
+    color: #888
+    font-size: .85rem
+    margin-top: 28px
+    line-height: 1.7
+
+// ---- 效果頁 ----
+// 第一個畫面 ( .fm-app ) 佔滿視窗 ( 扣掉 nav ), 預覽區撐滿剩下的高度; 往下是說明 ( .fm-about )
+.fm
+  max-width: 1200px
+  padding: 0 16px
+  .fm-app
+    display: flex
+    flex-direction: column
+    min-height: calc(100vh - 52px)
+    padding: 14px 0 24px
+  .fm-head
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 2px 14px
+    margin-bottom: 10px
+    h1
+      font-size: 1.35rem
+      margin: 0
+    .fm-crumb
+      display: flex
+      align-items: baseline
+      gap: 10px
+      margin-right: -4px
+      font-size: 1.05rem
+      color: #bbb
+      a
+        color: #777
+        text-decoration: none
+        &:hover
+          color: #222
+        .fa
+          margin-right: 4px
+    .fm-lead
+      font-size: .9rem
+      margin: 0
+      color: #777
+  // ldslider 的 tone 配色 ( 參數與預覽大小 ): 同編輯器的滑桿 ( ion-rangeslider 的 flat 樣式, 紅色 / 淺灰 )
+  // 數值標籤改用頁面字型: ldslider 內建的數字字型沒有 % 與 ‰ ( % 會畫成 5 )
+  .fm-panel .ldrs
+    width: 100%
+    --fg: #ed5565
+    --bg: #e1e4e9
+    --text: #fff
+    --text-muted: #999
+    .hint
+      font-family: inherit
+  // 預覽大小的滑桿與左邊的輸入框同高的位置
+  .fm-field-size .ldrs
+    margin-top: 6px
+  .fm-panel
+    padding: 10px 14px 8px
+    border: 1px solid rgba(0,0,0,.1)
+    border-radius: 12px
+    background: #fff
+    margin-bottom: 10px
+    // 上排 ( 字型 / 預覽大小 / 預覽文字 ) 三欄等寬; .fm-controls 只是分組, 不產生方框 ( display: contents ).
+    // 下排 ( .fm-params ) 佔整排, 自己的格線依參數個數 ( --n, 由 tool.ls 設定 ) 平分, 最後一欄是開關與 Reset
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 8px 16px
+  .fm-controls
+    display: contents
+  .fm-params
+    grid-column: 1 / -1
+    display: grid
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)) auto
+    gap: 8px 16px
+  .fm-field
+    display: flex
+    flex-direction: column
+    min-width: 0
+    small
+      color: #888
+      font-size: .75rem
+      margin-bottom: 2px
+    // 固定高度: 上下內距歸零, 以行高置中, 按鈕 / 選單 / 輸入框的文字才會在同一條線上
+    .btn, .form-control, .custom-select
+      height: 34px
+      padding-top: 0
+      padding-bottom: 0
+      line-height: 32px
+      font-size: .9rem
+  .fm-field-font
+    .input-group
+      flex-wrap: nowrap
+    .fm-font-btn
+      display: flex
+      align-items: center
+      justify-content: space-between
+      gap: 8px
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: auto
+      min-width: 0
+      text-align: left
+      &::after
+        margin-left: 0
+      span
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+    .custom-select
+      width: 110px
+      border-top-left-radius: 0
+      border-bottom-left-radius: 0
+  // 字重選單夾在兩個按鈕中間: 邊框同 btn-outline-secondary 的顏色, 拼起來才一致
+  .fm-field-font
+    .custom-select
+      width: 90px
+      border-radius: 0
+      border-color: #6c757d
+      margin-left: -1px
+    .fm-italic
+      border-radius: 0 .25rem .25rem 0
+  &.fm-no-italic .fm-field-font .custom-select
+    border-radius: 0 .25rem .25rem 0
+    .fm-italic
+      width: 40px
+      padding-left: 0
+      padding-right: 0
+      flex-shrink: 0
+      &.active
+        background: #343a40
+        border-color: #343a40
+        color: #fff
+      &:disabled
+        opacity: .35
+  // 只有一個字重: 藏字重選單; 沒有斜體: 藏斜體開關; 兩個都藏時字型按鈕右邊改回圓角
+  &.fm-one-weight .fm-field-font [name=weight]
+    display: none
+  &.fm-no-italic .fm-field-font .fm-italic
+    display: none
+  &.fm-one-weight.fm-no-italic .fm-field-font
+    .input-group-append
+      display: none
+    .fm-font-btn
+      border-radius: .25rem
+
+  .fm-param
+    display: flex
+    flex-direction: column
+    min-width: 0
+    small
+      color: #888
+      font-size: .75rem
+      margin-bottom: 2px
+  // 參數列最後一欄, 靠右: 上面是「依筆畫粗細調整」開關 ( 跟滑桿名稱同高 ), 下面 Reset 對齊滑桿的橫條
+  .fm-side
+    grid-column: -2 / -1
+    align-self: start
+    justify-self: end
+    display: flex
+    flex-direction: column
+    align-items: flex-end
+  .fm-adapt
+    display: flex
+    align-items: center
+    margin: 0
+    height: 16px
+    font-size: 12px
+    color: #888
+    white-space: nowrap
+    cursor: pointer
+    input
+      margin: 0 4px 0 0
+  .fm-reset
+    padding-right: 0
+    white-space: nowrap
+    color: #888
+    &:hover
+      color: #343a40
+      text-decoration: none
+  .fm-preview
+    position: relative
+    display: flex
+    align-items: center
+    flex-grow: 1
+    flex-shrink: 0
+    flex-basis: auto
+    min-height: 180px
+    overflow: hidden
+    border: 1px solid rgba(0,0,0,.1)
+    border-radius: 12px
+    background: #f6f7f9
+    color: #222
+  // 預覽的捲動區: 比預覽區窄時置中, 寬時可左右捲動 ( safe: 不會切掉左邊 )
+  .fm-stage
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    display: flex
+    align-items: center
+    justify-content: safe center
+    overflow: auto
+    padding: 24px
+    svg
+      flex-grow: 0
+      flex-shrink: 0
+      flex-basis: auto
+  // 載入字型時的 loader ( 預覽區中間 )
+  .fm-loader
+    display: none
+    position: absolute
+    left: 50%
+    top: 50%
+    width: 32px
+    height: 32px
+    margin: -16px 0 0 -16px
+    border: 3px solid rgba(0,0,0,.15)
+    border-top-color: #343a40
+    border-radius: 50%
+    animation: fm-spin 1s linear infinite
+  &.fm-loading
+    .fm-loader
+      display: block
+    .fm-stage svg
+      opacity: .3
+  // 預覽下方: 左邊狀態, 右邊下載
+  .fm-bar
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    justify-content: space-between
+    gap: 8px 16px
+    padding: 18px 0 8px
+  .fm-info
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 2px 10px
+    color: #888
+    font-size: .85rem
+  .fm-status
+    min-height: 1.2em
+  .fm-license
+    color: #888
+    text-decoration: underline
+    text-decoration-color: rgba(0,0,0,.25)
+    &:before
+      content: "License: "
+    &:hover
+      color: #444
+  .fm-actions
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 8px
+    margin-left: auto
+    .dropdown-item.active
+      background: #343a40
+  .fm-license-btn
+    padding-left: 4px
+    padding-right: 4px
+    color: #777
+    font-size: .9rem
+    &:hover
+      color: #343a40
+      text-decoration: none
+  .fm-license-body
+    font-size: .95rem
+    line-height: 1.6
+    ol
+      padding-left: 1.3em
+      margin-bottom: 0
+    li
+      margin-bottom: 8px
+    b
+      color: #222
+      font-weight: 600
+    code
+      color: #c42a7e
+      white-space: nowrap
+  &.fm-is-xl .fm-charset [data-value=full], &.fm-is-xl .fm-charset [data-value=common]
+    display: none
+  &.fm-busy .fm-download
+    opacity: .6
+    pointer-events: none
+  .fm-try-box
+    display: none
+    margin-top: 16px
+    small
+      color: #888
+  &.fm-has-try .fm-try-box
+    display: block
+  .fm-try
+    font-size: 64px
+    line-height: 1.3
+    word-break: break-word
+    outline: none
+    border: 1px dashed rgba(0,0,0,.2)
+    border-radius: 12px
+    padding: 12px 20px
+  // ---- 下方說明 ----
+  .fm-about
+    max-width: 860px
+    padding: 32px 0 64px
+    color: #444
+    line-height: 1.7
+    h2
+      font-size: 1.5rem
+      margin-bottom: 14px
+    h3
+      font-size: 1.15rem
+      margin: 28px 0 10px
+    a
+      color: #2f6fb0
+  .fm-about-warn
+    padding: 10px 14px
+    border-left: 3px solid #ed5565
+    border-radius: 4px
+    background: #fdf1f2
+  .fm-features
+    padding-left: 1.2em
+    li
+      margin-bottom: 4px
+  .fm-samples
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr))
+    gap: 14px
+  .fm-sample
+    margin: 0
+    figcaption
+      color: #888
+      font-size: .85rem
+      margin-top: 6px
+  .fm-sample-img
+    display: flex
+    align-items: center
+    height: 120px
+    padding: 16px
+    border-radius: 12px
+    background: #f6f7f9
+    color: #222
+    svg
+      width: 100%
+      height: 100%
+  .fm-more
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    a
+      padding: 4px 14px
+      border: 1px solid rgba(0,0,0,.15)
+      border-radius: 20px
+      color: #444
+      font-size: .9rem
+      text-decoration: none
+      &:hover
+        background: #f1f3f4
+
+@keyframes fm-spin
+  to
+    transform: rotate(360deg)
+
+// 中等寬度: 兩欄 ( 預覽文字自成一排 )
+@media(max-width: 991px)
+  .fm
+    // 窄螢幕依序排下來, Reset 在最後
+    .fm-panel, .fm-params
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    .fm-side
+      grid-column: auto
+@media(max-width: 576px)
+  .fm-home, .fm
+    h1
+      font-size: 1.7rem
+  .fm-home .fm-home-top
+    flex-direction: column
+    align-items: stretch
+    .fm-home-try-box
+      flex-basis: auto
+  .fm-home .fm-home-grid
+    grid-template-columns: minmax(0, 1fr)
+  .fm-home .fm-home-sample
+    font-size: 40px
+    height: 120px
+  .fm
+    .fm-panel, .fm-params
+      grid-template-columns: minmax(0, 1fr)
+    .fm-app
+      min-height: calc(100vh - 48px)
+    .fm-preview
+      min-height: 140px
+    .fm-try
+      font-size: 40px

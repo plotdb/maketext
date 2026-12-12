@@ -1,0 +1,60 @@
+# Font Maker ( /font-maker/ ) 的效果清單: 列表頁依這裡的順序排列.
+# 每個效果的程式與頁面文案在 src/ls/font-maker/effects/<key>.ls ( 格式見 src/ls/font-maker/core.ls 的 register ).
+# 改了這裡或效果檔之後跑 tool/maketext/build-font-maker.ls ( 產生 static/js/font-maker/meta.json 與首頁卡片的展示字型 )
+#
+# showcase: 效果沒有指定字型 ( 效果檔的 font ) 時, 首頁卡片與效果頁預設的展示字型 ( /js/fonts/meta.json 的字型名稱與字重 )
+showcase:
+  name: Poppins
+  weight: '700'
+  label: Poppins Bold
+# groups: 效果的分類 ( 列表頁的篩選與卡片上的標籤 ), 每個效果要屬於一類
+groups:
+  - key: pattern
+    label: Pattern
+    effects: [pearl, block, stripe, halftone, cross, star, heart, hexa, brick, diamond, mosaic, hatch]
+  - key: outline
+    label: Outline & 3D
+    effects: [hollow, inline, extrude, shadow, double, halo, dotline]
+  - key: shape
+    label: Shape
+    effects: [jelly, bubble, soft, slim, wave, taper, bulge, twist, melt]
+  - key: cut
+    label: Cut & Texture
+    effects: [slice, sunset, stencil, rough, crack, split, spray, notch]
+effects:
+  - pearl
+  - block
+  - hollow
+  - stripe
+  - slice
+  - jelly
+  - inline
+  - extrude
+  - shadow
+  - halftone
+  - sunset
+  - bubble
+  - stencil
+  - cross
+  - rough
+  - star
+  - heart
+  - hexa
+  - brick
+  - diamond
+  - mosaic
+  - double
+  - halo
+  - soft
+  - slim
+  - dotline
+  - wave
+  - taper
+  - bulge
+  - twist
+  - melt
+  - crack
+  - split
+  - hatch
+  - spray
+  - notch

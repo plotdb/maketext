@@ -157,3 +157,100 @@
       flex-basis: 100%
       text-align: center
       margin-top: 0
+
+// Font Maker 的廣告 ( font to svg 下面一行, src/ls/editor/index.ls 的 gallery-rows ):
+// 左邊兩格寬的示意 ( 原字型 -> 箭頭 -> 改造後 ), 右邊說明. 箭頭一直往右滑過去
+.gallery .line.mt-fm-line
+  a.mt-fm-desc
+    display: block
+    text-decoration: none
+    &:hover .mt-tool-name
+      color: #b0339f
+  .mt-fm-new
+    display: inline-block
+    margin-left: 6px
+    padding: 0 8px
+    border-radius: 10px
+    background: linear-gradient(135deg, #d62f9b, #8b3fd9)
+    color: #fff
+    font-size: .55em
+    vertical-align: middle
+    text-transform: uppercase
+    letter-spacing: .06em
+  .mt-fm-demo
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 4%
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    width: calc(66.666% - 20px)
+    height: 140px
+    margin: 10px
+    padding: 0 5%
+    panel()
+    background: #fff
+    transition: box-shadow .2s
+    &:hover
+      box-shadow: 0 6px 18px rgba(0,0,0,.1)
+    img
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+      max-height: 76px
+      object-fit: contain
+  .mt-fm-arrow
+    position: relative
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: auto
+    width: 64px
+    height: 24px
+    overflow: hidden
+    // 箭頭 ( 線 + 箭頭頭 ) 從左邊滑進來, 到右邊淡出, 重複
+    &:before
+      content: ""
+      position: absolute
+      left: 0
+      top: 11px
+      width: 52px
+      height: 2px
+      background: linear-gradient(to right, rgba(176,51,159,0), #b0339f)
+      animation: mt-fm-slide 2.2s ease-in-out infinite
+    &:after
+      content: ""
+      position: absolute
+      left: 44px
+      top: 5px
+      width: 12px
+      height: 12px
+      border-top: 2px solid #b0339f
+      border-right: 2px solid #b0339f
+      transform: rotate(45deg)
+      animation: mt-fm-slide-head 2.2s ease-in-out infinite
+  &.c2 .mt-fm-demo
+    width: calc(50% - 20px)
+  &.c1 .mt-fm-demo
+    width: 100%
+    max-width: 490px
+@keyframes mt-fm-slide
+  0%
+    transform: translateX(-30px)
+    opacity: 0
+  25%, 85%
+    opacity: 1
+  100%
+    transform: translateX(8px)
+    opacity: 0
+// 箭頭頭的 transform 要帶著轉 45 度
+@keyframes mt-fm-slide-head
+  0%
+    transform: translateX(-30px) rotate(45deg)
+    opacity: 0
+  25%, 85%
+    opacity: 1
+  100%
+    transform: translateX(8px) rotate(45deg)
+    opacity: 0
