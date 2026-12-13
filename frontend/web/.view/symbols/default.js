@@ -102,7 +102,14 @@ pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-he
 if (page.key != "index") {
 pug_html = pug_html + "\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", lurl("/" + section + "/"), true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = S.ui("section")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E";
 }
-pug_html = pug_html + "\u003Ch1\u003E" + (pug_escape(null == (pug_interp = t(page.h1 || page.name)) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = t(page.desc)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
+var h1t = t(page.h1 || page.name), h1i = h1t.indexOf(": ")
+if (h1i > 0) {
+pug_html = pug_html + "\u003Ch1\u003E" + (pug_escape(null == (pug_interp = h1t.slice(0, h1i)) ? "" : pug_interp)) + "\u003Cspan class=\"mt-h1-colon\"\u003E:\u003C\u002Fspan\u003E \u003Cspan class=\"mt-h1-sub\"\u003E" + (pug_escape(null == (pug_interp = h1t.slice(h1i + 2)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E";
+}
+else {
+pug_html = pug_html + "\u003Ch1\u003E" + (pug_escape(null == (pug_interp = h1t) ? "" : pug_interp)) + "\u003C\u002Fh1\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = t(page.desc)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
 if (block) {
 block && block();
 }

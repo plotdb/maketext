@@ -149,7 +149,7 @@ window.mtShare = share = {
     if (fromD && q.t != null) {
       maketext.editor.input(q.t + "");
     }
-    if (fromD && q.s != null && (n = document.querySelector('#font-size-slider .up.irs-input'))) {
+    if (fromD && q.s != null && (n = document.querySelector('#font-size-slider .up.irs-input input'))) {
       if ((ref$ = $(n).data('ionRangeSlider')) != null) {
         ref$.update({
           from: +q.s
@@ -181,7 +181,7 @@ window.mtShare = share = {
     for (i$ = 0, len$ = (ref2$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
       ref3$ = ref2$[i$], k = ref3$[0], name = ref3$[1], id = ref3$[2];
       if (q[k] != null) {
-        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
+        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input input")).data('ionRangeSlider')) != null) {
           ref3$.update({
             from: +q[k]
           });

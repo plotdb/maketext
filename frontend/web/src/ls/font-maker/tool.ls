@@ -1,5 +1,5 @@
 # Font Maker 效果頁 ( /font-maker/<slug>/, 版面 src/pug/modules/mt/font-maker-tool.pug ): 選字型與字重, 調整效果參數,
-# 即時預覽, 產生並下載改造後的字型檔 ( .otf ). 效果與產生字型在 core.ls ( window.font-maker ), 全部在瀏覽器裡執行.
+# 即時預覽, 產生並下載改造後的字型檔 ( .ttf, 由 @xlfont/craft 寫回原字型檔 ). 效果與產生字型在 core.ls ( window.font-maker ), 全部在瀏覽器裡執行.
 #
 # 字型以站上的字型選擇器 ( @xlfont/choose ) 選, 字重另外選; 字型資料 ( 字重 / 授權 / 是否中文 ) 來自 /js/fonts/meta.json.
 # 字型由 xfl ( @xlfont/load ) 從 xlfont 載入, 以 getotf 取得 opentype.js 的字型物件.
@@ -64,9 +64,8 @@ do ->
       fonts
 
   # 開啟一個字型的某個字重 ( xfl 物件; 分割的字型是目錄, 其它是 ttf )
-  open-font = (f, s) ->
-    url = LINKS + encodeURI("#{f.name}/#{s.style}/#{s.weight}") + (if s.xl => '' else '.ttf')
-    xfl.load {path: url, name: "fm-#{f.slug}-#{s.style}-#{s.weight}"}
+  font-url = (f, s) -> LINKS + encodeURI("#{f.name}/#{s.style}/#{s.weight}") + (if s.xl => '' else '.ttf')
+  open-font = (f, s) -> xfl.load {path: font-url(f, s), name: "fm-#{f.slug}-#{s.style}-#{s.weight}"}
   # 取得包含 text 的字型物件 ( 分割的字型要先 sync )
   otf-of = (x, xl, text) -> (if xl => x.sync(text) else Promise.resolve!).then -> x.getotf!
   pick-style = (f, want) ->
@@ -270,7 +269,7 @@ do ->
 
   save = (buf, name) ->
     a = document.createElement \a
-    a.href = url = URL.createObjectURL new Blob([buf], {type: \font/otf})
+    a.href = url = URL.createObjectURL new Blob([buf], {type: \font/ttf})
     a.download = name
     document.body.appendChild a
     a.click!
@@ -301,17 +300,21 @@ do ->
     text = input.value
     t0 = performance.now!
     f = st.font
-    otf-of(st.xfl, st.xl, text + ASCII)
-      .then (otf) ->
-        fm.build do
-          otf: otf, key: key, params: eff!, codes: cur-codes!
+    # 不分割的字型: 用原本的字型檔 ( 瀏覽器已快取 ), 只換掉外框, 字距與連字保留. 分割的字型 ( 中文等 ) 用合併的 opentype.js 字型
+    src = if st.xl => otf-of(st.xfl, st.xl, text + ASCII).then((otf) -> {otf})
+    else fetch(font-url f, st.style).then((r) -> if r.ok => r.array-buffer! else Promise.reject new Error("can't load the font ( #{r.status} )")).then (buf) -> {buf}
+    src
+      .then (o) ->
+        fm.build o <<< do
+          key: key, params: eff!, codes: cur-codes!
           source: source-name!, license: f.license
           progress: (i, n) -> say "Making your font ... #{i} / #{n}"
-      .then (font) ->
-        buf = font.toArrayBuffer!
-        fam = font.names.fontFamily.en
-        save buf, fam.replace(/\s+/g, '') + '.otf'
-        if window.gtag => gtag \event, \download, {format: \otf, from: \font_maker, effect: key, font: f.name}
+      .then (ret) ->
+        buf = ret.buffer
+        fam = ret.family
+        save buf, fam.replace(/\s+/g, '') + '.ttf'
+        if window.gtag => gtag \event, \download, {format: \ttf, from: \font_maker, effect: key, font: f.name}
+        if ret.errors.length => console.warn "[font-maker] #{ret.errors.length} glyphs left empty:", ret.errors.slice(0, 5)
         # 以 FontFace 載入產生的字型檔, 在試打區確認字型檔本身可用
         ff = new FontFace fam, buf
         ff.load!then ->
@@ -319,7 +322,7 @@ do ->
           $('.fm-try').style.fontFamily = "\"#fam\""
           $('.fm-try').textContent = text or 'ANY TEXT ANY PLACE'
           root.classList.add \fm-has-try
-        say "Done: #{fam}, #{font.glyphs.length - 1} characters, #{Math.round(buf.byteLength / 1024)} KB, #{((performance.now! - t0) / 1000).toFixed 1}s"
+        say "Done: #{fam}, #{ret.glyphs - 1} glyphs, #{Math.round(buf.byteLength / 1024)} KB, #{((performance.now! - t0) / 1000).toFixed 1}s"
       .catch (e) -> console.warn e; say "Failed to make the font: #{e.message or e}"
       .finally -> busy := false; root.classList.remove \fm-busy
 

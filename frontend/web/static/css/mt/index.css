@@ -3036,11 +3036,11 @@ body.editing {
 #editor .config {
   padding: 10px 0 0;
   border-bottom: 1px solid #ccc;
-  background: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.92);
 }
 #editor .footer {
   padding: 30px 0;
-  background: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.92);
   border-top: 1px solid #ccc;
   position: fixed;
   z-index: -1;
@@ -4289,6 +4289,26 @@ text {
 #templates > .inner .mt-tpl-nav .btn {
   margin: 0 4px 8px;
 }
+#templates > .inner .mt-tpl-nav .btn .fa,
+#templates > .inner .mt-tpl-nav .btn .mt-x-icon {
+  margin-right: 6px;
+}
+#templates > .inner .mt-tpl-nav .btn .mt-x-icon {
+  display: inline-block;
+  vertical-align: -2px;
+}
+#templates > .inner .mt-tpl-nav .btn .fa-youtube-play {
+  color: #f00;
+}
+#templates > .inner .mt-tpl-nav .btn .fa-instagram {
+  color: #d62976;
+}
+#templates > .inner .mt-tpl-nav .btn .fa-twitch {
+  color: #9146ff;
+}
+#templates > .inner .mt-tpl-nav .btn-dark .fa {
+  color: inherit;
+}
 #templates > .inner .mt-tpl-grid {
   columns: 4;
   column-gap: 16px;
@@ -4348,6 +4368,14 @@ text {
   }
   #templates > .inner .mt-tpl-card .mt-tpl-meta span {
     display: block;
+  }
+}
+#landing.mt-tpl-hero h1 {
+  font-size: 48px;
+}
+@media (max-width: 576px) {
+  #landing.mt-tpl-hero h1 {
+    font-size: 32px;
   }
 }
 #landing.mt-font-hero .inner {

@@ -34,6 +34,8 @@ vm.create-context sandbox
 load-js = (f) ->
   if !fs.exists-sync(f) => throw new Error("#{path.relative process.cwd!, f} not found ( build the frontend first )")
   vm.run-in-context fs.read-file-sync(f, \utf8), sandbox, {filename: f}
+# core 用到 @xlfont/craft ( window.xfcraft )
+load-js path.join(web, 'node_modules/@xlfont/craft/index.js')
 load-js path.join(root, 'js/font-maker/core.js')
 for key in cfg.effects => load-js path.join(root, "js/font-maker/effects/#key.js")
 reg = sandbox.font-maker.effects
@@ -107,6 +109,7 @@ PAGE = """
 <script src="/assets/lib/@plotdb/opentype.js/main/dist/opentype.min.js"></script>
 <script src="/assets/lib/pathkit-wasm/main/pathkit.js"></script>
 <script src="/assets/lib/paper/main/paper-core.min.js"></script>
+<script src="/assets/lib/@xlfont/craft/main/index.min.js"></script>
 <script src="/js/font-maker/core.js"></script>
 #{keys.map(-> "<script src=\"/js/font-maker/effects/#it.js\"></script>").join('\n')}
 </body></html>"""
@@ -138,10 +141,11 @@ puppeteer.launch!
           ascii = [i for i from 32 til 127]
           ret = []
           jobs.reduce ((p, j) -> p.then ->
-            opentype.load(j.url).then (otf) ->
-              fontMaker.build {otf, key: j.key, codes: ascii, source: j.source, license: j.license, name: "Font Maker #{fontMaker.effects[j.key].name}"}
-            .then (font) ->
-              u8 = new Uint8Array font.toArrayBuffer!
+            # 原本的字型檔交給 core ( @xlfont/craft ) 修補, 保留字距
+            fetch(j.url).then((r) -> r.arrayBuffer!).then (buf) ->
+              fontMaker.build {buf, key: j.key, codes: ascii, source: j.source, license: j.license, name: "Font Maker #{fontMaker.effects[j.key].name}"}
+            .then (made) ->
+              u8 = new Uint8Array made.buffer
               s = ''
               for i from 0 til u8.length by 8192 => s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192))
               ret.push {key: j.key, b64: btoa(s)}

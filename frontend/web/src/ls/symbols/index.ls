@@ -1,6 +1,6 @@
 # 符號區頁面的互動 ( 頁面結構見 src/pug/symbols/_mixins.pug )
 #  - 點 .mt-sym ( data-c: 要複製的內容, data-n: 名稱 ) 就複製, 下方顯示提示, 並記入最近複製
-#  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 就只是不顯示
+#  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 時只記在這一頁
 #  - 最近複製與分類選單在 .mt-sym-bar ( 固定在畫面上方 ). 還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示
 #  - 分類選單 ( .mt-sym-spy ): 以 IntersectionObserver 標示目前捲到的分類 ( 不在 scroll 事件裡量位置 ), 點了捲到該分類 ( 扣掉固定的那列 )
 #  - 多行 ( ASCII 圖 ) / 很長的內容: 提示與最近複製改用等寬字型並縮小到放得下, 不列碼位
@@ -60,8 +60,16 @@
   esc = -> (it or '').replace /[&<>"]/g, -> {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[it]
 
   # 最近複製
-  load = -> try JSON.parse(localStorage.getItem(KEY) or '[]').filter(-> it and it.c) catch e => []
-  save = (list) -> try localStorage.setItem KEY, JSON.stringify(list) catch e
+  # localStorage 不能用 ( 無痕模式、封鎖網站資料等 ) 時記在這一頁 ( mem ), 換頁就沒了
+  mem = null
+  load = ->
+    if mem => return mem
+    try JSON.parse(localStorage.getItem(KEY) or '[]').filter(-> it and it.c) catch e => []
+  save = (list) ->
+    try
+      localStorage.setItem KEY, JSON.stringify(list)
+      if localStorage.getItem(KEY) != JSON.stringify(list) => mem := list
+    catch e => mem := list
   render-recent = ->
     if !recent => return
     list = load!
@@ -95,6 +103,7 @@
     render-recent!
   if recent => recent.querySelector(\.mt-sym-clear).addEventListener \click, ->
     try localStorage.removeItem KEY catch e
+    mem := null
     render-recent!
   render-recent!
 

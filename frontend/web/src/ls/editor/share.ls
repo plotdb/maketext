@@ -90,7 +90,7 @@ window.mt-share = share = do
   # from-d: t / s 不是由 index.ls 的舊參數處理套用的, 這裡套用
   apply: (q, from-d) ->
     if from-d and q.t? => maketext.editor.input "#{q.t}"
-    if from-d and q.s? and (n = document.querySelector '#font-size-slider .up.irs-input') =>
+    if from-d and q.s? and (n = document.querySelector '#font-size-slider .up.irs-input input') =>
       $(n).data(\ionRangeSlider)?update {from: +q.s}
       editor.update \fontSize, +q.s
     if q.bg => set-color \background, q.bg
@@ -102,7 +102,7 @@ window.mt-share = share = do
     mt-frame.set-opt \size, (q.sz or '')
     mt-frame.on-size?!
     for [k, name, id] in [[\lh, \lineHeight, \line-height-slider], [\ls, \letterSpacing, \letter-spacing-slider]] when q[k]? =>
-      $(document.querySelector "\##id .up.irs-input").data(\ionRangeSlider)?update {from: +q[k]}
+      $(document.querySelector "\##id .up.irs-input input").data(\ionRangeSlider)?update {from: +q[k]}
       editor.update name, +q[k]
     if q.ox? or q.oy? =>
       mt-frame.offset = {x: +q.ox or 0, y: +q.oy or 0}

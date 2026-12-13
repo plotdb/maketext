@@ -99,7 +99,12 @@ mixin symHero()
     .inner
       if page.key != "index"
         .subtitle: a(href=lurl("/" + section + "/")) #[i.fa.fa-th-large] #{S.ui("section")}
-      h1= t(page.h1 || page.name)
+      //- 「主標: 副標」的標題, 冒號後面換行縮小 ( 文字不變, 冒號只是不顯示 )
+      - var h1t = t(page.h1 || page.name), h1i = h1t.indexOf(": ")
+      if h1i > 0
+        h1 #{h1t.slice(0, h1i)}#[span.mt-h1-colon :] #[span.mt-h1-sub= h1t.slice(h1i + 2)]
+      else
+        h1= h1t
       .mt-effect-desc= t(page.desc)
       if block
         block

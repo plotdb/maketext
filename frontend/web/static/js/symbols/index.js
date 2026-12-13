@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, load, save, renderRecent, addRecent, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -97,8 +97,12 @@
       }[it];
     });
   };
+  mem = null;
   load = function(){
     var e;
+    if (mem) {
+      return mem;
+    }
     try {
       return JSON.parse(localStorage.getItem(KEY) || '[]').filter(function(it){
         return it && it.c;
@@ -111,9 +115,13 @@
   save = function(list){
     var e;
     try {
-      return localStorage.setItem(KEY, JSON.stringify(list));
+      localStorage.setItem(KEY, JSON.stringify(list));
+      if (localStorage.getItem(KEY) !== JSON.stringify(list)) {
+        return mem = list;
+      }
     } catch (e$) {
-      return e = e$;
+      e = e$;
+      return mem = list;
     }
   };
   renderRecent = function(it){
@@ -185,6 +193,7 @@
       } catch (e$) {
         e = e$;
       }
+      mem = null;
       return renderRecent();
     });
   }

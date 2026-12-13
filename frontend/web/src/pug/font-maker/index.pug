@@ -16,7 +16,7 @@ block vars
     });
     fmGroups.sort(function(a, b) { return a.order - b.order; });
     title = "Font Maker - Turn Any Free Font into a New Font Online · maketext.io";
-    description = "Remix free fonts into new ones with " + fmEffects.length + " effects like " + fmEffects.slice(0, 4).map(function(e) { return e.name.toLowerCase(); }).join(", ") + ". Preview with your words and download as OTF. Free, runs in your browser.";
+    description = "Remix free fonts into new ones with " + fmEffects.length + " effects like " + fmEffects.slice(0, 4).map(function(e) { return e.name.toLowerCase(); }).join(", ") + ". Preview with your words and download as TTF. Free, runs in your browser.";
     url = "https://maketext.io/font-maker/";
     webapp = "maketext.io Font Maker";
 //- 卡片的展示字型 ( 共約 750 KB ) 不先宣告: 卡片捲到附近才由 index.ls 載入 ( data-font )
@@ -60,7 +60,7 @@ block body
             p= e.desc
             span.btn.btn-action.fm-home-go Make this font #[i.fa.fa-angle-right]
     .fm-home-note
-      | Each preview uses the font that suits the effect best. On each effect page you can choose another font, tune the effect and download it as an OTF file.
+      | Each preview uses the font that suits the effect best. On each effect page you can choose another font, tune the effect and download it as a TTF file.
       | The fonts are free fonts under the SIL Open Font License or Apache License; the new font gets its own name and keeps the original license.
   include /modules/mt/footer.pug
 block script

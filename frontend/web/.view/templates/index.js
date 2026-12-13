@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Math, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, encodeURIComponent, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, mtSizes, mtTemplatePages, mtTemplates, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, tplKey, tplLink, tplList, tplPage, tplSize, url, version, webapp) {
+    (function (Array, JSON, Math, Object, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, encodeURIComponent, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, mtSizes, mtTemplatePages, mtTemplates, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, tplIcon, tplKey, tplLink, tplList, tplPage, tplSize, url, version, webapp) {
       pug_html = pug_html + "\u003C!DOCTYPE html\u003E";
 if(!libLoader) {
   libLoader = {
@@ -509,21 +509,39 @@ var tplLink = function(t) {
   return "/effect/" + t.effect + "/?edit=1&t=" + encodeURIComponent(t.text) + "&sz=" + t.size + "&pad=20" +
     (t.font ? "&font=" + encodeURIComponent(t.font) : "");
 };
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-cbad-mini mt-cbad-left\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003E" + (pug_escape(null == (pug_interp = tplKey ? tplSize(tplKey).w + " × " + tplSize(tplKey).h + " templates" : "text templates") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = tplPage ? tplPage.h1 : "Text Templates") ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = tplPage ? tplPage.intro : "Ready-made text for YouTube thumbnails, Instagram posts, stories, headers, banners and stickers. Pick one, type your own words and download it in the right size.") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"templates\"\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"mt-tpl-nav text-center\"\u003E\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey ? "btn-outline-dark" : "btn-dark"], [false,false,true]), false, true)+" href=\"\u002Ftemplates\u002F\"") + "\u003EAll\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-tpl-hero mt-cbad-mini mt-cbad-left\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E\u003Cdiv class=\"subtitle\"\u003E" + (pug_escape(null == (pug_interp = tplKey ? tplSize(tplKey).w + " × " + tplSize(tplKey).h + " templates" : "text templates") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Ch1\u003E" + (pug_escape(null == (pug_interp = tplPage ? tplPage.h1 : "Text Templates") ? "" : pug_interp)) + "\u003C\u002Fh1\u003E\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = tplPage ? tplPage.intro : "Ready-made text for YouTube thumbnails, Instagram posts, stories, headers, banners and stickers. Pick one, type your own words and download it in the right size.") ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv id=\"templates\"\u003E\u003Cdiv class=\"inner\"\u003E";
+var tplIcon = {"youtube-thumbnail": "fa-youtube-play", "instagram-post": "fa-instagram", "story": "fa-mobile", "twitch-banner": "fa-twitch", "sticker": "fa-sticky-note-o"};
+pug_html = pug_html + "\u003Cdiv class=\"mt-tpl-nav text-center\"\u003E\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey ? "btn-outline-dark" : "btn-dark"], [false,false,true]), false, true)+" href=\"\u002Ftemplates\u002F\"") + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E All\u003C\u002Fa\u003E";
 // iterate mtSizes.filter(function(s) { return s.page; })
 ;(function(){
   var $$obj = mtSizes.filter(function(s) { return s.page; });
   if ('number' == typeof $$obj.length) {
       for (var pug_index8 = 0, $$l = $$obj.length; pug_index8 < $$l; pug_index8++) {
         var s = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey == s.key ? "btn-dark" : "btn-outline-dark"], [false,false,true]), false, true)+pug_attr("href", "/templates/" + s.key + "/", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey == s.key ? "btn-dark" : "btn-outline-dark"], [false,false,true]), false, true)+pug_attr("href", "/templates/" + s.key + "/", true, true)) + "\u003E";
+if (s.key == "x-header") {
+pug_mixins["x-icon"]();
+}
+else
+if (tplIcon[s.key]) {
+pug_html = pug_html + "\u003Ci" + (pug_attr("class", pug_classes(["fa",tplIcon[s.key]], [false,true]), false, true)) + "\u003E\u003C\u002Fi\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index8 in $$obj) {
       $$l++;
       var s = $$obj[pug_index8];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey == s.key ? "btn-dark" : "btn-outline-dark"], [false,false,true]), false, true)+pug_attr("href", "/templates/" + s.key + "/", true, true)) + "\u003E" + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["btn","btn-sm",tplKey == s.key ? "btn-dark" : "btn-outline-dark"], [false,false,true]), false, true)+pug_attr("href", "/templates/" + s.key + "/", true, true)) + "\u003E";
+if (s.key == "x-header") {
+pug_mixins["x-icon"]();
+}
+else
+if (tplIcon[s.key]) {
+pug_html = pug_html + "\u003Ci" + (pug_attr("class", pug_classes(["fa",tplIcon[s.key]], [false,true]), false, true)) + "\u003E\u003C\u002Fi\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = s.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
@@ -744,7 +762,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.thumbnail :
         typeof thumbnail !== 'undefined' ? thumbnail : undefined, "title" in locals_for_with ?
         locals_for_with.title :
-        typeof title !== 'undefined' ? title : undefined, "tplKey" in locals_for_with ?
+        typeof title !== 'undefined' ? title : undefined, "tplIcon" in locals_for_with ?
+        locals_for_with.tplIcon :
+        typeof tplIcon !== 'undefined' ? tplIcon : undefined, "tplKey" in locals_for_with ?
         locals_for_with.tplKey :
         typeof tplKey !== 'undefined' ? tplKey : undefined, "tplLink" in locals_for_with ?
         locals_for_with.tplLink :

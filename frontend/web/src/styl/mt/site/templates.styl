@@ -11,6 +11,21 @@
     margin-bottom: 24px
     .btn
       margin: 0 4px 8px
+      .fa, .mt-x-icon
+        margin-right: 6px
+      .mt-x-icon
+        display: inline-block
+        vertical-align: -2px
+      .fa-youtube-play
+        color: #f00
+      .fa-instagram
+        color: #d62976
+      .fa-twitch
+        color: #9146ff
+    // 選中的 ( 深底 ) 圖示用原本的白色
+    .btn-dark
+      .fa
+        color: inherit
   .mt-tpl-grid
     columns: 4
     column-gap: 16px
@@ -51,6 +66,15 @@
       display: block
       span
         display: block
+
+// 樣版頁的頂部: 標題縮小 ( 一般效果頁的 h1 很大, 樣版頁的標題較長 )
+#landing.mt-tpl-hero
+  h1
+    font-size: 48px
+@media(max-width: 576px)
+  #landing.mt-tpl-hero
+    h1
+      font-size: 32px
 
 // 字型頁 ( /font/, /font/<slug>/, src/pug/font/ ). 預覽用 @font-face "mt-font-preview" ( 頁面的 head )
 // 單一字型頁的頂部: 標題縮小, 主體是框起來的預覽, 右邊是下載

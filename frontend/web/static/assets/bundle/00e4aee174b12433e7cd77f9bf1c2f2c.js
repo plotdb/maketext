@@ -54,9 +54,16 @@ window.mtTextLines = function(node){
 };
 history.scrollRestoration = 'manual';
 $(document).ready(function(){
-  var svgHtml, editor, gallery, updateText, scrollto, landingInput, hasStar, galleryRows, initSlider, initColorpicker, openEffect, clusterize, onScroll, scrollPending, maketext, queries, i$, ref$, len$, ref1$, id, name, opt, d;
+  var svgHtml, stageBg, editor, gallery, updateText, scrollto, landingInput, hasStar, galleryRows, initSlider, initColorpicker, openEffect, clusterize, onScroll, scrollPending, maketext, queries, i$, ref$, len$, ref1$, id, name, opt, d;
   svgHtml = function(e){
     return e.html.replace("<svg", "<svg width='100%' height='100%'");
+  };
+  stageBg = function(){
+    var ed, svg, c;
+    ed = document.querySelector('#editor');
+    svg = document.querySelector('#cooltext svg');
+    c = svg && document.body.classList.contains('editing') ? getComputedStyle(svg).backgroundColor : '';
+    return ed.style.background = !c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent' ? '' : c;
   };
   window.editor = editor = {
     effects: effects,
@@ -69,7 +76,8 @@ $(document).ready(function(){
       if (!v) {
         svg = document.querySelector('#cooltext svg');
         svg.parentNode.removeChild(svg);
-        return document.querySelector('#cooltext').style.height = '';
+        document.querySelector('#cooltext').style.height = '';
+        return stageBg();
       }
     },
     config: {
@@ -245,6 +253,7 @@ $(document).ready(function(){
       this.effects[effects.type].js.watch(this.config.cur, this.config.old, svg);
       if (name === 'background') {
         svg.style.background = value;
+        stageBg();
       }
       if (name === 'fontSize') {
         Array.from(svg.querySelectorAll('text')).map(function(it){
@@ -506,7 +515,10 @@ $(document).ready(function(){
         n.parentNode.querySelector('.inner').style.background = '';
       }
     }
-    return (ref$ = window.mtFrames) != null ? ref$.reset() : void 8;
+    if ((ref$ = window.mtFrames) != null) {
+      ref$.reset();
+    }
+    return stageBg();
   };
   gallery.curCols = gallery.cols();
   clusterize = new Clusterize({
@@ -629,7 +641,7 @@ $(document).ready(function(){
   queries.filter(function(it){
     return it[0] === 's' && !isNaN(+it[1]);
   }).slice(0, 1).map(function(it){
-    return $('#font-size-slider .up.irs-input').val(+it[1]);
+    return $('#font-size-slider .up.irs-input input').val(+it[1]);
   });
   Array.from(document.querySelectorAll('input[data-toggle="colorpicker"]')).map(function(it){
     return new ldcolorpicker(it);
@@ -652,12 +664,12 @@ $(document).ready(function(){
     ]
   ]).length; i$ < len$; ++i$) {
     ref1$ = ref$[i$], id = ref1$[0], name = ref1$[1], opt = ref1$[2];
-    if (!(d = document.querySelector("#" + id + " .up.irs-input"))) {
+    if (!(d = document.querySelector("#" + id + " .up.irs-input input"))) {
       continue;
     }
     (fn$.call(this, name, d, opt));
   }
-  Array.from(document.querySelectorAll('#font-size-slider .up.irs-input')).map(function(d, i){
+  Array.from(document.querySelectorAll('#font-size-slider .up.irs-input input')).map(function(d, i){
     var v, x$;
     editor.update('fontSize', v = +d.value || 64);
     x$ = $(d);
@@ -1644,7 +1656,7 @@ window.mtShare = share = {
     if (fromD && q.t != null) {
       maketext.editor.input(q.t + "");
     }
-    if (fromD && q.s != null && (n = document.querySelector('#font-size-slider .up.irs-input'))) {
+    if (fromD && q.s != null && (n = document.querySelector('#font-size-slider .up.irs-input input'))) {
       if ((ref$ = $(n).data('ionRangeSlider')) != null) {
         ref$.update({
           from: +q.s
@@ -1676,7 +1688,7 @@ window.mtShare = share = {
     for (i$ = 0, len$ = (ref2$ = [['lh', 'lineHeight', 'line-height-slider'], ['ls', 'letterSpacing', 'letter-spacing-slider']]).length; i$ < len$; ++i$) {
       ref3$ = ref2$[i$], k = ref3$[0], name = ref3$[1], id = ref3$[2];
       if (q[k] != null) {
-        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input")).data('ionRangeSlider')) != null) {
+        if ((ref3$ = $(document.querySelector("#" + id + " .up.irs-input input")).data('ionRangeSlider')) != null) {
           ref3$.update({
             from: +q[k]
           });
@@ -2952,7 +2964,7 @@ window.mtFrames = frames = {
       } else if (k === 'background') {
         mtShare.setColor(k, v);
       } else if (SLIDERS[k]) {
-        if ((ref1$ = $(document.querySelector("#" + SLIDERS[k] + " .up.irs-input")).data('ionRangeSlider')) != null) {
+        if ((ref1$ = $(document.querySelector("#" + SLIDERS[k] + " .up.irs-input input")).data('ionRangeSlider')) != null) {
           ref1$.update({
             from: +v
           });

@@ -53,6 +53,8 @@ pick = (f, w, style = \normal) ->
 sandbox = {Math, JSON, console}
 sandbox.window = sandbox
 vm.create-context sandbox
+# core 用到 @xlfont/craft ( window.xfcraft )
+vm.run-in-context fs.read-file-sync(path.join(root, '../node_modules/@xlfont/craft/index.js'), \utf8), sandbox
 for f in ['js/font-maker/core.js', "js/font-maker/effects/#key.js"] => vm.run-in-context fs.read-file-sync(path.join(root, f), \utf8), sandbox
 def = sandbox.font-maker.effects[key].font
 if opt.fonts
@@ -86,6 +88,7 @@ h1 { font-size: 18px; margin: 0 0 4px } .sum { color: #555; margin-bottom: 12px 
 <script src="/assets/lib/@xlfont/load/main/index.min.js"></script>
 <script src="/assets/lib/pathkit-wasm/main/pathkit.js"></script>
 <script src="/assets/lib/paper/main/paper-core.min.js"></script>
+<script src="/assets/lib/@xlfont/craft/main/index.min.js"></script>
 <script src="/js/font-maker/core.js"></script>
 <script src="/js/font-maker/effects/#key.js"></script>
 </body></html>"""
@@ -194,14 +197,18 @@ run-check = (key, list, params-over, lib, audition, ref-sw, sample) ->
   perf = []
   build = (f, text) ->
     t0 = performance.now!
+    # 同效果頁: 不分割的字型用原本的字型檔 ( 修補, 保留字距與連字 ), 分割的用合併的 opentype.js 字型
+    otf = null
     open-font(f)
       .then (x) -> otf-of x, f, (text or '') + ASCII
-      .then (otf) ->
+      .then (o) ->
+        otf := o
+        if f.xl => {otf} else fetch(LINKS + encodeURI("#{f.name}/#{f.style}/#{f.weight}") + '.ttf').then((r) -> r.arrayBuffer!).then (buf) -> {buf}
+      .then (src) ->
         codes = if text => Array.from(new Set(Array.from(text + ASCII).map -> it.codePointAt 0)) else null
-        fm.build {otf, key, params: fm.adapt(key, base-params, if ref-sw => fm.ratio(fm.weight(otf), ref-sw) else 1), codes, source: "#{f.name} #{f.weight}", license: 'OFL'}
-      .then (font) ->
-        buf = font.toArrayBuffer!
-        perf.push {font: f.name, mode: (if text => 'text' else 'full'), glyphs: font.glyphs.length - 1, kb: Math.round(buf.byteLength / 1024), ms: Math.round(performance.now! - t0)}
+        fm.build Object.assign(src, {key, params: fm.adapt(key, base-params, if ref-sw => fm.ratio(fm.weight(otf), ref-sw) else 1), codes, source: "#{f.name} #{f.weight}", license: 'OFL'})
+      .then (ret) ->
+        perf.push {font: f.name, mode: (if text => 'text' else 'full'), glyphs: ret.glyphs - 1, kb: Math.round(ret.size / 1024), ms: Math.round(performance.now! - t0)}
       .catch (e) -> perf.push {font: f.name, error: '' + (e.message or e)}
   fm.init lib
     .then -> step 0

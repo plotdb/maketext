@@ -7,6 +7,15 @@ history.scrollRestoration = \manual
 # 效果本體 ( svg 與 watch ) 在需要即時 render 時才以 mteffect.load 載入.
 svg-html = (e) -> e.html.replace "<svg", "<svg width='100%' height='100%'"
 
+# 編輯時整個預覽區 ( #editor ) 塗成圖的背景色. 背景有圖樣的效果 ( confetti / galaxy 等 ) 用很大的矩形鋪圖樣,
+# 預覽的 svg 不裁切 ( 匯出範圍與放大的字可能超出預覽的高度, editor.styl ), 圖樣會蓋滿整個預覽區;
+# 只有 svg 本身 ( 一條 ) 有背景色的話, 看起來像圖樣溢出背景. 背景透明 ( font to svg 等 ) 時維持白底
+stage-bg = ->
+  ed = document.querySelector \#editor
+  svg = document.querySelector '#cooltext svg'
+  c = if svg and document.body.classList.contains(\editing) => getComputedStyle(svg).backgroundColor else ''
+  ed.style.background = if !c or c == 'rgba(0, 0, 0, 0)' or c == \transparent => '' else c
+
 window.editor = editor = do
   effects: effects
   toggle: (v) ->
@@ -17,6 +26,7 @@ window.editor = editor = do
       svg.parentNode.removeChild svg
       # 預覽高度可能被匯出範圍撐高過 ( layout.ls 的 fit )
       document.querySelector('#cooltext').style.height = ''
+      stage-bg!
   config: cur: {fontSize: 64}, old: {}
 
 # gallery 的分段更新:
@@ -109,7 +119,7 @@ editor.update = (name, value) ->
   svg = document.querySelector('#cooltext svg')
   if document.body.classList.contains \editing =>
     @effects[effects.type].js.watch @config.cur, @config.old, svg
-    if name == \background => svg.style.background = value
+    if name == \background => svg.style.background = value; stage-bg!
     if name == \fontSize => Array.from(svg.querySelectorAll(\text)).map -> it.style.fontSize = "#{value}px"
     # 行距 ( em ): 重排各行的 tspan; 字距 ( em ): 0 時用效果自己的設定
     if name == \lineHeight =>
@@ -278,6 +288,7 @@ open-effect = (type, e) ->
       n.parentNode.querySelector(\.inner).style.background = ''
   # 多張圖 ( frames.ls ) 回到一張
   window.mt-frames?reset!
+  stage-bg!
 
 
 
@@ -374,7 +385,7 @@ queries
 queries
   .filter(-> it.0 == \s and !isNaN(+it.1))
   .slice(0,1)
-  .map -> $('#font-size-slider .up.irs-input').val +it.1
+  .map -> $('#font-size-slider .up.irs-input input').val +it.1
 
 # 新版 ldcolorpicker 沒有自動掃描的 init, 逐一建立 ( 設定由 input 上的 data-* 屬性讀取 )
 Array.from(document.querySelectorAll 'input[data-toggle="colorpicker"]').map -> new ldcolorpicker it
@@ -384,14 +395,14 @@ for [id, name, opt] in [
   [\line-height-slider, \lineHeight, {min: 0.6, max: 3, step: 0.05, from: 1.2}]
   [\letter-spacing-slider, \letterSpacing, {min: -0.2, max: 1, step: 0.01, from: 0}]
 ]
-  if !(d = document.querySelector "\##id .up.irs-input") => continue
+  if !(d = document.querySelector "\##id .up.irs-input input") => continue
   let name, d, opt
     editor.update name, opt.from
     $(d)
       ..val opt.from
       ..ionRangeSlider opt <<< onChange: (data) -> editor.update name, data.from
 
-Array.from(document.querySelectorAll('#font-size-slider .up.irs-input')).map (d,i) ->
+Array.from(document.querySelectorAll('#font-size-slider .up.irs-input input')).map (d,i) ->
   editor.update \fontSize, (v = (+d.value or 64))
   $(d)
     ..val v

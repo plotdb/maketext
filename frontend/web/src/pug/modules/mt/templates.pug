@@ -12,18 +12,24 @@ include /modules/mt/template-list.pug
     return "/effect/" + t.effect + "/?edit=1&t=" + encodeURIComponent(t.text) + "&sz=" + t.size + "&pad=20" +
       (t.font ? "&font=" + encodeURIComponent(t.font) : "");
   };
-#landing.text-center.mt-effect-hero.mt-cbad-mini.mt-cbad-left
+#landing.text-center.mt-effect-hero.mt-tpl-hero.mt-cbad-mini.mt-cbad-left
   include /modules/mt/carbon.pug
   .inner
     .subtitle= tplKey ? tplSize(tplKey).w + " × " + tplSize(tplKey).h + " templates" : "text templates"
     h1= tplPage ? tplPage.h1 : "Text Templates"
     .mt-effect-desc= tplPage ? tplPage.intro : "Ready-made text for YouTube thumbnails, Instagram posts, stories, headers, banners and stickers. Pick one, type your own words and download it in the right size."
 #templates: .inner
-  //- 尺寸的篩選: 連到各入口頁
+  //- 尺寸的篩選: 連到各入口頁. 圖示是各平台的 logo ( Font Awesome 4.7; X 的新 logo 4.7 沒有, 用 +x-icon )
+  - var tplIcon = {"youtube-thumbnail": "fa-youtube-play", "instagram-post": "fa-instagram", "story": "fa-mobile", "twitch-banner": "fa-twitch", "sticker": "fa-sticky-note-o"};
   .mt-tpl-nav.text-center
-    a.btn.btn-sm(href="/templates/",class=tplKey ? "btn-outline-dark" : "btn-dark") All
+    a.btn.btn-sm(href="/templates/",class=tplKey ? "btn-outline-dark" : "btn-dark") #[i.fa.fa-th-large] All
     each s in mtSizes.filter(function(s) { return s.page; })
-      a.btn.btn-sm(href="/templates/" + s.key + "/",class=tplKey == s.key ? "btn-dark" : "btn-outline-dark")= s.name
+      a.btn.btn-sm(href="/templates/" + s.key + "/",class=tplKey == s.key ? "btn-dark" : "btn-outline-dark")
+        if s.key == "x-header"
+          +x-icon
+        else if tplIcon[s.key]
+          i.fa(class=tplIcon[s.key])
+        | #{s.name}
   .mt-tpl-grid
     each t in tplList
       a.mt-tpl-card(href=tplLink(t))

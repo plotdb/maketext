@@ -48,7 +48,7 @@ window.mtFrames = frames = {
       } else if (k === 'background') {
         mtShare.setColor(k, v);
       } else if (SLIDERS[k]) {
-        if ((ref1$ = $(document.querySelector("#" + SLIDERS[k] + " .up.irs-input")).data('ionRangeSlider')) != null) {
+        if ((ref1$ = $(document.querySelector("#" + SLIDERS[k] + " .up.irs-input input")).data('ionRangeSlider')) != null) {
           ref1$.update({
             from: +v
           });

@@ -1,5 +1,5 @@
 (function(){
-  var root, $, fm, XFLBASE, LINKS, ASCII, i, key, effect, params, st, refSw, adaptOn, eff, selWeight, btnItalic, input, LARGE, COMMON, charset, setCharset, LICENSES, preview, status, say, loading, fonts, styleName, fontsReady, openFont, otfOf, pickStyle, italic, findStyle, syncItalic, setFont, loadFont, chooser, getChooser, toSvg, WEIGHTTEXT, measure, renderId, render, stage, ref$, SIZEMIN, SIZEMAX, SIZEAUTO, size, auto, sizeSlider, fit, draw, debouncedRender, paramsBox, sliders, i$, n, v, resetBtn, side, save, curCodes, sourceName, busy, samples, drawSample, io;
+  var root, $, fm, XFLBASE, LINKS, ASCII, i, key, effect, params, st, refSw, adaptOn, eff, selWeight, btnItalic, input, LARGE, COMMON, charset, setCharset, LICENSES, preview, status, say, loading, fonts, styleName, fontsReady, fontUrl, openFont, otfOf, pickStyle, italic, findStyle, syncItalic, setFont, loadFont, chooser, getChooser, toSvg, WEIGHTTEXT, measure, renderId, render, stage, ref$, SIZEMIN, SIZEMAX, SIZEAUTO, size, auto, sizeSlider, fit, draw, debouncedRender, paramsBox, sliders, i$, n, v, resetBtn, side, save, curCodes, sourceName, busy, samples, drawSample, io;
   root = document.getElementById('fm');
   $ = function(s){
     return root.querySelector(s);
@@ -125,11 +125,12 @@
     }
     return fonts;
   });
+  fontUrl = function(f, s){
+    return LINKS + encodeURI(f.name + "/" + s.style + "/" + s.weight) + (s.xl ? '' : '.ttf');
+  };
   openFont = function(f, s){
-    var url;
-    url = LINKS + encodeURI(f.name + "/" + s.style + "/" + s.weight) + (s.xl ? '' : '.ttf');
     return xfl.load({
-      path: url,
+      path: fontUrl(f, s),
       name: "fm-" + f.slug + "-" + s.style + "-" + s.weight
     });
   };
@@ -480,7 +481,7 @@
     var a, url;
     a = document.createElement('a');
     a.href = url = URL.createObjectURL(new Blob([buf], {
-      type: 'font/otf'
+      type: 'font/ttf'
     }));
     a.download = name;
     document.body.appendChild(a);
@@ -523,7 +524,7 @@
   });
   busy = false;
   $('.fm-download').addEventListener('click', function(){
-    var text, t0, f;
+    var text, t0, f, src;
     if (busy || !st.xfl) {
       return;
     }
@@ -532,9 +533,25 @@
     text = input.value;
     t0 = performance.now();
     f = st.font;
-    return otfOf(st.xfl, st.xl, text + ASCII).then(function(otf){
-      return fm.build({
-        otf: otf,
+    src = st.xl
+      ? otfOf(st.xfl, st.xl, text + ASCII).then(function(otf){
+        return {
+          otf: otf
+        };
+      })
+      : fetch(fontUrl(f, st.style)).then(function(r){
+        if (r.ok) {
+          return r.arrayBuffer();
+        } else {
+          return Promise.reject(new Error("can't load the font ( " + r.status + " )"));
+        }
+      }).then(function(buf){
+        return {
+          buf: buf
+        };
+      });
+    return src.then(function(o){
+      return fm.build(import$(o, {
         key: key,
         params: eff(),
         codes: curCodes(),
@@ -543,19 +560,22 @@
         progress: function(i, n){
           return say("Making your font ... " + i + " / " + n);
         }
-      });
-    }).then(function(font){
+      }));
+    }).then(function(ret){
       var buf, fam, ff;
-      buf = font.toArrayBuffer();
-      fam = font.names.fontFamily.en;
-      save(buf, fam.replace(/\s+/g, '') + '.otf');
+      buf = ret.buffer;
+      fam = ret.family;
+      save(buf, fam.replace(/\s+/g, '') + '.ttf');
       if (window.gtag) {
         gtag('event', 'download', {
-          format: 'otf',
+          format: 'ttf',
           from: 'font_maker',
           effect: key,
           font: f.name
         });
+      }
+      if (ret.errors.length) {
+        console.warn("[font-maker] " + ret.errors.length + " glyphs left empty:", ret.errors.slice(0, 5));
       }
       ff = new FontFace(fam, buf);
       ff.load().then(function(){
@@ -564,7 +584,7 @@
         $('.fm-try').textContent = text || 'ANY TEXT ANY PLACE';
         return root.classList.add('fm-has-try');
       });
-      return say("Done: " + fam + ", " + (font.glyphs.length - 1) + " characters, " + Math.round(buf.byteLength / 1024) + " KB, " + ((performance.now() - t0) / 1000).toFixed(1) + "s");
+      return say("Done: " + fam + ", " + (ret.glyphs - 1) + " glyphs, " + Math.round(buf.byteLength / 1024) + " KB, " + ((performance.now() - t0) / 1000).toFixed(1) + "s");
     })['catch'](function(e){
       console.warn(e);
       return say("Failed to make the font: " + (e.message || e));

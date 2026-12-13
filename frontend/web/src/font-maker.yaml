@@ -20,7 +20,7 @@ groups:
     effects: [jelly, bubble, soft, slim, wave, taper, bulge, twist, melt]
   - key: cut
     label: Cut & Texture
-    effects: [slice, sunset, stencil, rough, crack, split, spray, notch]
+    effects: [slice, sunset, stencil, rough, crack, split, spray, notch, ransom]
 effects:
   - pearl
   - block
@@ -58,3 +58,4 @@ effects:
   - hatch
   - spray
   - notch
+  - ransom

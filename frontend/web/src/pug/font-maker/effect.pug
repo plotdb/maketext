@@ -2,14 +2,14 @@
 //- Font Maker 的效果頁 /font-maker/<slug>/ ( backend/maketext/index.ls ).
 //- locals: effect ( static/js/font-maker/meta.json 的一筆, 由 tool/maketext/build-font-maker.ls 從效果檔整理 ),
 //- effects ( 全部效果, 依 src/font-maker.yaml 的順序 ), showcase ( 預設的展示字型 ).
-//- 第一個畫面是工具 ( .fm-app, 佔滿畫面 ): 字型 / 預覽大小 / 預覽文字 / 參數, 即時預覽, 下方產生並下載字型檔 ( .otf ).
+//- 第一個畫面是工具 ( .fm-app, 佔滿畫面 ): 字型 / 預覽大小 / 預覽文字 / 參數, 即時預覽, 下方產生並下載字型檔 ( .ttf ).
 //- 往下是這個效果的說明: 特色, 範例 ( 捲到時才畫 ), 做法. 互動見 src/ls/font-maker/tool.ls, 效果見 core.ls 與 effects/<key>.ls
 extends /modules/mt/base.pug
 block vars
   -
     var fm = effect, fmEffects = effects, fmShowcase = showcase;
     title = fm.name + " Font Generator - Make a " + fm.name + " Font from Any Free Font · maketext.io";
-    description = fm.desc + " Choose from 250 free fonts, preview with your text and download it as an OTF font file. Free, runs in your browser.";
+    description = fm.desc + " Choose from 250 free fonts, preview with your text and download it as a TTF font file. Free, runs in your browser.";
     url = "https://maketext.io/font-maker/" + fm.slug + "/";
     webapp = "maketext.io " + fm.name + " Font Generator";
     //- 頁尾的其它效果: 清單裡接在這個效果後面的 12 個 ( 繞回開頭 )
@@ -70,7 +70,7 @@ block body
               a.dropdown-item(href="#",data-value="full") Whole font#[span.fm-charset-count]
               a.dropdown-item(href="#",data-value="common") Common characters ( Latin letters, accents, punctuation )
               a.dropdown-item(href="#",data-value="text") Only the preview text ( + A-Z, 0-9 )
-          button.btn.btn-dark.fm-download(type="button") #[i.fa.fa-download] Download font ( .otf )
+          button.btn.btn-dark.fm-download(type="button") #[i.fa.fa-download] Download font ( .ttf )
           button.btn.btn-link.fm-license-btn(type="button",data-toggle="modal",data-target="#fm-license-modal") #[i.fa.fa-question-circle] About license
       .fm-try-box
         small Try it: this text uses the font file you just downloaded. Click to edit.
@@ -122,9 +122,11 @@ block body
         | #[a(href="https://github.com/opentypejs/opentype.js",target="_blank",rel="noopener") opentype.js],
         | the outline of every character is changed by the effect, using
         | #[a(href="https://skia.org/docs/user/modules/pathkit/",target="_blank",rel="noopener") PathKit] ( Skia's path engine in WebAssembly ) where it needs to,
-        | and the new outlines are written into a new OpenType font file that you can install like any other font.
+        | and the new outlines are written back into the font file with
+        | #[a(href="https://github.com/xlfont/craft",target="_blank",rel="noopener") @xlfont/craft], our open source font toolkit.
+        | Only the outlines change: kerning, ligatures and other features of the original font are kept, and you can install the new font like any other.
       p
-        | Chinese and other large fonts are stored in parts, so for them the new font only includes the characters in the preview text ( plus basic letters and digits ).
+        | Chinese and other large fonts are stored in parts, so for them the new font only includes the characters in the preview text ( plus basic letters and digits ), without kerning and ligatures.
       h3 License
       p
         | All fonts here are free under the SIL Open Font License or the Apache License. The new font
@@ -146,6 +148,8 @@ block script
   //- 路徑合成 ( core.ls 的 bool ): 只有宣告 needs paper 的效果才載入
   if (fm.needs || []).indexOf("paper") >= 0
     +script("/assets/lib/paper/main/paper-core.min.js")
+  //- 外框工具與字型的讀寫 ( github.com/xlfont/craft ), core.ls 用到
+  +script("/assets/lib/@xlfont/craft/main/index.min.js")
   +script("/js/font-maker/core.js")
   +script("/js/font-maker/effects/" + fm.key + ".js")
   +script("/js/font-maker/tool.js")

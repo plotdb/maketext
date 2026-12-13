@@ -34,7 +34,7 @@ window.mt-frames = frames = do
         if (n = document.querySelector '#editor input[name=background]') => n.parentNode.querySelector(\.inner).style.background = ''
       else if k == \background => mt-share.set-color k, v
       else if SLIDERS[k] =>
-        $(document.querySelector "\##{SLIDERS[k]} .up.irs-input").data(\ionRangeSlider)?update {from: +v}
+        $(document.querySelector "\##{SLIDERS[k]} .up.irs-input input").data(\ionRangeSlider)?update {from: +v}
         editor.update k, +v
       else mt-share.set-param k, v
     if s.font != mt-font.override => mt-font.set-override s.font

@@ -3056,6 +3056,107 @@
     "label": "Cut & Texture",
     "order": 3
    }
+  },
+  {
+   "key": "ransom",
+   "version": 1,
+   "needs": [
+    "paper"
+   ],
+   "font": {
+    "name": "Archivo Black",
+    "weight": "400",
+    "style": "normal",
+    "label": "Archivo Black",
+    "license": "OFL",
+    "sw": 0.16491
+   },
+   "slug": "ransom-note",
+   "name": "Ransom Note",
+   "zh": "怪盜剪貼",
+   "desc": "Cuts every letter out as its own tile and pastes them slightly crooked, like a ransom note or a phantom thief's calling card.",
+   "features": [
+    "Every letter sits on its own black tile with the letter cut out, tilted and shifted a little, like words clipped from magazines.",
+    "Some tiles are white with a black frame instead, so the line looks pasted together from different sources.",
+    "Tilt and Jitter set how crooked and uneven the tiles are; set both to 0 for neat, even tiles.",
+    "Each character always gets the same tilt, so the font stays consistent wherever you type it."
+   ],
+   "how": "The program measures each glyph and draws a tile around it with a random margin on each side. For a black tile the letter is cut out of the tile, for a framed tile the letter stays black inside an outline. The tile and letter are then rotated and shifted together, using a random seed taken from the character, and scaled down if needed so neighbouring tiles don't overlap.",
+   "samples": [
+    {
+     "font": "Archivo Black",
+     "weight": "400",
+     "text": "NOTICE",
+     "caption": "Archivo Black, default settings"
+    },
+    {
+     "font": "Dela Gothic One",
+     "weight": "400",
+     "text": "Phantom",
+     "params": {
+      "tilt": 10,
+      "frame": 40
+     },
+     "caption": "Dela Gothic One, more tilt and more framed tiles"
+    },
+    {
+     "font": "Taipei Sans TC",
+     "weight": "700",
+     "text": "南去經三國",
+     "params": {
+      "pad": 80
+     },
+     "caption": "Taipei Sans TC Bold"
+    }
+   ],
+   "params": {
+    "pad": {
+     "name": "Margin",
+     "min": 20,
+     "max": 200,
+     "step": 1,
+     "value": 70,
+     "unit": "‰"
+    },
+    "tilt": {
+     "name": "Tilt",
+     "min": 0,
+     "max": 20,
+     "step": 1,
+     "value": 6,
+     "unit": "°"
+    },
+    "jitter": {
+     "name": "Jitter",
+     "min": 0,
+     "max": 150,
+     "step": 1,
+     "value": 40,
+     "unit": "‰"
+    },
+    "frame": {
+     "name": "Framed tiles",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "value": 20,
+     "unit": "%"
+    },
+    "border": {
+     "name": "Frame width",
+     "min": 10,
+     "max": 80,
+     "step": 1,
+     "value": 35,
+     "unit": "‰"
+    }
+   },
+   "card": "c51d2822",
+   "group": {
+    "key": "cut",
+    "label": "Cut & Texture",
+    "order": 3
+   }
   }
  ]
 }
