@@ -152,7 +152,6 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
-      "frontend/web/src/pug/lab/font-remix/index.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
@@ -216,7 +215,6 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
-      "frontend/web/src/pug/lab/font-remix/index.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
@@ -289,7 +287,6 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
-      "frontend/web/src/pug/lab/font-remix/index.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
@@ -725,7 +722,6 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
-      "frontend/web/src/pug/lab/font-remix/index.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
@@ -780,7 +776,7 @@
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=8035cc80e3a5",
+    "url": "/js/symbols/index.js?v=0059bffbb623",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -794,7 +790,7 @@
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=de6a269e63af",
+    "url": "/js/symbols/index.min.js?v=e67a4e21af40",
     "refs": [],
     "generations": []
   },

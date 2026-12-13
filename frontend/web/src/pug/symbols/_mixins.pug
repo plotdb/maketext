@@ -46,6 +46,7 @@ mixin symInit()
         groups: {en: "Categories", "zh-tw": "分類", ja: "カテゴリ", ko: "분류", th: "หมวดหมู่"},
         empty: {en: "Click a symbol to copy it. Copied symbols show up here.", "zh-tw": "點一下符號就會複製, 複製過的會列在這裡.", ja: "記号をクリックするとコピーされ、ここに表示されます.", ko: "기호를 클릭하면 복사되고 여기에 표시됩니다.", th: "คลิกที่สัญลักษณ์เพื่อคัดลอก แล้วจะแสดงที่นี่"},
         recent: {en: "Recently copied", "zh-tw": "最近複製", ja: "最近コピーした記号", ko: "최근 복사", th: "คัดลอกล่าสุด"},
+        all: {en: "Copy all", "zh-tw": "全部複製", ja: "すべてコピー", ko: "모두 복사", th: "คัดลอกทั้งหมด"},
         clear: {en: "Clear", "zh-tw": "清除", ja: "消去", ko: "지우기", th: "ล้าง"},
         copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました", ko: "복사됨", th: "คัดลอกแล้ว"},
         failed: {en: "Copy failed, please select and copy it manually", "zh-tw": "無法複製, 請手動選取複製", ja: "コピーできませんでした. 手動で選択してコピーしてください", ko: "복사하지 못했습니다. 직접 선택해 복사하세요", th: "คัดลอกไม่สำเร็จ กรุณาเลือกและคัดลอกเอง"},
@@ -130,7 +131,9 @@ mixin symRecent()
     b.mt-sym-recent-t= S.ui("recent")
     .mt-sym-recent-list
     span.mt-sym-recent-empty= S.ui("empty")
-    button.btn.btn-sm.btn-link.mt-sym-clear(type="button")= S.ui("clear")
+    //- 全部複製: 依列出的順序, 以空白隔開 ( 有多行的圖時改為換行 )
+    button.btn.btn-sm.btn-link.mt-sym-clear.mt-sym-all(type="button")= S.ui("all")
+    button.btn.btn-sm.btn-link.mt-sym-clear.mt-sym-reset(type="button")= S.ui("clear")
 
 //- 一組符號. g: {key, name, desc, layout, items}; level: 標題層級 ( 預設 2 ); prefix: 錨點前綴 ( 總表用, 避免重複 )
 mixin symGroup(g, level, prefix)

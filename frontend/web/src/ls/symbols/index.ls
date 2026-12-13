@@ -101,7 +101,16 @@
     list = [{c, n}] ++ load!.filter(-> it.c != c)
     save list.slice(0, MAX)
     render-recent!
-  if recent => recent.querySelector(\.mt-sym-clear).addEventListener \click, ->
+  if recent => recent.querySelector(\.mt-sym-all)?.addEventListener \click, ->
+    list = load!
+    if !list.length => return
+    c = list.map(-> it.c).join(if list.some(-> is-ml it.c) => '\n' else ' ')
+    copy(c)
+      .then ->
+        cls = if is-ml(c) => "is-ml#{if FW.test c => ' is-fw' else ''}" else \is-long
+        show-toast "<span class=\"mt-sym-toast-c\">#{esc c}</span><span class=\"mt-sym-toast-t\"><b>#{esc recent.dataset.copied}</b> · #{list.length}</span>", cls
+      .catch -> show-toast "<span>#{esc recent.dataset.failed}</span>"
+  if recent => recent.querySelector(\.mt-sym-reset).addEventListener \click, ->
     try localStorage.removeItem KEY catch e
     mem := null
     render-recent!

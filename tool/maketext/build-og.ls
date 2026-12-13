@@ -6,10 +6,12 @@
 #   templates/<size>.jpg         樣版尺寸頁: 該尺寸的樣版並排; templates/index.jpg 為全部樣版拼貼
 #   <section>/<page>.<lng>.jpg   符號 / 工具 / 占卜區 ( src/sections ), 每種語言一張 ( 標題用該語言 )
 #   fortune/tarot/<card>.<lng>.jpg  塔羅各牌的牌義頁
+#   font-maker/<effect>.jpg      Font Maker 效果頁: 效果名稱用該效果的卡片字型 ( build-font-maker.ls 產生 ) 寫成大字
+#   font-maker/index.jpg         Font Maker 列表: 各效果的卡片字型拼貼
 #
 # 效果頁的分享圖由 build-thumbs.ls 產生. 頁面引用的方式見 src/pug/modules/mt/base.pug ( thumbnail ).
 #
-#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune ...]   # 不給就全部重產
+#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|font-maker ...]   # 不給就全部重產
 #
 # 依賴放在 tool/maketext/package.json ( 先在此目錄 npm install ); js-yaml 用根目錄的.
 # 標題字型用系統字型 ( macOS 的 PingFang / Hiragino / Apple SD Gothic / Thonburi ), 在其它系統產生的話中日韓泰文要另裝字型.
@@ -87,6 +89,13 @@ body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFa
   -webkit-mask: conic-gradient(at 50px 50px, transparent 75%, \#000 0) 0 0 / calc(100% - 50px) calc(100% - 50px); }
 .scan:after { content: ""; position: absolute; left: 24px; right: 24px; top: 50%; height: 4px; background: \#ef4444; box-shadow: 0 0 12px \#ef4444; }
 .card .brand b { color: \#fbbf24; }
+/* fm ( Font Maker ): 字縮到放得下由 FIT 處理 */
+.fm { position: absolute; inset: 0; background: linear-gradient(135deg, \#fdf2f8, \#f3e8ff 55%, \#e0f2fe); }
+.fm-word { position: absolute; left: 40px; right: 40px; top: 30px; height: 400px; display: flex; align-items: center; justify-content: center;
+  font-size: 190px; line-height: 1.1; color: \#b0339f; white-space: nowrap; }
+.fm .text { position: absolute; left: 48px; right: 260px; bottom: 34px; }
+.fm-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; background: \#e9d5ff; }
+.fm-grid > div { background: \#fff; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 92px; color: \#b0339f; white-space: nowrap; padding: 0 14px; }
 """
 
 brand = '<div class="brand">maketext<b>.io</b></div>'
@@ -106,6 +115,23 @@ layout =
     spans = chars.map(-> if it.inv => """<span class="inv">#{esc it.inv}</span>""" else "<span>#{esc it}</span>").join('')
     """<div class="sym"><div class="chars" style="font-size:#{size}px">#spans</div>#{text-block title, sub}#brand</div>"""
   card: ({img, title, sub}) -> """<div class="card"><img src="#img">#{text-block title, sub}#brand</div>"""
+  # Font Maker: faces: [{key, src}] 載入卡片字型; 效果頁一行大字 ( word ), 列表為各效果的字拼貼 ( tiles: [{key, text}] )
+  fm: ({faces, word, tiles, title, sub}) ->
+    css = faces.map(-> "@font-face { font-family: fm-#{it.key}; src: url(#{it.src}); }").join('')
+    body = if tiles
+      cells = tiles.map(-> """<div style="font-family:fm-#{it.key}"><span class="fit">#{esc it.text}</span></div>""").join('')
+      """<div class="fm-grid">#cells</div><div class="pill"><div class="title">#{esc title}</div><div class="sub">#{esc sub}</div><div class="brand-in">maketext.io</div></div>"""
+    else """<div class="fm-word" style="font-family:fm-#{faces.0.key}"><span class="fit">#{esc word}</span></div>#{text-block title, sub}#brand"""
+    """<style>#css</style><div class="fm">#body</div>"""
+
+# 把 .fit 的字縮到放得下 ( 字型載入後量 )
+FIT = """
+document.querySelectorAll('.fit').forEach(function (el) {
+  var box = el.parentNode, w = box.clientWidth * .8, h = box.clientHeight * .9;
+  var k = Math.min(1, w / el.offsetWidth, h / el.offsetHeight);
+  if (k < 1) el.style.fontSize = (parseFloat(getComputedStyle(box).fontSize) * k) + 'px';
+});
+"""
 
 # 每個工作: {out: 相對 des 的路徑, lng, type, ...layout 參數}
 jobs = []
@@ -218,7 +244,16 @@ build-section = (section) ->
     else
       add {out, lng, type: \show, items: [tile.qr('https://maketext.io/tools/'), tile.bc('MT-2026', \CODE128, false, 3), tile.names!], title, sub}
 
-builders = prompts: build-prompts, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
+build-font-maker = ->
+  {effects} = JSON.parse fs.read-file-sync(path.join(root, 'js/font-maker/meta.json'), \utf8)
+  face = -> {key: it.key, src: "/assets/font-maker/#{it.key}.woff2?v=#{it.card}"}
+  for e in effects =>
+    add out: "font-maker/#{e.key}.jpg", type: \fm, faces: [face e], word: e.name, title: "#{e.name} Font Generator", sub: 'Font Maker · remix any free font, download as TTF'
+  # 列表: 4 x 4, 每格一個效果寫它的名稱
+  list = effects.slice 0, 16
+  add out: 'font-maker/index.jpg', type: \fm, faces: list.map(face), tiles: list.map(-> {key: it.key, text: it.name}), title: 'Font Maker', sub: "#{effects.length} effects · turn any free font into a new font"
+
+builders = prompts: build-prompts, 'font-maker': build-font-maker, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
 
 main = ->>
   # lsc 執行時 argv 含 script 本身
@@ -239,6 +274,7 @@ main = ->>
       <body>#{layout[job.type] job}#{if job.items => '<script>' + RENDER + '</script>' else ''}</body></html>"""
       await page.set-content html, {wait-until: \load}
       await page.evaluate -> Promise.all(Array.from(document.images).map(-> it.decode!.catch(->))).then(-> document.fonts.ready)
+      if job.type == \fm => await page.evaluate FIT
       f = path.join des, job.out
       fs.mkdir-sync path.dirname(f), {recursive: true}
       await page.screenshot {path: f, type: \jpeg, quality: 82}

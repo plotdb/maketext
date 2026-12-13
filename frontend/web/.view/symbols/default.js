@@ -49,6 +49,7 @@ if (!locals.__sym) locals.__sym = (function() {
     groups: {en: "Categories", "zh-tw": "分類", ja: "カテゴリ", ko: "분류", th: "หมวดหมู่"},
     empty: {en: "Click a symbol to copy it. Copied symbols show up here.", "zh-tw": "點一下符號就會複製, 複製過的會列在這裡.", ja: "記号をクリックするとコピーされ、ここに表示されます.", ko: "기호를 클릭하면 복사되고 여기에 표시됩니다.", th: "คลิกที่สัญลักษณ์เพื่อคัดลอก แล้วจะแสดงที่นี่"},
     recent: {en: "Recently copied", "zh-tw": "最近複製", ja: "最近コピーした記号", ko: "최근 복사", th: "คัดลอกล่าสุด"},
+    all: {en: "Copy all", "zh-tw": "全部複製", ja: "すべてコピー", ko: "모두 복사", th: "คัดลอกทั้งหมด"},
     clear: {en: "Clear", "zh-tw": "清除", ja: "消去", ko: "지우기", th: "ล้าง"},
     copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました", ko: "복사됨", th: "คัดลอกแล้ว"},
     failed: {en: "Copy failed, please select and copy it manually", "zh-tw": "無法複製, 請手動選取複製", ja: "コピーできませんでした. 手動で選択してコピーしてください", ko: "복사하지 못했습니다. 직접 선택해 복사하세요", th: "คัดลอกไม่สำเร็จ กรุณาเลือกและคัดลอกเอง"},
@@ -150,7 +151,7 @@ pug_mixins["symRecent"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym
-pug_html = pug_html + "\u003Cdiv" + (" class=\"mt-sym-recent is-empty\""+pug_attr("data-copied", S.ui("copied"), true, true)+pug_attr("data-failed", S.ui("failed"), true, true)) + "\u003E\u003Cb class=\"mt-sym-recent-t\"\u003E" + (pug_escape(null == (pug_interp = S.ui("recent")) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"mt-sym-recent-list\"\u003E\u003C\u002Fdiv\u003E\u003Cspan class=\"mt-sym-recent-empty\"\u003E" + (pug_escape(null == (pug_interp = S.ui("empty")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("clear")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv" + (" class=\"mt-sym-recent is-empty\""+pug_attr("data-copied", S.ui("copied"), true, true)+pug_attr("data-failed", S.ui("failed"), true, true)) + "\u003E\u003Cb class=\"mt-sym-recent-t\"\u003E" + (pug_escape(null == (pug_interp = S.ui("recent")) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"mt-sym-recent-list\"\u003E\u003C\u002Fdiv\u003E\u003Cspan class=\"mt-sym-recent-empty\"\u003E" + (pug_escape(null == (pug_interp = S.ui("empty")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-all\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("all")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-reset\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("clear")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
 };
 pug_mixins["symGroup"] = pug_interp = function(g, level, prefix){
 var block = (this && this.block), attributes = (this && this.attributes) || {};

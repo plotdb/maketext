@@ -1,6 +1,7 @@
 # Font Maker ( /font-maker/ ) 的效果清單: 列表頁依這裡的順序排列.
 # 每個效果的程式與頁面文案在 src/ls/font-maker/effects/<key>.ls ( 格式見 src/ls/font-maker/core.ls 的 register ).
 # 改了這裡或效果檔之後跑 tool/maketext/build-font-maker.ls ( 產生 static/js/font-maker/meta.json 與首頁卡片的展示字型 )
+# 再跑 tool/maketext/build-og.ls font-maker 重產分享圖 ( static/assets/og/font-maker/ )
 #
 # showcase: 效果沒有指定字型 ( 效果檔的 font ) 時, 首頁卡片與效果頁預設的展示字型 ( /js/fonts/meta.json 的字型名稱與字重 )
 showcase:

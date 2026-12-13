@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -186,7 +186,30 @@
     return renderRecent();
   };
   if (recent) {
-    recent.querySelector('.mt-sym-clear').addEventListener('click', function(){
+    if ((ref$ = recent.querySelector('.mt-sym-all')) != null) {
+      ref$.addEventListener('click', function(){
+        var list, c;
+        list = load();
+        if (!list.length) {
+          return;
+        }
+        c = list.map(function(it){
+          return it.c;
+        }).join(list.some(function(it){
+          return isMl(it.c);
+        }) ? '\n' : ' ');
+        return copy(c).then(function(){
+          var cls;
+          cls = isMl(c) ? "is-ml" + (FW.test(c) ? ' is-fw' : '') : 'is-long';
+          return showToast("<span class=\"mt-sym-toast-c\">" + esc(c) + "</span><span class=\"mt-sym-toast-t\"><b>" + esc(recent.dataset.copied) + "</b> · " + list.length + "</span>", cls);
+        })['catch'](function(){
+          return showToast("<span>" + esc(recent.dataset.failed) + "</span>");
+        });
+      });
+    }
+  }
+  if (recent) {
+    recent.querySelector('.mt-sym-reset').addEventListener('click', function(){
       var e;
       try {
         localStorage.removeItem(KEY);

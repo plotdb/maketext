@@ -292,6 +292,8 @@ fmGroups.sort(function(a, b) { return a.order - b.order; });
 title = "Font Maker - Turn Any Free Font into a New Font Online · maketext.io";
 description = "Remix free fonts into new ones with " + fmEffects.length + " effects like " + fmEffects.slice(0, 4).map(function(e) { return e.name.toLowerCase(); }).join(", ") + ". Preview with your words and download as TTF. Free, runs in your browser.";
 url = "https://maketext.io/font-maker/";
+thumbnail = "https://maketext.io/assets/og/font-maker/index.jpg";
+thumb = {type: "image/jpeg", width: "1200", height: "630"};
 webapp = "maketext.io Font Maker";
 var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";

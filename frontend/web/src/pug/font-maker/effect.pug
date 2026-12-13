@@ -11,6 +11,9 @@ block vars
     title = fm.name + " Font Generator - Make a " + fm.name + " Font from Any Free Font · maketext.io";
     description = fm.desc + " Choose from 250 free fonts, preview with your text and download it as a TTF font file. Free, runs in your browser.";
     url = "https://maketext.io/font-maker/" + fm.slug + "/";
+    //- 分享圖由 tool/maketext/build-og.ls font-maker 產生
+    thumbnail = "https://maketext.io/assets/og/font-maker/" + fm.key + ".jpg";
+    thumb = {type: "image/jpeg", width: "1200", height: "630"};
     webapp = "maketext.io " + fm.name + " Font Generator";
     //- 頁尾的其它效果: 清單裡接在這個效果後面的 12 個 ( 繞回開頭 )
     var at = fmEffects.findIndex(function(e) { return e.key == fm.key; });
