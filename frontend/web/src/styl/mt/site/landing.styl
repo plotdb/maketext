@@ -100,29 +100,15 @@
     height: 120px
     border-radius: 6px
     overflow: hidden
-  // fancy: 幾種樣式的範例文字
+  // fancy: 各種樣式斜排成一片 ( 位置 / 字級 / 顏色 / 角度寫在 landing.pug )
   .mt-landing-fancy .mt-landing-show
-    display: flex
-    flex-wrap: wrap
-    align-content: center
-    justify-content: center
-    gap: 0 10px
-    padding: 4px 6px
+    position: relative
     background: linear-gradient(135deg, #f3e8ff, #e0f2ff)
     line-height: 1.25
     span
+      position: absolute
       white-space: nowrap
-      font-size: 1em
       color: #4c3a8a
-    .s1
-      font-size: 1.3em
-      color: #2563eb
-    .s2
-      font-size: .85em
-      color: #a21caf
-    .s3
-      font-size: 1.15em
-      color: #333
   // 提詞: 2x2 範例圖
   .mt-landing-prompts .mt-landing-show
     display: grid

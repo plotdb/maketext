@@ -69,10 +69,11 @@ else
           //- 導到 fancy text 與 AI 提詞庫. fancy 的範例隨上面輸入的文字改變 ( 見 landing.ls )
           .mt-landing-more
             a.mt-landing-card.mt-landing-fancy(href="/fancy/")
-              //- 各種樣式排滿整格 ( 字級 / 顏色交錯 ), 超出的部分裁掉
+              //- 各種樣式斜排成一片 ( 用 /tmp/fancy-layout.html 拼的 ): [樣式, x, y, 字級, 顏色, 旋轉, z, 字距]. (x, y) 是文字中心,
+              //- x 以 273px 寬的卡片為準, 卡片寬度不同時以中線對齊; 超出的部分裁掉
               .mt-landing-show
-                each f, i in ["script", "fraktur", "circled", "boldsans", "negsquared", "mono", "sans", "smallcaps", "double", "fullwidth", "bolditalic", "negcircled", "strike", "bold", "squared", "underline", "script", "fraktur"]
-                  span(data-fancy=f,class="s" + (i % 4))
+                each f in [["fancy-wings",105,-9,18.7,"#2563eb",12],["bold",206.5,-4.5,17.6,"#a21caf",12],["squared-dark",78,10.5,16.5,"#2563eb",12],["strike-mono",284.5,13,14.1,"#a21caf",12],["armenian",11.5,18,18.7,"#4c3a8a",12],["stars-between",-72,21,18.7,"#4c3a8a",12],["canadian2",249,24.5,14.4,"#2563eb",12],["fraktur",188,34,14.4,"#4c3a8a",12,2],["tai-viet",260.5,50,14.2,"#4c3a8a",12],["guillemets",96,51,17.3,"#db2777",0],["dots-below",6,64,13.4,"#4c3a8a",12],["fraktur",217,65.5,17,"#333",12],["sparkle",-33.5,75,18.7,"#333",12],["wave-line",382.5,76.5,14.4,"#4c3a8a",12],["tai-viet",75,78.5,15.4,"#2563eb",12],["zalgo",288,81.5,14.4,"#4c3a8a",12],["squared",231,94.5,15.9,"#2563eb",13,0,3.5],["royal-script",209,109.5,16.6,"#a21caf",12],["bridge",25,111,18.7,"#2563eb",12],["shell",394,116.5,14.4,"#a21caf",12],["brackets",181.4,123.8,12.2,"#a21caf",12]]
+                  span(data-fancy=f[0],style=`left:calc(50% + ${f[1] - 136.5}px);top:${f[2]}px;font-size:${f[3]}px;color:${f[4]};transform:translate(-50%,-50%) rotate(${f[5]}deg)` + (f[6] ? `;z-index:${f[6]}` : "") + (f[7] ? `;letter-spacing:${f[7]}px` : ""))
               b Copyable Fancy Text #[i.fa.fa-angle-right]
               span 100+ unicode styles to paste into Instagram, Discord and chats.
             a.mt-landing-card.mt-landing-prompts(href="/prompts/")
@@ -81,33 +82,41 @@ else
                   img(src="/assets/prompts/" + k + ".sm.webp",alt="",width="480",height="270",loading="lazy")
               b AI Text Effect Prompts #[i.fa.fa-angle-right]
               span Prompts to generate 3D, fire, neon and candy text with any AI image generator.
-          //- 數學字母的大寫 / 小寫起點 ( 這幾種是連續的, 沒有缺字 ), 圈圈另有數字
+          //- 上面用到的樣式 ( 與 /fancy/ 的同名樣式相同, 見 src/ls/fancy/index.ls )
           script.
             (function () {
-              //  ( 方框 / 實心圈只有大寫, 小寫也對到大寫 ); 雙線體 ( double ) 有幾個字母在別的區段, 另外處理
-              var base = {
-                script: [0x1D4D0, 0x1D4EA], fraktur: [0x1D56C, 0x1D586], sans: [0x1D63C, 0x1D656], circled: [0x24B6, 0x24D0],
-                boldsans: [0x1D5D4, 0x1D5EE], mono: [0x1D670, 0x1D68A], bold: [0x1D400, 0x1D41A], bolditalic: [0x1D468, 0x1D482],
-                fullwidth: [0xFF21, 0xFF41], double: [0x1D538, 0x1D552],
-                negsquared: [0x1F170, 0x1F170], squared: [0x1F130, 0x1F130], negcircled: [0x1F150, 0x1F150]
+              var abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", cp = String.fromCodePoint;
+              // 對照表: 數學字母 ( 大寫起點, 數字起點, 例外 ) / 連續碼位 / 字串 ( 只給大寫則小寫同一組 )
+              var math = function (up, digit, holes) {
+                var m = {}, i;
+                for (i = 0; i < 52; i++) m[abc[i]] = cp(up + i);
+                if (digit) for (i = 0; i < 10; i++) m[abc[52 + i]] = cp(digit + i);
+                for (i in holes || {}) m[i] = holes[i];
+                return m;
               };
-              var doubleCap = {C: 0x2102, H: 0x210D, N: 0x2115, P: 0x2119, Q: 0x211A, R: 0x211D, Z: 0x2124};
-              var small = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ";
-              var mark = {strike: "\u0336", underline: "\u0332"};
-              var conv = function (t, k) {
-                return Array.from(t).map(function (c) {
-                  var n = c.charCodeAt(0), b = base[k];
-                  if (mark[k]) return c == " " ? c : c + mark[k];
-                  if (k == "smallcaps") return n >= 97 && n <= 122 ? small[n - 97] : c;
-                  if (k == "double" && doubleCap[c]) return String.fromCodePoint(doubleCap[c]);
-                  if (k == "fullwidth" && c == " ") return "\u3000";
-                  if (n >= 65 && n <= 90) return String.fromCodePoint(b[0] + n - 65);
-                  if (n >= 97 && n <= 122) return String.fromCodePoint(b[1] + n - 97);
-                  if (k == "circled" && n >= 49 && n <= 57) return String.fromCodePoint(0x2460 + n - 49);
-                  if (k == "circled" && n == 48) return "\u24EA";
-                  return c;
-                }).join("");
+              var range = function (up) { var m = {}; for (var i = 0; i < 26; i++) m[abc[i]] = m[abc[26 + i]] = cp(up + i); return m; };
+              var chars = function (s) { var m = {}; Array.from(s).forEach(function (c, i) { m[abc[i]] = m[abc[26 + i]] = c; }); return m; };
+              var map = function (m) { return function (t) { return Array.from(t).map(function (c) { return m[c] || c; }).join(""); }; };
+              var each = function (l, r) { return function (t) { return Array.from(t).map(function (c) { return /\s/.test(c) ? c : l + c + r; }).join(""); }; };
+              var mark = function (code) { return each("", cp(code)); };
+              var wrap = function (l, r) { return function (t) { return l + t + r; }; };
+              var between = function (s) { return function (t) { return t.split(" ").map(function (w) { return Array.from(w).join(s); }).join(" "); }; };
+              var pipe = function (f, g) { return function (t) { return g(f(t)); }; };
+              var zalgo = function (t) {
+                var pick = function (a, b) { var s = ""; for (var n = 1 + Math.floor(Math.random() * 3); n > 0; n--) s += cp(a + Math.floor(Math.random() * (b - a))); return s; };
+                return Array.from(t).map(function (c) { return /\s/.test(c) ? c : c + pick(0x0300, 0x0315) + pick(0x0316, 0x0333); }).join("");
               };
+              var royal = wrap("꧁༺ ", " ༻꧂");
+              var styles = {
+                "fancy-wings": royal, bold: map(math(0x1D400, 0x1D7CE)), "squared-dark": map(range(0x1F170)), squared: map(range(0x1F130)),
+                "strike-mono": pipe(map(math(0x1D670, 0x1D7F6)), mark(0x0336)), armenian: map(chars("ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ")),
+                "stars-between": between("☆"), canadian2: map(chars("ᗅᗷᑕᗞᗴᖴᏀᕼᏆᒍᏦᏞᗰᑎᝪᑭᑫᖇᔑᎢᑌᐯᗯ᙭ᎩᏃ")),
+                fraktur: map(math(0x1D504, null, {C: "ℭ", H: "ℌ", I: "ℑ", R: "ℜ", Z: "ℨ"})), "tai-viet": map(chars("ꪖ᥇ᥴᦔꫀᠻᧁꫝ꠸꠹ᛕꪶꪑꪀꪮρꪇ᥅𝘴𝓽ꪊꪜ᭙᥊ꪗɀ")),
+                guillemets: wrap("« ", " »"), "dots-below": mark(0x0324), sparkle: wrap("✧･ﾟ: *✧･ﾟ:* ", " *:･ﾟ✧*:･ﾟ✧"),
+                "wave-line": wrap("¸„.-•~¹°”ˆ˜¨ ", " ¨˜ˆ”°¹~•-.„¸"), zalgo: zalgo, "royal-script": pipe(map(math(0x1D4D0)), royal),
+                bridge: mark(0x0346), shell: each("〔", "〕"), brackets: each("【", "】")
+              };
+              var conv = function (t, k) { return styles[k] ? styles[k](t) : t; };
               var input = document.querySelector("#landing .widget input");
               var rows = Array.from(document.querySelectorAll(".mt-landing-fancy [data-fancy]"));
               var update = function () {

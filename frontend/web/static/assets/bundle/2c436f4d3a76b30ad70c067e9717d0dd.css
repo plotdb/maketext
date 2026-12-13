@@ -17261,32 +17261,14 @@ h6.tag {
   overflow: hidden;
 }
 #landing .mt-landing-fancy .mt-landing-show {
-  display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 0 10px;
-  padding: 4px 6px;
+  position: relative;
   background: linear-gradient(135deg, #f3e8ff, #e0f2ff);
   line-height: 1.25;
 }
 #landing .mt-landing-fancy .mt-landing-show span {
+  position: absolute;
   white-space: nowrap;
-  font-size: 1em;
   color: #4c3a8a;
-}
-#landing .mt-landing-fancy .mt-landing-show .s1 {
-  font-size: 1.3em;
-  color: #2563eb;
-}
-#landing .mt-landing-fancy .mt-landing-show .s2 {
-  font-size: 0.85em;
-  color: #a21caf;
-}
-#landing .mt-landing-fancy .mt-landing-show .s3 {
-  font-size: 1.15em;
-  color: #333;
 }
 #landing .mt-landing-prompts .mt-landing-show {
   display: grid;

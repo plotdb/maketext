@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=eb14e9898fe3",
+    "url": "/css/mt/index.css?v=4f749f866d1e",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=7d3b2dbdbd62",
+    "url": "/css/mt/index.min.css?v=215353165b02",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=3f4ab933b5ee",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=0cb6d9cc3d28",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=97b7d8580cf0",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=b95918590263",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -307,12 +307,12 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=03c865eb195a",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=5bd2a5cf95ae",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=b446aa3a728a",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=69cb8c625d05",
     "refs": [],
     "generations": []
   },
