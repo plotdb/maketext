@@ -1,6 +1,8 @@
 # 音樂符號 /symbols/music/ ( S2. 一般符號頁格式, view 用 symbols/default.pug; 格式見 src/pug/symbols/_mixins.pug )
 langs: [zh-tw, ja]
 order: 40
+cat: topic
+word: {en: "Music", zh-tw: "音樂", ja: "音楽"}
 name: {en: "Music Symbols", zh-tw: "音樂符號", ja: "音楽記号"}
 h1: {en: "Music Symbols: Music Notes to Copy and Paste", zh-tw: "音樂符號大全: 音符符號複製", ja: "音楽記号: 音符をコピペ"}
 title: {en: "Music Symbols ♪ Music Note Symbols Copy and Paste ♫ ♬ 𝄞 · maketext.io", zh-tw: "音樂符號 ♪ 音符符號複製貼上 ♫ ♬ 𝄞 高音譜記號 · maketext.io", ja: "音楽記号 ♪ 音符の記号コピペ ♫ ♬ 𝄞 ト音記号 · maketext.io"}

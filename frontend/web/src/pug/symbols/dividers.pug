@@ -28,6 +28,7 @@ block body
   +symHero()
   #info: .inner.mt-sym-info
     +symBar()
+    +s2Groups()
     section.mt-dv-tool(data-chars=t(TXT.chars))
       h2.mt-dv-h= t(TXT.h)
       .mt-dv-row
@@ -52,7 +53,6 @@ block body
         button.btn.btn-dark.mt-sym.mt-dv-copy(type="button",data-c="",data-n="") #[i.fa.fa-copy] #{t(TXT.copy)}
         span.mt-dv-len.text-muted
       p.mt-dv-note.text-muted= t(TXT.note)
-    +s2Groups()
     +symSeo()
   +nbr(5)
   include /modules/mt/footer.pug

@@ -1,6 +1,8 @@
 # 空白與隱形字元 /symbols/invisible/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 40
+cat: text
+word: {en: "Blank", zh-tw: "空白", ja: "空白"}
 name: {en: "Blank and Invisible Characters", zh-tw: "空白與隱形字元", ja: "空白・透明文字"}
 h1: {en: "Invisible Characters and Blank Spaces", zh-tw: "隱形字元與空白字元", ja: "透明文字と空白文字"}
 title: {en: "Invisible Character Copy and Paste: Blank Text, Zero Width Space ㅤ · maketext.io", zh-tw: "隱形字元複製: 空白名字、零寬空格、全形空格 · maketext.io", ja: "透明文字コピペ: 空白の名前・ゼロ幅スペース・全角スペース · maketext.io"}

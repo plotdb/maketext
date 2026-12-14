@@ -154,7 +154,10 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
@@ -217,7 +220,10 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
@@ -289,7 +295,10 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
@@ -724,7 +733,10 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
       "frontend/web/src/pug/font-maker/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/index.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
@@ -757,7 +769,9 @@
   },
   "/js/symbols/dividers.js": {
     "url": "/js/symbols/dividers.js?v=1e5137692600",
-    "refs": [],
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug"
+    ],
     "generations": []
   },
   "/js/symbols/dividers.min.js": {
@@ -767,7 +781,9 @@
   },
   "/js/symbols/emoji.js": {
     "url": "/js/symbols/emoji.js?v=e650f1c3bdea",
-    "refs": [],
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug"
+    ],
     "generations": []
   },
   "/js/symbols/emoji.min.js": {
@@ -776,7 +792,7 @@
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=0059bffbb623",
+    "url": "/js/symbols/index.js?v=d19727221ee2",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -785,24 +801,27 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/invisible.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/default.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bio.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=e67a4e21af40",
+    "url": "/js/symbols/index.min.js?v=2256b87e44d0",
     "refs": [],
     "generations": []
   },
   "/js/symbols/stylish-name.js": {
-    "url": "/js/symbols/stylish-name.js?v=8e7018a39c60",
+    "url": "/js/symbols/stylish-name.js?v=d83506d49a38",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/stylish-name.pug"
     ],
     "generations": []
   },
   "/js/symbols/stylish-name.min.js": {
-    "url": "/js/symbols/stylish-name.min.js?v=3e2bf3754b4e",
+    "url": "/js/symbols/stylish-name.min.js?v=1db71463d7bc",
     "refs": [],
     "generations": []
   },
@@ -865,12 +884,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=324c6990f928",
+    "url": "/css/mt/sections.css?v=c0cb400c6d66",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=03d230dd14c8",
+    "url": "/css/mt/sections.min.css?v=50a96b383c2d",
     "refs": [],
     "generations": []
   },

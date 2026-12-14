@@ -113,13 +113,16 @@
   font = 'plain';
   cards = Array.from(list.querySelectorAll('.mt-nm-card'));
   render = function(){
-    var name, i$, ref$, len$, b, s, i, d, c, results$ = [];
+    var name, i$, ref$, len$, b, s, pv, i, d, c, results$ = [];
     name = input.value.trim() || sample;
     for (i$ = 0, len$ = (ref$ = tool.querySelectorAll('.mt-nm-font')).length; i$ < len$; ++i$) {
       b = ref$[i$];
       b.querySelector('.mt-nm-fs').textContent = conv(b.dataset.f, name);
     }
     s = conv(font, name);
+    if (pv = tool.querySelector('.mt-nm-preview')) {
+      pv.textContent = s;
+    }
     for (i$ = 0, len$ = (ref$ = decos).length; i$ < len$; ++i$) {
       i = i$;
       d = ref$[i$];

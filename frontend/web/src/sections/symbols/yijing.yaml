@@ -1,0 +1,9 @@
+# 易經卦象符號 /symbols/yijing/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/yijing.json ( tool/maketext/build-symbols-unicode.ls 產生 )
+langs: [zh-tw, ja]
+order: 36
+cat: topic
+word: {en: "I Ching", zh-tw: "易經", ja: "易経"}
+name: {en: "I Ching Symbols", zh-tw: "易經卦象符號", ja: "易経の記号"}
+title: {en: "I Ching Symbols ☰ ☷ ䷀ ䷁ 𝌆 Copy and Paste · maketext.io", zh-tw: "易經卦象符號 ☰ ☷ ䷀ ䷁ 𝌆 複製貼上 · maketext.io", ja: "易経の記号 ☰ ☷ ䷀ ䷁ 𝌆 コピペ · maketext.io"}
+desc: {en: "Copy and paste the eight trigrams, 64 hexagrams and Tai Xuan Jing symbols. Click a symbol to copy it.", zh-tw: "點一下就複製: 八卦、六十四卦與太玄經符號.", ja: "ワンクリックでコピー: 八卦・六十四卦・太玄経の記号."}
+sample: "☰ ☷ ䷀ ䷁ 𝌆"

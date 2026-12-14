@@ -1,0 +1,26 @@
+{"groups": [
+  {"key":"u-currency-currency","name":{"en":"Currency Signs","zh-tw":"貨幣符號","ja":"通貨記号"}, "items": [
+    {"c":"֏","n":{"en":"Armenian Dram Sign"}},
+    {"c":"؋","n":{"en":"Afghani Sign"}},
+    {"c":"߾","n":{"en":"Nko Dorome Sign"}},
+    {"c":"߿","n":{"en":"Nko Taman Sign"}},
+    {"c":"৲","n":{"en":"Bengali Rupee Mark"}},
+    {"c":"৳","n":{"en":"Bengali Rupee Sign"}},
+    {"c":"৻","n":{"en":"Bengali Ganda Mark"}},
+    {"c":"૱","n":{"en":"Gujarati Rupee Sign"}},
+    {"c":"௹","n":{"en":"Tamil Rupee Sign"}},
+    {"c":"⃀","n":{"en":"Som Sign"}},
+    {"c":"꠸","n":{"en":"North Indic Rupee Mark"}},
+    {"c":"﹩","n":{"en":"Small Dollar Sign"}},
+    {"c":"𑿝","n":{"en":"Tamil Sign Kaacu"}},
+    {"c":"𑿞","n":{"en":"Tamil Sign Panam"}},
+    {"c":"𑿟","n":{"en":"Tamil Sign Pon"}},
+    {"c":"𑿠","n":{"en":"Tamil Sign Varaakan"}},
+    {"c":"𞋿","n":{"en":"Wancho Ngun Sign"}},
+    {"c":"𞲰","n":{"en":"Indic Siyaq Rupee Mark"}}
+  ]},
+  {"key":"u-currency-money","name":{"en":"Money Emoji","zh-tw":"錢的 emoji","ja":"お金の絵文字"}, "items": [
+    {"c":"💹","n":{"en":"Chart with Upwards Trend and Yen Sign","zh-tw":"貨幣升值","ja":"為替"}},
+    {"c":"🧾","n":{"en":"Receipt","zh-tw":"收據","ja":"レシート"}}
+  ]}
+]}

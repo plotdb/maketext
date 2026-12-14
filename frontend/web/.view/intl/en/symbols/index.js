@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Math, Object, POPULAR, String, all, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, popular, samples, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, visible, webapp) {
+    (function (Array, JSON, KEYS, Math, Object, String, TXT, alternates, asseturl, b64img, blockLoader, bundleurl, c, cats, ci, cssLoader, debug, decache, defer, description, en, escape, favicon, gaIds, hashfile, keys, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, pop, popular, qtext, samples, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, visible, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -27,7 +27,18 @@ if (!locals.__sym) locals.__sym = (function() {
     howto: {en: "How to Type %s", "zh-tw": "%s怎麼打", ja: "%sの入力方法", ko: "%s 입력 방법", th: "วิธีพิมพ์%s"},
     compat: {en: "Compatibility", "zh-tw": "相容性", ja: "対応環境", ko: "호환성", th: "ความเข้ากันได้"},
     faq: {en: "FAQ", "zh-tw": "常見問題", ja: "よくある質問", ko: "자주 묻는 질문", th: "คำถามที่พบบ่อย"},
-    related: {en: "Related Symbols", "zh-tw": "相關符號", ja: "関連する記号", ko: "관련 기호", th: "สัญลักษณ์ที่เกี่ยวข้อง"}
+    related: {en: "Related Symbols", "zh-tw": "相關符號", ja: "関連する記号", ko: "관련 기호", th: "สัญลักษณ์ที่เกี่ยวข้อง"},
+    sort: {en: "Sort", "zh-tw": "排序", ja: "並べ替え", ko: "정렬", th: "เรียง"},
+    byStyle: {en: "By style", "zh-tw": "依樣式", ja: "種類順", ko: "스타일순", th: "ตามรูปแบบ"},
+    byCode: {en: "By Unicode", "zh-tw": "依 Unicode", ja: "Unicode 順", ko: "유니코드순", th: "ตาม Unicode"},
+    byName: {en: "By name", "zh-tw": "依名稱", ja: "名前順", ko: "이름순", th: "ตามชื่อ"},
+    find: {en: "Find a symbol (name, code or symbol)", "zh-tw": "找符號 ( 名稱、碼位或符號 )", ja: "記号を探す ( 名前・コード・記号 )", ko: "기호 찾기 ( 이름, 코드, 기호 )", th: "ค้นหาสัญลักษณ์ ( ชื่อ รหัส หรือสัญลักษณ์ )"},
+    noFind: {en: "No matching symbol.", "zh-tw": "沒有符合的符號.", ja: "該当する記号がありません.", ko: "일치하는 기호가 없습니다.", th: "ไม่พบสัญลักษณ์"},
+    top: {en: "Back to top", "zh-tw": "回到上面", ja: "ページの先頭へ", ko: "맨 위로", th: "กลับขึ้นบน"},
+    list: {en: "All categories", "zh-tw": "回到分類列表", ja: "カテゴリ一覧へ", ko: "분류 목록", th: "หมวดหมู่ทั้งหมด"},
+    about: {en: "About these symbols", "zh-tw": "說明", ja: "説明", ko: "설명", th: "คำอธิบาย"},
+    group: {en: "Group", "zh-tw": "分組", ja: "グループ", ko: "그룹", th: "จัดกลุ่ม"},
+    remove: {en: "Remove", "zh-tw": "移除", ja: "削除", ko: "삭제", th: "ลบ"}
   };
   // 看不見 ( 或只是空白 ) 的字元: 顯示時加底色與標籤, 才看得出寬度
   var inv = /^[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u2800\u3000\u3164\uFEFF\uFFA0]+$/;
@@ -51,7 +62,8 @@ if (!locals.__sym) locals.__sym = (function() {
     if (!page.from) return [{key: "", groups: page.groups || []}];
     return page.from.map(function(k) {
       var p = (locals.pages || []).filter(function(x) { return x.key == k; })[0];
-      return p && {key: p.key, name: p.name, desc: p.desc, href: lurl("/" + section + "/" + p.key + "/"), groups: p.groups || []};
+      // 總表只列各頁自己整理的 groups, 不含 Unicode 補充資料 ( key 以 u- 開頭 ), 頁面才不會太大
+      return p && {key: p.key, name: p.name, desc: p.desc, href: lurl("/" + section + "/" + p.key + "/"), groups: (p.groups || []).filter(function(g) { return !/^u-/.test(g.key || ""); })};
     }).filter(function(b) { return b; });
   };
   // 文字段落: 空行分段
@@ -91,10 +103,9 @@ var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym, bs = S.blocks()
 var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name)}; })
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-bar\"\u003E";
-pug_mixins["symRecent"]();
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-bar\"\u003E\u003Cdiv" + (" class=\"mt-sym-ctrl\""+pug_attr("hidden", true, true, true)+pug_attr("data-none", S.ui("noFind"), true, true)) + "\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-sym-find\""+" type=\"search\""+pug_attr("placeholder", S.ui("find"), true, true)+pug_attr("aria-label", S.ui("find"), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cdiv" + (" class=\"btn-group btn-group-sm\""+" role=\"group\""+pug_attr("aria-label", S.ui("sort"), true, true)) + "\u003E\u003Cbutton class=\"btn btn-outline-dark active\" type=\"button\" data-sort=\"style\" aria-pressed=\"true\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byStyle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"code\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byCode")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"name\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byName")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym-ctrl-g\" type=\"button\" role=\"switch\" aria-checked=\"true\"\u003E\u003Cspan class=\"switch on\"\u003E\u003C\u002Fspan\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = S.ui("group")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
 if (links.length >= 3) {
-pug_html = pug_html + "\u003Cnav" + (" class=\"mt-sym-spy\""+pug_attr("aria-label", S.ui("groups"), true, true)) + "\u003E";
+pug_html = pug_html + "\u003Cnav" + (" class=\"mt-sym-spy\""+pug_attr("aria-label", S.ui("groups"), true, true)) + "\u003E\u003Ca" + (" class=\"mt-sym-spy-x\""+pug_attr("href", lurl("/" + section + "/"), true, true)) + "\u003E&larr; " + (pug_escape(null == (pug_interp = S.ui("list")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003Ca class=\"mt-sym-spy-x\" href=\"#landing\"\u003E&uarr; " + (pug_escape(null == (pug_interp = S.ui("top")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
 // iterate links
 ;(function(){
   var $$obj = links;
@@ -113,15 +124,16 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fnav\u003E";
+pug_html = pug_html + "\u003Ca class=\"mt-sym-spy-x\" href=\"#sym-about\"\u003E&darr; " + (pug_escape(null == (pug_interp = S.ui("about")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fnav\u003E";
 }
 pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+pug_mixins["symRecent"]();
 };
 pug_mixins["symRecent"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym
-pug_html = pug_html + "\u003Cdiv" + (" class=\"mt-sym-recent is-empty\""+pug_attr("data-copied", S.ui("copied"), true, true)+pug_attr("data-failed", S.ui("failed"), true, true)) + "\u003E\u003Cb class=\"mt-sym-recent-t\"\u003E" + (pug_escape(null == (pug_interp = S.ui("recent")) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"mt-sym-recent-list\"\u003E\u003C\u002Fdiv\u003E\u003Cspan class=\"mt-sym-recent-empty\"\u003E" + (pug_escape(null == (pug_interp = S.ui("empty")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-all\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("all")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-reset\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("clear")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv" + (" class=\"mt-sym-recent is-empty\""+pug_attr("data-copied", S.ui("copied"), true, true)+pug_attr("data-failed", S.ui("failed"), true, true)+pug_attr("data-remove", S.ui("remove"), true, true)) + "\u003E\u003Cb class=\"mt-sym-recent-t\"\u003E" + (pug_escape(null == (pug_interp = S.ui("recent")) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"mt-sym-recent-list\"\u003E\u003C\u002Fdiv\u003E\u003Cspan class=\"mt-sym-recent-empty\"\u003E" + (pug_escape(null == (pug_interp = S.ui("empty")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-all\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("all")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-link mt-sym-clear mt-sym-reset\" type=\"button\"\u003E" + (pug_escape(null == (pug_interp = S.ui("clear")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
 };
 pug_mixins["symGroup"] = pug_interp = function(g, level, prefix){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
@@ -134,7 +146,7 @@ pug_html = pug_html + "\u003C" + ("h" + lv) + " class=\"mt-sym-gname\"\u003E" + 
 if (g.desc) {
 pug_html = pug_html + "\u003Cp class=\"mt-sym-gdesc\"\u003E" + (null == (pug_interp = t(g.desc)) ? "" : pug_interp) + "\u003C\u002Fp\u003E";
 }
-pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["mt-sym-grid",g.layout == "list" ? "mt-sym-list" : null], [false,true]), false, true)) + "\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-grid mt-sym-list\"\u003E";
 // iterate list
 ;(function(){
   var $$obj = list;
@@ -142,21 +154,14 @@ pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["mt-sym-grid
       for (var pug_index1 = 0, $$l = $$obj.length; pug_index1 < $$l; pug_index1++) {
         var it = $$obj[pug_index1];
 var n = t(it.n)
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
 else {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.label || it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
-if (g.layout == "list") {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-else
-if (it.inv) {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = it.label || it.cp) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003C\u002Fbutton\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || (it.inv && it.label) || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
       }
   } else {
     var $$l = 0;
@@ -164,21 +169,14 @@ pug_html = pug_html + "\u003C\u002Fbutton\u003E";
       $$l++;
       var it = $$obj[pug_index1];
 var n = t(it.n)
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
 else {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E" + (pug_escape(null == (pug_interp = it.label || it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
-if (g.layout == "list") {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || it.label || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-else
-if (it.inv) {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = it.label || it.cp) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003C\u002Fbutton\u003E";
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null == (pug_interp = n || (it.inv && it.label) || "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-u\"\u003E" + (pug_escape(null == (pug_interp = S.brief(it)) ? "" : pug_interp)) + (pug_escape(null == (pug_interp = it.inv && it.label && n ? " · " + it.label : "") ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
     }
   }
 }).call(this);
@@ -305,7 +303,7 @@ pug_mixins["symSeo"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-seo\"\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-seo\" id=\"sym-about\"\u003E";
 // iterate (page.about || [])
 ;(function(){
   var $$obj = (page.about || []);
@@ -503,21 +501,21 @@ pug_html = pug_html + "\u003Cscript type=\"application\u002Fld+json\"\u003E" + (
 if (page.related) {
 var rel = page.related.map(function(k) { return (locals.pages || []).filter(function(p) { return p.key == k; })[0]; }).filter(function(p) { return p && (lng == "en" || (p.langs || []).indexOf(lng) >= 0); })
 if (rel.length) {
-pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("related")) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-sym-related\"\u003E";
+pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("related")) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-sym-cards mt-sym-related\"\u003E";
 // iterate rel
 ;(function(){
   var $$obj = rel;
   if ('number' == typeof $$obj.length) {
       for (var pug_index17 = 0, $$l = $$obj.length; pug_index17 < $$l; pug_index17++) {
         var p = $$obj[pug_index17];
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", lurl("/" + section + "/" + p.key + "/"), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_mixins["symCard"](p);
       }
   } else {
     var $$l = 0;
     for (var pug_index17 in $$obj) {
       $$l++;
       var p = $$obj[pug_index17];
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", lurl("/" + section + "/" + p.key + "/"), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_mixins["symCard"](p);
     }
   }
 }).call(this);
@@ -526,6 +524,10 @@ pug_html = pug_html + "\u003C\u002Fdiv\u003E";
 }
 }
 pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+};
+pug_mixins["symCard"] = pug_interp = function(p, attrs){
+var block = (this && this.block), attributes = (this && this.attributes) || {};
+pug_html = pug_html + "\u003Ca" + (pug_attrs(pug_merge([{"class": pug_classes(["mt-sym-card",p.cat ? "is-" + p.cat : null], [false,true]),"href": pug_escape(lurl("/" + section + "/" + p.key + "/"))},attrs || {}]), true)) + "\u003E\u003Cspan class=\"mt-sym-card-img\"\u003E\u003Cimg" + (pug_attr("src", "/assets/symbols/thumb/" + p.key + ".webp", true, true)+" width=\"360\" height=\"200\" alt=\"\" loading=\"lazy\" decoding=\"async\"") + "\u003E\u003Cb class=\"mt-sym-card-w\"\u003E" + (pug_escape(null == (pug_interp = t(p.word || p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-card-n\"\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-card-d\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 };
 
 
@@ -1022,15 +1024,9 @@ pug_mixins["script"]([
   ], {pack: true});
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
-var POPULAR = "★ ☆ ♥ ♡ ❤ ✓ ✔ ✗ ✘ → ← ↑ ↓ ⇒ ➜ © ® ™ ° ℃ € £ ¥ … — • · ※ § ① ② ③ ½ × ÷ ± ≠ ≈ ∞ √ π Σ ✦ ♀ ♂ ☀ ☁ ☂ ❄ ■ □ ● ○ ◆ ◇ ▲ △".split(" ");
-var all = {}, pick = {};
-pages.forEach(function(p) {
-  (p.groups || []).forEach(function(g) {
-    var list = Array.isArray(g.items) ? g.items : [];
-    list.forEach(function(it) { if (it && typeof it == "object" && it.c != null && !all[it.c]) all[it.c] = it; });
-  });
-});
-var popular = {key: "popular", name: {en: "Popular Symbols", "zh-tw": "熱門符號", ja: "よく使う記号", ko: "인기 기호", th: "สัญลักษณ์ยอดนิยม"}, items: POPULAR.map(function(c) { return all[c] || c; })};
+// 熱門符號: /symbols/popular/ 的 groups, 在這裡合成一組
+var pop = pages.filter(function(p) { return p.key == "popular"; })[0];
+var popular = pop && {key: "popular", name: pop.name, items: (pop.groups || []).filter(function(g) { return !/^u-/.test(g.key || ""); }).reduce(function(a, g) { return a.concat(g.items || []); }, [])};
 //- 卡片上的範例: 每頁前幾個看得見的符號 ( 字串寫法以空白分開 )
 var samples = function(p) {
   if (p.sample) return String(p.sample).split(/\s+/);
@@ -1045,41 +1041,96 @@ var samples = function(p) {
   return out;
 };
 var visible = pages.filter(function(p) { return lng == "en" || (p.langs || []).indexOf(lng) >= 0; });
+// 依大分類排 ( 同類照 order ), 沒有大分類的放最後
+var cats = (page.cats || []).filter(function(c) { return visible.some(function(p) { return p.cat == c.key; }); });
+var ci = function(p) { var i = cats.map(function(c) { return c.key; }).indexOf(p.cat); return i < 0 ? 99 : i; };
+var en = function(p) { return String((p.name && p.name.en) || p.name || p.key).toLowerCase(); };
+visible = visible.slice().sort(function(a, b) { return ci(a) - ci(b) || (a.order || 100) - (b.order || 100) || (en(a) < en(b) ? -1 : en(a) > en(b) ? 1 : 0); });
+// 搜尋比對的文字: 目前語言與英文的強調字 / 名稱 / 說明, 範例符號
+var qtext = function(p) { return [t(p.word), t(p.name), t(p.desc), p.word && p.word.en, p.name && p.name.en, (samples(p) || []).join(" ")].filter(function(x) { return x; }).join(" ").toLowerCase(); };
+var TXT = {
+  search: {en: "Search categories", "zh-tw": "搜尋分類", ja: "カテゴリを検索"},
+  all: {en: "All", "zh-tw": "全部", ja: "すべて"},
+  none: {en: "No matching category.", "zh-tw": "沒有符合的分類.", ja: "該当するカテゴリがありません."},
+  clear: {en: "Clear", "zh-tw": "清除", ja: "クリア"}
+};
+// 搜尋框旁的常用關鍵字 ( 符號 + 字, 點了帶入搜尋 ). 字用該語言的強調字, 搜尋時會比對到同名的分類
+var KEYS = [["→", "arrows"], ["♥", "hearts"], ["★", "stars"], ["✓", "check-marks"], ["😀", "emoji"], ["(◕‿◕)", "kaomoji"], ["€", "currency"], ["∑", "math"], ["𝓐", "fancy-letters"], ["─", "dividers"]];
+var keys = KEYS.map(function(k) { var p = visible.filter(function(x) { return x.key == k[1]; })[0]; return p && {s: k[0], w: t(p.word || p.name)}; }).filter(function(k) { return k; });
 pug_mixins["symHero"]();
 pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info mt-sym-home\"\u003E";
 pug_mixins["symBar"]();
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-groups\"\u003E";
-pug_mixins["symGroup"](popular, 2);
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Ch2\u003E" + (pug_escape(null == (pug_interp = t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-sym-cards\"\u003E";
-// iterate visible
+pug_html = pug_html + "\u003Ch2 class=\"mt-sym-browse\"\u003E" + (pug_escape(null == (pug_interp = t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-sym-browse-box\"\u003E\u003Cdiv class=\"mt-sym-filter\"\u003E\u003Cdiv class=\"mt-sym-find-row\"\u003E\u003Cdiv class=\"input-group mt-sym-search-g\"\u003E\u003Cdiv class=\"input-group-prepend\"\u003E\u003Cspan class=\"input-group-text\"\u003E\u003Ci class=\"fa fa-search\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cinput" + (" class=\"form-control mt-sym-search\""+" type=\"search\""+pug_attr("placeholder", t(TXT.search), true, true)+pug_attr("aria-label", t(TXT.search), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cdiv class=\"input-group-append\"\u003E\u003Cbutton" + (" class=\"btn btn-outline-secondary mt-sym-search-x\""+" type=\"button\""+pug_attr("title", t(TXT.clear), true, true)+pug_attr("aria-label", t(TXT.clear), true, true)) + "\u003E\u003Ci class=\"fa fa-times\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+if (keys.length) {
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-keys\"\u003E";
+// iterate keys
 ;(function(){
-  var $$obj = visible;
+  var $$obj = keys;
   if ('number' == typeof $$obj.length) {
       for (var pug_index26 = 0, $$l = $$obj.length; pug_index26 < $$l; pug_index26++) {
-        var p = $$obj[pug_index26];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-sym-card\""+pug_attr("href", lurl("/" + section + "/" + p.key + "/"), true, true)) + "\u003E";
-var sm = samples(p)
-if (sm.length) {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-card-s\"\u003E" + (pug_escape(null == (pug_interp = sm.join(" ")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"mt-sym-card-d\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+        var k = $$obj[pug_index26];
+pug_html = pug_html + "\u003Cbutton" + (" type=\"button\""+pug_attr("data-q", k.w, true, true)) + "\u003E\u003Cspan class=\"mt-sym-key-s\"\u003E" + (pug_escape(null == (pug_interp = k.s) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E" + (pug_escape(null == (pug_interp = k.w) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index26 in $$obj) {
       $$l++;
-      var p = $$obj[pug_index26];
-pug_html = pug_html + "\u003Ca" + (" class=\"mt-sym-card\""+pug_attr("href", lurl("/" + section + "/" + p.key + "/"), true, true)) + "\u003E";
-var sm = samples(p)
-if (sm.length) {
-pug_html = pug_html + "\u003Cspan class=\"mt-sym-card-s\"\u003E" + (pug_escape(null == (pug_interp = sm.join(" ")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = t(p.name)) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cspan class=\"mt-sym-card-d\"\u003E" + (pug_escape(null == (pug_interp = t(p.desc)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+      var k = $$obj[pug_index26];
+pug_html = pug_html + "\u003Cbutton" + (" type=\"button\""+pug_attr("data-q", k.w, true, true)) + "\u003E\u003Cspan class=\"mt-sym-key-s\"\u003E" + (pug_escape(null == (pug_interp = k.s) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E" + (pug_escape(null == (pug_interp = k.w) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
     }
   }
 }).call(this);
 
 pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+if (cats.length) {
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-cats\" role=\"group\"\u003E\u003Cbutton class=\"on\" type=\"button\" data-cat=\"\" aria-pressed=\"true\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.all)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
+// iterate cats
+;(function(){
+  var $$obj = cats;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index27 = 0, $$l = $$obj.length; pug_index27 < $$l; pug_index27++) {
+        var c = $$obj[pug_index27];
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["is-" + c.key], [true]), false, true)+" type=\"button\""+pug_attr("data-cat", c.key, true, true)+" aria-pressed=\"false\"") + "\u003E" + (pug_escape(null == (pug_interp = t(c.name)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index27 in $$obj) {
+      $$l++;
+      var c = $$obj[pug_index27];
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["is-" + c.key], [true]), false, true)+" type=\"button\""+pug_attr("data-cat", c.key, true, true)+" aria-pressed=\"false\"") + "\u003E" + (pug_escape(null == (pug_interp = t(c.name)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-sym-cards\"\u003E";
+// iterate visible
+;(function(){
+  var $$obj = visible;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index28 = 0, $$l = $$obj.length; pug_index28 < $$l; pug_index28++) {
+        var p = $$obj[pug_index28];
+pug_mixins["symCard"](p, {"data-cat": p.cat || null, "data-q": qtext(p)});
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index28 in $$obj) {
+      $$l++;
+      var p = $$obj[pug_index28];
+pug_mixins["symCard"](p, {"data-cat": p.cat || null, "data-q": qtext(p)});
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cp" + (" class=\"mt-sym-nores text-muted\""+pug_attr("hidden", true, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(TXT.none)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E";
+if (popular && popular.items.length) {
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-groups mt-sym-pop\"\u003E";
+pug_mixins["symGroup"](popular, 2);
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+}
 pug_mixins["symSeo"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](5);
@@ -1125,17 +1176,17 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.Array :
         typeof Array !== 'undefined' ? Array : undefined, "JSON" in locals_for_with ?
         locals_for_with.JSON :
-        typeof JSON !== 'undefined' ? JSON : undefined, "Math" in locals_for_with ?
+        typeof JSON !== 'undefined' ? JSON : undefined, "KEYS" in locals_for_with ?
+        locals_for_with.KEYS :
+        typeof KEYS !== 'undefined' ? KEYS : undefined, "Math" in locals_for_with ?
         locals_for_with.Math :
         typeof Math !== 'undefined' ? Math : undefined, "Object" in locals_for_with ?
         locals_for_with.Object :
-        typeof Object !== 'undefined' ? Object : undefined, "POPULAR" in locals_for_with ?
-        locals_for_with.POPULAR :
-        typeof POPULAR !== 'undefined' ? POPULAR : undefined, "String" in locals_for_with ?
+        typeof Object !== 'undefined' ? Object : undefined, "String" in locals_for_with ?
         locals_for_with.String :
-        typeof String !== 'undefined' ? String : undefined, "all" in locals_for_with ?
-        locals_for_with.all :
-        typeof all !== 'undefined' ? all : undefined, "alternates" in locals_for_with ?
+        typeof String !== 'undefined' ? String : undefined, "TXT" in locals_for_with ?
+        locals_for_with.TXT :
+        typeof TXT !== 'undefined' ? TXT : undefined, "alternates" in locals_for_with ?
         locals_for_with.alternates :
         typeof alternates !== 'undefined' ? alternates : undefined, "asseturl" in locals_for_with ?
         locals_for_with.asseturl :
@@ -1147,7 +1198,11 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.bundleurl :
         typeof bundleurl !== 'undefined' ? bundleurl : undefined, "c" in locals_for_with ?
         locals_for_with.c :
-        typeof c !== 'undefined' ? c : undefined, "cssLoader" in locals_for_with ?
+        typeof c !== 'undefined' ? c : undefined, "cats" in locals_for_with ?
+        locals_for_with.cats :
+        typeof cats !== 'undefined' ? cats : undefined, "ci" in locals_for_with ?
+        locals_for_with.ci :
+        typeof ci !== 'undefined' ? ci : undefined, "cssLoader" in locals_for_with ?
         locals_for_with.cssLoader :
         typeof cssLoader !== 'undefined' ? cssLoader : undefined, "debug" in locals_for_with ?
         locals_for_with.debug :
@@ -1157,7 +1212,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.defer :
         typeof defer !== 'undefined' ? defer : undefined, "description" in locals_for_with ?
         locals_for_with.description :
-        typeof description !== 'undefined' ? description : undefined, "escape" in locals_for_with ?
+        typeof description !== 'undefined' ? description : undefined, "en" in locals_for_with ?
+        locals_for_with.en :
+        typeof en !== 'undefined' ? en : undefined, "escape" in locals_for_with ?
         locals_for_with.escape :
         typeof escape !== 'undefined' ? escape : undefined, "favicon" in locals_for_with ?
         locals_for_with.favicon :
@@ -1165,7 +1222,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.gaIds :
         typeof gaIds !== 'undefined' ? gaIds : undefined, "hashfile" in locals_for_with ?
         locals_for_with.hashfile :
-        typeof hashfile !== 'undefined' ? hashfile : undefined, "libLoader" in locals_for_with ?
+        typeof hashfile !== 'undefined' ? hashfile : undefined, "keys" in locals_for_with ?
+        locals_for_with.keys :
+        typeof keys !== 'undefined' ? keys : undefined, "libLoader" in locals_for_with ?
         locals_for_with.libLoader :
         typeof libLoader !== 'undefined' ? libLoader : undefined, "lng" in locals_for_with ?
         locals_for_with.lng :
@@ -1195,9 +1254,13 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.pageUrl :
         typeof pageUrl !== 'undefined' ? pageUrl : undefined, "pages" in locals_for_with ?
         locals_for_with.pages :
-        typeof pages !== 'undefined' ? pages : undefined, "popular" in locals_for_with ?
+        typeof pages !== 'undefined' ? pages : undefined, "pop" in locals_for_with ?
+        locals_for_with.pop :
+        typeof pop !== 'undefined' ? pop : undefined, "popular" in locals_for_with ?
         locals_for_with.popular :
-        typeof popular !== 'undefined' ? popular : undefined, "samples" in locals_for_with ?
+        typeof popular !== 'undefined' ? popular : undefined, "qtext" in locals_for_with ?
+        locals_for_with.qtext :
+        typeof qtext !== 'undefined' ? qtext : undefined, "samples" in locals_for_with ?
         locals_for_with.samples :
         typeof samples !== 'undefined' ? samples : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :

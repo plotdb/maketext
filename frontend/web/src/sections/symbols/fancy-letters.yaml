@@ -1,0 +1,9 @@
+# 花式字母與類字母符號 /symbols/fancy-letters/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/fancy-letters.json ( tool/maketext/build-symbols-unicode.ls 產生 )
+langs: [zh-tw, ja]
+order: 19
+cat: text
+word: {en: "Fancy", zh-tw: "花式字母", ja: "飾り文字"}
+name: {en: "Fancy Letters and Letterlike Symbols", zh-tw: "花式字母與類字母符號", ja: "飾り文字・文字様記号"}
+title: {en: "Fancy Letters and Letterlike Symbols 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ Copy and Paste · maketext.io", zh-tw: "花式字母與類字母符號 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ 複製貼上 · maketext.io", ja: "飾り文字・文字様記号 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ コピペ · maketext.io"}
+desc: {en: "Copy and paste bold, italic, script, gothic and double-struck letters, circled and squared letters, full-width forms. Click a symbol to copy it.", zh-tw: "點一下就複製: 粗體、斜體、草寫、哥德、空心字母, 圈圈與框框字母, 全形字.", ja: "ワンクリックでコピー: 太字・斜体・筆記体・ドイツ文字・白抜きの英字、丸囲み・四角囲み文字、全角."}
+sample: "𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ"

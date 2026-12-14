@@ -9,6 +9,7 @@ block body
   +symHero()
   #info: .inner.mt-sym-info
     +symBar()
+    +symGroups()
     .mt-sym-repeat
       b= t(ui.title)
       select.form-control.form-control-sm#mt-sym-rep-c(aria-label=t(ui.title))
@@ -17,7 +18,6 @@ block body
       input.form-control.form-control-sm#mt-sym-rep-n(type="number",min="1",max="100",value="3",aria-label=t(ui.times))
       span= t(ui.times)
       button.btn.btn-sm.btn-dark.mt-sym#mt-sym-rep(type="button",data-c="",data-n="") #[i.fa.fa-copy] #{t(ui.copy)}
-    +symGroups()
     +symSeo()
   +nbr(5)
   include /modules/mt/footer.pug

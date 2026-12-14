@@ -3,6 +3,8 @@
 # groups: 下方的裝飾符號 ( 一般符號頁格式, 見 src/pug/symbols/_mixins.pug )
 langs: [zh-tw, ja]
 order: 15
+cat: deco
+word: {en: "Name", zh-tw: "名字", ja: "名前"}
 name: {en: "Stylish Name Generator", zh-tw: "名字裝飾產生器", ja: "名前デコ"}
 h1: {en: "Stylish Name Generator: Fancy Name Symbols", zh-tw: "名字裝飾產生器: 遊戲暱稱花式符號", ja: "名前デコ ジェネレーター: おしゃれな名前の記号"}
 title: {en: "Stylish Name Generator ꧁༺ Fancy Name Symbols for Games ༻꧂ · maketext.io", zh-tw: "名字裝飾產生器 ꧁༺ 遊戲暱稱花式符號複製 ༻꧂ · maketext.io", ja: "名前 装飾 記号ジェネレーター ꧁꧂ おしゃれなニックネーム作成 · maketext.io"}

@@ -1,6 +1,8 @@
 # 數字符號 /symbols/numbers/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 22
+cat: text
+word: {en: "Number", zh-tw: "數字", ja: "数字"}
 name: {en: "Number Symbols", zh-tw: "數字符號", ja: "数字の記号"}
 h1: {en: "Number Symbols: Circled, Roman, Superscript", zh-tw: "數字符號: 圈圈數字、羅馬數字、上下標", ja: "数字の記号: 丸数字・ローマ数字・上付き"}
 title: {en: "Circled Numbers ① ② ③, Roman Numerals Ⅳ, Superscript ² Copy and Paste · maketext.io", zh-tw: "圈圈數字 ① ② ③、羅馬數字 Ⅳ、上標 ² 下標 ₂ 複製貼上 · maketext.io", ja: "丸数字 ① ② ③・ローマ数字 Ⅳ・上付き ² 下付き ₂ コピペ · maketext.io"}

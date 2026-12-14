@@ -1,6 +1,8 @@
 # 注音符號 /symbols/bopomofo/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
 langs: [zh-tw]
 order: 60
+cat: lang
+word: {en: "Zhuyin", zh-tw: "注音", ja: "注音"}
 name: {en: "Bopomofo (Zhuyin) Symbols", zh-tw: "注音符號"}
 h1: {en: "Bopomofo Symbols ㄅㄆㄇㄈ", zh-tw: "注音符號 ㄅㄆㄇㄈ"}
 title: {en: "Bopomofo Symbols ㄅㄆㄇㄈ Copy and Paste - Zhuyin Letters & Tone Marks · maketext.io", zh-tw: "注音符號複製 ㄅㄆㄇㄈ 全部注音、聲調 ˊˇˋ˙ 與台語注音 · maketext.io"}

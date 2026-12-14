@@ -1,0 +1,20 @@
+{"groups": [
+  {"key":"u-check-all","name":{"en":"More Check Marks and Crosses","zh-tw":"更多打勾打叉","ja":"その他のチェック"}, "items": [
+    {"c":"☓","n":{"en":"Saltire"}},
+    {"c":"⛝","n":{"en":"Squared Saltire"}},
+    {"c":"⭙","n":{"en":"Heavy Circled Saltire"}},
+    {"c":"⮽","n":{"en":"Ballot Box with Light X"}},
+    {"c":"🗳","n":{"en":"Ballot Box with Ballot","zh-tw":"投票箱","ja":"投票箱"}},
+    {"c":"🗵","n":{"en":"Ballot Box with Script X"}},
+    {"c":"🞨","n":{"en":"Thin Saltire"}},
+    {"c":"🞩","n":{"en":"Light Saltire"}},
+    {"c":"🞪","n":{"en":"Medium Saltire"}},
+    {"c":"🞫","n":{"en":"Bold Saltire"}},
+    {"c":"🞬","n":{"en":"Heavy Saltire"}},
+    {"c":"🞭","n":{"en":"Very Heavy Saltire"}},
+    {"c":"🞮","n":{"en":"Extremely Heavy Saltire"}},
+    {"c":"🮱","n":{"en":"Inverse Check Mark"}},
+    {"c":"🯀","n":{"en":"White Heavy Saltire with Rounded Corners"}},
+    {"c":"🯋","n":{"en":"White Cross Mark"}}
+  ]}
+]}

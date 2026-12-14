@@ -1,0 +1,9 @@
+# 標誌與圖示 /symbols/signs/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/signs.json ( tool/maketext/build-symbols-unicode.ls 產生 )
+langs: [zh-tw, ja]
+order: 35
+cat: topic
+word: {en: "Sign", zh-tw: "標誌", ja: "標識"}
+name: {en: "Signs and Pictographs", zh-tw: "標誌與圖示", ja: "標識・ピクトグラム"}
+title: {en: "Signs and Pictographs ♻ ⚠ ☎ ✉ 🛈 Copy and Paste · maketext.io", zh-tw: "標誌與圖示 ♻ ⚠ ☎ ✉ 🛈 複製貼上 · maketext.io", ja: "標識・ピクトグラム ♻ ⚠ ☎ ✉ 🛈 コピペ · maketext.io"}
+desc: {en: "Copy and paste recycling, traffic and map, warning, license, communication and office pictographs. Click a symbol to copy it.", zh-tw: "點一下就複製: 回收、交通與地圖、警告、授權、通訊與辦公圖示.", ja: "ワンクリックでコピー: リサイクル・交通・地図・警告・ライセンス・通信・オフィスのピクトグラム."}
+sample: "♻ ⚠ ☎ ✉ 🛈"

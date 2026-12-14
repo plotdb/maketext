@@ -1,0 +1,9 @@
+# 各國文字的符號 /symbols/scripts/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/scripts.json ( tool/maketext/build-symbols-unicode.ls 產生 )
+langs: [zh-tw, ja]
+order: 70
+cat: lang
+word: {en: "Scripts", zh-tw: "各國文字", ja: "文字"}
+name: {en: "Symbols of World Scripts", zh-tw: "各國文字的符號", ja: "世界の文字の記号"}
+title: {en: "Symbols of World Scripts । ༄ ꧁ ꧂ ᠁ Copy and Paste · maketext.io", zh-tw: "各國文字的符號 । ༄ ꧁ ꧂ ᠁ 複製貼上 · maketext.io", ja: "世界の文字の記号 । ༄ ꧁ ꧂ ᠁ コピペ · maketext.io"}
+desc: {en: "Copy and paste punctuation and symbols of Indic, Tibetan, Arabic, Southeast Asian and other writing systems, sign writing and historic music notation. Click a symbol to copy it.", zh-tw: "點一下就複製: 印度、藏文、阿拉伯、東南亞等文字系統的標點與符號, 手語記號與古樂譜.", ja: "ワンクリックでコピー: インド系・チベット・アラビア・東南アジアなどの文字の句読点と記号、手話表記、古い記譜法."}
+sample: "। ༄ ꧁ ꧂ ᠁"

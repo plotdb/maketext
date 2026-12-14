@@ -1,7 +1,11 @@
 # 符號區頁面的互動 ( 頁面結構見 src/pug/symbols/_mixins.pug )
 #  - 點 .mt-sym ( data-c: 要複製的內容, data-n: 名稱 ) 就複製, 下方顯示提示, 並記入最近複製
 #  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 時只記在這一頁
-#  - 最近複製與分類選單在 .mt-sym-bar ( 固定在畫面上方 ). 還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示
+#  - 排序控制與分類選單在 .mt-sym-bar ( 固定在畫面上方 ), 最近複製 .mt-sym-recent 固定在畫面下方 ( 高度寫進 --mt-sym-dock-h, 給 emoji 複製框等疊在它上面 )
+#    還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示; 每個符號滑過時右上角有 x, 點了移除那一個
+#  - 排序控制 ( .mt-sym-ctrl ): 找符號 ( 比對名稱 / 碼位 / 符號 ), 依樣式 ( 原本順序 ) / 依 Unicode ( data-u ) / 依名稱 ( data-n, 依語言排 ),
+#    分組開關 ( 不分組時全部卡片排在一起, 重複的只留一個; 分類選單的分類變灰, 「回到上面」與「說明」仍可以點 )
+#  - 區首頁: 大分類篩選 ( .mt-sym-cats ) 與搜尋 ( .mt-sym-search, 比對卡片的 data-q )
 #  - 分類選單 ( .mt-sym-spy ): 以 IntersectionObserver 標示目前捲到的分類 ( 不在 scroll 事件裡量位置 ), 點了捲到該分類 ( 扣掉固定的那列 )
 #  - 多行 ( ASCII 圖 ) / 很長的內容: 提示與最近複製改用等寬字型並縮小到放得下, 不列碼位
 #  - 格子 ( +symGroup 的 .mt-sym-c ) 放不下的寬符號 ( ﷽、長顏文字 ): 跨 2~3 格, 再縮小字, 還放不下就換行
@@ -77,6 +81,13 @@
     box = recent.querySelector \.mt-sym-recent-list
     box.innerHTML = ''
     for it in list
+      # 外層包一個 span, 放移除鈕 ( 按鈕裡不能再放按鈕 )
+      w = document.createElement \span
+      w.className = \mt-sym-ri
+      x = document.createElement \button
+      x <<< {type: \button, className: \mt-sym-x, title: recent.dataset.remove or '', innerHTML: '&times;'}
+      x.setAttribute \aria-label, recent.dataset.remove or ''
+      x.dataset.c = it.c
       b = document.createElement \button
       b <<< {type: \button, className: \mt-sym, title: [it.n, brief(it.c)].filter(-> it).join(' · ')}
       b.dataset <<< {c: it.c, n: it.n or ''}
@@ -92,7 +103,9 @@
         b.classList.add \is-ml
         if FW.test it.c => b.classList.add \is-fw
       b.appendChild s
-      box.appendChild b
+      w.appendChild b
+      w.appendChild x
+      box.appendChild w
     # 放不下的 ( 長字串 ) 加寬, 字縮小並以 ... 截斷; 多行的縮到格子高度內. 先全部讀完再改, 避免反覆排版
     cs = Array.from box.querySelectorAll '.mt-sym:not(.is-ml):not(.is-code) .mt-sym-c'
     cs.filter(-> it.scrollWidth > it.clientWidth + 1).map(-> it.parentNode.classList.add \is-long)
@@ -114,11 +127,21 @@
     try localStorage.removeItem KEY catch e
     mem := null
     render-recent!
+  # 移除一個
+  recent.addEventListener \click, (e) ->
+    if !(x = e.target.closest \.mt-sym-x) => return
+    e.stopPropagation!
+    save load!.filter(-> it.c != x.dataset.c)
+    render-recent!
   render-recent!
+  # 最近複製的高度 ( 固定在下方 ), 給頁尾留空間, 也讓 emoji 複製框等停在它上面
+  set-dock = -> document.documentElement.style.setProperty \--mt-sym-dock-h, "#{recent.offsetHeight}px"
+  set-dock!
+  if window.ResizeObserver => new ResizeObserver(set-dock).observe recent
 
   # 複製: 整頁的 .mt-sym ( 包含別的 view 自己加的區塊 )
   document.addEventListener \click, (e) ->
-    if !(n = e.target.closest '.mt-sym[data-c]') => return
+    if !(n = e.target.closest '.mt-sym[data-c]') or e.target.closest(\.mt-sym-x) => return
     c = n.dataset.c
     name = n.dataset.n or ''
     copy(c)
@@ -139,8 +162,15 @@
   # 分類選單 ( scrollspy )
   spy = bar and bar.querySelector \.mt-sym-spy
   if spy
+    # 回到上面 / 說明 ( .mt-sym-spy-x ): 不是分類, 點了捲到該處 ( 說明扣掉固定的那列 )
+    for a in spy.querySelectorAll \.mt-sym-spy-x
+      a.addEventListener \click, (e) ->
+        if !(t = document.getElementById @getAttribute(\href).slice 1) => return
+        e.preventDefault!
+        top = if t.id == \landing => 0 else t.getBoundingClientRect!top + window.pageYOffset - bar.offsetHeight - 12
+        window.scrollTo {top, behavior: \smooth}
     # 頁面上沒有的錨點拿掉 ( 例: emoji 資料裡沒有的大分類 ); 剩不到三個就不顯示
-    links = Array.from(spy.querySelectorAll 'a[href^="#"]').filter (a) ->
+    links = Array.from(spy.querySelectorAll 'a[href^="#"]:not(.mt-sym-spy-x)').filter (a) ->
       if document.getElementById(a.getAttribute(\href).slice 1) => return true
       a.remove!
       false
@@ -185,6 +215,120 @@
       window.scrollTo {top, behavior: \smooth}
       set-active i
       if history.replaceState => history.replaceState null, '', a.getAttribute(\href)
+
+  # 排序與分組 ( 符號卡片 .mt-sym-list 的格子 ). 記下每個卡片原本的格子與順序, 切換時搬動 DOM ( 不複製 )
+  ctrl = bar and bar.querySelector \.mt-sym-ctrl
+  groups-box = document.querySelector \.mt-sym-groups
+  grids = if groups-box => Array.from(groups-box.querySelectorAll '.mt-sym-grid.mt-sym-list') else []
+  # 區首頁 ( 熱門符號 ) 不需要
+  if ctrl and !document.querySelector(\.mt-sym-home) and grids.length and grids.reduce(((a, g) -> a + g.children.length), 0) > 1
+    ctrl.hidden = false
+    orig = grids.map -> [it, Array.from it.children]
+    flat = null
+    state = {sort: \style, group: true}
+    by-code = (a, b) -> (+a.dataset.u or 0) - (+b.dataset.u or 0)
+    lang = document.documentElement.lang or \en
+    collator = try new Intl.Collator(lang) catch e => null
+    by-name = (a, b) ->
+      [x, y] = [a.dataset.n or '', b.dataset.n or '']
+      # 沒有名稱的排在最後
+      if !x or !y => return (if x => -1 else if y => 1 else 0) or by-code(a, b)
+      (if collator => collator.compare x, y else if x < y => -1 else if x > y => 1 else 0) or by-code(a, b)
+    sorter = -> if state.sort == \code => by-code else if state.sort == \name => by-name else null
+    apply = ->
+      if state.group
+        if flat => flat.hidden = true
+        groups-box.classList.remove \is-flat
+        for [g, list] in orig
+          (if sorter! => list.slice!.sort(that) else list).map -> g.appendChild it
+      else
+        if !flat
+          flat := document.createElement \section
+          flat.className = 'mt-sym-group mt-sym-flat'
+          flat.innerHTML = '<div class="mt-sym-grid mt-sym-list"></div>'
+          groups-box.insertBefore flat, groups-box.firstChild
+        flat.hidden = false
+        groups-box.classList.add \is-flat
+        # 同一個符號出現在好幾組時只留第一個, 其它的放回原本的格子 ( 隱藏的那組裡 )
+        seen = new Set!
+        all = []
+        for [g, list] in orig => for n in list
+          if seen.has n.dataset.c => g.appendChild n; continue
+          seen.add n.dataset.c
+          all.push n
+        if sorter! => all.sort that
+        fg = flat.firstChild
+        all.map -> fg.appendChild it
+      # 不分組: 分類選單的分類變灰 ( 不能點 )
+      if spy => spy.classList.toggle \is-flat, !state.group
+      find!
+    ctrl.addEventListener \click, (e) ->
+      if !(b = e.target.closest '[data-sort]') => return
+      state.sort = b.dataset.sort
+      for x in ctrl.querySelectorAll '[data-sort]'
+        x.classList.toggle \active, x == b
+        x.setAttribute \aria-pressed, if x == b => \true else \false
+      apply!
+    sw = ctrl.querySelector \.mt-sym-ctrl-g
+    sw.addEventListener \click, ->
+      state.group = !state.group
+      sw.setAttribute \aria-checked, if state.group => \true else \false
+      sw.querySelector(\.switch).classList.toggle \on, state.group
+      apply!
+    # 找符號: 名稱 / 碼位 ( 2665, U+2665 ) / 符號本身, 以空白分開的每個字都要有. 沒有符合的分類整組藏起來
+    input = ctrl.querySelector \.mt-sym-find
+    nores = null
+    find = ->
+      qs = input.value.trim!.toLowerCase!.replace(/\bu\+/g, '').split(/\s+/).filter(-> it)
+      n = 0
+      for [g, list] in orig => for b in list
+        txt = b._q or= [b.dataset.n, b.dataset.c, b.title, (+b.dataset.u or 0).toString(16)].join(' ').toLowerCase!
+        show = qs.every(-> txt.indexOf(it) >= 0)
+        b.hidden = !show
+        if show => n++
+      for sec in groups-box.querySelectorAll \.mt-sym-group
+        if !(grid = sec.querySelector '.mt-sym-grid.mt-sym-list') => continue
+        sec.hidden = (qs.length and !grid.querySelector('.mt-sym:not([hidden])')) or (sec.classList.contains(\mt-sym-flat) and state.group)
+      if !nores
+        nores := document.createElement \p
+        nores.className = 'mt-sym-nores text-muted'
+        nores.textContent = ctrl.dataset.none or ''
+        groups-box.parentNode.insertBefore nores, groups-box
+      nores.hidden = !qs.length or n > 0
+    input.addEventListener \input, find
+
+  # 區首頁: 大分類篩選與搜尋 ( 比對卡片的 data-q, 以空白分開的每個字都要有 )
+  if (search = document.querySelector \.mt-sym-search)
+    cards = Array.from document.querySelectorAll '.mt-sym-cards .mt-sym-card'
+    cat-box = document.querySelector \.mt-sym-cats
+    nores = document.querySelector \.mt-sym-nores
+    cat = ''
+    filter = ->
+      qs = search.value.trim!.toLowerCase!.split(/\s+/).filter(-> it)
+      n = 0
+      for c in cards
+        show = (!cat or c.dataset.cat == cat) and qs.every(-> (c.dataset.q or '').indexOf(it) >= 0)
+        c.hidden = !show
+        if show => n++
+      if nores => nores.hidden = n > 0
+    search.addEventListener \input, filter
+    # 清除鈕, 常用關鍵字 ( 點了帶入搜尋 )
+    set-q = (q) -> search.value = q; filter!; search.focus!
+    document.querySelector(\.mt-sym-search-x)?.addEventListener \click, -> set-q ''
+    document.querySelector(\.mt-sym-keys)?.addEventListener \click, (e) ->
+      if (b = e.target.closest 'button[data-q]') => set-q b.dataset.q
+    if cat-box => cat-box.addEventListener \click, (e) ->
+      if !(b = e.target.closest 'button[data-cat]') => return
+      cat := b.dataset.cat
+      for x in cat-box.querySelectorAll \button
+        x.classList.toggle \on, x == b
+        x.setAttribute \aria-pressed, if x == b => \true else \false
+      filter!
+
+  # 固定在上方的列 ( 排序控制 / 首頁的篩選 ) 貼到頂端時加 .is-stuck ( 上面兩角改成直角 ). 這兩列的 top 是 -1px, 貼住時會有 1px 在畫面外
+  if window.IntersectionObserver
+    for n in document.querySelectorAll '.mt-sym-bar, .mt-sym-filter'
+      new IntersectionObserver(((es) -> for e in es => e.target.classList.toggle \is-stuck, e.intersectionRatio < 1 and e.boundingClientRect.top < 1), {threshold: [1]}).observe n
 
   # 格子放不下的寬符號 ( 只處理 +symGroup 的一般格子; list 卡片與其它 view 自己的版面不動 ):
   # 寬很多的跨 2~3 格, 再把字縮小到放得下 ( 最小 13px ), 還是放不下就換行. 視窗寬度改變 ( 手機轉向 ) 時重算

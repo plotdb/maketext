@@ -4,3 +4,35 @@ name: {en: Symbols, zh-tw: 符號, ja: 記号}
 h1: {en: "Copy and Paste Symbols", zh-tw: "特殊符號複製", ja: "記号コピー"}
 title: {en: "Copy and Paste Symbols - Text Symbols, Kaomoji & Emoji · maketext.io", zh-tw: "特殊符號複製 - 顏文字、表情符號、分隔線 · maketext.io", ja: "記号コピー - 顔文字・特殊記号・絵文字 · maketext.io"}
 desc: {en: "Copy and paste text symbols with one click: hearts, stars, arrows, kaomoji, emoji, dividers, music notes and more.", zh-tw: "點一下就複製的特殊符號: 愛心、星星、箭頭、顏文字、表情符號、分隔線、音樂符號等.", ja: "ワンクリックでコピーできる記号: ハート、星、矢印、顔文字、絵文字、区切り線、音楽記号など."}
+# 大分類 ( 首頁卡片的篩選, 各頁 yaml 的 cat ). 依這個順序排, 同一類裡照各頁的 order
+cats:
+  - {key: popular, name: {en: "Popular", zh-tw: "熱門", ja: "人気"}}
+  - {key: face, name: {en: "Emoji & Faces", zh-tw: "表情與顏文字", ja: "絵文字・顔文字"}}
+  - {key: deco, name: {en: "Decorative", zh-tw: "裝飾與自介", ja: "飾り・プロフ"}}
+  - {key: shape, name: {en: "Shapes & Arrows", zh-tw: "圖形與箭頭", ja: "図形・矢印"}}
+  - {key: text, name: {en: "Letters & Punctuation", zh-tw: "文字與標點", ja: "文字・句読点"}}
+  - {key: math, name: {en: "Math, Money & Tech", zh-tw: "數學、貨幣與技術", ja: "数学・通貨・技術"}}
+  - {key: topic, name: {en: "Topics", zh-tw: "主題圖示", ja: "テーマ別"}}
+  - {key: lang, name: {en: "Languages", zh-tw: "各國文字", ja: "各国の文字"}}
+# 頁尾說明 ( +symSeo )
+about:
+  - h: {en: "Every Unicode Symbol, Sorted by What You Need", zh-tw: "Unicode 的符號, 依用途整理好", ja: "Unicode の記号を用途別に"}
+    p:
+      en: "Unicode has thousands of symbols, but they are scattered across many blocks: arrows alone live in more than twenty of them. Here they are grouped by use instead (arrows, stars, check marks, math, currency, box drawing, fancy letters and more), so everything of one kind is on one page. Each page starts with the most useful symbols, followed by the rest of that kind from the whole Unicode standard.\n\nClick any symbol to copy it. What you copy is plain text, not a picture, so it works in chats, social media bios, documents, file names and code."
+      zh-tw: "Unicode 有上萬個符號, 但同一類的散在很多區塊裡, 光是箭頭就分散在二十幾個區塊. 這裡改成依用途分類 ( 箭頭、星星、打勾、數學、貨幣、框線、花式字母等 ), 同一類的都在同一頁: 每頁先列最常用的, 後面接著整個 Unicode 裡同類的其他符號.\n\n點一下符號就複製. 複製的是文字而不是圖片, 聊天、社群自介、文件、檔名和程式碼裡都能用."
+      ja: "Unicode には数千の記号がありますが、同じ種類でも多くのブロックに散らばっています ( 矢印だけで 20 以上 ). ここでは用途別 ( 矢印、星、チェック、数学、通貨、罫線、飾り文字など ) にまとめ、同じ種類は 1 ページで見られます. 各ページはよく使う記号から始まり、続けて Unicode 全体から同じ種類の記号を載せています.\n\n記号をクリックするとコピーされます. 画像ではなく文字なので、チャット、SNS のプロフィール、文書、ファイル名、コードでも使えます."
+  - h: {en: "How to Find a Symbol", zh-tw: "怎麼找符號", ja: "記号の探し方"}
+    p:
+      en: "Use the category buttons above the list to narrow it down, or type in the search box: it matches category names in English and your language. On each symbol page you can search by name, by code point (<code>2665</code> or <code>U+2665</code>) or by pasting the symbol itself, sort by style, Unicode order or name, and turn grouping off to see every symbol in one grid.\n\nSymbols you copy are kept in the bar at the bottom of the screen on every symbol page, so you can copy several and paste them together."
+      zh-tw: "用列表上方的分類按鈕縮小範圍, 或在搜尋框輸入分類名稱 ( 中英文都可以 ). 到了各符號頁, 可以用名稱、碼位 ( <code>2665</code> 或 <code>U+2665</code> ) 或直接貼上符號來找, 也能依樣式、Unicode 順序或名稱排序, 關掉分組就全部排在一起.\n\n複製過的符號會留在畫面下方的「最近複製」, 每個符號頁都看得到, 可以一次複製好幾個再一起貼上."
+      ja: "一覧の上のカテゴリボタンで絞り込むか、検索欄にカテゴリ名を入力してください ( 英語と日本語に対応 ). 各記号ページでは、名前、コードポイント ( <code>2665</code> や <code>U+2665</code> )、記号そのものを貼り付けて検索でき、種類順・Unicode 順・名前順に並べ替えたり、グループ分けをオフにしてまとめて表示したりできます.\n\nコピーした記号は画面下の「最近コピーした記号」に残り、どの記号ページでも使えるので、いくつかまとめて貼り付けられます."
+  - h: {en: "Will It Show Up for Others?", zh-tw: "別人看得到嗎?", ja: "相手にも表示される?"}
+    p:
+      en: "Common symbols display everywhere. Rare ones depend on the fonts installed on the reader's device and may appear as an empty box (☐) on older phones or computers. Emoji are drawn in color by each system, so they look slightly different on iPhone, Android and Windows. If a symbol matters, test it where you plan to post it."
+      zh-tw: "常見的符號到處都能顯示. 少見的要看對方裝置上有沒有字型, 舊手機或電腦可能顯示成空白方框 (☐). 表情符號由各系統畫成彩色, iPhone、Android、Windows 看起來會有些不同. 重要的符號, 先在要貼的地方試試看."
+      ja: "よく使う記号はどこでも表示されます. 珍しい記号は相手の端末のフォント次第で、古いスマホやパソコンでは空の四角 (☐) になることがあります. 絵文字は各 OS がカラーで描くため、iPhone・Android・Windows で見た目が少し違います. 大事な記号は、投稿する場所で一度試してください."
+faq:
+  - q: {en: "Are these symbols free to use?", zh-tw: "這些符號可以免費使用嗎?", ja: "これらの記号は自由に使える?"}
+    a: {en: "Yes. They are standard Unicode characters, just like letters you type, so you can use them anywhere text is allowed.", zh-tw: "可以. 它們是標準的 Unicode 字元, 和打出來的文字一樣, 能輸入文字的地方都能用.", ja: "はい. 標準の Unicode 文字で、入力する文字と同じなので、文字を入力できる場所ならどこでも使えます."}
+  - q: {en: "Why do some symbols look different after I paste them?", zh-tw: "為什麼貼上後樣子不一樣?", ja: "貼り付けると見た目が変わるのはなぜ?"}
+    a: {en: "The shape comes from the font of the app you paste into. The character is the same, only its design changes, like the same letter in a different typeface.", zh-tw: "符號的樣子取決於貼上的那個 App 用的字型. 字元本身沒變, 只是外觀不同, 就像同一個字換了字體.", ja: "形は貼り付け先のアプリのフォントで決まります. 文字そのものは同じで、別の書体で同じ文字を書いたように見た目だけが変わります."}

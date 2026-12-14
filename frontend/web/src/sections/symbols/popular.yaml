@@ -1,0 +1,168 @@
+# 熱門符號 /symbols/popular/ ( 格式見 src/pug/symbols/_mixins.pug ). 首頁 ( pug/symbols/index.pug ) 列表下方也放一份
+# 名稱取自其它符號頁 ( 初建時以 script 產生, 之後直接改這個檔 )
+langs: [zh-tw, ja]
+order: 2
+cat: popular
+word: {en: "Popular", zh-tw: "熱門", ja: "人気"}
+name: {en: "Popular Symbols", zh-tw: "熱門符號", ja: "よく使う記号"}
+title: {en: "Popular Symbols ★ ♥ ✓ → © Copy and Paste · maketext.io", zh-tw: "熱門符號 ★ ♥ ✓ → © 一鍵複製 · maketext.io", ja: "よく使う記号 ★ ♥ ✓ → © コピペ · maketext.io"}
+desc: {en: "The most used text symbols on one page: stars, hearts, check marks, arrows, ©, ®, ™, degrees, math, currency, circled numbers and shapes. Click to copy.", zh-tw: "最常用的符號一頁看完: 星星、愛心、打勾、箭頭、© ® ™、度數、數學、貨幣、圈圈數字與形狀, 點一下就複製.", ja: "よく使う記号を 1 ページに: 星、ハート、チェック、矢印、© ® ™、度、数学、通貨、丸数字、図形. クリックでコピー."}
+sample: "★ ♥ ✓ → © ° ①"
+groups:
+  - key: stars-hearts
+    name: {en: "Stars and Hearts", zh-tw: "星星與愛心", ja: "星とハート"}
+    items:
+      - {c: "★", n: {en: "Black Star", zh-tw: "實心星星", ja: "黒星"}}
+      - {c: "☆", n: {en: "White Star", zh-tw: "空心星星", ja: "白星"}}
+      - {c: "✦", n: {en: "Black Four Pointed Star", zh-tw: "四角實心星", ja: "四芒星 ( 黒 )"}}
+      - {c: "✧", n: {en: "White Four Pointed Star", zh-tw: "四角空心星", ja: "四芒星 ( 白 )"}}
+      - {c: "✩", n: {en: "Stress Outlined White Star", zh-tw: "空心描邊星", ja: "輪郭の星"}}
+      - {c: "✪", n: {en: "Circled White Star", zh-tw: "圓圈星星", ja: "丸囲みの星"}}
+      - {c: "✫", n: {en: "Open Centre Black Star", zh-tw: "中心空心星", ja: "中空の黒星"}}
+      - {c: "✬", n: {en: "Black Centre White Star", zh-tw: "中心實心星", ja: "中心が黒い星"}}
+      - {c: "✭", n: {en: "Outlined Black Star", zh-tw: "描邊黑星", ja: "輪郭付きの黒星"}}
+      - {c: "✮", n: {en: "Heavy Outlined Black Star", zh-tw: "粗描邊黑星", ja: "太い輪郭の黒星"}}
+      - {c: "✯", n: {en: "Pinwheel Star", zh-tw: "風車星", ja: "風車の星"}}
+      - {c: "✰", n: {en: "Shadowed White Star", zh-tw: "陰影星星", ja: "影付きの星"}}
+      - {c: "⋆", n: {en: "Star Operator", zh-tw: "小星星", ja: "小さな星"}}
+      - {c: "✨", n: {en: "Sparkles", zh-tw: "閃亮亮", ja: "キラキラ"}}
+      - {c: "♥", n: {en: "Black Heart Suit", zh-tw: "紅心", ja: "ハート"}}
+      - {c: "♡", n: {en: "White Heart Suit", zh-tw: "空心紅心", ja: "白いハート"}}
+      - {c: "❤", n: {en: "Heavy Black Heart", zh-tw: "粗愛心", ja: "太いハート"}}
+      - {c: "❥", n: {en: "Rotated Heavy Black Heart Bullet", zh-tw: "旋轉粗愛心", ja: "回転したハート"}}
+      - {c: "❣", n: {en: "Heavy Heart Exclamation", zh-tw: "驚嘆號愛心", ja: "ハートの感嘆符"}}
+      - {c: "❦", n: {en: "Floral Heart", zh-tw: "花形心", ja: "花のハート"}}
+      - {c: "💕", n: {en: "Two Hearts", zh-tw: "兩顆心", ja: "2つのハート"}}
+      - {c: "💖", n: {en: "Sparkling Heart", zh-tw: "閃亮愛心", ja: "キラキラハート"}}
+  - key: check
+    name: {en: "Check Marks", zh-tw: "打勾與打叉", ja: "チェック・バツ"}
+    items:
+      - {c: "✓", n: {en: "Check Mark", zh-tw: "打勾", ja: "チェックマーク"}}
+      - {c: "✔", n: {en: "Heavy Check Mark", zh-tw: "粗打勾", ja: "太いチェックマーク"}}
+      - {c: "☑", n: {en: "Ballot Box with Check", zh-tw: "方框打勾", ja: "チェック付きボックス"}}
+      - {c: "✅", n: {en: "Check Mark Button", zh-tw: "綠底打勾", ja: "緑のチェックマーク"}}
+      - {c: "✗", n: {en: "Ballot X", zh-tw: "叉叉", ja: "バツ印"}}
+      - {c: "✘", n: {en: "Heavy Ballot X", zh-tw: "粗叉叉", ja: "太いバツ印"}}
+      - {c: "☒", n: {en: "Ballot Box with X", zh-tw: "方框叉叉", ja: "バツ付きボックス"}}
+      - {c: "❌", n: {en: "Cross Mark", zh-tw: "紅色叉叉", ja: "赤いバツ"}}
+      - {c: "✕", n: {en: "Multiplication X", zh-tw: "乘號叉", ja: "乗算記号のバツ"}}
+      - {c: "✖", n: {en: "Heavy Multiplication X", zh-tw: "粗乘號叉", ja: "太い乗算記号のバツ"}}
+  - key: arrows
+    name: {en: "Arrows", zh-tw: "箭頭", ja: "矢印"}
+    items:
+      - {c: "→", n: {en: "Rightwards Arrow", zh-tw: "右箭頭", ja: "右矢印"}}
+      - {c: "←", n: {en: "Leftwards Arrow", zh-tw: "左箭頭", ja: "左矢印"}}
+      - {c: "↑", n: {en: "Upwards Arrow", zh-tw: "上箭頭", ja: "上矢印"}}
+      - {c: "↓", n: {en: "Downwards Arrow", zh-tw: "下箭頭", ja: "下矢印"}}
+      - {c: "↔", n: {en: "Left Right Arrow", zh-tw: "左右箭頭", ja: "左右矢印"}}
+      - {c: "↕", n: {en: "Up Down Arrow", zh-tw: "上下箭頭", ja: "上下矢印"}}
+      - {c: "⇒", n: {en: "Rightwards Double Arrow", zh-tw: "右雙箭頭 ( 推得 )", ja: "右二重矢印 ( ならば )"}}
+      - {c: "⇐", n: {en: "Leftwards Double Arrow", zh-tw: "左雙箭頭", ja: "左二重矢印"}}
+      - {c: "⇔", n: {en: "Left Right Double Arrow", zh-tw: "左右雙箭頭 ( 若且唯若 )", ja: "左右二重矢印 ( 同値 )"}}
+      - {c: "➜", n: {en: "Heavy Round-Tipped Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➔", n: {en: "Heavy Wide-Headed Rightwards Arrow", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "➤", n: {en: "Black Rightwards Arrowhead", zh-tw: "箭頭", ja: "矢印"}}
+      - {c: "▶", n: {en: "Black Right-Pointing Triangle", zh-tw: "右實心三角", ja: "右向き黒三角"}}
+      - {c: "◀", n: {en: "Black Left-Pointing Triangle", zh-tw: "左實心三角", ja: "左向き黒三角"}}
+      - {c: "▲", n: {en: "Black Up-Pointing Triangle", zh-tw: "上實心三角", ja: "上向き黒三角"}}
+      - {c: "▼", n: {en: "Black Down-Pointing Triangle", zh-tw: "下實心三角", ja: "下向き黒三角"}}
+      - {c: "↩", n: {en: "Leftwards Arrow with Hook", zh-tw: "向左彎箭頭", ja: "左に曲がる矢印"}}
+      - {c: "↻", n: {en: "Clockwise Open Circle Arrow", zh-tw: "順時針箭頭 ( 重新整理 )", ja: "時計回りの矢印 ( 更新 )"}}
+  - key: marks
+    name: {en: "Marks and Signs", zh-tw: "常用記號", ja: "よく使う記号"}
+    items:
+      - {c: "©", n: {en: "Copyright Sign", zh-tw: "著作權", ja: "著作権記号"}}
+      - {c: "®", n: {en: "Registered Sign", zh-tw: "註冊商標", ja: "登録商標"}}
+      - {c: "™", n: {en: "Trade Mark Sign", zh-tw: "商標", ja: "商標"}}
+      - {c: "°", n: {en: "Degree Sign", zh-tw: "度", ja: "度"}}
+      - {c: "℃", n: {en: "Degree Celsius", zh-tw: "攝氏度", ja: "摂氏"}}
+      - {c: "℉", n: {en: "Degree Fahrenheit", zh-tw: "華氏度", ja: "華氏"}}
+      - {c: "№", n: {en: "Numero", zh-tw: "編號", ja: "ナンバー"}}
+      - {c: "※", n: {en: "Reference mark · kome", zh-tw: "米印 ( 附註 ) · こめ", ja: "米印 · こめ"}}
+      - {c: "§", n: {en: "Section Sign", zh-tw: "章節符號", ja: "セクション記号"}}
+      - {c: "¶", n: {en: "Pilcrow Sign", zh-tw: "段落符號", ja: "段落記号"}}
+      - {c: "†", n: {en: "Dagger", zh-tw: "劍號 ( 註腳 )", ja: "ダガー"}}
+      - {c: "‡", n: {en: "Double Dagger", zh-tw: "雙劍號", ja: "ダブルダガー"}}
+      - {c: "•", n: {en: "Bullet", zh-tw: "項目符號", ja: "ビュレット"}}
+      - {c: "·", n: {en: "Middle Dot", zh-tw: "間隔號", ja: "中点"}}
+      - {c: "…", n: {en: "Horizontal Ellipsis", zh-tw: "刪節號", ja: "三点リーダー"}}
+      - {c: "—", n: {en: "Em Dash", zh-tw: "破折號 ( Em dash )", ja: "全角ダッシュ ( Em ダッシュ )"}}
+      - {c: "‰", n: {en: "Per Mille Sign", zh-tw: "千分比", ja: "パーミル"}}
+      - {c: "♀", n: {en: "Female Sign", zh-tw: "女性", ja: "女性"}}
+      - {c: "♂", n: {en: "Male Sign", zh-tw: "男性", ja: "男性"}}
+  - key: math
+    name: {en: "Math and Money", zh-tw: "數學與貨幣", ja: "数学・通貨"}
+    items:
+      - {c: "×", n: {en: "Multiplication Sign", zh-tw: "乘號", ja: "乗算記号"}}
+      - {c: "÷", n: {en: "Division Sign", zh-tw: "除號", ja: "わる"}}
+      - {c: "±", n: {en: "Plus-Minus Sign", zh-tw: "正負號", ja: "プラスマイナス"}}
+      - {c: "≠", n: {en: "Not Equal To", zh-tw: "不等於", ja: "ノットイコール"}}
+      - {c: "≈", n: {en: "Almost Equal To", zh-tw: "約等於", ja: "ほぼ等しい"}}
+      - {c: "≤", n: {en: "Less-Than or Equal To", zh-tw: "小於等於", ja: "小なりイコール"}}
+      - {c: "≥", n: {en: "Greater-Than or Equal To", zh-tw: "大於等於", ja: "大なりイコール"}}
+      - {c: "∞", n: {en: "Infinity", zh-tw: "無限大", ja: "無限大"}}
+      - {c: "√", n: {en: "Square Root", zh-tw: "根號 ( 常當打勾用 )", ja: "ルート ( チェック代わり )"}}
+      - {c: "π", n: {en: "Pi (small)", zh-tw: "小寫 Pi", ja: "パイ ( 小文字 )"}}
+      - {c: "Σ", n: {en: "Sigma (capital)", zh-tw: "大寫 Sigma", ja: "シグマ ( 大文字 )"}}
+      - {c: "∆", n: {en: "Increment", zh-tw: "增量", ja: "増分"}}
+      - {c: "½", n: {en: "Vulgar Fraction One Half", zh-tw: "二分之一", ja: "2分の1"}}
+      - {c: "¼", n: {en: "Vulgar Fraction One Quarter", zh-tw: "四分之一", ja: "4分の1"}}
+      - {c: "¾", n: {en: "Vulgar Fraction Three Quarters", zh-tw: "四分之三", ja: "4分の3"}}
+      - {c: "€", n: {en: "Euro Sign", zh-tw: "歐元", ja: "ユーロ"}}
+      - {c: "£", n: {en: "Pound Sign", zh-tw: "英鎊", ja: "ポンド"}}
+      - {c: "¥", n: {en: "Yen Sign", zh-tw: "日圓 / 人民幣", ja: "円 / 人民元"}}
+      - {c: "¢", n: {en: "Cent Sign", zh-tw: "分", ja: "セント"}}
+      - {c: "$", n: {en: "Dollar Sign", zh-tw: "元 ( 美元等 )", ja: "ドル"}}
+      - {c: "₩", n: {en: "Won Sign", zh-tw: "韓元", ja: "ウォン"}}
+      - {c: "₿", n: {en: "Bitcoin Sign", zh-tw: "比特幣", ja: "ビットコイン"}}
+  - key: numbers
+    name: {en: "Circled Numbers", zh-tw: "圈圈數字", ja: "丸数字"}
+    items:
+      - {c: "①", n: {en: "Circled Digit One", zh-tw: "圈圈數字 1", ja: "丸数字 1"}}
+      - {c: "②", n: {en: "Circled Digit Two", zh-tw: "圈圈數字 2", ja: "丸数字 2"}}
+      - {c: "③", n: {en: "Circled Digit Three", zh-tw: "圈圈數字 3", ja: "丸数字 3"}}
+      - {c: "④", n: {en: "Circled Digit Four", zh-tw: "圈圈數字 4", ja: "丸数字 4"}}
+      - {c: "⑤", n: {en: "Circled Digit Five", zh-tw: "圈圈數字 5", ja: "丸数字 5"}}
+      - {c: "⑥", n: {en: "Circled Digit Six", zh-tw: "圈圈數字 6", ja: "丸数字 6"}}
+      - {c: "⑦", n: {en: "Circled Digit Seven", zh-tw: "圈圈數字 7", ja: "丸数字 7"}}
+      - {c: "⑧", n: {en: "Circled Digit Eight", zh-tw: "圈圈數字 8", ja: "丸数字 8"}}
+      - {c: "⑨", n: {en: "Circled Digit Nine", zh-tw: "圈圈數字 9", ja: "丸数字 9"}}
+      - {c: "⑩", n: {en: "Circled Number Ten", zh-tw: "圈圈數字 10", ja: "丸数字 10"}}
+      - {c: "❶", n: {en: "Dingbat Negative Circled Digit One", zh-tw: "黑底圈圈數字 1", ja: "黒丸数字 1"}}
+      - {c: "❷", n: {en: "Dingbat Negative Circled Digit Two", zh-tw: "黑底圈圈數字 2", ja: "黒丸数字 2"}}
+      - {c: "❸", n: {en: "Dingbat Negative Circled Digit Three", zh-tw: "黑底圈圈數字 3", ja: "黒丸数字 3"}}
+      - {c: "❹", n: {en: "Dingbat Negative Circled Digit Four", zh-tw: "黑底圈圈數字 4", ja: "黒丸数字 4"}}
+      - {c: "❺", n: {en: "Dingbat Negative Circled Digit Five", zh-tw: "黑底圈圈數字 5", ja: "黒丸数字 5"}}
+  - key: shapes
+    name: {en: "Shapes", zh-tw: "形狀", ja: "図形"}
+    items:
+      - {c: "■", n: {en: "Black Square", zh-tw: "實心方塊", ja: "黒四角"}}
+      - {c: "□", n: {en: "White Square", zh-tw: "空心方塊", ja: "白い四角"}}
+      - {c: "▪", n: {en: "Black Small Square", zh-tw: "實心小方塊", ja: "小さい黒四角"}}
+      - {c: "▫", n: {en: "White Small Square", zh-tw: "空心小方塊", ja: "小さい白四角"}}
+      - {c: "●", n: {en: "Black Circle", zh-tw: "實心圓", ja: "黒丸"}}
+      - {c: "○", n: {en: "White Circle", zh-tw: "圈圈", ja: "白丸"}}
+      - {c: "◆", n: {en: "Black Diamond", zh-tw: "實心菱形", ja: "黒ひし形"}}
+      - {c: "◇", n: {en: "White Diamond", zh-tw: "空心菱形", ja: "白ひし形"}}
+      - {c: "▲", n: {en: "Black Up-Pointing Triangle", zh-tw: "上實心三角", ja: "上向き黒三角"}}
+      - {c: "△", n: {en: "White Up-Pointing Triangle", zh-tw: "上空心三角", ja: "上向き白三角"}}
+      - {c: "▼", n: {en: "Black Down-Pointing Triangle", zh-tw: "下實心三角", ja: "下向き黒三角"}}
+      - {c: "▽", n: {en: "White Down-Pointing Triangle", zh-tw: "下空心三角", ja: "下向き白三角"}}
+      - {c: "◎", n: {en: "Bullseye", zh-tw: "雙圈", ja: "二重丸"}}
+      - {c: "◉", n: {en: "Fisheye", zh-tw: "魚眼", ja: "蛇の目"}}
+      - {c: "☐", n: {en: "Ballot Box", zh-tw: "空白方框", ja: "空のチェックボックス"}}
+  - key: weather
+    name: {en: "Weather and Music", zh-tw: "天氣與音樂", ja: "天気・音楽"}
+    items:
+      - {c: "☀", n: {en: "Black Sun with Rays", zh-tw: "太陽", ja: "太陽"}}
+      - {c: "☁", n: {en: "Cloud", zh-tw: "雲", ja: "雲"}}
+      - {c: "☂", n: {en: "Umbrella", zh-tw: "雨傘", ja: "傘"}}
+      - {c: "☃", n: {en: "Snowman", zh-tw: "雪人", ja: "雪だるま"}}
+      - {c: "❄", n: {en: "Snowflake", zh-tw: "雪花", ja: "雪の結晶"}}
+      - {c: "⚡", n: {en: "High Voltage Sign", zh-tw: "高電壓 ( 閃電 )", ja: "高電圧 ( 雷 )"}}
+      - {c: "☾", n: {en: "Last Quarter Moon", zh-tw: "下弦月", ja: "下弦の月"}}
+      - {c: "☽", n: {en: "First Quarter Moon", zh-tw: "上弦月", ja: "上弦の月"}}
+      - {c: "♪", n: {en: "Eighth Note", zh-tw: "八分音符", ja: "八分音符"}}
+      - {c: "♫", n: {en: "Beamed Eighth Notes", zh-tw: "連桁八分音符", ja: "連桁八分音符"}}
+      - {c: "♬", n: {en: "Beamed Sixteenth Notes", zh-tw: "連桁十六分音符", ja: "連桁十六分音符"}}
+      - {c: "♩", n: {en: "Quarter Note", zh-tw: "四分音符", ja: "四分音符"}}

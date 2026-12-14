@@ -1,6 +1,8 @@
 # 日本特有的記號 /symbols/japanese/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
 langs: [ja, zh-tw]
 order: 65
+cat: lang
+word: {en: "Japanese", zh-tw: "日文", ja: "日本語"}
 name: {en: "Japanese Symbols", zh-tw: "日文特殊符號", ja: "日本の記号"}
 h1: {en: "Japanese Symbols 〒 〆 々 ※ ㊗", zh-tw: "日文特殊符號 〒 〆 々 ※ ㊗", ja: "日本の記号 〒 〆 々 ※ ㊗"}
 title: {en: "Japanese Symbols 〒 〆 々 ※ ㊗ - Meanings and Copy and Paste · maketext.io", zh-tw: "日文特殊符號 〒 〆 々 ※ ㊗ 意思、讀法與複製 · maketext.io", ja: "日本の記号 〒 〆 々 ※ 〽 コピペ・読み方と変換方法 · maketext.io"}

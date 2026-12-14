@@ -28,13 +28,28 @@ load = (file) ->
     cache[file] = {mtime, data: js-yaml.load(fs.read-file-sync file, \utf8) or {}}
   cache[file].data
 
+# 符號頁的 Unicode 補充資料 ( sections/symbols/unicode/<page>.json, 由 tool/maketext/build-symbols-unicode.ls 產生 ):
+# 該頁 yaml 還沒有的字, 依小類分組, 接在 yaml 的 groups 後面 ( 回傳新的物件, 不改快取 )
+load-json = (file) ->
+  if !fs.exists-sync(file) => return null
+  mtime = fs.stat-sync(file).mtime-ms
+  if !cache[file] or cache[file].mtime != mtime =>
+    cache[file] = {mtime, data: JSON.parse(fs.read-file-sync file, \utf8)}
+  cache[file].data
+page-data = (section, key) ->
+  p = load path.join(web, \src/sections, section, "#key.yaml")
+  if !p => return null
+  u = load-json path.join(web, \src/sections, section, \unicode, "#key.json")
+  if !(u and u.groups and u.groups.length) => return p
+  ({} <<< p) <<< {groups: (p.groups or []) ++ u.groups}
+
 # 一區的所有頁面, 依 order
 pages-of = (section) ->
   dir = path.join web, \src/sections, section
   if !fs.exists-sync(dir) => return []
   fs.readdir-sync(dir)
     .filter -> /^[a-z0-9-]+\.yaml$/.test it
-    .map -> {key: it.replace(/\.yaml$/, '')} <<< load(path.join dir, it)
+    .map -> k = it.replace(/\.yaml$/, ''); {key: k} <<< page-data(section, k)
     .sort (a, b) -> ((a.order ? 100) - (b.order ? 100)) or (if a.key < b.key => -1 else 1)
 
 # 列在區首頁的頁面 ( 不含區首頁本身與 hidden ), 加上所屬的區
@@ -51,7 +66,7 @@ re = new RegExp "^(?:/(#{LNGS.join '|'}))?/(#{SECTIONS.join '|'})(?:/([a-z0-9-]+
 app.get re, (req, res, next) ->
   [_, lng, section, page, sub] = re.exec req.path
   page = page or \index
-  if !(p = load path.join(web, \src/sections, section, "#page.yaml")) => return next!
+  if !(p = page-data section, page) => return next!
   if lng and !((p.langs or []).includes lng) => return next!
   if sub and !((p.subs or []).includes sub) => return next!
   u = url-of section, page, sub

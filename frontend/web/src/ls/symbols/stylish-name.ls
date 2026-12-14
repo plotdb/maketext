@@ -54,6 +54,7 @@
     name = input.value.trim! or sample
     for b in tool.querySelectorAll \.mt-nm-font => b.querySelector(\.mt-nm-fs).textContent = conv(b.dataset.f, name)
     s = conv font, name
+    if (pv = tool.querySelector \.mt-nm-preview) => pv.textContent = s
     # 卡片數量固定 ( 伺服器端已依 decos 產生 ), 只換內容
     for d, i in decos
       if !(b = cards[i]) => continue

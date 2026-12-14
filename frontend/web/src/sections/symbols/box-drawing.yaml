@@ -1,0 +1,9 @@
+# 框線與方塊字元 /symbols/box-drawing/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/box-drawing.json ( tool/maketext/build-symbols-unicode.ls 產生 )
+langs: [zh-tw, ja]
+order: 18
+cat: shape
+word: {en: "Box", zh-tw: "框線", ja: "罫線"}
+name: {en: "Box Drawing and Block Characters", zh-tw: "框線與方塊字元", ja: "罫線・ブロック文字"}
+title: {en: "Box Drawing and Block Characters ┌ ─ ┐ █ ▓ ⣿ Copy and Paste · maketext.io", zh-tw: "框線與方塊字元 ┌ ─ ┐ █ ▓ ⣿ 複製貼上 · maketext.io", ja: "罫線・ブロック文字 ┌ ─ ┐ █ ▓ ⣿ コピペ · maketext.io"}
+desc: {en: "Copy and paste box drawing lines, blocks and shades, braille patterns and legacy computing graphics for text art. Click a symbol to copy it.", zh-tw: "點一下就複製: 框線、方塊與網點、點字與舊式電腦圖形, 畫表格與字元畫用.", ja: "ワンクリックでコピー: 罫線、ブロック・網掛け、点字、レトロコンピューターの図形 ( テキストアート用 )."}
+sample: "┌ ─ ┐ █ ▓ ⣿"

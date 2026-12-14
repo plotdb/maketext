@@ -1,20 +1,15 @@
 //- view
-//- 符號區首頁 /symbols/ ( backend/maketext/sections.ls ): 熱門符號 ( 點了就複製 ), 最近複製, 各符號頁的卡片 ( 附幾個範例符號 ).
-//- 卡片的範例符號: 頁面 yaml 的 sample ( 空白分隔, 選填 ), 沒有就取 groups 的前 8 個.
-//- 熱門符號的名稱取自各頁 yaml 的 groups ( 找不到的只顯示碼位 ). index.yaml 的 about / howto / faq 也會顯示在頁尾 ( +symSeo )
+//- 符號區首頁 /symbols/ ( backend/maketext/sections.ls ): 各符號頁的卡片, 列表下方是熱門符號 ( 點了就複製, 資料同 /symbols/popular/ ), 最近複製.
+//- 卡片: 圖 ( static/assets/symbols/thumb/<page>.webp, 鋪滿該頁符號的斜排圖, tool/maketext/build-symbol-thumbs.ls 產生 ) 上壓強調字 ( 頁面 yaml 的 word ),
+//-   下面是頁面名稱與說明. 依大分類 ( index.yaml 的 cats, 各頁的 cat ), 同類照 order, 再照英文名稱排. 上方可以篩選大分類與搜尋 ( symbols/index.ls )
+//- 卡片的範例符號 ( 搜尋用 ): 頁面 yaml 的 sample ( 空白分隔, 選填 ), 沒有就取 groups 的前 8 個. index.yaml 的 about / howto / faq 也會顯示在頁尾 ( +symSeo )
 extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 block body
   -
-    var POPULAR = "★ ☆ ♥ ♡ ❤ ✓ ✔ ✗ ✘ → ← ↑ ↓ ⇒ ➜ © ® ™ ° ℃ € £ ¥ … — • · ※ § ① ② ③ ½ × ÷ ± ≠ ≈ ∞ √ π Σ ✦ ♀ ♂ ☀ ☁ ☂ ❄ ■ □ ● ○ ◆ ◇ ▲ △".split(" ");
-    var all = {}, pick = {};
-    pages.forEach(function(p) {
-      (p.groups || []).forEach(function(g) {
-        var list = Array.isArray(g.items) ? g.items : [];
-        list.forEach(function(it) { if (it && typeof it == "object" && it.c != null && !all[it.c]) all[it.c] = it; });
-      });
-    });
-    var popular = {key: "popular", name: {en: "Popular Symbols", "zh-tw": "熱門符號", ja: "よく使う記号", ko: "인기 기호", th: "สัญลักษณ์ยอดนิยม"}, items: POPULAR.map(function(c) { return all[c] || c; })};
+    // 熱門符號: /symbols/popular/ 的 groups, 在這裡合成一組
+    var pop = pages.filter(function(p) { return p.key == "popular"; })[0];
+    var popular = pop && {key: "popular", name: pop.name, items: (pop.groups || []).filter(function(g) { return !/^u-/.test(g.key || ""); }).reduce(function(a, g) { return a.concat(g.items || []); }, [])};
     //- 卡片上的範例: 每頁前幾個看得見的符號 ( 字串寫法以空白分開 )
     var samples = function(p) {
       if (p.sample) return String(p.sample).split(/\s+/);
@@ -29,20 +24,54 @@ block body
       return out;
     };
     var visible = pages.filter(function(p) { return lng == "en" || (p.langs || []).indexOf(lng) >= 0; });
+    // 依大分類排 ( 同類照 order ), 沒有大分類的放最後
+    var cats = (page.cats || []).filter(function(c) { return visible.some(function(p) { return p.cat == c.key; }); });
+    var ci = function(p) { var i = cats.map(function(c) { return c.key; }).indexOf(p.cat); return i < 0 ? 99 : i; };
+    var en = function(p) { return String((p.name && p.name.en) || p.name || p.key).toLowerCase(); };
+    visible = visible.slice().sort(function(a, b) { return ci(a) - ci(b) || (a.order || 100) - (b.order || 100) || (en(a) < en(b) ? -1 : en(a) > en(b) ? 1 : 0); });
+    // 搜尋比對的文字: 目前語言與英文的強調字 / 名稱 / 說明, 範例符號
+    var qtext = function(p) { return [t(p.word), t(p.name), t(p.desc), p.word && p.word.en, p.name && p.name.en, (samples(p) || []).join(" ")].filter(function(x) { return x; }).join(" ").toLowerCase(); };
+    var TXT = {
+      search: {en: "Search categories", "zh-tw": "搜尋分類", ja: "カテゴリを検索"},
+      all: {en: "All", "zh-tw": "全部", ja: "すべて"},
+      none: {en: "No matching category.", "zh-tw": "沒有符合的分類.", ja: "該当するカテゴリがありません."},
+      clear: {en: "Clear", "zh-tw": "清除", ja: "クリア"}
+    };
+    // 搜尋框旁的常用關鍵字 ( 符號 + 字, 點了帶入搜尋 ). 字用該語言的強調字, 搜尋時會比對到同名的分類
+    var KEYS = [["→", "arrows"], ["♥", "hearts"], ["★", "stars"], ["✓", "check-marks"], ["😀", "emoji"], ["(◕‿◕)", "kaomoji"], ["€", "currency"], ["∑", "math"], ["𝓐", "fancy-letters"], ["─", "dividers"]];
+    var keys = KEYS.map(function(k) { var p = visible.filter(function(x) { return x.key == k[1]; })[0]; return p && {s: k[0], w: t(p.word || p.name)}; }).filter(function(k) { return k; });
   +symHero()
   #info: .inner.mt-sym-info.mt-sym-home
     +symBar()
-    .mt-sym-groups
-      +symGroup(popular, 2)
-    h2= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})
-    .mt-sym-cards
-      each p in visible
-        a.mt-sym-card(href=lurl("/" + section + "/" + p.key + "/"))
-          - var sm = samples(p)
-          if sm.length
-            span.mt-sym-card-s= sm.join(" ")
-          b= t(p.name)
-          span.mt-sym-card-d= t(p.desc)
+    h2.mt-sym-browse= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})
+    //- 篩選列只在卡片列表範圍內固定在上方
+    .mt-sym-browse-box
+      .mt-sym-filter
+        //- 第一列: 搜尋框 ( 放大鏡, 清除鈕 ) 與常用關鍵字; 第二列: 大分類
+        .mt-sym-find-row
+          .input-group.mt-sym-search-g
+            .input-group-prepend: span.input-group-text: i.fa.fa-search
+            input.form-control.mt-sym-search(type="search",placeholder=t(TXT.search),aria-label=t(TXT.search),autocomplete="off")
+            .input-group-append
+              button.btn.btn-outline-secondary.mt-sym-search-x(type="button",title=t(TXT.clear),aria-label=t(TXT.clear)): i.fa.fa-times
+          if keys.length
+            .mt-sym-keys
+              each k in keys
+                button(type="button",data-q=k.w)
+                  span.mt-sym-key-s= k.s
+                  | #{k.w}
+        if cats.length
+          .mt-sym-cats(role="group")
+            button.on(type="button",data-cat="",aria-pressed="true")= t(TXT.all)
+            each c in cats
+              button(type="button",data-cat=c.key,aria-pressed="false",class="is-" + c.key)= t(c.name)
+      .mt-sym-cards
+        each p in visible
+          +symCard(p, {"data-cat": p.cat || null, "data-q": qtext(p)})
+      p.mt-sym-nores.text-muted(hidden)= t(TXT.none)
+    if popular && popular.items.length
+      .mt-sym-groups.mt-sym-pop
+        +symGroup(popular, 2)
     +symSeo()
   +nbr(5)
   include /modules/mt/footer.pug

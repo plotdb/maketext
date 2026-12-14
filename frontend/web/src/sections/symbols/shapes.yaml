@@ -1,6 +1,8 @@
 # 方框與幾何圖形 /symbols/shapes/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 14
+cat: shape
+word: {en: "Shape", zh-tw: "形狀", ja: "図形"}
 name: {en: "Shapes and Box Symbols", zh-tw: "方框與幾何圖形符號", ja: "図形・罫線の記号"}
 title: {en: "Shape Symbols ■ □ ● ○ ◆ ▲ and Box Drawing ┌─┐ Copy and Paste · maketext.io", zh-tw: "方框與幾何圖形符號 ■ □ ● ○ ◆ ▲ 與框線 ┌─┐ 複製貼上 · maketext.io", ja: "図形記号 ■ □ ● ○ ◆ ▲ と罫線 ┌─┐ コピペ · maketext.io"}
 desc: {en: "Copy and paste geometric shapes: squares ■ □, circles ● ○ ◎, triangles ▲ △, diamonds ◆ ◇, box drawing lines ┌─┐ │ └─┘ and shade blocks █ ▓ ▒ ░.", zh-tw: "點一下複製幾何圖形: 方塊 ■ □、圓形 ● ○ ◎、三角形 ▲ △、菱形 ◆ ◇、框線 ┌─┐ │ └─┘ 與色塊 █ ▓ ▒ ░.", ja: "図形記号をワンクリックでコピー: 四角 ■ □、丸 ● ○ ◎、三角 ▲ △、ひし形 ◆ ◇、罫線 ┌─┐ │ └─┘、ブロック █ ▓ ▒ ░."}

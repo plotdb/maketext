@@ -1,6 +1,8 @@
 # 標點符號 /symbols/punctuation/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 25
+cat: text
+word: {en: "Punctuation", zh-tw: "標點", ja: "句読点"}
 name: {en: "Punctuation Marks", zh-tw: "標點符號", ja: "句読点・括弧"}
 h1: {en: "Punctuation Marks and Brackets", zh-tw: "標點符號與括號", ja: "句読点・括弧・約物"}
 title: {en: "Punctuation Symbols Copy and Paste: Quotes “ ” Dashes — Brackets 【 】 · maketext.io", zh-tw: "標點符號複製貼上: 引號「」“ ”、破折號 ——、括號【】· maketext.io", ja: "約物コピペ: かぎ括弧「」・ダッシュ —・隅付き括弧【】· maketext.io"}

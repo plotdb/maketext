@@ -1,6 +1,8 @@
 # 數學符號 /symbols/math/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 20
+cat: math
+word: {en: "Math", zh-tw: "數學", ja: "数学"}
 name: {en: "Math Symbols", zh-tw: "數學符號", ja: "数学記号"}
 title: {en: "Math Symbols Copy and Paste ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io", zh-tw: "數學符號複製貼上 ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io", ja: "数学記号コピペ ± × ÷ ≠ ≤ ≥ √ ∞ π ∑ ∫ · maketext.io"}
 desc: {en: "Copy and paste math symbols: operators ± × ÷, comparison ≠ ≈ ≤ ≥, roots and calculus √ ∑ ∫ ∂, set and logic symbols ∈ ∪ ∀ ∃, geometry ∠ ⊥ ∥ and fractions ½ ¾.", zh-tw: "點一下複製數學符號: 運算 ± × ÷、比較 ≠ ≈ ≤ ≥、根號與微積分 √ ∑ ∫ ∂、集合與邏輯 ∈ ∪ ∀ ∃、幾何 ∠ ⊥ ∥, 以及分數 ½ ¾.", ja: "数学記号をワンクリックでコピー: 演算 ± × ÷、比較 ≠ ≈ ≤ ≥、ルートと微積分 √ ∑ ∫ ∂、集合と論理 ∈ ∪ ∀ ∃、幾何 ∠ ⊥ ∥、分数 ½ ¾."}

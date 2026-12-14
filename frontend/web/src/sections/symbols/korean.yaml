@@ -1,6 +1,8 @@
 # 韓文表情與 Hangul 符號 /symbols/korean/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
 langs: [ko]
 order: 64
+cat: lang
+word: {en: "Korean", zh-tw: "韓文", ja: "韓国語"}
 name: {en: "Korean Symbols", ko: "한글 특수문자"}
 h1: {en: "Korean Symbols ㅋㅋ ㅠㅠ ㉠ ㉮", ko: "한글 특수문자 ㅋㅋ ㅠㅠ ㉠ ㉮"}
 title: {en: "Korean Symbols ㅋㅋ ㅠㅠ & Hangul Characters ㉠ ㉮ ㈜ - Copy and Paste · maketext.io", ko: "한글 특수문자 복사 ㉠ ㉮ ㈜ · ㅋㅋ ㅠㅠ 초성 이모티콘 모음 · maketext.io"}

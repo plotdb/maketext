@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, spy, links, targets, cur, setActive, seen, lock, unlock, io, box, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, setDock, spy, i$, ref1$, len$, a, links, targets, cur, setActive, seen, lock, unlock, io, box, ctrl, groupsBox, grids, orig, flat, state, byCode, lang, collator, e, byName, sorter, apply, sw, input, nores, find, search, cards, catBox, cat, filter, setQ, ref2$, ref3$, n, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -125,7 +125,7 @@
     }
   };
   renderRecent = function(it){
-    var list, box, i$, len$, b, ref$, s, cs, results$ = [];
+    var list, box, i$, len$, w, x, b, ref$, s, cs, results$ = [];
     if (!recent) {
       return;
     }
@@ -135,6 +135,15 @@
     box.innerHTML = '';
     for (i$ = 0, len$ = list.length; i$ < len$; ++i$) {
       it = list[i$];
+      w = document.createElement('span');
+      w.className = 'mt-sym-ri';
+      x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'mt-sym-x';
+      x.title = recent.dataset.remove || '';
+      x.innerHTML = '&times;';
+      x.setAttribute('aria-label', recent.dataset.remove) || '';
+      x.dataset.c = it.c;
       b = document.createElement('button');
       b.type = 'button';
       b.className = 'mt-sym';
@@ -157,7 +166,9 @@
         }
       }
       b.appendChild(s);
-      box.appendChild(b);
+      w.appendChild(b);
+      w.appendChild(x);
+      box.appendChild(w);
     }
     cs = Array.from(box.querySelectorAll('.mt-sym:not(.is-ml):not(.is-code) .mt-sym-c'));
     cs.filter(function(it){
@@ -220,10 +231,28 @@
       return renderRecent();
     });
   }
+  recent.addEventListener('click', function(e){
+    var x;
+    if (!(x = e.target.closest('.mt-sym-x'))) {
+      return;
+    }
+    e.stopPropagation();
+    save(load().filter(function(it){
+      return it.c !== x.dataset.c;
+    }));
+    return renderRecent();
+  });
   renderRecent();
+  setDock = function(){
+    return document.documentElement.style.setProperty('--mt-sym-dock-h', recent.offsetHeight + "px");
+  };
+  setDock();
+  if (window.ResizeObserver) {
+    new ResizeObserver(setDock).observe(recent);
+  }
   document.addEventListener('click', function(e){
     var n, c, name;
-    if (!(n = e.target.closest('.mt-sym[data-c]'))) {
+    if (!(n = e.target.closest('.mt-sym[data-c]')) || e.target.closest('.mt-sym-x')) {
       return;
     }
     c = n.dataset.c;
@@ -252,7 +281,11 @@
   });
   spy = bar && bar.querySelector('.mt-sym-spy');
   if (spy) {
-    links = Array.from(spy.querySelectorAll('a[href^="#"]')).filter(function(a){
+    for (i$ = 0, len$ = (ref1$ = spy.querySelectorAll('.mt-sym-spy-x')).length; i$ < len$; ++i$) {
+      a = ref1$[i$];
+      a.addEventListener('click', fn$);
+    }
+    links = Array.from(spy.querySelectorAll('a[href^="#"]:not(.mt-sym-spy-x)')).filter(function(a){
       if (document.getElementById(a.getAttribute('href').slice(1))) {
         return true;
       }
@@ -355,6 +388,237 @@
       }
     });
   }
+  ctrl = bar && bar.querySelector('.mt-sym-ctrl');
+  groupsBox = document.querySelector('.mt-sym-groups');
+  grids = groupsBox
+    ? Array.from(groupsBox.querySelectorAll('.mt-sym-grid.mt-sym-list'))
+    : [];
+  if (ctrl && !document.querySelector('.mt-sym-home') && grids.length && grids.reduce(function(a, g){
+    return a + g.children.length;
+  }, 0) > 1) {
+    ctrl.hidden = false;
+    orig = grids.map(function(it){
+      return [it, Array.from(it.children)];
+    });
+    flat = null;
+    state = {
+      sort: 'style',
+      group: true
+    };
+    byCode = function(a, b){
+      return (+a.dataset.u || 0) - (+b.dataset.u || 0);
+    };
+    lang = document.documentElement.lang || 'en';
+    collator = (function(){
+      try {
+        return new Intl.Collator(lang);
+      } catch (e$) {
+        e = e$;
+        return null;
+      }
+    }());
+    byName = function(a, b){
+      var ref$, x, y;
+      ref$ = [a.dataset.n || '', b.dataset.n || ''], x = ref$[0], y = ref$[1];
+      if (!x || !y) {
+        return (x
+          ? -1
+          : y ? 1 : 0) || byCode(a, b);
+      }
+      return (collator
+        ? collator.compare(x, y)
+        : x < y
+          ? -1
+          : x > y ? 1 : 0) || byCode(a, b);
+    };
+    sorter = function(){
+      if (state.sort === 'code') {
+        return byCode;
+      } else if (state.sort === 'name') {
+        return byName;
+      } else {
+        return null;
+      }
+    };
+    apply = function(){
+      var i$, ref$, len$, ref1$, g, list, that, seen, all, j$, len1$, n, fg;
+      if (state.group) {
+        if (flat) {
+          flat.hidden = true;
+        }
+        groupsBox.classList.remove('is-flat');
+        for (i$ = 0, len$ = (ref$ = orig).length; i$ < len$; ++i$) {
+          ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
+          ((that = sorter()) ? list.slice().sort(that) : list).map(fn$);
+        }
+      } else {
+        if (!flat) {
+          flat = document.createElement('section');
+          flat.className = 'mt-sym-group mt-sym-flat';
+          flat.innerHTML = '<div class="mt-sym-grid mt-sym-list"></div>';
+          groupsBox.insertBefore(flat, groupsBox.firstChild);
+        }
+        flat.hidden = false;
+        groupsBox.classList.add('is-flat');
+        seen = new Set();
+        all = [];
+        for (i$ = 0, len$ = (ref$ = orig).length; i$ < len$; ++i$) {
+          ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
+          for (j$ = 0, len1$ = list.length; j$ < len1$; ++j$) {
+            n = list[j$];
+            if (seen.has(n.dataset.c)) {
+              g.appendChild(n);
+              continue;
+            }
+            seen.add(n.dataset.c);
+            all.push(n);
+          }
+        }
+        if (that = sorter()) {
+          all.sort(that);
+        }
+        fg = flat.firstChild;
+        all.map(function(it){
+          return fg.appendChild(it);
+        });
+      }
+      if (spy) {
+        spy.classList.toggle('is-flat', !state.group);
+      }
+      return find();
+      function fn$(it){
+        return g.appendChild(it);
+      }
+    };
+    ctrl.addEventListener('click', function(e){
+      var b, i$, ref$, len$, x;
+      if (!(b = e.target.closest('[data-sort]'))) {
+        return;
+      }
+      state.sort = b.dataset.sort;
+      for (i$ = 0, len$ = (ref$ = ctrl.querySelectorAll('[data-sort]')).length; i$ < len$; ++i$) {
+        x = ref$[i$];
+        x.classList.toggle('active', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      }
+      return apply();
+    });
+    sw = ctrl.querySelector('.mt-sym-ctrl-g');
+    sw.addEventListener('click', function(){
+      state.group = !state.group;
+      sw.setAttribute('aria-checked', state.group ? 'true' : 'false');
+      sw.querySelector('.switch').classList.toggle('on', state.group);
+      return apply();
+    });
+    input = ctrl.querySelector('.mt-sym-find');
+    nores = null;
+    find = function(){
+      var qs, n, i$, ref$, len$, ref1$, g, list, j$, len1$, b, txt, show, sec, grid;
+      qs = input.value.trim().toLowerCase().replace(/\bu\+/g, '').split(/\s+/).filter(function(it){
+        return it;
+      });
+      n = 0;
+      for (i$ = 0, len$ = (ref$ = orig).length; i$ < len$; ++i$) {
+        ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
+        for (j$ = 0, len1$ = list.length; j$ < len1$; ++j$) {
+          b = list[j$];
+          txt = b._q || (b._q = [b.dataset.n, b.dataset.c, b.title, (+b.dataset.u || 0).toString(16)].join(' ').toLowerCase());
+          show = qs.every(fn$);
+          b.hidden = !show;
+          if (show) {
+            n++;
+          }
+        }
+      }
+      for (i$ = 0, len$ = (ref$ = groupsBox.querySelectorAll('.mt-sym-group')).length; i$ < len$; ++i$) {
+        sec = ref$[i$];
+        if (!(grid = sec.querySelector('.mt-sym-grid.mt-sym-list'))) {
+          continue;
+        }
+        sec.hidden = (qs.length && !grid.querySelector('.mt-sym:not([hidden])')) || (sec.classList.contains('mt-sym-flat') && state.group);
+      }
+      if (!nores) {
+        nores = document.createElement('p');
+        nores.className = 'mt-sym-nores text-muted';
+        nores.textContent = ctrl.dataset.none || '';
+        groupsBox.parentNode.insertBefore(nores, groupsBox);
+      }
+      return nores.hidden = !qs.length || n > 0;
+      function fn$(it){
+        return txt.indexOf(it) >= 0;
+      }
+    };
+    input.addEventListener('input', find);
+  }
+  if (search = document.querySelector('.mt-sym-search')) {
+    cards = Array.from(document.querySelectorAll('.mt-sym-cards .mt-sym-card'));
+    catBox = document.querySelector('.mt-sym-cats');
+    nores = document.querySelector('.mt-sym-nores');
+    cat = '';
+    filter = function(){
+      var qs, n, i$, ref$, len$, c, show;
+      qs = search.value.trim().toLowerCase().split(/\s+/).filter(function(it){
+        return it;
+      });
+      n = 0;
+      for (i$ = 0, len$ = (ref$ = cards).length; i$ < len$; ++i$) {
+        c = ref$[i$];
+        show = (!cat || c.dataset.cat === cat) && qs.every(fn$);
+        c.hidden = !show;
+        if (show) {
+          n++;
+        }
+      }
+      if (nores) {
+        return nores.hidden = n > 0;
+      }
+      function fn$(it){
+        return (c.dataset.q || '').indexOf(it) >= 0;
+      }
+    };
+    search.addEventListener('input', filter);
+    setQ = function(q){
+      search.value = q;
+      filter();
+      return search.focus();
+    };
+    if ((ref1$ = document.querySelector('.mt-sym-search-x')) != null) {
+      ref1$.addEventListener('click', function(){
+        return setQ('');
+      });
+    }
+    if ((ref2$ = document.querySelector('.mt-sym-keys')) != null) {
+      ref2$.addEventListener('click', function(e){
+        var b;
+        if (b = e.target.closest('button[data-q]')) {
+          return setQ(b.dataset.q);
+        }
+      });
+    }
+    if (catBox) {
+      catBox.addEventListener('click', function(e){
+        var b, i$, ref$, len$, x;
+        if (!(b = e.target.closest('button[data-cat]'))) {
+          return;
+        }
+        cat = b.dataset.cat;
+        for (i$ = 0, len$ = (ref$ = catBox.querySelectorAll('button')).length; i$ < len$; ++i$) {
+          x = ref$[i$];
+          x.classList.toggle('on', x === b);
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        }
+        return filter();
+      });
+    }
+  }
+  if (window.IntersectionObserver) {
+    for (i$ = 0, len$ = (ref3$ = document.querySelectorAll('.mt-sym-bar, .mt-sym-filter')).length; i$ < len$; ++i$) {
+      n = ref3$[i$];
+      new IntersectionObserver(fn1$, {
+        threshold: [1]
+      }).observe(n);
+    }
+  }
   fit = function(){
     var cs, i$, len$, s, over, ref$, r, i, j$, k, f, results$ = [];
     cs = Array.from(root.querySelectorAll('.mt-sym-groups .mt-sym-grid:not(.mt-sym-list) > .mt-sym:not(.is-inv) > .mt-sym-c'));
@@ -427,4 +691,26 @@
     clearTimeout(fitHandle);
     return fitHandle = setTimeout(fit, 200);
   });
+  function fn$(e){
+    var t, top;
+    if (!(t = document.getElementById(this.getAttribute('href').slice(1)))) {
+      return;
+    }
+    e.preventDefault();
+    top = t.id === 'landing'
+      ? 0
+      : t.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 12;
+    return window.scrollTo({
+      top: top,
+      behavior: 'smooth'
+    });
+  }
+  function fn1$(es){
+    var i$, len$, e, results$ = [];
+    for (i$ = 0, len$ = es.length; i$ < len$; ++i$) {
+      e = es[i$];
+      results$.push(e.target.classList.toggle('is-stuck', e.intersectionRatio < 1) && e.boundingClientRect.top < 1);
+    }
+    return results$;
+  }
 })();

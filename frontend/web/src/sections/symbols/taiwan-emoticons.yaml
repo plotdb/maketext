@@ -1,6 +1,8 @@
 # 台灣網路表情 /symbols/taiwan-emoticons/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
 langs: [zh-tw]
 order: 62
+cat: face
+word: {en: "Taiwan", zh-tw: "台灣", ja: "台湾"}
 name: {en: "Taiwanese Internet Emoticons", zh-tw: "台灣網路表情"}
 h1: {en: "Taiwanese Internet Emoticons XD QQ 囧 Orz", zh-tw: "台灣網路表情 XD QQ 囧 Orz"}
 title: {en: "Taiwanese Internet Emoticons XD QQ 囧 Orz - Meanings, Copy and Paste · maketext.io", zh-tw: "台灣網路表情 XD、QQ、= =、囧、Orz 意思與複製 · maketext.io"}

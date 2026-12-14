@@ -1,0 +1,11 @@
+{"groups": [
+  {"key":"u-religion-all","name":{"en":"Religious, Gender and Cultural Symbols","zh-tw":"宗教、性別與文化符號","ja":"宗教・性別・文化の記号"}, "items": [
+    {"c":"⚭","n":{"en":"Marriage Symbol"}},
+    {"c":"⚮","n":{"en":"Divorce Symbol"}},
+    {"c":"⚯","n":{"en":"Unmarried Partnership Symbol"}},
+    {"c":"⚰","n":{"en":"Coffin","zh-tw":"棺木","ja":"棺桶"}},
+    {"c":"⚱","n":{"en":"Funeral Urn","zh-tw":"骨灰罈","ja":"骨壺"}},
+    {"c":"㊚","n":{"en":"Circled Ideograph Male"}},
+    {"c":"㊛","n":{"en":"Circled Ideograph Female"}}
+  ]}
+]}

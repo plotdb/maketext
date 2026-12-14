@@ -1,6 +1,8 @@
 # 角度、溫度與單位 /symbols/units/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 23
+cat: math
+word: {en: "Unit", zh-tw: "單位", ja: "単位"}
 name: {en: "Degree and Unit Symbols", zh-tw: "角度、溫度與單位符號", ja: "度・温度・単位の記号"}
 h1: {en: "Degree ° and Unit Symbols", zh-tw: "度數 ° 與單位符號", ja: "度 ° と単位の記号"}
 title: {en: "Degree Symbol ° Copy and Paste, ℃ ℉, Units ㎡ ㎏ ㎞ µ Ω · maketext.io", zh-tw: "度符號 ° 複製貼上, 攝氏 ℃ 華氏 ℉ 與單位 ㎡ ㎏ ㎞ · maketext.io", ja: "度記号 ° コピペ, ℃ ℉ と単位記号 ㎡ ㎏ ㎞ · maketext.io"}

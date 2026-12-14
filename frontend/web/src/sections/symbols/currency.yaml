@@ -1,6 +1,8 @@
 # 貨幣符號 /symbols/currency/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 21
+cat: math
+word: {en: "Currency", zh-tw: "貨幣", ja: "通貨"}
 name: {en: "Currency Symbols", zh-tw: "貨幣符號", ja: "通貨記号"}
 title: {en: "Currency Symbols Copy and Paste $ € £ ¥ ₩ ₹ ₿ and More · maketext.io", zh-tw: "貨幣符號複製貼上 $ € £ ¥ ₩ ₹ ₿ 各國錢幣符號 · maketext.io", ja: "通貨記号コピペ $ € £ ¥ ₩ ₹ ₿ 世界の通貨 · maketext.io"}
 desc: {en: "Copy and paste currency symbols with their names: dollar $, euro €, pound £, yen and yuan ¥, won ₩, rupee ₹, baht ฿, bitcoin ₿ and 40 more, plus money emoji.", zh-tw: "點一下複製各國貨幣符號並看名稱: 美元 $、歐元 €、英鎊 £、日圓與人民幣 ¥、韓元 ₩、盧比 ₹、泰銖 ฿、比特幣 ₿ 等 40 多種, 以及錢的表情.", ja: "世界の通貨記号を名前付きでワンクリックコピー: ドル $、ユーロ €、ポンド £、円・元 ¥、ウォン ₩、ルピー ₹、バーツ ฿、ビットコイン ₿ など 40 種以上と、お金の絵文字."}

@@ -1,6 +1,8 @@
 # 希臘字母 /symbols/greek/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 24
+cat: text
+word: {en: "Greek", zh-tw: "希臘", ja: "ギリシャ"}
 name: {en: "Greek Letters", zh-tw: "希臘字母", ja: "ギリシャ文字"}
 h1: {en: "Greek Letters α β γ to Copy", zh-tw: "希臘字母 α β γ 複製", ja: "ギリシャ文字 α β γ コピー"}
 title: {en: "Greek Letters Copy and Paste α β γ δ π Σ Ω with Names · maketext.io", zh-tw: "希臘字母複製貼上 α β γ δ π Σ Ω 與讀音名稱 · maketext.io", ja: "ギリシャ文字コピペ α β γ δ π Σ Ω 読み方付き · maketext.io"}

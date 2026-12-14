@@ -1,6 +1,8 @@
 # 泰文符號與泰式表情 /symbols/thai/ ( S3, 格式見 src/pug/symbols/_mixins.pug )
 langs: [th]
 order: 63
+cat: lang
+word: {en: "Thai", zh-tw: "泰文", ja: "タイ語"}
 name: {en: "Thai Symbols", th: "สัญลักษณ์ภาษาไทย"}
 h1: {en: "Thai Symbols ฿ ๆ ฯ and Thai Numerals ๑๒๓", th: "สัญลักษณ์ภาษาไทย ฿ ๆ ฯ และเลขไทย ๑๒๓"}
 title: {en: "Thai Symbols ฿ ๆ ฯ ๏ & Thai Numerals ๑๒๓ - Copy and Paste · maketext.io", th: "สัญลักษณ์ภาษาไทย ฿ ๆ ฯ เลขไทย ๑๒๓ และ 555 คัดลอกวาง · maketext.io"}

@@ -1,6 +1,8 @@
 # 星星符號 /symbols/stars/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 11
+cat: deco
+word: {en: "Star", zh-tw: "星星", ja: "星"}
 name: {en: "Star Symbols", zh-tw: "星星符號", ja: "星の記号"}
 title: {en: "Star Symbols ★ Copy and Paste Stars ☆ ✦ ✧ Sparkles · maketext.io", zh-tw: "星星符號 ★ 複製貼上 ☆ ✦ ✧ 閃亮符號 · maketext.io", ja: "星の記号 ★ コピペ ☆ ✦ ✧ キラキラ記号 · maketext.io"}
 desc: {en: "Copy and paste star symbols: solid and outline stars ★ ☆, four-point sparkles ✦ ✧, asterisks ✱ ✺, flower and snowflake dingbats ✿ ❄ and star emoji ⭐ ✨.", zh-tw: "點一下複製星星符號: 實心與空心星星 ★ ☆、四角閃光 ✦ ✧、星號 ✱ ✺、小花與雪花 ✿ ❄, 以及星星表情 ⭐ ✨.", ja: "星の記号をワンクリックでコピー: 黒星と白星 ★ ☆、キラキラ ✦ ✧、アスタリスク ✱ ✺、花や雪の結晶 ✿ ❄、星の絵文字 ⭐ ✨."}

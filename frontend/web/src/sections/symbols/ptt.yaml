@@ -3,6 +3,8 @@
 langs:
   - zh-tw
 order: 61
+cat: face
+word: {en: "ASCII Art", zh-tw: "PTT", ja: "AA"}
 name:
   en: ASCII Art Stick Figures
   zh-tw: PTT 火柴人與 ASCII 圖

@@ -1,6 +1,8 @@
 # 打勾與叉叉 /symbols/check-marks/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 13
+cat: shape
+word: {en: "Check", zh-tw: "打勾", ja: "チェック"}
 name: {en: "Check Mark and Cross Symbols", zh-tw: "打勾與叉叉符號", ja: "チェックマークとバツ印"}
 h1: {en: "Check Mark ✓ and Cross ✗ Symbols", zh-tw: "打勾 ✓ 與叉叉 ✗ 符號", ja: "チェックマーク ✓ とバツ印 ✗"}
 title: {en: "Check Mark Symbol ✓ ✔ Copy and Paste, Cross ✗ ✘ and Ballot Box ☑ · maketext.io", zh-tw: "打勾符號 ✓ ✔ 複製貼上, 叉叉 ✗ ✘ 與方框 ☑ · maketext.io", ja: "チェックマーク ✓ ✔ コピペ, バツ印 ✗ ✘ とチェックボックス ☑ · maketext.io"}

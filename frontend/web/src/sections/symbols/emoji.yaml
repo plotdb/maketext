@@ -4,6 +4,8 @@
 # emoji 數量多, 不加進總表 ( all.yaml )
 langs: [zh-tw, ja]
 order: 4
+cat: face
+word: {en: "Emoji", zh-tw: "Emoji", ja: "絵文字"}
 name: {en: "Emoji", zh-tw: "Emoji 表情符號", ja: "絵文字"}
 h1: {en: "Emoji Copy and Paste: Full Emoji List", zh-tw: "Emoji 表情符號大全: 複製貼上", ja: "絵文字 コピペ: 絵文字一覧"}
 title: {en: "Emoji Copy and Paste 😀 Full Emoji List with Skin Tones and Search · maketext.io", zh-tw: "Emoji 表情符號大全 😀 複製貼上, 可搜尋、選膚色 · maketext.io", ja: "絵文字 コピペ 😀 絵文字一覧 (肌の色・検索つき) · maketext.io"}

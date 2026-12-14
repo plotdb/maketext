@@ -1,6 +1,8 @@
 # 特殊符號總表 /symbols/all/ ( 以 from 列出其他符號頁的 groups ) ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 1
+cat: text
+word: {en: "All", zh-tw: "全部", ja: "一覧"}
 name: {en: "All Special Symbols", zh-tw: "特殊符號大全", ja: "特殊記号一覧"}
 h1: {en: "Special Symbols: Copy and Paste Them All", zh-tw: "特殊符號大全: 全部一頁複製", ja: "特殊記号一覧: まとめてコピー"}
 title: {en: "Special Symbols List - Copy and Paste Text Symbols ★ ♥ → ✓ © ° · maketext.io", zh-tw: "特殊符號大全 - 一頁複製所有文字符號 ★ ♥ → ✓ © ° · maketext.io", ja: "特殊記号一覧 - 記号をまとめてコピペ ★ ♥ → ✓ © ° · maketext.io"}

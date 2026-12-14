@@ -3,6 +3,8 @@
 # items 字串以空白分隔, 組合符號 ( 例: ʚ♡ɞ ) 中間不能有空白; 含空白的用 {c, n}
 langs: [zh-tw, ja]
 order: 12
+cat: face
+word: {en: "Cute", zh-tw: "可愛", ja: "かわいい"}
 name: {en: "Cute Symbols", zh-tw: "可愛符號", ja: "かわいい記号"}
 h1: {en: "Cute Symbols: Aesthetic Text Symbols to Copy", zh-tw: "可愛符號大全: 少女心文字符號複製", ja: "かわいい記号: おしゃれな特殊文字コピペ"}
 title: {en: "Cute Symbols ♡ Aesthetic Text Symbols Copy and Paste ✿ ⋆ ˚ · maketext.io", zh-tw: "可愛符號 ♡ 少女心特殊符號複製貼上 ✿ ʚɞ ⋆ · maketext.io", ja: "かわいい記号 ♡ おしゃれ特殊文字コピペ ✿ ʚɞ ⋆ · maketext.io"}

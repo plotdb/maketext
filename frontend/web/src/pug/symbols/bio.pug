@@ -5,6 +5,14 @@ extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 include /symbols/_s2.pug
 block body
-  +s2Page()
+  //- 自介模板 ( layout tpl, 整段複製的工具 ) 放在符號下方
+  - var gs = page.groups || []
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    +s2Groups(gs.filter(function(g) { return g.layout != "tpl"; }).concat(gs.filter(function(g) { return g.layout == "tpl"; })))
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
 block script
   +symScript()

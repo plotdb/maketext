@@ -6,11 +6,12 @@
 //-   h1: 標題 ( 選填, 預設用 name ). 要與 title 的主詞一致
 //-   groups: [{key, name, desc, layout, items}]
 //-     key: 英數 ( 分類錨點 #g-<key>, 有 key 與 name 的才列進左側的分類選單 ); name / desc: 分類名稱與說明 ( desc 可含 HTML )
-//-     layout: 預設是字元格子; list 為較寬的卡片, 顯示名稱與碼位 ( 希臘字母 / 空白字元這類要看名稱的 )
+//-     layout: 符號一律畫成卡片 ( 符號, 名稱, 碼位 ). 舊的 list 值保留但不再有差別; km / lines / tpl 等見 symbols/_s2.pug
 //-     items: 每個符號. 可以混用:
 //-       - 字串: 以空白分隔的多個符號 ( 快速寫法, 沒有名稱 ), 例: "♥ ♡ ❤"
 //-       - {c, n, tags, label}: c 字元 ( 可以是多個碼位, 例: 組合字 ), n 名稱, tags 關鍵字 ( 目前沒有用到, 保留給資料 ),
-//-         label 顯示用的替代文字 ( 看不見的字元, 例: ZWSP ). 空白 / 看不見的字元一定要用這種寫法
+//-         label 顯示用的替代文字 ( 看不見的字元, 例: ZWSP; 組合記號疊在 ◌ 上, 例: ◌́ ). 空白 / 看不見的字元一定要用這種寫法
+//-   groups 之後還會接上 Unicode 補充資料 ( sections/symbols/unicode/<page>.json, backend/maketext/sections.ls 合併 )
 //-       items 本身也可以直接是一個字串
 //-   from: [page key ...]: 總表. 依序列出這些頁面的 groups ( 每頁一個區塊, 附連結 ), 不另外寫 groups
 //-   about: [{h, p}]: 說明段落 ( p 可含 HTML, 空行分段 ). 放在頁尾 SEO 區最前面
@@ -25,7 +26,7 @@
 //-   block body
 //-     +symHero()                    //- 頂部: 標題 / 說明 ( block 內容會接在說明後面 )
 //-     #info: .inner.mt-sym-info
-//-       +symBar()                   //- 最近複製 ( 固定在畫面上方 ) 與分類選單 ( 桌機在左側, 手機是橫向一列 ). 每個符號頁都要有
+//-       +symBar()                   //- 排序控制與分類選單 ( 固定在畫面上方; 分類選單桌機在左側 ), 最近複製 ( 固定在畫面下方 ). 每個符號頁都要有
 //-       //- 自己的區塊. 加上 .mt-sym 與 data-c ( 複製的內容 ), data-n ( 名稱 ) 的元素點了就會複製並記入最近複製;
 //-       //- 也可以用 +symGroup(g) 畫一組 ( g 的格式同上 )
 //-       +symGroups()                //- yaml 的 groups ( 或 from )
@@ -54,7 +55,18 @@ mixin symInit()
         howto: {en: "How to Type %s", "zh-tw": "%s怎麼打", ja: "%sの入力方法", ko: "%s 입력 방법", th: "วิธีพิมพ์%s"},
         compat: {en: "Compatibility", "zh-tw": "相容性", ja: "対応環境", ko: "호환성", th: "ความเข้ากันได้"},
         faq: {en: "FAQ", "zh-tw": "常見問題", ja: "よくある質問", ko: "자주 묻는 질문", th: "คำถามที่พบบ่อย"},
-        related: {en: "Related Symbols", "zh-tw": "相關符號", ja: "関連する記号", ko: "관련 기호", th: "สัญลักษณ์ที่เกี่ยวข้อง"}
+        related: {en: "Related Symbols", "zh-tw": "相關符號", ja: "関連する記号", ko: "관련 기호", th: "สัญลักษณ์ที่เกี่ยวข้อง"},
+        sort: {en: "Sort", "zh-tw": "排序", ja: "並べ替え", ko: "정렬", th: "เรียง"},
+        byStyle: {en: "By style", "zh-tw": "依樣式", ja: "種類順", ko: "스타일순", th: "ตามรูปแบบ"},
+        byCode: {en: "By Unicode", "zh-tw": "依 Unicode", ja: "Unicode 順", ko: "유니코드순", th: "ตาม Unicode"},
+        byName: {en: "By name", "zh-tw": "依名稱", ja: "名前順", ko: "이름순", th: "ตามชื่อ"},
+        find: {en: "Find a symbol (name, code or symbol)", "zh-tw": "找符號 ( 名稱、碼位或符號 )", ja: "記号を探す ( 名前・コード・記号 )", ko: "기호 찾기 ( 이름, 코드, 기호 )", th: "ค้นหาสัญลักษณ์ ( ชื่อ รหัส หรือสัญลักษณ์ )"},
+        noFind: {en: "No matching symbol.", "zh-tw": "沒有符合的符號.", ja: "該当する記号がありません.", ko: "일치하는 기호가 없습니다.", th: "ไม่พบสัญลักษณ์"},
+        top: {en: "Back to top", "zh-tw": "回到上面", ja: "ページの先頭へ", ko: "맨 위로", th: "กลับขึ้นบน"},
+        list: {en: "All categories", "zh-tw": "回到分類列表", ja: "カテゴリ一覧へ", ko: "분류 목록", th: "หมวดหมู่ทั้งหมด"},
+        about: {en: "About these symbols", "zh-tw": "說明", ja: "説明", ko: "설명", th: "คำอธิบาย"},
+        group: {en: "Group", "zh-tw": "分組", ja: "グループ", ko: "그룹", th: "จัดกลุ่ม"},
+        remove: {en: "Remove", "zh-tw": "移除", ja: "削除", ko: "삭제", th: "ลบ"}
       };
       // 看不見 ( 或只是空白 ) 的字元: 顯示時加底色與標籤, 才看得出寬度
       var inv = /^[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u2800\u3000\u3164\uFEFF\uFFA0]+$/;
@@ -78,7 +90,8 @@ mixin symInit()
         if (!page.from) return [{key: "", groups: page.groups || []}];
         return page.from.map(function(k) {
           var p = (locals.pages || []).filter(function(x) { return x.key == k; })[0];
-          return p && {key: p.key, name: p.name, desc: p.desc, href: lurl("/" + section + "/" + p.key + "/"), groups: p.groups || []};
+          // 總表只列各頁自己整理的 groups, 不含 Unicode 補充資料 ( key 以 u- 開頭 ), 頁面才不會太大
+          return p && {key: p.key, name: p.name, desc: p.desc, href: lurl("/" + section + "/" + p.key + "/"), groups: (p.groups || []).filter(function(g) { return !/^u-/.test(g.key || ""); })};
         }).filter(function(b) { return b; });
       };
       // 文字段落: 空行分段
@@ -110,24 +123,40 @@ mixin symHero()
       if block
         block
 
-//- 固定在畫面上方的一列: 最近複製, 與分類選單 ( 分類三個以上才有 ). 分類選單桌機寬度時放在內容左側 ( 跟著這列固定 ), 手機是這列下方橫向捲動的一列
+//- 固定在畫面上方的一列: 排序控制 ( 有符號卡片時 script 才顯示 ), 與分類選單 ( 分類三個以上才有 ). 分類選單桌機寬度時放在內容左側 ( 跟著這列固定 ), 手機是這列下方橫向捲動的一列
 //- 目前捲到的分類由 script 標示 ( IntersectionObserver ). 連結從 yaml 的 groups ( 有 key 與 name 的 ) 或總表的 from 產生, 頁面上沒有的錨點 script 會拿掉
+//- 最近複製另外固定在畫面下方 ( +symRecent )
 mixin symBar()
   +symInit()
   - var S = locals.__sym, bs = S.blocks()
   - var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name)}; })
   .mt-sym-bar
-    +symRecent()
+    //- 找符號 ( 名稱 / 碼位 / 符號本身 ), 排序: 依樣式 ( 資料裡的順序 ) / 依 Unicode 碼位 / 依名稱; 分組開關 ( bootstrap.ext 的 .switch ): 照分類分開, 或全部排在一起 ( symbols/index.ls )
+    .mt-sym-ctrl(hidden,data-none=S.ui("noFind"))
+      input.form-control.form-control-sm.mt-sym-find(type="search",placeholder=S.ui("find"),aria-label=S.ui("find"),autocomplete="off")
+      .btn-group.btn-group-sm(role="group",aria-label=S.ui("sort"))
+        button.btn.btn-outline-dark.active(type="button",data-sort="style",aria-pressed="true")= S.ui("byStyle")
+        button.btn.btn-outline-dark(type="button",data-sort="code",aria-pressed="false")= S.ui("byCode")
+        button.btn.btn-outline-dark(type="button",data-sort="name",aria-pressed="false")= S.ui("byName")
+      button.mt-sym-ctrl-g(type="button",role="switch",aria-checked="true")
+        span.switch.on
+        span= S.ui("group")
+    //- 分類選單: 前後是「回到上面」與「說明」 ( .mt-sym-spy-x, 不分組時仍可以點; 分類連結變灰 )
     if links.length >= 3
       nav.mt-sym-spy(aria-label=S.ui("groups"))
+        a.mt-sym-spy-x(href=lurl("/" + section + "/")) &larr; #{S.ui("list")}
+        a.mt-sym-spy-x(href="#landing") &uarr; #{S.ui("top")}
         each l in links
           a(href="#" + l.id)= l.name
+        a.mt-sym-spy-x(href="#sym-about") &darr; #{S.ui("about")}
+  +symRecent()
 
-//- 最近複製 ( 由 script 填入, 還沒複製過時顯示提示 ). 介面文字以 data-* 給 script, 每個符號頁都要有 ( symBar 已包含 )
+//- 最近複製 ( 由 script 填入, 還沒複製過時顯示提示 ), 固定在畫面下方. 介面文字以 data-* 給 script, 每個符號頁都要有 ( symBar 已包含 )
+//- 每個符號滑過時右上角有 x ( 移除這一個 )
 mixin symRecent()
   +symInit()
   - var S = locals.__sym
-  .mt-sym-recent.is-empty(data-copied=S.ui("copied"),data-failed=S.ui("failed"))
+  .mt-sym-recent.is-empty(data-copied=S.ui("copied"),data-failed=S.ui("failed"),data-remove=S.ui("remove"))
     b.mt-sym-recent-t= S.ui("recent")
     .mt-sym-recent-list
     span.mt-sym-recent-empty= S.ui("empty")
@@ -144,19 +173,18 @@ mixin symGroup(g, level, prefix)
       #{"h" + lv}.mt-sym-gname= t(g.name)
     if g.desc
       p.mt-sym-gdesc!= t(g.desc)
-    .mt-sym-grid(class=g.layout == "list" ? "mt-sym-list" : null)
+    //- 符號一律是卡片: 符號, 名稱, 碼位. data-u: 第一個碼位 ( 依 Unicode 排序用 )
+    .mt-sym-grid.mt-sym-list
       each it in list
         - var n = t(it.n)
-        button.mt-sym(type="button",data-c=it.c,data-n=n,title=S.tip(it, n),class=it.inv ? "is-inv" : null)
+        button.mt-sym(type="button",data-c=it.c,data-n=n,data-u=it.c.codePointAt(0),title=S.tip(it, n),class=it.inv ? "is-inv" : null)
           if it.inv
             span.mt-sym-c: span.mt-sym-w= it.c
           else
-            span.mt-sym-c= it.c
-          if g.layout == "list"
-            span.mt-sym-n= n || it.label || ""
-            span.mt-sym-u #{S.brief(it)}#{it.inv && it.label && n ? " · " + it.label : ""}
-          else if it.inv
-            span.mt-sym-u= it.label || it.cp
+            //- 組合記號等以 label 顯示 ( ◌́ ), 複製的仍是 c
+            span.mt-sym-c= it.label || it.c
+          span.mt-sym-n= n || (it.inv && it.label) || ""
+          span.mt-sym-u #{S.brief(it)}#{it.inv && it.label && n ? " · " + it.label : ""}
 
 //- yaml 的 groups; 總表 ( from ) 時每頁一個區塊, 附「更多」連結
 mixin symGroups()
@@ -186,7 +214,7 @@ mixin symPara(x)
 mixin symSeo()
   +symInit()
   - var S = locals.__sym
-  .mt-sym-seo
+  .mt-sym-seo#sym-about
     each s in (page.about || [])
       h2= t(s.h)
       .sep
@@ -218,9 +246,20 @@ mixin symSeo()
       if rel.length
         h2= S.ui("related")
         .sep
-        .mt-sym-related
+        .mt-sym-cards.mt-sym-related
           each p in rel
-            a(href=lurl("/" + section + "/" + p.key + "/"))= t(p.name)
+            +symCard(p)
+
+//- 符號頁的卡片 ( 區首頁列表與各頁下方的相關符號 ): 圖 ( static/assets/symbols/thumb/<page>.webp, tool/maketext/build-symbol-thumbs.ls 產生 )
+//- 上壓強調字 ( yaml 的 word ), 下面是頁面名稱與說明, 外框顏色依大分類 ( yaml 的 cat ). attrs 給外層 ( 區首頁加 data-cat / data-q 供篩選 )
+mixin symCard(p, attrs)
+  //- 外框顏色依大分類 ( .is-<cat>, 顏色在 styl/mt/site/symbols.styl )
+  a.mt-sym-card(href=lurl("/" + section + "/" + p.key + "/"),class=p.cat ? "is-" + p.cat : null)&attributes(attrs || {})
+    span.mt-sym-card-img
+      img(src="/assets/symbols/thumb/" + p.key + ".webp",width="360",height="200",alt="",loading="lazy",decoding="async")
+      b.mt-sym-card-w= t(p.word || p.name)
+    span.mt-sym-card-n= t(p.name)
+    span.mt-sym-card-d= t(p.desc)
 
 //- 整頁 ( 頂部到頁尾 ). 傳入的 block 放在 groups 之後
 mixin symPage()
