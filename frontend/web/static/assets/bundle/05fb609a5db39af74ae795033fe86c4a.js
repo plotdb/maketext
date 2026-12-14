@@ -24570,13 +24570,15 @@ function import$(obj, src){
       return this.root.appendChild(this.ph[1]);
     }
   }, ref$.update = function(probeLen){
-    var ref$, ref1$, i$, to$, i, len, rbox, y, box;
+    var ref$, ref1$, savedScroll, focused, i$, to$, i, len, rbox, y, box;
     probeLen == null && (probeLen = 0);
     this.range = [1, 0];
     this.row = 1;
     this.count = 1;
     this.range[0] = (ref$ = this.range[0]) < (ref1$ = this.childNodes.length - 1) ? ref$ : ref1$;
     this.range[1] = (ref$ = this.range[1]) < (ref1$ = this.childNodes.length - 1) ? ref$ : ref1$;
+    savedScroll = this.root.scrollTop;
+    focused = document.activeElement;
     for (i$ = 0, to$ = this.childNodes.length; i$ < to$; ++i$) {
       i = i$;
       if (this.childNodes[i].parentNode) {
@@ -24627,7 +24629,12 @@ function import$(obj, src){
       i = i$;
       this.childNodes[i].parentNode.removeChild(this.childNodes[i]);
     }
-    return this.locate();
+    this.ph[0].style.height = (savedScroll + this.rbox.height) + "px";
+    this.root.scrollTop = savedScroll;
+    this.locate();
+    if (focused && this.root.contains(focused)) {
+      return focused.focus();
+    }
   }, ref$.locate = function(){
     var ref$, len, delta, count, nodes, lh, root, ph, rbox, range, min, max, i$, i, j, ref1$, b1, b2, ref2$;
     ref$ = [this.childNodes.length, this.delta, this.count, this.childNodes, this.lineHeight, this.root, this.ph, this.rbox, this.range], len = ref$[0], delta = ref$[1], count = ref$[2], nodes = ref$[3], lh = ref$[4], root = ref$[5], ph = ref$[6], rbox = ref$[7], range = ref$[8];
@@ -24702,7 +24709,10 @@ function import$(obj, src){
     if (!~(idx = this.childNodes.indexOf(n))) {
       return;
     }
-    return this.childNodes.splice(idx, 1);
+    this.childNodes.splice(idx, 1);
+    if (n.parentNode) {
+      return n.parentNode.removeChild(n);
+    }
   }, ref$);
   vscroll.dummy = function(opt){
     opt == null && (opt = {});
@@ -40053,6 +40063,13 @@ function import$(obj, src){
         }, 50);
       });
     },
+    _refilter: function(names){
+      var n;
+      if (n = this.view.get('font-list')) {
+        n.scrollTop = 0;
+      }
+      return this.view.render(names);
+    },
     fontFromFile: function(arg$){
       var file, name, url, ext, that, font, ref$, this$ = this;
       file = arg$.file, name = arg$.name;
@@ -40158,7 +40175,7 @@ function import$(obj, src){
                 var node;
                 node = arg$.node;
                 this$.cfg.keyword = node.value || '';
-                return this$.view.render(['font']);
+                return this$._refilter(['font']);
               }
             },
             click: {
@@ -40227,7 +40244,7 @@ function import$(obj, src){
                   var node, data;
                   node = arg$.node, data = arg$.data;
                   this$.cfg.category = data;
-                  return this$.view.render(['font', 'cur-cat', 'category']);
+                  return this$._refilter(['font', 'cur-cat', 'category']);
                 }
               },
               handler: function(arg$){
@@ -40246,7 +40263,7 @@ function import$(obj, src){
                   var node, data;
                   node = arg$.node, data = arg$.data;
                   this$.cfg.subset = data;
-                  return this$.view.render(['font', 'cur-subset', 'subset']);
+                  return this$._refilter(['font', 'cur-subset', 'subset']);
                 }
               },
               handler: function(arg$){

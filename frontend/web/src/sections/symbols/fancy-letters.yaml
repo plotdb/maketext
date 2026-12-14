@@ -7,3 +7,38 @@ name: {en: "Fancy Letters and Letterlike Symbols", zh-tw: "花式字母與類字
 title: {en: "Fancy Letters and Letterlike Symbols 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ Copy and Paste · maketext.io", zh-tw: "花式字母與類字母符號 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ 複製貼上 · maketext.io", ja: "飾り文字・文字様記号 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ コピペ · maketext.io"}
 desc: {en: "Copy and paste bold, italic, script, gothic and double-struck letters, circled and squared letters, full-width forms. Click a symbol to copy it.", zh-tw: "點一下就複製: 粗體、斜體、草寫、哥德、空心字母, 圈圈與框框字母, 全形字.", ja: "ワンクリックでコピー: 太字・斜体・筆記体・ドイツ文字・白抜きの英字、丸囲み・四角囲み文字、全角."}
 sample: "𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ"
+about:
+  - h:
+      en: "Fancy Letters Are Real Unicode Characters"
+      zh-tw: "花式字母其實是 Unicode 字元"
+      ja: "飾り文字は Unicode の文字"
+    p:
+      en: "Bold 𝐀, italic 𝐴, script 𝓐, gothic 𝔄 and double-struck 𝔸 letters are not a font setting. They come from the Mathematical Alphanumeric Symbols block, which was made so math formulas keep their styled variables in plain text, and that is why they paste anywhere, including social media names and bios. Letterlike Symbols such as ℂ ℝ ℕ ™ fill a few gaps in those alphabets.\n\nThis page also has circled and squared letters Ⓐ 🄰 🅰, full-width letters Ａ Ｂ Ｃ, superscript and subscript letters ⁿ ₐ, and the regional indicator letters that phones combine into flags, so 🇹 followed by 🇼 shows as a flag."
+      zh-tw: "粗體 𝐀、斜體 𝐴、草寫 𝓐、哥德體 𝔄、空心 𝔸 這些字母不是字型設定, 而是「數學字母數字符號」區的字元. 這一區原本是為了讓數學公式在純文字裡也能保留不同樣式的變數, 也因此能貼到任何地方, 包括社群平台的名稱與簡介. ℂ ℝ ℕ ™ 這類類字母符號則補上了這些字母表中缺的幾個字.\n\n這一頁還有圈圈與框框字母 Ⓐ 🄰 🅰、全形字母 Ａ Ｂ Ｃ、上標與下標字母 ⁿ ₐ, 以及區域指示字母: 手機會把兩個組合成國旗, 例如 🇹 加 🇼 就會顯示成一面旗."
+      ja: "太字 𝐀、斜体 𝐴、筆記体 𝓐、ドイツ文字 𝔄、白抜き 𝔸 などはフォントの設定ではなく、「数学用英数字記号」ブロックの文字です. 数式の変数をプレーンテキストでも書体ごと表せるように作られたもので、そのため SNS の名前やプロフィールなど、どこにでも貼り付けられます. ℂ ℝ ℕ ™ などの文字様記号がこのアルファベットの欠けている字を補っています.\n\nほかにも丸囲み・四角囲みの文字 Ⓐ 🄰 🅰、全角英字 Ａ Ｂ Ｃ、上付き・下付きの文字 ⁿ ₐ、そしてスマホで 2 つ並べると国旗になる地域指示記号 ( 🇯 と 🇵 で国旗 ) もあります."
+faq:
+  - q:
+      en: "Can I use fancy letters in my Instagram name?"
+      zh-tw: "IG 的名稱可以用花式字母嗎?"
+      ja: "Instagram の名前に飾り文字は使える?"
+    a:
+      en: "Yes for the display name and bio, since they are normal characters. Usernames only allow plain letters, numbers, periods and underscores."
+      zh-tw: "名稱與簡介可以, 因為它們是一般字元. 但使用者帳號 ( username ) 只能用英文字母、數字、句點與底線."
+      ja: "名前とプロフィール文には使えます. ユーザーネームは英数字、ピリオド、アンダースコアしか使えません."
+  - q:
+      en: "Are there downsides to writing in fancy letters?"
+      zh-tw: "用花式字母寫字有什麼缺點?"
+      ja: "飾り文字で書くデメリットは?"
+    a:
+      en: "Search engines and in-app search usually do not match them with normal letters, and screen readers may read each one as \"mathematical bold capital A\" or skip it. Use them for short accents, not whole sentences."
+      zh-tw: "搜尋引擎和應用程式內的搜尋通常不會把它們當成一般字母, 螢幕報讀軟體也可能逐字念出「數學粗體大寫 A」或直接跳過. 適合用在短短的點綴, 不適合整段文字."
+      ja: "検索で通常の英字として一致しないことが多く、読み上げソフトでは「数学用太字大文字 A」のように読まれたり飛ばされたりします. 長文ではなく短いアクセントに使うのがおすすめです."
+  - q:
+      en: "Why do some letters look different from the rest of the alphabet?"
+      zh-tw: "為什麼有幾個字母的樣子和其他字不一樣?"
+      ja: "一部の文字だけ見た目が違うのはなぜ?"
+    a:
+      en: "A few letters such as script ℬ or double-struck ℂ were encoded earlier as letterlike symbols, so they may come from a different font than the rest of the set."
+      zh-tw: "像草寫 ℬ 或空心 ℂ 這幾個字母較早就以類字母符號收錄, 所以可能和同一組的其他字母來自不同字型."
+      ja: "筆記体の ℬ や白抜きの ℂ などは先に文字様記号として収録されたため、同じセットの他の文字と違うフォントで表示されることがあります."
+related: [stylish-name, bio, diacritics, numbers, greek, math]

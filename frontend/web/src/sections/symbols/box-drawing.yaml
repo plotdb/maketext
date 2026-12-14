@@ -7,3 +7,38 @@ name: {en: "Box Drawing and Block Characters", zh-tw: "框線與方塊字元", j
 title: {en: "Box Drawing and Block Characters ┌ ─ ┐ █ ▓ ⣿ Copy and Paste · maketext.io", zh-tw: "框線與方塊字元 ┌ ─ ┐ █ ▓ ⣿ 複製貼上 · maketext.io", ja: "罫線・ブロック文字 ┌ ─ ┐ █ ▓ ⣿ コピペ · maketext.io"}
 desc: {en: "Copy and paste box drawing lines, blocks and shades, braille patterns and legacy computing graphics for text art. Click a symbol to copy it.", zh-tw: "點一下就複製: 框線、方塊與網點、點字與舊式電腦圖形, 畫表格與字元畫用.", ja: "ワンクリックでコピー: 罫線、ブロック・網掛け、点字、レトロコンピューターの図形 ( テキストアート用 )."}
 sample: "┌ ─ ┐ █ ▓ ⣿"
+about:
+  - h:
+      en: "Lines, Blocks and Braille for Text Art"
+      zh-tw: "畫表格與字元畫的線條、方塊與點字"
+      ja: "テキストアート用の罫線・ブロック・点字"
+    p:
+      en: "The Box Drawing block has 128 line pieces such as ─ │ ┌ ┐ └ ┘ ├ ┼ in thin, thick, double and rounded styles, so you can draw tables and frames in plain text. Block Elements add full and partial blocks and the shades ░ ▒ ▓ █, and Symbols for Legacy Computing brings back graphics from old home computers and teletext.\n\nThe 256 Braille Patterns are real braille cells, but because each one is a grid of up to eight dots they are also used to draw detailed pictures in text."
+      zh-tw: "框線區有 128 個線條零件, 像 ─ │ ┌ ┐ └ ┘ ├ ┼, 有細、粗、雙線與圓角各種樣式, 可以用純文字畫表格與框框. 方塊元素區有全格、半格方塊與 ░ ▒ ▓ █ 網點, 舊式電腦符號區則收錄了早期家用電腦與文字電視的圖形.\n\n256 個點字圖案本來是給視障者用的點字, 但因為每個字是最多八個點的格子, 也常被拿來在文字裡畫出細緻的圖."
+      ja: "罫線素片のブロックには ─ │ ┌ ┐ └ ┘ ├ ┼ など 128 個の線があり、細線・太線・二重線・角丸がそろっているので、テキストだけで表や枠を描けます. ブロック要素には全角・半分のブロックと ░ ▒ ▓ █ の網掛けがあり、レガシーコンピューティング記号には昔のパソコンや文字放送の図形が収録されています.\n\n256 個の点字パターンは本来の点字ですが、最大 8 点のマス目なので、テキストで細かい絵を描くのにも使われます."
+  - h:
+      en: "Keeping the Lines Aligned"
+      zh-tw: "怎麼讓線條對齊"
+      ja: "線をずれずに揃えるには"
+    p:
+      en: "Box drawing only lines up in a monospaced font, where every character has the same width. Paste it into a code block, a plain-text file or a terminal; in normal chat text the pieces may drift apart or break into gaps."
+      zh-tw: "框線只有在等寬字型 ( 每個字一樣寬 ) 裡才會對齊. 請貼在程式碼區塊、純文字檔或終端機裡; 在一般聊天文字中, 線條可能會錯開或出現縫隙."
+      ja: "罫線がきれいに揃うのは、すべての文字幅が同じ等幅フォントの場合だけです. コードブロックやテキストファイル、ターミナルに貼り付けてください. 通常のチャットでは線がずれたり、すき間ができたりします."
+faq:
+  - q:
+      en: "Why are my box drawing lines misaligned?"
+      zh-tw: "為什麼框線歪掉對不齊?"
+      ja: "罫線がずれるのはなぜ?"
+    a:
+      en: "The text is shown in a proportional font, or mixed with full-width characters such as Chinese or Japanese. Use a monospaced font, and note that CJK text takes two columns per character."
+      zh-tw: "因為文字用的是比例字型, 或是混入了中文、日文這類全形字. 請改用等寬字型, 並記得中日文一個字佔兩格寬."
+      ja: "プロポーショナルフォントで表示されているか、日本語などの全角文字が混ざっているためです. 等幅フォントを使い、全角文字は 2 文字分の幅になることに注意してください."
+  - q:
+      en: "Is the blank braille character ⠀ the same as a space?"
+      zh-tw: "空白的點字 ⠀ 和空格一樣嗎?"
+      ja: "空白の点字 ⠀ はスペースと同じ?"
+    a:
+      en: "No. U+2800 is a braille cell with no dots, so apps treat it as a visible character. That is why people use it to fill names or lines that do not allow spaces."
+      zh-tw: "不一樣. U+2800 是沒有點的點字, 應用程式會把它當成一般字元, 所以常被用來填在不允許空格的名稱或欄位裡."
+      ja: "違います. U+2800 は点のない点字なので、アプリは通常の文字として扱います. そのため、スペースが使えない名前や欄を埋めるのに使われます."
+related: [shapes, dividers, technical, arrows, kaomoji]

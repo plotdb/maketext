@@ -7,3 +7,30 @@ name: {en: "Combining Marks and Accents", zh-tw: "組合附加符號與重音", 
 title: {en: "Combining Marks and Accents ◌́ ◌̈ ◌̃ ˊ ˇ Copy and Paste · maketext.io", zh-tw: "組合附加符號與重音 ◌́ ◌̈ ◌̃ ˊ ˇ 複製貼上 · maketext.io", ja: "結合文字・アクセント記号 ◌́ ◌̈ ◌̃ ˊ ˇ コピペ · maketext.io"}
 desc: {en: "Copy and paste combining marks that stack on the previous letter, tone letters and spacing accents. Click a symbol to copy it.", zh-tw: "點一下就複製: 疊在前一個字上的附加符號、聲調字母與單獨的重音符號.", ja: "ワンクリックでコピー: 前の文字に重なる結合文字、声調文字、単独のアクセント記号."}
 sample: "◌́ ◌̈ ◌̃ ˊ ˇ"
+about:
+  - h:
+      en: "Marks That Stack on Letters"
+      zh-tw: "疊在字母上的符號"
+      ja: "文字に重なる記号"
+    p:
+      en: "Combining marks, mostly from the Combining Diacritical Marks block, have no width of their own: they attach to the character before them, so typing e and then ◌́ gives é. The dotted circle ◌ on this page only shows where the base letter goes and is not copied. Spacing accents such as ^ ` ¨ ´ and modifier letters like ʰ ˈ ː stand on their own, and are used in phonetics and in tone marks.\n\nStacking many marks on one letter creates the glitchy \"Zalgo\" text seen in memes. It is fun in moderation, but it can overlap nearby lines and some apps trim it."
+      zh-tw: "組合附加符號大多來自「組合附加符號」區, 本身沒有寬度, 會疊在前一個字上, 所以先打 e 再加 ◌́ 就會變成 é. 本頁的虛線圈 ◌ 只是用來表示字母的位置, 不會被複製. ^ ` ¨ ´ 這類單獨的重音符號, 以及 ʰ ˈ ː 這類修飾字母則自己佔一格, 用於語音學與聲調標記.\n\n在同一個字上疊很多符號, 就是迷因裡常見的亂碼風「Zalgo」文字. 適量使用很有趣, 但可能蓋到上下行, 有些應用程式也會把它刪掉."
+      ja: "結合文字の多くは「ダイアクリティカルマーク」ブロックのもので、それ自体には幅がなく、直前の文字に重なります. e のあとに ◌́ を入力すると é になります. このページの点線の丸 ◌ は文字の位置を示すだけで、コピーには含まれません. ^ ` ¨ ´ などの単独のアクセント記号や、ʰ ˈ ː などの修飾文字は 1 文字分の幅を持ち、音声記号や声調の表記に使われます.\n\n1 つの文字にたくさん重ねると、ミームで見かける崩れた「Zalgo」テキストになります. ほどほどなら楽しいですが、上下の行に重なったり、アプリによっては削られたりします."
+faq:
+  - q:
+      en: "How do I add an accent to a letter?"
+      zh-tw: "怎麼在字母上加重音符號?"
+      ja: "文字にアクセントを付けるには?"
+    a:
+      en: "Type the letter first, then paste the combining mark right after it. Many common accented letters like é ü ñ also exist as single precomposed characters, which display more reliably."
+      zh-tw: "先打字母, 再把組合符號貼在它後面. é ü ñ 等常見的帶重音字母也有現成的單一字元, 顯示起來更穩定."
+      ja: "先に文字を入力し、その直後に結合文字を貼り付けます. é ü ñ などのよく使う文字は 1 文字の合成済み文字もあり、そちらの方が確実に表示されます."
+  - q:
+      en: "Why does the mark appear on the wrong letter or float alone?"
+      zh-tw: "為什麼符號跑到別的字上, 或單獨浮著?"
+      ja: "記号が別の文字に付いたり、浮いたりするのはなぜ?"
+    a:
+      en: "A combining mark always joins the character just before it. If it was pasted at the start of a line or after a space, it has nothing to attach to; also, some fonts position marks poorly on unusual letters."
+      zh-tw: "組合符號一定會接在它前面的那個字上. 如果貼在行首或空格後面, 就沒有字可以接; 另外有些字型在少見的字母上也排得不好."
+      ja: "結合文字は必ず直前の文字に付きます. 行頭やスペースの後に貼ると付く相手がありません. また、珍しい文字ではフォントがうまく配置できないこともあります."
+related: [fancy-letters, stylish-name, greek, punctuation, invisible]

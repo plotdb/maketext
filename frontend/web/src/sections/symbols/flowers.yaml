@@ -7,3 +7,30 @@ name: {en: "Flower and Ornament Symbols", zh-tw: "花朵與花飾符號", ja: "�
 title: {en: "Flower and Ornament Symbols ❀ ✿ ❁ ❦ ❧ Copy and Paste · maketext.io", zh-tw: "花朵與花飾符號 ❀ ✿ ❁ ❦ ❧ 複製貼上 · maketext.io", ja: "花・飾り記号 ❀ ✿ ❁ ❦ ❧ コピペ · maketext.io"}
 desc: {en: "Copy and paste floral dingbats, fleurons, leaves and ornament punctuation. Click a symbol to copy it.", zh-tw: "點一下就複製: 花朵、花飾、葉子與裝飾標點.", ja: "ワンクリックでコピー: 花の記号・フルーロン・葉・飾り句読点."}
 sample: "❀ ✿ ❁ ❦ ❧"
+about:
+  - h:
+      en: "Florals, Fleurons and Ornaments"
+      zh-tw: "花朵、花飾與裝飾符號"
+      ja: "花・フルーロン・飾り記号"
+    p:
+      en: "Most of these come from the Dingbats block, which was based on the classic Zapf Dingbats typeface: flowers ✾ ✿ ❀ ❁, the floral hearts ❦ ❧ (fleurons, used by printers for centuries to decorate pages), heavy quotation marks ❝ ❞ and ornamental brackets ❨ ❩ ❮ ❯. A few colored plants such as 🍀 🍁 🍂 are emoji.\n\nThey are a soft way to decorate a name, a bio or a section break: ❀ before a title, ❧ at the end of a paragraph, or a row like ✿ ✿ ✿ as a divider."
+      zh-tw: "這些符號大多來自「裝飾符號」區, 這一區是以經典的 Zapf Dingbats 字型為基礎: 有 ✾ ✿ ❀ ❁ 等花朵、❦ ❧ 花形心 ( 稱為 fleuron, 印刷業用來裝飾版面已有好幾百年 )、❝ ❞ 粗引號與 ❨ ❩ ❮ ❯ 裝飾括號. 🍀 🍁 🍂 這幾個彩色植物則是表情符號.\n\n用來裝飾名字、簡介或段落分隔都很溫柔: 標題前加個 ❀, 段落結尾放個 ❧, 或排成 ✿ ✿ ✿ 當分隔線."
+      ja: "多くは Dingbats ブロックの記号で、定番フォント Zapf Dingbats をもとにしています: ✾ ✿ ❀ ❁ などの花、何世紀も前から印刷で紙面を飾ってきたフルーロン ❦ ❧、太い引用符 ❝ ❞、飾り括弧 ❨ ❩ ❮ ❯ などです. 🍀 🍁 🍂 などカラーの植物は絵文字です.\n\n名前やプロフィール、区切りの飾りにぴったりです: 見出しの前に ❀、段落の終わりに ❧、✿ ✿ ✿ と並べて区切り線にするなど."
+faq:
+  - q:
+      en: "What is the ❧ symbol called?"
+      zh-tw: "❧ 這個符號叫什麼?"
+      ja: "❧ はなんという記号?"
+    a:
+      en: "It is a fleuron, also called a hedera or printer's ivy leaf. Unicode names it Rotated Floral Heart Bullet."
+      zh-tw: "它叫 fleuron ( 花飾 ), 也稱為常春藤葉飾. Unicode 名稱是 Rotated Floral Heart Bullet."
+      ja: "フルーロン ( 花形装飾 ) で、ヘデラ ( ツタの葉 ) とも呼ばれます. Unicode での名前は Rotated Floral Heart Bullet です."
+  - q:
+      en: "Can I use flower symbols in LINE or Instagram names?"
+      zh-tw: "LINE 或 IG 的名稱可以用花朵符號嗎?"
+      ja: "LINE や Instagram の名前に花の記号は使える?"
+    a:
+      en: "Yes. They are ordinary text characters, so they work in display names and bios; the exact look depends on the viewer's fonts."
+      zh-tw: "可以. 它們是一般的文字字元, 能用在顯示名稱與簡介裡, 實際樣子會依對方裝置的字型而略有不同."
+      ja: "使えます. 普通の文字なので表示名やプロフィールに入れられます. 見た目は相手の端末のフォントによって少し変わります."
+related: [dividers, hearts, stars, cute, bio, stylish-name]

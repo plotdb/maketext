@@ -7,3 +7,30 @@ name: {en: "Signs and Pictographs", zh-tw: "標誌與圖示", ja: "標識・ピ�
 title: {en: "Signs and Pictographs ♻ ⚠ ☎ ✉ 🛈 Copy and Paste · maketext.io", zh-tw: "標誌與圖示 ♻ ⚠ ☎ ✉ 🛈 複製貼上 · maketext.io", ja: "標識・ピクトグラム ♻ ⚠ ☎ ✉ 🛈 コピペ · maketext.io"}
 desc: {en: "Copy and paste recycling, traffic and map, warning, license, communication and office pictographs. Click a symbol to copy it.", zh-tw: "點一下就複製: 回收、交通與地圖、警告、授權、通訊與辦公圖示.", ja: "ワンクリックでコピー: リサイクル・交通・地図・警告・ライセンス・通信・オフィスのピクトグラム."}
 sample: "♻ ⚠ ☎ ✉ 🛈"
+about:
+  - h:
+      en: "Pictographs for Everyday Signs"
+      zh-tw: "日常標誌的圖示符號"
+      ja: "身近な標識のピクトグラム"
+    p:
+      en: "These symbols mirror the signs around us. The recycling set includes ♻ ♺ and the plastic resin codes ♳ to ♹ for plastic types 1 to 7; the hazard signs ☢ ☣ ☠ warn of radiation, biohazards and poison; and the traffic and map symbols cover places like ⛪ ⛩ ⛽ along with road signs. Unicode 13 added Creative Commons license symbols such as 🅭 🅯 🄏.\n\nThe page also has a large set of communication, computer and office pictographs like 💻 📁 📌 📎, most of which are emoji. Plain-text signs follow the text color, while emoji are drawn in color by each device."
+      zh-tw: "這些符號就像生活中的各種標誌. 回收類有 ♻ ♺, 以及代表 1 到 7 號塑膠的回收標誌 ♳ 到 ♹; 危險標誌 ☢ ☣ ☠ 分別警告輻射、生物危害與毒物; 交通與地圖類則有 ⛪ ⛩ ⛽ 等地點與各種道路標誌. Unicode 13 還加入了創用 CC 授權符號, 例如 🅭 🅯 🄏.\n\n這一頁也收錄大量通訊、電腦與辦公圖示, 像 💻 📁 📌 📎, 其中多數是表情符號. 文字符號會跟著文字顏色, 表情符號則由各裝置畫成彩色."
+      ja: "身の回りの標識をそのまま文字にした記号です. リサイクルには ♻ ♺ や、プラスチックの種類 1〜7 を示す識別コード ♳〜♹ があり、危険を示す ☢ ☣ ☠ は放射能、バイオハザード、毒物の警告です. 交通・地図の記号には ⛪ ⛩ ⛽ などの場所や道路標識があります. Unicode 13 ではクリエイティブ・コモンズのライセンス記号 🅭 🅯 🄏 なども追加されました.\n\n通信・パソコン・オフィスのピクトグラム 💻 📁 📌 📎 なども多数あり、その多くは絵文字です. 文字の記号は文字色で表示され、絵文字は端末がカラーで描きます."
+faq:
+  - q:
+      en: "What do the numbered recycling symbols ♳ to ♹ mean?"
+      zh-tw: "♳ 到 ♹ 這些有數字的回收標誌是什麼意思?"
+      ja: "数字入りのリサイクル記号 ♳〜♹ の意味は?"
+    a:
+      en: "They are resin identification codes for plastics: ♳ is PET, ♴ HDPE, ♵ PVC, ♶ LDPE, ♷ PP, ♸ PS and ♹ other plastics."
+      zh-tw: "它們是塑膠的材質分類編號: ♳ 是 PET、♴ 是 HDPE、♵ 是 PVC、♶ 是 LDPE、♷ 是 PP、♸ 是 PS, ♹ 是其他塑膠."
+      ja: "プラスチックの樹脂識別コードです: ♳ が PET、♴ が HDPE、♵ が PVC、♶ が LDPE、♷ が PP、♸ が PS、♹ がその他です."
+  - q:
+      en: "Why do the Creative Commons symbols show as boxes?"
+      zh-tw: "為什麼創用 CC 符號顯示成方框?"
+      ja: "クリエイティブ・コモンズの記号が四角になるのはなぜ?"
+    a:
+      en: "They were only added in Unicode 13 (2020), and many system fonts still lack them. Write the license name in text too, for example CC BY 4.0."
+      zh-tw: "它們在 2020 年的 Unicode 13 才加入, 很多系統字型還沒有. 建議同時用文字寫出授權名稱, 例如 CC BY 4.0."
+      ja: "2020 年の Unicode 13 で追加されたばかりで、まだ多くのシステムフォントにありません. CC BY 4.0 のようにライセンス名も文字で書いておくと安心です."
+related: [technical, arrows, check-marks, weather, shapes]

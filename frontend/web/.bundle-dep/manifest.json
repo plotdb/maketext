@@ -157,7 +157,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/cute.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug"
     ],
     "generations": []
   },
@@ -172,12 +176,12 @@
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=04743a031c88",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=719bf6e39503",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=cd94109d04b0",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=95ee3be949c0",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -223,7 +227,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/cute.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug"
     ],
     "generations": []
   },
@@ -298,7 +306,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/cute.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug"
     ],
     "generations": []
   },
@@ -736,7 +748,11 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/cute.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug"
     ],
     "generations": []
   },
@@ -792,7 +808,7 @@
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=86d2ba772a14",
+    "url": "/js/symbols/index.js?v=4b698b863fa0",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -804,12 +820,16 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/korean.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/dividers.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/cute.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug"
     ],
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=806828e117a2",
+    "url": "/js/symbols/index.min.js?v=fc3db214bbb0",
     "refs": [],
     "generations": []
   },

@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, setDock, spy, i$, ref1$, len$, a, links, targets, cur, setActive, seen, lock, unlock, io, box, ctrl, groupsBox, grids, orig, flat, state, byCode, lang, collator, e, byName, sorter, apply, sw, input, nores, find, search, cards, catBox, cat, filter, setQ, ref2$, ref3$, n, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, setDock, spy, i$, ref1$, len$, a, links, targets, cur, setActive, seen, lock, unlock, io, box, ctrl, groupsBox, GRID, grids, orig, gname, g, list, gn, j$, len1$, b, flat, state, byCode, lang, collator, e, byName, sorter, apply, sw, input, nores, find, search, cards, catBox, cat, filter, setQ, ref2$, ref3$, n, fit, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -390,8 +390,9 @@
   }
   ctrl = bar && bar.querySelector('.mt-sym-ctrl');
   groupsBox = document.querySelector('.mt-sym-groups');
+  GRID = '.mt-sym-grid.mt-sym-list, .mt-emo-grid, .mt-s2-grid';
   grids = groupsBox
-    ? Array.from(groupsBox.querySelectorAll('.mt-sym-grid.mt-sym-list, .mt-emo-grid'))
+    ? Array.from(groupsBox.querySelectorAll(GRID))
     : [];
   if (ctrl && !document.querySelector('.mt-sym-home') && grids.length && grids.reduce(function(a, g){
     return a + g.children.length;
@@ -400,6 +401,30 @@
     orig = grids.map(function(it){
       return [it, Array.from(it.children)];
     });
+    if (!grids.some(function(it){
+      return !it.classList.contains('mt-s2-grid');
+    })) {
+      ctrl.querySelector('[data-sort]').parentNode.hidden = true;
+    }
+    gname = function(g){
+      var ret, sec, h;
+      ret = [];
+      sec = g;
+      while ((sec = sec.parentNode.closest('.mt-sym-group')) && groupsBox.contains(sec)) {
+        if (h = sec.querySelector(':scope > .mt-sym-gname, :scope > .mt-emo-sname')) {
+          ret.push(h.textContent);
+        }
+      }
+      return ret.join(' ');
+    };
+    for (i$ = 0, len$ = orig.length; i$ < len$; ++i$) {
+      ref1$ = orig[i$], g = ref1$[0], list = ref1$[1];
+      gn = gname(g);
+      for (j$ = 0, len1$ = list.length; j$ < len1$; ++j$) {
+        b = list[j$];
+        b._g = gn;
+      }
+    }
     flat = null;
     state = {
       sort: 'style',
@@ -441,7 +466,7 @@
       }
     };
     apply = function(){
-      var i$, ref$, len$, ref1$, g, list, that, seen, all, j$, len1$, n, fg;
+      var i$, ref$, len$, ref1$, g, list, that, cls, seen, all, j$, len1$, n, fgs, x;
       if (state.group) {
         if (flat) {
           flat.hidden = true;
@@ -455,7 +480,12 @@
         if (!flat) {
           flat = document.createElement('section');
           flat.className = 'mt-sym-group mt-sym-flat';
-          flat.innerHTML = "<div class=\"" + grids[0].className + "\"></div>";
+          cls = Array.from(new Set(grids.map(function(it){
+            return it.className;
+          })));
+          flat.innerHTML = cls.map(function(it){
+            return "<div class=\"" + it + "\"></div>";
+          }).join('');
           groupsBox.insertBefore(flat, groupsBox.firstChild);
         }
         flat.hidden = false;
@@ -477,10 +507,15 @@
         if (that = sorter()) {
           all.sort(that);
         }
-        fg = flat.firstChild;
-        all.map(function(it){
-          return fg.appendChild(it);
-        });
+        fgs = {};
+        for (i$ = 0, len$ = (ref$ = flat.children).length; i$ < len$; ++i$) {
+          x = ref$[i$];
+          fgs[x.className] = x;
+        }
+        for (i$ = 0, len$ = all.length; i$ < len$; ++i$) {
+          n = all[i$];
+          fgs[n.parentNode.className].appendChild(n);
+        }
       }
       if (spy) {
         spy.classList.toggle('is-flat', !state.group);
@@ -522,7 +557,7 @@
         ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
         for (j$ = 0, len1$ = list.length; j$ < len1$; ++j$) {
           b = list[j$];
-          txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, (+b.dataset.u || 0).toString(16)].join(' ').toLowerCase();
+          txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, b.dataset.u ? (+b.dataset.u).toString(16) : '', b._g].join(' ').toLowerCase();
           show = qs.every(fn$);
           b.hidden = !show;
           if (show) {
@@ -532,7 +567,7 @@
       }
       for (i$ = 0, len$ = (ref$ = groupsBox.querySelectorAll('.mt-sym-group')).length; i$ < len$; ++i$) {
         sec = ref$[i$];
-        if (!sec.querySelector('.mt-sym-grid.mt-sym-list, .mt-emo-grid')) {
+        if (!sec.querySelector(GRID)) {
           continue;
         }
         sec.hidden = (qs.length && !sec.querySelector('.mt-sym:not([hidden])')) || (sec.classList.contains('mt-sym-flat') && state.group);

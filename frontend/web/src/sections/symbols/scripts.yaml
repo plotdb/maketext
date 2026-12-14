@@ -7,3 +7,30 @@ name: {en: "Symbols of World Scripts", zh-tw: "各國文字的符號", ja: "世�
 title: {en: "Symbols of World Scripts । ༄ ꧁ ꧂ ᠁ Copy and Paste · maketext.io", zh-tw: "各國文字的符號 । ༄ ꧁ ꧂ ᠁ 複製貼上 · maketext.io", ja: "世界の文字の記号 । ༄ ꧁ ꧂ ᠁ コピペ · maketext.io"}
 desc: {en: "Copy and paste punctuation and symbols of Indic, Tibetan, Arabic, Southeast Asian and other writing systems, sign writing and historic music notation. Click a symbol to copy it.", zh-tw: "點一下就複製: 印度、藏文、阿拉伯、東南亞等文字系統的標點與符號, 手語記號與古樂譜.", ja: "ワンクリックでコピー: インド系・チベット・アラビア・東南アジアなどの文字の句読点と記号、手話表記、古い記譜法."}
 sample: "। ༄ ꧁ ꧂ ᠁"
+about:
+  - h:
+      en: "Punctuation and Signs from Writing Systems Around the World"
+      zh-tw: "世界各地文字的標點與符號"
+      ja: "世界の文字の句読点と記号"
+    p:
+      en: "Each writing system has its own punctuation and special marks: the danda । ends a sentence in Hindi, ༄ opens a Tibetan text, ꧁ ꧂ are ornate Javanese rerenggan that frame a title, and ᠁ is a Mongolian ellipsis. This page gathers such symbols from over a hundred Unicode blocks, along with Sutton SignWriting for sign languages and historic music notation from Byzantine, Znamenny and ancient Greek traditions.\n\nSome of them, especially ꧁ ꧂ and the Tibetan ༺ ༻, are popular as name decorations in games: ꧁༺ name ༻꧂. Rare scripts need special fonts, so expect boxes on devices that do not have them."
+      zh-tw: "每一種文字都有自己的標點與特殊記號: 印地文用 । ( danda ) 結束句子, ༄ 是藏文文首的符號, ꧁ ꧂ 是爪哇文用來框住標題的華麗裝飾 ( rerenggan ), ᠁ 則是蒙古文的刪節號. 這一頁從一百多個 Unicode 區塊整理出這類符號, 還有手語用的 Sutton 手語書寫, 以及拜占庭、俄羅斯茲納緬內與古希臘的古樂譜.\n\n其中 ꧁ ꧂ 與藏文的 ༺ ༻ 很受歡迎, 常拿來裝飾遊戲暱稱: ꧁༺ 名字 ༻꧂. 少見文字需要特別的字型, 沒有安裝的裝置會顯示成方框."
+      ja: "どの文字にも独自の句読点や記号があります: ヒンディー語では । ( ダンダ ) で文を終え、༄ はチベット文字の文頭記号、꧁ ꧂ はジャワ文字で見出しを囲む華やかな飾り ( rerenggan )、᠁ はモンゴル文字の省略記号です. このページでは 100 以上の Unicode ブロックからこうした記号を集め、手話を書き表すサットン式手話表記や、ビザンチン、ズナメニ、古代ギリシャの古い記譜法も収録しています.\n\n꧁ ꧂ やチベット文字の ༺ ༻ は、ゲームの名前の飾りとして人気です: ꧁༺ 名前 ༻꧂. 珍しい文字は専用のフォントが必要なため、フォントのない端末では四角で表示されます."
+faq:
+  - q:
+      en: "What are ꧁ and ꧂?"
+      zh-tw: "꧁ 和 ꧂ 是什麼?"
+      ja: "꧁ と ꧂ はなに?"
+    a:
+      en: "They are Javanese left and right rerenggan, ornaments placed on both sides of a title in traditional Javanese writing. Outside Java they are best known as decorations around game and social media names."
+      zh-tw: "它們是爪哇文的左右 rerenggan, 傳統爪哇文書寫中放在標題兩側的裝飾. 在爪哇以外, 最常見的用法是裝飾遊戲與社群暱稱."
+      ja: "ジャワ文字の左右の rerenggan で、伝統的なジャワ文字の文書で見出しの両側に置く飾りです. ジャワ以外では、ゲームや SNS の名前の飾りとしてよく知られています."
+  - q:
+      en: "Why do many of these symbols show as boxes?"
+      zh-tw: "為什麼很多符號顯示成方框?"
+      ja: "多くの記号が四角になるのはなぜ?"
+    a:
+      en: "Your device lacks a font for that script. The Google Noto fonts cover almost every script in Unicode; the copied character is still correct even if you see a box."
+      zh-tw: "因為裝置沒有那種文字的字型. Google 的 Noto 字型幾乎涵蓋 Unicode 裡所有的文字; 就算看到方框, 複製到的字元仍然是正確的."
+      ja: "端末にその文字のフォントがないためです. Google の Noto フォントは Unicode のほぼすべての文字に対応しています. 四角に見えても、コピーした文字自体は正しいままです."
+related: [punctuation, greek, diacritics, cjk, stylish-name, music]

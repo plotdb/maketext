@@ -166,3 +166,30 @@ groups:
       - {c: "♫", n: {en: "Beamed Eighth Notes", zh-tw: "連桁八分音符", ja: "連桁八分音符"}}
       - {c: "♬", n: {en: "Beamed Sixteenth Notes", zh-tw: "連桁十六分音符", ja: "連桁十六分音符"}}
       - {c: "♩", n: {en: "Quarter Note", zh-tw: "四分音符", ja: "四分音符"}}
+about:
+  - h:
+      en: "The Symbols People Copy Most"
+      zh-tw: "大家最常複製的符號"
+      ja: "よくコピーされる記号"
+    p:
+      en: "This page collects the everyday symbols that keyboards do not show: stars ★ and hearts ♥ for decoration, check marks ✓ ✗ for lists, arrows → for steps, © ® ™ for brands, ° for temperatures, plus math signs, currencies, circled numbers ① ② and basic shapes. They are standard Unicode characters, so they work in documents, chats, social media bios and game names alike.\n\nIf you need more of one kind, each category has its own page with a fuller set, keyboard shortcuts and tips."
+      zh-tw: "這一頁整理了鍵盤上找不到、但每天都會用到的符號: 裝飾用的星星 ★ 與愛心 ♥、清單用的打勾 ✓ ✗、表示步驟的箭頭 →、品牌用的 © ® ™、溫度的 °, 還有數學符號、貨幣、圈圈數字 ① ② 與基本形狀. 它們都是標準的 Unicode 字元, 文件、聊天、社群簡介與遊戲暱稱都能用.\n\n如果需要同一類更多的符號, 每個分類都有自己的頁面, 收錄更完整的符號、鍵盤輸入方法與使用技巧."
+      ja: "キーボードにはないけれど毎日のように使う記号をまとめました: 飾りの星 ★ とハート ♥、リスト用のチェック ✓ ✗、手順を示す矢印 →、ブランド表記の © ® ™、温度の °、そして数学記号、通貨、丸数字 ① ②、基本の図形です. どれも標準の Unicode 文字なので、文書、チャット、SNS のプロフィール、ゲームの名前などどこでも使えます.\n\n同じ種類の記号をもっと探したいときは、各分類の専用ページに、より多くの記号やキーボードでの入力方法、使い方のヒントがあります."
+faq:
+  - q:
+      en: "How do I copy a symbol?"
+      zh-tw: "要怎麼複製符號?"
+      ja: "記号はどうやってコピーする?"
+    a:
+      en: "Click or tap it and it is copied to your clipboard; then paste it wherever you like. Symbols you copied recently stay at the bottom of the page."
+      zh-tw: "點一下符號就會複製到剪貼簿, 再貼到想用的地方就好. 最近複製過的符號會留在頁面下方."
+      ja: "記号をクリック ( タップ ) するとクリップボードにコピーされるので、使いたい場所に貼り付けます. 最近コピーした記号は画面下に残ります."
+  - q:
+      en: "Will these symbols show up for everyone?"
+      zh-tw: "別人看得到這些符號嗎?"
+      ja: "相手にもちゃんと表示される?"
+    a:
+      en: "Yes. Everything on this page is widely supported, so it displays on almost any phone or computer, though the exact style follows each device's fonts."
+      zh-tw: "看得到. 這一頁的符號支援度都很高, 幾乎所有手機與電腦都能顯示, 只是樣式會依各裝置的字型略有不同."
+      ja: "はい. このページの記号は対応している環境が多く、ほとんどのスマホやパソコンで表示されます. 見た目は端末のフォントによって少し変わります."
+related: [hearts, stars, arrows, kaomoji, emoji, stylish-name]

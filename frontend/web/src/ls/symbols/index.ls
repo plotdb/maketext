@@ -3,7 +3,7 @@
 #  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 時只記在這一頁
 #  - 排序控制與分類選單在 .mt-sym-bar ( 固定在畫面上方 ), 最近複製 .mt-sym-recent 固定在畫面下方 ( 高度寫進 --mt-sym-dock-h )
 #    還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示; 每個符號滑過時右上角有 x, 點了移除那一個
-#  - 排序控制 ( .mt-sym-ctrl ): 找符號 ( 比對名稱 / 關鍵字 data-k / 碼位 / 符號 ), 依樣式 ( 原本順序 ) / 依 Unicode ( data-u ) / 依名稱 ( data-n, 依語言排 ),
+#  - 排序控制 ( .mt-sym-ctrl ): 找符號 ( 比對名稱 / 關鍵字 data-k / 碼位 / 符號 / 所在分類的名稱 ), 依樣式 ( 原本順序 ) / 依 Unicode ( data-u ) / 依名稱 ( data-n, 依語言排 ),
 #    分組開關 ( 不分組時全部卡片排在一起, 重複的只留一個; 分類選單的分類變灰, 「回到上面」與「說明」仍可以點 )
 #  - 區首頁: 大分類篩選 ( .mt-sym-cats ) 與搜尋 ( .mt-sym-search, 比對卡片的 data-q )
 #  - 分類選單 ( .mt-sym-spy ): 以 IntersectionObserver 標示目前捲到的分類 ( 不在 scroll 事件裡量位置 ), 點了捲到該分類 ( 扣掉固定的那列 )
@@ -219,12 +219,26 @@
   # 排序與分組 ( 符號卡片 .mt-sym-list 的格子 ). 記下每個卡片原本的格子與順序, 切換時搬動 DOM ( 不複製 )
   ctrl = bar and bar.querySelector \.mt-sym-ctrl
   groups-box = document.querySelector \.mt-sym-groups
-  # 符號卡片的格子; emoji 頁是精簡的 .mt-emo-grid ( 小分類巢狀在大分類裡 )
-  grids = if groups-box => Array.from(groups-box.querySelectorAll '.mt-sym-grid.mt-sym-list, .mt-emo-grid') else []
+  # 符號卡片的格子; emoji 頁是精簡的 .mt-emo-grid ( 小分類巢狀在大分類裡 ), 顏文字 / 分隔線 / 模板是 .mt-s2-grid ( symbols/_s2.pug )
+  GRID = '.mt-sym-grid.mt-sym-list, .mt-emo-grid, .mt-s2-grid'
+  grids = if groups-box => Array.from(groups-box.querySelectorAll GRID) else []
   # 區首頁 ( 熱門符號 ) 不需要
   if ctrl and !document.querySelector(\.mt-sym-home) and grids.length and grids.reduce(((a, g) -> a + g.children.length), 0) > 1
     ctrl.hidden = false
     orig = grids.map -> [it, Array.from it.children]
+    # 全是顏文字 / 分隔線這類沒有名稱的格子時, 不給排序 ( 只有找符號與分組 )
+    if !grids.some(-> !it.classList.contains \mt-s2-grid) => ctrl.querySelector('[data-sort]').parentNode.hidden = true
+    # 每個符號所在分類的名稱 ( 大分類與小分類 ), 找符號時也比對 ( 顏文字沒有各自的名稱, 可以用分類找 )
+    gname = (g) ->
+      ret = []
+      sec = g
+      while (sec = sec.parentNode.closest \.mt-sym-group) and groups-box.contains(sec)
+        if (h = sec.querySelector ':scope > .mt-sym-gname, :scope > .mt-emo-sname') => ret.push h.textContent
+      ret.join ' '
+    for [g, list] in orig
+      gn = gname g
+      for b in list
+        b._g = gn
     flat = null
     state = {sort: \style, group: true}
     by-code = (a, b) -> (+a.dataset.u or 0) - (+b.dataset.u or 0)
@@ -246,7 +260,9 @@
         if !flat
           flat := document.createElement \section
           flat.className = 'mt-sym-group mt-sym-flat'
-          flat.innerHTML = "<div class=\"#{grids.0.className}\"></div>"
+          # 不同樣式的格子 ( 例: 自介頁的模板與符號 ) 各自一格, 依原本出現的順序
+          cls = Array.from(new Set grids.map(-> it.className))
+          flat.innerHTML = cls.map(-> "<div class=\"#it\"></div>").join('')
           groups-box.insertBefore flat, groups-box.firstChild
         flat.hidden = false
         groups-box.classList.add \is-flat
@@ -258,8 +274,9 @@
           seen.add n.dataset.c
           all.push n
         if sorter! => all.sort that
-        fg = flat.firstChild
-        all.map -> fg.appendChild it
+        fgs = {}
+        for x in flat.children => fgs[x.className] = x
+        for n in all => fgs[n.parentNode.className].appendChild n
       # 不分組: 分類選單的分類變灰 ( 不能點 )
       if spy => spy.classList.toggle \is-flat, !state.group
       find!
@@ -284,13 +301,13 @@
       n = 0
       for [g, list] in orig => for b in list
         # 膚色會換掉 data-c, 每次重算
-        txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, (+b.dataset.u or 0).toString(16)].join(' ').toLowerCase!
+        txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, (if b.dataset.u => (+b.dataset.u).toString(16) else ''), b._g].join(' ').toLowerCase!
         show = qs.every(-> txt.indexOf(it) >= 0)
         b.hidden = !show
         if show => n++
       for sec in groups-box.querySelectorAll \.mt-sym-group
         # 大分類 ( 裡面是小分類 ) 也一樣: 裡面沒有看得到的符號就藏起來. 沒有符號格子的區塊不動
-        if !sec.querySelector('.mt-sym-grid.mt-sym-list, .mt-emo-grid') => continue
+        if !sec.querySelector(GRID) => continue
         sec.hidden = (qs.length and !sec.querySelector('.mt-sym:not([hidden])')) or (sec.classList.contains(\mt-sym-flat) and state.group)
       if !nores
         nores := document.createElement \p

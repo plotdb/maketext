@@ -7,3 +7,30 @@ name: {en: "Technical and Keyboard Symbols", zh-tw: "技術與鍵盤符號", ja:
 title: {en: "Technical and Keyboard Symbols ⌘ ⌥ ⏎ ⌫ ⏻ Copy and Paste · maketext.io", zh-tw: "技術與鍵盤符號 ⌘ ⌥ ⏎ ⌫ ⏻ 複製貼上 · maketext.io", ja: "技術・キーボード記号 ⌘ ⌥ ⏎ ⌫ ⏻ コピペ · maketext.io"}
 desc: {en: "Copy and paste keyboard keys, user interface and power symbols, APL and engineering symbols. Click a symbol to copy it.", zh-tw: "點一下就複製: 鍵盤按鍵、介面與電源符號、APL 與工程製圖符號.", ja: "ワンクリックでコピー: キー・UI・電源記号、APL・製図記号."}
 sample: "⌘ ⌥ ⏎ ⌫ ⏻"
+about:
+  - h:
+      en: "Keyboard Keys, Interface and Engineering Symbols"
+      zh-tw: "鍵盤按鍵、介面與工程符號"
+      ja: "キー・UI・製図の記号"
+    p:
+      en: "Most of these come from the Miscellaneous Technical block. It holds the Mac key symbols ⌘ ⌥ ⌫, the return ⏎ and escape ⎋ keys, the power symbols ⏻ ⏼ ⏽, and the special characters of the APL programming language such as ⍳ ⍴ ⌽. Engineering drawings use ⌀ for diameter and ⌒ for an arc, and the pieces like ⎛ ⎜ ⎝ build tall brackets for formulas.\n\nThey are handy in manuals, tutorials and docs: write ⌘ + C instead of \"Command C\", or label a button ⏻."
+      zh-tw: "這些符號大多來自「雜項技術符號」區. 裡面有 Mac 的按鍵符號 ⌘ ⌥ ⌫、Return ⏎ 與 Esc ⎋ 鍵、電源符號 ⏻ ⏼ ⏽, 以及 APL 程式語言的專用字元 ⍳ ⍴ ⌽. 工程製圖用 ⌀ 表示直徑、⌒ 表示圓弧, ⎛ ⎜ ⎝ 這類零件則能拼出公式用的高括號.\n\n寫說明書、教學或文件時很好用: 用 ⌘ + C 代替「Command C」, 或在按鈕上標 ⏻."
+      ja: "多くは「その他の技術用記号」ブロックのものです. Mac のキー記号 ⌘ ⌥ ⌫、Return ⏎ や Esc ⎋ のキー、電源記号 ⏻ ⏼ ⏽、プログラミング言語 APL の専用文字 ⍳ ⍴ ⌽ などがあります. 製図では ⌀ が直径、⌒ が円弧を表し、⎛ ⎜ ⎝ などの部品を組み合わせると数式用の大きな括弧になります.\n\nマニュアルやチュートリアル、ドキュメントで便利です: 「Command C」の代わりに ⌘ + C と書いたり、ボタンに ⏻ と表示したりできます."
+faq:
+  - q:
+      en: "What are the Mac modifier key symbols?"
+      zh-tw: "Mac 的修飾鍵符號是哪些?"
+      ja: "Mac の修飾キーの記号は?"
+    a:
+      en: "⌘ Command, ⌥ Option, ⌃ Control and ⇧ Shift. ⌘ is officially the Place of Interest Sign, borrowed from Swedish signs for tourist attractions."
+      zh-tw: "⌘ 是 Command、⌥ 是 Option、⌃ 是 Control、⇧ 是 Shift. ⌘ 的正式名稱是 Place of Interest Sign, 原本是瑞典標示名勝景點的符號."
+      ja: "⌘ が Command、⌥ が Option、⌃ が Control、⇧ が Shift です. ⌘ の正式名は Place of Interest Sign で、スウェーデンの観光名所の標識から採られました."
+  - q:
+      en: "Why are some of these symbols not shown on Windows?"
+      zh-tw: "為什麼有些符號在 Windows 上顯示不出來?"
+      ja: "Windows で表示されない記号があるのはなぜ?"
+    a:
+      en: "Newer ones such as the power symbols ⏻ ⏼ (added in Unicode 9) are missing from some default fonts. Fonts like Segoe UI Symbol or Noto Sans Symbols cover most of this page."
+      zh-tw: "像電源符號 ⏻ ⏼ ( Unicode 9 才加入 ) 這類較新的字元, 有些預設字型沒有收錄. Segoe UI Symbol 或 Noto Sans Symbols 等字型能顯示本頁大部分的符號."
+      ja: "電源記号 ⏻ ⏼ ( Unicode 9 で追加 ) など新しい文字は、一部の標準フォントに含まれていません. Segoe UI Symbol や Noto Sans Symbols などのフォントでこのページのほとんどを表示できます."
+related: [math, arrows, box-drawing, signs, shapes, units]

@@ -7,3 +7,30 @@ name: {en: "CJK Symbols", zh-tw: "中日韓符號", ja: "漢字・和文の記�
 title: {en: "CJK Symbols ㊗ ㈱ ㍿ 〒 ⿰ Copy and Paste · maketext.io", zh-tw: "中日韓符號 ㊗ ㈱ ㍿ 〒 ⿰ 複製貼上 · maketext.io", ja: "漢字・和文の記号 ㊗ ㈱ ㍿ 〒 ⿰ コピペ · maketext.io"}
 desc: {en: "Copy and paste circled ideographs, squared Japanese words and units, radicals and strokes, CJK punctuation. Click a symbol to copy it.", zh-tw: "點一下就複製: 圈圈漢字、方框日文詞與單位、部首與筆畫、中日韓標點.", ja: "ワンクリックでコピー: 丸囲み漢字・組文字・単位・部首と筆画・和文の約物."}
 sample: "㊗ ㈱ ㍿ 〒 ⿰"
+about:
+  - h:
+      en: "Circled Kanji, Squared Words and Radicals"
+      zh-tw: "圈圈漢字、方框字與部首"
+      ja: "丸囲み漢字・組文字・部首"
+    p:
+      en: "These symbols come from Chinese, Japanese and Korean typesetting. Enclosed CJK Letters and Months has circled ideographs such as ㊗ ㊙ ㊤ and ㈱ for a company name, plus the telegraph symbols for months; CJK Compatibility has squared words and units like ㍿ ㌔ ㎏ and the Japanese era names ㍻ ㍼. Radicals and strokes, including the ideographic description characters ⿰ ⿱, are used to explain how a character is built.\n\nThe page also includes CJK punctuation such as 〒 〽 「」『』 and the small kanbun marks used to read classical Chinese in Japanese. Most of them are full-width, so they look best next to Chinese or Japanese text."
+      zh-tw: "這些符號來自中日韓的排版. 「圈圈與括號漢字」有 ㊗ ㊙ ㊤ 這類圈字與公司用的 ㈱, 還有月份的電報符號; 「方框字」有 ㍿ ㌔ ㎏ 等方框詞與單位, 以及日本年號 ㍻ ㍼. 部首與筆畫, 包括 ⿰ ⿱ 這類漢字結構描述字元, 可以用來說明一個字的組成.\n\n這一頁也收錄了 〒 〽 「」『』 等中日韓標點, 以及日本人讀古漢文時用的訓讀記號. 這些大多是全形字, 搭配中文或日文一起使用最好看."
+      ja: "和文・中文・韓国語の組版から来た記号です. 囲み CJK 文字・月には ㊗ ㊙ ㊤ などの丸囲み漢字や会社名の ㈱、月の電報用記号があり、CJK 互換用文字には ㍿ ㌔ ㎏ などの組文字・単位や元号の ㍻ ㍼ があります. 部首・筆画や ⿰ ⿱ などの漢字構成記述文字は、漢字の成り立ちを説明するのに使います.\n\n〒 〽 「」『』 などの和文の約物や、漢文訓読の返り点などもまとめています. ほとんどが全角なので、日本語や中国語の文章と組み合わせると自然に見えます."
+faq:
+  - q:
+      en: "What is the single-character symbol for the Reiwa era?"
+      zh-tw: "令和的單字年號符號是什麼?"
+      ja: "令和の合字はある?"
+    a:
+      en: "It is ㋿ (U+32FF), added in Unicode 12.1 in 2019. Older devices may not have it in their fonts and show a box instead."
+      zh-tw: "是 ㋿ (U+32FF), 2019 年加入 Unicode 12.1. 較舊的裝置字型可能還沒有, 會顯示成方框."
+      ja: "㋿ (U+32FF) です. 2019 年の Unicode 12.1 で追加されたため、古い端末ではフォントになく四角になることがあります."
+  - q:
+      en: "Are radicals like ⺅ the same as the character 人?"
+      zh-tw: "部首 ⺅ 和「人」是同一個字嗎?"
+      ja: "部首の ⺅ と「人」は同じ文字?"
+    a:
+      en: "No. Radicals and strokes have their own code points for describing characters. Search engines and dictionaries may not match them with the normal character, so use them only when you mean the component."
+      zh-tw: "不是. 部首與筆畫有自己的碼位, 是用來描述字的組成. 搜尋引擎或字典不一定會把它們當成一般的字, 只在要表示部件時使用."
+      ja: "違います. 部首や筆画は漢字の構成を表すための別の文字です. 検索や辞書で通常の漢字と一致しないことがあるので、部品を表すときだけ使いましょう."
+related: [japanese, punctuation, numbers, units, yijing]

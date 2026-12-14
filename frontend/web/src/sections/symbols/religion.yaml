@@ -7,3 +7,30 @@ name: {en: "Religious and Cultural Symbols", zh-tw: "宗教與文化符號", ja:
 title: {en: "Religious and Cultural Symbols ✝ ☪ ☯ ☮ ✡ Copy and Paste · maketext.io", zh-tw: "宗教與文化符號 ✝ ☪ ☯ ☮ ✡ 複製貼上 · maketext.io", ja: "宗教・文化の記号 ✝ ☪ ☯ ☮ ✡ コピペ · maketext.io"}
 desc: {en: "Copy and paste religious, political, gender and genealogical symbols. Click a symbol to copy it.", zh-tw: "點一下就複製: 宗教、政治、性別與家譜符號.", ja: "ワンクリックでコピー: 宗教・政治・性別・家系の記号."}
 sample: "✝ ☪ ☯ ☮ ✡"
+about:
+  - h:
+      en: "Religious, Gender and Cultural Symbols"
+      zh-tw: "宗教、性別與文化符號"
+      ja: "宗教・性別・文化の記号"
+    p:
+      en: "Unicode includes the main religious symbols, such as the Latin cross ✝, star and crescent ☪, yin yang ☯, Dharma wheel ☸ and star of David ✡, along with political and cultural signs like the peace symbol ☮. Gender symbols ♀ ♂ ⚢ ⚣ ⚥ ⚧ are used in biology, LGBTQ+ contexts and forms, and genealogy uses ⚭ for marriage and ⚰ for burial.\n\nMost of them are in the Miscellaneous Symbols and Dingbats blocks and display on nearly every device. Some, like ☮ ☯ ✝ ☪, also have emoji forms and may appear in color on phones."
+      zh-tw: "Unicode 收錄了主要的宗教符號, 像拉丁十字 ✝、星月 ☪、太極 ☯、法輪 ☸、大衛之星 ✡, 以及和平符號 ☮ 等政治與文化記號. 性別符號 ♀ ♂ ⚢ ⚣ ⚥ ⚧ 用於生物學、LGBTQ+ 相關內容與表單, 家譜則用 ⚭ 表示婚姻、⚰ 表示下葬.\n\n這些符號大多在「雜項符號」與「裝飾符號」區, 幾乎所有裝置都能顯示. ☮ ☯ ✝ ☪ 等也有表情樣式, 在手機上可能顯示成彩色."
+      ja: "Unicode には主な宗教の記号が収録されています. ラテン十字 ✝、星と三日月 ☪、太極図 ☯、法輪 ☸、ダビデの星 ✡ のほか、平和の記号 ☮ などの政治・文化の記号もあります. 性別記号 ♀ ♂ ⚢ ⚣ ⚥ ⚧ は生物学や LGBTQ+、各種フォームで使われ、家系図では ⚭ が結婚、⚰ が埋葬を表します.\n\nほとんどが「その他の記号」と Dingbats ブロックにあり、ほぼすべての端末で表示できます. ☮ ☯ ✝ ☪ などは絵文字の形もあり、スマホではカラーで表示されることがあります."
+faq:
+  - q:
+      en: "What does ⚭ mean?"
+      zh-tw: "⚭ 是什麼意思?"
+      ja: "⚭ はどういう意味?"
+    a:
+      en: "It is the marriage symbol used in family trees and biographies, for example ⚭ 1990 for \"married in 1990\". ⚮ means divorced."
+      zh-tw: "它是家譜與傳記裡的婚姻符號, 例如 ⚭ 1990 表示 1990 年結婚; ⚮ 則表示離婚."
+      ja: "家系図や伝記で使う結婚の記号で、⚭ 1990 なら「1990 年結婚」です. ⚮ は離婚を表します."
+  - q:
+      en: "Is ☸ a Buddhist symbol?"
+      zh-tw: "☸ 是佛教符號嗎?"
+      ja: "☸ は仏教の記号?"
+    a:
+      en: "Yes. ☸ is the Wheel of Dharma, a symbol of the Buddha's teaching, and it is also used in Hinduism and Jainism."
+      zh-tw: "是的. ☸ 是法輪, 象徵佛陀的教法, 印度教與耆那教也會使用."
+      ja: "はい. ☸ は法輪で、仏陀の教えを象徴します. ヒンドゥー教やジャイナ教でも使われます."
+related: [gender, zodiac, yijing, ancient, stars, shapes]

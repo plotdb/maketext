@@ -7,3 +7,30 @@ name: {en: "Ancient and Specialist Symbols", zh-tw: "古典與專門學科符號
 title: {en: "Ancient and Specialist Symbols 🜁 🜂 🜃 🜄 ⅌ Copy and Paste · maketext.io", zh-tw: "古典與專門學科符號 🜁 🜂 🜃 🜄 ⅌ 複製貼上 · maketext.io", ja: "古典・専門分野の記号 🜁 🜂 🜃 🜄 ⅌ コピペ · maketext.io"}
 desc: {en: "Copy and paste alchemy, ancient Roman and Greek, liturgical, chess notation and phonetic symbols. Click a symbol to copy it.", zh-tw: "點一下就複製: 煉金術、古羅馬與古希臘、宗教儀式、西洋棋記譜與語音學符號.", ja: "ワンクリックでコピー: 錬金術・古代ローマ/ギリシャ・典礼・チェス棋譜・音声記号."}
 sample: "🜁 🜂 🜃 🜄 ⅌"
+about:
+  - h:
+      en: "Symbols from Old Books and Specialist Fields"
+      zh-tw: "來自古籍與專門學科的符號"
+      ja: "古い文献や専門分野の記号"
+    p:
+      en: "Unicode encodes many symbols that were once used only in print by specialists. The Alchemical Symbols block has the classical elements 🜁 air, 🜂 fire, 🜃 earth and 🜄 water along with signs for metals and processes, and the Ancient Symbols block has Roman weights and coin signs. This page also gathers chess notation, liturgical and folk religion marks, and phonetic and dialect notation such as Roman numerals and fractions.\n\nThey are popular for fantasy games, tabletop RPGs, tattoos and mysterious-looking usernames. Many are recent additions, so older phones and computers may show them as empty boxes."
+      zh-tw: "Unicode 收錄了許多過去只出現在專業書籍裡的符號. 煉金術符號區有四元素 🜁 風、🜂 火、🜃 土、🜄 水, 以及金屬與製程的記號; 古代符號區則有古羅馬的重量與錢幣符號. 這一頁也整理了西洋棋記譜、宗教儀式與民俗信仰的記號, 以及羅馬數字、分數等語音與方言標記用的符號.\n\n這些符號常用在奇幻遊戲、桌上角色扮演、刺青圖案或神祕風格的暱稱. 不少是較新加入的字元, 舊的手機或電腦可能顯示成空白方框."
+      ja: "Unicode には、かつては専門書の中でしか使われなかった記号も数多く収録されています. 錬金術記号のブロックには四大元素 🜁 空気、🜂 火、🜃 土、🜄 水 や金属・工程を表す記号があり、古代記号のブロックには古代ローマの重さや貨幣の記号があります. このページにはチェスの棋譜記号、典礼や民間信仰の記号、ローマ数字や分数などの音声・方言表記の記号もまとめています.\n\nファンタジーゲーム、TRPG、タトゥーのデザイン、神秘的な雰囲気のユーザー名によく使われます. 比較的新しく追加された文字が多いため、古いスマホやパソコンでは空の四角で表示されることがあります."
+faq:
+  - q:
+      en: "What are the alchemy symbols for the four elements?"
+      zh-tw: "四元素的煉金術符號是哪些?"
+      ja: "四大元素の錬金術記号は?"
+    a:
+      en: "🜁 is air, 🜂 fire, 🜃 earth and 🜄 water. They are triangles, with a bar across the ones for air and earth."
+      zh-tw: "🜁 是風、🜂 是火、🜃 是土、🜄 是水. 都是三角形, 風和土多了一條橫線."
+      ja: "🜁 が空気、🜂 が火、🜃 が土、🜄 が水です. どれも三角形で、空気と土には横線が入ります."
+  - q:
+      en: "Why do some of these symbols show as boxes?"
+      zh-tw: "為什麼有些符號顯示成方框?"
+      ja: "一部の記号が四角になるのはなぜ?"
+    a:
+      en: "Your device has no font that includes them. Free fonts such as Noto Sans Symbols 2 cover most of them; the copied character itself is still correct."
+      zh-tw: "這表示裝置上沒有包含這些字的字型. 安裝 Noto Sans Symbols 2 這類免費字型就能顯示大部分, 複製到的字元本身還是正確的."
+      ja: "端末にその文字を含むフォントがないためです. Noto Sans Symbols 2 などの無料フォントでほとんど表示でき、コピーした文字自体は正しいままです."
+related: [math, greek, zodiac, religion, yijing, units]

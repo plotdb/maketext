@@ -7,3 +7,30 @@ name: {en: "Hand and Finger Symbols", zh-tw: "手勢與手指符號", ja: "手�
 title: {en: "Hand and Finger Symbols ☞ ✌ ✍ 👍 Copy and Paste · maketext.io", zh-tw: "手勢與手指符號 ☞ ✌ ✍ 👍 複製貼上 · maketext.io", ja: "手・指の記号 ☞ ✌ ✍ 👍 コピペ · maketext.io"}
 desc: {en: "Copy and paste pointing hands, gestures and finger emoji. Click a symbol to copy it.", zh-tw: "點一下就複製: 指向手勢、手勢與手指 emoji.", ja: "ワンクリックでコピー: 指さし・ジェスチャー・手の絵文字."}
 sample: "☞ ✌ ✍ 👍"
+about:
+  - h:
+      en: "Pointing Hands and Gestures"
+      zh-tw: "指向手勢與各種手勢"
+      ja: "指さしとジェスチャー"
+    p:
+      en: "The pointing hands ☚ ☛ ☜ ☝ ☞ ☟ are old text symbols from the Miscellaneous Symbols block; printers called the pointing hand a manicule and used it to draw attention to a line. Gestures such as ✌ ✍ ✊ ✋ are in Dingbats, and the outline hands like 🖎 🖐 🖒 🖓 come from Wingdings-style fonts. The rest, like 👍 👋 👏, are emoji.\n\nUse ☞ or 👉 in a bio to point at a link, ✍ for writing, and 👍 👌 for a quick reply."
+      zh-tw: "☚ ☛ ☜ ☝ ☞ ☟ 這些指向手勢是「雜項符號」區的老文字符號, 印刷業把這種手指符號叫 manicule, 用來提醒讀者注意某一行. ✌ ✍ ✊ ✋ 等手勢在「裝飾符號」區, 🖎 🖐 🖒 🖓 這類線條手則來自 Wingdings 一類的字型. 其他像 👍 👋 👏 是表情符號.\n\n在簡介裡可以用 ☞ 或 👉 指向連結, ✍ 表示寫作, 回覆時用 👍 👌 就很方便."
+      ja: "☚ ☛ ☜ ☝ ☞ ☟ の指さしは「その他の記号」ブロックの昔からある文字で、印刷では manicule と呼ばれ、注目してほしい行を示すのに使われました. ✌ ✍ ✊ ✋ などのジェスチャーは Dingbats ブロックにあり、🖎 🖐 🖒 🖓 などの線画の手は Wingdings 系のフォントに由来します. 👍 👋 👏 などは絵文字です.\n\nプロフィールでリンクを指すなら ☞ や 👉、書くことなら ✍、気軽な返事には 👍 👌 が便利です."
+faq:
+  - q:
+      en: "Why does ✌ look different on my phone?"
+      zh-tw: "為什麼 ✌ 在手機上長得不一樣?"
+      ja: "✌ がスマホで違って見えるのはなぜ?"
+    a:
+      en: "Some hands such as ✌ ☝ ✍ have both a text form and an emoji form, and phones often show the colored emoji. Others like ☞ have no emoji form and stay as text."
+      zh-tw: "✌ ☝ ✍ 等手勢同時有文字與表情兩種樣式, 手機常顯示成彩色表情. ☞ 這類沒有表情樣式的則會維持文字."
+      ja: "✌ ☝ ✍ などは文字と絵文字の両方の形があり、スマホではカラーの絵文字になりがちです. ☞ のように絵文字の形がないものは文字のままです."
+  - q:
+      en: "How do I change the skin tone of a hand?"
+      zh-tw: "手勢的膚色怎麼換?"
+      ja: "手の肌の色を変えるには?"
+    a:
+      en: "Only emoji hands support skin tones. Long-press the emoji on your phone keyboard, or see the <a href=\"../emoji/\">emoji page</a>; text symbols like ☞ have no tone."
+      zh-tw: "只有表情符號的手才能換膚色. 在手機鍵盤上長按表情, 或到<a href=\"../emoji/\">表情符號頁</a>選擇; ☞ 這類文字符號沒有膚色."
+      ja: "肌の色を変えられるのは絵文字の手だけです. スマホのキーボードで絵文字を長押しするか、<a href=\"../emoji/\">絵文字のページ</a>で選んでください. ☞ などの文字記号には肌の色はありません."
+related: [emoji, arrows, check-marks, kaomoji, cute]

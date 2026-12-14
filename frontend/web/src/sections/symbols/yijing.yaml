@@ -7,3 +7,30 @@ name: {en: "I Ching Symbols", zh-tw: "易經卦象符號", ja: "易経の記号"
 title: {en: "I Ching Symbols ☰ ☷ ䷀ ䷁ 𝌆 Copy and Paste · maketext.io", zh-tw: "易經卦象符號 ☰ ☷ ䷀ ䷁ 𝌆 複製貼上 · maketext.io", ja: "易経の記号 ☰ ☷ ䷀ ䷁ 𝌆 コピペ · maketext.io"}
 desc: {en: "Copy and paste the eight trigrams, 64 hexagrams and Tai Xuan Jing symbols. Click a symbol to copy it.", zh-tw: "點一下就複製: 八卦、六十四卦與太玄經符號.", ja: "ワンクリックでコピー: 八卦・六十四卦・太玄経の記号."}
 sample: "☰ ☷ ䷀ ䷁ 𝌆"
+about:
+  - h:
+      en: "Trigrams, Hexagrams and Tetragrams"
+      zh-tw: "八卦、六十四卦與太玄經"
+      ja: "八卦・六十四卦・太玄経"
+    p:
+      en: "The I Ching (Yijing, Book of Changes) builds its figures from solid yang ⚊ and broken yin ⚋ lines. The eight trigrams ☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷ are in the Miscellaneous Symbols block, and all 64 hexagrams from ䷀ (Qian, the Creative) to ䷿ (Weiji, Before Completion) have their own block. The Tai Xuan Jing, a later Han dynasty classic, uses 81 tetragrams of three kinds of lines, such as 𝌆.\n\nThey appear in writing about Chinese philosophy, divination notes, feng shui and East Asian themed designs; ☯ for yin and yang is on the religion page."
+      zh-tw: "易經的卦由陽爻 ⚊ 與陰爻 ⚋ 組成. 八卦 ☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷ 在「雜項符號」區, 六十四卦則有自己的區塊, 從 ䷀ 乾 到 ䷿ 未濟. 漢代揚雄的《太玄經》用三種爻組成 81 首, 例如 𝌆, 也都收錄在 Unicode.\n\n這些符號常用在中國哲學的文章、占卜筆記、風水與東方風格的設計; 太極的 ☯ 在宗教符號頁."
+      ja: "易経の卦は陽爻 ⚊ と陰爻 ⚋ でできています. 八卦 ☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷ は「その他の記号」ブロックにあり、六十四卦は ䷀ 乾 から ䷿ 未済 まで専用のブロックがあります. 漢代の揚雄による『太玄経』の 81 首 ( 𝌆 など ) も収録されています.\n\n中国思想の文章、占いのメモ、風水、東洋風のデザインなどに使われます. 太極図の ☯ は宗教の記号のページにあります."
+faq:
+  - q:
+      en: "Which trigram is which?"
+      zh-tw: "八卦符號各代表什麼?"
+      ja: "八卦の記号はそれぞれ何を表す?"
+    a:
+      en: "☰ Heaven (Qian), ☱ Lake (Dui), ☲ Fire (Li), ☳ Thunder (Zhen), ☴ Wind (Xun), ☵ Water (Kan), ☶ Mountain (Gen) and ☷ Earth (Kun)."
+      zh-tw: "☰ 乾 ( 天 )、☱ 兌 ( 澤 )、☲ 離 ( 火 )、☳ 震 ( 雷 )、☴ 巽 ( 風 )、☵ 坎 ( 水 )、☶ 艮 ( 山 )、☷ 坤 ( 地 )."
+      ja: "☰ 乾 ( 天 )、☱ 兌 ( 沢 )、☲ 離 ( 火 )、☳ 震 ( 雷 )、☴ 巽 ( 風 )、☵ 坎 ( 水 )、☶ 艮 ( 山 )、☷ 坤 ( 地 ) です."
+  - q:
+      en: "Why do the hexagrams look tiny or show as boxes?"
+      zh-tw: "為什麼六十四卦看起來很小, 或顯示成方框?"
+      ja: "六十四卦が小さかったり四角になったりするのはなぜ?"
+    a:
+      en: "Fonts draw them at very different sizes, and some phones have no font for the Tai Xuan Jing tetragrams. Enlarge the text or use a font such as Noto Sans Symbols 2."
+      zh-tw: "不同字型畫出來的大小差很多, 有些手機也沒有太玄經符號的字型. 可以把字放大, 或使用 Noto Sans Symbols 2 這類字型."
+      ja: "フォントによって大きさがかなり違い、太玄経の記号のフォントがないスマホもあります. 文字を大きくするか、Noto Sans Symbols 2 などのフォントを使ってください."
+related: [zodiac, religion, ancient, cjk, shapes]
