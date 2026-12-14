@@ -1,5 +1,6 @@
+var slice$ = [].slice, arrayFrom$ = Array.from || function(x){return slice$.call(x);};
 (function(){
-  var root, $, fm, XFLBASE, LINKS, ASCII, i, key, effect, params, st, refSw, adaptOn, eff, selWeight, btnItalic, input, LARGE, COMMON, charset, setCharset, LICENSES, preview, status, say, loading, fonts, styleName, fontsReady, fontUrl, openFont, otfOf, pickStyle, italic, findStyle, syncItalic, setFont, loadFont, chooser, getChooser, toSvg, WEIGHTTEXT, measure, renderId, render, stage, ref$, SIZEMIN, SIZEMAX, SIZEAUTO, size, auto, sizeSlider, fit, draw, debouncedRender, paramsBox, sliders, i$, n, v, resetBtn, side, save, curCodes, sourceName, busy, samples, drawSample, io;
+  var root, $, fm, XFLBASE, LINKS, ASCII, i, key, effect, params, st, refSw, adaptOn, eff, selWeight, btnItalic, input, LARGE, COMMON, charset, setCharset, LICENSES, preview, status, say, loading, fonts, styleName, fontsReady, fontUrl, openFont, otfOf, pickStyle, italic, findStyle, syncItalic, setFont, loadFont, chooser, getChooser, toSvg, WEIGHTTEXT, measure, renderId, render, stage, ref$, SIZEMIN, SIZEMAX, SIZEAUTO, size, auto, sizeSlider, fit, draw, debouncedRender, linesTag, showLines, paramsBox, sliders, i$, n, v, resetBtn, side, save, curCodes, sourceName, busy, samples, drawSample, io;
   root = document.getElementById('fm');
   $ = function(s){
     return root.querySelector(s);
@@ -301,38 +302,56 @@
     return getChooser();
   }, 2500);
   toSvg = function(otf, text, p, label){
-    var upm, x, d, cache, i$, ref$, len$, ch, g, h, e, code, ng;
+    var upm, h, cache, lines, w, d, i$, len$, i, l, j$, ref$, len1$, ref1$, ng, x;
     upm = otf.unitsPerEm;
-    x = 0;
-    d = [];
-    cache = {};
-    for (i$ = 0, len$ = (ref$ = Array.from(text || ' ')).length; i$ < len$; ++i$) {
-      ch = ref$[i$];
-      g = (fn$());
-      code = ch.codePointAt(0);
-      if (!g || !g.index && code !== 32) {
-        x += upm / 2;
-        continue;
-      }
-      ng = cache[code] || (cache[code] = fm.glyph(g, code, upm, key, p));
-      d.push(ng.getPath(x, otf.ascender, upm).toPathData(1));
-      x += g.advanceWidth;
-    }
     h = otf.ascender - otf.descender;
-    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + Math.max(x, 1) + " " + h + "\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"" + label + "\"><path fill=\"currentColor\" d=\"" + d.join(' ') + "\"/></svg>";
-    function fn$(){
-      try {
-        h = otf.charToGlyph(ch);
-        if (h.path) {
-          return h;
-        } else {
+    cache = {};
+    lines = (text || ' ').split(/\r?\n/).map(function(line){
+      var x, gs, i$, ref$, len$, ch, g, h0, e, code;
+      x = 0;
+      gs = [];
+      for (i$ = 0, len$ = (ref$ = Array.from(line)).length; i$ < len$; ++i$) {
+        ch = ref$[i$];
+        g = (fn$());
+        code = ch.codePointAt(0);
+        if (!g || !g.index && code !== 32) {
+          x += upm / 2;
+          continue;
+        }
+        gs.push([cache[code] || (cache[code] = fm.glyph(g, code, upm, key, p)), x]);
+        x += g.advanceWidth;
+      }
+      return {
+        gs: gs,
+        w: x
+      };
+      function fn$(){
+        try {
+          h0 = otf.charToGlyph(ch);
+          if (h0.path) {
+            return h0;
+          } else {
+            return null;
+          }
+        } catch (e$) {
+          e = e$;
           return null;
         }
-      } catch (e$) {
-        e = e$;
-        return null;
+      }
+    });
+    w = Math.max.apply(Math, [1].concat(arrayFrom$(lines.map(function(it){
+      return it.w;
+    }))));
+    d = [];
+    for (i$ = 0, len$ = lines.length; i$ < len$; ++i$) {
+      i = i$;
+      l = lines[i$];
+      for (j$ = 0, len1$ = (ref$ = l.gs).length; j$ < len1$; ++j$) {
+        ref1$ = ref$[j$], ng = ref1$[0], x = ref1$[1];
+        d.push(ng.getPath(x + (w - l.w) / 2, otf.ascender + i * h, upm).toPathData(1));
       }
     }
+    return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " + w + " " + h * lines.length + "\" preserveAspectRatio=\"xMidYMid meet\" role=\"img\" aria-label=\"" + label + "\"><path fill=\"currentColor\" d=\"" + d.join(' ') + "\"/></svg>";
   };
   WEIGHTTEXT = 'nolHE';
   measure = function(otf){
@@ -425,7 +444,7 @@
     t0 = performance.now();
     stage.innerHTML = toSvg(st.otf, input.value, eff(), 'preview');
     if (n = Array.from(input.value).filter(function(it){
-      return it !== ' ';
+      return !/\s/.test(it);
     }).length) {
       st.per = (performance.now() - t0) / n;
     }
@@ -440,9 +459,25 @@
       return h = setTimeout(render, 120);
     };
   }();
+  linesTag = $('.fm-text-lines');
+  showLines = function(){
+    var n;
+    n = input.value.split(/\n/).length;
+    return linesTag.textContent = n > 1 ? n + " lines" : '';
+  };
   input.addEventListener('input', function(){
     input.dataset.edited = 1;
+    showLines();
     return debouncedRender();
+  });
+  input.addEventListener('keydown', function(it){
+    if (it.key === 'Escape') {
+      return input.blur();
+    }
+  });
+  input.addEventListener('blur', function(){
+    input.scrollTop = 0;
+    return input.scrollLeft = 0;
   });
   paramsBox = $('.fm-params');
   sliders = [];
@@ -496,7 +531,7 @@
     if (charset.value === 'full' && !st.xl) {
       return null;
     }
-    text = Array.from(input.value + ASCII).map(function(it){
+    text = Array.from(input.value.replace(/[\r\n]/g, '') + ASCII).map(function(it){
       return it.codePointAt(0);
     });
     return Array.from(new Set(charset.value === 'common' && !st.xl ? COMMON.concat(text) : text));

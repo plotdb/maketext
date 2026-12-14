@@ -1,11 +1,11 @@
 {
   "/css/mt/index.css": {
-    "url": "/css/mt/index.css?v=004cc47ee37d",
+    "url": "/css/mt/index.css?v=f3dd9a460302",
     "refs": [],
     "generations": []
   },
   "/css/mt/index.min.css": {
-    "url": "/css/mt/index.min.css?v=b945ae2e8a00",
+    "url": "/css/mt/index.min.css?v=9a9c03b4e250",
     "refs": [],
     "generations": []
   },
@@ -106,12 +106,12 @@
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=4b254877a5d5",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.css?v=cd0d311e3575",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css": {
-    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=3de7f6def717",
+    "url": "/assets/bundle/2c436f4d3a76b30ad70c067e9717d0dd.min.css?v=cb3efdd34ed9",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -304,12 +304,12 @@
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=66e6d292af5d",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.css?v=bb0a9949cb8c",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css": {
-    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=6388e21098a2",
+    "url": "/assets/bundle/9f7e52091e46e912b44bf578e14a22fd.min.css?v=7bc708c1287d",
     "refs": [],
     "generations": []
   },
@@ -925,14 +925,14 @@
     "generations": []
   },
   "/js/font-maker/tool.js": {
-    "url": "/js/font-maker/tool.js?v=4abd250b50f7",
+    "url": "/js/font-maker/tool.js?v=ff498a414c0d",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font-maker/effect.pug"
     ],
     "generations": []
   },
   "/js/font-maker/tool.min.js": {
-    "url": "/js/font-maker/tool.min.js?v=01a785747b38",
+    "url": "/js/font-maker/tool.min.js?v=63c19b05f559",
     "refs": [],
     "generations": []
   },

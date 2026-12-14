@@ -155,24 +155,30 @@ do ->
 
   # ---- 預覽: 只轉換預覽文字, 直接畫成 svg ( 不經過字型檔 ) ----
 
+  # 多行時每行置中, 行距為字型的 ascender - descender
   to-svg = (otf, text, p, label) ->
     upm = otf.unitsPerEm
-    x = 0
-    d = []
-    cache = {}
-    for ch in Array.from(text or ' ')
-      # 分割字型偶爾有 cmap 有、字形檔卻沒有的字 ( 例: jf-openhuninn 的「串」), 讀取會丟出例外: 當作沒有這個字
-      g = try
-        h = otf.charToGlyph ch
-        if h.path => h else null  # 沒有字形的字讀 path 時丟出例外
-      catch => null
-      code = ch.codePointAt 0
-      if !g or !g.index and code != 32 => x += upm / 2; continue
-      ng = cache[code] or (cache[code] = fm.glyph g, code, upm, key, p)
-      d.push ng.getPath(x, otf.ascender, upm).toPathData(1)
-      x += g.advanceWidth
     h = otf.ascender - otf.descender
-    """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{Math.max(x, 1)} #h" preserveAspectRatio="xMidYMid meet" role="img" aria-label="#label"><path fill="currentColor" d="#{d.join(' ')}"/></svg>"""
+    cache = {}
+    # 先排好每一行 ( 字形與 x ), 知道最寬的一行後再置中輸出
+    lines = (text or ' ').split(/\r?\n/).map (line) ->
+      x = 0
+      gs = []
+      for ch in Array.from(line)
+        # 分割字型偶爾有 cmap 有、字形檔卻沒有的字 ( 例: jf-openhuninn 的「串」), 讀取會丟出例外: 當作沒有這個字
+        g = try
+          h0 = otf.charToGlyph ch
+          if h0.path => h0 else null  # 沒有字形的字讀 path 時丟出例外
+        catch => null
+        code = ch.codePointAt 0
+        if !g or !g.index and code != 32 => x += upm / 2; continue
+        gs.push [(cache[code] or (cache[code] = fm.glyph g, code, upm, key, p)), x]
+        x += g.advanceWidth
+      {gs, w: x}
+    w = Math.max 1, ...lines.map(-> it.w)
+    d = []
+    for l, i in lines => for [ng, x] in l.gs => d.push ng.getPath(x + (w - l.w) / 2, otf.ascender + i * h, upm).toPathData(1)
+    """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #w #{h * lines.length}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="#label"><path fill="currentColor" d="#{d.join(' ')}"/></svg>"""
 
   # 換字型後第一次預覽時: 量筆畫粗細 ( 分割字型多載入幾個量粗細用的字 ), 算字數決定預設的字元範圍
   WEIGHT-TEXT = 'nolHE'
@@ -222,7 +228,7 @@ do ->
     t0 = performance.now!
     stage.innerHTML = to-svg(st.otf, input.value, eff!, 'preview')
     # 每個字大約花的時間 ( 預估整套字型要多久 )
-    if (n = Array.from(input.value).filter(-> it != ' ').length) => st.per = (performance.now! - t0) / n
+    if (n = Array.from(input.value).filter(-> !/\s/.test it).length) => st.per = (performance.now! - t0) / n
     fit!
     say "#{st.font.local or st.font.name} #{style-name st.style} · #{effect.name}"
 
@@ -230,7 +236,14 @@ do ->
     h = null
     -> clearTimeout h; h := setTimeout render, 120
 
-  input.addEventListener \input, -> input.dataset.edited = 1; debounced-render!
+  # 預覽文字: 平常只顯示第一行, 點了才展開成多行的輸入框 ( css 的 :focus ). 有多行時在右邊標出行數
+  lines-tag = $ '.fm-text-lines'
+  show-lines = ->
+    n = input.value.split(/\n/).length
+    lines-tag.textContent = if n > 1 => "#n lines" else ''
+  input.addEventListener \input, -> input.dataset.edited = 1; show-lines!; debounced-render!
+  input.addEventListener \keydown, -> if it.key == \Escape => input.blur!
+  input.addEventListener \blur, -> input.scrollTop = 0; input.scrollLeft = 0
 
   # ---- 參數 ( ldslider ) ----
 
@@ -279,7 +292,7 @@ do ->
   # 要放進字型的字 ( null: 整套 ), 與寫進字型的來源名稱. 字型名稱由這些與效果參數算出 ( core.ls 的 family )
   cur-codes = ->
     if charset.value == \full and !st.xl => return null
-    text = Array.from(input.value + ASCII).map -> it.codePointAt 0
+    text = Array.from(input.value.replace(/[\r\n]/g, '') + ASCII).map -> it.codePointAt 0
     Array.from new Set(if charset.value == \common and !st.xl => COMMON ++ text else text)
   source-name = -> "#{st.font.name} #{style-name st.style}"
 

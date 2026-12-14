@@ -96,7 +96,28 @@ body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFa
 .fm .text { position: absolute; left: 48px; right: 260px; bottom: 34px; }
 .fm-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; background: \#e9d5ff; }
 .fm-grid > div { background: \#fff; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 92px; color: \#b0339f; white-space: nowrap; padding: 0 14px; }
+/* fm 列表: 網站主色的漸層底 ( 同首頁分享圖, 紫 -> 藍 -> 青綠 ), 各效果的字卡斜排成一片, 中間是 logo 與標題 */
+.fm-list { position: absolute; inset: 0; background: linear-gradient(120deg, \#7c3aed, \#2f9bff 55%, \#14c8a0); overflow: hidden; }
+.fm-list:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px); }
+.fm-tiles { position: absolute; left: -180px; top: -170px; width: 1560px; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 118px; gap: 16px;
+  transform: rotate(-9deg); }
+.fm-tiles > div { background: \#fff; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 64px;
+  white-space: nowrap; padding: 0 12px; box-shadow: 0 6px 16px rgba(30,10,80,.25); }
+.fm-tiles > div:nth-child(odd) { transform: translateY(18px); }
+.fm-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: \#fff; border-radius: 28px; padding: 34px 60px 32px;
+  text-align: center; white-space: nowrap; box-shadow: 0 20px 60px rgba(20,0,60,.5), 0 0 0 8px rgba(255,255,255,.35); }
+.fm-center .head { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.fm-center img { width: 84px; height: 84px; }
+.fm-center .title { font-size: 84px; background: linear-gradient(90deg, \#7c3aed, \#2f9bff 60%, \#14b8a6); -webkit-background-clip: text; color: transparent; padding: 0 6px 4px 0; letter-spacing: .02em;
+  filter: drop-shadow(4px 5px 0 \#3b1d8f) drop-shadow(0 8px 14px rgba(59,29,143,.35)); transform: rotate(-2deg); }
+.fm-center .sub { font-size: 28px; color: \#3b2f7a; opacity: .85; }
+.fm-center .tags { margin-top: 16px; display: flex; gap: 10px; justify-content: center; }
+.fm-center .tags span { font-size: 20px; font-weight: 700; padding: 6px 16px; border-radius: 99px; color: \#fff; }
+.fm-center .site { margin-top: 14px; font-size: 24px; font-weight: 800; color: \#222; }
+.fm-center .site b { color: \#e0405e; }
 """
+# fm 列表字卡的字色 ( 輪流 ): 網站常用的紫 / 洋紅 / 藍 / 青綠 / 紅 / 橘
+FM-COLORS = <[#7c3aed #b0339f #2f9bff #0f9f8a #e0405e #e08a00]>
 
 brand = '<div class="brand">maketext<b>.io</b></div>'
 text-block = (title, sub) -> """<div class="text"><div class="title">#{esc title}</div>#{if sub => '<div class="sub">' + esc(sub) + '</div>' else ''}</div>"""
@@ -119,8 +140,12 @@ layout =
   fm: ({faces, word, tiles, title, sub}) ->
     css = faces.map(-> "@font-face { font-family: fm-#{it.key}; src: url(#{it.src}); }").join('')
     body = if tiles
-      cells = tiles.map(-> """<div style="font-family:fm-#{it.key}"><span class="fit">#{esc it.text}</span></div>""").join('')
-      """<div class="fm-grid">#cells</div><div class="pill"><div class="title">#{esc title}</div><div class="sub">#{esc sub}</div><div class="brand-in">maketext.io</div></div>"""
+      cells = tiles.map((it, i) -> """<div style="font-family:fm-#{it.key};color:#{FM-COLORS[(i + (i / 6 .|. 0)) % FM-COLORS.length]}"><span class="fit">#{esc it.text}</span></div>""").join('')
+      tags = [['Pattern' '#7c3aed'] ['Outline & 3D' '#2f9bff'] ['Shape' '#0f9f8a'] ['Cut & Texture' '#e0405e']]
+        .map(-> """<span style="background:#{it.1}">#{esc it.0}</span>""").join('')
+      """<div class="fm-list"><div class="fm-tiles">#cells</div>
+      <div class="fm-center"><div class="head"><img src="/assets/img/logo.png"><div class="title" style="font-family:fm-extrude">#{esc title}</div></div>
+      <div class="sub">#{esc sub}</div><div class="tags">#tags</div><div class="site">maketext<b>.io</b></div></div></div>"""
     else """<div class="fm-word" style="font-family:fm-#{faces.0.key}"><span class="fit">#{esc word}</span></div>#{text-block title, sub}#brand"""
     """<style>#css</style><div class="fm">#body</div>"""
 
@@ -249,8 +274,8 @@ build-font-maker = ->
   face = -> {key: it.key, src: "/assets/font-maker/#{it.key}.woff2?v=#{it.card}"}
   for e in effects =>
     add out: "font-maker/#{e.key}.jpg", type: \fm, faces: [face e], word: e.name, title: "#{e.name} Font Generator", sub: 'Font Maker · remix any free font, download as TTF'
-  # 列表: 4 x 4, 每格一個效果寫它的名稱
-  list = effects.slice 0, 16
+  # 列表: 全部效果的字卡斜排 ( 6 欄, 不夠排滿時從頭重複 ), 每格一個效果寫它的名稱
+  list = [effects[i % effects.length] for i from 0 til 48]
   add out: 'font-maker/index.jpg', type: \fm, faces: list.map(face), tiles: list.map(-> {key: it.key, text: it.name}), title: 'Font Maker', sub: "#{effects.length} effects · turn any free font into a new font"
 
 builders = prompts: build-prompts, 'font-maker': build-font-maker, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)

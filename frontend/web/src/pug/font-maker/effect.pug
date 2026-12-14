@@ -54,7 +54,10 @@ block body
             .ldrs.tone
           .fm-field.fm-field-text
             small Preview text
-            input.form-control(name="text",type="text",maxlength="60",aria-label="preview text")
+            //- 平常一行高, 點了展開成多行 ( 浮在下方內容上面 ), 見 font-maker.styl 的 .fm-text
+            .fm-text
+              textarea.form-control(name="text",rows="4",wrap="off",maxlength="200",spellcheck="false",aria-label="preview text ( press Enter for a new line )")
+              span.fm-text-lines
         .fm-params
       //- 預覽: 字太大時 .fm-stage 可左右捲動
       .fm-preview
