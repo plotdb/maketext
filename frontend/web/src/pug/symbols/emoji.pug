@@ -1,8 +1,9 @@
 //- view
 //- emoji /symbols/emoji/ ( S2 ). 資料: symbols/_emoji-data.pug ( EMOJI, 由 tool/maketext/build-emoji.ls 產生 ), 介面文字: src/sections/symbols/emoji.yaml
 //- 全部 emoji 在伺服器端輸出 ( SEO ), 每個是精簡的 button.mt-sym.mt-emo: data-c / data-n ( 目前語言的名稱 ),
-//- 有膚色的加 data-sk ( 五種膚色, 空白分隔 ). 大分類是 .mt-sym-group#g-<key> ( 列進分類選單 ), 小分類是沒有 id 的 .mt-sym-group ( 巢狀 ).
-//- 複製 / 最近複製 / 分類選單沿用 symbols/index.ls; 膚色與複製框在 src/ls/symbols/emoji.ls
+//- data-k ( 目前語言的關鍵字, 找符號用 ), data-u ( 第一個碼位, 依 Unicode 排序用 ), 有膚色的加 data-sk ( 五種膚色, 空白分隔 ).
+//- 大分類是 .mt-sym-group#g-<key> ( 列進分類選單, 選單前面放 yaml 的 icon ), 小分類是沒有 id 的 .mt-sym-group ( 巢狀 ).
+//- 複製 / 最近複製 / 分類選單 / 找符號 / 排序 / 分組沿用 symbols/index.ls; 膚色 ( 放在上方控制列 ) 在 src/ls/symbols/emoji.ls
 extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 block body
@@ -10,17 +11,17 @@ block body
   -
     // 資料欄位: [emoji, en 名稱, en 關鍵字, zh-tw 名稱, zh-tw 關鍵字, ja 名稱, ja 關鍵字, 膚色變體]
     var col = {en: 1, "zh-tw": 3, ja: 5}[lng] || 1;
+    // 關鍵字: 目前語言的, 與名稱重複的字拿掉
+    var kw = function(e) {
+      var n = e[col] || e[1], ws = String(e[col + 1] || e[2] || "").split(/\s+/);
+      return ws.filter(function(w) { return w && n.indexOf(w) < 0; }).join(" ") || null;
+    };
     var byG = {};
     EMOJI.groups.forEach(function(g) { byG[g.g] = g; });
     var subs = page.subs || {};
     var ui = function(o) { return t(o); };
     var TXT = {
-      hint: {en: "Click an emoji to copy it. It is also added to the copy box at the bottom, so you can copy several at once.", "zh-tw": "點一下 emoji 就複製, 同時會加進下方的複製框, 可以一次複製好幾個.", ja: "絵文字をクリックするとコピーされ、下のコピーボックスにも追加されます. まとめてコピーもできます."},
-      box: {en: "Copy box", "zh-tw": "複製框", ja: "コピーボックス"},
-      ph: {en: "Click emoji to collect them here. You can also type and edit.", "zh-tw": "點 emoji 會收集到這裡, 也可以直接打字修改.", ja: "クリックした絵文字がここに集まります. 直接入力・編集もできます."},
-      copy: {en: "Copy all", "zh-tw": "全部複製", ja: "すべてコピー"},
-      back: {en: "Delete last", "zh-tw": "刪除最後一個", ja: "最後を削除"},
-      clear: {en: "Clear", "zh-tw": "清除", ja: "消去"},
+      hint: {en: "Click an emoji to copy it. Copied emoji are kept in Recently copied at the bottom, where you can copy them all at once.", "zh-tw": "點一下 emoji 就複製, 複製過的會留在下方的最近複製, 可以一次全部複製.", ja: "絵文字をクリックするとコピーされます. コピーした絵文字は下の「最近コピーした記号」に残り、まとめてコピーできます."},
       tone: {en: "Skin tone", "zh-tw": "膚色", ja: "肌の色"},
       tones: [
         {en: "Default (yellow)", "zh-tw": "預設 ( 黃色 )", ja: "標準 (黄色)"},
@@ -37,7 +38,12 @@ block body
     var TONE = [0, 0x1F3FB, 0x1F3FC, 0x1F3FD, 0x1F3FE, 0x1F3FF].map(function(c) { return c ? String.fromCodePoint(c) : ""; });
   +symHero()
   #info: .inner.mt-sym-info.mt-emo-page
+    //- 膚色: 放在上方控制列 ( 排序 / 分組的後面 )
     +symBar()
+      .mt-emo-tones(role="radiogroup",aria-label=ui(TXT.tone))
+        span.mt-emo-tl= ui(TXT.tone)
+        each tn, i in TXT.tones
+          button.mt-emo-tone(type="button",role="radio",data-tone=i,title=ui(tn),aria-label=ui(tn),aria-checked=i == 0 ? "true" : "false",class=i == 0 ? "on" : null)= String.fromCodePoint(0x270B) + TONE[i]
     p.mt-sym-hint.mt-emo-hint.text-muted
       | #{ui(TXT.hint)}
       small.mt-emo-count  #{ui(TXT.count).replace("%d", total).replace("%v", EMOJI.max + ".0")}
@@ -53,19 +59,7 @@ block body
                 .mt-emo-grid
                   each e in s.list
                     - var n = e[col] || e[1]
-                    button.mt-sym.mt-emo(type="button",data-c=e[0],data-n=n,data-sk=e[7] || null)= e[0]
-    //- 複製框與膚色: 固定在畫面下方 ( sticky ), 捲過 emoji 區之後回到原位
-    .mt-emo-dock(data-copied=locals.__sym.ui("copied"),data-failed=locals.__sym.ui("failed"))
-      .mt-emo-tones(role="radiogroup",aria-label=ui(TXT.tone))
-        span.mt-emo-tl= ui(TXT.tone)
-        each tn, i in TXT.tones
-          button.mt-emo-tone(type="button",role="radio",data-tone=i,title=ui(tn),aria-label=ui(tn),aria-checked=i == 0 ? "true" : "false",class=i == 0 ? "on" : null)= String.fromCodePoint(0x270B) + TONE[i]
-      .mt-emo-box
-        textarea.form-control(rows="1",placeholder=ui(TXT.ph),aria-label=ui(TXT.box))
-        .mt-emo-btns
-          button.btn.btn-sm.btn-dark.mt-emo-copy(type="button") #[i.fa.fa-copy] #{ui(TXT.copy)}
-          button.btn.btn-sm.btn-outline-secondary.mt-emo-back(type="button",title=ui(TXT.back),aria-label=ui(TXT.back)): i.fa.fa-long-arrow-left
-          button.btn.btn-sm.btn-outline-secondary.mt-emo-clear(type="button")= ui(TXT.clear)
+                    button.mt-sym.mt-emo(type="button",data-c=e[0],data-n=n,data-k=kw(e),data-u=e[0].codePointAt(0),data-sk=e[7] || null)= e[0]
     +symSeo()
   +nbr(5)
   include /modules/mt/footer.pug

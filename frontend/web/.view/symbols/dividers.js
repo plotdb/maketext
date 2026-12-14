@@ -102,8 +102,12 @@ pug_mixins["symBar"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym, bs = S.blocks()
-var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name)}; })
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-bar\"\u003E\u003Cdiv" + (" class=\"mt-sym-ctrl\""+pug_attr("hidden", true, true, true)+pug_attr("data-none", S.ui("noFind"), true, true)) + "\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-sym-find\""+" type=\"search\""+pug_attr("placeholder", S.ui("find"), true, true)+pug_attr("aria-label", S.ui("find"), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cdiv" + (" class=\"btn-group btn-group-sm\""+" role=\"group\""+pug_attr("aria-label", S.ui("sort"), true, true)) + "\u003E\u003Cbutton class=\"btn btn-outline-dark active\" type=\"button\" data-sort=\"style\" aria-pressed=\"true\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byStyle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"code\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byCode")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"name\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byName")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym-ctrl-g\" type=\"button\" role=\"switch\" aria-checked=\"true\"\u003E\u003Cspan class=\"switch on\"\u003E\u003C\u002Fspan\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = S.ui("group")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E";
+var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon}; })
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-bar\"\u003E\u003Cdiv" + (" class=\"mt-sym-ctrl\""+pug_attr("hidden", true, true, true)+pug_attr("data-none", S.ui("noFind"), true, true)) + "\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-sym-find\""+" type=\"search\""+pug_attr("placeholder", S.ui("find"), true, true)+pug_attr("aria-label", S.ui("find"), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cdiv" + (" class=\"btn-group btn-group-sm\""+" role=\"group\""+pug_attr("aria-label", S.ui("sort"), true, true)) + "\u003E\u003Cbutton class=\"btn btn-outline-dark active\" type=\"button\" data-sort=\"style\" aria-pressed=\"true\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byStyle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"code\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byCode")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"name\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byName")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym-ctrl-g\" type=\"button\" role=\"switch\" aria-checked=\"true\"\u003E\u003Cspan class=\"switch on\"\u003E\u003C\u002Fspan\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = S.ui("group")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
+if (block) {
+block && block();
+}
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
 if (links.length >= 3) {
 pug_html = pug_html + "\u003Cnav" + (" class=\"mt-sym-spy\""+pug_attr("aria-label", S.ui("groups"), true, true)) + "\u003E\u003Ca" + (" class=\"mt-sym-spy-x\""+pug_attr("href", lurl("/" + section + "/"), true, true)) + "\u003E&larr; " + (pug_escape(null == (pug_interp = S.ui("list")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003Ca class=\"mt-sym-spy-x\" href=\"#landing\"\u003E&uarr; " + (pug_escape(null == (pug_interp = S.ui("top")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
 // iterate links
@@ -112,14 +116,22 @@ pug_html = pug_html + "\u003Cnav" + (" class=\"mt-sym-spy\""+pug_attr("aria-labe
   if ('number' == typeof $$obj.length) {
       for (var pug_index0 = 0, $$l = $$obj.length; pug_index0 < $$l; pug_index0++) {
         var l = $$obj[pug_index0];
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E";
+if (l.icon) {
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = l.icon) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index0 in $$obj) {
       $$l++;
       var l = $$obj[pug_index0];
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E";
+if (l.icon) {
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = l.icon) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
 }).call(this);

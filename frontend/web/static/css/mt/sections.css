@@ -292,6 +292,10 @@ body:has(.mt-sym-recent) {
   color: #888;
   font-size: 13px;
 }
+.mt-sym-spy .mt-sym-spy-i {
+  margin-right: 6px;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
 .mt-sym-spy.is-flat a:not(.mt-sym-spy-x) {
   color: #c4c8cd !important;
   border-color: #eceef0 !important;
@@ -1238,72 +1242,30 @@ body:has(.mt-sym-recent) {
   background: #f1f3f5;
   border-color: #dee2e6;
 }
-.mt-emo-dock {
-  position: sticky;
-  bottom: var(--mt-sym-dock-h, 0px);
-  z-index: 9;
-  margin: 0 -12px 24px;
-  padding: 8px 12px;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(6px);
-  border-radius: 12px 12px 0 0;
-  box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
-}
-.mt-emo-dock .mt-emo-tones {
+.mt-emo-tones {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: 6px;
+  gap: 2px;
 }
-.mt-emo-dock .mt-emo-tl {
+.mt-emo-tones .mt-emo-tl {
   font-size: 13px;
   color: #666;
   margin-right: 4px;
 }
-.mt-emo-dock .mt-emo-tone {
-  width: 34px;
-  height: 34px;
+.mt-emo-tones .mt-emo-tone {
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 50%;
   background: transparent;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
 }
-.mt-emo-dock .mt-emo-tone.on {
+.mt-emo-tones .mt-emo-tone.on {
   border-color: #343a40;
   background: #f1f3f5;
-}
-.mt-emo-dock .mt-emo-box {
-  display: flex;
-  gap: 6px;
-  align-items: flex-start;
-}
-.mt-emo-dock .mt-emo-box textarea {
-  flex-grow: 1;
-  flex-shrink: 1;
-  flex-basis: 0;
-  min-width: 0;
-  min-height: 38px;
-  font-size: 20px;
-  line-height: 1.3;
-  resize: none;
-}
-.mt-emo-dock .mt-emo-box textarea::placeholder {
-  font-size: 14px;
-}
-.mt-emo-dock .mt-emo-btns {
-  display: flex;
-  gap: 4px;
-  flex-shrink: 0;
-}
-.mt-emo-dock .mt-emo-btns .btn {
-  height: 38px;
-  white-space: nowrap;
-}
-body.mt-emo-on .mt-sym-toast {
-  bottom: 140px;
 }
 @media (max-width: 576px) {
   .mt-emo-grid {
@@ -1314,18 +1276,8 @@ body.mt-emo-on .mt-sym-toast {
     min-height: 42px;
     font-size: 27px;
   }
-  .mt-emo-dock .mt-emo-tl {
+  .mt-emo-tones .mt-emo-tl {
     display: none;
-  }
-  .mt-emo-dock .mt-emo-box {
-    -webkit-flex-wrap: wrap;
-    flex-wrap: wrap;
-  }
-  .mt-emo-dock .mt-emo-btns {
-    width: 100%;
-  }
-  .mt-emo-dock .mt-emo-btns .mt-emo-copy {
-    flex-grow: 1;
   }
 }
 .mt-dv-tool,

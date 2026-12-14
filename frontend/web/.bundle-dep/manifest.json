@@ -780,19 +780,19 @@
     "generations": []
   },
   "/js/symbols/emoji.js": {
-    "url": "/js/symbols/emoji.js?v=e650f1c3bdea",
+    "url": "/js/symbols/emoji.js?v=8bb2a614a137",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/emoji.pug"
     ],
     "generations": []
   },
   "/js/symbols/emoji.min.js": {
-    "url": "/js/symbols/emoji.min.js?v=533ac501c7d9",
+    "url": "/js/symbols/emoji.min.js?v=4344898ff2c4",
     "refs": [],
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=d19727221ee2",
+    "url": "/js/symbols/index.js?v=86d2ba772a14",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -809,7 +809,7 @@
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=2256b87e44d0",
+    "url": "/js/symbols/index.min.js?v=806828e117a2",
     "refs": [],
     "generations": []
   },
@@ -884,12 +884,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=c0cb400c6d66",
+    "url": "/css/mt/sections.css?v=8c85a1975207",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=50a96b383c2d",
+    "url": "/css/mt/sections.min.css?v=65720955374a",
     "refs": [],
     "generations": []
   },

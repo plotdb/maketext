@@ -1,9 +1,9 @@
 # 符號區頁面的互動 ( 頁面結構見 src/pug/symbols/_mixins.pug )
 #  - 點 .mt-sym ( data-c: 要複製的內容, data-n: 名稱 ) 就複製, 下方顯示提示, 並記入最近複製
 #  - 最近複製存在 localStorage ( mt-sym-recent, 全區共用 ), 讀寫失敗 ( 無痕模式等 ) 時只記在這一頁
-#  - 排序控制與分類選單在 .mt-sym-bar ( 固定在畫面上方 ), 最近複製 .mt-sym-recent 固定在畫面下方 ( 高度寫進 --mt-sym-dock-h, 給 emoji 複製框等疊在它上面 )
+#  - 排序控制與分類選單在 .mt-sym-bar ( 固定在畫面上方 ), 最近複製 .mt-sym-recent 固定在畫面下方 ( 高度寫進 --mt-sym-dock-h )
 #    還沒複製過時 .mt-sym-recent 加 is-empty, 顯示提示; 每個符號滑過時右上角有 x, 點了移除那一個
-#  - 排序控制 ( .mt-sym-ctrl ): 找符號 ( 比對名稱 / 碼位 / 符號 ), 依樣式 ( 原本順序 ) / 依 Unicode ( data-u ) / 依名稱 ( data-n, 依語言排 ),
+#  - 排序控制 ( .mt-sym-ctrl ): 找符號 ( 比對名稱 / 關鍵字 data-k / 碼位 / 符號 ), 依樣式 ( 原本順序 ) / 依 Unicode ( data-u ) / 依名稱 ( data-n, 依語言排 ),
 #    分組開關 ( 不分組時全部卡片排在一起, 重複的只留一個; 分類選單的分類變灰, 「回到上面」與「說明」仍可以點 )
 #  - 區首頁: 大分類篩選 ( .mt-sym-cats ) 與搜尋 ( .mt-sym-search, 比對卡片的 data-q )
 #  - 分類選單 ( .mt-sym-spy ): 以 IntersectionObserver 標示目前捲到的分類 ( 不在 scroll 事件裡量位置 ), 點了捲到該分類 ( 扣掉固定的那列 )
@@ -134,7 +134,7 @@
     save load!.filter(-> it.c != x.dataset.c)
     render-recent!
   render-recent!
-  # 最近複製的高度 ( 固定在下方 ), 給頁尾留空間, 也讓 emoji 複製框等停在它上面
+  # 最近複製的高度 ( 固定在下方 ), 給頁尾留空間, 並讓其它固定在下方的東西停在它上面
   set-dock = -> document.documentElement.style.setProperty \--mt-sym-dock-h, "#{recent.offsetHeight}px"
   set-dock!
   if window.ResizeObserver => new ResizeObserver(set-dock).observe recent
@@ -219,7 +219,8 @@
   # 排序與分組 ( 符號卡片 .mt-sym-list 的格子 ). 記下每個卡片原本的格子與順序, 切換時搬動 DOM ( 不複製 )
   ctrl = bar and bar.querySelector \.mt-sym-ctrl
   groups-box = document.querySelector \.mt-sym-groups
-  grids = if groups-box => Array.from(groups-box.querySelectorAll '.mt-sym-grid.mt-sym-list') else []
+  # 符號卡片的格子; emoji 頁是精簡的 .mt-emo-grid ( 小分類巢狀在大分類裡 )
+  grids = if groups-box => Array.from(groups-box.querySelectorAll '.mt-sym-grid.mt-sym-list, .mt-emo-grid') else []
   # 區首頁 ( 熱門符號 ) 不需要
   if ctrl and !document.querySelector(\.mt-sym-home) and grids.length and grids.reduce(((a, g) -> a + g.children.length), 0) > 1
     ctrl.hidden = false
@@ -245,7 +246,7 @@
         if !flat
           flat := document.createElement \section
           flat.className = 'mt-sym-group mt-sym-flat'
-          flat.innerHTML = '<div class="mt-sym-grid mt-sym-list"></div>'
+          flat.innerHTML = "<div class=\"#{grids.0.className}\"></div>"
           groups-box.insertBefore flat, groups-box.firstChild
         flat.hidden = false
         groups-box.classList.add \is-flat
@@ -282,13 +283,15 @@
       qs = input.value.trim!.toLowerCase!.replace(/\bu\+/g, '').split(/\s+/).filter(-> it)
       n = 0
       for [g, list] in orig => for b in list
-        txt = b._q or= [b.dataset.n, b.dataset.c, b.title, (+b.dataset.u or 0).toString(16)].join(' ').toLowerCase!
+        # 膚色會換掉 data-c, 每次重算
+        txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, (+b.dataset.u or 0).toString(16)].join(' ').toLowerCase!
         show = qs.every(-> txt.indexOf(it) >= 0)
         b.hidden = !show
         if show => n++
       for sec in groups-box.querySelectorAll \.mt-sym-group
-        if !(grid = sec.querySelector '.mt-sym-grid.mt-sym-list') => continue
-        sec.hidden = (qs.length and !grid.querySelector('.mt-sym:not([hidden])')) or (sec.classList.contains(\mt-sym-flat) and state.group)
+        # 大分類 ( 裡面是小分類 ) 也一樣: 裡面沒有看得到的符號就藏起來. 沒有符號格子的區塊不動
+        if !sec.querySelector('.mt-sym-grid.mt-sym-list, .mt-emo-grid') => continue
+        sec.hidden = (qs.length and !sec.querySelector('.mt-sym:not([hidden])')) or (sec.classList.contains(\mt-sym-flat) and state.group)
       if !nores
         nores := document.createElement \p
         nores.className = 'mt-sym-nores text-muted'

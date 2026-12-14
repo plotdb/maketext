@@ -49,7 +49,7 @@
   display: none !important
 
 // 排序控制與分類選單: 捲動時固定在畫面上方. 頂部選單 ( .mt-nav ) 不是 sticky, 捲走後這列貼齊畫面頂端;
-// z-index 低於 nav 漢堡選單的展開面板 ( 1000 ) 與複製提示 ( 2000 ), 高於下方的 emoji 複製框 ( 9 )
+// z-index 低於 nav 漢堡選單的展開面板 ( 1000 ) 與複製提示 ( 2000 ), 高於頁面內容
 .mt-sym-bar
   position: sticky
   // -1px: 貼到頂端時 IntersectionObserver 才量得到 ( symbols/index.ls 加 .is-stuck, 這時上面兩角不圓 )
@@ -114,7 +114,7 @@
   display: none
 
 // 最近複製: 固定在畫面下方, 一列, 放不下時橫向捲動; 還沒複製過 ( .is-empty ) 時只顯示提示
-// 頁尾與 emoji 複製框等以 --mt-sym-dock-h ( symbols/index.ls 量的高度 ) 讓出位置
+// 頁尾等以 --mt-sym-dock-h ( symbols/index.ls 量的高度 ) 讓出位置
 body:has(.mt-sym-recent)
   padding-bottom: var(--mt-sym-dock-h, 60px)
 .mt-sym-recent
@@ -260,6 +260,10 @@ body:has(.mt-sym-recent)
   .mt-sym-spy-x
     color: #888
     font-size: 13px
+  // 分類前面的代表符號 ( emoji 等 )
+  .mt-sym-spy-i
+    margin-right: 6px
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
   &.is-flat a:not(.mt-sym-spy-x)
     color: #c4c8cd !important
     border-color: #eceef0 !important

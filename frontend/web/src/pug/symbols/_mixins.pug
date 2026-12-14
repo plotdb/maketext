@@ -129,7 +129,7 @@ mixin symHero()
 mixin symBar()
   +symInit()
   - var S = locals.__sym, bs = S.blocks()
-  - var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name)}; })
+  - var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon}; })
   .mt-sym-bar
     //- 找符號 ( 名稱 / 碼位 / 符號本身 ), 排序: 依樣式 ( 資料裡的順序 ) / 依 Unicode 碼位 / 依名稱; 分組開關 ( bootstrap.ext 的 .switch ): 照分類分開, 或全部排在一起 ( symbols/index.ls )
     .mt-sym-ctrl(hidden,data-none=S.ui("noFind"))
@@ -141,13 +141,20 @@ mixin symBar()
       button.mt-sym-ctrl-g(type="button",role="switch",aria-checked="true")
         span.switch.on
         span= S.ui("group")
+      //- 頁面自己的控制 ( 例: emoji 的膚色 ) 以 block 傳入
+      if block
+        block
     //- 分類選單: 前後是「回到上面」與「說明」 ( .mt-sym-spy-x, 不分組時仍可以點; 分類連結變灰 )
     if links.length >= 3
       nav.mt-sym-spy(aria-label=S.ui("groups"))
         a.mt-sym-spy-x(href=lurl("/" + section + "/")) &larr; #{S.ui("list")}
         a.mt-sym-spy-x(href="#landing") &uarr; #{S.ui("top")}
         each l in links
-          a(href="#" + l.id)= l.name
+          //- 分類前面的代表符號 ( yaml groups 的 icon, 選填 )
+          a(href="#" + l.id)
+            if l.icon
+              span.mt-sym-spy-i(aria-hidden="true")= l.icon
+            | #{l.name}
         a.mt-sym-spy-x(href="#sym-about") &darr; #{S.ui("about")}
   +symRecent()
 

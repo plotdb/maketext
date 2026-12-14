@@ -1,6 +1,6 @@
 # emoji /symbols/emoji/ ( view: src/pug/symbols/emoji.pug, 互動: src/ls/symbols/emoji.ls )
 # emoji 本身與名稱 / 關鍵字在 src/pug/symbols/_emoji-data.pug ( tool/maketext/build-emoji.ls 由 Unicode emoji-test.txt 與 CLDR annotations 產生 )
-# 這裡只有介面文字: groups ( Unicode 的大分類, g 對應資料裡的名稱 ) 與 subs ( 小分類名稱 ), 以及頁尾說明
+# 這裡只有介面文字: groups ( Unicode 的大分類, g 對應資料裡的名稱, icon 是分類選單上的代表 emoji ) 與 subs ( 小分類名稱 ), 以及頁尾說明
 # emoji 數量多, 不加進總表 ( all.yaml )
 langs: [zh-tw, ja]
 order: 4
@@ -9,18 +9,18 @@ word: {en: "Emoji", zh-tw: "Emoji", ja: "絵文字"}
 name: {en: "Emoji", zh-tw: "Emoji 表情符號", ja: "絵文字"}
 h1: {en: "Emoji Copy and Paste: Full Emoji List", zh-tw: "Emoji 表情符號大全: 複製貼上", ja: "絵文字 コピペ: 絵文字一覧"}
 title: {en: "Emoji Copy and Paste 😀 Full Emoji List with Skin Tones and Search · maketext.io", zh-tw: "Emoji 表情符號大全 😀 複製貼上, 可搜尋、選膚色 · maketext.io", ja: "絵文字 コピペ 😀 絵文字一覧 (肌の色・検索つき) · maketext.io"}
-desc: {en: "Every standard emoji on one page: smileys, people, animals, food, travel, objects, symbols and flags. Search by name, pick a skin tone, and collect several emoji in the copy box to paste them all at once.", zh-tw: "所有標準 emoji 一頁看完: 表情、人物、動物、食物、旅遊、物品、符號與國旗. 可用中文名稱搜尋、選膚色, 也能把多個 emoji 收進複製框一次貼上.", ja: "標準の絵文字をすべて 1 ページに. 顔・人・動物・食べ物・旅行・物・記号・国旗. 日本語の名前で検索でき、肌の色を選んだり、複数の絵文字をコピーボックスに集めてまとめて貼り付けたりできます."}
+desc: {en: "Every standard emoji on one page: smileys, people, animals, food, travel, objects, symbols and flags. Search by name, pick a skin tone, and sort by Unicode or name. Copied emoji are kept in Recently copied, so you can paste several at once.", zh-tw: "所有標準 emoji 一頁看完: 表情、人物、動物、食物、旅遊、物品、符號與國旗. 可用中文名稱搜尋、選膚色, 依 Unicode 或名稱排序, 複製過的會留在最近複製, 可以一次貼上好幾個.", ja: "標準の絵文字をすべて 1 ページに. 顔・人・動物・食べ物・旅行・物・記号・国旗. 日本語の名前で検索でき、肌の色を選んだり、Unicode 順・名前順に並べ替えたりできます. コピーした絵文字は「最近コピーした記号」に残り、まとめて貼り付けられます."}
 sample: "😀 😂 🥰 👍 🔥 ✨ 🎉 🐱"
 groups:
-  - {key: smileys, g: "Smileys & Emotion", name: {en: "Smileys & Emotion", zh-tw: "表情與情緒", ja: "顔と感情"}}
-  - {key: people, g: "People & Body", name: {en: "People & Body", zh-tw: "人物與身體", ja: "人と体"}}
-  - {key: animals, g: "Animals & Nature", name: {en: "Animals & Nature", zh-tw: "動物與自然", ja: "動物と自然"}}
-  - {key: food, g: "Food & Drink", name: {en: "Food & Drink", zh-tw: "食物與飲料", ja: "食べ物と飲み物"}}
-  - {key: travel, g: "Travel & Places", name: {en: "Travel & Places", zh-tw: "旅遊與地點", ja: "旅行と場所"}}
-  - {key: activities, g: "Activities", name: {en: "Activities", zh-tw: "活動", ja: "活動"}}
-  - {key: objects, g: "Objects", name: {en: "Objects", zh-tw: "物品", ja: "物"}}
-  - {key: symbols, g: "Symbols", name: {en: "Symbols", zh-tw: "符號", ja: "記号"}}
-  - {key: flags, g: "Flags", name: {en: "Flags", zh-tw: "旗幟", ja: "旗"}}
+  - {key: smileys, icon: "😀", g: "Smileys & Emotion", name: {en: "Smileys & Emotion", zh-tw: "表情與情緒", ja: "顔と感情"}}
+  - {key: people, icon: "👋", g: "People & Body", name: {en: "People & Body", zh-tw: "人物與身體", ja: "人と体"}}
+  - {key: animals, icon: "🐱", g: "Animals & Nature", name: {en: "Animals & Nature", zh-tw: "動物與自然", ja: "動物と自然"}}
+  - {key: food, icon: "🍔", g: "Food & Drink", name: {en: "Food & Drink", zh-tw: "食物與飲料", ja: "食べ物と飲み物"}}
+  - {key: travel, icon: "✈️", g: "Travel & Places", name: {en: "Travel & Places", zh-tw: "旅遊與地點", ja: "旅行と場所"}}
+  - {key: activities, icon: "⚽", g: "Activities", name: {en: "Activities", zh-tw: "活動", ja: "活動"}}
+  - {key: objects, icon: "💡", g: "Objects", name: {en: "Objects", zh-tw: "物品", ja: "物"}}
+  - {key: symbols, icon: "❤️", g: "Symbols", name: {en: "Symbols", zh-tw: "符號", ja: "記号"}}
+  - {key: flags, icon: "🏁", g: "Flags", name: {en: "Flags", zh-tw: "旗幟", ja: "旗"}}
 subs:
   face-smiling: {en: "Smiling Faces", zh-tw: "笑臉", ja: "笑顔"}
   face-affection: {en: "Affection", zh-tw: "愛意", ja: "愛情"}
@@ -123,9 +123,9 @@ subs:
 about:
   - h: {en: "How to Use This Emoji List", zh-tw: "怎麼使用這份 emoji 清單", ja: "この絵文字一覧の使い方"}
     p:
-      en: "Click an emoji to copy it. Each emoji you click is also added to the copy box at the bottom of the screen, so you can collect a few, edit the text there, and copy them together with one button.\n\nThe skin tone buttons change every hand and person that supports skin tones. Your choice is remembered on this device. Search matches the official English names, CLDR keywords and the names in your language, so words like \"party\", \"cat\" or \"thank you\" all work."
-      zh-tw: "點一下 emoji 就會複製. 點過的 emoji 也會加進畫面下方的複製框, 可以先收集好幾個、在框裡修改, 再按一個按鈕全部複製.\n\n膚色按鈕會把所有支援膚色的手勢和人物換成該膚色, 選擇會記在這台裝置上. 搜尋會比對英文正式名稱、CLDR 關鍵字和中文名稱, 輸入「派對」、「貓」、「謝謝」都找得到."
-      ja: "絵文字をクリックするとコピーされます. クリックした絵文字は画面下のコピーボックスにも追加されるので、いくつか集めて編集し、ボタン一つでまとめてコピーできます.\n\n肌の色ボタンで、肌の色に対応する手や人の絵文字がすべて切り替わります. 選択はこの端末に保存されます. 検索は英語の正式名称、CLDR のキーワード、日本語の名前に一致するので、「パーティー」「猫」「ありがとう」などで探せます."
+      en: "Click an emoji to copy it. Each emoji you copy is kept in Recently copied at the bottom of the screen, so you can collect a few and copy them together with Copy all.\n\nThe skin tone buttons at the top change every hand and person that supports skin tones. Your choice is remembered on this device. Search matches the English names and CLDR keywords, so words like \"party\", \"cat\" or \"thank you\" all work. You can also sort by Unicode code point or by name, or turn off grouping to see every emoji in one list."
+      zh-tw: "點一下 emoji 就會複製. 複製過的 emoji 會留在畫面下方的最近複製, 可以先收集好幾個, 再按「全部複製」一起複製.\n\n上方的膚色按鈕會把所有支援膚色的手勢和人物換成該膚色, 選擇會記在這台裝置上. 搜尋會比對中文名稱和 CLDR 關鍵字, 輸入「派對」、「貓」、「謝謝」都找得到. 也可以依 Unicode 碼位或名稱排序, 或關掉分組, 把全部 emoji 排在一起."
+      ja: "絵文字をクリックするとコピーされます. コピーした絵文字は画面下の「最近コピーした記号」に残るので、いくつか集めて「すべてコピー」でまとめてコピーできます.\n\n上の肌の色ボタンで、肌の色に対応する手や人の絵文字がすべて切り替わります. 選択はこの端末に保存されます. 検索は日本語の名前と CLDR のキーワードに一致するので、「パーティー」「猫」「ありがとう」などで探せます. Unicode 順や名前順に並べ替えたり、グループ分けをオフにして全部を一覧にしたりもできます."
   - h: {en: "Why Emoji Look Different on Each Device", zh-tw: "為什麼 emoji 在不同手機上長得不一樣", ja: "端末によって絵文字の見た目が違う理由"}
     p:
       en: "Unicode defines which emoji exist and what they mean, but each company draws its own pictures. The same 😀 looks different on iPhone, Android, Windows and in apps with their own emoji sets. Newer emoji only show on systems that support that emoji version; older devices show a box or two separate emoji instead. This list includes emoji up to version 16.0 (2024), which current phones and computers support."

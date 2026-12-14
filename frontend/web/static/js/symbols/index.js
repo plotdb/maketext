@@ -391,7 +391,7 @@
   ctrl = bar && bar.querySelector('.mt-sym-ctrl');
   groupsBox = document.querySelector('.mt-sym-groups');
   grids = groupsBox
-    ? Array.from(groupsBox.querySelectorAll('.mt-sym-grid.mt-sym-list'))
+    ? Array.from(groupsBox.querySelectorAll('.mt-sym-grid.mt-sym-list, .mt-emo-grid'))
     : [];
   if (ctrl && !document.querySelector('.mt-sym-home') && grids.length && grids.reduce(function(a, g){
     return a + g.children.length;
@@ -455,7 +455,7 @@
         if (!flat) {
           flat = document.createElement('section');
           flat.className = 'mt-sym-group mt-sym-flat';
-          flat.innerHTML = '<div class="mt-sym-grid mt-sym-list"></div>';
+          flat.innerHTML = "<div class=\"" + grids[0].className + "\"></div>";
           groupsBox.insertBefore(flat, groupsBox.firstChild);
         }
         flat.hidden = false;
@@ -513,7 +513,7 @@
     input = ctrl.querySelector('.mt-sym-find');
     nores = null;
     find = function(){
-      var qs, n, i$, ref$, len$, ref1$, g, list, j$, len1$, b, txt, show, sec, grid;
+      var qs, n, i$, ref$, len$, ref1$, g, list, j$, len1$, b, txt, show, sec;
       qs = input.value.trim().toLowerCase().replace(/\bu\+/g, '').split(/\s+/).filter(function(it){
         return it;
       });
@@ -522,7 +522,7 @@
         ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
         for (j$ = 0, len1$ = list.length; j$ < len1$; ++j$) {
           b = list[j$];
-          txt = b._q || (b._q = [b.dataset.n, b.dataset.c, b.title, (+b.dataset.u || 0).toString(16)].join(' ').toLowerCase());
+          txt = [b.dataset.n, b.dataset.k, b.dataset.c, b.title, (+b.dataset.u || 0).toString(16)].join(' ').toLowerCase();
           show = qs.every(fn$);
           b.hidden = !show;
           if (show) {
@@ -532,10 +532,10 @@
       }
       for (i$ = 0, len$ = (ref$ = groupsBox.querySelectorAll('.mt-sym-group')).length; i$ < len$; ++i$) {
         sec = ref$[i$];
-        if (!(grid = sec.querySelector('.mt-sym-grid.mt-sym-list'))) {
+        if (!sec.querySelector('.mt-sym-grid.mt-sym-list, .mt-emo-grid')) {
           continue;
         }
-        sec.hidden = (qs.length && !grid.querySelector('.mt-sym:not([hidden])')) || (sec.classList.contains('mt-sym-flat') && state.group);
+        sec.hidden = (qs.length && !sec.querySelector('.mt-sym:not([hidden])')) || (sec.classList.contains('mt-sym-flat') && state.group);
       }
       if (!nores) {
         nores = document.createElement('p');
