@@ -5,6 +5,7 @@
 #   prompts/index.jpg            提詞列表: 範例圖拼貼
 #   templates/<size>.jpg         樣版尺寸頁: 該尺寸的樣版並排; templates/index.jpg 為全部樣版拼貼
 #   <section>/<page>.<lng>.jpg   符號 / 工具 / 占卜區 ( src/sections ), 每種語言一張 ( 標題用該語言 )
+#                                符號頁: 該頁的符號斜排鋪滿 ( 依大分類上色 ), 中間的卡片放代表符號與標題
 #   fortune/tarot/<card>.<lng>.jpg  塔羅各牌的牌義頁
 #   font-maker/<effect>.jpg      Font Maker 效果頁: 效果名稱用該效果的卡片字型 ( build-font-maker.ls 產生 ) 寫成大字
 #   font-maker/index.jpg         Font Maker 列表: 各效果的卡片字型拼貼
@@ -12,10 +13,13 @@
 # 效果頁的分享圖由 build-thumbs.ls 產生. 頁面引用的方式見 src/pug/modules/mt/base.pug ( thumbnail ).
 #
 #   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|font-maker ...]   # 不給就全部重產
+#   ONLY=hands,kaomoji lsc tool/maketext/build-og.ls symbols                                 # 只產生部分頁面
 #
 # 依賴放在 tool/maketext/package.json ( 先在此目錄 npm install ); js-yaml 用根目錄的.
 # 標題字型用系統字型 ( macOS 的 PingFang / Hiragino / Apple SD Gothic / Thonburi ), 在其它系統產生的話中日韓泰文要另裝字型.
 require! <[fs path http puppeteer js-yaml]>
+# 符號頁的斜排圖 ( 與區首頁卡片圖 build-symbol-thumbs.ls 共用 )
+sym-plane = require './symbol-plane.ls'
 
 web = path.resolve __dirname, '../../frontend/web'
 root = path.join web, 'static'
@@ -115,6 +119,23 @@ body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFa
 .fm-center .tags span { font-size: 20px; font-weight: 700; padding: 6px 16px; border-radius: 99px; color: \#fff; }
 .fm-center .site { margin-top: 14px; font-size: 24px; font-weight: 800; color: \#222; }
 .fm-center .site b { color: \#e0405e; }
+/* symp ( 符號頁 ): 該頁符號斜排鋪滿 ( symbol-plane.ls 的 fill ), --c 為大分類的顏色 ( 同 styl/mt/site/symbols.styl 的 sym-cats ) */
+.symp { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 7%, \#fff), color-mix(in srgb, var(--c) 20%, \#fff)); }
+\#plane { position: absolute; left: 50%; top: 50%; display: grid; gap: 12px 18px; grid-template-columns: repeat(22, 50px);
+  transform: translate(-50%, -50%) perspective(1600px) rotateX(14deg) rotateZ(-15deg) scale(1.12); transform-origin: 50% 50%; }
+\#plane.wide { grid-template-columns: repeat(8, 172px); gap: 12px 24px; }
+\#plane span { display: flex; align-items: center; justify-content: center; height: 50px; white-space: pre; color: color-mix(in srgb, var(--c) 70%, \#1e1b2e);
+  font-family: #{sym-plane.FONTS}; }
+.symp-fade { position: absolute; inset: 0; background: radial-gradient(ellipse 560px 260px at 50% 50%, rgba(255,255,255,.75), rgba(255,255,255,0)); }
+.symp-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: \#fff; border-radius: 28px; padding: 30px 60px 30px;
+  text-align: center; white-space: nowrap; box-shadow: 0 20px 60px color-mix(in srgb, var(--c) 35%, rgba(0,0,0,.25)), 0 0 0 8px rgba(255,255,255,.55); }
+.symp-card .chars { display: flex; justify-content: center; gap: 26px; font-size: 62px; line-height: 1.2; color: var(--c); margin-bottom: 8px;
+  font-family: #{sym-plane.FONTS}; }
+.symp-card .chars span { white-space: pre; }
+.symp-card .title { font-size: 66px; color: \#1f1b2e; }
+.symp-card .site { margin-top: 12px; font-size: 26px; font-weight: 700; color: \#555; }
+.symp-card .site b { color: \#7c3aed; }
+.symp-card .site i { font-style: normal; color: var(--c); }
 """
 # fm 列表字卡的字色 ( 輪流 ): 網站常用的紫 / 洋紅 / 藍 / 青綠 / 紅 / 橘
 FM-COLORS = <[#7c3aed #b0339f #2f9bff #0f9f8a #e0405e #e08a00]>
@@ -135,6 +156,11 @@ layout =
   sym: ({chars, size, title, sub}) ->
     spans = chars.map(-> if it.inv => """<span class="inv">#{esc it.inv}</span>""" else "<span>#{esc it}</span>").join('')
     """<div class="sym"><div class="chars" style="font-size:#{size}px">#spans</div>#{text-block title, sub}#brand</div>"""
+  symp: ({color, wide, chars, title, sub}) ->
+    row = chars.map(-> "<span>#{esc it}</span>").join('')
+    """<div class="symp" style="--c:#color"><div id="plane"#{if wide => ' class="wide"' else ''}></div><div class="symp-fade"></div>
+    <div class="symp-card">#{if row => '<div class="chars">' + row + '</div>' else ''}<div class="title">#{esc title}</div>
+    <div class="site"><i>#{esc sub}</i> · maketext<b>.io</b></div></div></div>"""
   card: ({img, title, sub}) -> """<div class="card"><img src="#img">#{text-block title, sub}#brand</div>"""
   # Font Maker: faces: [{key, src}] 載入卡片字型; 效果頁一行大字 ( word ), 列表為各效果的字拼貼 ( tiles: [{key, text}] )
   fm: ({faces, word, tiles, title, sub}) ->
@@ -232,6 +258,12 @@ VISUAL =
   'barcode-scanner': type: \show, items: [tile.bc('4006381333931', \EAN13, true)]
   'name-generator': type: \show, items: [tile.names!]
 
+# 符號頁的大分類顏色 ( 同 styl/mt/site/symbols.styl 的 sym-cats ), 卡片下方的字
+SYM-CATS = popular: \#f2a20c, face: \#f0568a, deco: \#a56cf0, shape: \#2f7cf6, text: \#17a673, math: \#f0703a, topic: \#129fb5, lang: \#8b6a43
+SYM-COPY = en: 'Click to copy & paste', 'zh-tw': '點一下就複製', ja: 'クリックでコピー', ko: '클릭해서 복사', th: 'คลิกเพื่อคัดลอก'
+# 只產生部分頁面 ( 例: ONLY=hands,kaomoji lsc build-og.ls symbols )
+ONLY = if process.env.ONLY => that.split(',') else null
+
 build-section = (section) ->
   dir = path.join web, 'src/sections', section
   index = yaml path.join(dir, 'index.yaml')
@@ -240,19 +272,22 @@ build-section = (section) ->
   pages.sort (a, b) -> (a.order or 0) - (b.order or 0)
   index-jobs = []
   for p in pages =>
+    if ONLY and !(p.key in ONLY) => continue
     for lng in [\en] ++ (p.langs or []) =>
       out = "#section/#{p.key}.#lng.jpg"
       sec-name = t index.name, lng
       title = t p.name, lng
       if section == \symbols
-        if p.key == \index
-          # 區首頁: 各頁的 sample 各取兩個
-          chars = pages.filter(-> it.key != \index).flatMap(-> sym-chars(it, it.key).filter((c) -> typeof c == \string).slice(0, 2))
-          add {out, lng, type: \sym, chars: chars.slice(0, 44), size: 54, title, sub: 'Copy & paste · maketext.io'}
-        else
-          chars = sym-chars p, p.key
-          long = chars.some(-> Array.from(it.inv or it).length > 3)
-          add {out, lng, type: \sym, chars, size: (if long => 56 else 80), title, sub: sec-name}
+        # 區首頁: 各頁的符號各取一些; 卡片上的代表符號: 頁面 yaml 的 sample ( 前 5 個 )
+        items = if p.key == \index => pages.filter(-> it.key != \index).flatMap(-> sym-plane.items-of(it.key).slice(0, 30))
+        else sym-plane.items-of p.key
+        chars = if p.key == \index => <[★ ♥ → ✓ 😀]> else if p.key == \invisible => []
+        # 顏文字 / 分隔線等長的項目內含空白, 不能用 sample 以空白分開: 取前兩個整個的
+        else if p.key in sym-plane.WIDE => items.filter(-> Array.from(it).length <= 10).slice(0, 2)
+        # 附加符號: 疊在字母上的 ( items-of 已處理 ), 不用 sample 的 ◌ 形式
+        else if p.key == \diacritics => items.slice(0, 5)
+        else sym-chars(p, p.key).filter(-> typeof it == \string and Array.from(it).length <= 3).slice(0, 5)
+        add {out, lng, type: \symp, items, wide: p.key in sym-plane.WIDE, chars, title, color: SYM-CATS[p.cat] or \#7c3aed, sub: t(SYM-COPY, lng)}
       else
         if p.key == \index => index-jobs.push {p, lng, out, title, sec-name}
         else if p.key == \tarot
@@ -300,6 +335,8 @@ main = ->>
       await page.set-content html, {wait-until: \load}
       await page.evaluate -> Promise.all(Array.from(document.images).map(-> it.decode!.catch(->))).then(-> document.fonts.ready)
       if job.type == \fm => await page.evaluate FIT
+      if job.type == \symp => await page.evaluate sym-plane.fill, job.items,
+        if job.wide => {cols: 8, rows: 16, tw: 150, th: 30, max: 90} else {cols: 22, rows: 16, tw: 34, th: 34, max: 90}
       f = path.join des, job.out
       fs.mkdir-sync path.dirname(f), {recursive: true}
       await page.screenshot {path: f, type: \jpeg, quality: 82}

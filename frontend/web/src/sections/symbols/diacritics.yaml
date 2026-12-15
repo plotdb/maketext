@@ -5,7 +5,7 @@ cat: text
 word: {en: "Accent", zh-tw: "附加符號", ja: "結合文字"}
 name: {en: "Combining Marks and Accents", zh-tw: "組合附加符號與重音", ja: "結合文字・アクセント記号"}
 title: {en: "Combining Marks and Accents ◌́ ◌̈ ◌̃ ˊ ˇ Copy and Paste · maketext.io", zh-tw: "組合附加符號與重音 ◌́ ◌̈ ◌̃ ˊ ˇ 複製貼上 · maketext.io", ja: "結合文字・アクセント記号 ◌́ ◌̈ ◌̃ ˊ ˇ コピペ · maketext.io"}
-desc: {en: "Copy and paste combining marks that stack on the previous letter, tone letters and spacing accents. Click a symbol to copy it.", zh-tw: "點一下就複製: 疊在前一個字上的附加符號、聲調字母與單獨的重音符號.", ja: "ワンクリックでコピー: 前の文字に重なる結合文字、声調文字、単独のアクセント記号."}
+desc: {en: "Copy and paste combining accents that stack on the previous letter (á ü ñ å), tone letters ˥ ˩ and spacing accents ˊ ˇ ˜. Click a symbol to copy it.", zh-tw: "點一下就複製: 疊在前一個字上的附加符號 ( á ü ñ å )、聲調字母 ˥ ˩ 與單獨的重音符號 ˊ ˇ ˜.", ja: "ワンクリックでコピー: 前の文字に重なる結合文字 ( á ü ñ å )、声調文字 ˥ ˩、単独のアクセント記号 ˊ ˇ ˜."}
 sample: "◌́ ◌̈ ◌̃ ˊ ˇ"
 about:
   - h:
