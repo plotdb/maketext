@@ -114,6 +114,6 @@
     "@plotdb/guides": "github:plotdb/guides#master"
   },
   "volta": {
-    "node": "22.23.4"
+    "node": "22.24.0"
   }
 }
