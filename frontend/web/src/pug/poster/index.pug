@@ -1,0 +1,53 @@
+//- 海報編輯 POC /poster/ ( 不給索引, 站內沒有連結 ): 背景 + 插圖 + 文字效果組成一張海報, 可下載 PNG.
+//- 左: 樣版 / 插圖 / 文字效果; 中: 海報 ( svg ); 右: 選取物件的設定. 互動見 src/ls/poster/index.ls,
+//- 插圖在 src/ls/poster/art.ls, 樣版在 src/ls/poster/templates.ls. 樣式 src/styl/mt/poster.styl
+extends /modules/mt/base.pug
+block vars
+  - title = "Poster Maker (POC) · maketext.io"
+  - description = "Make a poster with illustrations and text effects."
+  - url = "https://maketext.io/poster/"
+  - noindex = true
+block head
+  link(rel="stylesheet", href="/css/mt/poster.css")
+block body
+  include @/@xlfont/choose/index.pug
+  //- 字型選擇器的標記, 第一次打開時複製進遮罩 ( src/ls/poster/index.ls 的 choose-font )
+  template#mt-xfc-tpl: .mt-xfc-panel: +xfc
+  .pt-app
+    .pt-side
+      .pt-tabs(role="tablist")
+        button.active(type="button",data-tab="template") Templates
+        button(type="button",data-tab="art") Illustrations
+        button(type="button",data-tab="text") Text
+      .pt-pane.pt-tpls(data-pane="template")
+      .pt-pane.d-none(data-pane="art")
+      .pt-pane.d-none(data-pane="text")
+        button.btn.btn-dark.btn-block.btn-sm(type="button",data-act="add-text") #[i.fa.fa-font] Add Text
+        p.pt-hint Pick an effect to add a text, or to change the selected text.
+        .pt-fx-list
+    .pt-stage
+      svg#pt-svg(xmlns="http://www.w3.org/2000/svg",viewBox="0 0 1080 1350")
+        defs
+          linearGradient#pt-grad(x1="0",y1="0",x2="0",y2="1")
+            stop(offset="0",stop-color="#fff")
+            stop(offset="1",stop-color="#fff")
+        rect#pt-bg(x="0",y="0",width="1080",height="1350",fill="url(#pt-grad)")
+        image#pt-bgimg(x="0",y="0",width="1080",height="1350",preserveAspectRatio="xMidYMid slice",style="display:none")
+        g#pt-layers
+        g#pt-sel
+    .pt-right
+      //- 面板的分頁 ( 直立, 掛在面板左緣 )
+      .pt-rtabs
+        button.active(type="button",data-tab="edit",title="Edit") #[i.fa.fa-pencil]#[span Edit]
+        button(type="button",data-tab="transform",title="Transform") #[i.fa.fa-arrows]#[span Move]
+        button(type="button",data-tab="layers",title="Layers") #[i.fa.fa-clone]#[span Layers]
+      .pt-rbody
+        #pt-panel
+        button#pt-download.btn.btn-primary.btn-block(type="button") #[i.fa.fa-download] Download PNG
+block script
+  +script([
+    "/js/editor/util.js",
+    "/js/poster/art.js",
+    "/js/poster/templates.js",
+    "/js/poster/index.js"
+  ])

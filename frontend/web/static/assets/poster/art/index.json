@@ -1,0 +1,278 @@
+{
+ "art": [
+  {
+   "key": "christmas-tree",
+   "name": "christmas tree",
+   "tags": [
+    "christmas",
+    "tree",
+    "ornaments",
+    "star",
+    "holiday"
+   ],
+   "w": 555,
+   "h": 750,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "gift-pile",
+   "name": "gift boxes",
+   "tags": [
+    "christmas",
+    "gift",
+    "present",
+    "box",
+    "bow",
+    "birthday"
+   ],
+   "w": 533,
+   "h": 717,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "snowman",
+   "name": "snowman",
+   "tags": [
+    "christmas",
+    "winter",
+    "snow",
+    "snowman"
+   ],
+   "w": 552,
+   "h": 740,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "gingerbread",
+   "name": "gingerbread man",
+   "tags": [
+    "christmas",
+    "cookie",
+    "gingerbread",
+    "sweet"
+   ],
+   "w": 552,
+   "h": 678,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "stockings",
+   "name": "christmas stockings",
+   "tags": [
+    "christmas",
+    "stocking",
+    "sock",
+    "fireplace"
+   ],
+   "w": 534,
+   "h": 680,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "bells",
+   "name": "jingle bells",
+   "tags": [
+    "christmas",
+    "bell",
+    "bow",
+    "holly"
+   ],
+   "w": 549,
+   "h": 584,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "wreath",
+   "name": "christmas wreath",
+   "tags": [
+    "christmas",
+    "wreath",
+    "door",
+    "holly",
+    "pine"
+   ],
+   "w": 596,
+   "h": 608,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "reindeer",
+   "name": "reindeer",
+   "tags": [
+    "christmas",
+    "reindeer",
+    "deer",
+    "animal",
+    "rudolph"
+   ],
+   "w": 519,
+   "h": 726,
+   "svg": true,
+   "set": "xmas-1"
+  },
+  {
+   "key": "santa",
+   "name": "santa claus",
+   "tags": [
+    "christmas",
+    "santa",
+    "gift",
+    "holiday"
+   ],
+   "w": 566,
+   "h": 713,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "sleigh",
+   "name": "santa sleigh",
+   "tags": [
+    "christmas",
+    "sleigh",
+    "gift",
+    "santa"
+   ],
+   "w": 574,
+   "h": 626,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "candy-canes",
+   "name": "candy canes",
+   "tags": [
+    "christmas",
+    "candy",
+    "candy cane",
+    "sweet"
+   ],
+   "w": 543,
+   "h": 595,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "ornaments",
+   "name": "christmas ornaments",
+   "tags": [
+    "christmas",
+    "ornament",
+    "bauble",
+    "decoration"
+   ],
+   "w": 575,
+   "h": 711,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "candles",
+   "name": "candles",
+   "tags": [
+    "christmas",
+    "candle",
+    "holly",
+    "light"
+   ],
+   "w": 565,
+   "h": 692,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "hot-cocoa",
+   "name": "hot cocoa",
+   "tags": [
+    "christmas",
+    "winter",
+    "cocoa",
+    "drink",
+    "mug",
+    "cozy"
+   ],
+   "w": 538,
+   "h": 649,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "pinecones",
+   "name": "pinecones",
+   "tags": [
+    "christmas",
+    "winter",
+    "pinecone",
+    "pine",
+    "nature"
+   ],
+   "w": 549,
+   "h": 608,
+   "svg": true,
+   "set": "xmas-2"
+  },
+  {
+   "key": "holly",
+   "name": "holly",
+   "tags": [
+    "christmas",
+    "holly",
+    "berries",
+    "bow",
+    "decoration"
+   ],
+   "w": 581,
+   "h": 689,
+   "svg": true,
+   "set": "xmas-2"
+  }
+ ],
+ "bg": [
+  {
+   "key": "snowy-village",
+   "name": "snowy village night",
+   "tags": [
+    "christmas",
+    "winter",
+    "night",
+    "village",
+    "snow"
+   ],
+   "w": 1024,
+   "h": 1536
+  },
+  {
+   "key": "fireplace",
+   "name": "cozy fireplace",
+   "tags": [
+    "christmas",
+    "fireplace",
+    "living room",
+    "cozy",
+    "gift"
+   ],
+   "w": 1024,
+   "h": 1536
+  },
+  {
+   "key": "winter-forest",
+   "name": "winter forest",
+   "tags": [
+    "christmas",
+    "winter",
+    "forest",
+    "snow",
+    "pine"
+   ],
+   "w": 1024,
+   "h": 1536
+  }
+ ]
+}
