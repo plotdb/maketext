@@ -164,7 +164,8 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
-      "frontend/web/src/pug/poster/index.pug"
+      "frontend/web/src/pug/poster/index.pug",
+      "frontend/web/src/pug/emoji/index.pug"
     ],
     "generations": []
   },
@@ -235,7 +236,8 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
-      "frontend/web/src/pug/poster/index.pug"
+      "frontend/web/src/pug/poster/index.pug",
+      "frontend/web/src/pug/emoji/index.pug"
     ],
     "generations": []
   },
@@ -315,7 +317,8 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
-      "frontend/web/src/pug/poster/index.pug"
+      "frontend/web/src/pug/poster/index.pug",
+      "frontend/web/src/pug/emoji/index.pug"
     ],
     "generations": []
   },
@@ -758,7 +761,8 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
-      "frontend/web/src/pug/poster/index.pug"
+      "frontend/web/src/pug/poster/index.pug",
+      "frontend/web/src/pug/emoji/index.pug"
     ],
     "generations": []
   },
@@ -910,12 +914,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=37b449b8400f",
+    "url": "/css/mt/sections.css?v=07e1ece11948",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=f8154bc89dee",
+    "url": "/css/mt/sections.min.css?v=268a00a8f519",
     "refs": [],
     "generations": []
   },
@@ -1477,14 +1481,36 @@
     "generations": []
   },
   "/js/symbols/kaomoji-story.js": {
-    "url": "/js/symbols/kaomoji-story.js?v=2610422d7296",
+    "url": "/js/symbols/kaomoji-story.js?v=c351175aef1f",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
   "/js/symbols/kaomoji-story.min.js": {
-    "url": "/js/symbols/kaomoji-story.min.js?v=a8d0d524754f",
+    "url": "/js/symbols/kaomoji-story.min.js?v=2012b401eb7b",
+    "refs": [],
+    "generations": []
+  },
+  "/js/emoji/index.js": {
+    "url": "/js/emoji/index.js?v=c31fc666e055",
+    "refs": [
+      "frontend/web/src/pug/emoji/index.pug"
+    ],
+    "generations": []
+  },
+  "/js/emoji/index.min.js": {
+    "url": "/js/emoji/index.min.js?v=4ca8a345be77",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/emoji.css": {
+    "url": "/css/mt/emoji.css?v=5a7bc3d6ecb4",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/emoji.min.css": {
+    "url": "/css/mt/emoji.min.css?v=600461f21085",
     "refs": [],
     "generations": []
   }

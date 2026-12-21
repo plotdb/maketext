@@ -1,12 +1,18 @@
 (function(){
-  var dlg, btn, data, ui, secs, groups, stories, gmap, i$, len$, g, flow, lines, nameBox, authorBox, fontBtn, sizeSel, cv, demo, demoCv, BUBBLES, BICON, cache, itemsOf, pick, state, uid, item, step, load, shuffle, el, gof, moodBtn, menu, closeMenu, openMenu, renderFlow, renderLines, render, find, at, XFLBASE, chooser, setFont, chooseFont, drag, endDrag, W, PAD, GAP, PH, HEAD, FOOT, FONT, MOOD, moodOf, rng, wrap, wrapEven, dots, drawBg, bubSize, LH, bubFont, measureBubble, bumpR, toward, TAIL_W, sayPath, drawBubble, kw, kn, fit, drawPanel, drawComic, hits, ROT_D, HANDLE, selHit, drawSel, toCanvas, local, hitTest, CURSOR, pdrag, endPdrag, drawAll, pending, draw, copy, flash, ref$, open;
+  var dataNode, demo, demoCv, dlg, data, ui, secs, groups, stories, gmap, i$, len$, g, flow, lines, nameBox, authorBox, fontBtn, sizeSel, cv, BUBBLES, BICON, cache, itemsOf, pick, state, uid, item, step, load, shuffle, el, gof, moodBtn, menu, closeMenu, openMenu, renderFlow, renderLines, render, find, at, XFLBASE, chooser, setFont, chooseFont, drag, endDrag, W, PAD, GAP, PH, HEAD, FOOT, FONT, MOOD, moodOf, rng, wrap, wrapEven, dots, drawBg, bubSize, LH, bubFont, measureBubble, bumpR, toward, TAIL_W, sayPath, drawBubble, kw, kn, fit, drawPanel, drawComic, hits, ROT_D, HANDLE, selHit, drawSel, toCanvas, local, hitTest, CURSOR, pdrag, endPdrag, drawAll, pending, draw, copy, flash, ref$;
+  if (!(dataNode = document.getElementById('km-story-data'))) {
+    return;
+  }
+  demo = document.querySelector('.mt-km-demo');
+  demoCv = demo != null ? demo.querySelector('canvas') : void 8;
   if (!(dlg = document.querySelector('.mt-km-story'))) {
-    return;
+    if (!demoCv) {
+      return;
+    }
+    dlg = document.createElement('div');
+    dlg.innerHTML = '<div class="mt-km-story-flow"></div><ol class="mt-km-story-lines"></ol>\n<input class="mt-km-story-name"><input class="mt-km-story-author">\n<button class="mt-km-font" data-target="all"></button><select class="mt-km-size"><option value="30" selected></option></select>\n<canvas class="mt-km-comic"></canvas><div class="mt-km-story-f"></div>';
   }
-  if (!(btn = document.querySelector('.mt-km-story-btn'))) {
-    return;
-  }
-  data = JSON.parse(document.getElementById('km-story-data').textContent);
+  data = JSON.parse(dataNode.textContent);
   ui = data.ui, secs = data.secs, groups = data.groups, stories = data.stories;
   gmap = {};
   for (i$ = 0, len$ = groups.length; i$ < len$; ++i$) {
@@ -20,8 +26,6 @@
   fontBtn = dlg.querySelector('.mt-km-font[data-target=all]');
   sizeSel = dlg.querySelector('.mt-km-size');
   cv = dlg.querySelector('.mt-km-comic');
-  demo = document.querySelector('.mt-km-demo');
-  demoCv = demo != null ? demo.querySelector('canvas') : void 8;
   BUBBLES = ['say', 'think', 'note'];
   BICON = {
     say: '💬',
@@ -33,7 +37,7 @@
     var ref$;
     return (ref$ = cache[g]) != null
       ? ref$
-      : cache[g] = Array.from(document.querySelectorAll("#g-" + g + " .mt-sym")).map(function(it){
+      : cache[g] = ((ref$ = gmap[g]) != null ? ref$.items : void 8) || Array.from(document.querySelectorAll("#g-" + g + " .mt-sym")).map(function(it){
         return it.dataset.c;
       });
   };
@@ -198,7 +202,7 @@
       return closeMenu();
     }
   });
-  dlg.addEventListener('scroll', function(it){
+  window.addEventListener('scroll', function(it){
     if (menu && !menu.m.contains(it.target)) {
       return closeMenu();
     }
@@ -1148,7 +1152,7 @@
     ctx.fillStyle = '#999';
     ctx.textAlign = 'right';
     ctx.font = "20px " + FONT;
-    ctx.fillText('maketext.io/symbols/kaomoji', W - PAD, H - FOOT / 2 - 4);
+    ctx.fillText('maketext.io/symbols/kaomoji/story', W - PAD, H - FOOT / 2 - 4);
     if (opts.ui && (h = selHit())) {
       return drawSel(ctx, h);
     }
@@ -1426,27 +1430,18 @@
       });
     }
   });
+  if (dlg.classList.contains('mt-km-story-page')) {
+    fit = function(){
+      return dlg.style.setProperty('--km-top', Math.round(dlg.getBoundingClientRect().top + window.scrollY) + "px");
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+  }
   shuffle();
-  if ((ref$ = document.fonts) != null) {
-    ref$.ready.then(function(){
-      return draw();
-    });
-  }
-  open = function(){
-    return dlg.showModal();
-  };
-  btn.addEventListener('click', open);
-  if (demo != null) {
-    demo.addEventListener('click', open);
-  }
-  dlg.querySelector('.mt-km-story-x').addEventListener('click', function(){
-    return dlg.close();
-  });
-  return dlg.addEventListener('click', function(e){
-    if (e.target === dlg) {
-      return dlg.close();
-    }
-  });
+  return (ref$ = document.fonts) != null ? ref$.ready.then(function(){
+    return draw();
+  }) : void 8;
 })();
 function in$(x, xs){
   var i = -1, l = xs.length >>> 0;

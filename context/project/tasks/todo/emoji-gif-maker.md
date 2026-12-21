@@ -71,11 +71,18 @@
 - 基本動態效果與平台預設照上面的清單做
 - emoji 圖來源: 用開源 emoji 圖 ( Noto Emoji, Apache 2.0 ), 不用系統字型畫 ( 各平台長不一樣, Apple 的圖不能散佈 )
 
+## P1 進度 ( 2026-12-21 )
+
+- 已做: src/pug/emoji/index.pug, src/ls/emoji/index.ls, src/styl/mt/emoji.styl; emoji 圖 113 個在 static/assets/emoji/noto ( svg, 加了 width / height 給 drawImage 用 )
+- 字型: Lilita One / Luckiest Guy / Bangers / Permanent Marker / Fredoka / 粉圓 / 思源黑體 ( 900 ); 中文用 xlfont 分割字型 ( 路徑不帶 .ttf, sync 文字 ), 英文字型遇到中文時接粉圓
+- 動態 12 + 文字 4 ( 波浪 / 彩虹 / 打字 / 跑馬燈 ) + 靜止; GIF 透明 ( rgba4444 + oneBitAlpha, 邊緣混亮 / 暗底 ), 超過限制依序減色 / 減格 / 縮小
+- 還沒做: 圖片上傳的裁切 ( 目前 contain ), 中文介面, 手機版細修
+
 ## 相關: 顏文字 ( text emoji )
 
 - 搜「text emoji」的人大多要的是顏文字, 由 /symbols/kaomoji/ 承接: title / desc 已加上 Text Emoji / Text Faces, 數量改 1500+
 - 子分類頁已做 ( 13 頁, 定義在 kaomoji.yaml 的 subs / cats ): 大類收多組 ( 開心歡樂 / 愛心溫馨 / 難過哭哭 ... ), 標題用大家會搜的字. 共 51 組 1560 個, 主頁分 5 大類兩層顯示
-- 顏文字小劇場 ( story mode, src/ls/symbols/kaomoji-story.ls ): 劇本在 kaomoji.yaml 的 stories, 左邊編輯每一格的顏文字與台詞, 右邊即時畫成多格漫畫 ( 可拖動 / 旋轉, 下載 PNG )
+- 顏文字小劇場 ( story mode, 獨立頁 /symbols/kaomoji/story/, src/ls/symbols/kaomoji-story.ls; 主頁只放入口與示範圖 ): 劇本在 kaomoji.yaml 的 stories, 左邊編輯每一格的顏文字與台詞, 右邊即時畫成多格漫畫 ( 可拖動 / 旋轉, 下載 PNG )
 - 之後可再做: 每個分組內再加量 ( 到 40+ 個 )
 
 ## 下一步: 文字貼圖 ( text sticker )

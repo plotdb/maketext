@@ -899,3 +899,98 @@ body:has(.mt-s2-grid) .mt-sym-toast, body:has(.mt-nm-list) .mt-sym-toast, body:h
     touch-action: pan-y
   .mt-km-story-pv .mt-km-story-hint
     padding: 6px 0 0
+// 小劇場的獨立頁 ( /symbols/kaomoji/story/ ): 沿用上面 .mt-km-story 的樣式, 改成頁面裡的卡片.
+// 手機: 照頁面捲動, 底部按鈕列黏在畫面下緣. 桌機: 卡片高度剛好填滿畫面剩下的部分 ( --km-top 是卡片的頂端, 由 script 設 ),
+// 左右兩欄各自捲動
+.mt-km-story.mt-km-story-page
+  display: flex
+  flex-direction: column
+  width: auto
+  max-width: 1280px
+  max-height: none
+  overflow: visible
+  margin: 24px 16px 8px
+  box-shadow: 0 2px 16px rgba(0,0,0,.08)
+  .mt-km-story-b
+    overflow: visible
+  .mt-km-story-ed
+    padding-top: 20px
+  .mt-km-story-f
+    position: sticky
+    bottom: 0
+    z-index: 3
+    background: rgba(255,255,255,.96)
+    border-radius: 0 0 14px 14px
+@media(min-width: 1312px)
+  .mt-km-story.mt-km-story-page
+    margin-left: auto
+    margin-right: auto
+@media(min-width: 992px)
+  .mt-km-story.mt-km-story-page
+    height: calc(100vh - var(--km-top, 160px) - 12px)
+    min-height: 460px
+    overflow: hidden
+    .mt-km-story-b
+      overflow: hidden
+    .mt-km-story-pv
+      padding-top: 20px
+    .mt-km-story-f
+      position: static
+// 小劇場頁的 hero: 扁一點, 標題 / 說明靠左 ( 跟下面的編輯卡片對齊 ), 廣告放右邊; 編輯卡片緊接在下面
+#landing.mt-sym-hero:has(+ .mt-km-story-page)
+  text-align: left !important
+  .subtitle, h1, .mt-effect-desc
+    text-align: left !important
+  > .inner
+    max-width: 1312px
+    margin: 0 auto
+    padding: 14px 16px 4px
+  // 所屬頁面的連結 ( 原本在標題上面的小字 ) 只留圖示, 放在標題前面
+  > .inner
+    display: grid
+    grid-template-columns: auto minmax(0, 1fr)
+    align-items: center
+    column-gap: 8px
+    > *
+      grid-column: 1 / -1
+    > .subtitle
+      grid-column: 1
+    > h1
+      grid-column: 2
+  .subtitle
+    margin: 0
+    padding: 0
+    border: 0
+    font-size: 0
+    a
+      display: block
+      font-size: 0
+      color: #888
+      &:hover
+        color: #333
+    .fa
+      font-size: 20px
+  h1
+    font-size: 30px
+    .mt-h1-sub
+      display: inline
+      margin: 0 0 0 12px
+      font-size: .6em
+  .mt-effect-desc
+    max-width: none
+    margin: 2px 0 0
+    font-size: .95em
+    line-height: 1.5
+  + .mt-km-story-page
+    margin-top: 12px
+@media(min-width: 1201px)
+  #landing.mt-sym-hero:has(+ .mt-km-story-page)
+    // 留出廣告的高度 ( 約 90px ), 不要壓到下面的卡片
+    > .inner
+      padding-right: 290px
+      min-height: 104px
+      align-content: center
+    .cbad
+      left: auto
+      right: unquote("max(16px, calc((100% - 1280px) / 2))")
+      top: 8px

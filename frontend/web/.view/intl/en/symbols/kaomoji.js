@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, kmCat, kmCats, kmData, kmGroups, kmHref, kmIcon, kmMain, kmMore, kmOf, kmSubs, kmUi, libLoader, list, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, kmCat, kmCats, kmData, kmGroups, kmHref, kmIcon, kmMain, kmMore, kmOf, kmStory, kmSubs, kmUi, libLoader, list, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -968,7 +968,8 @@ pug_mixins["x-icon"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_html = pug_html + "\u003Csvg class=\"mt-x-icon\" viewBox=\"0 0 24 24\" width=\"0.9em\" height=\"0.9em\"\u003E\u003Cpath fill=\"currentColor\" d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"\u003E\u003C\u002Fpath\u003E\u003C\u002Fsvg\u003E";
 };
-var kmSubs = page.subs || [], kmCats = page.cats || {}, kmCat = sub ? kmCats[sub] : null;
+var kmCats = page.cats || {}, kmSubs = (page.subs || []).filter(function(k) { return kmCats[k]; }), kmCat = sub ? kmCats[sub] : null;
+var kmStory = sub == "story" ? page.story_page : null;
 var kmHref = function(k) { return lurl("/symbols/kaomoji/" + (k ? k + "/" : "")); };
 var kmMain = page;
 var kmUi = function(k) { return t((page.story_ui || {})[k]); };
@@ -977,6 +978,12 @@ if (kmCat) {
   description = t(kmCat.desc);
   var kmGroups = kmCat.groups.map(function(k) { return (page.groups || []).filter(function(g) { return g.key == k; })[0]; }).filter(function(g) { return g; });
   page = Object.assign({}, page, {h1: kmCat.h1, desc: kmCat.desc, groups: kmGroups, secs: null, about: kmCat.about || null, howto: null, faq: kmCat.faq || null});
+  locals.symUp = {href: kmHref(), name: t(kmMain.name)};
+}
+if (kmStory) {
+  title = t(kmStory.title);
+  description = t(kmStory.desc);
+  page = Object.assign({}, page, {h1: kmStory.h1, desc: kmStory.lead || kmStory.desc, groups: [], secs: null, about: kmStory.about, howto: null, faq: kmStory.faq});
   locals.symUp = {href: kmHref(), name: t(kmMain.name)};
 }
 var pageUrl = url
@@ -1200,6 +1207,7 @@ var list = (page.groups || []).map(function(g) {
 });
 pug_mixins["symHero"].call({
 block: function(){
+if (!kmStory) {
 pug_html = pug_html + "\u003Cnav" + (" class=\"mt-km-cats\""+pug_attr("aria-label", t({en: "Kaomoji categories", "zh-tw": "顏文字分類", ja: "顔文字のカテゴリ"}), true, true)) + "\u003E\u003Ca" + (pug_attr("class", pug_classes([!sub ? "active" : null], [true]), false, true)+pug_attr("href", kmHref(), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t({en: "All", "zh-tw": "全部", ja: "すべて"})) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
 // iterate kmSubs
 ;(function(){
@@ -1228,11 +1236,39 @@ pug_html = pug_html + (pug_escape(null == (pug_interp = t(kmCats[k].name)) ? "" 
 }).call(this);
 
 pug_html = pug_html + "\u003C\u002Fnav\u003E";
+}
 if (!sub && page.stories) {
-pug_html = pug_html + "\u003Cbutton class=\"btn btn-dark mt-km-story-btn\" type=\"button\"\u003E🎬 " + (pug_escape(null == (pug_interp = kmUi("open")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton" + (" class=\"mt-km-demo\""+" type=\"button\""+pug_attr("aria-label", kmUi("open"), true, true)) + "\u003E\u003Ccanvas width=\"1080\" height=\"928\" aria-hidden=\"true\"\u003E\u003C\u002Fcanvas\u003E\u003Cspan class=\"mt-km-demo-tag\"\u003E▶ " + (pug_escape(null == (pug_interp = kmUi("try")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
+pug_html = pug_html + "\u003Ca" + (" class=\"btn btn-dark mt-km-story-btn\""+pug_attr("href", kmHref("story"), true, true)) + "\u003E🎬 " + (pug_escape(null == (pug_interp = kmUi("open")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003Ca" + (" class=\"mt-km-demo\""+pug_attr("href", kmHref("story"), true, true)+pug_attr("aria-label", kmUi("open"), true, true)) + "\u003E\u003Ccanvas width=\"1080\" height=\"928\" aria-hidden=\"true\"\u003E\u003C\u002Fcanvas\u003E\u003Cspan class=\"mt-km-demo-tag\"\u003E▶ " + (pug_escape(null == (pug_interp = kmUi("try")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
 }
 }
 });
+if (kmStory) {
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-km-story mt-km-story-page\""+pug_attr("aria-label", kmUi("title"), true, true)) + "\u003E\u003Cdiv class=\"mt-km-story-b\"\u003E\u003Cdiv class=\"mt-km-story-ed\"\u003E\u003Cdiv class=\"mt-km-story-meta\"\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("name")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput class=\"form-control form-control-sm mt-km-story-name\" type=\"text\"\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("author")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-km-story-author\""+" type=\"text\""+pug_attr("placeholder", kmUi("author-ph"), true, true)) + "\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("font")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"form-control form-control-sm mt-km-font\" type=\"button\" data-target=\"all\"\u003E" + (pug_escape(null == (pug_interp = kmUi("font-default")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("size")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cselect class=\"form-control form-control-sm mt-km-size\"\u003E";
+// iterate [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]]
+;(function(){
+  var $$obj = [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index29 = 0, $$l = $$obj.length; pug_index29 < $$l; pug_index29++) {
+        var z = $$obj[pug_index29];
+pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index29 in $$obj) {
+      $$l++;
+      var z = $$obj[pug_index29];
+pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fselect\u003E\u003C\u002Flabel\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-flow\"\u003E\u003C\u002Fdiv\u003E\u003Col class=\"mt-km-story-lines\"\u003E\u003C\u002Fol\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-pv\"\u003E\u003Ccanvas" + (" class=\"mt-km-comic\""+" role=\"img\""+pug_attr("aria-label", kmUi("comic"), true, true)) + "\u003E\u003C\u002Fcanvas\u003E\u003Cdiv class=\"mt-km-story-hint\"\u003E" + (pug_escape(null == (pug_interp = kmUi("hint-pv")) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"shuffle\"\u003E🎲 " + (pug_escape(null == (pug_interp = kmUi("shuffle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"regen\"\u003E🔄 " + (pug_escape(null == (pug_interp = kmUi("regen")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"copy\"\u003E📋 " + (pug_escape(null == (pug_interp = kmUi("copy")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-dark\" type=\"button\" data-act=\"png\"\u003E🖼️ " + (pug_escape(null == (pug_interp = kmUi("png")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Ctemplate id=\"mt-xfc-tpl\"\u003E\u003Cdiv class=\"mt-xfc-panel\"\u003E";
+pug_mixins["xfc"]();
+pug_html = pug_html + "\u003Cdiv class=\"mt-km-xfc-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-link\" type=\"button\" data-act=\"font-reset\"\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Ftemplate\u003E\u003C\u002Fsection\u003E\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info\"\u003E";
+pug_mixins["symSeo"]();
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+}
+else {
 pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info mt-s2-many\"\u003E";
 pug_mixins["symBar"]();
 if (page.secs) {
@@ -1241,37 +1277,8 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-sym-groups\"\u003E";
 ;(function(){
   var $$obj = page.secs;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index29 = 0, $$l = $$obj.length; pug_index29 < $$l; pug_index29++) {
-        var s = $$obj[pug_index29];
-var sl = list.filter(function(g) { return g.sec == s.key; })
-if (sl.length) {
-pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group mt-km-sec\""+pug_attr("id", "s-" + s.key, true, true)) + "\u003E\u003Ch2 class=\"mt-sym-gname\"\u003E" + (pug_escape(null == (pug_interp = t(s.name)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E";
-// iterate sl
-;(function(){
-  var $$obj = sl;
-  if ('number' == typeof $$obj.length) {
       for (var pug_index30 = 0, $$l = $$obj.length; pug_index30 < $$l; pug_index30++) {
-        var g = $$obj[pug_index30];
-pug_mixins["s2Group"](g, 3);
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index30 in $$obj) {
-      $$l++;
-      var g = $$obj[pug_index30];
-pug_mixins["s2Group"](g, 3);
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fsection\u003E";
-}
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index29 in $$obj) {
-      $$l++;
-      var s = $$obj[pug_index29];
+        var s = $$obj[pug_index30];
 var sl = list.filter(function(g) { return g.sec == s.key; })
 if (sl.length) {
 pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group mt-km-sec\""+pug_attr("id", "s-" + s.key, true, true)) + "\u003E\u003Ch2 class=\"mt-sym-gname\"\u003E" + (pug_escape(null == (pug_interp = t(s.name)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E";
@@ -1295,6 +1302,35 @@ pug_mixins["s2Group"](g, 3);
 
 pug_html = pug_html + "\u003C\u002Fsection\u003E";
 }
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index30 in $$obj) {
+      $$l++;
+      var s = $$obj[pug_index30];
+var sl = list.filter(function(g) { return g.sec == s.key; })
+if (sl.length) {
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group mt-km-sec\""+pug_attr("id", "s-" + s.key, true, true)) + "\u003E\u003Ch2 class=\"mt-sym-gname\"\u003E" + (pug_escape(null == (pug_interp = t(s.name)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E";
+// iterate sl
+;(function(){
+  var $$obj = sl;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index32 = 0, $$l = $$obj.length; pug_index32 < $$l; pug_index32++) {
+        var g = $$obj[pug_index32];
+pug_mixins["s2Group"](g, 3);
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index32 in $$obj) {
+      $$l++;
+      var g = $$obj[pug_index32];
+pug_mixins["s2Group"](g, 3);
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fsection\u003E";
+}
     }
   }
 }).call(this);
@@ -1306,40 +1342,24 @@ pug_mixins["s2Groups"](list);
 }
 pug_mixins["symSeo"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+}
 pug_mixins["nbr"](5);
 pug_html = pug_html + "\u003Cdiv id=\"footer\"\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm mb-4\"\u003E\u003Ch1\u003EMaketext.io\u003Cspan style=\"vertical-align:top;font-size:14px\"\u003E&copy; 2018 ~ \u003Cspan class=\"mt-year\"\u003E2026\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cp\u003ESuper fast, vector-based cool text generator powered by modern web technologies.\u003C\u002Fp\u003E\u003Cp class=\"small\"\u003E\u003Ca class=\"mt-footer-link\" href=\"\u002Ftos\"\u003ETerm of Use\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Fprivacy\"\u003EPrivacy Policy\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ftemplates\u002F\"\u003ETemplates\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Ffont\u002F\"\u003EFonts\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"\u002Farticles\u002Fawesome-text-makers\u002F\"\u003EAwesome Text Makers\u003C\u002Fa\u003E \u003Cspan class=\"mx-1\"\u003E\u002F\u003C\u002Fspan\u003E \u003Ca class=\"mt-footer-link\" href=\"mailto:contact@maketext.io\"\u003EContact\u003C\u002Fa\u003E\u003C\u002Fp\u003E\u003Cdiv class=\"row\"\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light mr-2 mb-2\" href=\"https:\u002F\u002Fwww.facebook.com\u002Fsharer\u002Fsharer.php?u=https:\u002F\u002Fmaketext.io\" target=\"_blank\"\u003Eshare with facebook \u003Ci class=\"fa fa-facebook\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ca class=\"btn btn-block btn-outline-light text-nowrap\" href=\"https:\u002F\u002Fx.com\u002Fintent\u002Fpost?url=https:\u002F\u002Fmaketext.io&amp;text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG\" target=\"_blank\"\u003Eshare with ";
 pug_mixins["x-icon"]();
 pug_html = pug_html + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ch1\u003E\u003Csmall\u003EPartner Sites\u003C\u002Fsmall\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Floading.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E loading.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Floader\u002Fcloudy.gif\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Eanimated icons and spinner service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2 d-none\"\u003E\u003Ca href=\"https:\u002F\u002Fmakeweb.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makeweb.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakeweb.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ereal-time collaborative web design service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakechart.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makechart.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Frose.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Emake chart online for free\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakecolor.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makecolor.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakecolor.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ecolor palette generator with 3000+ free palettes\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmemelab.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E memelab.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmemelab.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ememe generator with 200+ popular templates\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Ffunapp.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E funapp.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Ffunapp.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Efree web tools, mini games and AI apps, no download needed\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E";
-if (!sub && page.stories) {
-pug_html = pug_html + "\u003Cdialog class=\"mt-km-story\" aria-labelledby=\"km-story-t\"\u003E\u003Cbutton" + (" class=\"mt-km-story-x\""+" type=\"button\""+pug_attr("aria-label", kmUi("close"), true, true)) + "\u003E&times;\u003C\u002Fbutton\u003E\u003Cdiv class=\"mt-km-story-b\"\u003E\u003Cdiv class=\"mt-km-story-ed\"\u003E\u003Ch2 id=\"km-story-t\"\u003E🎬 " + (pug_escape(null == (pug_interp = kmUi("title")) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-km-story-meta\"\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("name")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput class=\"form-control form-control-sm mt-km-story-name\" type=\"text\"\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("author")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-km-story-author\""+" type=\"text\""+pug_attr("placeholder", kmUi("author-ph"), true, true)) + "\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("font")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"form-control form-control-sm mt-km-font\" type=\"button\" data-target=\"all\"\u003E" + (pug_escape(null == (pug_interp = kmUi("font-default")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("size")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cselect class=\"form-control form-control-sm mt-km-size\"\u003E";
-// iterate [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]]
-;(function(){
-  var $$obj = [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]];
-  if ('number' == typeof $$obj.length) {
-      for (var pug_index32 = 0, $$l = $$obj.length; pug_index32 < $$l; pug_index32++) {
-        var z = $$obj[pug_index32];
-pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index32 in $$obj) {
-      $$l++;
-      var z = $$obj[pug_index32];
-pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fselect\u003E\u003C\u002Flabel\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-flow\"\u003E\u003C\u002Fdiv\u003E\u003Col class=\"mt-km-story-lines\"\u003E\u003C\u002Fol\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-pv\"\u003E\u003Ccanvas" + (" class=\"mt-km-comic\""+" role=\"img\""+pug_attr("aria-label", kmUi("comic"), true, true)) + "\u003E\u003C\u002Fcanvas\u003E\u003Cdiv class=\"mt-km-story-hint\"\u003E" + (pug_escape(null == (pug_interp = kmUi("hint-pv")) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"shuffle\"\u003E🎲 " + (pug_escape(null == (pug_interp = kmUi("shuffle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"regen\"\u003E🔄 " + (pug_escape(null == (pug_interp = kmUi("regen")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"copy\"\u003E📋 " + (pug_escape(null == (pug_interp = kmUi("copy")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-dark\" type=\"button\" data-act=\"png\"\u003E🖼️ " + (pug_escape(null == (pug_interp = kmUi("png")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Ctemplate id=\"mt-xfc-tpl\"\u003E\u003Cdiv class=\"mt-xfc-panel\"\u003E";
-pug_mixins["xfc"]();
-pug_html = pug_html + "\u003Cdiv class=\"mt-km-xfc-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-link\" type=\"button\" data-act=\"font-reset\"\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Ftemplate\u003E\u003C\u002Fdialog\u003E";
+if ((!sub || kmStory) && kmMain.stories) {
+pug_mixins["s2Init"]();
 var kmData = {
-  ui: Object.keys(page.story_ui).reduce(function(o, k) { o[k] = kmUi(k); return o; }, {}),
+  ui: Object.keys(kmMain.story_ui).reduce(function(o, k) { o[k] = kmUi(k); return o; }, {}),
   secs: (kmMain.secs || []).map(function(x) { return {key: x.key, name: t(x.name)}; }),
-  groups: (kmMain.groups || []).map(function(g) { return {key: g.key, sec: g.sec, icon: g.icon || "", name: t(g.name)}; }),
-  stories: page.stories.map(function(x) { return {name: t(x.name), steps: x.steps.map(function(st) { return [st[0], t(st[1]), st[2] || "say"]; })}; })
+  groups: (kmMain.groups || []).map(function(g) {
+    var o = {key: g.key, sec: g.sec, icon: g.icon || "", name: t(g.name)};
+    if (kmStory) { o.items = locals.__s2.items(Object.assign({layout: "km"}, g)).map(function(x) { return x.c; }); }
+    return o;
+  }),
+  stories: kmMain.stories.map(function(x) { return {name: t(x.name), steps: x.steps.map(function(st) { return [st[0], t(st[1]), st[2] || "say"]; })}; })
 };
 pug_html = pug_html + "\u003Cscript id=\"km-story-data\" type=\"application\u002Fjson\"\u003E" + (null == (pug_interp = JSON.stringify(kmData).replace(/</g, "\\u003c")) ? "" : pug_interp) + "\u003C\u002Fscript\u003E";
 }
@@ -1374,9 +1394,14 @@ pug_html = pug_html + "\u003Cdiv class=\"d-none\" id=\"mt-cookie\"\u003E\u003Csp
 if (nav) {
 pug_mixins["script"]("/js/user.js");
 }
+if (kmStory) {
+pug_mixins["script"]("/js/symbols/kaomoji-story.js");
+}
+else {
 pug_mixins["symScript"]();
 if (!sub && page.stories) {
 pug_mixins["script"]("/js/symbols/kaomoji-story.js");
+}
 }
 pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
     }.call(this, "Array" in locals_for_with ?
@@ -1437,7 +1462,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.kmMore :
         typeof kmMore !== 'undefined' ? kmMore : undefined, "kmOf" in locals_for_with ?
         locals_for_with.kmOf :
-        typeof kmOf !== 'undefined' ? kmOf : undefined, "kmSubs" in locals_for_with ?
+        typeof kmOf !== 'undefined' ? kmOf : undefined, "kmStory" in locals_for_with ?
+        locals_for_with.kmStory :
+        typeof kmStory !== 'undefined' ? kmStory : undefined, "kmSubs" in locals_for_with ?
         locals_for_with.kmSubs :
         typeof kmSubs !== 'undefined' ? kmSubs : undefined, "kmUi" in locals_for_with ?
         locals_for_with.kmUi :

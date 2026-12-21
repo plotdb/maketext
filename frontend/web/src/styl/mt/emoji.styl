@@ -1,0 +1,237 @@
+// Emoji GIF 產生器 ( /emoji/, src/pug/emoji/index.pug ). 左: 來源與文字, 右: 預覽 / 輸出 / 所有動態效果
+.em-app
+  display: flex
+  min-height: calc(100vh - 56px)
+  background: #f3f4f7
+  font-size: 14px
+  @media (max-width: 767px)
+    flex-direction: column
+
+.em-side
+  width: 340px
+  flex-shrink: 0
+  background: #fff
+  border-right: 1px solid #dde1e6
+  padding: 16px
+  @media (max-width: 767px)
+    width: auto
+    border-right: 0
+    border-bottom: 1px solid #dde1e6
+.em-h1
+  font-size: 20px
+  font-weight: 700
+  margin: 0 0 6px
+  .badge
+    font-size: 11px
+    vertical-align: middle
+.em-label
+  font-size: 12px
+  font-weight: 700
+  color: #667
+  text-transform: uppercase
+  letter-spacing: .04em
+  margin: 14px 0 6px
+
+// emoji 格子
+.em-pick
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr))
+  gap: 2px
+  max-height: 212px
+  overflow-y: auto
+  border: 1px solid #e3e6ea
+  border-radius: 8px
+  padding: 4px
+  button
+    height: 38px
+    border: 2px solid transparent
+    border-radius: 6px
+    background: none
+    padding: 0
+    display: flex
+    align-items: center
+    justify-content: center
+    cursor: pointer
+    &:hover
+      background: #f0f2f5
+    &.active
+      border-color: #2b6cff
+      background: #eef3ff
+    img
+      width: 28px
+      height: 28px
+  .em-none
+    font-weight: 700
+    font-size: 15px
+    color: #445
+.em-upload
+  margin: 8px 0 0
+  cursor: pointer
+.em-hint
+  font-size: 12px
+  color: #889
+  text-align: center
+  margin-top: 4px
+.em-text
+  font-size: 16px
+  resize: vertical
+
+.em-row
+  display: flex
+  align-items: center
+  gap: 8px
+  margin-top: 8px
+  label
+    margin: 0
+    font-size: 13px
+    color: #556
+    white-space: nowrap
+  select
+    width: auto
+    flex-grow: 1
+.em-color
+  width: 34px
+  height: 30px
+  padding: 2px
+  border: 1px solid #ced4da
+  border-radius: 4px
+  background: #fff
+  flex-shrink: 0
+  &.d-none
+    display: none
+
+.em-fonts
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  button
+    border: 1px solid #ced4da
+    background: #fff
+    border-radius: 6px
+    padding: 4px 10px
+    font-size: 16px
+    line-height: 1.3
+    cursor: pointer
+    &.active
+      border-color: #2b6cff
+      background: #eef3ff
+      color: #1a4fd6
+
+.em-main
+  flex-grow: 1
+  min-width: 0
+  padding: 16px 20px 24px
+.em-top
+  display: flex
+  gap: 20px
+  flex-wrap: wrap
+  align-items: flex-start
+
+// 大預覽 ( 棋盤格表示透明 )
+.em-stage
+  flex-shrink: 0
+.em-big
+  width: 256px
+  height: 256px
+  display: block
+  border-radius: 12px
+  background-color: #fff
+  background-image: linear-gradient(45deg, #e9ebef 25%, transparent 25%, transparent 75%, #e9ebef 75%), linear-gradient(45deg, #e9ebef 25%, transparent 25%, transparent 75%, #e9ebef 75%)
+  background-size: 16px 16px
+  background-position: 0 0, 8px 8px
+  box-shadow: 0 1px 3px rgba(0,0,0,.12)
+// 在聊天室裡的大小 ( 32px, 亮 / 暗底 )
+.em-chat
+  display: flex
+  margin-top: 10px
+  border-radius: 10px
+  overflow: hidden
+  box-shadow: 0 1px 3px rgba(0,0,0,.12)
+  > div
+    flex: 1 1 0
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 10px
+    font-size: 12px
+  canvas
+    width: 32px
+    height: 32px
+  .em-chat-l
+    background: #fff
+    color: #1d1c1d
+  .em-chat-d
+    background: #313338
+    color: #dbdee1
+
+.em-out
+  width: 260px
+  flex-grow: 1
+  max-width: 340px
+  .em-label:first-child
+    margin-top: 0
+.em-plat
+  display: flex
+  border: 1px solid #ced4da
+  border-radius: 8px
+  overflow: hidden
+  button
+    flex: 1 1 0
+    border: 0
+    background: #fff
+    padding: 7px 0
+    font-weight: 600
+    cursor: pointer
+    & + button
+      border-left: 1px solid #ced4da
+    &.active
+      background: #1d1c1d
+      color: #fff
+.em-plat-note
+  font-size: 12px
+  color: #778
+  margin: 8px 0 10px
+.em-gif
+  font-weight: 700
+.em-png
+  margin-top: 6px
+.em-status
+  font-size: 12px
+  color: #556
+  margin-top: 8px
+  min-height: 18px
+
+// 所有動態效果
+.em-motions
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr))
+  gap: 10px
+.em-m
+  border: 2px solid transparent
+  border-radius: 10px
+  background: #fff
+  padding: 8px 6px 6px
+  cursor: pointer
+  box-shadow: 0 1px 3px rgba(0,0,0,.1)
+  display: flex
+  flex-direction: column
+  align-items: center
+  &:hover
+    border-color: #c8d3ea
+  &.active
+    border-color: #2b6cff
+    background: #eef3ff
+  canvas
+    width: 96px
+    height: 96px
+  span
+    margin-top: 4px
+    font-size: 13px
+    font-weight: 600
+    color: #334
+  &.d-none
+    display: none
+.em-credit
+  font-size: 12px
+  color: #889
+  margin-top: 24px

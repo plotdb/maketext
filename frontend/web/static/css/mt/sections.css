@@ -2225,6 +2225,125 @@ body:has(.mt-dv-tool) .mt-sym-toast small {
 .mt-km-story .mt-km-story-pv .mt-km-story-hint {
   padding: 6px 0 0;
 }
+.mt-km-story.mt-km-story-page {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  max-width: 1280px;
+  max-height: none;
+  overflow: visible;
+  margin: 24px 16px 8px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+.mt-km-story.mt-km-story-page .mt-km-story-b {
+  overflow: visible;
+}
+.mt-km-story.mt-km-story-page .mt-km-story-ed {
+  padding-top: 20px;
+}
+.mt-km-story.mt-km-story-page .mt-km-story-f {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: rgba(255,255,255,0.96);
+  border-radius: 0 0 14px 14px;
+}
+@media (min-width: 1312px) {
+  .mt-km-story.mt-km-story-page {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (min-width: 992px) {
+  .mt-km-story.mt-km-story-page {
+    height: calc(100vh - var(--km-top, 160px) - 12px);
+    min-height: 460px;
+    overflow: hidden;
+  }
+  .mt-km-story.mt-km-story-page .mt-km-story-b {
+    overflow: hidden;
+  }
+  .mt-km-story.mt-km-story-page .mt-km-story-pv {
+    padding-top: 20px;
+  }
+  .mt-km-story.mt-km-story-page .mt-km-story-f {
+    position: static;
+  }
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) {
+  text-align: left !important;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .subtitle,
+#landing.mt-sym-hero:has(+ .mt-km-story-page) h1,
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .mt-effect-desc {
+  text-align: left !important;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 14px 16px 4px;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner > * {
+  grid-column: 1/-1;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner > .subtitle {
+  grid-column: 1;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner > h1 {
+  grid-column: 2;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .subtitle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .subtitle a {
+  display: block;
+  font-size: 0;
+  color: #888;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .subtitle a:hover {
+  color: #333;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .subtitle .fa {
+  font-size: 20px;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) h1 {
+  font-size: 30px;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) h1 .mt-h1-sub {
+  display: inline;
+  margin: 0 0 0 12px;
+  font-size: 0.6em;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) .mt-effect-desc {
+  max-width: none;
+  margin: 2px 0 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+#landing.mt-sym-hero:has(+ .mt-km-story-page) + .mt-km-story-page {
+  margin-top: 12px;
+}
+@media (min-width: 1201px) {
+  #landing.mt-sym-hero:has(+ .mt-km-story-page) > .inner {
+    padding-right: 290px;
+    min-height: 104px;
+    align-content: center;
+  }
+  #landing.mt-sym-hero:has(+ .mt-km-story-page) .cbad {
+    left: auto;
+    right: max(16px, calc((100% - 1280px) / 2));
+    top: 8px;
+  }
+}
 .mt-art-note {
   font-size: 14px;
   margin: -4px 0 12px;

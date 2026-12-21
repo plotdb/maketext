@@ -12,7 +12,7 @@ h1: {en: "Kaomoji & Text Emoji: Japanese Emoticons to Copy and Paste", zh-tw: "�
 title: {en: "Kaomoji & Text Emoji (◕‿◕) Copy and Paste: 1500+ Text Faces · maketext.io", zh-tw: "顏文字大全 (◍•ᴗ•◍) 可愛表情符號、日系顏文字複製貼上 1500+ · maketext.io", ja: "顔文字 コピペ (๑•̀ㅂ•́)و✧ かわいい顔文字一覧 1500種以上 · maketext.io"}
 desc: {en: "1500+ kaomoji and text emoji ٩(◕‿◕｡)۶ (Japanese emoticons, text faces) sorted by feeling and action: happy (◕‿◕), love (♡˙︶˙♡), crying (╥﹏╥), angry, sorry, thank you, cats, bears, shrug ¯\\_(ツ)_/¯, table flip, lenny face and more. Click to copy and paste into Discord, Instagram or any chat.", zh-tw: "1500 多個顏文字 ٩(◕‿◕｡)۶ 依心情和動作分類: 開心 (◕‿◕)、愛心 (♡˙︶˙♡)、哭哭 (╥﹏╥)、生氣、道歉、謝謝、貓咪、熊熊、聳肩 ¯\\_(ツ)_/¯、翻桌等, 點一下就複製, 貼到 LINE、IG、Discord 都能用.", ja: "嬉しい (◕‿◕)・好き (♡˙︶˙♡)・悲しい (╥﹏╥)・怒り・ごめん・ありがとう・猫・くま・ちゃぶ台返しなど、気持ちや動作別に1500種類以上の顔文字 ٩(◕‿◕｡)۶. クリックするだけでコピーできます."}
 # 子分類頁 /symbols/kaomoji/<sub>/ ( 順序即頂部連結列的順序 ). cats.<sub>: name ( 連結列 ), h1 / title / desc, groups ( 列出哪些分組 ), about
-subs: [happy, love, cute, sad, angry, surprised, greetings, cat, dog, bear, table-flip, shrug, lenny]
+subs: [happy, love, cute, sad, angry, surprised, greetings, cat, dog, bear, table-flip, shrug, lenny, story]
 cats:
   happy:
     name: {en: "Happy", zh-tw: "開心歡樂", ja: "嬉しい・楽しい"}
@@ -2163,6 +2163,30 @@ stories:
       - [celebrate, {en: "Surprise! Happy birthday!", zh-tw: "驚喜! 生日快樂!", ja: "サプライズ! お誕生日おめでとう!"}]
       - [cry, {en: "Happy tears.", zh-tw: "感動到哭", ja: "うれし泣き"}]
       - [hug, {en: "Love you all.", zh-tw: "愛你們", ja: "みんな大好き"}]
+# 顏文字小劇場的獨立頁 ( /symbols/kaomoji/story/, subs 的 story; 不在分類連結列 )
+story_page:
+  name: {en: "Kaomoji Story", zh-tw: "顏文字小劇場", ja: "顔文字劇場"}
+  h1: {en: "Kaomoji Story: Make a Comic with Text Faces", zh-tw: "顏文字小劇場: 用顏文字做漫畫", ja: "顔文字劇場: 顔文字でまんがを作ろう"}
+  title: {en: "Kaomoji Comic Maker (｀・ω・´) Make a Story with Text Faces · maketext.io", zh-tw: "顏文字漫畫產生器 (｀・ω・´) 顏文字小劇場, 做多格漫畫 · maketext.io", ja: "顔文字まんがメーカー (｀・ω・´) 顔文字劇場で4コマを作ろう · maketext.io"}
+  desc: {en: "Turn kaomoji into a comic (≧▽≦) Pick a story or write your own: each panel has kaomoji with speech bubbles, thoughts and narration. Drag and rotate them, choose fonts, then copy the text or download the comic as an image.", zh-tw: "用顏文字做漫畫 (≧▽≦) 隨機劇本或自己寫, 每一格放顏文字配上對話、心聲或旁白, 可以拖動旋轉、換字型, 最後複製文字或下載成圖片.", ja: "顔文字でまんがを作ろう (≧▽≦) ランダムなお話か自分のお話で、コマごとに顔文字とセリフ・心の声・ナレーションを入れられます. ドラッグや回転、フォント選びもできて、テキストのコピーや画像の保存もOK."}
+  # hero 上的一行說明 ( desc 較長, 給搜尋結果用 )
+  lead: {en: "Pick a story or write your own, and turn kaomoji into a comic (≧▽≦)", zh-tw: "挑個劇本或自己寫, 把顏文字變成多格漫畫 (≧▽≦)", ja: "お話を選ぶか自分で書いて、顔文字をまんがにしよう (≧▽≦)"}
+  about:
+    - h: {en: "How the Kaomoji Story works", zh-tw: "顏文字小劇場怎麼玩", ja: "顔文字劇場の遊び方"}
+      p:
+        en: "A story is a row of panels. Each panel has one or more moods, and each mood becomes a kaomoji picked at random from that group, like happy (◕‿◕), crying (╥﹏╥) or angry (╬ Ò﹏Ó). Give every kaomoji a line in a speech bubble 💬, a thought bubble 💭 or a narration box 📜, and the comic on the right updates as you type."
+        zh-tw: "故事是一格一格組成的. 每一格可以有一到多個情緒, 每個情緒會從那一組隨機挑一個顏文字, 例如開心 (◕‿◕)、哭哭 (╥﹏╥)、生氣 (╬ Ò﹏Ó). 每個顏文字都可以說話: 對話泡泡 💬、想法泡泡 💭 或旁白框 📜, 右邊的漫畫會跟著即時更新."
+        ja: "お話はコマの並びでできています. 各コマに気持ちを一つ以上選ぶと、そのグループから顔文字がランダムに選ばれます (嬉しい (◕‿◕)、泣く (╥﹏╥)、怒る (╬ Ò﹏Ó) など). 顔文字ごとにセリフ 💬・心の声 💭・ナレーション 📜 を付けると、右のまんががすぐに更新されます."
+    - h: {en: "Tips", zh-tw: "小技巧", ja: "コツ"}
+      p:
+        en: "Drag the mood chips to reorder the panels. Click a kaomoji to roll another one, or press New kaomoji to reroll them all while keeping your lines. In the comic you can drag a kaomoji, rotate it with the round handle and resize it with the square one."
+        zh-tw: "拖動上方的情緒標籤可以調整順序. 點顏文字換一個, 或按「重新生成顏文字」全部換過, 台詞不變. 漫畫裡的顏文字可以拖動, 拉圓點旋轉, 拉方塊縮放."
+        ja: "気持ちのタグをドラッグするとコマの順番を変えられます. 顔文字をクリックすると別の顔文字に、「顔文字を作り直す」でセリフはそのまま全部入れ替わります. まんがの顔文字はドラッグで移動、丸で回転、四角で大きさを変えられます."
+  faq:
+    - q: {en: "Can I share my kaomoji comic?", zh-tw: "做好的漫畫可以分享嗎?", ja: "作ったまんがはシェアできますか?"}
+      a: {en: "Yes. Download it as a PNG image and post it anywhere, or copy the text version (kaomoji and lines) to paste into a chat.", zh-tw: "可以. 下載成 PNG 圖片就能貼到任何地方, 也可以複製文字版 ( 顏文字加台詞 ) 貼到聊天室.", ja: "はい. PNG 画像として保存してどこにでも投稿できます. テキスト版 (顔文字とセリフ) をコピーしてチャットに貼ることもできます."}
+    - q: {en: "Is it free?", zh-tw: "需要付費或註冊嗎?", ja: "無料ですか?"}
+      a: {en: "Yes, it is free and runs in your browser. No sign-up needed.", zh-tw: "不用, 完全免費, 在瀏覽器裡就能用, 不需要註冊.", ja: "はい、無料でブラウザだけで使えます. 登録も不要です."}
 story_ui:
   open: {en: "Kaomoji Story", zh-tw: "顏文字小劇場", ja: "顔文字劇場"}
   try: {en: "Make your own comic", zh-tw: "做你的顏文字漫畫", ja: "自分のまんがを作る"}

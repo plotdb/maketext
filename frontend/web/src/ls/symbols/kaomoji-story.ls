@@ -1,13 +1,25 @@
-# 顏文字小劇場 ( /symbols/kaomoji/ 主頁, 對話框與資料在 src/pug/symbols/kaomoji.pug, 劇本在 kaomoji.yaml 的 stories )
-#  - 開啟時隨機挑一個劇本: 每一步是 [分組 key, 台詞, 泡泡種類], 顏文字從頁面上該分組 ( #g-<key> ) 的格子隨機挑
+# 顏文字小劇場 ( /symbols/kaomoji/story/, 頁面與資料在 src/pug/symbols/kaomoji.pug, 劇本在 kaomoji.yaml 的 stories )
+#  - 主頁 ( /symbols/kaomoji/ ) 也載入這支, 只畫 hero 右側的示範圖 ( 沒有編輯區, 用一份不放進頁面的空殼代替 )
+#  - 開啟時隨機挑一個劇本: 每一步是 [分組 key, 台詞, 泡泡種類], 顏文字從該分組隨機挑
+#    ( 小劇場頁的資料帶有各組的顏文字 items; 主頁沒帶, 讀頁面上該分組 ( #g-<key> ) 的格子 )
 #  - 左邊編輯: 標題; 情緒流程 ( 拖動排序: pointer events, 手機也能拖; × 刪除; 選單新增 );
 #    每一步: 點顏文字換一個, 泡泡種類 ( 💬 對話 / 💭 想法 / 📜 旁白框 ) 輪流切換, 台詞可以改
 #  - 右邊即時合成多格漫畫 ( canvas, draw-comic ): 每一步一格, 依情緒加背景 ( 集中線 / 網點 / 陰影線 )
 #  - 換個劇本 / 重新生成顏文字 ( 台詞不變 ) / 複製文字 ( 一行一步: 顏文字 + 台詞 ) / 下載漫畫 ( PNG )
 (->
-  if !(dlg = document.querySelector \.mt-km-story) => return
-  if !(btn = document.querySelector \.mt-km-story-btn) => return
-  data = JSON.parse document.getElementById(\km-story-data).textContent
+  if !(data-node = document.getElementById \km-story-data) => return
+  # 頂部的示範圖 ( 主頁 )
+  demo = document.querySelector \.mt-km-demo
+  demo-cv = demo?querySelector \canvas
+  if !(dlg = document.querySelector \.mt-km-story) =>
+    if !demo-cv => return
+    dlg = document.createElement \div
+    dlg.innerHTML = '''
+      <div class="mt-km-story-flow"></div><ol class="mt-km-story-lines"></ol>
+      <input class="mt-km-story-name"><input class="mt-km-story-author">
+      <button class="mt-km-font" data-target="all"></button><select class="mt-km-size"><option value="30" selected></option></select>
+      <canvas class="mt-km-comic"></canvas><div class="mt-km-story-f"></div>'''
+  data = JSON.parse data-node.textContent
   {ui, secs, groups, stories} = data
   gmap = {}
   for g in groups => gmap[g.key] = g
@@ -18,9 +30,6 @@
   font-btn = dlg.querySelector '.mt-km-font[data-target=all]'
   size-sel = dlg.querySelector \.mt-km-size
   cv = dlg.querySelector \.mt-km-comic
-  # 頂部的示範圖 ( 點了也是開啟對話框 )
-  demo = document.querySelector \.mt-km-demo
-  demo-cv = demo?querySelector \canvas
 
   # 泡泡種類, 依序切換
   BUBBLES = <[say think note]>
@@ -28,7 +37,7 @@
 
   # 分組的顏文字 ( 讀頁面上的格子, 第一次用到時才讀 )
   cache = {}
-  items-of = (g) -> cache[g] ?= Array.from(document.querySelectorAll "\#g-#g .mt-sym").map(-> it.dataset.c)
+  items-of = (g) -> cache[g] ?= gmap[g]?items or Array.from(document.querySelectorAll "\#g-#g .mt-sym").map(-> it.dataset.c)
   # 隨機挑一個, 盡量不跟 avoid 一樣
   pick = (g, avoid) ->
     l = items-of g
@@ -104,7 +113,7 @@
     b.setAttribute \aria-expanded, \true
     menu := {m, b}
   dlg.addEventListener \pointerdown, (e) -> if menu and !menu.m.contains(e.target) and !menu.b.contains(e.target) => close-menu!
-  dlg.addEventListener \scroll, (-> if menu and !menu.m.contains(it.target) => close-menu!), true
+  window.addEventListener \scroll, (-> if menu and !menu.m.contains(it.target) => close-menu!), true
   # Esc 先關清單, 不關對話框
   dlg.addEventListener \cancel, (e) -> if menu => e.preventDefault!; close-menu!
 
@@ -602,7 +611,7 @@
       x = PAD + c * (pw + GAP); y = HEAD + r * (PH + GAP)
       draw-panel ctx, x, y, (if full => W - PAD * 2 else pw), PH, s, i, (if opts.ui => hits else null)
     ctx.fillStyle = '#999'; ctx.textAlign = \right; ctx.font = "20px #FONT"
-    ctx.fillText 'maketext.io/symbols/kaomoji', W - PAD, H - FOOT / 2 - 4
+    ctx.fillText 'maketext.io/symbols/kaomoji/story', W - PAD, H - FOOT / 2 - 4
     if opts.ui and (h = sel-hit!) => draw-sel ctx, h
 
   # ---- 預覽上點選顏文字: 拖動 / 旋轉 ( 上方圓點 ) / 縮放 ( 右下角方塊 ) ----
@@ -737,13 +746,13 @@
         a.remove!
         setTimeout (-> URL.revokeObjectURL a.href), 4000
 
+  # 小劇場頁 ( 桌機 ): 卡片高度填滿畫面剩下的部分, 由 css 以 --km-top ( 卡片頂端在頁面上的位置 ) 計算
+  if dlg.classList.contains \mt-km-story-page
+    fit = -> dlg.style.setProperty \--km-top, "#{Math.round dlg.getBoundingClientRect!top + window.scrollY}px"
+    fit!
+    window.addEventListener \resize, fit
+    window.addEventListener \load, fit
   # 頁面載入時就隨機挑一個劇本 ( 示範圖要用 ), 開啟時沿用 ( 保留上次的編輯 )
   shuffle!
   document.fonts?ready.then -> draw!
-  open = -> dlg.showModal!
-  btn.addEventListener \click, open
-  demo?addEventListener \click, open
-  dlg.querySelector(\.mt-km-story-x).addEventListener \click, -> dlg.close!
-  # 點背景關閉
-  dlg.addEventListener \click, (e) -> if e.target == dlg => dlg.close!
 )!
