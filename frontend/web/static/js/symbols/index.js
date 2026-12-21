@@ -466,7 +466,7 @@
       }
     };
     apply = function(){
-      var i$, ref$, len$, ref1$, g, list, that, cls, seen, all, j$, len1$, n, fgs, x;
+      var i$, ref$, len$, ref1$, g, list, that, m, cls, seen, all, j$, len1$, n, fgs, x;
       if (state.group) {
         if (flat) {
           flat.hidden = true;
@@ -475,6 +475,9 @@
         for (i$ = 0, len$ = (ref$ = orig).length; i$ < len$; ++i$) {
           ref1$ = ref$[i$], g = ref1$[0], list = ref1$[1];
           ((that = sorter()) ? list.slice().sort(that) : list).map(fn$);
+          if (m = g.querySelector(':scope > .mt-s2-more')) {
+            g.appendChild(m);
+          }
         }
       } else {
         if (!flat) {

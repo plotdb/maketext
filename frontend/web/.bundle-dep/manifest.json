@@ -814,7 +814,7 @@
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=4b698b863fa0",
+    "url": "/js/symbols/index.js?v=904595cb7b5b",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -835,7 +835,7 @@
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=fc3db214bbb0",
+    "url": "/js/symbols/index.min.js?v=86635e6cd757",
     "refs": [],
     "generations": []
   },
@@ -910,12 +910,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=8c85a1975207",
+    "url": "/css/mt/sections.css?v=37b449b8400f",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=65720955374a",
+    "url": "/css/mt/sections.min.css?v=f8154bc89dee",
     "refs": [],
     "generations": []
   },
@@ -1473,6 +1473,18 @@
   },
   "/css/mt/poster.min.css": {
     "url": "/css/mt/poster.min.css?v=797c76069c9f",
+    "refs": [],
+    "generations": []
+  },
+  "/js/symbols/kaomoji-story.js": {
+    "url": "/js/symbols/kaomoji-story.js?v=2610422d7296",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
+    ],
+    "generations": []
+  },
+  "/js/symbols/kaomoji-story.min.js": {
+    "url": "/js/symbols/kaomoji-story.min.js?v=a8d0d524754f",
     "refs": [],
     "generations": []
   }

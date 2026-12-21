@@ -57,6 +57,9 @@ mixin s2Group(g, level)
             span.mt-s2-c= it.c
             if n && g.layout != "km"
               span.mt-sym-n= n
+        //- g.more: {href, text} 格子最後一格是連到該組獨立頁面的連結 ( 例: 顏文字主頁各組連到子分類頁 )
+        if g.more
+          a.mt-s2-more(href=g.more.href) #{g.more.text} #[i.fa.fa-angle-right]
 
 //- yaml 的 groups ( 包在 .mt-sym-groups 內 )
 mixin s2Groups(list)

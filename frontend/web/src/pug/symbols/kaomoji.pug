@@ -1,17 +1,119 @@
 //- view
 //- 顏文字 /symbols/kaomoji/ ( S2, 資料: src/sections/symbols/kaomoji.yaml ). groups 的 items 是一行一個的多行字串,
 //- 一律以 km layout ( 寬度不一的格子, 見 symbols/_s2.pug ) 畫. 搜尋 / 複製 / 最近複製沿用 symbols/index.ls
+//- 子分類頁 /symbols/kaomoji/<sub>/ ( 例: cry ): 只列 cats.<sub>.groups 指定的分組, title / desc / h1 / about 以 cats.<sub> 覆蓋 page 層的.
+//- 主頁與子頁的頂部都有子分類的連結列
 extends /modules/mt/base.pug
 include /symbols/_mixins.pug
 include /symbols/_s2.pug
+block vars
+  -
+    var kmSubs = page.subs || [], kmCats = page.cats || {}, kmCat = sub ? kmCats[sub] : null;
+    var kmHref = function(k) { return lurl("/symbols/kaomoji/" + (k ? k + "/" : "")); };
+    var kmMain = page;
+    var kmUi = function(k) { return t((page.story_ui || {})[k]); };
+    if (kmCat) {
+      title = t(kmCat.title);
+      description = t(kmCat.desc);
+      var kmGroups = kmCat.groups.map(function(k) { return (page.groups || []).filter(function(g) { return g.key == k; })[0]; }).filter(function(g) { return g; });
+      page = Object.assign({}, page, {h1: kmCat.h1, desc: kmCat.desc, groups: kmGroups, secs: null, about: kmCat.about || null, howto: null, faq: kmCat.faq || null});
+      locals.symUp = {href: kmHref(), name: t(kmMain.name)};
+    }
 block body
-  - var list = (page.groups || []).map(function(g) { return Object.assign({}, g, {layout: g.layout || "km"}); })
+  //- 字型選擇器的 mixin ( 小劇場用 )
+  include @/@xlfont/choose/index.pug
+  //- 主頁: 有子分類頁的組, 格子最後加一個連到子分類頁的連結 ( 一組在好幾個子分類時連到第一個 )
+  -
+    var kmMore = t({en: "More %s kaomoji", "zh-tw": "更多%s顏文字", ja: "%sの顔文字をもっと見る"});
+    var kmOf = function(key) { return sub ? null : kmSubs.filter(function(k) { return kmCats[k].groups.indexOf(key) >= 0; })[0]; };
+    //- 子分類連結列的代表 emoji: 該子分類第一組的 icon
+    var kmIcon = function(k) { var g = (kmMain.groups || []).filter(function(x) { return x.key == kmCats[k].groups[0]; })[0]; return g && g.icon; };
+    var list = (page.groups || []).map(function(g) {
+      var k = kmOf(g.key);
+      return Object.assign({}, g, {layout: g.layout || "km", more: k ? {href: kmHref(k), text: kmMore.replace("%s", lng == "zh-tw" && /^[A-Za-z]/.test(t(kmCats[k].name)) ? " " + t(kmCats[k].name) : t(kmCats[k].name))} : null});
+    });
   +symHero()
+    nav.mt-km-cats(aria-label=t({en: "Kaomoji categories", "zh-tw": "顏文字分類", ja: "顔文字のカテゴリ"}))
+      a(href=kmHref(),class=!sub ? "active" : null)= t({en: "All", "zh-tw": "全部", ja: "すべて"})
+      each k in kmSubs
+        a(href=kmHref(k),class=sub == k ? "active" : null)
+          if kmIcon(k)
+            span.mt-km-i(aria-hidden="true")= kmIcon(k)
+          | #{t(kmCats[k].name)}
+    //- 顏文字小劇場 ( 主頁才有, 要用到所有分組的顏文字 ): 對話框在頁尾, 互動在 src/ls/symbols/kaomoji-story.ls
+    if !sub && page.stories
+      button.btn.btn-dark.mt-km-story-btn(type="button") 🎬 #{kmUi("open")}
+      //- 示範圖: 隨機劇本的前四格 ( 由 script 畫, 桌機才顯示, 在 hero 右側 ), 點了開啟小劇場
+      button.mt-km-demo(type="button",aria-label=kmUi("open"))
+        canvas(width="1080",height="928",aria-hidden="true")
+        span.mt-km-demo-tag ▶ #{kmUi("try")}
   #info: .inner.mt-sym-info.mt-s2-many
     +symBar()
-    +s2Groups(list)
+    if page.secs
+      //- 主頁: 兩層 ( 大類 h2 -> 分組 h3 ), 大類也是 .mt-sym-group ( 搜尋時沒有符合的整個大類藏起來 )
+      .mt-sym-groups
+        each s in page.secs
+          - var sl = list.filter(function(g) { return g.sec == s.key; })
+          if sl.length
+            section.mt-sym-group.mt-km-sec(id="s-" + s.key)
+              h2.mt-sym-gname= t(s.name)
+              each g in sl
+                +s2Group(g, 3)
+    else
+      +s2Groups(list)
     +symSeo()
   +nbr(5)
   include /modules/mt/footer.pug
+  if !sub && page.stories
+    //- 顏文字小劇場: 左邊編輯 ( 標題, 情緒流程: 可拖動排序 / 刪除 / 新增, 每一步: 顏文字 ( 點了換一個 ) / 泡泡種類 / 台詞 ),
+    //- 右邊即時合成多格漫畫 ( canvas, 可下載 PNG )
+    dialog.mt-km-story(aria-labelledby="km-story-t")
+      //- 關閉: 浮在右上角 ( 右邊的漫畫預覽會頂到最上面 )
+      button.mt-km-story-x(type="button",aria-label=kmUi("close")) &times;
+      .mt-km-story-b
+        .mt-km-story-ed
+          h2#km-story-t 🎬 #{kmUi("title")}
+          .mt-km-story-meta
+            label
+              span= kmUi("name")
+              input.form-control.form-control-sm.mt-km-story-name(type="text")
+            label
+              span= kmUi("author")
+              input.form-control.form-control-sm.mt-km-story-author(type="text",placeholder=kmUi("author-ph"))
+            //- 整份漫畫的字型 ( 標題與所有泡泡 ); 個別泡泡的字型在每一步的 Aa
+            label
+              span= kmUi("font")
+              button.form-control.form-control-sm.mt-km-font(type="button",data-target="all")= kmUi("font-default")
+            //- 泡泡的字級 ( 整份共用 )
+            label
+              span= kmUi("size")
+              select.form-control.form-control-sm.mt-km-size
+                each z in [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]]
+                  option(value=z[0],selected=z[0] == 30)= kmUi(z[1])
+          .mt-km-story-flow
+          ol.mt-km-story-lines
+        .mt-km-story-pv
+          canvas.mt-km-comic(role="img",aria-label=kmUi("comic"))
+          .mt-km-story-hint= kmUi("hint-pv")
+      .mt-km-story-f
+        button.btn.btn-sm.btn-outline-dark(type="button",data-act="shuffle") 🎲 #{kmUi("shuffle")}
+        button.btn.btn-sm.btn-outline-dark(type="button",data-act="regen") 🔄 #{kmUi("regen")}
+        button.btn.btn-sm.btn-outline-dark(type="button",data-act="copy") 📋 #{kmUi("copy")}
+        button.btn.btn-sm.btn-dark(type="button",data-act="png") 🖼️ #{kmUi("png")}
+      //- 字型選擇器 ( @xlfont/choose, 同 poster ), 第一次打開時複製進對話框裡的遮罩 ( 要在對話框裡, 才會在 dialog 的上層 )
+      template#mt-xfc-tpl: .mt-xfc-panel
+        +xfc
+        .mt-km-xfc-f
+          button.btn.btn-sm.btn-link(type="button",data-act="font-reset")
+    -
+      var kmData = {
+        ui: Object.keys(page.story_ui).reduce(function(o, k) { o[k] = kmUi(k); return o; }, {}),
+        secs: (kmMain.secs || []).map(function(x) { return {key: x.key, name: t(x.name)}; }),
+        groups: (kmMain.groups || []).map(function(g) { return {key: g.key, sec: g.sec, icon: g.icon || "", name: t(g.name)}; }),
+        stories: page.stories.map(function(x) { return {name: t(x.name), steps: x.steps.map(function(st) { return [st[0], t(st[1]), st[2] || "say"]; })}; })
+      };
+    script#km-story-data(type="application/json")!= JSON.stringify(kmData).replace(/</g, "\\u003c")
 block script
   +symScript()
+  if !sub && page.stories
+    +script("/js/symbols/kaomoji-story.js")

@@ -256,6 +256,8 @@
         groups-box.classList.remove \is-flat
         for [g, list] in orig
           (if sorter! => list.slice!.sort(that) else list).map -> g.appendChild it
+          # 連到獨立頁面的連結 ( symbols/_s2.pug 的 g.more ) 保持在最後一格
+          if (m = g.querySelector ':scope > .mt-s2-more') => g.appendChild m
       else
         if !flat
           flat := document.createElement \section

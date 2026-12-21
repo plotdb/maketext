@@ -260,6 +260,22 @@ body:has(.mt-sym-recent)
   .mt-sym-spy-x
     color: #888
     font-size: 13px
+  // 兩層的頁面: 大類名稱 ( 不是連結 ). 手機是橫向列裡的一個標籤
+  .mt-sym-spy-h
+    flex-shrink: 0
+    align-self: center
+    padding: 0 2px 0 8px
+    color: #888
+    font-size: 12px
+    font-weight: bold
+    white-space: nowrap
+  @media(min-width: 992px)
+    .mt-sym-spy-h
+      display: block
+      padding: 14px 12px 4px
+      border-left: 2px solid #e2e5e8
+      text-transform: uppercase
+      letter-spacing: .04em
   // 分類前面的代表符號 ( emoji 等 )
   .mt-sym-spy-i
     margin-right: 6px

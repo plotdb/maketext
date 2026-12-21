@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, list, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, kmCat, kmCats, kmData, kmGroups, kmHref, kmIcon, kmMain, kmMore, kmOf, kmSubs, kmUi, libLoader, list, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -82,6 +82,10 @@ var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym
 pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-sym-hero mt-cbad-mini\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E";
+if (locals.symUp) {
+pug_html = pug_html + "\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", locals.symUp.href, true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = locals.symUp.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E";
+}
+else
 if (page.key != "index") {
 pug_html = pug_html + "\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", lurl("/" + section + "/"), true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = S.ui("section")) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E";
 }
@@ -102,7 +106,12 @@ pug_mixins["symBar"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym, bs = S.blocks()
-var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon}; })
+var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon, sec: g.sec}; })
+if (page.secs) {
+  var secName = {}, last = null;
+  page.secs.forEach(function(s) { secName[s.key] = t(s.name); });
+  links = links.reduce(function(a, l) { if (l.sec && l.sec != last && secName[l.sec]) a.push({head: secName[l.sec]}); last = l.sec; a.push(l); return a; }, []);
+}
 pug_html = pug_html + "\u003Cdiv class=\"mt-sym-bar\"\u003E\u003Cdiv" + (" class=\"mt-sym-ctrl\""+pug_attr("hidden", true, true, true)+pug_attr("data-none", S.ui("noFind"), true, true)) + "\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-sym-find\""+" type=\"search\""+pug_attr("placeholder", S.ui("find"), true, true)+pug_attr("aria-label", S.ui("find"), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cdiv" + (" class=\"btn-group btn-group-sm\""+" role=\"group\""+pug_attr("aria-label", S.ui("sort"), true, true)) + "\u003E\u003Cbutton class=\"btn btn-outline-dark active\" type=\"button\" data-sort=\"style\" aria-pressed=\"true\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byStyle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"code\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byCode")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-outline-dark\" type=\"button\" data-sort=\"name\" aria-pressed=\"false\"\u003E" + (pug_escape(null == (pug_interp = S.ui("byName")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym-ctrl-g\" type=\"button\" role=\"switch\" aria-checked=\"true\"\u003E\u003Cspan class=\"switch on\"\u003E\u003C\u002Fspan\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = S.ui("group")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
 if (block) {
 block && block();
@@ -116,22 +125,32 @@ pug_html = pug_html + "\u003Cnav" + (" class=\"mt-sym-spy\""+pug_attr("aria-labe
   if ('number' == typeof $$obj.length) {
       for (var pug_index0 = 0, $$l = $$obj.length; pug_index0 < $$l; pug_index0++) {
         var l = $$obj[pug_index0];
+if (l.head) {
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-h\"\u003E" + (pug_escape(null == (pug_interp = l.head) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+else {
 pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E";
 if (l.icon) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = l.icon) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 pug_html = pug_html + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
       }
   } else {
     var $$l = 0;
     for (var pug_index0 in $$obj) {
       $$l++;
       var l = $$obj[pug_index0];
+if (l.head) {
+pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-h\"\u003E" + (pug_escape(null == (pug_interp = l.head) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+else {
 pug_html = pug_html + "\u003Ca" + (pug_attr("href", "#" + l.id, true, true)) + "\u003E";
 if (l.icon) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-spy-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = l.icon) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
 }
 pug_html = pug_html + (pug_escape(null == (pug_interp = l.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
     }
   }
 }).call(this);
@@ -632,6 +651,9 @@ pug_html = pug_html + "\u003C\u002Fbutton\u003E";
   }
 }).call(this);
 
+if (g.more) {
+pug_html = pug_html + "\u003Ca" + (" class=\"mt-s2-more\""+pug_attr("href", g.more.href, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = g.more.text) ? "" : pug_interp)) + " \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fa\u003E";
+}
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fsection\u003E";
 }
 };
@@ -946,6 +968,17 @@ pug_mixins["x-icon"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_html = pug_html + "\u003Csvg class=\"mt-x-icon\" viewBox=\"0 0 24 24\" width=\"0.9em\" height=\"0.9em\"\u003E\u003Cpath fill=\"currentColor\" d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"\u003E\u003C\u002Fpath\u003E\u003C\u002Fsvg\u003E";
 };
+var kmSubs = page.subs || [], kmCats = page.cats || {}, kmCat = sub ? kmCats[sub] : null;
+var kmHref = function(k) { return lurl("/symbols/kaomoji/" + (k ? k + "/" : "")); };
+var kmMain = page;
+var kmUi = function(k) { return t((page.story_ui || {})[k]); };
+if (kmCat) {
+  title = t(kmCat.title);
+  description = t(kmCat.desc);
+  var kmGroups = kmCat.groups.map(function(k) { return (page.groups || []).filter(function(g) { return g.key == k; })[0]; }).filter(function(g) { return g; });
+  page = Object.assign({}, page, {h1: kmCat.h1, desc: kmCat.desc, groups: kmGroups, secs: null, about: kmCat.about || null, howto: null, faq: kmCat.faq || null});
+  locals.symUp = {href: kmHref(), name: t(kmMain.name)};
+}
 var pageUrl = url
 pug_html = pug_html + "\u003Chead prefix=\"og: http:\u002F\u002Fogp.me\u002Fns#\"\u003E";
 if (!debug) {
@@ -1151,11 +1184,126 @@ pug_mixins["script"]([
   ], {pack: true});
 pug_html = pug_html + "\u003C\u002Ftemplate\u003E";
 }
-var list = (page.groups || []).map(function(g) { return Object.assign({}, g, {layout: g.layout || "km"}); })
-pug_mixins["symHero"]();
+pug_mixins["xfc"] = pug_interp = function(){
+var block = (this && this.block), attributes = (this && this.attributes) || {};
+pug_html = pug_html + "\u003Cdiv class=\"xfc toolbar d-flex flex-column h-100\"\u003E\u003Cdiv class=\"xfc-head d-flex px-3 py-2 border-bottom\"\u003E\u003Cdiv class=\"mr-2 text-left\"\u003E\u003Cdiv" + (" class=\"text-muted\""+" style=\"font-size:12px\""+pug_attr("t", true, true, true)) + "\u003ECategory\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown\"\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary dropdown-toggle text-capitalize\" ld=\"cur-cat\" style=\"min-width:5em\" data-toggle=\"dropdown\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown-menu shadow-sm\" style=\"max-height:50vh;overscroll-behavior:contain;overflow-y:scroll\"\u003E\u003Cdiv class=\"dropdown-item text-capitalize\" ld-each=\"category\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mr-2 text-left\"\u003E\u003Cdiv" + (" class=\"text-muted\""+" style=\"font-size:12px\""+pug_attr("t", true, true, true)) + "\u003ESubset\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown mr-2\"\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary dropdown-toggle text-capitalize\" ld=\"cur-subset\" style=\"min-width:5em\" data-toggle=\"dropdown\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"dropdown-menu shadow-sm\" style=\"max-height:50vh;overscroll-behavior:contain;overflow-y:scroll\"\u003E\u003Cdiv class=\"dropdown-item text-capitalize\" ld-each=\"subset\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"flex-grow-1 text-left\"\u003E\u003Cdiv" + (" class=\"text-muted\""+" style=\"font-size:12px\""+pug_attr("t", true, true, true)) + "\u003EName\u003C\u002Fdiv\u003E\u003Cinput class=\"form-control form-control-sm\" ld=\"search\" placeholder=\"Search...\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"text-nowrap\"\u003E\u003Cdiv class=\"text-muted\" style=\"font-size:12px\"\u003E&nbsp;\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"btn btn-sm btn-text mx-2\""+pug_attr("t", true, true, true)) + "\u003Eor\u003C\u002Fdiv\u003E\u003Cdiv class=\"btn btn-sm btn-outline-secondary btn-upload\" ld=\"upload-button\"\u003E\u003Cspan" + (pug_attr("t", true, true, true)) + "\u003EUse Your Own Font\u003C\u002Fspan\u003E\u003Cinput type=\"file\" ld=\"upload\"\u003E\u003Ci class=\"i-lock ml-2\"\u003E\u003C\u002Fi\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"ml-2\"\u003E\u003Cdiv class=\"text-muted\" style=\"font-size:12px\"\u003E&nbsp;\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"btn btn-sm btn-outline-secondary\""+pug_attr("t", true, true, true)+" ld=\"cancel\"") + "\u003ECancel\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"xfc-content flex-grow-1\" style=\"overflow-y:hidden\"\u003E\u003Cdiv ld=\"font-list\" style=\"max-height:100%\"\u003E\u003Cdiv class=\"xfc-font\" ld-each=\"font\"\u003E\u003Cdiv class=\"preview\" ld=\"preview\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"name\" ld=\"name\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+block && block();
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+};
+var kmMore = t({en: "More %s kaomoji", "zh-tw": "更多%s顏文字", ja: "%sの顔文字をもっと見る"});
+var kmOf = function(key) { return sub ? null : kmSubs.filter(function(k) { return kmCats[k].groups.indexOf(key) >= 0; })[0]; };
+//- 子分類連結列的代表 emoji: 該子分類第一組的 icon
+var kmIcon = function(k) { var g = (kmMain.groups || []).filter(function(x) { return x.key == kmCats[k].groups[0]; })[0]; return g && g.icon; };
+var list = (page.groups || []).map(function(g) {
+  var k = kmOf(g.key);
+  return Object.assign({}, g, {layout: g.layout || "km", more: k ? {href: kmHref(k), text: kmMore.replace("%s", lng == "zh-tw" && /^[A-Za-z]/.test(t(kmCats[k].name)) ? " " + t(kmCats[k].name) : t(kmCats[k].name))} : null});
+});
+pug_mixins["symHero"].call({
+block: function(){
+pug_html = pug_html + "\u003Cnav" + (" class=\"mt-km-cats\""+pug_attr("aria-label", t({en: "Kaomoji categories", "zh-tw": "顏文字分類", ja: "顔文字のカテゴリ"}), true, true)) + "\u003E\u003Ca" + (pug_attr("class", pug_classes([!sub ? "active" : null], [true]), false, true)+pug_attr("href", kmHref(), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t({en: "All", "zh-tw": "全部", ja: "すべて"})) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+// iterate kmSubs
+;(function(){
+  var $$obj = kmSubs;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index28 = 0, $$l = $$obj.length; pug_index28 < $$l; pug_index28++) {
+        var k = $$obj[pug_index28];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([sub == k ? "active" : null], [true]), false, true)+pug_attr("href", kmHref(k), true, true)) + "\u003E";
+if (kmIcon(k)) {
+pug_html = pug_html + "\u003Cspan class=\"mt-km-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = kmIcon(k)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = t(kmCats[k].name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index28 in $$obj) {
+      $$l++;
+      var k = $$obj[pug_index28];
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([sub == k ? "active" : null], [true]), false, true)+pug_attr("href", kmHref(k), true, true)) + "\u003E";
+if (kmIcon(k)) {
+pug_html = pug_html + "\u003Cspan class=\"mt-km-i\" aria-hidden=\"true\"\u003E" + (pug_escape(null == (pug_interp = kmIcon(k)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + (pug_escape(null == (pug_interp = t(kmCats[k].name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fnav\u003E";
+if (!sub && page.stories) {
+pug_html = pug_html + "\u003Cbutton class=\"btn btn-dark mt-km-story-btn\" type=\"button\"\u003E🎬 " + (pug_escape(null == (pug_interp = kmUi("open")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton" + (" class=\"mt-km-demo\""+" type=\"button\""+pug_attr("aria-label", kmUi("open"), true, true)) + "\u003E\u003Ccanvas width=\"1080\" height=\"928\" aria-hidden=\"true\"\u003E\u003C\u002Fcanvas\u003E\u003Cspan class=\"mt-km-demo-tag\"\u003E▶ " + (pug_escape(null == (pug_interp = kmUi("try")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E";
+}
+}
+});
 pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info mt-s2-many\"\u003E";
 pug_mixins["symBar"]();
+if (page.secs) {
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-groups\"\u003E";
+// iterate page.secs
+;(function(){
+  var $$obj = page.secs;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index29 = 0, $$l = $$obj.length; pug_index29 < $$l; pug_index29++) {
+        var s = $$obj[pug_index29];
+var sl = list.filter(function(g) { return g.sec == s.key; })
+if (sl.length) {
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group mt-km-sec\""+pug_attr("id", "s-" + s.key, true, true)) + "\u003E\u003Ch2 class=\"mt-sym-gname\"\u003E" + (pug_escape(null == (pug_interp = t(s.name)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E";
+// iterate sl
+;(function(){
+  var $$obj = sl;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index30 = 0, $$l = $$obj.length; pug_index30 < $$l; pug_index30++) {
+        var g = $$obj[pug_index30];
+pug_mixins["s2Group"](g, 3);
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index30 in $$obj) {
+      $$l++;
+      var g = $$obj[pug_index30];
+pug_mixins["s2Group"](g, 3);
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fsection\u003E";
+}
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index29 in $$obj) {
+      $$l++;
+      var s = $$obj[pug_index29];
+var sl = list.filter(function(g) { return g.sec == s.key; })
+if (sl.length) {
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group mt-km-sec\""+pug_attr("id", "s-" + s.key, true, true)) + "\u003E\u003Ch2 class=\"mt-sym-gname\"\u003E" + (pug_escape(null == (pug_interp = t(s.name)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E";
+// iterate sl
+;(function(){
+  var $$obj = sl;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index31 = 0, $$l = $$obj.length; pug_index31 < $$l; pug_index31++) {
+        var g = $$obj[pug_index31];
+pug_mixins["s2Group"](g, 3);
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index31 in $$obj) {
+      $$l++;
+      var g = $$obj[pug_index31];
+pug_mixins["s2Group"](g, 3);
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fsection\u003E";
+}
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E";
+}
+else {
 pug_mixins["s2Groups"](list);
+}
 pug_mixins["symSeo"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](5);
@@ -1164,6 +1312,37 @@ pug_mixins["x-icon"]();
 pug_html = pug_html + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"col-sm\"\u003E\u003Ch1\u003E\u003Csmall\u003EPartner Sites\u003C\u002Fsmall\u003E\u003C\u002Fh1\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Floading.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E loading.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Floader\u002Fcloudy.gif\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Eanimated icons and spinner service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2 d-none\"\u003E\u003Ca href=\"https:\u002F\u002Fmakeweb.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makeweb.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakeweb.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ereal-time collaborative web design service\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakechart.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makechart.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Frose.png\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Emake chart online for free\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmakecolor.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E makecolor.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmakecolor.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ecolor palette generator with 3000+ free palettes\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Fmemelab.cc\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E memelab.cc \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Fmemelab.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Ememe generator with 200+ popular templates\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mb-2\"\u003E\u003Ca href=\"https:\u002F\u002Ffunapp.io\"\u003E\u003Ci class=\"fa fa-external-link\"\u003E\u003C\u002Fi\u003E funapp.io \u003Cimg src=\"\u002Fassets\u002Fimg\u002Flanding\u002Ffunapp.svg\" width=\"24\" height=\"24\" alt=\"\"\u003E\u003C\u002Fa\u003E\u003Cdiv class=\"ml-3\"\u003Efree web tools, mini games and AI apps, no download needed\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 pug_mixins["nbr"](2);
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cscript\u003EArray.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });\u003C\u002Fscript\u003E";
+if (!sub && page.stories) {
+pug_html = pug_html + "\u003Cdialog class=\"mt-km-story\" aria-labelledby=\"km-story-t\"\u003E\u003Cbutton" + (" class=\"mt-km-story-x\""+" type=\"button\""+pug_attr("aria-label", kmUi("close"), true, true)) + "\u003E&times;\u003C\u002Fbutton\u003E\u003Cdiv class=\"mt-km-story-b\"\u003E\u003Cdiv class=\"mt-km-story-ed\"\u003E\u003Ch2 id=\"km-story-t\"\u003E🎬 " + (pug_escape(null == (pug_interp = kmUi("title")) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-km-story-meta\"\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("name")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput class=\"form-control form-control-sm mt-km-story-name\" type=\"text\"\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("author")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cinput" + (" class=\"form-control form-control-sm mt-km-story-author\""+" type=\"text\""+pug_attr("placeholder", kmUi("author-ph"), true, true)) + "\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("font")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cbutton class=\"form-control form-control-sm mt-km-font\" type=\"button\" data-target=\"all\"\u003E" + (pug_escape(null == (pug_interp = kmUi("font-default")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Flabel\u003E\u003Clabel\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = kmUi("size")) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003Cselect class=\"form-control form-control-sm mt-km-size\"\u003E";
+// iterate [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]]
+;(function(){
+  var $$obj = [[24, "size-s"], [30, "size-m"], [36, "size-l"], [44, "size-xl"]];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index32 = 0, $$l = $$obj.length; pug_index32 < $$l; pug_index32++) {
+        var z = $$obj[pug_index32];
+pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index32 in $$obj) {
+      $$l++;
+      var z = $$obj[pug_index32];
+pug_html = pug_html + "\u003Coption" + (pug_attr("value", z[0], true, true)+pug_attr("selected", z[0] == 30, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = kmUi(z[1])) ? "" : pug_interp)) + "\u003C\u002Foption\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fselect\u003E\u003C\u002Flabel\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-flow\"\u003E\u003C\u002Fdiv\u003E\u003Col class=\"mt-km-story-lines\"\u003E\u003C\u002Fol\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-pv\"\u003E\u003Ccanvas" + (" class=\"mt-km-comic\""+" role=\"img\""+pug_attr("aria-label", kmUi("comic"), true, true)) + "\u003E\u003C\u002Fcanvas\u003E\u003Cdiv class=\"mt-km-story-hint\"\u003E" + (pug_escape(null == (pug_interp = kmUi("hint-pv")) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-km-story-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"shuffle\"\u003E🎲 " + (pug_escape(null == (pug_interp = kmUi("shuffle")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"regen\"\u003E🔄 " + (pug_escape(null == (pug_interp = kmUi("regen")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-outline-dark\" type=\"button\" data-act=\"copy\"\u003E📋 " + (pug_escape(null == (pug_interp = kmUi("copy")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"btn btn-sm btn-dark\" type=\"button\" data-act=\"png\"\u003E🖼️ " + (pug_escape(null == (pug_interp = kmUi("png")) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Ctemplate id=\"mt-xfc-tpl\"\u003E\u003Cdiv class=\"mt-xfc-panel\"\u003E";
+pug_mixins["xfc"]();
+pug_html = pug_html + "\u003Cdiv class=\"mt-km-xfc-f\"\u003E\u003Cbutton class=\"btn btn-sm btn-link\" type=\"button\" data-act=\"font-reset\"\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Ftemplate\u003E\u003C\u002Fdialog\u003E";
+var kmData = {
+  ui: Object.keys(page.story_ui).reduce(function(o, k) { o[k] = kmUi(k); return o; }, {}),
+  secs: (kmMain.secs || []).map(function(x) { return {key: x.key, name: t(x.name)}; }),
+  groups: (kmMain.groups || []).map(function(g) { return {key: g.key, sec: g.sec, icon: g.icon || "", name: t(g.name)}; }),
+  stories: page.stories.map(function(x) { return {name: t(x.name), steps: x.steps.map(function(st) { return [st[0], t(st[1]), st[2] || "say"]; })}; })
+};
+pug_html = pug_html + "\u003Cscript id=\"km-story-data\" type=\"application\u002Fjson\"\u003E" + (null == (pug_interp = JSON.stringify(kmData).replace(/</g, "\\u003c")) ? "" : pug_interp) + "\u003C\u002Fscript\u003E";
+}
 pug_mixins["script"]([
       "/assets/vendor/jquery/1.10.2/jquery.min.js",
       "/assets/vendor/popper/1.12.5/index.js",
@@ -1196,6 +1375,9 @@ if (nav) {
 pug_mixins["script"]("/js/user.js");
 }
 pug_mixins["symScript"]();
+if (!sub && page.stories) {
+pug_mixins["script"]("/js/symbols/kaomoji-story.js");
+}
 pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
     }.call(this, "Array" in locals_for_with ?
         locals_for_with.Array :
@@ -1237,7 +1419,29 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.gaIds :
         typeof gaIds !== 'undefined' ? gaIds : undefined, "hashfile" in locals_for_with ?
         locals_for_with.hashfile :
-        typeof hashfile !== 'undefined' ? hashfile : undefined, "libLoader" in locals_for_with ?
+        typeof hashfile !== 'undefined' ? hashfile : undefined, "kmCat" in locals_for_with ?
+        locals_for_with.kmCat :
+        typeof kmCat !== 'undefined' ? kmCat : undefined, "kmCats" in locals_for_with ?
+        locals_for_with.kmCats :
+        typeof kmCats !== 'undefined' ? kmCats : undefined, "kmData" in locals_for_with ?
+        locals_for_with.kmData :
+        typeof kmData !== 'undefined' ? kmData : undefined, "kmGroups" in locals_for_with ?
+        locals_for_with.kmGroups :
+        typeof kmGroups !== 'undefined' ? kmGroups : undefined, "kmHref" in locals_for_with ?
+        locals_for_with.kmHref :
+        typeof kmHref !== 'undefined' ? kmHref : undefined, "kmIcon" in locals_for_with ?
+        locals_for_with.kmIcon :
+        typeof kmIcon !== 'undefined' ? kmIcon : undefined, "kmMain" in locals_for_with ?
+        locals_for_with.kmMain :
+        typeof kmMain !== 'undefined' ? kmMain : undefined, "kmMore" in locals_for_with ?
+        locals_for_with.kmMore :
+        typeof kmMore !== 'undefined' ? kmMore : undefined, "kmOf" in locals_for_with ?
+        locals_for_with.kmOf :
+        typeof kmOf !== 'undefined' ? kmOf : undefined, "kmSubs" in locals_for_with ?
+        locals_for_with.kmSubs :
+        typeof kmSubs !== 'undefined' ? kmSubs : undefined, "kmUi" in locals_for_with ?
+        locals_for_with.kmUi :
+        typeof kmUi !== 'undefined' ? kmUi : undefined, "libLoader" in locals_for_with ?
         locals_for_with.libLoader :
         typeof libLoader !== 'undefined' ? libLoader : undefined, "list" in locals_for_with ?
         locals_for_with.list :

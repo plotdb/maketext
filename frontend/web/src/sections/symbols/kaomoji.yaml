@@ -8,11 +8,179 @@ cat: face
 word: {en: "Kaomoji", zh-tw: "顏文字", ja: "顔文字"}
 sample: "(◕‿◕) ٩(◕‿◕｡)۶ (｡•̀ᴗ-)✧ ʕ•ᴥ•ʔ"
 name: {en: "Kaomoji", zh-tw: "顏文字", ja: "顔文字"}
-h1: {en: "Kaomoji: Japanese Emoticons to Copy and Paste", zh-tw: "顏文字大全: 可愛日系顏文字複製", ja: "顔文字一覧: かわいい顔文字をコピペ"}
-title: {en: "Kaomoji (◕‿◕) Copy and Paste: 1000+ Japanese Emoticons · maketext.io", zh-tw: "顏文字大全 (◍•ᴗ•◍) 可愛日系顏文字複製貼上 1000+ · maketext.io", ja: "顔文字 コピペ (๑•̀ㅂ•́)و✧ かわいい顔文字一覧 1000種以上 · maketext.io"}
-desc: {en: "1000+ kaomoji (Japanese emoticons) sorted by feeling and action: happy, love, sad, angry, sorry, thank you, cats, bears, table flip and more. Click to copy.", zh-tw: "上千個依心情和動作分類的顏文字: 開心、愛心、難過、生氣、道歉、謝謝、貓咪、熊熊、翻桌等, 點一下就複製.", ja: "嬉しい・好き・悲しい・怒り・ごめん・ありがとう・猫・くま・ちゃぶ台返しなど、気持ちや動作別に1000種類以上の顔文字. クリックするだけでコピーできます."}
+h1: {en: "Kaomoji & Text Emoji: Japanese Emoticons to Copy and Paste", zh-tw: "顏文字大全: 可愛日系顏文字複製", ja: "顔文字一覧: かわいい顔文字をコピペ"}
+title: {en: "Kaomoji & Text Emoji (◕‿◕) Copy and Paste: 1500+ Text Faces · maketext.io", zh-tw: "顏文字大全 (◍•ᴗ•◍) 可愛表情符號、日系顏文字複製貼上 1500+ · maketext.io", ja: "顔文字 コピペ (๑•̀ㅂ•́)و✧ かわいい顔文字一覧 1500種以上 · maketext.io"}
+desc: {en: "1500+ kaomoji and text emoji ٩(◕‿◕｡)۶ (Japanese emoticons, text faces) sorted by feeling and action: happy (◕‿◕), love (♡˙︶˙♡), crying (╥﹏╥), angry, sorry, thank you, cats, bears, shrug ¯\\_(ツ)_/¯, table flip, lenny face and more. Click to copy and paste into Discord, Instagram or any chat.", zh-tw: "1500 多個顏文字 ٩(◕‿◕｡)۶ 依心情和動作分類: 開心 (◕‿◕)、愛心 (♡˙︶˙♡)、哭哭 (╥﹏╥)、生氣、道歉、謝謝、貓咪、熊熊、聳肩 ¯\\_(ツ)_/¯、翻桌等, 點一下就複製, 貼到 LINE、IG、Discord 都能用.", ja: "嬉しい (◕‿◕)・好き (♡˙︶˙♡)・悲しい (╥﹏╥)・怒り・ごめん・ありがとう・猫・くま・ちゃぶ台返しなど、気持ちや動作別に1500種類以上の顔文字 ٩(◕‿◕｡)۶. クリックするだけでコピーできます."}
+# 子分類頁 /symbols/kaomoji/<sub>/ ( 順序即頂部連結列的順序 ). cats.<sub>: name ( 連結列 ), h1 / title / desc, groups ( 列出哪些分組 ), about
+subs: [happy, love, cute, sad, angry, surprised, greetings, cat, dog, bear, table-flip, shrug, lenny]
+cats:
+  happy:
+    name: {en: "Happy", zh-tw: "開心歡樂", ja: "嬉しい・楽しい"}
+    groups: [joy, laugh, dance, cheer, celebrate]
+    h1: {en: "Happy Kaomoji: Joyful Text Faces to Copy and Paste", zh-tw: "開心顏文字: 歡樂、大笑、跳舞顏文字複製", ja: "嬉しい顔文字: 喜び・爆笑・ノリノリ顔文字をコピペ"}
+    title: {en: "Happy Kaomoji (≧▽≦) Copy and Paste: Joy, Laughing, Dancing · maketext.io", zh-tw: "開心顏文字 (≧▽≦) 歡樂、大笑、跳舞、慶祝顏文字複製貼上 · maketext.io", ja: "嬉しい顔文字 (≧▽≦) 喜び・爆笑・踊る・お祝い顔文字コピペ · maketext.io"}
+    desc: {en: "Happy kaomoji for every good mood: smiling (◕‿◕), laughing (≧▽≦), dancing ヽ(⌐■_■)ノ♪, cheering ٩(ˊᗜˋ*)و and birthday wishes (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧. Click to copy.", zh-tw: "各種好心情的顏文字: 微笑 (◕‿◕)、大笑 (≧▽≦)、跳舞、加油 ٩(ˊᗜˋ*)و、生日快樂 (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧, 點一下就複製.", ja: "笑顔 (◕‿◕)・爆笑 (≧▽≦)・ノリノリ・応援 ٩(ˊᗜˋ*)و・お祝い (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ など、楽しい気分の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Happy Kaomoji", zh-tw: "開心顏文字", ja: "嬉しい顔文字"}
+        p:
+          en: "Happy kaomoji usually have curved eyes like ^ ^, ◕ ◕ or ≧ ≦ and a wide mouth (▽, ∀, ‿). Raised arms (＼ ／, ٩ ۶, ヽ ﾉ) make the face look excited, and sparkles ✧ or stars ☆ add a party feeling. Use a small smile (◕‿◕) for a friendly reply and a big one ヽ(*⌒▽⌒*)ﾉ when you are really excited."
+          zh-tw: "開心的顏文字通常是彎彎的眼睛 ( ^ ^、◕ ◕、≧ ≦ ) 加上張大的嘴 ( ▽、∀、‿ ). 舉起雙手 ( ＼ ／、٩ ۶、ヽ ﾉ ) 看起來更興奮, 加上 ✧ 或 ☆ 就有派對的感覺. 一般回覆用小小的微笑 (◕‿◕), 真的很開心時用 ヽ(*⌒▽⌒*)ﾉ."
+          ja: "嬉しい顔文字は ^ ^ や ◕ ◕、≧ ≦ のような笑った目と、▽ ∀ ‿ などの大きな口が基本. ＼ ／ や ٩ ۶、ヽ ﾉ で両手を上げると盛り上がった感じに、✧ や ☆ を付けるとお祝いムードになります."
+  love:
+    name: {en: "Love & Hugs", zh-tw: "愛心溫馨", ja: "好き・ハグ"}
+    groups: [love, kiss, hug, shy, friends]
+    h1: {en: "Love Kaomoji: Hearts, Hugs and Kisses to Copy and Paste", zh-tw: "愛心顏文字: 抱抱、親親、害羞的溫馨顏文字", ja: "ラブ顔文字: ハート・ハグ・キス顔文字をコピペ"}
+    title: {en: "Love Kaomoji (♡˙︶˙♡) Copy and Paste: Hearts, Hugs, Kisses · maketext.io", zh-tw: "愛心顏文字 (♡˙︶˙♡) 抱抱、親親、害羞溫馨顏文字複製貼上 · maketext.io", ja: "ラブ顔文字 (♡˙︶˙♡) ハート・ハグ・キス・照れ顔文字コピペ · maketext.io"}
+    desc: {en: "Love kaomoji with hearts (♡˙︶˙♡), hugs (っ´▽`)っ, kisses (˘³˘) and blushing faces (⁄ ⁄•⁄ω⁄•⁄ ⁄), for couples, friends and sweet messages. Click to copy.", zh-tw: "愛心 (♡˙︶˙♡)、抱抱 (っ´▽`)っ、親親 (˘³˘)、害羞臉紅 (⁄ ⁄•⁄ω⁄•⁄ ⁄) 的顏文字, 傳給另一半、朋友或寫溫馨訊息都適合, 點一下就複製.", ja: "ハート (♡˙︶˙♡)・ハグ (っ´▽`)っ・キス (˘³˘)・照れ (⁄ ⁄•⁄ω⁄•⁄ ⁄) など、恋人や友だちへの甘いメッセージにぴったりの顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Love Kaomoji", zh-tw: "愛心顏文字", ja: "ラブ顔文字"}
+        p:
+          en: "Love kaomoji add hearts (♡ ❤ ♥) to the eyes, cheeks or hands. Hugs use arms that reach out like (っ´▽`)っ or ⊂(・ω・)⊃, kisses use a small mouth like 3 or ε, and blushing cheeks are written with * or ⁄⁄. Hearts in other colors come from emoji, so they show in color on phones."
+          zh-tw: "愛心顏文字會在眼睛、臉頰或手上加愛心 ( ♡ ❤ ♥ ). 抱抱是伸出手的樣子, 像 (っ´▽`)っ 或 ⊂(・ω・)⊃; 親親用 3 或 ε 當嘟起的嘴; 臉紅則用 * 或 ⁄⁄ 表示. 彩色的愛心是 emoji, 在手機上會顯示成彩色."
+          ja: "ラブ顔文字は目やほっぺ、手にハート (♡ ❤ ♥) を付けたもの. ハグは (っ´▽`)っ や ⊂(・ω・)⊃ のように手を伸ばし、キスは 3 や ε でとがった口を、照れは * や ⁄⁄ でほっぺの赤みを表します."
+  cute:
+    name: {en: "Cute", zh-tw: "可愛", ja: "かわいい"}
+    groups: [wink, magic, hide, rabbit, flowers]
+    h1: {en: "Cute Kaomoji: Winks, Sparkles and Peeking Faces", zh-tw: "可愛顏文字: 眨眼、閃亮、偷看、兔兔顏文字", ja: "かわいい顔文字: ウインク・キラキラ・チラッ・うさぎ"}
+    title: {en: "Cute Kaomoji (｡•̀ᴗ-)✧ Copy and Paste: Wink, Sparkle, Peek · maketext.io", zh-tw: "可愛顏文字 (｡•̀ᴗ-)✧ 眨眼、閃亮亮、偷看、兔子顏文字複製貼上 · maketext.io", ja: "かわいい顔文字 (｡•̀ᴗ-)✧ ウインク・キラキラ・チラッ・うさぎ コピペ · maketext.io"}
+    desc: {en: "Cute kaomoji for bios and chats: winks (｡•̀ᴗ-)✧, magic sparkles (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧, faces peeking from a wall |ω･) and bunnies (・x・). Click to copy.", zh-tw: "適合自介和聊天的可愛顏文字: 眨眼 (｡•̀ᴗ-)✧、魔法閃亮、從牆後偷看 |ω･)、兔兔 (・x・), 點一下就複製.", ja: "ウインク (｡•̀ᴗ-)✧・魔法のキラキラ・壁からチラッ |ω･)・うさぎ (・x・) など、プロフィールやチャットに使えるかわいい顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Cute Kaomoji", zh-tw: "可愛顏文字", ja: "かわいい顔文字"}
+        p:
+          en: "Small round eyes (• ◕ ᵔ), a tiny mouth (ᴗ ω ‿) and decorations like ✧ ☆ ♪ ✿ make a kaomoji look cute. Peeking faces use a wall like | or ┃ to hide half the face, and bunny faces use long ears ( ᐢ ᐢ or ⁽⁽ ⁾⁾ ). Many cute kaomoji are also used as decorations in Instagram and game bios."
+          zh-tw: "圓圓的小眼睛 ( • ◕ ᵔ )、小小的嘴 ( ᴗ ω ‿ ), 再加上 ✧ ☆ ♪ ✿ 這類裝飾, 顏文字就會很可愛. 偷看是用 | 或 ┃ 當牆遮住半張臉, 兔子則有長長的耳朵. 很多可愛顏文字也常拿來裝飾 IG 和遊戲的自我介紹."
+          ja: "小さく丸い目 (• ◕ ᵔ)、小さな口 (ᴗ ω ‿) に ✧ ☆ ♪ ✿ などの飾りを付けるとかわいい顔文字になります. チラッは | や ┃ を壁にして顔を半分隠し、うさぎは長い耳で表します."
+  sad:
+    name: {en: "Sad & Crying", zh-tw: "難過哭哭", ja: "悲しい・泣く"}
+    groups: [sad, cry, tired, sick]
+    h1: {en: "Sad Kaomoji: Crying Text Faces to Copy and Paste", zh-tw: "哭哭顏文字: 難過、大哭、好累的顏文字", ja: "悲しい顔文字: 泣き顔・しょんぼり顔文字をコピペ"}
+    title: {en: "Sad & Crying Kaomoji (╥﹏╥) Copy and Paste: Tears, Tired · maketext.io", zh-tw: "哭哭顏文字 (╥﹏╥) 難過、大哭、好累、生病顏文字複製貼上 · maketext.io", ja: "泣き顔文字 (╥﹏╥) 悲しい・しょんぼり・疲れた顔文字コピペ · maketext.io"}
+    desc: {en: "Sad and crying kaomoji: teary eyes (╥﹏╥), sobbing (ಥ﹏ಥ), disappointed (´・ω・`), tired _(:3」∠)_ and sick text faces. Click to copy.", zh-tw: "難過與哭哭的顏文字: 含淚 (╥﹏╥)、大哭 (ಥ﹏ಥ)、失望 (´・ω・`)、好累 _(:3」∠)_、生病, 點一下就複製.", ja: "涙目 (╥﹏╥)・号泣 (ಥ﹏ಥ)・しょんぼり (´・ω・`)・疲れた _(:3」∠)_・体調不良など、悲しい気持ちの顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Sad and Crying Kaomoji", zh-tw: "難過、哭哭顏文字", ja: "悲しい・泣き顔文字"}
+        p:
+          en: "Crying kaomoji draw tears as eyes that run down, like T T, ╥ ╥, ಥ ಥ or ;_;. A small mouth (﹏ ︿ _) makes the face sad, and a slumped body (orz, _(:3」∠)_) shows that someone is tired or gave up. Use them with care in serious talks, since they can look playful."
+          zh-tw: "哭哭顏文字把眼睛畫成往下流的眼淚, 像 T T、╥ ╥、ಥ ಥ、;_;. 嘴巴用 ﹏ ︿ _ 會更委屈, 趴倒的樣子 ( orz、_(:3」∠)_ ) 則是好累、放棄了. 顏文字看起來比較輕鬆, 正經的對話要斟酌使用."
+          ja: "泣き顔は T T や ╥ ╥、ಥ ಥ、;_; のように涙が流れる目で表します. ﹏ ︿ _ の口で悲しさが増し、orz や _(:3」∠)_ のように倒れた姿は疲れた・あきらめたの意味に."
+  angry:
+    name: {en: "Angry", zh-tw: "生氣", ja: "怒り"}
+    groups: [angry, annoyed, fight]
+    h1: {en: "Angry Kaomoji: Mad and Annoyed Text Faces", zh-tw: "生氣顏文字: 火大、無言、打架顏文字", ja: "怒り顔文字: ぷんぷん・ジト目・パンチ顔文字"}
+    title: {en: "Angry Kaomoji (╬ Ò﹏Ó) Copy and Paste: Mad, Annoyed, Punch · maketext.io", zh-tw: "生氣顏文字 (╬ Ò﹏Ó) 火大、無言、打架顏文字複製貼上 · maketext.io", ja: "怒り顔文字 (╬ Ò﹏Ó) ぷんぷん・ジト目・パンチ顔文字コピペ · maketext.io"}
+    desc: {en: "Angry kaomoji for when you are mad (╬ Ò﹏Ó), grumpy (｀へ´) or annoyed (¬_¬), plus fighting faces (ง •̀_•́)ง. Click to copy.", zh-tw: "生氣 (╬ Ò﹏Ó)、不爽 (｀へ´)、無言翻白眼 (¬_¬) 和打架出拳 (ง •̀_•́)ง 的顏文字, 點一下就複製.", ja: "怒り (╬ Ò﹏Ó)・不機嫌 (｀へ´)・ジト目 (¬_¬)・ケンカ (ง •̀_•́)ง の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Angry Kaomoji", zh-tw: "生氣顏文字", ja: "怒り顔文字"}
+        p:
+          en: "Angry kaomoji use sharp eyebrows and eyes (｀ ´, ಠ ಠ, Ò Ó) and the vein mark ╬ or 💢. The mouth 益 (gritted teeth) and 皿 make them look furious, while a flat line like ¬_¬ or -_- is more annoyed than angry. Fists like ง or ٩ turn the face into a fighting pose."
+          zh-tw: "生氣的顏文字用尖尖的眉毛和眼睛 ( ｀ ´、ಠ ಠ、Ò Ó ), 再加上青筋 ╬ 或 💢. 嘴巴用 益 ( 咬牙 ) 或 皿 會更火大; ¬_¬、-_- 這種平平的則是無言、不爽. 加上 ง 或 ٩ 的拳頭就變成打架的姿勢."
+          ja: "怒り顔は ｀ ´ や ಠ ಠ、Ò Ó のつり目と、怒りマーク ╬ や 💢 が基本. 歯を食いしばった 益 や 皿 の口で激怒に、¬_¬ や -_- はあきれ顔に. ง や ٩ のこぶしでファイティングポーズになります."
+  surprised:
+    name: {en: "Surprised & Scared", zh-tw: "驚訝害怕", ja: "驚き・怖い"}
+    groups: [surprise, fear, confused, thinking]
+    h1: {en: "Surprised Kaomoji: Shocked, Scared and Confused Faces", zh-tw: "驚訝顏文字: 嚇到、害怕、疑惑顏文字", ja: "驚き顔文字: びっくり・怖い・はてな顔文字"}
+    title: {en: "Surprised Kaomoji (⊙_⊙) Copy and Paste: Shocked, Scared, Confused · maketext.io", zh-tw: "驚訝顏文字 (⊙_⊙) 嚇到、害怕、緊張、疑惑顏文字複製貼上 · maketext.io", ja: "びっくり顔文字 (⊙_⊙) 驚き・怖い・焦り・はてな顔文字コピペ · maketext.io"}
+    desc: {en: "Surprised (⊙_⊙), shocked (°ロ°) !, scared (((;ꏿ_ꏿ;))) and confused (・・?) kaomoji. Click to copy.", zh-tw: "驚訝 (⊙_⊙)、嚇一跳 (°ロ°) !、害怕發抖 (((;ꏿ_ꏿ;)))、疑惑 (・・?) 的顏文字, 點一下就複製.", ja: "びっくり (⊙_⊙)・衝撃 (°ロ°) !・怖い (((;ꏿ_ꏿ;)))・はてな (・・?) の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Surprised and Scared Kaomoji", zh-tw: "驚訝、害怕顏文字", ja: "驚き・怖い顔文字"}
+        p:
+          en: "Surprised kaomoji open the eyes wide (⊙ ⊙, ◎ ◎, °° ) and the mouth round (□, ロ, Д, o). Sweat drops (; or 💦) make a face nervous, shaking lines (((( )))) make it scared, and a question mark or a tilted head shows confusion."
+          zh-tw: "驚訝的顏文字眼睛睜大 ( ⊙ ⊙、◎ ◎、° ° ), 嘴巴張成圓形 ( □、ロ、Д、o ). 加上汗滴 ( ; 或 💦 ) 是緊張, 發抖的線 (((( )))) 是害怕, 加問號或歪頭就是疑惑."
+          ja: "驚き顔は ⊙ ⊙ や ◎ ◎ の見開いた目と、□ ロ Д o の開いた口. 汗 (; や 💦) で焦り、((( ))) の震えで怖がり、? や首をかしげる形ではてなを表します."
+  greetings:
+    name: {en: "Hello & Thanks", zh-tw: "日常問候", ja: "挨拶・お礼"}
+    groups: [greet, thanks, sorry, please, ok, no]
+    h1: {en: "Kaomoji for Hello, Thank You and Sorry", zh-tw: "日常問候顏文字: 打招呼、謝謝、對不起、拜託", ja: "挨拶の顔文字: やっほー・ありがとう・ごめん・お願い"}
+    title: {en: "Hello & Thank You Kaomoji (＾▽＾)ノ Copy and Paste: Sorry, Please, OK · maketext.io", zh-tw: "打招呼、謝謝顏文字 (＾▽＾)ノ 對不起、拜託、好的、不要顏文字複製貼上 · maketext.io", ja: "挨拶・ありがとう顔文字 (＾▽＾)ノ ごめん・お願い・了解・NG コピペ · maketext.io"}
+    desc: {en: "Everyday kaomoji for chats: hello and bye (＾▽＾)ノ, thank you (人´∀｀), sorry m(_ _)m, please (｡>人<｡), OK (｀・ω・´)ゞ and no (・ัω・ั)✗. Click to copy.", zh-tw: "聊天天天用得到的顏文字: 打招呼 (＾▽＾)ノ、謝謝 (人´∀｀)、對不起 m(_ _)m、拜託 (｡>人<｡)、好的 (｀・ω・´)ゞ、不要, 點一下就複製.", ja: "やっほー (＾▽＾)ノ・ありがとう (人´∀｀)・ごめん m(_ _)m・お願い (｡>人<｡)・了解 (｀・ω・´)ゞ・NG など、毎日のチャットで使える顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Kaomoji for Everyday Messages", zh-tw: "日常問候顏文字", ja: "挨拶・お礼の顔文字"}
+        p:
+          en: "A kaomoji makes a short reply feel softer. Waving hands (ノ ﾉ ゞ) say hello or bye, palms together 人 mean thanks or please, and m(_ _)m is a deep bow for sorry, from the Japanese habit of bowing. A salute (｀・ω・´)ゞ means \"got it\", and crossed arms or ✗ mean no."
+          zh-tw: "短短的回覆加上顏文字會更有溫度. 揮手 ( ノ ﾉ ゞ ) 是打招呼或掰掰, 雙手合十 人 是謝謝或拜託, m(_ _)m 是日本人深深鞠躬的樣子, 用來道歉. 敬禮 (｀・ω・´)ゞ 是「收到」, 雙手交叉或 ✗ 則是不要."
+          ja: "短い返事も顔文字を付けるとやわらかい印象に. ノ ﾉ ゞ の手を振る形はあいさつ、手を合わせる 人 はありがとうやお願い、m(_ _)m は深いお辞儀でごめんなさい. 敬礼の (｀・ω・´)ゞ は「了解」の意味です."
+  cat:
+    name: {en: "Cats", zh-tw: "貓咪", ja: "猫"}
+    groups: [cat]
+    h1: {en: "Cat Kaomoji: Kitty Text Faces to Copy and Paste", zh-tw: "貓咪顏文字: 喵喵貓臉顏文字複製", ja: "猫の顔文字: にゃんこ顔文字をコピペ"}
+    title: {en: "Cat Kaomoji (=^･ω･^=) Copy and Paste: Kitty Text Faces · maketext.io", zh-tw: "貓咪顏文字 (=^･ω･^=) 喵喵貓臉、貓掌顏文字複製貼上 · maketext.io", ja: "猫の顔文字 (=^･ω･^=) にゃんこ・肉球 顔文字コピペ · maketext.io"}
+    desc: {en: "Cat kaomoji: kitty faces (=^･ω･^=), paws ฅ^•ﻌ•^ฅ, whole cats ᓚᘏᗢ, sleeping and sad cats. Click to copy.", zh-tw: "貓咪顏文字: 貓臉 (=^･ω･^=)、貓掌 ฅ^•ﻌ•^ฅ、整隻貓 ᓚᘏᗢ, 還有睡覺、難過的貓, 點一下就複製.", ja: "猫の顔 (=^･ω･^=)・肉球 ฅ^•ﻌ•^ฅ・全身の猫 ᓚᘏᗢ・寝てる猫・しょんぼり猫の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Cat Kaomoji", zh-tw: "貓咪顏文字", ja: "猫の顔文字"}
+        p:
+          en: "Most cat kaomoji are built from ears ^ ^ or ᐠ ᐟ, a mouth ω or ﻌ, and whiskers written with =. Paws are drawn with ฅ, a Thai letter that looks like a cat paw, as in ฅ^•ﻌ•^ฅ. Full-body cats like ᓚᘏᗢ use Canadian syllabics, which may not show on older devices."
+          zh-tw: "貓咪顏文字大多由耳朵 ( ^ ^ 或 ᐠ ᐟ )、嘴巴 ( ω 或 ﻌ ) 和 = 畫成的鬍鬚組成. 貓掌是泰文字母 ฅ, 長得很像肉球, 例如 ฅ^•ﻌ•^ฅ. ᓚᘏᗢ 這種整隻貓用的是加拿大原住民文字, 舊手機可能顯示不出來."
+          ja: "猫の顔文字は ^ ^ や ᐠ ᐟ の耳、ω や ﻌ の口、= のひげでできています. 肉球はタイ文字の ฅ で、ฅ^•ﻌ•^ฅ のように使います. ᓚᘏᗢ のような全身の猫はカナダ先住民文字なので、古い端末では表示されないことも."
+  dog:
+    name: {en: "Dogs", zh-tw: "狗狗", ja: "犬"}
+    groups: [dog]
+    h1: {en: "Dog Kaomoji: Puppy Text Faces to Copy and Paste", zh-tw: "狗狗顏文字: 汪汪狗臉顏文字複製", ja: "犬の顔文字: わんこ顔文字をコピペ"}
+    title: {en: "Dog Kaomoji U・ᴥ・U Copy and Paste: Puppy Text Faces · maketext.io", zh-tw: "狗狗顏文字 U・ᴥ・U 汪汪狗臉顏文字複製貼上 · maketext.io", ja: "犬の顔文字 U・ᴥ・U わんこ顔文字コピペ · maketext.io"}
+    desc: {en: "Dog kaomoji: puppy faces U・ᴥ・U with floppy ears ૮ ・ﻌ・ა, happy, sad and barking dogs. Click to copy.", zh-tw: "狗狗顏文字: 垂耳朵的狗臉 U・ᴥ・U、૮ ・ﻌ・ა, 開心、難過、汪汪叫的狗都有, 點一下就複製.", ja: "たれ耳のわんこ U・ᴥ・U ૮ ・ﻌ・ა、嬉しい犬・しょんぼり犬・ワンと鳴く犬の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "Dog Kaomoji", zh-tw: "狗狗顏文字", ja: "犬の顔文字"}
+        p:
+          en: "Dog kaomoji use floppy ears on both sides, like U U, ∪ ∪, V V or ▼ ▼, and a nose ᴥ or ｪ in the middle. Newer ones use ૮ and ა as round ears, as in ૮ ・ﻌ・ა."
+          zh-tw: "狗狗顏文字兩邊是垂下來的耳朵, 像 U U、∪ ∪、V V、▼ ▼, 中間是鼻子 ᴥ 或 ｪ. 比較新的寫法用 ૮ 和 ა 當圓圓的耳朵, 例如 ૮ ・ﻌ・ა."
+          ja: "犬の顔文字は U U や ∪ ∪、V V、▼ ▼ のたれ耳と、真ん中の鼻 ᴥ や ｪ が特徴. 最近は ૮ ・ﻌ・ა のように ૮ と ა を丸い耳にしたものも人気です."
+  bear:
+    name: {en: "Bears", zh-tw: "熊熊", ja: "くま"}
+    groups: [bear]
+    h1: {en: "Bear Kaomoji: ʕ•ᴥ•ʔ Text Faces to Copy and Paste", zh-tw: "熊熊顏文字: ʕ•ᴥ•ʔ 小熊顏文字複製", ja: "くまの顔文字: ʕ•ᴥ•ʔ をコピペ"}
+    title: {en: "Bear Kaomoji ʕ•ᴥ•ʔ Copy and Paste: Teddy Bear Text Faces · maketext.io", zh-tw: "熊熊顏文字 ʕ•ᴥ•ʔ 小熊顏文字複製貼上 · maketext.io", ja: "くまの顔文字 ʕ•ᴥ•ʔ くま顔文字コピペ · maketext.io"}
+    desc: {en: "Bear kaomoji like ʕ•ᴥ•ʔ: hugging bears ʕ っ•ᴥ•ʔっ, sleepy bears ʕ ꈍᴥꈍʔ, crying bears and dancing bears. Click to copy.", zh-tw: "ʕ•ᴥ•ʔ 熊熊顏文字: 抱抱 ʕ っ•ᴥ•ʔっ、想睡 ʕ ꈍᴥꈍʔ、哭哭、跳舞的小熊, 點一下就複製.", ja: "ʕ•ᴥ•ʔ のくま顔文字. ハグ ʕ っ•ᴥ•ʔっ・おやすみ ʕ ꈍᴥꈍʔ・泣く・踊るくま. クリックでコピー."}
+    about:
+      - h: {en: "Bear Kaomoji", zh-tw: "熊熊顏文字", ja: "くまの顔文字"}
+        p:
+          en: "The classic bear kaomoji ʕ•ᴥ•ʔ uses ʕ and ʔ, two phonetic letters, as round ears, with the nose ᴥ in the middle. Change the eyes to make a new mood, like ʕ ꈍᴥꈍʔ for sleepy or ʕ ಡ ﹏ ಡ ʔ for crying. The older style (￣(ｴ)￣) uses (ｴ) as the snout."
+          zh-tw: "經典的熊熊顏文字 ʕ•ᴥ•ʔ 用音標符號 ʕ 和 ʔ 當圓耳朵, 中間是鼻子 ᴥ. 換掉眼睛就是不同心情, 像 ʕ ꈍᴥꈍʔ 是想睡、ʕ ಡ ﹏ ಡ ʔ 是哭哭. 比較早期的 (￣(ｴ)￣) 則用 (ｴ) 當嘴巴."
+          ja: "定番の ʕ•ᴥ•ʔ は発音記号の ʕ と ʔ を丸い耳に、ᴥ を鼻にしたもの. 目を変えると ʕ ꈍᴥꈍʔ(眠い)や ʕ ಡ ﹏ ಡ ʔ(泣く)など表情が変わります. 古くからある (￣(ｴ)￣) は (ｴ) が口です."
+  table-flip:
+    name: {en: "Table Flip", zh-tw: "翻桌", ja: "ちゃぶ台返し"}
+    groups: [table]
+    h1: {en: "Table Flip: (╯°□°)╯︵ ┻━┻ to Copy and Paste", zh-tw: "翻桌顏文字: (╯°□°)╯︵ ┻━┻ 複製", ja: "ちゃぶ台返し顔文字: (╯°□°)╯︵ ┻━┻ をコピペ"}
+    title: {en: "Table Flip (╯°□°)╯︵ ┻━┻ Copy and Paste: Flip & Unflip · maketext.io", zh-tw: "翻桌顏文字 (╯°□°)╯︵ ┻━┻ 掀桌、把桌子擺回去複製貼上 · maketext.io", ja: "ちゃぶ台返し (╯°□°)╯︵ ┻━┻ 顔文字コピペ · maketext.io"}
+    desc: {en: "Table flip kaomoji (╯°□°)╯︵ ┻━┻ in many versions, double flips ┻━┻ ︵ヽ(`Д´)ﾉ︵ ┻━┻, and putting the table back ┬─┬ノ( º _ ºノ). Click to copy.", zh-tw: "各種翻桌顏文字 (╯°□°)╯︵ ┻━┻, 雙手翻兩張桌 ┻━┻ ︵ヽ(`Д´)ﾉ︵ ┻━┻, 還有把桌子擺回去的 ┬─┬ノ( º _ ºノ), 點一下就複製.", ja: "(╯°□°)╯︵ ┻━┻ のいろいろなちゃぶ台返し、二つ返し ┻━┻ ︵ヽ(`Д´)ﾉ︵ ┻━┻、元に戻す ┬─┬ノ( º _ ºノ) まで. クリックでコピー."}
+    about:
+      - h: {en: "What Does Table Flip Mean?", zh-tw: "翻桌是什麼意思", ja: "ちゃぶ台返しとは"}
+        p:
+          en: "The table flip (╯°□°)╯︵ ┻━┻ means you are so frustrated you could throw the table. The table ┻━┻ is upside down; ┬─┬ is the table standing, so ┬─┬ノ( º _ ºノ) is someone calmly putting it back. It is usually a joke, used for bugs, lost games or bad news."
+          zh-tw: "翻桌 (╯°□°)╯︵ ┻━┻ 是氣到想把桌子掀了. ┻━┻ 是翻倒的桌子, ┬─┬ 是放好的桌子, 所以 ┬─┬ノ( º _ ºノ) 是有人默默把桌子擺回去. 大多是開玩笑用, 像遇到 bug、輸了遊戲或聽到壞消息."
+          ja: "(╯°□°)╯︵ ┻━┻ は怒りのあまりちゃぶ台をひっくり返す様子. ┻━┻ が裏返ったテーブル、┬─┬ が元の状態なので、┬─┬ノ( º _ ºノ) は静かに戻しているところ. バグやゲームに負けたときなど、冗談で使うのが一般的です."
+  shrug:
+    name: {en: "Shrug", zh-tw: "聳肩", ja: "やれやれ"}
+    groups: [shrug]
+    h1: {en: "Shrug Emoticon: ¯\\_(ツ)_/¯ to Copy and Paste", zh-tw: "聳肩顏文字: ¯\\_(ツ)_/¯ 攤手複製", ja: "肩をすくめる顔文字: ¯\\_(ツ)_/¯ をコピペ"}
+    title: {en: "Shrug Emoticon ¯\\_(ツ)_/¯ Copy and Paste: Shrug Kaomoji · maketext.io", zh-tw: "聳肩顏文字 ¯\\_(ツ)_/¯ 攤手、不知道顏文字複製貼上 · maketext.io", ja: "やれやれ顔文字 ¯\\_(ツ)_/¯ 肩をすくめる顔文字コピペ · maketext.io"}
+    desc: {en: "The shrug emoticon ¯\\_(ツ)_/¯ and other shrug kaomoji ┐(´ー｀)┌ ╮(￣▽￣)╭ for \"I don't know\" and \"whatever\". Click to copy.", zh-tw: "聳肩顏文字 ¯\\_(ツ)_/¯ 和其他攤手 ┐(´ー｀)┌、╮(￣▽￣)╭ 這類不知道、隨便啦的顏文字, 點一下就複製.", ja: "¯\\_(ツ)_/¯ をはじめ、┐(´ー｀)┌ ╮(￣▽￣)╭ など「さあね」「やれやれ」の顔文字. クリックでコピー."}
+    about:
+      - h: {en: "How to Type the Shrug ¯\\_(ツ)_/¯", zh-tw: "聳肩 ¯\\_(ツ)_/¯ 怎麼打", ja: "¯\\_(ツ)_/¯ の入力について"}
+        p:
+          en: "The shrug is made of a macron ¯, a backslash, an underscore and the Japanese katakana ツ (tsu) as the face. In Markdown apps like Discord and Reddit a single backslash can disappear, so the arm may turn into ¯_(ツ)_/¯. Type two backslashes ¯\\\\_(ツ)_/¯ there, or copy it from this page."
+          zh-tw: "聳肩是由長音符號 ¯、反斜線、底線和日文片假名 ツ ( 當臉 ) 組成. 在 Discord、Reddit 這類支援 Markdown 的地方, 單一個反斜線會被吃掉, 手就變成 ¯_(ツ)_/¯, 這時要打兩個反斜線 ¯\\\\_(ツ)_/¯, 或直接從這頁複製."
+          ja: "¯\\_(ツ)_/¯ はマクロン ¯、バックスラッシュ、アンダーバーと、顔にあたるカタカナの ツ でできています. Discord など Markdown が使えるアプリではバックスラッシュが消えて ¯_(ツ)_/¯ になることがあるので、¯\\\\_(ツ)_/¯ と二つ重ねて入力しましょう."
+  lenny:
+    name: {en: "Lenny Face", zh-tw: "Lenny 臉", ja: "レニー顔"}
+    groups: [lenny, cool]
+    h1: {en: "Lenny Face ( ͡° ͜ʖ ͡°) and Meme Faces to Copy and Paste", zh-tw: "Lenny 臉 ( ͡° ͜ʖ ͡°) 與迷因、墨鏡顏文字", ja: "レニー顔 ( ͡° ͜ʖ ͡°)・ネットミーム顔文字をコピペ"}
+    title: {en: "Lenny Face ( ͡° ͜ʖ ͡°) Copy and Paste: Meme & Cool Faces · maketext.io", zh-tw: "Lenny 臉 ( ͡° ͜ʖ ͡°) 迷因、墨鏡酷臉顏文字複製貼上 · maketext.io", ja: "レニー顔 ( ͡° ͜ʖ ͡°) ネットミーム・サングラス顔文字コピペ · maketext.io"}
+    desc: {en: "Lenny face ( ͡° ͜ʖ ͡°) and its variations, disapproval face ಠ_ಠ, sunglasses (⌐■_■) and other meme text faces. Click to copy.", zh-tw: "Lenny 臉 ( ͡° ͜ʖ ͡°) 的各種變化、瞪眼 ಠ_ಠ、戴墨鏡 (⌐■_■) 等迷因顏文字, 點一下就複製.", ja: "レニー顔 ( ͡° ͜ʖ ͡°) とその仲間、ಠ_ಠ、サングラス (⌐■_■) などネットミームの顔文字. クリックでコピー."}
+    about:
+      - h: {en: "What Is the Lenny Face?", zh-tw: "Lenny 臉是什麼", ja: "レニー顔とは"}
+        p:
+          en: "The Lenny face ( ͡° ͜ʖ ͡°) became popular on forums around 2012 and is used for a sly or suggestive look. Its eyebrows ͡ and mouth ͜ are combining marks that sit on top of nearby characters, so it can shift a little depending on the font. The sunglasses face (⌐■_■) means \"deal with it\"."
+          zh-tw: "Lenny 臉 ( ͡° ͜ʖ ͡°) 大約在 2012 年從國外論壇流行起來, 表示賊賊的、意有所指的表情. 它的眉毛 ͡ 和嘴巴 ͜ 是會疊在旁邊字元上的組合符號, 所以換字型時位置可能會偏一點. 戴墨鏡的 (⌐■_■) 則是「就是這麼酷」的意思."
+          ja: "レニー顔 ( ͡° ͜ʖ ͡°) は2012年ごろ海外掲示板で広まった、ニヤリとした意味深な顔. 眉 ͡ や口 ͜ は隣の文字に重なる結合文字なので、フォントによって少しずれることがあります. サングラスの (⌐■_■) は「どうだ、クールだろ」の意味."
+# 主頁的大類 ( 兩層: 大類 -> 分組 ). groups 的 sec 指到這裡的 key, icon 是分類選單上的代表 emoji
+secs:
+  - {key: emotion, name: {en: "Emotions", zh-tw: "心情", ja: "気持ち"}}
+  - {key: message, name: {en: "Messages", zh-tw: "日常用語", ja: "あいさつ・返事"}}
+  - {key: action, name: {en: "Actions", zh-tw: "動作", ja: "動作"}}
+  - {key: animal, name: {en: "Animals", zh-tw: "動物", ja: "動物"}}
+  - {key: theme, name: {en: "Themes & Memes", zh-tw: "主題・迷因", ja: "テーマ・ミーム"}}
 groups:
   - key: joy
+    sec: emotion
+    icon: "😊"
     name: {en: "Happy", zh-tw: "開心", ja: "喜び・嬉しい"}
     tags: "happy glad joy smile 嬉しい 喜び 笑顔 にこにこ 開心 高興 快樂 微笑"
     items: |
@@ -73,6 +241,8 @@ groups:
       ʕ•ᴥ•ʔ♪
       (^▽^)v
   - key: laugh
+    sec: emotion
+    icon: "😂"
     name: {en: "Laughing", zh-tw: "大笑", ja: "笑う・爆笑"}
     tags: "laugh lol haha 笑 爆笑 わら ウケる 大笑 哈哈 好好笑"
     items: |
@@ -117,6 +287,8 @@ groups:
       (￣ー￣)ﾆﾔﾘ
       (ﾟ∀ﾟ)ﾉ ｱﾋｬﾋｬ
   - key: love
+    sec: emotion
+    icon: "😍"
     name: {en: "Love", zh-tw: "愛心", ja: "愛・好き"}
     tags: "love heart like 好き 愛 大好き ハート ラブ 喜歡 愛心 愛你 戀愛"
     items: |
@@ -163,6 +335,8 @@ groups:
       ♡⃛(ˊᵕˋ)
       (๑˃̵ᴗ˂̵)و ♡
   - key: kiss
+    sec: emotion
+    icon: "😘"
     name: {en: "Kiss", zh-tw: "親親", ja: "キス・チュー"}
     tags: "kiss chu muah キス チュー 親親 啾 親一個"
     items: |
@@ -191,6 +365,8 @@ groups:
       ε٩(๑>₃<)۶з
       (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ
   - key: hug
+    sec: emotion
+    icon: "🤗"
     name: {en: "Hugs", zh-tw: "抱抱", ja: "ハグ・ぎゅっ"}
     tags: "hug cuddle ハグ ぎゅー ぎゅっ 抱きしめる 抱抱 擁抱 秀秀"
     items: |
@@ -222,6 +398,8 @@ groups:
       (つ´∀`)つ
       (ノ*>∀<)ノ♡
   - key: shy
+    sec: emotion
+    icon: "😳"
     name: {en: "Shy & Blushing", zh-tw: "害羞", ja: "照れ・恥ずかしい"}
     tags: "shy blush embarrassed 照れ 恥ずかしい てれてれ 害羞 臉紅 不好意思"
     items: |
@@ -261,6 +439,8 @@ groups:
       (*´σｰ｀)ｴﾍﾍ
       ( *´艸｀)ﾃﾚﾃﾚ
   - key: wink
+    sec: emotion
+    icon: "😉"
     name: {en: "Wink", zh-tw: "眨眼", ja: "ウインク"}
     tags: "wink ウインク てへぺろ 眨眼 俏皮 調皮"
     items: |
@@ -290,6 +470,8 @@ groups:
       (^_~)
       (^ε-)☆
   - key: sad
+    sec: emotion
+    icon: "😢"
     name: {en: "Sad", zh-tw: "難過", ja: "悲しみ・しょんぼり"}
     tags: "sad down depressed 悲しい しょんぼり 落ち込む 難過 傷心 沮喪 失落"
     items: |
@@ -332,6 +514,8 @@ groups:
       (◡︵◡)
       ( ´ •̥ ̫ •̥ ` )
   - key: cry
+    sec: emotion
+    icon: "😭"
     name: {en: "Crying", zh-tw: "哭哭", ja: "泣く・涙"}
     tags: "cry tears sob 泣く 涙 えーん ぴえん 哭 流淚 嗚嗚 哭哭"
     items: |
@@ -376,6 +560,8 @@ groups:
       ｡･ﾟﾟ*(>д<)*ﾟﾟ･｡
       (ﾉ_<。)ｳｯｳｯ
   - key: angry
+    sec: emotion
+    icon: "😠"
     name: {en: "Angry", zh-tw: "生氣", ja: "怒り・ぷんぷん"}
     tags: "angry mad rage 怒る 怒り ぷんぷん ムカつく 生氣 憤怒 火大"
     items: |
@@ -419,7 +605,47 @@ groups:
       (# ﾟДﾟ)ｺﾞﾙｧ
       ( ˘･з･)
       (`ε´)ﾌﾞｰ
+  - key: annoyed
+    sec: emotion
+    icon: "😑"
+    name: {en: "Unimpressed & Deadpan", zh-tw: "無言", ja: "ジト目・無表情"}
+    tags: "annoyed deadpan unimpressed meh whatever ジト目 無表情 呆れ 無言 傻眼 白眼 隨便"
+    items: |
+      (￢_￢)
+      (￢_￢;)
+      (¬_¬)
+      (¬‿¬)
+      (－_－)
+      (-_-)
+      (-_-;)
+      (ー_ー)!!
+      (=_=)
+      (￣_￣)
+      (￣ヘ￣)
+      (ーー゛)
+      (´-ω-`)
+      ( ˙-˙ )
+      ( ˙_˙ )
+      (・_・)
+      (・-・)
+      ( ・ั﹏・ั)
+      (눈_눈)
+      (ಠ_ಠ)
+      (ఠ_ఠ)
+      (ㆆ_ㆆ)
+      (￣～￣)
+      ( ´_⊃｀)
+      (゜-゜)
+      (ーωー)
+      (´ー｀)ﾌｩ
+      ( ´Д`)=3
+      (ー△ー；)
+      ¬_¬
+      (=__=)
+      (∵)
   - key: surprise
+    sec: emotion
+    icon: "😮"
     name: {en: "Surprised", zh-tw: "驚訝", ja: "驚き・びっくり"}
     tags: "surprised shock wow omg 驚き びっくり えっ 驚訝 嚇一跳 什麼"
     items: |
@@ -459,6 +685,8 @@ groups:
       (◎_◎;)
       Σ(ﾟロﾟ)
   - key: fear
+    sec: emotion
+    icon: "😨"
     name: {en: "Scared & Nervous", zh-tw: "害怕緊張", ja: "怖い・焦り"}
     tags: "scared fear nervous sweat 怖い 焦り 汗 ガクブル 害怕 緊張 冒汗 發抖"
     items: |
@@ -499,6 +727,8 @@ groups:
       (;ﾟ∀ﾟ)
       ((( ；ﾟДﾟ)))ｶﾞｸﾌﾞﾙ
   - key: confused
+    sec: emotion
+    icon: "😕"
     name: {en: "Confused", zh-tw: "疑惑", ja: "困惑・はてな"}
     tags: "confused question what hmm 困惑 はてな なんで わからない 疑惑 疑問 什麼 問號"
     items: |
@@ -534,7 +764,34 @@ groups:
       (・・ )？
       ¯\(°_o)/¯
       ε-(´・｀) ﾌ
+  - key: thinking
+    sec: emotion
+    icon: "🤔"
+    name: {en: "Thinking & Hmm", zh-tw: "思考・嗯", ja: "考える・うーん"}
+    tags: "thinking hmm wonder idea think 考える うーん なるほど ひらめき 思考 想想 嗯 靈感"
+    items: |
+      (¬‿¬ )
+      (´-ι_-｀)
+      (・∧‐)ゞ
+      (¯ . ¯٥)
+      (・o・)💡
+      (°ロ°)☝
+      ☝(ﾟヮﾟ)
+      (｀・ω・´)💡
+      (¬､¬)
+      (ò_óˇ)
+      ( ̄～ ̄;)
+      (・ε・)？
+      ( ´・ω・)?
+      (ㆁωㆁ)?
+      (￣～￣)ゞ
+      (°ー°〃)
+      σ(・・?)
+      ʕ ´•ᴥ•`ʔ？
+      (´ー`)ゞ うーん
   - key: smug
+    sec: emotion
+    icon: "😤"
     name: {en: "Smug & Proud", zh-tw: "得意", ja: "ドヤ顔"}
     tags: "smug proud confident ドヤ顔 ドヤ どや 得意 驕傲 跩"
     items: |
@@ -568,43 +825,9 @@ groups:
       (⌐■_■)✧
       (▀̿Ĺ̯▀̿ ̿)
       ᕦ(ò_óˇ)ᕤ
-  - key: annoyed
-    name: {en: "Unimpressed & Deadpan", zh-tw: "無言", ja: "ジト目・無表情"}
-    tags: "annoyed deadpan unimpressed meh whatever ジト目 無表情 呆れ 無言 傻眼 白眼 隨便"
-    items: |
-      (￢_￢)
-      (￢_￢;)
-      (¬_¬)
-      (¬‿¬)
-      (－_－)
-      (-_-)
-      (-_-;)
-      (ー_ー)!!
-      (=_=)
-      (￣_￣)
-      (￣ヘ￣)
-      (ーー゛)
-      (´-ω-`)
-      ( ˙-˙ )
-      ( ˙_˙ )
-      (・_・)
-      (・-・)
-      ( ・ั﹏・ั)
-      (눈_눈)
-      (ಠ_ಠ)
-      (ఠ_ఠ)
-      (ㆆ_ㆆ)
-      (￣～￣)
-      ( ´_⊃｀)
-      (゜-゜)
-      (ーωー)
-      (´ー｀)ﾌｩ
-      ( ´Д`)=3
-      (ー△ー；)
-      ¬_¬
-      (=__=)
-      (∵)
   - key: tired
+    sec: emotion
+    icon: "😩"
     name: {en: "Tired", zh-tw: "好累", ja: "疲れた・だるい"}
     tags: "tired exhausted 疲れた だるい ぐったり お疲れ 累 好累 疲倦 厭世"
     items: |
@@ -640,40 +863,37 @@ groups:
       (-.-)y-~
       (´〜｀*) zzz
       ε-(´∀｀; )
-  - key: sleep
-    name: {en: "Sleeping", zh-tw: "睡覺", ja: "寝る・おやすみ"}
-    tags: "sleep night zzz good night 寝る おやすみ ねむい 眠い 睡覺 晚安 想睡"
+  - key: sick
+    sec: emotion
+    icon: "🤒"
+    name: {en: "Sick & Hurt", zh-tw: "生病受傷", ja: "病気・ケガ"}
+    tags: "sick ill cold fever hurt 病気 風邪 熱 ケガ 痛い 生病 感冒 發燒 受傷 痛"
     items: |
-      (-_-) zzZ
-      (－.－)...zzz
-      (∪｡∪)｡｡｡zzz
-      (∪｡∪)｡｡｡ｚｚＺ
-      (_ _).｡o○
-      ( ˘ω˘ )ｽﾔｧ
-      (˘ω˘)ｽﾔｧ…
-      (*-ω-)ω-*)
-      (｡-_-｡)zzZ
-      (︶｡︶✽)
-      (￣o￣) zzZZzzZZ
-      (－ω－) zzZ
-      ( ´ ꒳ ` )ᐝ ᶻᶻᶻ
-      (っ´ω`c)ｵﾔｽﾐ
-      (ᴗ˳ᴗ)
-      (ᴗ˳ᴗ)ᶻ𝗓𐰁
-      (-ω-)ノｵﾔｽﾐ
-      (。-ω-)zzz
-      (｡･ω･)ﾉﾞ ｵﾔｽﾐ
-      ⊂⌒～⊃｡Д｡)⊃
-      (( _ _ ))..zzzZZ
-      (-ε-)ﾉｼ
-      ( ˘ᵕ˘ )ᶻᶻ
-      (ᐡ- ̫ -ᐡ)zzz
-      (つω-｀)ﾈﾑｲ
-      ( ˘ω˘ ) ｽﾔｧ…
-      ✩°｡⋆⸜(ू˙꒳˙ )
-      (ू˘̶̀ᴗ˘̶́ू)
-      ( ᐡ - ﻌ - ᐡ ) zzz
+      (*_*)
+      (＋_＋)
+      (×﹏×)
+      (×_×)⌒☆
+      (。>﹏<。)
+      (´Д`；)ｹﾞﾎｹﾞﾎ
+      (っ´ω`c)ｹﾞﾎｯ
+      (ᗒᗩᗕ)
+      ( ˘ •ω• ˘ )ﾈﾂ
+      (；´Д`)ﾊｧﾊｧ
+      (´＊ω＊｀)
+      (⊃ д ⊂)ｲﾀｲ
+      (。┰ω┰。)ｲﾀｲ
+      (｡+･`ω･´)ｲﾀｯ
+      (メ_ メ)
+      (ˊ˘ˋ*)♡ﾄﾞｷﾄﾞｷ
+      ( ✖ ‸ ✖ )
+      (´-﹃-`)ﾌﾗﾌﾗ
+      (@_@;)
+      ( ﾟ∀ﾟ)・∵. ｸﾞﾊｯ!!
+      (´ε｀；)ｹﾞﾌﾝ
+      ꒰ ´•ω•`꒱ 🤒
   - key: greet
+    sec: message
+    icon: "👋"
     name: {en: "Hello & Bye", zh-tw: "打招呼", ja: "挨拶・やっほー"}
     tags: "hello hi bye wave 挨拶 こんにちは やっほー バイバイ またね 你好 嗨 掰掰 再見 揮手"
     items: |
@@ -712,7 +932,40 @@ groups:
       ( ˙꒳​˙ )ﾉ
       ✋(◕ ᴗ ◕)
       ヽ(ﾟ∀ﾟ)ﾒ(ﾟ∀ﾟ)ﾉ
+  - key: thanks
+    sec: message
+    icon: "🙏"
+    name: {en: "Thank You", zh-tw: "謝謝", ja: "ありがとう・感謝"}
+    tags: "thank you thanks grateful ありがとう 感謝 サンキュー 謝謝 感謝 感恩 3Q"
+    items: |
+      (人´∀｀)
+      (人´∀｀)ｱﾘｶﾞﾀﾔｰ
+      (*ˊᗜˋ*)/ᵗᑋᵃᐢᵏ ᵞᵒᵘ*
+      (*´▽`人)
+      (*^_^*)ｱﾘｶﾞﾄ
+      ｍ(_ _)ｍ ｱﾘｶﾞﾄｳ
+      (^人^)
+      (^-^)ノ∠※。.:*:・'°☆
+      (っ´ω`)っ ｻﾝｷｭｰ
+      ( ﾟ∀ﾟ)ｱﾘｶﾞﾄ
+      (*^^)v ｻﾝｸｽ
+      (⋈◍＞◡＜◍)。✧♡
+      (人*´∀｀)ﾀﾞﾝｹ
+      (*'▽'*)♪ｱﾘｶﾞﾄ
+      (*´∀`)ｱﾘｶﾞﾄﾈ
+      ｍ(_ _;)ｍ ｶﾝｼｬ
+      ✿*ﾟ¨ﾟ✎･ ✿.｡.:* *.:｡✿*ﾟ¨ﾟ✎･✿.｡.:*
+      ٩(ˊᗜˋ*)وｻﾝｷｭ
+      (✿´ ꒳ ` )ありがと
+      (*´ω`人)
+      ⸜(*ˊᵕˋ*)⸝ﾃﾞｽ
+      (〃´∀｀)ﾍﾟｺﾘ
+      ♡ (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ
+      (*ᵕ ᵕ)ﾍﾟｺｯ
+      ｱﾘｶﾞﾄ(o*。_。)oﾍﾟｺｯ
   - key: sorry
+    sec: message
+    icon: "🙇"
     name: {en: "Sorry", zh-tw: "對不起", ja: "ごめん・謝る"}
     tags: "sorry apologize bow ごめん ごめんなさい すみません 謝る 土下座 對不起 抱歉 道歉 跪"
     items: |
@@ -746,36 +999,32 @@ groups:
       (ノ_<)ゴメン
       (*>_<*)ﾉ
       (๑•́‧̫•̀๑)
-  - key: thanks
-    name: {en: "Thank You", zh-tw: "謝謝", ja: "ありがとう・感謝"}
-    tags: "thank you thanks grateful ありがとう 感謝 サンキュー 謝謝 感謝 感恩 3Q"
+  - key: please
+    sec: message
+    icon: "🥺"
+    name: {en: "Please & Begging", zh-tw: "拜託・求求", ja: "お願い・おねだり"}
+    tags: "please beg pretty please puppy eyes お願い おねだり たのむ 拜託 求求 求求你 跪求"
     items: |
-      (人´∀｀)
-      (人´∀｀)ｱﾘｶﾞﾀﾔｰ
-      (*ˊᗜˋ*)/ᵗᑋᵃᐢᵏ ᵞᵒᵘ*
-      (*´▽`人)
-      (*^_^*)ｱﾘｶﾞﾄ
-      ｍ(_ _)ｍ ｱﾘｶﾞﾄｳ
-      (^人^)
-      (^-^)ノ∠※。.:*:・'°☆
-      (っ´ω`)っ ｻﾝｷｭｰ
-      ( ﾟ∀ﾟ)ｱﾘｶﾞﾄ
-      (*^^)v ｻﾝｸｽ
-      (⋈◍＞◡＜◍)。✧♡
-      (人*´∀｀)ﾀﾞﾝｹ
-      (*'▽'*)♪ｱﾘｶﾞﾄ
-      (*´∀`)ｱﾘｶﾞﾄﾈ
-      ｍ(_ _;)ｍ ｶﾝｼｬ
-      ✿*ﾟ¨ﾟ✎･ ✿.｡.:* *.:｡✿*ﾟ¨ﾟ✎･✿.｡.:*
-      ٩(ˊᗜˋ*)وｻﾝｷｭ
-      (✿´ ꒳ ` )ありがと
-      (*´ω`人)
-      ⸜(*ˊᵕˋ*)⸝ﾃﾞｽ
-      (〃´∀｀)ﾍﾟｺﾘ
-      ♡ (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ
-      (*ᵕ ᵕ)ﾍﾟｺｯ
-      ｱﾘｶﾞﾄ(o*。_。)oﾍﾟｺｯ
+      (人◕‿◕)
+      (〃＾▽＾〃)人
+      m(_ _)m オネガイ
+      (｡•́︿•̀｡)人
+      (っ◞‸◟c)
+      (´；ω；｀)人
+      ｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡ おねがい
+      (人 •͈ᴗ•͈)
+      (つ﹏<。)
+      (╥﹏╥)人
+      (｡•́ - •̀｡)
+      ʕ人•ᴥ•ʔ
+      (*・人・*)
+      (;人;)
+      (ㅅ´ ˘ `)
+      (⋟﹏⋞)人
+      (❁´◡`❁)人
   - key: ok
+    sec: message
+    icon: "👌"
     name: {en: "OK & Agree", zh-tw: "好的・了解", ja: "OK・了解"}
     tags: "ok okay agree yes good thumbs up 了解 OK いいね りょ 好的 收到 讚 沒問題"
     items: |
@@ -808,6 +1057,8 @@ groups:
       ( ･ω･)ｂ
       (๑•̀ᴗ- )✩
   - key: no
+    sec: message
+    icon: "🙅"
     name: {en: "No & Refusal", zh-tw: "不要", ja: "ダメ・NG"}
     tags: "no refuse stop no way ダメ NG いや 無理 拒否 不要 不行 拒絕 才不要"
     items: |
@@ -836,6 +1087,8 @@ groups:
       ┐( ˘_˘ )┌
       ( ´-ω-)ﾉ ﾑﾘ
   - key: cheer
+    sec: message
+    icon: "💪"
     name: {en: "Cheering & Fighting!", zh-tw: "加油", ja: "応援・がんばれ"}
     tags: "cheer good luck fighting go 応援 がんばれ ファイト 頑張る 加油 打氣 衝"
     items: |
@@ -867,7 +1120,44 @@ groups:
       ٩(•̤̀ᵕ•̤́๑)ᵒᵏᵎᵎᵎᵎ
       (* •̀ᴗ•́ )و ̑̑ﾌｧｲｯ
       (๑و•̀Δ•́)و
+  - key: sleep
+    sec: action
+    icon: "😴"
+    name: {en: "Sleeping", zh-tw: "睡覺", ja: "寝る・おやすみ"}
+    tags: "sleep night zzz good night 寝る おやすみ ねむい 眠い 睡覺 晚安 想睡"
+    items: |
+      (-_-) zzZ
+      (－.－)...zzz
+      (∪｡∪)｡｡｡zzz
+      (∪｡∪)｡｡｡ｚｚＺ
+      (_ _).｡o○
+      ( ˘ω˘ )ｽﾔｧ
+      (˘ω˘)ｽﾔｧ…
+      (*-ω-)ω-*)
+      (｡-_-｡)zzZ
+      (︶｡︶✽)
+      (￣o￣) zzZZzzZZ
+      (－ω－) zzZ
+      ( ´ ꒳ ` )ᐝ ᶻᶻᶻ
+      (っ´ω`c)ｵﾔｽﾐ
+      (ᴗ˳ᴗ)
+      (ᴗ˳ᴗ)ᶻ𝗓𐰁
+      (-ω-)ノｵﾔｽﾐ
+      (。-ω-)zzz
+      (｡･ω･)ﾉﾞ ｵﾔｽﾐ
+      ⊂⌒～⊃｡Д｡)⊃
+      (( _ _ ))..zzzZZ
+      (-ε-)ﾉｼ
+      ( ˘ᵕ˘ )ᶻᶻ
+      (ᐡ- ̫ -ᐡ)zzz
+      (つω-｀)ﾈﾑｲ
+      ( ˘ω˘ ) ｽﾔｧ…
+      ✩°｡⋆⸜(ू˙꒳˙ )
+      (ू˘̶̀ᴗ˘̶́ू)
+      ( ᐡ - ﻌ - ᐡ ) zzz
   - key: eat
+    sec: action
+    icon: "🍙"
     name: {en: "Eating", zh-tw: "吃東西", ja: "食べる・いただきます"}
     tags: "eat food hungry yummy 食べる いただきます おいしい お腹すいた もぐもぐ 吃 好吃 餓了 吃飯"
     items: |
@@ -904,6 +1194,8 @@ groups:
       (人•͈ᴗ•͈)ｲﾀﾀﾞｷﾏｽ
       (っ´ω`c)ﾏｲｳ
   - key: drink
+    sec: action
+    icon: "🍻"
     name: {en: "Drinks & Cheers", zh-tw: "喝東西・乾杯", ja: "飲む・乾杯"}
     tags: "drink cheers beer coffee tea toast 乾杯 飲む ビール コーヒー お茶 喝 乾杯 啤酒 咖啡"
     items: |
@@ -929,7 +1221,355 @@ groups:
       ( ´ ꒳ ` )☕️
       (￣▽￣)ﾉ🍸
       ( ﾟдﾟ)ﾉ ｺｰﾋｰ☕
+  - key: run
+    sec: action
+    icon: "🏃"
+    name: {en: "Running", zh-tw: "跑步", ja: "走る・ダッシュ"}
+    tags: "run running dash escape 走る ダッシュ 逃げる 急ぐ 跑 跑步 衝 快逃"
+    items: |
+      ε=ε=ε=┌(;￣▽￣)┘
+      ε=ε=ε=┌(￣▽￣)┘
+      ε=ε=┌( >_<)┘
+      ε=ε=ε=(ノ≧∇≦)ノ
+      ε=┌( ・_・)┘
+      ┌(ﾟдﾟ)┘ε=ε=ε=
+      ヽ(°〇°)ﾉ ｲｿｹﾞ
+      ε≡ヘ( ´∀`)ノ
+      ε≡≡ヘ( ´Д`)ノ
+      ≡≡≡ヘ(*--)ノ
+      ヘ(￣ー￣ヘ)
+      ε=ε=ε=ε=ε=ε=┌(; ￣◇￣)┘
+      ===┏(｀･ω･´)┛
+      ┏( .-. ┏ ) ┓
+      ┗(｀Д´)┛ﾀﾞｯｼｭ
+      ε=ε=ε=ヽ(*･ω･)ﾉ
+      ε===(っ≧ω≦)っ
+      (ノﾟ▽ﾟ)ノ ε=ε=ε=
+      ε٩(๑>ω<)۶з ﾀﾀﾀ
+      ｽﾀｺﾗｻｯｻｰ ε=ε=ε=ε=┏(;-_-)┛
+      ε=ε=(ﾉ*>∀<)ﾉ
+      ε=ε=ε= ヾ(;ﾟдﾟ)/
+      ε=ε=ε=ε=┏( ・_・)┛
+      ═══┏(｀ー´)┛
+      ヽ(;▽;)ノ ε=ε=ε=
+      ᕕ( ᐛ )ᕗ
+      ᕕ(ᐛ)ᕗ
+      ᕕ( ՞ ᗜ ՞ )ᕗ
+  - key: dance
+    sec: action
+    icon: "💃"
+    name: {en: "Dancing", zh-tw: "跳舞", ja: "踊る・ノリノリ"}
+    tags: "dance party groove 踊る ダンス ノリノリ ルンルン 跳舞 派對 嗨"
+    items: |
+      ヾ(⌐■_■)ノ♪
+      ♪～(´ε｀ )
+      ♪(┌・。・)┌
+      ┌(・。・)┘♪
+      └(＾＾)┐
+      ┌(＾＾)┘
+      ヘ(￣ω￣ヘ)
+      (ノ￣ー￣)ノ
+      ヽ(⌐■_■)ノ♪♬
+      (~‾▿‾)~
+      ~(‾▿‾~)
+      〜(꒪꒳꒪)〜
+      ♪┏(・o･)┛♪┗ ( ･o･) ┓♪
+      ┏(＾0＾)┛┗(＾0＾) ┓
+      ヽ(o⌒∇⌒o)ﾉ
+      ✺◟( • ω • )◞✺
+      ⁽⁽ଘ( ˊᵕˋ )ଓ⁾⁾
+      ⁽⁽◝( •௰• )◜⁾⁾
+      ₍₍ ◝(●˙꒳˙●)◜ ₎₎
+      ₍₍ ᕕ(´ ω` )ᕗ⁾⁾
+      ♪(ノ^∇^)ノ
+      ヾ(*´∀｀*)ﾉ♪
+      ヽ(*ﾟｰﾟ*)ﾉ ﾙﾝﾙﾝ
+      ♪♪(o*゜∇゜)o～♪♪
+      (っ˘▽˘)(˘▽˘)˘▽˘ς)
+      ٩(｡•ω•｡)و ♪
+      ┏(ﾟ▽ﾟ)┛ﾋｬｯﾎｳ
+      (〜￣▽￣)〜
+      〜(￣▽￣〜)
+      ヽ(ﾟ∀ﾟ)ﾉ ﾊﾟｯ ┌(ﾟ∀ﾟ)┘
+  - key: sports
+    sec: action
+    icon: "⚽"
+    name: {en: "Sports & Games", zh-tw: "運動・遊戲", ja: "スポーツ・ゲーム"}
+    tags: "sports game gaming ball soccer basketball gym スポーツ ゲーム 野球 サッカー 筋トレ 運動 遊戲 打球 籃球 足球 健身 電動"
+    items: |
+      (ﾉ･ω･)ﾉ ⚽
+      (ノ°▽°)ノ ⚾
+      (*￣▽￣)ノ🏀
+      ヘ(￣ω￣ヘ)🏃
+      (っ•̀ω•́)っ🎮
+      (ﾟ∀ﾟ)🎮
+      ◎ヽ(^･ω･^=)~
+      ⊂(◉‿◉)つ🏆
+      \(^o^)/🏆
+      (ง •̀ω•́)ง✧🏋
+      ( ・ω・)ノ🎾
+      (｀・ω・)▄︻┻┳══━一
+      (っ˘▽˘)っ🎲
+  - key: music
+    sec: action
+    icon: "🎵"
+    name: {en: "Singing & Music", zh-tw: "唱歌音樂", ja: "歌う・音楽"}
+    tags: "music sing song note karaoke 歌う 音楽 カラオケ ♪ 唱歌 音樂 KTV 音符"
+    items: |
+      ♪(´ε｀ )
+      ♪～(￣ε￣；)
+      ヽ(o´∀`)ﾉ♪♬
+      ♪(*^^)o∀*∀o(^^*)♪
+      (￣▽￣)/♫•*¨*•.¸¸♪
+      ♬♩♪♩( ◜◒◝ )♩♪♩♬
+      ヾ(´〇`)ﾉ♪♪♪
+      (〜￣△￣)〜♪
+      ♪～(´ε｀　)
+      ♪♪ヽ(ˇ∀ˇ )ゞ
+      (*^-^)♪
+      ♪(๑ᴖ◡ᴖ๑)♪
+      (ˆ⌣ˆ)ノ♪
+      ∠(ﾟДﾟ)／♪
+      ( ˘ ɜ˘) ♬♪♫
+      ♬ ♫ (◍•ᴗ•◍) ♫ ♬
+      d(^_^)b♪
+      ♪~(´ε` )ﾌﾝﾌﾝ
+      ヽ(゜∇゜)ノ ♪
+      ✧♬•*¨*•.¸¸♪(✿◠‿◠)♪¸¸.•*¨*•♬✧
+      (♪ ˘ ³˘ )♪
+      ♪(｡◕ᴗ◕｡)ﾉ
+  - key: work
+    sec: action
+    icon: "📚"
+    name: {en: "Studying & Working", zh-tw: "讀書工作", ja: "勉強・仕事"}
+    tags: "study work write busy office 勉強 仕事 書く 忙しい メモ 讀書 工作 寫字 忙 上班 考試"
+    items: |
+      φ(..)
+      φ(・ω・ )ｶｷｶｷ
+      φ(゜▽゜*)♪
+      _〆(。。)
+      ＿〆(。。)ﾒﾓﾒﾓ
+      ...φ(。。*)ﾐｮｳﾐｮｳ
+      (￣^￣)ゞ
+      ( ´-ω-)y‐┛~~
+      (；￣Д￣)ﾄﾞｳｼﾖｳ
+      ( ˙꒳˙ )ﾁｬｶﾁｬｶ
+      (๑•̀ω•́)ノ💻
+      ([∂]ω[∂])
+      (｀・ω・´)ゞﾋﾞｼｯ!!
+      φ(￣ー￣ )ﾉ
+      ✍(◔◡◔)
+      (；・∀・)ﾄﾞｳｼﾖ
+      (。-`ω-)ﾝｰ
+      ( ･ั﹏･ั)ﾀｽｹﾃ
+      (◎_◎;)ｼﾒｷﾘ
+      ʕ•̀ω•́ʔ✧ｶﾞﾝﾊﾞﾙ
+      (´-ω-)旦~ ﾋﾄﾔｽﾐ
+      (＠_＠;)
+  - key: magic
+    sec: action
+    icon: "✨"
+    name: {en: "Magic & Sparkles", zh-tw: "魔法閃亮", ja: "魔法・キラキラ"}
+    tags: "magic sparkle wand shiny star 魔法 キラキラ 星 ステッキ 閃亮 魔法棒 亮晶晶 星星"
+    items: |
+      (∩｀-´)⊃━☆ﾟ.*･｡ﾟ
+      (∩^o^)⊃━☆ﾟ.*･｡ﾟ
+      (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+      (ﾉ≧∀≦)ﾉ・‥…━━━★
+      ✧*｡٩(ˊᗜˋ*)و✧*｡
+      (*’ω’ﾉﾉﾞ☆ﾊﾟﾁﾊﾟﾁ
+      ✩‧₊˚(◕ᴗ◕)✧
+      ☆*:.｡.o(≧▽≦)o.｡.:*☆
+      ･ﾟ･(｡>ω<｡)･ﾟ･✧
+      ★⌒ヽ(ゝω・*)ﾉ
+      (☆ω☆)
+      ✧◝(⁰▿⁰)◜✧
+      ✧٩(•́⌄•́๑)و ✧
+      ⋆｡˚ ☁︎ ˚｡⋆｡˚☽˚｡⋆
+      (っ◔◡◔)っ ✧
+      ⊹⋛⋋( ՞ਊ ՞)⋌⋚⊹
+      (・ω・)つ━☆・*。
+      ✨(◕‿◕✿)✨
+      .｡*ﾟ+.*.｡(❁´◡`❁)｡.｡:+*
+      ✧･ﾟ: *✧･ﾟ:*(ﾉ´ヮ`)ﾉ*:･ﾟ✧*:･ﾟ✧
+      ⸜( *ˊᵕˋ* )⸝✧
+      ✩°｡⋆(ˊᗜˋ*)
+      (*ﾟ▽ﾟ)ﾉ⌒☆
+      ･*･:≡(　ε:)
+  - key: hide
+    sec: action
+    icon: "🫣"
+    name: {en: "Hiding & Peeking", zh-tw: "躲起來偷看", ja: "隠れる・チラッ"}
+    tags: "hide peek look stare 隠れる チラッ じー のぞく 見る 躲 偷看 盯 看"
+    items: |
+      |д･)
+      |ω・)
+      |･ω･)ﾁﾗｯ
+      |ω・｀)
+      |_・)
+      |∀･)
+      |ﾟДﾟ)))
+      |￣ー￣)ﾆﾔﾘ
+      ┬┴┬┴┤(･_├┬┴┬┴
+      ┬┴┬┴┤･ω･)ﾉ├┬┴┬┴
+      ┬┴┬┴┤( ͡° ͜ʖ├┬┴┬┴
+      |ㅅ•)
+      |・ω・)ノ
+      |壁|ω・)
+      (・ω・｀|
+      |дﾟ)ﾁﾗｯ
+      ( ͡° ͜ʖ ͡°)ﾁﾗｯ
+      (●__●)ジー
+      (｡◉ω◉｡)ｼﾞｰ
+      (●ω●)ｼﾞｰ
+      (・_・ヾ
+      |･_･)ﾉｼ
+      ┃ω・`)
+      ┃ω•́)
+      |＿・)ｼﾞｰ
+      (ﾟдﾟ)ｼﾞｰ
+      |ू•ω•)ﾁﾗｯ
+      ...φ(｡_｡*)
+  - key: fight
+    sec: action
+    icon: "👊"
+    name: {en: "Fighting & Punch", zh-tw: "打架", ja: "戦う・パンチ"}
+    tags: "fight punch attack kick sword 戦う パンチ キック 攻撃 剣 打架 揍 出拳 戰鬥"
+    items: |
+      (ง •̀_•́)ง
+      (ง ͠° ͟ل͜ ͡°)ง
+      (ง'̀-'́)ง
+      (ﾒ｀ﾛ´)/
+      (ノ°益°)ノ
+      ヽ(#ﾟДﾟ)ﾉ┌┛Σ(ノ´Д`)ノ
+      (＃`Д´)ﾉ⌒◯
+      ( ・∀・)・∀・)・∀・)
+      (o・_・)ノ”(ᴗ_ ᴗ。)
+      (*・ω・)ﾉ ⌒ ◯
+      ( ･ω･)つ)ﾟДﾟ)ﾟ∀ﾟ)
+      ⊂(`･ω･´)つ ｼｭｯ
+      (；・∀・)つ)´Д｀)
+      ((╬◣﹏◢))
+      (￢_￢)ﾉ⚔
+      ⚔(◣_◢)⚔
+      ( ﾟдﾟ)σ弌弌弌弌弌弌⊃
+      (｀・ω・)▄︻┻┳═一
+      ︻デ═一
+      (∩^o^)⊃━☆ﾟ.*･｡ﾟ
+      (ﾟдﾟ )=○)`Д゜)
+      ┌(｀Д´)ノ)゜∀゜)
+      ✊(•̀ω•́ )
+      (｀_´)ゞ ﾋﾞｼｯ
+      ＿〆(｀・ω・´)
+      ヽ(ｏ`皿′ｏ)ﾉ ⚡
+      (ง ˙o˙)ว
+  - key: table
+    sec: action
+    icon: "💥"
+    name: {en: "Table Flip", zh-tw: "翻桌", ja: "ちゃぶ台返し"}
+    tags: "table flip rage unflip ちゃぶ台返し ちゃぶ台 キレる 翻桌 掀桌 生氣"
+    items: |
+      (╯°□°)╯︵ ┻━┻
+      (ノಠ益ಠ)ノ彡┻━┻
+      (╯‵□′)╯︵┻━┻
+      (ﾉ｀Д´)ﾉ彡┻━┻
+      (ﾉ≧∇≦)ﾉ ﾐ ┸━┸
+      (ノ ゜Д゜)ノ ︵ ┻━┻
+      (╯ರ ~ ರ)╯︵ ┻━┻
+      (ノ°益°)ノ 彡 ┻━┻
+      (┛ಠ_ಠ)┛彡┻━┻
+      (ﾉ･ω･)ﾉﾞ ┻━┻
+      ┻━┻ ︵ヽ(`Д´)ﾉ︵ ┻━┻
+      ┻━┻︵ \(°□°)/ ︵ ┻━┻
+      (ノ-_-)ノ ~┻━┻
+      (╯°Д°)╯︵ /(.□ . \)
+      (ﾉ´･ω･)ﾉ ﾐ ┸━┸
+      ʕノ•ᴥ•ʔノ ︵ ┻━┻
+      (╯°□°）╯︵ ┻━┻ ︵ ╯(°□° ╯)
+      ┬─┬ノ( º _ ºノ)
+      ┬─┬ ノ( ゜-゜ノ)
+      ┬──┬◡ﾉ(° -°ﾉ)
+      (ヘ･_･)ヘ┳━┳
+      ┳━┳ ヽ(ಠل͜ಠ)ﾉ
+      ┬─┬⃰͡ (ᵔᵕᵔ͜ )
+      (ﾉ*ФωФ)ﾉ ┻━┻
+      ‎(ﾉಥ益ಥ）ﾉ ┻━┻
+      (ノ｀□´)ノ⌒┻━┻
+      (ノ ﾟДﾟ)ノ ┻━┻
+      (ﾉಥДಥ)ﾉ︵┻━┻･/
+      (╯ಠ_ಠ)╯︵ ┻━┻
+      (ノ°Д°）ノ︵ ┻━┻
+      (╯✧▽✧)╯︵ ┻━┻
+      (ﾉ￣皿￣)ﾉ ⌒=== ┫
+      (ノTДT)ノ ┫:･’.::･┻┻:･’.::･
+      (╯`Д´)╯︵ ┻━┻
+      ┻━┻ミ＼(≧ﾛ≦＼)
+      ┬─┬ノ(ಠ_ಠノ)
+      ┳━┳ ノ( ゜-゜ノ)
+      (ノ^_^)ノ┻━┻ ┬─┬ ノ( ^_^ノ)
+      ┻━┻ ︵ ¯\(ツ)/¯ ︵ ┻━┻
+      (┛◉Д◉)┛彡┻━┻
+      (╯>д<)╯ ┻━┻
+      (ノ ° □ °)ノ ︵ ┻━┻
+      (ﾉ｀Д´)ﾉ⌒┫ ┻ ┣ ┳
+  - key: shrug
+    sec: action
+    icon: "🤷"
+    name: {en: "Shrug", zh-tw: "聳肩", ja: "肩をすくめる・やれやれ"}
+    tags: "shrug whatever idk dunno やれやれ さあね 知らない お手上げ 聳肩 不知道 隨便 攤手"
+    items: |
+      ¯\_(ツ)_/¯
+      ¯\_( ͡° ͜ʖ ͡°)_/¯
+      ┐(´ー｀)┌
+      ┐(￣ヘ￣)┌
+      ┐(‘～`；)┌
+      ┐( ˘_˘ )┌
+      ┐(︶▽︶)┌
+      ┐( ´ д ` )┌
+      ╮(￣ω￣;)╭
+      ╮(￣▽￣)╭
+      ╮(︶︿︶)╭
+      ヽ(ー_ー )ノ
+      ヽ(´ー｀)ノ
+      ヽ(￣～￣ )ノ
+      ヽ(~_~(・_・ )ゝ
+      ¯\(°_o)/¯
+      ¯\_(◉‿◉)_/¯
+      ¯\_(ಠ_ಠ)_/¯
+      ┐(゜～゜)┌
+      ╮( ˘ ､ ˘ )╭
+      ┐(°ー°)┌
+      ┐(´∀｀)┌
+      ¯\_(⊙︿⊙)_/¯
+      ╮(─▽─)╭
+      ʅ（´◔౪◔）ʃ
+      ┐(´～｀)┌ﾔﾚﾔﾚ
+      ¯\_(°ペ)_/¯
+      ¯\_(⊙_ʖ⊙)_/¯
+      ¯\_(´･_･`)_/¯
+      ¯\_(•_•)_/¯
+      ¯\_(˘ ᵕ ˘)_/¯
+      ¯\_(ಥ‿ಥ)_/¯
+      ¯\_(ｼ)_/¯
+      ┐(￣∀￣)┌
+      ┐(￣ー￣)┌
+      ┐( ˙_˙ )┌
+      ┐(´д｀)┌
+      ╮(╯_╰)╭
+      ╮(╯▽╰)╭
+      ╮(￣_￣)╭
+      ʅ(°_°)ʃ
+      ʅ(´-ω-`)ʃ
+      ヽ(゜～゜o)ノ
+      ヽ(。_°)ノ
+      乁(ツ)ㄏ
+      乁( ˙ ω˙ )厂
+      乁( •_• )ㄏ
+      ㄟ( ▔, ▔ )ㄏ
+      ㄟ(ツ)ㄏ
   - key: cat
+    sec: animal
+    icon: "🐱"
     name: {en: "Cats", zh-tw: "貓咪", ja: "猫・にゃんこ"}
     tags: "cat kitty meow nyan 猫 ねこ にゃー にゃんこ 貓 貓咪 喵"
     items: |
@@ -975,7 +1615,37 @@ groups:
       ฅ( ̳• ·̫ • ̳ฅ)
       (^･o･^)ﾉ”
       (=^-ω-^=)zzZ
+      (=^･ｪ･^=)
+      (=^ω^=)
+      (=`ェ´=)
+      (=´∇｀=)
+      (=^∇^=)
+      (=ↀ.ↀ=)
+      ฅ(^ω^ฅ)
+      ฅ(=^‥^=)ฅ
+      ฅ(＾・ω・＾ฅ)
+      (^˵◕ω◕˵^)
+      (=ＴωＴ=)
+      (=´ᆺ｀=)
+      (=ↀωↀ=)✧
+      /ᐠ｡▿｡ᐟ\ᵐᵉᵒʷ
+      /ᐠ •ヮ• マ
+      ᓚ₍ ^. .^₎
+      ᓚ₍⑅^..^₎♡
+      ₍^. .^₎⟆
+      (ﾐ⚈ ﻌ ⚈ﾐ)ﾉ
+      (=^ ◡ ^=)
+      ฅ•ω•ฅ
+      (=⌒‿‿⌒=)
+      ヾ(=`ω´=)ノ”
+      (=;ェ;=)
+      =^._.^= ∫
+      (˵Φ ω Φ˵)
+      ≽^•⩊•^≼ ♡
+      (=^･ω･^=)♡
   - key: dog
+    sec: animal
+    icon: "🐶"
     name: {en: "Dogs", zh-tw: "狗狗", ja: "犬・わんこ"}
     tags: "dog puppy woof 犬 いぬ わんこ わんわん 狗 狗狗 汪"
     items: |
@@ -1007,7 +1677,30 @@ groups:
       ∪・ｪ・∪
       ʋ•ᴥ•ʋ
       ⊂( ・ω・)⊃ U・ᴥ・U
+      U・ᴥ・U♡
+      U＾ｪ＾U
+      (U・x・U)
+      ૮ ・ᴥ・ა
+      ૮ ◞ ﻌ ◟ ა
+      ૮₍ • ᴥ • ₎ა
+      ૮ ˙Ⱉ˙ ა
+      ૮₍˶ •. • ⑅₎ა
+      (❍ᴥ❍ʋ)
+      U＾ェ＾U
+      ∪◕ᴥ◕∪
+      U・ﻌ・U
+      ▼・ᴥ・▼ﾉ
+      (ᵔᴥᵔ)ﾉ
+      ヾ(・ᴥ・)ﾉ ﾜﾝ
+      ૮ ´• ﻌ ´• ა ♡
+      ∪*´ｪ`*∪
+      U^ω^U
+      (∪^ω^)
+      ૮(꒦ິཅ꒦ິ)ა
+      ૮ ºﻌºა
   - key: bear
+    sec: animal
+    icon: "🐻"
     name: {en: "Bears", zh-tw: "熊熊", ja: "くま"}
     tags: "bear teddy くま クマ 熊 熊熊 小熊"
     items: |
@@ -1043,7 +1736,28 @@ groups:
       (o￣(ｴ)￣o)
       ʕ̡̢̡ʘ̅͟͜͡ʘ̲̅ʔ̢̡̢
       ʕง•ᴥ•ʔง
+      ʕ•ᴥ•ʔﾉ゛
+      ʕ ᵕᴥᵕ ʔ
+      ʕ•͡-•ʔ
+      ʕ – ᴥ – ʔzzZ
+      ʕ•ᴥ•ʔ♡
+      ʕ ˶ᵔ ᴥ ᵔ˶ ʔ
+      ʕ ⊃･ ◡ ･ ʔ⊃
+      ʕ˘ᴥ˘ʔ
+      ʕ ᵔᴥᵔ ʔっ♡
+      ʕ•ᴥ•ʔノ
+      ʕ•ᴥ•ʔっ🍯
+      ʕ ˃ᴥ˂ ʔ
+      ʕ ·ᴥ·ʔ ♪
+      ʕ ಠᴥಠ ʔ
+      ʕ •̀ o •́ ʔ
+      (*´(ｴ)｀*)
+      (ノ￣(ｴ)￣)ノ
+      (￣(ｴ)￣)ゞ
+      ʕ ´•ᴥ•`ʔ🎄
   - key: rabbit
+    sec: animal
+    icon: "🐰"
     name: {en: "Rabbits", zh-tw: "兔子", ja: "うさぎ"}
     tags: "rabbit bunny うさぎ ウサギ うさちゃん 兔子 小兔 兔兔"
     items: |
@@ -1078,6 +1792,8 @@ groups:
       ₍ᐢ⑅•ᴗ•⑅ᐢ₎
       ʚ(｡˃ ᵕ ˂ )ɞ
   - key: animals
+    sec: animal
+    icon: "🐾"
     name: {en: "Other Animals", zh-tw: "其他動物", ja: "その他の動物"}
     tags: "animal pig bird fish panda monkey spider penguin hamster 動物 ぶた とり さかな パンダ さる くも ペンギン ハムスター 豬 鳥 魚 熊貓 猴子 蜘蛛 企鵝 倉鼠"
     items: |
@@ -1126,302 +1842,173 @@ groups:
       (っ ॑꒳ ॑c)
       ( ˙Θ˙ )
       ε:(⇀Θ↼ ):з
-  - key: run
-    name: {en: "Running", zh-tw: "跑步", ja: "走る・ダッシュ"}
-    tags: "run running dash escape 走る ダッシュ 逃げる 急ぐ 跑 跑步 衝 快逃"
+  - key: friends
+    sec: theme
+    icon: "👯"
+    name: {en: "Friends & Couples", zh-tw: "朋友・兩個人", ja: "友だち・カップル"}
+    tags: "friends couple together best friends bff pair 友だち 仲良し カップル ふたり 朋友 好朋友 閨蜜 情侶 兩個人"
     items: |
-      ε=ε=ε=┌(;￣▽￣)┘
-      ε=ε=ε=┌(￣▽￣)┘
-      ε=ε=┌( >_<)┘
-      ε=ε=ε=(ノ≧∇≦)ノ
-      ε=┌( ・_・)┘
-      ┌(ﾟдﾟ)┘ε=ε=ε=
-      ヽ(°〇°)ﾉ ｲｿｹﾞ
-      ε≡ヘ( ´∀`)ノ
-      ε≡≡ヘ( ´Д`)ノ
-      ≡≡≡ヘ(*--)ノ
-      ヘ(￣ー￣ヘ)
-      ε=ε=ε=ε=ε=ε=┌(; ￣◇￣)┘
-      ===┏(｀･ω･´)┛
-      ┏( .-. ┏ ) ┓
-      ┗(｀Д´)┛ﾀﾞｯｼｭ
-      ε=ε=ε=ヽ(*･ω･)ﾉ
-      ε===(っ≧ω≦)っ
-      (ノﾟ▽ﾟ)ノ ε=ε=ε=
-      ε٩(๑>ω<)۶з ﾀﾀﾀ
-      ｽﾀｺﾗｻｯｻｰ ε=ε=ε=ε=┏(;-_-)┛
-      ε=ε=(ﾉ*>∀<)ﾉ
-      ε=ε=ε= ヾ(;ﾟдﾟ)/
-      ε=ε=ε=ε=┏( ・_・)┛
-      ═══┏(｀ー´)┛
-      ヽ(;▽;)ノ ε=ε=ε=
-      ᕕ( ᐛ )ᕗ
-      ᕕ(ᐛ)ᕗ
-      ᕕ( ՞ ᗜ ՞ )ᕗ
-  - key: dance
-    name: {en: "Dancing", zh-tw: "跳舞", ja: "踊る・ノリノリ"}
-    tags: "dance party groove 踊る ダンス ノリノリ ルンルン 跳舞 派對 嗨"
+      (＾ー＾)人(＾ー＾)
+      (*^ω^)人(^ω^*)
+      (o^^)o人o(^^o)
+      ヽ(^Д^)ﾉ人ヽ(^Д^)ﾉ
+      (⊃｡•́‿•̀｡)⊃⊂(｡•́‿•̀｡⊂)
+      (っ´▽`)っ♡⊂(´▽`⊂)
+      (✿◠‿◠)(◠‿◠✿)
+      ʕ•ᴥ•ʔ人ʕ•ᴥ•ʔ
+      (=^･ω･^)人(^･ω･^=)
+      (*´з`)ε`*)
+      (´∀｀)σ)∀`)
+      (ﾉ´ з `)ノ♡ヽ(´ε｀ヽ)
+      ⊂(・ω・*⊂)(つ*・ω・)つ
+      (o´ω`o)ﾉ(ᐡ•ω•ᐡ)
+      (☞ﾟヮﾟ)☞ ☜(ﾟヮﾟ☜)
+      (。・ω・)ノ゙ ヾ(・ω・。)
+  - key: celebrate
+    sec: theme
+    icon: "🎉"
+    name: {en: "Celebrate & Birthday", zh-tw: "慶祝・生日", ja: "お祝い・誕生日"}
+    tags: "celebrate party birthday congrats yay hooray お祝い 誕生日 おめでとう パーティー 慶祝 生日快樂 恭喜 派對"
     items: |
-      ヾ(⌐■_■)ノ♪
-      ♪～(´ε｀ )
-      ♪(┌・。・)┌
-      ┌(・。・)┘♪
-      └(＾＾)┐
-      ┌(＾＾)┘
-      ヘ(￣ω￣ヘ)
-      (ノ￣ー￣)ノ
-      ヽ(⌐■_■)ノ♪♬
-      (~‾▿‾)~
-      ~(‾▿‾~)
-      〜(꒪꒳꒪)〜
-      ♪┏(・o･)┛♪┗ ( ･o･) ┓♪
-      ┏(＾0＾)┛┗(＾0＾) ┓
-      ヽ(o⌒∇⌒o)ﾉ
-      ✺◟( • ω • )◞✺
-      ⁽⁽ଘ( ˊᵕˋ )ଓ⁾⁾
-      ⁽⁽◝( •௰• )◜⁾⁾
-      ₍₍ ◝(●˙꒳˙●)◜ ₎₎
-      ₍₍ ᕕ(´ ω` )ᕗ⁾⁾
-      ♪(ノ^∇^)ノ
-      ヾ(*´∀｀*)ﾉ♪
-      ヽ(*ﾟｰﾟ*)ﾉ ﾙﾝﾙﾝ
-      ♪♪(o*゜∇゜)o～♪♪
-      (っ˘▽˘)(˘▽˘)˘▽˘ς)
-      ٩(｡•ω•｡)و ♪
-      ┏(ﾟ▽ﾟ)┛ﾋｬｯﾎｳ
-      (〜￣▽￣)〜
-      〜(￣▽￣〜)
-      ヽ(ﾟ∀ﾟ)ﾉ ﾊﾟｯ ┌(ﾟ∀ﾟ)┘
-  - key: table
-    name: {en: "Table Flip", zh-tw: "翻桌", ja: "ちゃぶ台返し"}
-    tags: "table flip rage unflip ちゃぶ台返し ちゃぶ台 キレる 翻桌 掀桌 生氣"
+      ヽ(*^▽^)/🎉
+      ٩(^ᴗ^)۶🎂
+      (ﾉ´ヮ`)ﾉ*: ･ﾟ✧ HAPPY BIRTHDAY
+      ヽ(°▽°)ノ🎉
+      (｡･∀･)ﾉﾞ🎂
+      ＼(★^∀^★)／
+      (ﾉ◕ヮ◕)ﾉ*:・ﾟ✧🎊
+      ヾ(≧▽≦*)o🎉
+      (っ˘▽˘)っ🎁
+      (づ｡◕‿‿◕｡)づ🎁
+      🎂(⁎˃ᴗ˂⁎)
+      ╰(*°▽°*)╯🎈
+      ヽ(〃＾▽＾〃)ﾉ🎈
+      o(〃＾▽＾〃)o
+      ＼(＾▽＾＼)(／＾▽＾)／
+      (ﾉ^ヮ^)ﾉ*:・ﾟ✧
+      ☆ﾟ.*･｡ﾟ(ﾉ´∀`)ﾉ ☆
+      \(^ヮ^)/ 🎊
+      ٩(ˊᗜˋ*)و 🎉
+      ( ˘͈ ᵕ ˘͈♡)🎂
+      (✿╹◡╹)ﾉ☆.。₀:*゜
+  - key: holiday
+    sec: theme
+    icon: "🎄"
+    name: {en: "Christmas & New Year", zh-tw: "聖誕節・新年", ja: "クリスマス・お正月"}
+    tags: "christmas xmas santa snow winter new year クリスマス サンタ 雪 お正月 あけおめ 聖誕節 聖誕老人 下雪 新年 過年"
     items: |
-      (╯°□°)╯︵ ┻━┻
-      (ノಠ益ಠ)ノ彡┻━┻
-      (╯‵□′)╯︵┻━┻
-      (ﾉ｀Д´)ﾉ彡┻━┻
-      (ﾉ≧∇≦)ﾉ ﾐ ┸━┸
-      (ノ ゜Д゜)ノ ︵ ┻━┻
-      (╯ರ ~ ರ)╯︵ ┻━┻
-      (ノ°益°)ノ 彡 ┻━┻
-      (┛ಠ_ಠ)┛彡┻━┻
-      (ﾉ･ω･)ﾉﾞ ┻━┻
-      ┻━┻ ︵ヽ(`Д´)ﾉ︵ ┻━┻
-      ┻━┻︵ \(°□°)/ ︵ ┻━┻
-      (ノ-_-)ノ ~┻━┻
-      (╯°Д°)╯︵ /(.□ . \)
-      (ﾉ´･ω･)ﾉ ﾐ ┸━┸
-      ʕノ•ᴥ•ʔノ ︵ ┻━┻
-      (╯°□°）╯︵ ┻━┻ ︵ ╯(°□° ╯)
-      ┬─┬ノ( º _ ºノ)
-      ┬─┬ ノ( ゜-゜ノ)
-      ┬──┬◡ﾉ(° -°ﾉ)
-      (ヘ･_･)ヘ┳━┳
-      ┳━┳ ヽ(ಠل͜ಠ)ﾉ
-      ┬─┬⃰͡ (ᵔᵕᵔ͜ )
-      (ﾉ*ФωФ)ﾉ ┻━┻
-      ‎(ﾉಥ益ಥ）ﾉ ┻━┻
-      (ノ｀□´)ノ⌒┻━┻
-  - key: shrug
-    name: {en: "Shrug", zh-tw: "聳肩", ja: "肩をすくめる・やれやれ"}
-    tags: "shrug whatever idk dunno やれやれ さあね 知らない お手上げ 聳肩 不知道 隨便 攤手"
+      (*・ω・)ﾉ🎄
+      ⛄(｡•̀ᴗ-)✧
+      (っ˘ω˘)っ🎁🎄
+      ヾ(＾∇＾)🎅
+      🎅(・ω・)ﾉ
+      (∩´∀｀)∩🎄
+      *⋆｡˚☃︎(˶ᵔ ᵕ ᵔ˶)
+      ✧٩(ˊωˋ*)و✧ 🎆
+      ヽ(＾Д＾)ﾉ🎆
+      (ノ＞▽＜。)ノ🧧
+      \(￣▽￣)/🧨
+      🎍(｀・ω・´)ゞ
+      m(_ _)m 謹賀新年
+      ( ˘ ³˘)🎄❤
+      ❄(｡•́︿•̀｡)❄
+      (っ´ω`c)❄
+      ヽ(*・ω・)ﾉ☃
+      ⛄(*^▽^*)
+      ʕ•ᴥ•ʔ🎄
+      (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ Merry Christmas
+  - key: money
+    sec: theme
+    icon: "💰"
+    name: {en: "Money & Rich", zh-tw: "錢・發財", ja: "お金・リッチ"}
+    tags: "money rich cash pay payday salary お金 金持ち 給料 給料日 錢 發財 有錢 發薪水 薪水"
     items: |
-      ¯\_(ツ)_/¯
-      ¯\_( ͡° ͜ʖ ͡°)_/¯
-      ┐(´ー｀)┌
-      ┐(￣ヘ￣)┌
-      ┐(‘～`；)┌
-      ┐( ˘_˘ )┌
-      ┐(︶▽︶)┌
-      ┐( ´ д ` )┌
-      ╮(￣ω￣;)╭
-      ╮(￣▽￣)╭
-      ╮(︶︿︶)╭
-      ヽ(ー_ー )ノ
-      ヽ(´ー｀)ノ
-      ヽ(￣～￣ )ノ
-      ヽ(~_~(・_・ )ゝ
-      ¯\(°_o)/¯
-      ¯\_(◉‿◉)_/¯
-      ¯\_(ಠ_ಠ)_/¯
-      ┐(゜～゜)┌
-      ╮( ˘ ､ ˘ )╭
-      ┐(°ー°)┌
-      ┐(´∀｀)┌
-      ¯\_(⊙︿⊙)_/¯
-      ╮(─▽─)╭
-      ʅ（´◔౪◔）ʃ
-      ┐(´～｀)┌ﾔﾚﾔﾚ
-  - key: hide
-    name: {en: "Hiding & Peeking", zh-tw: "躲起來偷看", ja: "隠れる・チラッ"}
-    tags: "hide peek look stare 隠れる チラッ じー のぞく 見る 躲 偷看 盯 看"
+      ($_$)
+      (＄∀＄)
+      [̲̅$̲̅(̲̅ ͡° ͜ʖ ͡°̲̅)̲̅$̲̅]
+      ヽ(￣д￣;)ノ=3=3=3 💸
+      (っ´ω`)ﾉ💰
+      💰(ಠ_ಠ)
+      ＼(＄▽＄)／
+      (ﾉ$ヮ$)ﾉ*:･ﾟ✧
+      ($ᴗ$)
+      (｡•̀ᴗ-)✧💰
+      (／≧▽≦)／💴
+      (╯°□°)╯$ $ $
+      (。ŏ﹏ŏ)💸
+      (￣▽￣)ノ💳
+      o(〃＾▽＾〃)o💵
+      (T_T)💸
+      (¬‿¬)💎
+  - key: weather
+    sec: theme
+    icon: "☔"
+    name: {en: "Weather: Rain, Hot & Cold", zh-tw: "天氣: 下雨・好熱・好冷", ja: "天気: 雨・暑い・寒い"}
+    tags: "weather rain sunny hot cold snow umbrella 天気 雨 晴れ 暑い 寒い 雪 天氣 下雨 好熱 好冷 下雪 雨傘"
     items: |
-      |д･)
-      |ω・)
-      |･ω･)ﾁﾗｯ
-      |ω・｀)
-      |_・)
-      |∀･)
-      |ﾟДﾟ)))
-      |￣ー￣)ﾆﾔﾘ
-      ┬┴┬┴┤(･_├┬┴┬┴
-      ┬┴┬┴┤･ω･)ﾉ├┬┴┬┴
-      ┬┴┬┴┤( ͡° ͜ʖ├┬┴┬┴
-      |ㅅ•)
-      |・ω・)ノ
-      |壁|ω・)
-      (・ω・｀|
-      |дﾟ)ﾁﾗｯ
-      ( ͡° ͜ʖ ͡°)ﾁﾗｯ
-      (●__●)ジー
-      (｡◉ω◉｡)ｼﾞｰ
-      (●ω●)ｼﾞｰ
-      (・_・ヾ
-      |･_･)ﾉｼ
-      ┃ω・`)
-      ┃ω•́)
-      |＿・)ｼﾞｰ
-      (ﾟдﾟ)ｼﾞｰ
-      |ू•ω•)ﾁﾗｯ
-      ...φ(｡_｡*)
-  - key: fight
-    name: {en: "Fighting & Punch", zh-tw: "打架", ja: "戦う・パンチ"}
-    tags: "fight punch attack kick sword 戦う パンチ キック 攻撃 剣 打架 揍 出拳 戰鬥"
+      ☂(´・ω・`)
+      (｡╯︵╰｡) ☔
+      ☁ ▅▒░☼‿☼░▒▅ ☁
+      ☀(*^▽^*)
+      (;´Д`)☀
+      (´Д`;)ﾍﾟﾁｬﾍﾟﾁｬ 💦
+      (*≧▽≦)☀
+      ε-(´∀｀; ) あつい
+      (((( ;°Д°)))) さむい
+      (っ´ω`c)
+      (｡•́︿•̀｡)❄
+      ⛄(´・ω・`)
+      ヽ(;´Д`)ﾉ☂
+      (●´ω｀●)ゞ☁
+      ｡･:*:･ﾟ★,｡･:*:･ﾟ☆
+      ☆*:.｡. ✧ (◕‿◕) ✧ .｡.:*☆
+      (っ˘ω˘ς )🌙
+      ☾(ᴗ˳ᴗ)zzZ
+  - key: flowers
+    sec: theme
+    icon: "🌸"
+    name: {en: "Flowers & Nature", zh-tw: "花・自然", ja: "花・自然"}
+    tags: "flower nature sakura spring garden leaf 花 桜 春 自然 植物 花朵 櫻花 春天 植物"
     items: |
-      (ง •̀_•́)ง
-      (ง ͠° ͟ل͜ ͡°)ง
-      (ง'̀-'́)ง
-      (ﾒ｀ﾛ´)/
-      (ノ°益°)ノ
-      ヽ(#ﾟДﾟ)ﾉ┌┛Σ(ノ´Д`)ノ
-      (＃`Д´)ﾉ⌒◯
-      ( ・∀・)・∀・)・∀・)
-      (o・_・)ノ”(ᴗ_ ᴗ。)
-      (*・ω・)ﾉ ⌒ ◯
-      ( ･ω･)つ)ﾟДﾟ)ﾟ∀ﾟ)
-      ⊂(`･ω･´)つ ｼｭｯ
-      (；・∀・)つ)´Д｀)
-      ((╬◣﹏◢))
-      (￢_￢)ﾉ⚔
-      ⚔(◣_◢)⚔
-      ( ﾟдﾟ)σ弌弌弌弌弌弌⊃
-      (｀・ω・)▄︻┻┳═一
-      ︻デ═一
-      (∩^o^)⊃━☆ﾟ.*･｡ﾟ
-      (ﾟдﾟ )=○)`Д゜)
-      ┌(｀Д´)ノ)゜∀゜)
-      ✊(•̀ω•́ )
-      (｀_´)ゞ ﾋﾞｼｯ
-      ＿〆(｀・ω・´)
-      ヽ(ｏ`皿′ｏ)ﾉ ⚡
-      (ง ˙o˙)ว
-  - key: magic
-    name: {en: "Magic & Sparkles", zh-tw: "魔法閃亮", ja: "魔法・キラキラ"}
-    tags: "magic sparkle wand shiny star 魔法 キラキラ 星 ステッキ 閃亮 魔法棒 亮晶晶 星星"
+      (✿╹◡╹)
+      (◕‿◕✿)
+      (◡‿◡✿)
+      ❀(*´▽`*)❀
+      (っ´ω`)ﾉ🌸
+      (´｡• ᵕ •｡`)🌷
+      (ﾉ◕ヮ◕)ﾉ🌸*:･ﾟ✧
+      ✿(｡◕ᴗ◕｡)✿
+      (ﾉ´ヮ`)ﾉ🌻
+      (＾◡＾)っ🌹
+      (*ˊᗜˋ*)🍀
+      ✾(◕ᴗ◕)✾
+      (◍•ᴗ•◍)🌼
+      ヾ(＾∇＾)🌿
+      (˘︶˘).｡*♡🌸
+      🌸(◕ᴗ◕✿)🌸
+      ✿ヽ(°▽°)ノ✿
+  - key: cool
+    sec: theme
+    icon: "😎"
+    name: {en: "Cool & Sunglasses", zh-tw: "酷・墨鏡", ja: "クール・サングラス"}
+    tags: "cool sunglasses deal with it swag finger guns クール サングラス キメ顔 酷 墨鏡 帥"
     items: |
-      (∩｀-´)⊃━☆ﾟ.*･｡ﾟ
-      (∩^o^)⊃━☆ﾟ.*･｡ﾟ
-      (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
-      (ﾉ≧∀≦)ﾉ・‥…━━━★
-      ✧*｡٩(ˊᗜˋ*)و✧*｡
-      (*’ω’ﾉﾉﾞ☆ﾊﾟﾁﾊﾟﾁ
-      ✩‧₊˚(◕ᴗ◕)✧
-      ☆*:.｡.o(≧▽≦)o.｡.:*☆
-      ･ﾟ･(｡>ω<｡)･ﾟ･✧
-      ★⌒ヽ(ゝω・*)ﾉ
-      (☆ω☆)
-      ✧◝(⁰▿⁰)◜✧
-      ✧٩(•́⌄•́๑)و ✧
-      ⋆｡˚ ☁︎ ˚｡⋆｡˚☽˚｡⋆
-      (っ◔◡◔)っ ✧
-      ⊹⋛⋋( ՞ਊ ՞)⋌⋚⊹
-      (・ω・)つ━☆・*。
-      ✨(◕‿◕✿)✨
-      .｡*ﾟ+.*.｡(❁´◡`❁)｡.｡:+*
-      ✧･ﾟ: *✧･ﾟ:*(ﾉ´ヮ`)ﾉ*:･ﾟ✧*:･ﾟ✧
-      ⸜( *ˊᵕˋ* )⸝✧
-      ✩°｡⋆(ˊᗜˋ*)
-      (*ﾟ▽ﾟ)ﾉ⌒☆
-      ･*･:≡(　ε:)
-  - key: music
-    name: {en: "Singing & Music", zh-tw: "唱歌音樂", ja: "歌う・音楽"}
-    tags: "music sing song note karaoke 歌う 音楽 カラオケ ♪ 唱歌 音樂 KTV 音符"
-    items: |
-      ♪(´ε｀ )
-      ♪～(￣ε￣；)
-      ヽ(o´∀`)ﾉ♪♬
-      ♪(*^^)o∀*∀o(^^*)♪
-      (￣▽￣)/♫•*¨*•.¸¸♪
-      ♬♩♪♩( ◜◒◝ )♩♪♩♬
-      ヾ(´〇`)ﾉ♪♪♪
-      (〜￣△￣)〜♪
-      ♪～(´ε｀　)
-      ♪♪ヽ(ˇ∀ˇ )ゞ
-      (*^-^)♪
-      ♪(๑ᴖ◡ᴖ๑)♪
-      (ˆ⌣ˆ)ノ♪
-      ∠(ﾟДﾟ)／♪
-      ( ˘ ɜ˘) ♬♪♫
-      ♬ ♫ (◍•ᴗ•◍) ♫ ♬
-      d(^_^)b♪
-      ♪~(´ε` )ﾌﾝﾌﾝ
-      ヽ(゜∇゜)ノ ♪
-      ✧♬•*¨*•.¸¸♪(✿◠‿◠)♪¸¸.•*¨*•♬✧
-      (♪ ˘ ³˘ )♪
-      ♪(｡◕ᴗ◕｡)ﾉ
-  - key: sick
-    name: {en: "Sick & Hurt", zh-tw: "生病受傷", ja: "病気・ケガ"}
-    tags: "sick ill cold fever hurt 病気 風邪 熱 ケガ 痛い 生病 感冒 發燒 受傷 痛"
-    items: |
-      (*_*)
-      (＋_＋)
-      (×﹏×)
-      (×_×)⌒☆
-      (。>﹏<。)
-      (´Д`；)ｹﾞﾎｹﾞﾎ
-      (っ´ω`c)ｹﾞﾎｯ
-      (ᗒᗩᗕ)
-      ( ˘ •ω• ˘ )ﾈﾂ
-      (；´Д`)ﾊｧﾊｧ
-      (´＊ω＊｀)
-      (⊃ д ⊂)ｲﾀｲ
-      (。┰ω┰。)ｲﾀｲ
-      (｡+･`ω･´)ｲﾀｯ
-      (メ_ メ)
-      (ˊ˘ˋ*)♡ﾄﾞｷﾄﾞｷ
-      ( ✖ ‸ ✖ )
-      (´-﹃-`)ﾌﾗﾌﾗ
-      (@_@;)
-      ( ﾟ∀ﾟ)・∵. ｸﾞﾊｯ!!
-      (´ε｀；)ｹﾞﾌﾝ
-      ꒰ ´•ω•`꒱ 🤒
-  - key: work
-    name: {en: "Studying & Working", zh-tw: "讀書工作", ja: "勉強・仕事"}
-    tags: "study work write busy office 勉強 仕事 書く 忙しい メモ 讀書 工作 寫字 忙 上班 考試"
-    items: |
-      φ(..)
-      φ(・ω・ )ｶｷｶｷ
-      φ(゜▽゜*)♪
-      _〆(。。)
-      ＿〆(。。)ﾒﾓﾒﾓ
-      ...φ(。。*)ﾐｮｳﾐｮｳ
-      (￣^￣)ゞ
-      ( ´-ω-)y‐┛~~
-      (；￣Д￣)ﾄﾞｳｼﾖｳ
-      ( ˙꒳˙ )ﾁｬｶﾁｬｶ
-      (๑•̀ω•́)ノ💻
-      ([∂]ω[∂])
-      (｀・ω・´)ゞﾋﾞｼｯ!!
-      φ(￣ー￣ )ﾉ
-      ✍(◔◡◔)
-      (；・∀・)ﾄﾞｳｼﾖ
-      (。-`ω-)ﾝｰ
-      ( ･ั﹏･ั)ﾀｽｹﾃ
-      (◎_◎;)ｼﾒｷﾘ
-      ʕ•̀ω•́ʔ✧ｶﾞﾝﾊﾞﾙ
-      (´-ω-)旦~ ﾋﾄﾔｽﾐ
-      (＠_＠;)
+      (⌐▀͡ ̯ʖ▀)
+      (▀̿ ͜ʖ▀̿)
+      (⌐■ω■)
+      (⌐■‿■)
+      (⌐⊙_⊙)
+      (⌐■_■)ノ
+      (ง ⌐□ ل͜ □)ง
+      (⌐■_■)☞
+      ☜(⌐■_■)☞
+      (☞⌐▀͡ ͜ʖ͡▀ )☞
+      (☞ ͡° ͜ʖ ͡°)☞
+      (￣ー￣)ｂ
+      d(￣◇￣)b
   - key: lenny
+    sec: theme
+    icon: "🐸"
     name: {en: "Lenny Face & Meme Faces", zh-tw: "Lenny 臉與迷因臉", ja: "レニー顔・ネットミーム"}
     tags: "lenny meme face troll ( ͡° ͜ʖ ͡°) ネタ ミーム 迷因 賤臉"
     items: |
@@ -1457,6 +2044,7 @@ groups:
       ᕙ(`▿´)ᕗ
       (｡◝‿◜｡)
       (◔_◔)
+
 about:
   - h: {en: "What Is Kaomoji?", zh-tw: "什麼是顏文字", ja: "顔文字とは"}
     p:
@@ -1501,3 +2089,113 @@ faq:
       zh-tw: "可以, 顏文字就是一般文字. 不過有些遊戲會限制暱稱長度或可用字元, 這時用短一點的顏文字比較不會被擋."
       ja: "使えます. ただしゲームによっては名前の文字数や使える文字に制限があるので、短めの顔文字が向いています."
 related: [emoji, cute, stylish-name, bio, hearts]
+# 顏文字小劇場 ( 主頁的 Story mode, src/ls/symbols/kaomoji-story.ls ): 隨機挑一個劇本, 每一步從該分組 ( groups 的 key ) 隨機挑一個顏文字.
+# steps: [分組 key, 旁白 {en, zh-tw, ja}, 泡泡 ( 選填: say 對話 ( 預設 ) / think 想法 / note 旁白框 )]
+stories:
+  - name: {en: "Monday Morning", zh-tw: "星期一早上", ja: "月曜日の朝"}
+    steps:
+      - [sleep, {en: "The alarm goes off...", zh-tw: "鬧鐘響了……", ja: "目覚ましが鳴った……"}, note]
+      - [tired, {en: "Five more minutes.", zh-tw: "再睡五分鐘就好", ja: "あと5分だけ"}]
+      - [surprise, {en: "Wait, it's 8:30?!", zh-tw: "等等, 已經八點半了?!", ja: "え、もう8時半?!"}]
+      - [run, {en: "Sprint to the office!", zh-tw: "衝刺出門!", ja: "全力ダッシュ!"}]
+      - [ok, {en: "Made it, just in time.", zh-tw: "打卡成功, 好險", ja: "ギリギリセーフ"}]
+  - name: {en: "The Diet", zh-tw: "減肥計畫", ja: "ダイエット"}
+    steps:
+      - [cheer, {en: "Diet starts today!", zh-tw: "今天開始減肥!", ja: "今日からダイエット!"}]
+      - [thinking, {en: "But that cake is calling me...", zh-tw: "可是那塊蛋糕在叫我……", ja: "でもケーキが呼んでる……"}, think]
+      - [eat, {en: "Just one bite.", zh-tw: "吃一口就好", ja: "一口だけ"}]
+      - [joy, {en: "So good!", zh-tw: "好好吃!", ja: "おいしい!"}]
+      - [shrug, {en: "Diet starts tomorrow.", zh-tw: "明天再開始好了", ja: "ダイエットは明日から"}]
+  - name: {en: "Debugging", zh-tw: "抓 bug", ja: "バグ取り"}
+    steps:
+      - [work, {en: "Just one small fix.", zh-tw: "改個小地方而已", ja: "ちょっと直すだけ"}]
+      - [confused, {en: "Why is it broken now?", zh-tw: "為什麼壞掉了?", ja: "なんで壊れたの?"}]
+      - [angry, {en: "Three hours later...", zh-tw: "三個小時過去了……", ja: "3時間経過……"}, note]
+      - [table, {en: "I give up!", zh-tw: "不幹了!", ja: "もうやだ!"}]
+      - [surprise, {en: "Oh. A missing comma.", zh-tw: "原來是少一個逗號", ja: "カンマが1個足りなかった"}]
+      - [cool, {en: "Fixed. I'm a genius.", zh-tw: "修好了, 我是天才", ja: "直った. 天才かも"}]
+  - name: {en: "The Confession", zh-tw: "告白", ja: "告白"}
+    steps:
+      - [shy, {en: "I... I like you.", zh-tw: "我……我喜歡你", ja: "す……好きです"}]
+      - [fear, {en: "What will they say?", zh-tw: "他會怎麼回?", ja: "なんて言われるかな"}, think]
+      - [surprise, {en: "\"Me too!\"", zh-tw: "「我也是!」", ja: "「私も!」"}]
+      - [love, {en: "Best day ever.", zh-tw: "人生最棒的一天", ja: "人生最高の日"}]
+      - [hug, {en: "Hug!", zh-tw: "抱抱!", ja: "ぎゅっ!"}]
+  - name: {en: "Payday", zh-tw: "發薪日", ja: "給料日"}
+    steps:
+      - [money, {en: "Payday!", zh-tw: "發薪水了!", ja: "給料日だ!"}]
+      - [dance, {en: "Shopping time~", zh-tw: "買買買~", ja: "お買い物タイム~"}]
+      - [smug, {en: "I deserve this.", zh-tw: "這是我應得的", ja: "自分へのご褒美"}]
+      - [confused, {en: "Where did it all go?", zh-tw: "錢都跑去哪了?", ja: "お金どこ行った?"}, think]
+      - [cry, {en: "Instant noodles until next month.", zh-tw: "月底只能吃泡麵", ja: "月末までカップ麺"}]
+  - name: {en: "My Cat", zh-tw: "我家貓主子", ja: "うちの猫"}
+    steps:
+      - [cat, {en: "The cat is napping.", zh-tw: "主子在睡覺", ja: "猫が寝てる"}, note]
+      - [love, {en: "So cute, must pet.", zh-tw: "好可愛, 想摸", ja: "かわいい、なでたい"}]
+      - [fight, {en: "Bitten.", zh-tw: "被咬了", ja: "噛まれた"}]
+      - [cry, {en: "Ouch...", zh-tw: "好痛……", ja: "痛い……"}]
+      - [love, {en: "Still cute though.", zh-tw: "但還是好可愛", ja: "でもかわいい"}]
+  - name: {en: "Exam Night", zh-tw: "考前一晚", ja: "テスト前夜"}
+    steps:
+      - [work, {en: "Exam tomorrow. Time to study.", zh-tw: "明天考試, 開始讀書", ja: "明日テスト. 勉強しよう"}]
+      - [sleep, {en: "Just a short nap first.", zh-tw: "先睡一下下", ja: "ちょっとだけ仮眠"}]
+      - [surprise, {en: "It's morning!", zh-tw: "天亮了!", ja: "朝だ!"}, say]
+      - [sad, {en: "It's over.", zh-tw: "完蛋了", ja: "終わった"}]
+      - [cheer, {en: "Next time for sure!", zh-tw: "下次一定!", ja: "次こそ!"}]
+  - name: {en: "Rainy Day", zh-tw: "下雨天", ja: "雨の日"}
+    steps:
+      - [weather, {en: "It's pouring.", zh-tw: "外面下大雨", ja: "土砂降りだ"}, note]
+      - [annoyed, {en: "Forgot my umbrella.", zh-tw: "偏偏沒帶傘", ja: "傘を忘れた"}]
+      - [friends, {en: "A friend shares theirs.", zh-tw: "朋友撐傘過來", ja: "友だちが傘に入れてくれた"}]
+      - [thanks, {en: "Thank you!", zh-tw: "謝謝你!", ja: "ありがとう!"}]
+      - [joy, {en: "Not a bad day after all.", zh-tw: "其實也不錯嘛", ja: "悪くない一日"}]
+  - name: {en: "One More Game", zh-tw: "再一場就睡", ja: "あと1試合だけ"}
+    steps:
+      - [sports, {en: "One more game, then bed.", zh-tw: "再一場就睡", ja: "あと1試合で寝る"}]
+      - [angry, {en: "Lost again.", zh-tw: "又輸了", ja: "また負けた"}]
+      - [table, {en: "My teammates!", zh-tw: "什麼爛隊友!", ja: "味方が弱すぎ!"}]
+      - [sports, {en: "Okay, really the last one.", zh-tw: "最後一場, 真的", ja: "本当に最後の1試合"}]
+      - [tired, {en: "The sun is up.", zh-tw: "太陽出來了", ja: "朝日がまぶしい"}, note]
+  - name: {en: "Birthday Surprise", zh-tw: "生日驚喜", ja: "誕生日サプライズ"}
+    steps:
+      - [sad, {en: "Everyone forgot my birthday.", zh-tw: "大家好像都忘了我生日", ja: "みんな誕生日を忘れてる"}, think]
+      - [hide, {en: "Huh? Who's there?", zh-tw: "咦? 誰在那裡?", ja: "あれ? 誰かいる?"}]
+      - [celebrate, {en: "Surprise! Happy birthday!", zh-tw: "驚喜! 生日快樂!", ja: "サプライズ! お誕生日おめでとう!"}]
+      - [cry, {en: "Happy tears.", zh-tw: "感動到哭", ja: "うれし泣き"}]
+      - [hug, {en: "Love you all.", zh-tw: "愛你們", ja: "みんな大好き"}]
+story_ui:
+  open: {en: "Kaomoji Story", zh-tw: "顏文字小劇場", ja: "顔文字劇場"}
+  try: {en: "Make your own comic", zh-tw: "做你的顏文字漫畫", ja: "自分のまんがを作る"}
+  title: {en: "Kaomoji Story", zh-tw: "顏文字小劇場", ja: "顔文字劇場"}
+  add: {en: "Add a panel", zh-tw: "新增一格", ja: "コマを追加"}
+  shuffle: {en: "Another story", zh-tw: "換個劇本", ja: "別のお話"}
+  regen: {en: "New kaomoji", zh-tw: "重新生成顏文字", ja: "顔文字を作り直す"}
+  copy: {en: "Copy text", zh-tw: "複製文字", ja: "テキストをコピー"}
+  copied: {en: "Copied!", zh-tw: "已複製!", ja: "コピーしました!"}
+  line: {en: "Write a line...", zh-tw: "寫點旁白……", ja: "セリフを書く……"}
+  reroll: {en: "Pick another kaomoji", zh-tw: "換一個顏文字", ja: "別の顔文字にする"}
+  remove: {en: "Remove", zh-tw: "刪除", ja: "削除"}
+  close: {en: "Close", zh-tw: "關閉", ja: "閉じる"}
+  name: {en: "Title", zh-tw: "標題", ja: "タイトル"}
+  author: {en: "Author", zh-tw: "作者", ja: "作者"}
+  author-ph: {en: "Your name", zh-tw: "你的名字", ja: "あなたの名前"}
+  by: {en: "by %s", zh-tw: "作者: %s", ja: "作: %s"}
+  font: {en: "Font", zh-tw: "字型", ja: "フォント"}
+  size: {en: "Text size", zh-tw: "字級", ja: "文字サイズ"}
+  size-s: {en: "Small", zh-tw: "小", ja: "小"}
+  size-m: {en: "Medium", zh-tw: "中", ja: "中"}
+  size-l: {en: "Large", zh-tw: "大", ja: "大"}
+  size-xl: {en: "Extra large", zh-tw: "特大", ja: "特大"}
+  add-mood: {en: "Mood", zh-tw: "情緒", ja: "気持ち"}
+  add-k: {en: "Add another mood to this panel", zh-tw: "這一格再加一個情緒", ja: "このコマに気持ちを追加"}
+  hint-pv: {en: "Click a kaomoji in the comic to move it. Drag the round handle to rotate and the square one to resize.", zh-tw: "點漫畫裡的顏文字可以拖動; 拉上方的圓點旋轉, 拉右下角的方塊縮放.", ja: "まんがの顔文字をクリックすると動かせます. 上の丸で回転、右下の四角で大きさを変えられます."}
+  font-default: {en: "Default", zh-tw: "預設", ja: "標準"}
+  font-one: {en: "Font for this bubble", zh-tw: "這個泡泡的字型", ja: "この吹き出しのフォント"}
+  font-reset: {en: "Use default font", zh-tw: "改回預設字型", ja: "標準のフォントに戻す"}
+  font-reset-one: {en: "Use the comic's font", zh-tw: "改回整份的字型", ja: "全体のフォントに戻す"}
+  comic: {en: "Comic preview", zh-tw: "漫畫預覽", ja: "まんがのプレビュー"}
+  png: {en: "Download comic", zh-tw: "下載漫畫", ja: "まんがを保存"}
+  say: {en: "Speech bubble", zh-tw: "對話泡泡", ja: "セリフ"}
+  think: {en: "Thought bubble", zh-tw: "想法泡泡", ja: "心の声"}
+  note: {en: "Narration box", zh-tw: "旁白框", ja: "ナレーション"}
+  empty: {en: "Add a panel to start your story.", zh-tw: "新增一格開始你的故事.", ja: "コマを追加してお話を始めましょう."}

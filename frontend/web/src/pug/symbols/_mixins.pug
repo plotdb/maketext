@@ -111,7 +111,10 @@ mixin symHero()
   #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-sym-hero.mt-cbad-mini
     include /modules/mt/carbon.pug
     .inner
-      if page.key != "index"
+      //- 子頁 ( 例: 顏文字的子分類 ) 由 view 設 locals.symUp = {href, name}, 連回所屬頁面
+      if locals.symUp
+        .subtitle: a(href=locals.symUp.href) #[i.fa.fa-th-large] #{locals.symUp.name}
+      else if page.key != "index"
         .subtitle: a(href=lurl("/" + section + "/")) #[i.fa.fa-th-large] #{S.ui("section")}
       //- 「主標: 副標」的標題, 冒號後面換行縮小 ( 文字不變, 冒號只是不顯示 )
       - var h1t = t(page.h1 || page.name), h1i = h1t.indexOf(": ")
@@ -129,7 +132,14 @@ mixin symHero()
 mixin symBar()
   +symInit()
   - var S = locals.__sym, bs = S.blocks()
-  - var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon}; })
+  - var links = page.from ? bs.map(function(b) { return {id: "p-" + b.key, name: t(b.name)}; }) : (bs[0].groups || []).filter(function(g) { return g.key && g.name; }).map(function(g) { return {id: "g-" + g.key, name: t(g.name), icon: g.icon, sec: g.sec}; })
+  //- 兩層的頁面 ( yaml 有 secs, groups 以 sec 指到大類, 例: 顏文字 ): 每個大類的第一個分類前加上大類名稱 ( 不是連結 )
+  -
+    if (page.secs) {
+      var secName = {}, last = null;
+      page.secs.forEach(function(s) { secName[s.key] = t(s.name); });
+      links = links.reduce(function(a, l) { if (l.sec && l.sec != last && secName[l.sec]) a.push({head: secName[l.sec]}); last = l.sec; a.push(l); return a; }, []);
+    }
   .mt-sym-bar
     //- 找符號 ( 名稱 / 碼位 / 符號本身 ), 排序: 依樣式 ( 資料裡的順序 ) / 依 Unicode 碼位 / 依名稱; 分組開關 ( bootstrap.ext 的 .switch ): 照分類分開, 或全部排在一起 ( symbols/index.ls )
     .mt-sym-ctrl(hidden,data-none=S.ui("noFind"))
@@ -150,11 +160,14 @@ mixin symBar()
         a.mt-sym-spy-x(href=lurl("/" + section + "/")) &larr; #{S.ui("list")}
         a.mt-sym-spy-x(href="#landing") &uarr; #{S.ui("top")}
         each l in links
-          //- 分類前面的代表符號 ( yaml groups 的 icon, 選填 )
-          a(href="#" + l.id)
-            if l.icon
-              span.mt-sym-spy-i(aria-hidden="true")= l.icon
-            | #{l.name}
+          if l.head
+            span.mt-sym-spy-h= l.head
+          else
+            //- 分類前面的代表符號 ( yaml groups 的 icon, 選填 )
+            a(href="#" + l.id)
+              if l.icon
+                span.mt-sym-spy-i(aria-hidden="true")= l.icon
+              | #{l.name}
         a.mt-sym-spy-x(href="#sym-about") &darr; #{S.ui("about")}
   +symRecent()
 
