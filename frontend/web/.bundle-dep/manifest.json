@@ -914,12 +914,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=07e1ece11948",
+    "url": "/css/mt/sections.css?v=f1876c3459cd",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=268a00a8f519",
+    "url": "/css/mt/sections.min.css?v=a5be3e7c413a",
     "refs": [],
     "generations": []
   },
@@ -1481,14 +1481,14 @@
     "generations": []
   },
   "/js/symbols/kaomoji-story.js": {
-    "url": "/js/symbols/kaomoji-story.js?v=c351175aef1f",
+    "url": "/js/symbols/kaomoji-story.js?v=9e6ff60ed1fe",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/kaomoji.pug"
     ],
     "generations": []
   },
   "/js/symbols/kaomoji-story.min.js": {
-    "url": "/js/symbols/kaomoji-story.min.js?v=2012b401eb7b",
+    "url": "/js/symbols/kaomoji-story.min.js?v=eecf43b08c31",
     "refs": [],
     "generations": []
   },

@@ -1,5 +1,5 @@
 (function(){
-  var dataNode, demo, demoCv, dlg, data, ui, secs, groups, stories, gmap, i$, len$, g, flow, lines, nameBox, authorBox, fontBtn, sizeSel, cv, BUBBLES, BICON, cache, itemsOf, pick, state, uid, item, step, load, shuffle, el, gof, moodBtn, menu, closeMenu, openMenu, renderFlow, renderLines, render, find, at, XFLBASE, chooser, setFont, chooseFont, drag, endDrag, W, PAD, GAP, PH, HEAD, FOOT, FONT, MOOD, moodOf, rng, wrap, wrapEven, dots, drawBg, bubSize, LH, bubFont, measureBubble, bumpR, toward, TAIL_W, sayPath, drawBubble, kw, kn, fit, drawPanel, drawComic, hits, ROT_D, HANDLE, selHit, drawSel, toCanvas, local, hitTest, CURSOR, pdrag, endPdrag, drawAll, pending, draw, copy, flash, ref$;
+  var dataNode, demo, demoCv, dlg, data, ui, secs, groups, stories, gmap, i$, len$, g, flow, lines, nameBox, authorBox, fontBtn, sizeSel, cv, BUBBLES, BICON, cache, itemsOf, pick, state, uid, item, step, EMO, ECODES, ech, eitem, EIMG, eimg, load, shuffle, el, gof, moodBtn, menu, closeMenu, popup, openMenu, shell, done, kdlg, openKdlg, edlg, openEdlg, newItem, renderFlow, renderLines, render, find, at, XFLBASE, chooser, setFont, chooseFont, drag, endDrag, W, PAD, GAP, PH, HEAD, FOOT, FONT, MOOD, moodOf, rng, wrap, wrapEven, dots, drawBg, bubSize, LH, bubFont, measureBubble, bumpR, toward, TAIL_W, sayPath, drawBubble, kw, kn, fit, drawPanel, drawComic, hits, ROT_D, HANDLE, selHit, drawSel, toCanvas, local, hitTest, CURSOR, pdrag, endPdrag, drawAll, pending, draw, copy, flash, fitTop, ref$;
   if (!(dataNode = document.getElementById('km-story-data'))) {
     return;
   }
@@ -86,6 +86,39 @@
       items: [item(g, t, b)]
     };
   };
+  EMO = '_emoji';
+  ECODES = '1f602 1f923 1f62d 1f979 1f60d 1f970 1f60e 1f914 1f643 1f605 1f60a 1f601 1f606 1f609 1f618 1f60b 1f92a 1f61c 1f929 1f973 1f60f 1f612 1f644 1f62c 1f634 1f924 1f637 1f92f 1f631 1f633 1f97a 1f622 1f624 1f621 1f92c 1f480 1f921 1f47b 1f916 1f47d 1f4a9 1f607 1f917 1fae1 1fae0 1f92b 1f92d 1f610 1f611 1fae3 1f635 1f972 1f608 1f44d 1f44e 1f44f 1f64c 1f64f 1f44b 1f44c 270c 1f91e 1f4aa 1faf6 1f440 1f91d 261d 1f449 1f918 2764 1f494 1f496 1f4af 1f525 2728 2b50 1f389 1f38a 1f381 2705 274c 2757 2753 1f4a1 1f4a5 1f4a4 1f4a6 1f680 1f3c6 1f4b0 2615 1f355 1f37a 1f382 1f308 2600 1f319 26a1 1f384 1f436 1f431 1f438 1f427 1f984 1f43b 1f43c 1f422 1f41b 1f37f 1f4cc 1f4e2 23f0 1f451'.split(' ');
+  ech = function(c){
+    return String.fromCodePoint.apply(null, c.split('-').map(function(it){
+      return parseInt(it, 16);
+    }));
+  };
+  eitem = function(c){
+    return {
+      g: EMO,
+      k: ech(c),
+      ec: c,
+      t: '',
+      b: 'say',
+      f: null,
+      fn: null,
+      fx: null,
+      fy: null,
+      r: 0,
+      sc: 1
+    };
+  };
+  EIMG = {};
+  eimg = function(c){
+    if (!EIMG[c]) {
+      EIMG[c] = new Image();
+      EIMG[c].onload = function(){
+        return draw();
+      };
+      EIMG[c].src = "/assets/emoji/noto/" + c + ".svg";
+    }
+    return EIMG[c];
+  };
   load = function(si){
     state.si = si;
     state.name = stories[si].name;
@@ -119,10 +152,17 @@
     return n;
   };
   gof = function(it){
-    return gmap[it.g] || {
-      icon: '',
-      name: it.g
-    };
+    if (it.ec) {
+      return {
+        icon: it.k,
+        name: ui.emoji
+      };
+    } else {
+      return gmap[it.g] || {
+        icon: '',
+        name: it.g
+      };
+    }
   };
   moodBtn = function(cls, label, aria){
     var b;
@@ -142,32 +182,15 @@
       return menu = null;
     }
   };
-  openMenu = function(b, pickIt){
-    var m, i$, ref$, len$, sec, j$, ref1$, len1$, g, o, r, W, MAX, below, above;
+  popup = function(b, m, W){
+    var r, MAX, below, above, ref$;
     if (menu && menu.b === b) {
-      return closeMenu();
+      closeMenu();
+      return false;
     }
     closeMenu();
-    m = el('div', 'mt-km-menu');
-    m.setAttribute('role', 'listbox');
-    for (i$ = 0, len$ = (ref$ = secs).length; i$ < len$; ++i$) {
-      sec = ref$[i$];
-      m.appendChild(el('div', 'mt-km-menu-h', sec.name));
-      for (j$ = 0, len1$ = (ref1$ = groups).length; j$ < len1$; ++j$) {
-        g = ref1$[j$];
-        if (g.sec === sec.key) {
-          o = el('button', 'mt-km-menu-i');
-          o.type = 'button';
-          o.dataset.g = g.key;
-          o.appendChild(el('span', 'mt-km-menu-e', g.icon));
-          o.appendChild(el('span', '', g.name));
-          m.appendChild(o);
-        }
-      }
-    }
     dlg.appendChild(m);
     r = b.getBoundingClientRect();
-    W = 240;
     MAX = 320;
     below = innerHeight - r.bottom - 12;
     above = r.top - 12;
@@ -183,6 +206,38 @@
       ref$.bottom = (innerHeight - r.top + 4) + "px";
       ref$.maxHeight = Math.min(MAX, above) + "px";
     }
+    b.setAttribute('aria-expanded', 'true');
+    menu = {
+      m: m,
+      b: b
+    };
+    return true;
+  };
+  openMenu = function(b, pickIt){
+    var m, o, i$, ref$, len$, sec, j$, ref1$, len1$, g;
+    m = el('div', 'mt-km-menu');
+    m.setAttribute('role', 'listbox');
+    o = el('button', 'mt-km-menu-i mt-km-menu-emo');
+    o.type = 'button';
+    o.dataset.g = EMO;
+    o.appendChild(el('span', 'mt-km-menu-e', '😀'));
+    o.appendChild(el('span', '', ui.emoji));
+    m.appendChild(o);
+    for (i$ = 0, len$ = (ref$ = secs).length; i$ < len$; ++i$) {
+      sec = ref$[i$];
+      m.appendChild(el('div', 'mt-km-menu-h', sec.name));
+      for (j$ = 0, len1$ = (ref1$ = groups).length; j$ < len1$; ++j$) {
+        g = ref1$[j$];
+        if (g.sec === sec.key) {
+          o = el('button', 'mt-km-menu-i');
+          o.type = 'button';
+          o.dataset.g = g.key;
+          o.appendChild(el('span', 'mt-km-menu-e', g.icon));
+          o.appendChild(el('span', '', g.name));
+          m.appendChild(o);
+        }
+      }
+    }
     m.addEventListener('click', function(e){
       var o;
       if (!(o = e.target.closest('.mt-km-menu-i'))) {
@@ -191,11 +246,174 @@
       closeMenu();
       return pickIt(o.dataset.g);
     });
-    b.setAttribute('aria-expanded', 'true');
-    return menu = {
-      m: m,
-      b: b
+    return popup(b, m, 240);
+  };
+  shell = function(title){
+    var ov, p, hd, x, bd, o;
+    ov = el('div', 'mt-km-kdlg mt-km-hidden');
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    p = el('div', 'mt-km-kdlg-p');
+    hd = el('div', 'mt-km-kdlg-h');
+    hd.appendChild(el('b', '', title));
+    x = el('button', 'mt-km-kdlg-x', '×');
+    x.type = 'button';
+    x.title = x.ariaLabel = ui.close;
+    hd.appendChild(x);
+    p.appendChild(hd);
+    bd = el('div', 'mt-km-kdlg-b');
+    p.appendChild(bd);
+    ov.appendChild(p);
+    dlg.appendChild(ov);
+    o = {
+      ov: ov,
+      bd: bd,
+      pick: null
     };
+    o.hide = function(){
+      ov.classList.add('mt-km-hidden');
+      return o.pick = null;
+    };
+    o.show = function(pick){
+      closeMenu();
+      o.pick = pick;
+      return ov.classList.remove('mt-km-hidden');
+    };
+    ov.addEventListener('click', function(e){
+      if (e.target === ov || e.target.closest('.mt-km-kdlg-x')) {
+        return o.hide();
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !ov.classList.contains('mt-km-hidden')) {
+        return o.hide();
+      }
+    });
+    return o;
+  };
+  done = function(d){
+    var args, res$, i$, to$, f;
+    res$ = [];
+    for (i$ = 1, to$ = arguments.length; i$ < to$; ++i$) {
+      res$.push(arguments[i$]);
+    }
+    args = res$;
+    f = d.pick;
+    d.hide();
+    return typeof f == 'function' ? f.apply(null, args) : void 8;
+  };
+  kdlg = null;
+  openKdlg = function(it, pickIt){
+    var ov, bd, side, i$, ref$, len$, sec, j$, ref1$, len1$, g, o, grid;
+    if (!kdlg) {
+      kdlg = shell(ui.choose);
+      ov = kdlg.ov, bd = kdlg.bd;
+      side = el('div', 'mt-km-kdlg-g');
+      for (i$ = 0, len$ = (ref$ = secs).length; i$ < len$; ++i$) {
+        sec = ref$[i$];
+        side.appendChild(el('div', 'mt-km-menu-h', sec.name));
+        for (j$ = 0, len1$ = (ref1$ = groups).length; j$ < len1$; ++j$) {
+          g = ref1$[j$];
+          if (g.sec === sec.key) {
+            o = el('button', 'mt-km-menu-i');
+            o.type = 'button';
+            o.dataset.g = g.key;
+            o.appendChild(el('span', 'mt-km-menu-e', g.icon));
+            o.appendChild(el('span', '', g.name));
+            side.appendChild(o);
+          }
+        }
+      }
+      grid = el('div', 'mt-km-kgrid');
+      bd.appendChild(side);
+      bd.appendChild(grid);
+      kdlg.side = side;
+      kdlg.grid = grid;
+      kdlg.showGroup = function(g){
+        var i$, ref$, len$, o, k;
+        kdlg.g = g;
+        for (i$ = 0, len$ = (ref$ = side.querySelectorAll('.mt-km-menu-i')).length; i$ < len$; ++i$) {
+          o = ref$[i$];
+          o.classList.toggle('on', o.dataset.g === g);
+        }
+        grid.innerHTML = '';
+        for (i$ = 0, len$ = (ref$ = itemsOf(g)).length; i$ < len$; ++i$) {
+          k = ref$[i$];
+          o = el('button', k === kdlg.cur ? 'mt-km-ki on' : 'mt-km-ki', k);
+          o.type = 'button';
+          grid.appendChild(o);
+        }
+        return grid.scrollTop = 0;
+      };
+      ov.addEventListener('click', function(e){
+        var o;
+        if (o = e.target.closest('.mt-km-kdlg-g .mt-km-menu-i')) {
+          return kdlg.showGroup(o.dataset.g);
+        }
+        if (o = e.target.closest('.mt-km-ki')) {
+          return done(kdlg, kdlg.g, o.textContent);
+        }
+      });
+    }
+    kdlg.cur = it.k;
+    kdlg.show(pickIt);
+    kdlg.showGroup(it.g);
+    if ((ref$ = kdlg.side.querySelector('.mt-km-menu-i.on')) != null) {
+      ref$.scrollIntoView({
+        block: 'nearest'
+      });
+    }
+    return (ref1$ = kdlg.grid.querySelector('.on')) != null ? ref1$.scrollIntoView({
+      block: 'nearest'
+    }) : void 8;
+  };
+  edlg = null;
+  openEdlg = function(cur, pickIt){
+    var grid, i$, ref$, len$, c, o, img;
+    if (!edlg) {
+      edlg = shell(ui['choose-emoji']);
+      grid = el('div', 'mt-km-kgrid mt-km-egrid');
+      for (i$ = 0, len$ = (ref$ = ECODES).length; i$ < len$; ++i$) {
+        c = ref$[i$];
+        o = el('button', 'mt-km-ei');
+        o.type = 'button';
+        o.dataset.c = c;
+        o.title = ech(c);
+        img = el('img');
+        img.src = "/assets/emoji/noto/" + c + ".svg";
+        img.alt = ech(c);
+        img.loading = 'lazy';
+        img.width = 40;
+        img.height = 40;
+        o.appendChild(img);
+        grid.appendChild(o);
+      }
+      edlg.bd.appendChild(grid);
+      edlg.grid = grid;
+      grid.addEventListener('click', function(e){
+        var o;
+        if (o = e.target.closest('.mt-km-ei')) {
+          return done(edlg, o.dataset.c);
+        }
+      });
+    }
+    for (i$ = 0, len$ = (ref$ = edlg.grid.children).length; i$ < len$; ++i$) {
+      o = ref$[i$];
+      o.classList.toggle('on', o.dataset.c === cur);
+    }
+    edlg.show(pickIt);
+    return (ref$ = edlg.grid.querySelector('.on')) != null ? ref$.scrollIntoView({
+      block: 'nearest'
+    }) : void 8;
+  };
+  newItem = function(g, cb){
+    if (g === EMO) {
+      return openEdlg(null, function(c){
+        return cb(eitem(c));
+      });
+    } else {
+      return cb(item(g));
+    }
   };
   dlg.addEventListener('pointerdown', function(e){
     if (menu && !menu.m.contains(e.target) && !menu.b.contains(e.target)) {
@@ -240,7 +458,7 @@
     }
   };
   renderLines = function(it){
-    var i$, ref$, len$, n, s, li, pn, pd, body, j$, ref1$, len1$, j, row, k, b, f, t, x, results$ = [];
+    var i$, ref$, len$, n, s, li, pn, pd, body, j$, ref1$, len1$, j, row, k, img, kbox, kl, b, f, t, x, results$ = [];
     lines.innerHTML = '';
     if (!state.steps.length) {
       lines.appendChild(el('li', 'mt-km-story-empty', ui.empty));
@@ -263,10 +481,33 @@
         it = ref1$[j$];
         row = el('div', 'mt-km-row');
         row.dataset.i = j;
-        k = el('button', 'mt-km-k', it.k);
+        k = el('button', 'mt-km-k', it.ec
+          ? ''
+          : it.k);
         k.type = 'button';
-        k.title = gof(it).name + " · " + ui.reroll;
-        row.appendChild(k);
+        k.title = it.ec
+          ? ui['choose-emoji']
+          : gof(it).name + " · " + ui.reroll;
+        if (it.ec) {
+          k.classList.add('is-e');
+          img = el('img');
+          img.src = "/assets/emoji/noto/" + it.ec + ".svg";
+          img.alt = it.k;
+          img.width = 26;
+          img.height = 26;
+          k.appendChild(img);
+        }
+        kbox = el('div', 'mt-km-kw');
+        kbox.appendChild(k);
+        kl = el('button', 'mt-km-kl');
+        kl.type = 'button';
+        kl.title = kl.ariaLabel = it.ec
+          ? ui['choose-emoji']
+          : ui.choose;
+        kl.setAttribute('aria-haspopup', 'dialog');
+        kl.appendChild(el('i', 'fa fa-caret-down'));
+        kbox.appendChild(kl);
+        row.appendChild(kbox);
         b = el('button', 'mt-km-b', BICON[it.b]);
         b.type = 'button';
         b.title = b.ariaLabel = ui[it.b];
@@ -326,10 +567,15 @@
       return;
     }
     return openMenu(b, function(g){
-      var ref$;
-      state.steps.push(step(g));
-      render();
-      return (ref$ = lines.querySelector('li:last-child .mt-km-t')) != null ? ref$.focus() : void 8;
+      return newItem(g, function(x){
+        var ref$;
+        state.steps.push({
+          id: "s" + (++uid),
+          items: [x]
+        });
+        render();
+        return (ref$ = lines.querySelector('li:last-child .mt-km-t')) != null ? ref$.focus() : void 8;
+      });
     });
   });
   at = function(e){
@@ -360,16 +606,18 @@
     }
     if (b = e.target.closest('.mt-km-kadd')) {
       return openMenu(b, function(g){
-        var ref$;
-        o.s.items.push(item(g));
-        state.sel = {
-          id: o.s.id,
-          j: o.s.items.length - 1
-        };
-        renderFlow();
-        renderLines();
-        draw();
-        return (ref$ = lines.querySelector("[data-id=" + o.s.id + "] .mt-km-row:last-of-type .mt-km-t")) != null ? ref$.focus() : void 8;
+        return newItem(g, function(x){
+          var ref$;
+          o.s.items.push(x);
+          state.sel = {
+            id: o.s.id,
+            j: o.s.items.length - 1
+          };
+          renderFlow();
+          renderLines();
+          draw();
+          return (ref$ = lines.querySelector("[data-id=" + o.s.id + "] .mt-km-row:last-of-type .mt-km-t")) != null ? ref$.focus() : void 8;
+        });
       });
     }
     if (!o.it) {
@@ -387,10 +635,26 @@
       renderFlow();
       renderLines();
       return draw();
+    } else if (it.ec && e.target.closest('.mt-km-k, .mt-km-kl')) {
+      return openEdlg(it.ec, function(c){
+        it.k = ech(c);
+        it.ec = c;
+        renderFlow();
+        renderLines();
+        return draw();
+      });
     } else if (e.target.closest('.mt-km-k')) {
       it.k = pick(it.g, it.k);
       renderLines();
       return draw();
+    } else if (b = e.target.closest('.mt-km-kl')) {
+      return openKdlg(it, function(g, k){
+        it.g = g;
+        it.k = k;
+        renderFlow();
+        renderLines();
+        return draw();
+      });
     } else if (e.target.closest('.mt-km-f')) {
       return chooseFont(it);
     } else if (b = e.target.closest('.mt-km-b')) {
@@ -896,7 +1160,7 @@
     return fs;
   };
   drawPanel = function(ctx, x, y, w, h, s, i, hits){
-    var rand, nb, bubs, ny, i$, len$, b, band, top, autos, na, GAPK, base, aw, rowScale, rows, h1, scale, afs, ax, arow, ri, r, ws, cur, j$, len1$, q, n, nrow, geo, res$, ref$, j, it, fs, cx, cy, bh, mid, spk, hw, far, prev, g, over, m, ls, l, results$ = [];
+    var rand, nb, bubs, ny, i$, len$, b, band, top, autos, na, GAPK, base, aw, rowScale, rows, h1, scale, afs, ax, arow, ri, r, ws, cur, j$, len1$, q, n, nrow, geo, res$, ref$, j, it, fs, cx, cy, bh, mid, spk, hw, far, prev, g, over, m, img, ls, l, results$ = [];
     rand = rng(s.id);
     ctx.save();
     ctx.beginPath();
@@ -1010,16 +1274,29 @@
         cy = mid + (arow[n] - (nrow - 1) / 2) * afs * 1.25;
       }
       ctx.font = fs + "px " + FONT;
-      res$.push({
-        it: it,
-        j: j,
-        fs: fs,
-        cx: cx,
-        cy: cy,
-        w: kw(ctx, it.k),
-        h: fs * 1.15 * kn(it.k),
-        r: it.r
-      });
+      if (it.ec) {
+        res$.push({
+          it: it,
+          j: j,
+          fs: fs,
+          cx: cx,
+          cy: cy,
+          w: fs * 1.15,
+          h: fs * 1.15,
+          r: it.r
+        });
+      } else {
+        res$.push({
+          it: it,
+          j: j,
+          fs: fs,
+          cx: cx,
+          cy: cy,
+          w: kw(ctx, it.k),
+          h: fs * 1.15 * kn(it.k),
+          r: it.r
+        });
+      }
     }
     geo = res$;
     res$ = [];
@@ -1070,11 +1347,15 @@
       ctx.translate(g.cx, g.cy);
       ctx.rotate(g.r);
       ctx.font = g.fs + "px " + FONT;
-      ls = g.it.k.split('\n');
-      for (j$ = 0, len1$ = ls.length; j$ < len1$; ++j$) {
-        q = j$;
-        l = ls[j$];
-        ctx.fillText(l, 0, (q - (ls.length - 1) / 2) * g.fs * 1.15);
+      if (g.it.ec && (img = eimg(g.it.ec)).complete && img.naturalWidth) {
+        ctx.drawImage(img, -g.w / 2, -g.h / 2, g.w, g.h);
+      } else {
+        ls = g.it.k.split('\n');
+        for (j$ = 0, len1$ = ls.length; j$ < len1$; ++j$) {
+          q = j$;
+          l = ls[j$];
+          ctx.fillText(l, 0, (q - (ls.length - 1) / 2) * g.fs * 1.15);
+        }
       }
       ctx.restore();
     }
@@ -1389,7 +1670,9 @@
         s = ref$[i$];
         for (j$ = 0, len1$ = (ref1$ = s.items).length; j$ < len1$; ++j$) {
           it = ref1$[j$];
-          it.k = pick(it.g, it.k);
+          if (!it.ec) {
+            it.k = pick(it.g, it.k);
+          }
         }
       }
       renderLines();
@@ -1431,12 +1714,12 @@
     }
   });
   if (dlg.classList.contains('mt-km-story-page')) {
-    fit = function(){
+    fitTop = function(){
       return dlg.style.setProperty('--km-top', Math.round(dlg.getBoundingClientRect().top + window.scrollY) + "px");
     };
-    fit();
-    window.addEventListener('resize', fit);
-    window.addEventListener('load', fit);
+    fitTop();
+    window.addEventListener('resize', fitTop);
+    window.addEventListener('load', fitTop);
   }
   shuffle();
   return (ref$ = document.fonts) != null ? ref$.ready.then(function(){

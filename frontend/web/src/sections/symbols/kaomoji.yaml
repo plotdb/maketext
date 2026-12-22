@@ -2198,6 +2198,9 @@ story_ui:
   copied: {en: "Copied!", zh-tw: "已複製!", ja: "コピーしました!"}
   line: {en: "Write a line...", zh-tw: "寫點旁白……", ja: "セリフを書く……"}
   reroll: {en: "Pick another kaomoji", zh-tw: "換一個顏文字", ja: "別の顔文字にする"}
+  choose: {en: "Choose a kaomoji", zh-tw: "選一個顏文字", ja: "顔文字を選ぶ"}
+  choose-emoji: {en: "Choose an emoji", zh-tw: "選一個 emoji", ja: "絵文字を選ぶ"}
+  emoji: {en: "Emoji", zh-tw: "Emoji", ja: "絵文字"}
   remove: {en: "Remove", zh-tw: "刪除", ja: "削除"}
   close: {en: "Close", zh-tw: "關閉", ja: "閉じる"}
   name: {en: "Title", zh-tw: "標題", ja: "タイトル"}

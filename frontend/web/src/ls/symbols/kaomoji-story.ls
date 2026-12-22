@@ -54,6 +54,17 @@
   #   fx / fy 在格子裡的位置 ( 0~1, null 是自動並排 ), r 角度, sc 縮放. 第一個顏文字決定這一格的背景
   item = (g, t = '', b = \say) -> {g, k: pick(g), t, b: (if b in BUBBLES => b else \say), f: null, fn: null, fx: null, fy: null, r: 0, sc: 1}
   step = (g, t, b) -> {id: "s#{++uid}", items: [item g, t, b]}
+  # emoji ( Noto Emoji 的 svg, 跟 /emoji/ 同一組, 清單見 src/pug/emoji/index.pug ): g 是 EMO, k 是 emoji 字元 ( 複製文字用 ),
+  # ec 是圖檔的碼. 跟顏文字一樣可以拖動 / 說話 ( 沒打字就沒泡泡 )
+  EMO = \_emoji
+  ECODES = '1f602 1f923 1f62d 1f979 1f60d 1f970 1f60e 1f914 1f643 1f605 1f60a 1f601 1f606 1f609 1f618 1f60b 1f92a 1f61c 1f929 1f973 1f60f 1f612 1f644 1f62c 1f634 1f924 1f637 1f92f 1f631 1f633 1f97a 1f622 1f624 1f621 1f92c 1f480 1f921 1f47b 1f916 1f47d 1f4a9 1f607 1f917 1fae1 1fae0 1f92b 1f92d 1f610 1f611 1fae3 1f635 1f972 1f608 1f44d 1f44e 1f44f 1f64c 1f64f 1f44b 1f44c 270c 1f91e 1f4aa 1faf6 1f440 1f91d 261d 1f449 1f918 2764 1f494 1f496 1f4af 1f525 2728 2b50 1f389 1f38a 1f381 2705 274c 2757 2753 1f4a1 1f4a5 1f4a4 1f4a6 1f680 1f3c6 1f4b0 2615 1f355 1f37a 1f382 1f308 2600 1f319 26a1 1f384 1f436 1f431 1f438 1f427 1f984 1f43b 1f43c 1f422 1f41b 1f37f 1f4cc 1f4e2 23f0 1f451'.split ' '
+  ech = (c) -> String.fromCodePoint.apply(null, c.split('-').map(-> parseInt it, 16))
+  eitem = (c) -> {g: EMO, k: ech(c), ec: c, t: '', b: \say, f: null, fn: null, fx: null, fy: null, r: 0, sc: 1}
+  # emoji 的圖, 載入後重畫
+  EIMG = {}
+  eimg = (c) ->
+    if !EIMG[c] => EIMG[c] = new Image!; EIMG[c].onload = (-> draw!); EIMG[c].src = "/assets/emoji/noto/#c.svg"
+    EIMG[c]
   load = (si) ->
     state.si = si
     state.name = stories[si].name
@@ -71,7 +82,7 @@
     if text? => n.textContent = text
     n
 
-  gof = (it) -> gmap[it.g] or {icon: '', name: it.g}
+  gof = (it) -> if it.ec => {icon: it.k, name: ui.emoji} else gmap[it.g] or {icon: '', name: it.g}
   # 選情緒的下拉選單: 按鈕 ( label + ▾ ), 按了在按鈕下方 ( 下方空間不夠時改往上 ) 開清單, 依大類分組, 有最大高度
   # 清單用 position: fixed 掛在對話框裡 ( 不會被捲動區塊切掉 ), 捲動 / 點外面 / Esc 就關
   mood-btn = (cls, label, aria) ->
@@ -84,11 +95,31 @@
     b
   menu = null
   close-menu = -> if menu => menu.m.remove!; menu.b.setAttribute(\aria-expanded, \false); menu := null
-  open-menu = (b, pick-it) ->
-    if menu and menu.b == b => return close-menu!
+  # 把清單 m 掛到按鈕 b 下方 ( 下方空間不夠時改往上 ), 寬 W; 同一個按鈕再按一次就關
+  popup = (b, m, W) ->
+    if menu and menu.b == b => close-menu!; return false
     close-menu!
+    dlg.appendChild m
+    r = b.getBoundingClientRect!
+    MAX = 320; below = innerHeight - r.bottom - 12; above = r.top - 12
+    m.style <<< {left: "#{Math.max(8, Math.min(r.left, innerWidth - W - 8))}px", width: "#{W}px"}
+    if below >= Math.min(MAX, 200) or below >= above
+      m.style <<< {top: "#{r.bottom + 4}px", maxHeight: "#{Math.min(MAX, below)}px"}
+    else
+      m.style <<< {bottom: "#{innerHeight - r.top + 4}px", maxHeight: "#{Math.min(MAX, above)}px"}
+    b.setAttribute \aria-expanded, \true
+    menu := {m, b}
+    true
+  open-menu = (b, pick-it) ->
     m = el \div, \mt-km-menu
     m.setAttribute \role, \listbox
+    # 第一項是 emoji ( 選了再打開 emoji 對話框 )
+    o = el \button, 'mt-km-menu-i mt-km-menu-emo'
+    o.type = \button
+    o.dataset.g = EMO
+    o.appendChild el(\span, \mt-km-menu-e, '😀')
+    o.appendChild el(\span, '', ui.emoji)
+    m.appendChild o
     for sec in secs
       m.appendChild el(\div, \mt-km-menu-h, sec.name)
       for g in groups when g.sec == sec.key
@@ -98,20 +129,97 @@
         o.appendChild el(\span, \mt-km-menu-e, g.icon)
         o.appendChild el(\span, '', g.name)
         m.appendChild o
-    dlg.appendChild m
-    r = b.getBoundingClientRect!
-    W = 240; MAX = 320; below = innerHeight - r.bottom - 12; above = r.top - 12
-    m.style <<< {left: "#{Math.max(8, Math.min(r.left, innerWidth - W - 8))}px", width: "#{W}px"}
-    if below >= Math.min(MAX, 200) or below >= above
-      m.style <<< {top: "#{r.bottom + 4}px", maxHeight: "#{Math.min(MAX, below)}px"}
-    else
-      m.style <<< {bottom: "#{innerHeight - r.top + 4}px", maxHeight: "#{Math.min(MAX, above)}px"}
     m.addEventListener \click, (e) ->
       if !(o = e.target.closest \.mt-km-menu-i) => return
       close-menu!
       pick-it o.dataset.g
-    b.setAttribute \aria-expanded, \true
-    menu := {m, b}
+    popup b, m, 240
+  # 挑顏文字的對話框: 左邊是所有分組 ( 依大類 ), 右邊是那一組的顏文字, 一開始是目前這一組, 目前的標示出來.
+  # 選了別組的顏文字時, 這個顏文字的情緒也跟著換. 點外面 / × / Esc 關閉
+  # 對話框的外殼: 遮罩 + 面板 ( 標題列 + 內容 bd ); 點遮罩 / × / Esc 關閉 ( hide 也清掉 pick )
+  shell = (title) ->
+    ov = el \div, 'mt-km-kdlg mt-km-hidden'
+    ov.setAttribute \role, \dialog
+    ov.setAttribute \aria-modal, \true
+    p = el \div, \mt-km-kdlg-p
+    hd = el \div, \mt-km-kdlg-h
+    hd.appendChild el(\b, '', title)
+    x = el \button, \mt-km-kdlg-x, '×'
+    x.type = \button
+    x.title = x.ariaLabel = ui.close
+    hd.appendChild x
+    p.appendChild hd
+    bd = el \div, \mt-km-kdlg-b
+    p.appendChild bd
+    ov.appendChild p
+    dlg.appendChild ov
+    o = {ov, bd, pick: null}
+    o.hide = -> ov.classList.add \mt-km-hidden; o.pick = null
+    o.show = (pick) -> close-menu!; o.pick = pick; ov.classList.remove \mt-km-hidden
+    ov.addEventListener \click, (e) -> if e.target == ov or e.target.closest(\.mt-km-kdlg-x) => o.hide!
+    document.addEventListener \keydown, (e) -> if e.key == \Escape and !ov.classList.contains(\mt-km-hidden) => o.hide!
+    o
+  # 選好時: 先關掉再呼叫 pick
+  done = (d, ...args) -> f = d.pick; d.hide!; f? ...args
+  kdlg = null
+  open-kdlg = (it, pick-it) ->
+    if !kdlg
+      kdlg := shell ui.choose
+      {ov, bd} = kdlg
+      side = el \div, \mt-km-kdlg-g
+      for sec in secs
+        side.appendChild el(\div, \mt-km-menu-h, sec.name)
+        for g in groups when g.sec == sec.key
+          o = el \button, \mt-km-menu-i
+          o.type = \button
+          o.dataset.g = g.key
+          o.appendChild el(\span, \mt-km-menu-e, g.icon)
+          o.appendChild el(\span, '', g.name)
+          side.appendChild o
+      grid = el \div, \mt-km-kgrid
+      bd.appendChild side
+      bd.appendChild grid
+      kdlg <<< {side, grid}
+      kdlg.show-group = (g) ->
+        kdlg.g = g
+        for o in side.querySelectorAll \.mt-km-menu-i => o.classList.toggle \on, o.dataset.g == g
+        grid.innerHTML = ''
+        for k in items-of g
+          o = el \button, (if k == kdlg.cur => 'mt-km-ki on' else \mt-km-ki), k
+          o.type = \button
+          grid.appendChild o
+        grid.scrollTop = 0
+      ov.addEventListener \click, (e) ->
+        if (o = e.target.closest '.mt-km-kdlg-g .mt-km-menu-i') => return kdlg.show-group o.dataset.g
+        if (o = e.target.closest \.mt-km-ki) => done kdlg, kdlg.g, o.textContent
+    kdlg.cur = it.k
+    kdlg.show pick-it
+    kdlg.show-group it.g
+    kdlg.side.querySelector('.mt-km-menu-i.on')?scrollIntoView block: \nearest
+    kdlg.grid.querySelector(\.on)?scrollIntoView block: \nearest
+  # 挑 emoji 的對話框: 一個格子, cur 是目前的 ( 換 emoji 時 ), 新增時是 null
+  edlg = null
+  open-edlg = (cur, pick-it) ->
+    if !edlg
+      edlg := shell ui['choose-emoji']
+      grid = el \div, 'mt-km-kgrid mt-km-egrid'
+      for c in ECODES
+        o = el \button, \mt-km-ei
+        o.type = \button
+        o.dataset.c = c
+        o.title = ech c
+        img = el \img
+        img <<< {src: "/assets/emoji/noto/#c.svg", alt: ech(c), loading: \lazy, width: 40, height: 40}
+        o.appendChild img
+        grid.appendChild o
+      edlg.bd.appendChild grid
+      edlg.grid = grid
+      grid.addEventListener \click, (e) -> if (o = e.target.closest \.mt-km-ei) => done edlg, o.dataset.c
+    for o in edlg.grid.children => o.classList.toggle \on, o.dataset.c == cur
+    edlg.show pick-it
+    edlg.grid.querySelector(\.on)?scrollIntoView block: \nearest
+  # 從「+ 情緒」選單選了 g: emoji 要先挑一個, 顏文字直接隨機一個
+  new-item = (g, cb) -> if g == EMO => open-edlg null, (c) -> cb eitem(c) else cb item(g)
   dlg.addEventListener \pointerdown, (e) -> if menu and !menu.m.contains(e.target) and !menu.b.contains(e.target) => close-menu!
   window.addEventListener \scroll, (-> if menu and !menu.m.contains(it.target) => close-menu!), true
   # Esc 先關清單, 不關對話框
@@ -154,10 +262,24 @@
       for it, j in s.items
         row = el \div, \mt-km-row
         row.dataset.i = j
-        k = el \button, \mt-km-k, it.k
+        k = el \button, \mt-km-k, (if it.ec => '' else it.k)
         k.type = \button
-        k.title = "#{gof(it).name} · #{ui.reroll}"
-        row.appendChild k
+        k.title = if it.ec => ui['choose-emoji'] else "#{gof(it).name} · #{ui.reroll}"
+        if it.ec
+          k.classList.add \is-e
+          img = el \img
+          img <<< {src: "/assets/emoji/noto/#{it.ec}.svg", alt: it.k, width: 26, height: 26}
+          k.appendChild img
+        # 顏文字 ( 點了隨機換一個 ) + ▾ ( 打開對話框挑 )
+        kbox = el \div, \mt-km-kw
+        kbox.appendChild k
+        kl = el \button, \mt-km-kl
+        kl.type = \button
+        kl.title = kl.ariaLabel = if it.ec => ui['choose-emoji'] else ui.choose
+        kl.setAttribute \aria-haspopup, \dialog
+        kl.appendChild el(\i, 'fa fa-caret-down')
+        kbox.appendChild kl
+        row.appendChild kbox
         b = el \button, \mt-km-b, BICON[it.b]
         b.type = \button
         b.title = b.ariaLabel = ui[it.b]
@@ -194,8 +316,8 @@
     render!
   flow.addEventListener \click, (e) ->
     if !(b = e.target.closest \.mt-km-add) => return
-    open-menu b, (g) ->
-      state.steps.push step(g)
+    open-menu b, (g) -> new-item g, (x) ->
+      state.steps.push {id: "s#{++uid}", items: [x]}
       render!
       # 新的一格直接可以打台詞
       lines.querySelector('li:last-child .mt-km-t')?focus!
@@ -213,8 +335,8 @@
       return render!
     # 這一格再加一個情緒 ( 自動跟其它沒拖過的並排 ), 直接可以打它的台詞
     if (b = e.target.closest \.mt-km-kadd) =>
-      return open-menu b, (g) ->
-        o.s.items.push item(g)
+      return open-menu b, (g) -> new-item g, (x) ->
+        o.s.items.push x
         state.sel = {id: o.s.id, j: o.s.items.length - 1}
         render-flow!; render-lines!; draw!
         lines.querySelector("[data-id=#{o.s.id}] .mt-km-row:last-of-type .mt-km-t")?focus!
@@ -225,9 +347,17 @@
       if !s.items.length => state.steps = state.steps.filter(-> it != s)
       state.sel = null
       render-flow!; render-lines!; draw!
+    else if it.ec and e.target.closest '.mt-km-k, .mt-km-kl' =>
+      open-edlg it.ec, (c) ->
+        it <<< {k: ech(c), ec: c}
+        render-flow!; render-lines!; draw!
     else if e.target.closest \.mt-km-k =>
       it.k = pick it.g, it.k
       render-lines!; draw!
+    else if (b = e.target.closest \.mt-km-kl) =>
+      open-kdlg it, (g, k) ->
+        it <<< {g, k}
+        render-flow!; render-lines!; draw!
     else if e.target.closest \.mt-km-f => choose-font it
     else if (b = e.target.closest \.mt-km-b) =>
       it.b = BUBBLES[(BUBBLES.indexOf(it.b) + 1) % BUBBLES.length]
@@ -543,7 +673,9 @@
         mid = Math.min(y + h - bh / 2 - 14, Math.max(top + bh / 2 + 14, y + h * 0.62))
         cy = mid + (arow[n] - (nrow - 1) / 2) * afs * 1.25
       ctx.font = "#{fs}px #FONT"
-      {it, j, fs, cx, cy, w: kw(ctx, it.k), h: fs * 1.15 * kn(it.k), r: it.r}
+      # emoji 畫成正方形的圖
+      if it.ec => {it, j, fs, cx, cy, w: fs * 1.15, h: fs * 1.15, r: it.r}
+      else {it, j, fs, cx, cy, w: kw(ctx, it.k), h: fs * 1.15 * kn(it.k), r: it.r}
     # 對話 / 想法泡泡的橫向位置: 只有一個顏文字時左右交錯 ( 不要離中間太遠 ); 好幾個時對齊各自的顏文字, 由左往右排開不重疊
     spk = [[b, geo[j]] for b, j in bubs when b and b.type != \note]
     if s.items.length == 1 and spk.length
@@ -569,8 +701,11 @@
       ctx.translate g.cx, g.cy
       ctx.rotate g.r
       ctx.font = "#{g.fs}px #FONT"
-      ls = g.it.k.split '\n'
-      for l, q in ls => ctx.fillText l, 0, (q - (ls.length - 1) / 2) * g.fs * 1.15
+      # emoji: 圖還沒載入時先畫字元
+      if g.it.ec and (img = eimg g.it.ec).complete and img.naturalWidth => ctx.drawImage img, -g.w / 2, -g.h / 2, g.w, g.h
+      else
+        ls = g.it.k.split '\n'
+        for l, q in ls => ctx.fillText l, 0, (q - (ls.length - 1) / 2) * g.fs * 1.15
       ctx.restore!
     for b, j in bubs when b => draw-bubble ctx, b, geo[j].cx, geo[j].cy - geo[j].h / 2
     # 編號: 左下角的小黑標
@@ -724,7 +859,8 @@
     switch b.dataset.act
     | \shuffle => shuffle!
     | \regen =>
-      for s in state.steps => for it in s.items => it.k = pick it.g, it.k
+      for s in state.steps
+        for it in s.items when !it.ec => it.k = pick it.g, it.k
       render-lines!
       draw!
     | \copy =>
@@ -748,10 +884,10 @@
 
   # 小劇場頁 ( 桌機 ): 卡片高度填滿畫面剩下的部分, 由 css 以 --km-top ( 卡片頂端在頁面上的位置 ) 計算
   if dlg.classList.contains \mt-km-story-page
-    fit = -> dlg.style.setProperty \--km-top, "#{Math.round dlg.getBoundingClientRect!top + window.scrollY}px"
-    fit!
-    window.addEventListener \resize, fit
-    window.addEventListener \load, fit
+    fit-top = -> dlg.style.setProperty \--km-top, "#{Math.round dlg.getBoundingClientRect!top + window.scrollY}px"
+    fit-top!
+    window.addEventListener \resize, fit-top
+    window.addEventListener \load, fit-top
   # 頁面載入時就隨機挑一個劇本 ( 示範圖要用 ), 開啟時沿用 ( 保留上次的編輯 )
   shuffle!
   document.fonts?ready.then -> draw!
