@@ -165,7 +165,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
       "frontend/web/src/pug/poster/index.pug",
-      "frontend/web/src/pug/emoji/index.pug"
+      "frontend/web/src/pug/emoji/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug"
     ],
     "generations": []
   },
@@ -237,7 +239,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
       "frontend/web/src/pug/poster/index.pug",
-      "frontend/web/src/pug/emoji/index.pug"
+      "frontend/web/src/pug/emoji/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug"
     ],
     "generations": []
   },
@@ -318,7 +322,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
       "frontend/web/src/pug/poster/index.pug",
-      "frontend/web/src/pug/emoji/index.pug"
+      "frontend/web/src/pug/emoji/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug"
     ],
     "generations": []
   },
@@ -762,7 +768,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
       "frontend/web/src/pug/poster/index.pug",
-      "frontend/web/src/pug/emoji/index.pug"
+      "frontend/web/src/pug/emoji/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug"
     ],
     "generations": []
   },
@@ -1511,6 +1519,28 @@
   },
   "/css/mt/emoji.min.css": {
     "url": "/css/mt/emoji.min.css?v=600461f21085",
+    "refs": [],
+    "generations": []
+  },
+  "/js/font/fun.js": {
+    "url": "/js/font/fun.js?v=a2dd4a38d10b",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug"
+    ],
+    "generations": []
+  },
+  "/js/font/fun.min.js": {
+    "url": "/js/font/fun.min.js?v=1b22bb5800d9",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/font-fun.css": {
+    "url": "/css/mt/font-fun.css?v=c6e21b747da2",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/font-fun.min.css": {
+    "url": "/css/mt/font-fun.min.css?v=1cbf2367c3ef",
     "refs": [],
     "generations": []
   }

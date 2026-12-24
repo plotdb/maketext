@@ -1,0 +1,579 @@
+{
+  "fams": [
+    {
+      "key": "bopo",
+      "name": {
+        "en": "Zhuyin Blocks",
+        "zh-tw": "注音方塊",
+        "ja": "注音ブロック"
+      },
+      "note": {
+        "en": "Built from pronunciation",
+        "zh-tw": "依讀音組字",
+        "ja": "読みから組み立て"
+      }
+    },
+    {
+      "key": "rune",
+      "name": {
+        "en": "Cangjie Runes",
+        "zh-tw": "倉頡符文",
+        "ja": "倉頡ルーン"
+      },
+      "note": {
+        "en": "Built from Cangjie input codes",
+        "zh-tw": "依倉頡碼組字",
+        "ja": "倉頡コードから組み立て"
+      }
+    },
+    {
+      "key": "mosaic",
+      "name": {
+        "en": "Mosaic",
+        "zh-tw": "馬賽克",
+        "ja": "モザイク"
+      },
+      "note": {
+        "en": "8×8 pixel silhouettes",
+        "zh-tw": "8×8 像素輪廓",
+        "ja": "8×8 ピクセルの輪郭"
+      }
+    },
+    {
+      "key": "half",
+      "name": {
+        "en": "Half Script",
+        "zh-tw": "半截字",
+        "ja": "半分文字"
+      },
+      "note": {
+        "en": "Only half survives",
+        "zh-tw": "只留一半",
+        "ja": "半分だけ残る"
+      }
+    },
+    {
+      "key": "qr",
+      "name": {
+        "en": "Real QR",
+        "zh-tw": "真 QR",
+        "ja": "本物の QR"
+      },
+      "note": {
+        "en": "Actually scannable",
+        "zh-tw": "真的能掃",
+        "ja": "実際に読み取れる"
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "key": "bopo",
+      "fam": "bopo",
+      "family": "Selfont Bopo",
+      "name": {
+        "en": "Zhuyin Blocks",
+        "zh-tw": "注音方塊",
+        "ja": "注音ブロック"
+      },
+      "desc": {
+        "en": "Each character's Zhuyin (Bopomofo) reading is split into initial, medial, final and tone and stacked into one Hangul-like block, so homophones look identical. Latin letters are spelled with their Taiwanese letter names; digits are read as Chinese numerals.",
+        "zh-tw": "把注音拆成聲母、介音、韻母、聲調疊成方塊，同音字長得完全一樣。英文字母照台灣唸法拼注音，數字唸成中文數字。",
+        "ja": "各漢字の注音（ボポモフォ）の読みを声母・介音・韻母・声調に分け、ハングルのように一つのブロックに積み上げる。同音字は同じ形になる。英字は台湾式の読み方で注音表記し、数字は中国語の数詞として読む。"
+      },
+      "decode": {
+        "en": "Read the block as Zhuyin: initial top-left, medial top-right, final below, and the short bars in the right-hand gutter mark the tone. Then guess the character from context; homophones are indistinguishable by design.",
+        "zh-tw": "把方塊讀成注音：左上聲母、右上介音、下排韻母，右側細縫的短槓是聲調。讀出音之後依上下文猜字；同音字刻意做成無法區分。",
+        "ja": "ブロックを注音として読む：左上が声母、右上が介音、下段が韻母、右側の細い溝の短い棒が声調。読みが分かったら文脈から漢字を推測する。同音字は意図的に区別できない。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "媽麻馬罵嗎是事市",
+      "chars": 44517,
+      "glyphs": 1478,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-bopo/selfont-bopo.zip",
+          "bytes": 528638
+        },
+        "xl": {
+          "path": "selfont-bopo"
+        }
+      },
+      "slug": "selfont-bopo"
+    },
+    {
+      "key": "rune",
+      "fam": "rune",
+      "family": "Selfont Rune",
+      "name": {
+        "en": "Square",
+        "zh-tw": "方正",
+        "ja": "スクエア"
+      },
+      "desc": {
+        "en": "25 radical runes drawn with horizontal and vertical strokes only. The block is split by code length and each rune is stretched to fill its part.",
+        "zh-tw": "只用橫豎筆畫的 25 個字根符文，依倉頡碼長度切分方塊並拉伸填滿。",
+        "ja": "縦横の線だけで描いた 25 個の字根ルーン。コードの長さに応じてブロックを分割し、各ルーンを引き伸ばして埋める。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). 1 rune fills the block, 2 sit left and right, 3 are one on top and two below, and so on.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 1 碼滿版、2 碼左右、3 碼上一下二，依此類推。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 1 個なら全面、2 個は左右、3 個は上に一つ下に二つ、以下同様。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune/selfont-rune.zip",
+          "bytes": 1694708
+        },
+        "xl": {
+          "path": "selfont-rune"
+        }
+      },
+      "slug": "selfont-rune"
+    },
+    {
+      "key": "rune-slant",
+      "fam": "rune",
+      "family": "Selfont Rune Slant",
+      "name": {
+        "en": "Slant",
+        "zh-tw": "斜線",
+        "ja": "スラント"
+      },
+      "desc": {
+        "en": "The first version: runes with diagonal strokes, closer to Norse runes.",
+        "zh-tw": "最早的版本，帶斜筆的符文，比較像北歐符文。",
+        "ja": "最初のバージョン。斜めの線を含むルーンで、北欧のルーン文字に近い。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). Same block split as Square: 1 rune fills the block, 2 sit left and right, 3 are one on top and two below.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 切分方式同方正：1 碼滿版、2 碼左右、3 碼上一下二。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 分割はスクエアと同じ：1 個なら全面、2 個は左右、3 個は上に一つ下に二つ。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-slant/selfont-rune-slant.zip",
+          "bytes": 1885704
+        },
+        "xl": {
+          "path": "selfont-rune-slant"
+        }
+      },
+      "slug": "selfont-rune-slant"
+    },
+    {
+      "key": "rune-cell",
+      "fam": "rune",
+      "family": "Selfont Rune Cell",
+      "name": {
+        "en": "Cells",
+        "zh-tw": "方格",
+        "ja": "セル"
+      },
+      "desc": {
+        "en": "Every rune is a fixed-size square, so longer codes make wider characters and text reads like an alphabet.",
+        "zh-tw": "每個符文都是固定大小的正方形，碼越長字越寬，讀起來像拼音文字。",
+        "ja": "各ルーンは固定サイズの正方形。コードが長いほど字幅が広がり、アルファベットのように読める。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). One square per rune, left to right.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 一格一個符文，由左到右。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 一マスに一ルーン、左から右へ。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-cell/selfont-rune-cell.zip",
+          "bytes": 1603958
+        },
+        "xl": {
+          "path": "selfont-rune-cell"
+        }
+      },
+      "slug": "selfont-rune-cell"
+    },
+    {
+      "key": "rune-tri",
+      "fam": "rune",
+      "family": "Selfont Rune Tri",
+      "name": {
+        "en": "Three Tiles",
+        "zh-tw": "三塊",
+        "ja": "三枚タイル"
+      },
+      "desc": {
+        "en": "The block is cut into three tiles (left, top right, bottom right) with runes carved into them.",
+        "zh-tw": "方塊切成左、右上、右下三塊磚，符文刻在磚上。",
+        "ja": "ブロックを左・右上・右下の三枚のタイルに分け、ルーンを彫り込む。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). Read left, top right, bottom right. With 4 or 5 runes, a tile carries two.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 依左、右上、右下的順序讀；碼長 4、5 時一塊磚刻兩個符文。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 左、右上、右下の順に読む。4・5 個の場合は一枚に二つ彫る。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-tri/selfont-rune-tri.zip",
+          "bytes": 1691765
+        },
+        "xl": {
+          "path": "selfont-rune-tri"
+        }
+      },
+      "slug": "selfont-rune-tri"
+    },
+    {
+      "key": "rune-hex",
+      "fam": "rune",
+      "family": "Selfont Rune Hex",
+      "name": {
+        "en": "Hexagon",
+        "zh-tw": "六角",
+        "ja": "六角形"
+      },
+      "desc": {
+        "en": "Each rune is a set of the 12 segments of a hexagonal tile (6 edges, 6 spokes); tiles cluster into a honeycomb by code length.",
+        "zh-tw": "每個符文是六角磚上 12 段線 ( 6 條邊、6 條輻 ) 的組合，依碼長排成蜂巢。",
+        "ja": "各ルーンは六角形タイル上の 12 本の線（辺 6 本、スポーク 6 本）の組み合わせ。コードの長さに応じてハニカム状に並ぶ。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). One hexagon per rune, clustered by code length.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 一塊六角磚一個符文，依碼長排成一簇。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 六角形一枚に一ルーン、コードの長さに応じて並ぶ。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-hex/selfont-rune-hex.zip",
+          "bytes": 3070057
+        },
+        "xl": {
+          "path": "selfont-rune-hex"
+        }
+      },
+      "slug": "selfont-rune-hex"
+    },
+    {
+      "key": "rune-comb",
+      "fam": "rune",
+      "family": "Selfont Rune Comb",
+      "name": {
+        "en": "Honeycomb Link",
+        "zh-tw": "蜂巢連字",
+        "ja": "ハニカム連結"
+      },
+      "desc": {
+        "en": "Every character takes exactly four hexagons (two on top, two below, offset by half a cell), so neighbours interlock and a line becomes one honeycomb strip.",
+        "zh-tw": "每個字固定佔 4 個六角格 ( 上二下二，下排錯半格 )，相鄰的字剛好咬合，整行連成蜂巢帶。",
+        "ja": "各文字は六角形 4 マス（上 2・下 2、下段は半マスずらし）を占め、隣の文字とかみ合って一行がハニカムの帯になる。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). Read top left, top right, bottom left, bottom right. Hollow cells are unused. The first cell has a carved roof line marking the start of a character. Runes are rotated 90°. In 5-rune codes the 4th and 5th runes are XORed into the last cell, so that cell needs a Cangjie table to fully separate.",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 依左上、右上、左下、右下的順序讀；空心格表示沒有碼，字首那格刻有屋頂線。符文轉了 90°。5 碼字的第 4、5 碼以 XOR 疊在最後一格，要對照倉頡表才能完全分開。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 左上、右上、左下、右下の順に読む。中空のマスは未使用、最初のマスには文字の始まりを示す屋根線がある。ルーンは 90° 回転している。5 個のコードでは 4・5 番目が最後のマスに XOR で重なるため、完全に分けるには倉頡表との照合が必要。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-comb/selfont-rune-comb.zip",
+          "bytes": 2522735
+        },
+        "xl": {
+          "path": "selfont-rune-comb"
+        }
+      },
+      "slug": "selfont-rune-comb"
+    },
+    {
+      "key": "rune-qr",
+      "fam": "rune",
+      "family": "Selfont Rune Qr",
+      "name": {
+        "en": "Pseudo QR",
+        "zh-tw": "仿 QR",
+        "ja": "疑似 QR"
+      },
+      "desc": {
+        "en": "Looks like a QR code but encodes the Cangjie code with its own scheme. Decodable, but phones cannot scan it.",
+        "zh-tw": "看起來像 QR code，其實用自訂規則編碼倉頡碼。可以解回去，但手機掃不出來。",
+        "ja": "QR コードに見えるが、独自の方式で倉頡コードを符号化している。復号はできるがスマホでは読み取れない。"
+      },
+      "decode": {
+        "en": "Each rune is one Cangjie radical (A 日, B 月 … Y 卜, 25 in all). Read the runes in layout order to get the Cangjie code, then type it with a Cangjie input method to recover the character. A Latin letter shows its single rune; a digit uses the code of the Chinese numeral (3 → 三 → MMM). 12×12 modules with a finder ring in three corners. Each Cangjie letter is 5 bits (A=1 … Z=26, empty = 0); the 25 bits repeat across the data modules in reading order and are XORed with a fixed LCG mask (seed 0x5E1F). Read every module, remove the mask and take a majority vote per bit to recover the code. Reference decoder: tool/check-qr.py (3000 of 3000 random characters decoded correctly).",
+        "zh-tw": "每個符文對應一個倉頡字根 ( A 日、B 月 … Y 卜，共 25 個 )。依排列順序讀出倉頡碼，再用倉頡輸入法打出原字。英文字母顯示單一符文；數字用中文數字的倉頡碼 ( 3 → 三 → MMM )。 12×12 格，三個角各有定位框。倉頡碼每個字母編成 5 bit ( A=1 … Z=26，空位為 0 )，25 bit 依閱讀順序重複鋪滿資料區，再與固定遮罩 ( LCG，種子 0x5E1F ) 做 XOR。讀出每格、去掉遮罩、對每個 bit 多數決即可還原倉頡碼。參考實作：tool/check-qr.py ( 隨機 3000 字全部解對 )。",
+        "ja": "各ルーンは倉頡の字根一つに対応する（A 日、B 月 … Y 卜、全 25 種）。配置順に読んで倉頡コードを得て、倉頡入力法で入力すれば元の漢字に戻る。英字は単一のルーン、数字は漢数字の倉頡コード（3 → 三 → MMM）で表す。 12×12 モジュールで、三隅に位置検出用の枠がある。倉頡の各文字を 5 ビット（A=1 … Z=26、空き = 0）にし、25 ビットを読み順にデータ領域へ繰り返し敷き詰め、固定マスク（LCG、シード 0x5E1F）と XOR する。各モジュールを読み、マスクを外し、ビットごとに多数決を取ればコードが復元できる。参照実装：tool/check-qr.py（ランダム 3000 字すべて正しく復号）。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "明林森好嗎",
+      "chars": 29290,
+      "glyphs": 27078,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-rune-qr/selfont-rune-qr.zip",
+          "bytes": 3645310
+        },
+        "xl": {
+          "path": "selfont-rune-qr"
+        }
+      },
+      "slug": "selfont-rune-qr"
+    },
+    {
+      "key": "mosaic",
+      "fam": "mosaic",
+      "family": "Selfont Mosaic",
+      "name": {
+        "en": "Mosaic",
+        "zh-tw": "馬賽克",
+        "ja": "モザイク"
+      },
+      "desc": {
+        "en": "Noto Sans shrunk onto an 8×8 grid, with touching cells merged into rounded blocks. Simple characters stay readable; complex ones keep only their silhouette.",
+        "zh-tw": "思源黑體縮到 8×8 格子，相連的格子合併成圓角色塊。簡單的字還認得出，複雜的字只剩輪廓。",
+        "ja": "Noto Sans を 8×8 のグリッドに縮め、隣接するマスを角丸のブロックにまとめた。簡単な字は読めるが、複雑な字は輪郭だけが残る。"
+      },
+      "decode": {
+        "en": "No key: guess from the silhouette. Works best as 'almost readable' hint text.",
+        "zh-tw": "沒有規則可解，只能看輪廓猜。適合當作「快要讀得懂」的提示文字。",
+        "ja": "決まった解き方はなく、輪郭から推測する。「もう少しで読める」ヒント文に向いている。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "一二三口日田鬱龜森林",
+      "chars": 10247,
+      "glyphs": 10218,
+      "derivedFrom": "Noto Sans TC / SC",
+      "files": {
+        "zip": {
+          "path": "selfont-mosaic/selfont-mosaic.zip",
+          "bytes": 859451
+        },
+        "xl": {
+          "path": "selfont-mosaic"
+        }
+      },
+      "slug": "selfont-mosaic"
+    },
+    {
+      "key": "half",
+      "fam": "half",
+      "family": "Selfont Half",
+      "name": {
+        "en": "Cut",
+        "zh-tw": "截斷",
+        "ja": "切断"
+      },
+      "desc": {
+        "en": "Only the part above a water line survives, hanging from a rule that runs through the whole line. Chinese readers can still read most of it.",
+        "zh-tw": "只留水平線以上的部分，底下接一條貫穿整行的水線。中文讀者大多仍讀得出來。",
+        "ja": "水平線より上の部分だけを残し、行全体を貫く水線にぶら下げる。中国語の読者ならほとんど読める。"
+      },
+      "decode": {
+        "en": "Read the upper halves directly; no key needed for Chinese readers.",
+        "zh-tw": "直接看上半截辨認，中文讀者不需要解碼表。",
+        "ja": "上半分から直接読み取る。中国語の読者なら対照表は不要。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "寶藏在北邊不要回頭",
+      "chars": 10247,
+      "glyphs": 10248,
+      "derivedFrom": "Noto Sans TC / SC",
+      "files": {
+        "zip": {
+          "path": "selfont-half/selfont-half.zip",
+          "bytes": 2815245
+        },
+        "xl": {
+          "path": "selfont-half"
+        }
+      },
+      "slug": "selfont-half"
+    },
+    {
+      "key": "half-v",
+      "fam": "half",
+      "family": "Selfont Half V",
+      "name": {
+        "en": "Top–Bottom Mirror",
+        "zh-tw": "上下鏡像",
+        "ja": "上下ミラー"
+      },
+      "desc": {
+        "en": "The top half is kept and the bottom half is its reflection, with a thin gap between them like a water surface.",
+        "zh-tw": "留上半部，下半部是它的倒影，中間留一道水縫。",
+        "ja": "上半分を残し、下半分はその反射。間に水面のような細い隙間がある。"
+      },
+      "decode": {
+        "en": "Cover the bottom half; the top half is the original character.",
+        "zh-tw": "遮住下半部，上半部就是原字的上半。",
+        "ja": "下半分を隠せば、上半分が元の字の上半分。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "寶藏在北邊不要回頭",
+      "chars": 10247,
+      "glyphs": 20494,
+      "derivedFrom": "Noto Sans TC / SC",
+      "files": {
+        "zip": {
+          "path": "selfont-half-v/selfont-half-v.zip",
+          "bytes": 2658396
+        },
+        "xl": {
+          "path": "selfont-half-v"
+        }
+      },
+      "slug": "selfont-half-v"
+    },
+    {
+      "key": "half-h",
+      "fam": "half",
+      "family": "Selfont Half H",
+      "name": {
+        "en": "Left–Right Mirror",
+        "zh-tw": "左右鏡像",
+        "ja": "左右ミラー"
+      },
+      "desc": {
+        "en": "The left half (often the radical) is kept and the right half is its mirror image.",
+        "zh-tw": "留左半部 ( 多半是部首 )，右半部是它的鏡像。",
+        "ja": "左半分（多くは部首）を残し、右半分はその鏡像。"
+      },
+      "decode": {
+        "en": "Cover the right half; the left half is the original character, usually its radical.",
+        "zh-tw": "遮住右半部，左半部就是原字的左半，常是部首。",
+        "ja": "右半分を隠せば、左半分が元の字の左半分（多くは部首）。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "寶藏在北邊不要回頭",
+      "chars": 10247,
+      "glyphs": 20494,
+      "derivedFrom": "Noto Sans TC / SC",
+      "files": {
+        "zip": {
+          "path": "selfont-half-h/selfont-half-h.zip",
+          "bytes": 2824985
+        },
+        "xl": {
+          "path": "selfont-half-h"
+        }
+      },
+      "slug": "selfont-half-h"
+    },
+    {
+      "key": "half-d",
+      "fam": "half",
+      "family": "Selfont Half D",
+      "name": {
+        "en": "Diagonal Mirror",
+        "zh-tw": "斜向鏡像",
+        "ja": "斜めミラー"
+      },
+      "desc": {
+        "en": "The upper-left triangle is kept and flipped across the rising diagonal. Latin letters overflow their width.",
+        "zh-tw": "留左上三角，沿左下到右上的對角線翻過去。英文字母會超出字寬。",
+        "ja": "左上の三角形を残し、左下から右上への対角線で反転する。英字は字幅からはみ出す。"
+      },
+      "decode": {
+        "en": "Cover the lower-right triangle; the upper-left triangle is the original character.",
+        "zh-tw": "遮住右下三角，左上三角就是原字的左上部分。",
+        "ja": "右下の三角形を隠せば、左上が元の字の一部。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "寶藏在北邊不要回頭",
+      "chars": 10247,
+      "glyphs": 20494,
+      "derivedFrom": "Noto Sans TC / SC",
+      "files": {
+        "zip": {
+          "path": "selfont-half-d/selfont-half-d.zip",
+          "bytes": 2924482
+        },
+        "xl": {
+          "path": "selfont-half-d"
+        }
+      },
+      "slug": "selfont-half-d"
+    },
+    {
+      "key": "qr",
+      "fam": "qr",
+      "family": "Selfont QR",
+      "name": {
+        "en": "Real QR",
+        "zh-tw": "真 QR",
+        "ja": "本物の QR"
+      },
+      "desc": {
+        "en": "Every character is a standard QR code (version 1, UTF-8, error level H) containing the character itself.",
+        "zh-tw": "每個字都是標準 QR code ( version 1，UTF-8，容錯等級 H )，內容就是那個字本身。",
+        "ja": "各文字が標準の QR コード（バージョン 1、UTF-8、誤り訂正レベル H）で、中身はその文字自身。"
+      },
+      "decode": {
+        "en": "Scan a single character with any QR reader. Each glyph has only a 1.5-module quiet zone, so show it large, dark on light, with extra letter spacing. OpenCV decoded 297 of 300 random characters at 240px.",
+        "zh-tw": "用任何 QR 掃描器對準單一個字即可讀出。字裡只有 1.5 格靜區，請放大字級、深色印在淺底、加大字距。OpenCV 在 240px 下隨機 300 字可解 297 字。",
+        "ja": "任意の QR リーダーで一文字ずつ読み取れる。各字形のクワイエットゾーンは 1.5 モジュールしかないため、大きく、明るい地に濃い色で、字間を広げて表示する。OpenCV では 240px でランダム 300 字中 297 字を復号。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "掃我大",
+      "chars": 10230,
+      "glyphs": 20460,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-qr/selfont-qr.zip",
+          "bytes": 3297116
+        },
+        "xl": {
+          "path": "selfont-qr"
+        }
+      },
+      "slug": "selfont-qr"
+    }
+  ],
+  "license": {
+    "id": "OFL-1.1",
+    "file": "selfont-bopo/OFL.txt",
+    "copyright": "Copyright 2026 maketext.io.",
+    "notoCopyright": "Glyph outlines derived from Noto Sans TC / SC, (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
+  },
+  "sources": [
+    {
+      "name": "Unicode Unihan",
+      "url": "https://www.unicode.org/charts/unihan.html",
+      "use": "readings ( kMandarin ), Cangjie codes ( kCangjie ), common chars ( kTGH, kBigFive )"
+    },
+    {
+      "name": "Noto Sans TC / SC",
+      "url": "https://fonts.google.com/noto",
+      "use": "glyph outlines of mosaic and half"
+    }
+  ]
+}

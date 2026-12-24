@@ -65,3 +65,5 @@ frontend/web/static/js/prompts/.progress.json
 
 # tool/maketext/check-font-maker.ls 的驗證輸出
 tool/maketext/out
+# 趣味字型 ( /font/fun/ ) 開發用: 連到 tool/maketext/out/fun ( build-font-fun.py 的產出 ), 正式站用 xlfont.maketext.io/fun/
+frontend/web/static/assets/fun

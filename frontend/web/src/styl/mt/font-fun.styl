@@ -1,0 +1,280 @@
+// 趣味字型 ( /font/fun/, src/pug/font/fun.pug ). 卡片的試打區是深色的遊戲對話框風格;
+// 卡片的 --ff-font 由 src/ls/font/fun.ls 設定 ( xfl 載入的字型 ), --ff-size 是字級滑桿
+.ff
+  --ff-size: 40px
+  max-width: 1120px
+  margin: 0 auto
+  padding: 32px 16px 64px
+  h1
+    font-size: 2.2rem
+    font-weight: 700
+    margin-bottom: 8px
+  .ff-lead
+    color: #555
+    max-width: 52em
+    line-height: 1.7
+
+.ff-try
+  position: sticky
+  top: 0
+  z-index: 3
+  margin: 20px 0 24px
+  padding: 12px 0
+  background: #fff
+  & > label
+    display: block
+    color: #888
+    font-size: .9rem
+    margin-bottom: 6px
+  textarea
+    font-size: 1.1rem
+    resize: vertical
+  .ff-ctrl
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 8px 20px
+    margin-top: 10px
+    font-size: .85rem
+    color: #555
+  .ff-filter
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    button
+      padding: 2px 10px
+      border: 1px solid rgba(0,0,0,.15)
+      border-radius: 20px
+      background: #fff
+      color: #555
+      font-size: .8rem
+      cursor: pointer
+      span
+        color: #aaa
+        margin-left: 2px
+      &.active
+        background: #13314f
+        border-color: #13314f
+        color: #fff
+        span
+          color: #9cc3e6
+  .ff-orig, .ff-size
+    display: flex
+    align-items: center
+    gap: 6px
+    margin: 0
+    cursor: pointer
+  .ff-size input
+    width: 120px
+
+.ff-series
+  margin-top: 8px
+  scroll-margin-top: 180px
+  & > h2
+    font-size: 1.6rem
+    font-weight: 700
+    margin-bottom: 6px
+  & > .ff-lead
+    margin-bottom: 18px
+
+.ff-grid
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 18px
+  @media (max-width: 767px)
+    grid-template-columns: minmax(0, 1fr)
+
+.ff-card
+  display: flex
+  flex-direction: column
+  border: 1px solid rgba(0,0,0,.1)
+  border-radius: 14px
+  overflow: hidden
+  background: #fff
+  scroll-margin-top: 180px
+
+.ff-sample
+  position: relative
+  min-height: 180px
+  max-height: 340px
+  overflow: auto
+  padding: 22px 24px
+  background: #0f2440
+  background-image: radial-gradient(circle at 15% 0%, #1b3d66 0, transparent 60%)
+  color: #fff
+  .ff-text
+    font-family: var(--ff-font, sans-serif)
+    font-size: var(--ff-size)
+    line-height: 1.3
+    overflow-wrap: anywhere
+    white-space: pre-wrap
+    // 字型載入前不顯示 ( 免得先看到原文 )
+    visibility: hidden
+  &.loaded .ff-text
+    visibility: visible
+  .ff-src
+    display: none
+    margin-top: 10px
+    color: #ffd166
+    font-size: .95rem
+    white-space: pre-wrap
+  .ff-load
+    display: none
+    position: absolute
+    right: 10px
+    bottom: 8px
+    color: #9cc3e6
+    font-size: .75rem
+  &.loading .ff-load
+    display: block
+.ff.show-src .ff-src
+  display: block
+
+.ff-info
+  display: flex
+  flex-direction: column
+  flex-grow: 1
+  flex-shrink: 0
+  flex-basis: auto
+  padding: 14px 18px 16px
+  p
+    color: #666
+    font-size: .9rem
+    margin-bottom: 10px
+.ff-name
+  display: flex
+  align-items: baseline
+  flex-wrap: wrap
+  gap: 4px 10px
+  margin-bottom: 6px
+  h3
+    font-size: 1.2rem
+    font-weight: 700
+    margin: 0
+  small
+    color: #999
+.ff-tag
+  padding: 1px 8px
+  border-radius: 10px
+  background: #e6eff8
+  color: #2a5f8f
+  font-size: .72rem
+
+// 對照: 上面是這款字型的例字, 下面是原字
+.ff-ex
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+  margin-bottom: 10px
+  span
+    display: flex
+    flex-direction: column
+    align-items: center
+    min-width: 44px
+    padding: 4px 4px 2px
+    border-radius: 8px
+    background: #f2f5f9
+  .ff-ex-g
+    font-family: var(--ff-font, sans-serif)
+    font-weight: normal
+    font-size: 30px
+    line-height: 1.15
+    color: #13314f
+  i
+    font-style: normal
+    color: #888
+    font-size: .75rem
+
+.ff-decode
+  font-size: .85rem
+  margin-bottom: 10px
+  summary
+    color: #2a5f8f
+    cursor: pointer
+  p
+    margin: 6px 0 0
+    line-height: 1.7
+
+.ff-dl
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 6px 8px
+  margin-top: auto
+  font-size: .85rem
+  a
+    padding: 3px 12px
+    border: 1px solid #13314f
+    border-radius: 16px
+    color: #13314f
+    text-decoration: none
+    small
+      color: #888
+    &:hover
+      background: #13314f
+      color: #fff
+      small
+        color: #9cc3e6
+
+.ff-about
+  margin-top: 28px
+  color: #444
+  line-height: 1.7
+  h4
+    font-size: 1.1rem
+    font-weight: 700
+    margin-top: 20px
+  .ff-credit
+    color: #888
+    font-size: .8rem
+
+// 單款頁面 /font/fun/<slug>/: 上方麵包屑, 這一款的大卡片, 下面同系列的其它款 ( 小卡片 )
+.ff-crumb
+  font-size: .85rem
+  color: #999
+  margin-bottom: 6px
+  a
+    color: #2a5f8f
+.ff-name h3 a
+  color: inherit
+  text-decoration: none
+  &:hover
+    text-decoration: underline
+.ff-one
+  margin-bottom: 36px
+  .ff-sample
+    min-height: 240px
+    max-height: 480px
+  .ff-info
+    padding: 18px 22px 20px
+    p
+      font-size: 1rem
+  .ff-dl
+    margin-top: 6px
+    font-size: 1rem
+    a
+      padding: 6px 18px
+      background: #13314f
+      color: #fff
+      small
+        color: #9cc3e6
+.ff-grid-mini
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  margin-top: 14px
+  @media (max-width: 991px)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  @media (max-width: 575px)
+    grid-template-columns: minmax(0, 1fr)
+.ff-mini
+  .ff-sample
+    min-height: 110px
+    max-height: 180px
+    padding: 14px 16px
+    .ff-text
+      font-size: calc(var(--ff-size) * .6)
+  .ff-info
+    padding: 10px 14px 12px
+  .ff-name
+    margin: 0
+    h3
+      font-size: 1rem

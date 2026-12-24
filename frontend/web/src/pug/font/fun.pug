@@ -1,0 +1,175 @@
+//- view
+//- 趣味字型 /font/fun/ ( 與 /zh-tw/、/ja/ 版本, backend/maketext/index.ls ): 一個系列一區, 一款一張卡片. 目前只有密碼字型 ( selfont 專案 ).
+//- 有 font 時是單款的頁面 /font/fun/<slug>/ ( 分享用 ): 這一款的大卡片, 下面是同系列的其它款 ( 小卡片, 連到各自的頁面 ).
+//- locals: series ( [{key, fams, fonts, license, sources}], src/font-fun/<key>.json, tool/maketext/build-font-fun.py 產生 ), base ( 字型檔的網址前綴 ), lng,
+//-   font ( 單款頁面的字型, 沒有是總覽 ).
+//- 字型是 @xlfont/load 的分割格式, 依試打的文字載入需要的部份. 互動見 src/ls/font/fun.ls, 樣式 src/styl/mt/font-fun.styl
+extends /modules/mt/base.pug
+block vars
+  -
+    var ffBase = base;
+    var ffLngs = ["en", "zh-tw", "ja"];
+    var ffAll = [].concat.apply([], series.map(function(s) { return s.fonts; }));
+    var ffFams = [].concat.apply([], series.map(function(s) { return s.fams; }));
+    var ffFont = typeof(font) != "undefined" ? font : null;
+    var ffPath = function(f) { return "/font/fun/" + (f ? f.slug + "/" : ""); };
+    url = "https://maketext.io" + lurl(ffPath(ffFont));
+    alternates = ffLngs.map(function(l) { return {lng: l, href: "https://maketext.io" + lurl(ffPath(ffFont), l)}; });
+    title = t({
+      en: "Fun Fonts: " + ffAll.length + " Rune, Cipher & QR Code Fonts Made from Chinese, Free · maketext.io",
+      "zh-tw": "趣味字型：" + ffAll.length + " 款符文、密碼、QR code 字型，免費下載 · maketext.io",
+      ja: "おもしろフォント：中国語から作ったルーン・暗号・QR コードの" + ffAll.length + "書体、無料 · maketext.io"
+    });
+    description = t({
+      en: "Type real Chinese and see it as runes, Zhuyin blocks, mosaics, half characters or scannable QR codes. Same sound or same parts look alike, so it can be decoded. Free OFL fonts for games and puzzles.",
+      "zh-tw": "輸入真的中文，顯示成符文、注音方塊、馬賽克、半截字或能掃的 QR code。同音、同部件的字長得像，所以解得回來。OFL 授權免費字型，適合遊戲、解謎、密室逃脫。",
+      ja: "本物の中国語を入力すると、ルーン、注音ブロック、モザイク、半分文字、読み取れる QR コードで表示。同じ音・同じ部品の字は似た形になるので解読できる。ゲームや謎解きに使える OFL の無料フォント。"
+    });
+    var ffUi = function(k) { return t(ffText[k]); };
+    var ffText = {
+      h1: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"},
+      more: {en: "More %s", "zh-tw": "其它%s", ja: "ほかの%s"},
+      lead: {
+        en: "Fonts that turn your text into something else. Type below to try them all, and download any of them for free.",
+        "zh-tw": "把文字變成別的東西的字型。在下面輸入文字一次試全部，每一款都可以免費下載。",
+        ja: "文字を別のものに変えてしまうフォント。下に入力してまとめて試せて、どれも無料でダウンロードできます。"
+      },
+      try: {en: "Type to preview (Chinese works best)", "zh-tw": "輸入文字試看看", ja: "入力してプレビュー（中国語の漢字がおすすめ）"},
+      ph: {en: "Type something", "zh-tw": "輸入文字", ja: "文字を入力"},
+      all: {en: "All", "zh-tw": "全部", ja: "すべて"},
+      orig: {en: "Show original text", "zh-tw": "顯示原文", ja: "原文を表示"},
+      size: {en: "Size", "zh-tw": "字級", ja: "サイズ"},
+      decode: {en: "How to decode", "zh-tw": "怎麼解讀", ja: "解読のしかた"},
+      examples: {en: "Look-alikes", "zh-tw": "對照", ja: "見比べ"},
+      chars: {en: "%s characters", "zh-tw": "%s 字", ja: "%s 字"},
+      download: {en: "Download", "zh-tw": "下載", ja: "ダウンロード"},
+      loading: {en: "Loading…", "zh-tw": "載入中…", ja: "読み込み中…"},
+      license: {en: "License", "zh-tw": "授權", ja: "ライセンス"}
+    };
+    //- 系列的標題與說明
+    var ffSeries = {
+      cipher: {
+        name: {en: "Cipher Fonts", "zh-tw": "密碼字型", ja: "暗号フォント"},
+        lead: {
+          en: "Fake writing systems derived from Chinese: type real Chinese, and it shows up as another script. Characters with the same sound, the same parts or the same outline still look related, so a sharp player can crack it. Made for games, puzzles and escape rooms.",
+          "zh-tw": "由中文推導出來的假文字：輸入真的中文，顯示成另一套文字。同音、同部件、同輪廓的字仍然看得出關係，細心的玩家解得開。適合遊戲、解謎、密室逃脫。",
+          ja: "中国語から派生させた架空の文字体系。本物の中国語を入力すると別の文字で表示される。同じ音・同じ部品・同じ輪郭の字は見た目でもつながりが残るので、注意深いプレイヤーなら解読できる。ゲーム、謎解き、脱出ゲームに。"
+        }
+      }
+    };
+    //- 每一家族的款數 ( 篩選按鈕 )
+    var ffCount = function(k) { return ffAll.filter(function(f) { return f.fam == k; }).length; };
+    var ffFam = function(k) { return ffFams.filter(function(f) { return f.key == k; })[0] || {}; };
+    var ffSize = function(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB"; };
+    var ffNum = function(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+    //- 下載檔的網址加上大小當版本 ( 重新產生時換掉瀏覽器的快取 )
+    var ffUrl = function(file) { return ffBase + file.path + "?v=" + file.bytes; };
+    var ffSample = (ffFont || ffAll[0]).sample;
+    //- 單款頁面: 所在的系列 ( 只顯示這個系列 ) 與標題
+    if(ffFont) {
+      series = series.filter(function(s) { return s.fonts.some(function(f) { return f.slug == ffFont.slug; }); });
+      var ffInfo = ffSeries[series[0].key] || {name: {en: series[0].key}};
+      title = t(ffFont.name) + " · " + t({en: "Free " + t(ffInfo.name).replace(/s$/, ""), "zh-tw": "免費" + t(ffInfo.name), ja: "無料の" + t(ffInfo.name)}) + " · maketext.io";
+      description = t(ffFont.desc);
+      var ffOthers = series[0].fonts.filter(function(f) { return f.slug != ffFont.slug; });
+    }
+block head
+  link(rel="stylesheet", href="/css/mt/font-fun.css")
+block body
+  //- 一款一張卡片. mode: 沒有是總覽的卡片, "one" 是單款頁面的大卡片 ( 名稱在 h1, 解讀方式展開 ),
+  //-   "mini" 是單款頁面下方同系列的其它款 ( 只有試打與名稱, 連到各自的頁面 )
+  mixin ffCard(f, mode)
+    - var fam = ffFam(f.fam)
+    section.ff-card(id=f.slug,data-fam=f.fam,class=mode ? "ff-" + mode : "")
+      //- data-path: 分割字型的目錄; data-ex: 對照的例字 ( 一起載入 )
+      .ff-sample(data-key=f.slug,data-path=ffBase + f.files.xl.path,data-ex=f.examples || "")
+        .ff-text= ffSample
+        .ff-src= ffSample
+        .ff-load= ffUi("loading")
+      .ff-info
+        .ff-name
+          if mode != "one"
+            h3: a(href=lurl(ffPath(f)))= t(f.name)
+          span.ff-tag= t(fam.name)
+          small= ffUi("chars").replace("%s", ffNum(f.chars))
+        if mode != "mini"
+          p= t(f.desc)
+          //- 對照: 例字以這款字型顯示, 下面是原字 ( 看出同音 / 同部件的字長得像 )
+          if f.examples
+            .ff-ex(aria-label=ffUi("examples"))
+              each c in Array.from(f.examples)
+                span
+                  b.ff-ex-g= c
+                  i= c
+          details.ff-decode(open=mode == "one")
+            summary= ffUi("decode")
+            p= t(f.decode)
+          .ff-dl
+            a(href=ffUrl(f.files.zip),download=f.slug + ".zip") #{ffUi("download")} #[small TTF + WOFF2 · #{ffSize(f.files.zip.bytes)}]
+  //- 系列的家族說明與授權
+  mixin ffAbout(s)
+    .ff-about
+      ul
+        each m in s.fams
+          li #[b= t(m.name)]: #{t(m.note)}
+      h4= ffUi("license")
+      p
+        | #{t({en: "All fonts are free under the", "zh-tw": "全部字型以", ja: "すべてのフォントは"})}
+        |  #[a(href=ffBase + s.license.file,target="_blank",rel="noopener") SIL Open Font License 1.1]
+        | #{t({en: ": use them in games, videos and print, and redistribute them with the license.", "zh-tw": " 授權免費使用：遊戲、影片、印刷都可以，轉載請附上授權。", ja: "で無料：ゲーム、動画、印刷に使え、ライセンスを添えれば再配布もできます。"})}
+      p.ff-credit
+        | #{s.license.copyright} #{s.license.notoCopyright}
+        br
+        each src, i in s.sources
+          if i
+            | ;
+          a(href=src.url,target="_blank",rel="noopener")= src.name
+          |  ( #{src.use} )
+  .ff
+    if ffFont
+      nav.ff-crumb
+        a(href=lurl("/font/fun/"))= ffUi("h1")
+        | #{" › "}
+        a(href=lurl("/font/fun/") + "#" + series[0].key)= t(ffInfo.name)
+      h1= t(ffFont.name)
+      p.ff-lead= t(ffInfo.lead)
+    else
+      h1= ffUi("h1")
+      p.ff-lead= ffUi("lead")
+    //- 試打 ( 所有卡片共用 ), 家族篩選 ( 網址的 # 記住 ), 原文對照, 字級
+    .ff-try
+      label(for="ff-input")= ffUi("try")
+      textarea#ff-input.form-control(rows="2",maxlength="120",spellcheck="false",placeholder=ffUi("ph"))= ffSample
+      .ff-ctrl
+        if !ffFont
+          .ff-filter(role="group",aria-label=ffUi("all"))
+            button.active(type="button",data-fam="") #{ffUi("all")} #[span= ffAll.length]
+            each m in ffFams
+              button(type="button",data-fam=m.key) #{t(m.name)} #[span= ffCount(m.key)]
+        label.ff-orig
+          input(type="checkbox")
+          |  #{ffUi("orig")}
+        label.ff-size
+          span= ffUi("size")
+          input(type="range",min="20",max="72",value="40",aria-label=ffUi("size"))
+    if ffFont
+      +ffCard(ffFont, "one")
+      section.ff-series
+        h2= ffUi("more").replace("%s", t(ffInfo.name))
+        .ff-grid.ff-grid-mini
+          each f in ffOthers
+            +ffCard(f, "mini")
+        +ffAbout(series[0])
+    else
+      each s in series
+        - var info = ffSeries[s.key] || {name: {en: s.key}, lead: {en: ""}}
+        section.ff-series(id=s.key)
+          h2= t(info.name)
+          p.ff-lead= t(info.lead)
+          .ff-grid
+            each f in s.fonts
+              +ffCard(f)
+          +ffAbout(s)
+  include /modules/mt/footer.pug
+block script
+  +script("/js/font/fun.js")

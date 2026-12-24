@@ -5,7 +5,7 @@
 //- 占卜區 ( /fortune/ ) 不放連結: 各頁列在 /tools/ 區首頁 ( backend/maketext/sections.ls 的 MERGE )
 //- 名稱可為 {en, zh-tw, ...} ( 多語的頁面, 見 base.pug 的 t ); 有多語版本的區 ( lang: true ) 連到目前語言的網址
 //- 有 items 的是下拉選單 ( 字型相關的頁面收在 Fonts 下 ); 窄螢幕的漢堡面板裡直接攤開成連結 ( nav.styl )
-- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
+- var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
 nav.mt-nav
   a.mt-nav-logo(href="/",title="maketext.io - cool text generator")
     img(src="/assets/img/favicon.png",width="28",height="28",alt="")
@@ -16,11 +16,14 @@ nav.mt-nav
     - var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0; }
     each n in mtNav
       if n.items
+        //- 子項目: lang 的有多語網址; 同時符合多項時 ( 例: /font/ 與 /font/fun/ ) 只標最長的
+        - var navHref = function(i) { return i.lang ? lurl(i.href) : i.href; };
+        - var navOn = n.items.map(navHref).filter(navActive).sort(function(a, b) { return b.length - a.length; })[0];
         .dropdown.mt-nav-group
-          a.dropdown-toggle(href="#",data-toggle="dropdown",aria-haspopup="true",aria-expanded="false",class=n.items.some(function(i) { return navActive(i.href); }) ? "active" : "")= t(n.name)
+          a.dropdown-toggle(href="#",data-toggle="dropdown",aria-haspopup="true",aria-expanded="false",class=navOn ? "active" : "")= t(n.name)
           .dropdown-menu
             each i in n.items
-              a.dropdown-item(href=i.href,class=navActive(i.href) ? "active" : "")= t(i.name)
+              a.dropdown-item(href=navHref(i),class=navHref(i) == navOn ? "active" : "")= t(i.name)
       else
         - var href = n.lang ? lurl(n.href) : n.href
         a(href=href,class=navActive(href) ? "active" : "")= t(n.name)

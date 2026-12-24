@@ -34,6 +34,26 @@ app.get \/effect/:name, (req, res, next) ->
 app.get \/font, (req, res) ->
   if !/\/$/.test(req.path) => return res.redirect 301, '/font/'
   res.render \font/list.pug, {fonts: [v for k, v of fonts!]}
+# 趣味字型 /font/fun/ ( 與 /zh-tw/、/ja/ 版本 ): 一個系列一區. 目前只有密碼字型 ( selfont 專案, xlfont/selfont 由中文推導出的假文字 ).
+# 資料 src/font-fun/<系列>.json 與字型檔由 tool/maketext/build-font-fun.py 產生. 字型檔放在 xlfont.maketext.io/fun/;
+# 本機有 static/assets/fun ( 連到 build-font-fun.py 的產出, 不進 git ) 時用本機的
+fun-series = <[cipher]>.map (k) -> {key: k, data: cached-json path.join(__dirname, "../../frontend/web/src/font-fun/#k.json")}
+fun-local = path.join __dirname, '../../frontend/web/static/assets/fun'
+app.get /^(?:\/(zh-tw|ja))?\/font\/fun\/?$/, (req, res) ->
+  lng = req.params.0
+  u = (if lng => "/#lng" else '') + '/font/fun/'
+  if req.path != u => return res.redirect 301, u
+  base = if fs.exists-sync(fun-local) => '/assets/fun/' else 'https://xlfont.maketext.io/fun/'
+  res.render \font/fun.pug, {series: fun-series.map(-> {key: it.key} <<< it.data!), base, lng: lng or \en}
+# 單款的頁面 /font/fun/<slug>/ ( 分享用 ). 不存在的字型交給後面的 404
+app.get /^(?:\/(zh-tw|ja))?\/font\/fun\/([a-z0-9-]+)\/?$/, (req, res, next) ->
+  [lng, slug] = [req.params.0, req.params.1]
+  series = fun-series.map(-> {key: it.key} <<< it.data!)
+  if !(font = [f for s in series for f in s.fonts when f.slug == slug].0) => return next!
+  u = (if lng => "/#lng" else '') + "/font/fun/#slug/"
+  if req.path != u => return res.redirect 301, u
+  base = if fs.exists-sync(fun-local) => '/assets/fun/' else 'https://xlfont.maketext.io/fun/'
+  res.render \font/fun.pug, {series, font, base, lng: lng or \en}
 app.get \/font/:slug, (req, res, next) ->
   if !(font = fonts![req.params.slug]) => return next!
   if !/\/$/.test(req.path) => return res.redirect 301, "/font/#{font.slug}/"
@@ -104,6 +124,7 @@ app.get \/sitemap.xml, (req, res) ->
   urls = <[/ /fancy/ /templates/ /font/ /font-maker/ /prompts/ /privacy /tos]>
   urls ++= [(v.page or "/effect/#k/") for k, v of effects!]
   urls ++= ["/font/#k/" for k of fonts!]
+  urls ++= [l + p for p in ['/font/fun/'] ++ [f.slug for s in fun-series for f in s.data!fonts].map(-> "/font/fun/#it/") for l in ['' '/zh-tw' '/ja']]
   urls ++= prompts!styles.map -> "/prompts/#{it.key}/"
   urls ++= font-maker!effects.map -> "/font-maker/#{it.slug}/"
   urls ++= subpages(\articles) ++ subpages(\templates)
