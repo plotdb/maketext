@@ -297,6 +297,9 @@ description = t({
   "zh-tw": "輸入真的中文，顯示成符文、注音方塊、馬賽克、半截字或能掃的 QR code。同音、同部件的字長得像，所以解得回來。OFL 授權免費字型，適合遊戲、解謎、密室逃脫。",
   ja: "本物の中国語を入力すると、ルーン、注音ブロック、モザイク、半分文字、読み取れる QR コードで表示。同じ音・同じ部品の字は似た形になるので解読できる。ゲームや謎解きに使える OFL の無料フォント。"
 });
+//- 分享圖由 tool/maketext/build-og.ls font-fun 產生, 每種語言一張
+thumbnail = "https://maketext.io/assets/og/font-fun/" + (ffFont ? ffFont.slug : "index") + "." + lng + ".jpg";
+thumb = {type: "image/jpeg", width: "1200", height: "630"};
 var ffUi = function(k) { return t(ffText[k]); };
 var ffText = {
   h1: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"},

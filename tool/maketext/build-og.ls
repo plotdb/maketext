@@ -9,13 +9,16 @@
 #   fortune/tarot/<card>.<lng>.jpg  塔羅各牌的牌義頁
 #   font-maker/<effect>.jpg      Font Maker 效果頁: 效果名稱用該效果的卡片字型 ( build-font-maker.ls 產生 ) 寫成大字
 #   font-maker/index.jpg         Font Maker 列表: 各效果的卡片字型拼貼
+#   font-fun/<slug>.<lng>.jpg    趣味字型單款頁: 一句話用這款字型寫成大字, 下面是原字 ( 看得出能解讀 )
+#   font-fun/index.<lng>.jpg     趣味字型總覽: 各款字型寫的字斜排, 中間是標題
 #
 # 效果頁的分享圖由 build-thumbs.ls 產生. 頁面引用的方式見 src/pug/modules/mt/base.pug ( thumbnail ).
 #
-#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|font-maker ...]   # 不給就全部重產
+#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|font-maker|font-fun ...]   # 不給就全部重產
 #   ONLY=hands,kaomoji lsc tool/maketext/build-og.ls symbols                                 # 只產生部分頁面
 #
 # 依賴放在 tool/maketext/package.json ( 先在此目錄 npm install ); js-yaml 用根目錄的.
+# 趣味字型的字型檔用 selfont 的 dist ( SELFONT 可指定, 預設 ~/workspace/xlfont/selfont/dist/maketext/fonts ).
 # 標題字型用系統字型 ( macOS 的 PingFang / Hiragino / Apple SD Gothic / Thonburi ), 在其它系統產生的話中日韓泰文要另裝字型.
 require! <[fs path http puppeteer js-yaml]>
 # 符號頁的斜排圖 ( 與區首頁卡片圖 build-symbol-thumbs.ls 共用 )
@@ -28,10 +31,14 @@ des = path.join root, 'assets/og'
 LNG-TAG = en: \en, 'zh-tw': \zh-Hant-TW, ja: \ja, ko: \ko, th: \th
 
 mime = '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml'
+selfont = process.env.SELFONT or path.join(process.env.HOME, 'workspace/xlfont/selfont/dist/maketext/fonts')
+mime['.woff2'] = 'font/woff2'
 serve = -> new Promise (res) ->
   server = http.create-server (req, rsp) ->
-    f = path.join root, decodeURIComponent(req.url.split('?').0)
-    if !(f.indexOf(root) == 0 and fs.exists-sync(f) and fs.stat-sync(f).is-file!) => return rsp.end!
+    u = decodeURIComponent(req.url.split('?').0)
+    # /_selfont/<file>: 趣味字型的字型檔 ( 不在 static 裡 )
+    [base, f] = if /^\/_selfont\//.test(u) => [selfont, path.join(selfont, u.slice(9))] else [root, path.join(root, u)]
+    if !(f.indexOf(base) == 0 and fs.exists-sync(f) and fs.stat-sync(f).is-file!) => return rsp.end!
     rsp.write-head 200, {'Content-Type': mime[path.extname f] or 'application/octet-stream'}
     fs.create-read-stream(f).pipe rsp
   server.listen 0, '127.0.0.1', -> res server
@@ -119,6 +126,27 @@ body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFa
 .fm-center .tags span { font-size: 20px; font-weight: 700; padding: 6px 16px; border-radius: 99px; color: \#fff; }
 .fm-center .site { margin-top: 14px; font-size: 24px; font-weight: 800; color: \#222; }
 .fm-center .site b { color: \#e0405e; }
+/* ff ( 趣味字型 ): 同頁面試打區的深藍底 ( styl/mt/font-fun.styl ), 原字用「顯示原文」的黃色 */
+.ff { position: absolute; inset: 0; overflow: hidden; background: \#0f2440; background-image: radial-gradient(circle at 15% 0%, \#1b3d66 0, transparent 60%); color: \#fff; }
+.ff-row { position: absolute; left: 40px; right: 40px; top: 50px; height: 380px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.ff-row span { display: flex; flex-direction: column; align-items: center; }
+.ff-row b { font-weight: normal; font-size: 150px; line-height: 1.15; }
+.ff-row i { font-style: normal; font-size: 40px; color: \#ffd166; margin-top: 8px; }
+.ff .text { position: absolute; left: 48px; right: 260px; bottom: 34px; }
+.ff .text .sub { color: \#9cc3e6; opacity: 1; }
+.ff .brand { color: \#fff; }
+.ff .brand b { color: \#ffd166; }
+.ff-tiles { position: absolute; left: -160px; top: -200px; width: 1560px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 112px; gap: 16px;
+  transform: rotate(-9deg); }
+.ff-tiles > div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; font-size: 72px; white-space: nowrap; color: \#dbe8f5; }
+.ff-tiles > div:nth-child(odd) { transform: translateY(20px); }
+.ff-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: \#fff; color: \#13314f; border-radius: 28px; padding: 34px 64px 30px;
+  text-align: center; white-space: nowrap; box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 0 8px rgba(255,255,255,.25); }
+.ff-center .title { font-size: 84px; }
+.ff-center .sub { font-size: 30px; color: \#2a5f8f; margin-top: 8px; opacity: 1; }
+.ff-center .site { margin-top: 14px; font-size: 24px; font-weight: 800; color: \#222; }
+.ff-center .site b { color: \#e0405e; }
 /* symp ( 符號頁 ): 該頁符號斜排鋪滿 ( symbol-plane.ls 的 fill ), --c 為大分類的顏色 ( 同 styl/mt/site/symbols.styl 的 sym-cats ) */
 .symp { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 7%, \#fff), color-mix(in srgb, var(--c) 20%, \#fff)); }
 \#plane { position: absolute; left: 50%; top: 50%; display: grid; gap: 12px 18px; grid-template-columns: repeat(22, 50px);
@@ -174,6 +202,16 @@ layout =
       <div class="sub">#{esc sub}</div><div class="tags">#tags</div><div class="site">maketext<b>.io</b></div></div></div>"""
     else """<div class="fm-word" style="font-family:fm-#{faces.0.key}"><span class="fit">#{esc word}</span></div>#{text-block title, sub}#brand"""
     """<style>#css</style><div class="fm">#body</div>"""
+  # 趣味字型: 單款頁是一句話 ( chars ) 用這款字型寫成大字, 每個字下面是原字; 列表是各款字型寫的字斜排 ( tiles: [{slug, text}] )
+  ff: ({slugs, chars, tiles, title, sub}) ->
+    css = slugs.map(-> "@font-face { font-family: ff-#it; src: url(/_selfont/#it.woff2); }").join('')
+    body = if tiles
+      cells = tiles.map(-> """<div style="font-family:ff-#{it.slug}">#{esc it.text}</div>""").join('')
+      """<div class="ff-tiles">#cells</div><div class="ff-center"><div class="title">#{esc title}</div><div class="sub">#{esc sub}</div><div class="site">maketext<b>.io</b></div></div>"""
+    else
+      row = Array.from(chars).map(-> """<span><b style="font-family:ff-#{slugs.0}">#{esc it}</b><i>#{esc it}</i></span>""").join('')
+      """<div class="ff-row">#row</div>#{text-block title, sub}#brand"""
+    """<style>#css</style><div class="ff">#body</div>"""
 
 # 把 .fit 的字縮到放得下 ( 字型載入後量 )
 FIT = """
@@ -313,7 +351,24 @@ build-font-maker = ->
   list = [effects[i % effects.length] for i from 0 til 48]
   add out: 'font-maker/index.jpg', type: \fm, faces: list.map(face), tiles: list.map(-> {key: it.key, text: it.name}), title: 'Font Maker', sub: "#{effects.length} effects · turn any free font into a new font"
 
-builders = prompts: build-prompts, 'font-maker': build-font-maker, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
+# 趣味字型 ( src/font-fun/<系列>.json, build-font-fun.py 產生 ): 三種語言各一張. 系列名稱同 src/pug/font/fun.pug 的 ffSeries
+FF-SERIES = cipher: {en: 'Cipher Font', 'zh-tw': '密碼字型', ja: '暗号フォント'}
+FF-FREE = en: 'Free download · type Chinese, get a crackable script', 'zh-tw': '免費下載 · 輸入中文，變成解得開的密碼', ja: '無料ダウンロード · 中国語が解読できる暗号に'
+FF-INDEX =
+  title: en: 'Fun Fonts', 'zh-tw': '趣味字型', ja: 'おもしろフォント'
+  sub: en: '%s rune, cipher & QR code fonts · free', 'zh-tw': '%s 款符文、密碼、QR code 字型 · 免費', ja: 'ルーン・暗号・QR コードの %s 書体 · 無料'
+FF-WORDS = <[今天天氣 我們 森林散步 明天見 密碼 符文 解謎 你好 好朋友 寶藏 祕密 遊戲]>
+build-font-fun = ->
+  series = <[cipher]>.map (k) -> {key: k} <<< JSON.parse(fs.read-file-sync(path.join(web, "src/font-fun/#k.json"), \utf8))
+  all = [f for s in series for f in s.fonts]
+  for lng in <[en zh-tw ja]>
+    for s in series => for f in s.fonts
+      add {out: "font-fun/#{f.slug}.#lng.jpg", lng, type: \ff, slugs: [f.slug], chars: '今天天氣很好', title: t(f.name, lng), sub: t(FF-SERIES[s.key], lng) + ' · ' + t(FF-FREE, lng)}
+    # 列表: 4 欄斜排, 每格一款字型 ( 不夠排滿時從頭重複 ) 寫一個詞
+    tiles = [{slug: all[i % all.length].slug, text: FF-WORDS[i % FF-WORDS.length]} for i from 0 til 40]
+    add {out: "font-fun/index.#lng.jpg", lng, type: \ff, slugs: all.map(-> it.slug), tiles, title: t(FF-INDEX.title, lng), sub: t(FF-INDEX.sub, lng).replace('%s', all.length)}
+
+builders = prompts: build-prompts, 'font-maker': build-font-maker, 'font-fun': build-font-fun, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
 
 main = ->>
   # lsc 執行時 argv 含 script 本身
