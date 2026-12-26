@@ -4,8 +4,8 @@ order: 22
 cat: text
 word: {en: "Number", zh-tw: "數字", ja: "数字"}
 name: {en: "Number Symbols", zh-tw: "數字符號", ja: "数字の記号"}
-h1: {en: "Number Symbols: Circled, Roman, Superscript", zh-tw: "數字符號: 圈圈數字、羅馬數字、上下標", ja: "数字の記号: 丸数字・ローマ数字・上付き"}
-title: {en: "Circled Numbers ① ② ③, Roman Numerals Ⅳ, Superscript ² Copy and Paste · maketext.io", zh-tw: "圈圈數字 ① ② ③、羅馬數字 Ⅳ、上標 ² 下標 ₂ 複製貼上 · maketext.io", ja: "丸数字 ① ② ③・ローマ数字 Ⅳ・上付き ² 下付き ₂ コピペ · maketext.io"}
+h1: {en: "Number Symbols: Circled ①②③, Black ❶❷❸, Roman ⅠⅡⅢ, Superscript ¹²³", zh-tw: "數字符號: 圈圈 ①②③、黑底 ❶❷❸、國字 ㊀㊁㊂、羅馬 ⅠⅡⅢ、上下標 ¹²³", ja: "数字の記号: 丸数字 ①②③・黒丸 ❶❷❸・漢数字 ㊀㊁㊂・ローマ数字 ⅠⅡⅢ・上付き ¹²³"}
+title: {en: "Circled Numbers ① ② ③, Black ❶ ❷ ❸, Roman Numerals Ⅳ, Superscript ² Copy and Paste · maketext.io", zh-tw: "圈圈數字 ① ② ③、黑底 ❶ ❷ ❸、國字 ㊀ ㊁ ㊂、羅馬數字 Ⅳ、上下標 ² ₂ 複製貼上 · maketext.io", ja: "丸数字 ① ② ③・黒丸 ❶ ❷ ❸・漢数字 ㊀ ㊁ ㊂・ローマ数字 Ⅳ・上付き ² コピペ · maketext.io"}
 desc: {en: "Copy and paste number symbols: circled numbers ① to ㊿, black circled ❶ ❷, parenthesized ⑴, Roman numerals Ⅰ Ⅱ Ⅲ, superscript ⁰ ¹ ² and subscript ₀ ₁ ₂, full-width digits and keycap emoji 1️⃣.", zh-tw: "點一下複製數字符號: 圈圈數字 ① 到 ㊿、黑底圈圈 ❶ ❷、括號數字 ⑴、羅馬數字 Ⅰ Ⅱ Ⅲ、上標 ⁰ ¹ ² 與下標 ₀ ₁ ₂、全形數字和數字鍵表情 1️⃣.", ja: "数字の記号をワンクリックでコピー: 丸数字 ① 〜 ㊿、黒丸数字 ❶ ❷、かっこ数字 ⑴、ローマ数字 Ⅰ Ⅱ Ⅲ、上付き ⁰ ¹ ² と下付き ₀ ₁ ₂、全角数字、キーキャップ絵文字 1️⃣."}
 groups:
   - key: circled

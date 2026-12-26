@@ -1,4 +1,4 @@
-# PTT 火柴人與 ASCII 圖 /symbols/ptt/ ( S3 ). view 是 src/pug/symbols/ptt.pug: groups 的 layout 為 art ( 半形, 等寬字型 ) / art-fw ( 全形 ) 時畫成多行的圖
+# PTT 火柴人與 ASCII 圖 /symbols/ptt/ ( S3 ). view 是 src/pug/symbols/ptt.pug: groups 的 layout 為 art ( 半形, 等寬字型 ) / art-fw ( 全形 ) / art-br ( 點字畫, 由 Noto Emoji / Symbols 2 字形轉成點字 ) 時畫成多行的圖
 # 由 S3 的產生器初建, 之後直接改這個檔. 多行的圖用 |- 區塊, 開頭有空白時要加縮排指示 ( 例: |2- )
 langs:
   - zh-tw
@@ -9,14 +9,14 @@ name:
   en: ASCII Art Stick Figures
   zh-tw: PTT 火柴人與 ASCII 圖
 h1:
-  en: ASCII Art Stick Figures and Text Art
-  zh-tw: PTT 火柴人與 ASCII 文字圖
+  en: ASCII Art Stick Figures \o/, Text Art and Braille Art ⣿
+  zh-tw: PTT 火柴人 \o/、ASCII 文字圖與點字畫 ⣿
 title:
-  en: ASCII Art Stick Figures & Small Text Art - Copy and Paste · maketext.io
-  zh-tw: PTT 火柴人、推文娃娃與 ASCII 文字圖 複製貼上 · maketext.io
+  en: ASCII Art Stick Figures \o/ & Braille Dot Art ⣿ ⠿ - Copy and Paste · maketext.io
+  zh-tw: PTT 火柴人 \o/、推文娃娃 ㄟ(￣▽￣ㄟ)、ASCII 文字圖與點字畫 ⣿ 複製貼上 · maketext.io
 desc:
-  en: 'Copy and paste stick figures and small ASCII art: multi-line stick men, cats, hearts, PTT-style full-width figures and one-line dancing guys for comments.'
-  zh-tw: '整段複製的火柴人與 ASCII 文字圖: 半形與全形 ( PTT 風格 ) 火柴人、推文接力小人、跳舞的推文娃娃 ㄟ(￣▽￣ㄟ), 還有貓、兔子、愛心等小圖.'
+  en: 'Copy and paste stick figures and small ASCII art: multi-line stick men \o/, cats, hearts, PTT-style full-width figures, braille dot art ⣿ and one-line dancing guys for comments.'
+  zh-tw: '整段複製的火柴人與 ASCII 文字圖: 半形與全形 ( PTT 風格 ) 火柴人、推文接力小人、跳舞的推文娃娃 ㄟ(￣▽￣ㄟ), 還有貓、兔子、愛心等小圖, 以及點點組成的點字畫 ⣿.'
 groups:
   - key: stick
     layout: art
@@ -374,6 +374,115 @@ groups:
         tags:
           - coffee
           - 咖啡
+  - key: braille
+    layout: art-br
+    name:
+      en: Braille Dot Art
+      zh-tw: 點字畫 ( 點點圖案 )
+    desc:
+      en: "Small pictures made of braille dots ⣿ ⠿ ⡇ (U+2800 to U+28FF). Every braille character has the same width, so they stay lined up in most apps without a code block. Blank cells use the empty braille dot ⠀, which apps do not remove like spaces."
+      zh-tw: "用點字 ⣿ ⠿ ⡇ ( U+2800 到 U+28FF ) 的點點排出來的小圖. 點字每個字一樣寬, 在大部分 App 不用程式碼區塊也能對齊. 空白的地方用空白點字 ⠀, 不會像空格一樣被吃掉."
+    items:
+      - c: "⠀⢀⣴⣾⣿⣿⣶⡄⢠⣶⣿⣿⣷⣦⡀\n⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷\n⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡟\n⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠁\n⠀⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁\n⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⠋\n⠀⠀⠀⠀⠀⠈⢿⣿⣿⡿⠁\n⠀⠀⠀⠀⠀⠀⠈⢿⡿⠁"
+        'n':
+          en: "Big Heart"
+          zh-tw: "大愛心"
+        tags: ["heart", "love", "愛心"]
+      - c: "⣾⣷⣿⡆\n⠈⢻⠋"
+        'n':
+          en: "Small Heart"
+          zh-tw: "小愛心"
+        tags: ["heart", "love", "愛心"]
+      - c: "⠀⠀⠀⠀⢰⡆\n⠀⠀⠀⢀⣿⣿⡀\n⠈⠙⠿⣿⣿⣿⣿⠿⠋⠁\n⠀⠀⢰⣿⠿⠿⣿⡆\n⠀⠀⠛⠁⠀⠀⠈⠛"
+        'n':
+          en: "Star"
+          zh-tw: "星星"
+        tags: ["star", "星星"]
+      - c: "⠀⠀⠀⣰⣿⣿⣆\n⣴⣶⣶⣜⠿⠿⣣⣶⣶⣦\n⠻⣿⠿⡇⠀⠀⢸⠿⣿⠟\n⠀⣰⣿⣿⣶⣶⣿⣿⣆\n⠀⠘⠿⠿⠃⠘⠿⠿⠃"
+        'n':
+          en: "Flower"
+          zh-tw: "小花"
+        tags: ["flower", "花"]
+      - c: "⠀⠀⢀⣴⣶⣦⡀\n⣠⣶⣾⣿⣿⣿⣷⣿⣧⣤⣤⡄\n⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿\n⠈⠙⠛⠛⠛⠛⠛⠛⠛⠛⠛⠋"
+        'n':
+          en: "Cloud"
+          zh-tw: "雲朵"
+        tags: ["cloud", "雲"]
+      - c: "⠀⠀⠀⠀⣿⣶⣶⣤⣄⡀\n⠀⠀⠀⠀⡇⠀⠈⠉⠙⡇\n⠀⠀⠀⠀⡇⠀⠀⠀⠀⡇\n⠀⠀⠀⠀⡇⠀⠀⠀⠀⡇\n⢠⣾⣿⣷⡇⠀⣀⣀⡀⡇\n⠀⠈⠉⠉⠀⠸⣿⣿⣿⠇"
+        'n':
+          en: "Music Notes"
+          zh-tw: "音符"
+        tags: ["music", "note", "音樂"]
+      - c: "⠀⣠⠴⠚⠉⠉⠓⠦⣄\n⣰⠃⢠⣦⠀⠀⣤⠀⠘⣆\n⡇⠀⡀⠁⠀⠀⠀⢀⠀⣸\n⠹⡄⠙⢤⣀⣀⡴⠃⢠⠏\n⠀⠉⠲⢤⣄⣠⡤⠖⠁"
+        'n':
+          en: "Smiley"
+          zh-tw: "笑臉"
+        tags: ["smile", "笑"]
+      - c: "⠀⢠⣤⣀⠀⠀⠀⠀⠀⠀⣀⣤⡄\n⠀⡟⢰⣌⢣⣤⡤⢤⣤⡜⣡⡆⢻\n⠀⢷⠘⠋⠀⠘⠇⠸⠃⠀⠙⠃⡾\n⣀⣼⠀⢠⣤⠀⠀⠀⠀⣤⡄⠀⣧⣀\n⣭⢽⡅⠈⠉⠀⢲⡖⠀⠉⠁⢨⡯⣭\n⠠⠞⠻⣄⡀⠉⠉⠉⠉⢀⣠⠟⠳⠄\n⠀⠀⠀⠀⠉⠛⠒⠒⠛⠉"
+        'n':
+          en: "Cat"
+          zh-tw: "貓咪"
+        tags: ["cat", "貓"]
+      - c: "⠀⠀⠀⡴⢋⢳⡀⢀⡞⣙⢦\n⠀⠀⠀⡇⣿⡸⡇⢸⠇⣿⢸\n⠀⠀⠀⢳⡸⡇⢧⣼⢸⠇⡞\n⠀⠀⠀⢈⡇⡀⠀⠀⢀⢸⡁\n⠀⠀⣠⡞⠀⠛⣀⣀⠛⠀⢻⣄\n⠀⠠⢿⣏⠀⢠⡼⢧⡄⠀⢸⡿⠄\n⠀⠀⠈⠳⠤⣤⣉⣉⣤⠤⠞⠁"
+        'n':
+          en: "Bunny"
+          zh-tw: "兔子"
+        tags: ["bunny", "rabbit", "兔"]
+      - c: "⢀⣴⠶⣦⣤⣤⣤⣤⣤⣤⣴⠶⣦⡀\n⢸⣇⣴⣿⣿⣿⣿⣿⣿⣿⣿⣦⣸⡇\n⢠⣿⣿⡿⢿⣿⣿⣿⣿⡿⢿⣿⣿⡄\n⣾⣿⣿⣇⡠⠛⣉⣉⠛⢄⣸⣿⣿⣷\n⣿⣿⣿⣿⠁⠀⠿⠿⠀⠈⣿⣿⣿⣿\n⠘⢿⣿⣿⣦⡈⠓⠚⢁⣴⣿⣿⡿⠃\n⠀⠀⠉⠛⠻⠿⠿⠿⠿⠟⠛⠉"
+        'n':
+          en: "Bear"
+          zh-tw: "熊熊"
+        tags: ["bear", "熊"]
+      - c: "⠀⣀⣠⣄⣀⣤⠤⠤⣤⣀⣠⣄⣀\n⣾⣿⣿⣿⠁⠀⠀⠀⠀⠈⣿⣿⣿⣷\n⣿⣿⣿⡇⠀⠀⠀⠀⣴⣶⣾⣿⣿⣿\n⠸⣿⡟⠀⢾⠆⠀⠸⡷⡷⣹⣿⣿⠇\n⠀⠀⢧⠀⠀⣀⣻⣟⣙⠛⠉⡼\n⠀⠀⠈⠳⢄⣀⠻⠟⣀⡠⠞⠁\n⠀⠀⠀⠀⠀⠈⠉⠉⠁"
+        'n':
+          en: "Puppy"
+          zh-tw: "小狗"
+        tags: ["dog", "puppy", "狗"]
+      - c: "⠀⢠⡄⣶⣠⡄\n⠻⢎⣵⣶⣌⠁\n⠀⠘⠋⠉⠁⢀⡀⣠⡄⣄\n⠀⠀⠀⠀⢠⣬⢛⣨⣤⡉\n⠀⠀⠀⠀⠀⠁⠸⠟⠛⠋"
+        'n':
+          en: "Paw Prints"
+          zh-tw: "貓掌"
+        tags: ["paw", "腳印"]
+      - c: "⠀⠀⠀⡠⠚⠉⠉⠓⢄\n⠀⠀⢸⠁⠦⢀⡀⠴⠈⡇\n⠀⣠⠞⠀⠀⠙⠉⠀⠀⠳⣄\n⣞⣁⣠⠞⠀⠀⠀⠀⠳⣄⣈⣳\n⠀⠁⠈⠢⣄⣀⣀⣠⠔⠁⠈\n⠀⠀⠀⠠⠾⠁⠈⠷⠄"
+        'n':
+          en: "Chick"
+          zh-tw: "小雞"
+        tags: ["chick", "雞"]
+      - c: "⠀⠀⠀⠀⠀⢀⣤⡀\n⠀⠀⣀⡤⠴⠿⠿⠿⣷⣄\n⢀⡞⠁⡀⠀⠀⣀⡀⠀⠙⢧⡀⣠⡶\n⢛⡦⠀⠁⡼⠠⣭⣍⡉⠙⠓⡿⣿⡁\n⠀⠑⠦⣄⣀⣀⣈⣉⣩⣴⠊⠀⠈⠛\n⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉"
+        'n':
+          en: "Fish"
+          zh-tw: "小魚"
+        tags: ["fish", "魚"]
+      - c: "⢠⡞⠙⠓⠶⣄⣠⣄⣠⠶⠚⠋⢳⡄\n⢸⠀⠀⠀⠀⣾⠀⠀⣧⠀⠀⠀⠀⡇\n⠘⣇⣋⣉⣭⠽⣶⣶⠯⣭⣉⣙⣸⠃\n⠀⠈⣩⠋⠀⢰⠇⠸⡆⠀⠙⣍⠁\n⠀⠰⠷⢦⢠⠏⠀⠀⠹⡄⡴⠾⠆\n⠀⠀⠀⠈⠟⠀⠀⠀⠀⠻⠁"
+        'n':
+          en: "Ribbon"
+          zh-tw: "蝴蝶結"
+        tags: ["ribbon", "bow", "緞帶"]
+      - c: "⠀⠀⠀⢀⡴⢦⡴⢦⡀\n⢀⠤⠶⠼⠀⠀⠀⠀⠧⠶⢤⡀\n⡼⠆⠀⠀⢰⡦⢴⡆⠀⠀⠰⢧\n⠙⠦⡄⠀⠚⢶⡶⠓⠀⢠⠴⠋\n⠀⢸⠀⡀⠀⠀⠀⠀⢀⠀⡇\n⠀⠀⠉⠧⠤⠊⠓⠤⠼⠉"
+        'n':
+          en: "Cherry Blossom"
+          zh-tw: "櫻花"
+        tags: ["sakura", "flower", "花"]
+      - c: "⠀⢠⠶⢶⡛⣳⠞⢳⡄\n⠀⣾⠀⠀⠹⡇⠀⠀⢷\n⠀⢿⠀⠀⠀⠹⠀⠀⢸\n⠀⠘⢧⡀⠀⠀⠀⣠⠟\n⢿⠓⠦⣍⠓⡖⢛⡡⠖⣿\n⠈⠳⣄⡈⢙⡷⠋⠀⣴⠃\n⠀⠀⠈⠹⣯⣤⠴⠚⠁"
+        'n':
+          en: "Tulip"
+          zh-tw: "鬱金香"
+        tags: ["tulip", "flower", "花"]
+      - c: "⢠⡆⠀⣀⣀⣀⡀\n⠀⣻⣾⣿⣿⣯⡉⡑⢦\n⣼⣿⣿⣿⣿⠉⡄⠀⡈⡇\n⢻⡉⠟⠀⠤⠀⣀⠀⠀⣇\n⠀⠳⣌⠀⠆⠀⢀⠀⠁⢹\n⠀⠀⠀⠉⠛⠒⠦⠤⠴⠋"
+        'n':
+          en: "Strawberry"
+          zh-tw: "草莓"
+        tags: ["strawberry", "水果"]
+      - c: "⠀⠀⠀⠀⢠⣾⣷⣄⡀\n⠀⠀⠀⡴⢿⣽⣯⡷⣌⡑⠲⡄\n⠀⣠⠞⠀⣀⣀⣠⡤⠴⠛⢻⠁\n⢰⣏⣩⠭⠭⠴⠒⣒⣋⣷⢸\n⢸⡗⣒⣒⠛⣿⣋⣴⠶⢿⢘⡆\n⠸⣏⣩⣭⡭⠥⠶⠒⠚⠉⠉"
+        'n':
+          en: "Cake"
+          zh-tw: "蛋糕"
+        tags: ["cake", "生日"]
+      - c: "⣤⠶⡄⢾⡷⢀⣤⣄⠰⣿⠆⡴⢦⡄\n⠛⣶⡇⣰⣷⡸⣤⡜⣰⣷⡀⣷⡞⠃\n⠀⢻⠻⣿⣿⣿⠃⢻⣿⣿⡿⢻⠃\n⠀⢿⡄⢨⡉⢁⣴⣄⠉⣩⠀⣼⠇\n⠀⠀⣧⣌⣁⣀⣛⣃⣀⣉⣤⡇\n⠀⠀⠻⠤⣤⣬⣉⣩⣤⡤⠼⠃"
+        'n':
+          en: "Crown"
+          zh-tw: "皇冠"
+        tags: ["crown", "王冠"]
   - key: oneline
     layout: list
     name:

@@ -4,7 +4,8 @@ order: 10
 cat: deco
 word: {en: "Heart", zh-tw: "愛心", ja: "ハート"}
 name: {en: "Heart Symbols", zh-tw: "愛心符號", ja: "ハート記号"}
-title: {en: "Heart Symbols ♥ Copy and Paste Hearts ❤ ♡ ❣ · maketext.io", zh-tw: "愛心符號 ♥ 複製貼上 ❤ ♡ ❣ 各種愛心 · maketext.io", ja: "ハート記号 ♥ コピペ ❤ ♡ ❣ いろいろなハート · maketext.io"}
+h1: {en: "Heart Symbols ♥ ♡ ❤ to Copy and Paste", zh-tw: "愛心符號 ♥ ♡ ❤ 複製", ja: "ハート記号 ♥ ♡ ❤ コピペ"}
+title: {en: "Heart Copy and Paste ♥ ♡ ❤ ❣ ❥ Text Heart Symbols & Fonts, Keyboard <3 · maketext.io", zh-tw: "愛心符號複製貼上 ♥ ♡ ❤ ❣ ❥ 文字愛心與各色愛心 🩷 · maketext.io", ja: "ハート記号コピペ ♥ ♡ ❤ ❣ ❥ 特殊文字とハート絵文字 🩷 · maketext.io"}
 desc: {en: "Copy and paste heart symbols with one click: text hearts ♥ ♡ ❥ ❣, colored heart emoji 🩷 💜 🖤 and heart borders for bios, chats and nicknames.", zh-tw: "點一下就複製愛心符號: 文字愛心 ♥ ♡ ❥ ❣、各色愛心表情 🩷 💜 🖤, 還有愛心分隔線, 可用在 IG 簡介、聊天和暱稱.", ja: "ワンクリックでコピーできるハート記号: 文字のハート ♥ ♡ ❥ ❣、色付きハート絵文字 🩷 💜 🖤、ハートの区切り線. SNS のプロフィールやチャット、名前の装飾に."}
 groups:
   - key: text

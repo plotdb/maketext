@@ -390,7 +390,7 @@ pug_mixins["symPara"](x);
 }).call(this);
 
 if (page.howto) {
-pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("howto").replace("%s", t(page.h1 || page.name))) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("howto").replace("%s", t(page.name))) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
 // iterate page.howto
 ;(function(){
   var $$obj = page.howto;

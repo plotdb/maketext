@@ -4,8 +4,8 @@ order: 40
 cat: topic
 word: {en: "Music", zh-tw: "音樂", ja: "音楽"}
 name: {en: "Music Symbols", zh-tw: "音樂符號", ja: "音楽記号"}
-h1: {en: "Music Symbols: Music Notes to Copy and Paste", zh-tw: "音樂符號大全: 音符符號複製", ja: "音楽記号: 音符をコピペ"}
-title: {en: "Music Symbols ♪ Music Note Symbols Copy and Paste ♫ ♬ 𝄞 · maketext.io", zh-tw: "音樂符號 ♪ 音符符號複製貼上 ♫ ♬ 𝄞 高音譜記號 · maketext.io", ja: "音楽記号 ♪ 音符の記号コピペ ♫ ♬ 𝄞 ト音記号 · maketext.io"}
+h1: {en: "Music Symbols: Notes ♪ ♫ ♬, Clef 𝄞, Sharp ♯ Flat ♭", zh-tw: "音樂符號: 音符 ♪ ♫ ♬、高音譜記號 𝄞、升降 ♯ ♭", ja: "音楽記号: 音符 ♪ ♫ ♬・ト音記号 𝄞・♯ ♭"}
+title: {en: "Music Note Symbols ♪ ♫ ♬ 𝄞 Copy and Paste: Notes, Clefs, Sharp ♯ Flat ♭ · maketext.io", zh-tw: "音樂符號 ♪ ♫ ♬ 𝄞 音符複製貼上: 高音譜記號、升降記號 ♯ ♭ · maketext.io", ja: "音符記号 ♪ ♫ ♬ 𝄞 コピペ: ト音記号・シャープ ♯ フラット ♭ · maketext.io"}
 desc: {en: "Copy and paste music symbols: notes ♪ ♫ ♬, clefs 𝄞 𝄢, sharps and flats ♯ ♭ ♮, barlines and repeat signs, player buttons ▶ ⏸ and music emoji. Click to copy.", zh-tw: "點一下就複製音樂符號: 音符 ♪ ♫ ♬、譜號 𝄞 𝄢、升降記號 ♯ ♭ ♮、小節線與反覆記號、播放鍵 ▶ ⏸ 與音樂 emoji.", ja: "音楽記号をワンクリックでコピー. 音符 ♪ ♫ ♬、音部記号 𝄞 𝄢、シャープ・フラット ♯ ♭ ♮、小節線・反復記号、再生ボタン ▶ ⏸、音楽の絵文字."}
 sample: "♪ ♫ ♬ ♩ 𝄞 ♯ ♭ 🎵"
 groups:

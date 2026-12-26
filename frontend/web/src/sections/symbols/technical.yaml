@@ -4,8 +4,9 @@ order: 42
 cat: math
 word: {en: "Tech", zh-tw: "技術", ja: "技術"}
 name: {en: "Technical and Keyboard Symbols", zh-tw: "技術與鍵盤符號", ja: "技術・キーボード記号"}
+h1: {en: "Keyboard Symbols ⌘ ⌥ ⇧ ⏎ ⌫", zh-tw: "鍵盤符號 ⌘ ⌥ ⇧ ⏎ ⌫", ja: "キーボード記号 ⌘ ⌥ ⇧ ⏎ ⌫"}
 title: {en: "Technical and Keyboard Symbols ⌘ ⌥ ⏎ ⌫ ⏻ Copy and Paste · maketext.io", zh-tw: "技術與鍵盤符號 ⌘ ⌥ ⏎ ⌫ ⏻ 複製貼上 · maketext.io", ja: "技術・キーボード記号 ⌘ ⌥ ⏎ ⌫ ⏻ コピペ · maketext.io"}
-desc: {en: "Copy and paste keyboard keys ⌘ ⌥ ⇧ ⌃ ⏎ ⌫, user interface and power symbols ⏻ ⏏ ⏯, APL ⍝ ⍳ and engineering symbols ⌀ ⌖. Click a symbol to copy it.", zh-tw: "點一下就複製: 鍵盤按鍵 ⌘ ⌥ ⇧ ⌃ ⏎ ⌫、介面與電源符號 ⏻ ⏏ ⏯、APL ⍝ ⍳ 與工程製圖符號 ⌀ ⌖.", ja: "ワンクリックでコピー: キー ⌘ ⌥ ⇧ ⌃ ⏎ ⌫・UI と電源記号 ⏻ ⏏ ⏯・APL ⍝ ⍳・製図記号 ⌀ ⌖."}
+desc: {en: "Copy and paste keyboard keys ⌘ ⌥ ⇧ ⌃ ⏎ ⌫, user interface and power symbols ⏻ ⏏ ⏯, APL ⍝ ⍳ and engineering symbols ⌀ ⌖ from the Unicode Miscellaneous Technical block (U+2300–23FF). Click a symbol to copy it.", zh-tw: "點一下就複製: 鍵盤按鍵 ⌘ ⌥ ⇧ ⌃ ⏎ ⌫、介面與電源符號 ⏻ ⏏ ⏯、APL ⍝ ⍳ 與工程製圖符號 ⌀ ⌖, 收錄 Unicode「雜項技術符號」區塊 (Miscellaneous Technical, U+2300–23FF).", ja: "ワンクリックでコピー: キー ⌘ ⌥ ⇧ ⌃ ⏎ ⌫・UI と電源記号 ⏻ ⏏ ⏯・APL ⍝ ⍳・製図記号 ⌀ ⌖. Unicode の「その他の技術用記号」ブロック (Miscellaneous Technical, U+2300–23FF) を収録."}
 sample: "⌘ ⌥ ⏎ ⌫ ⏻"
 about:
   - h:

@@ -4,8 +4,8 @@ order: 32
 cat: topic
 word: {en: "Zodiac", zh-tw: "星座", ja: "星座"}
 name: {en: "Zodiac Symbols", zh-tw: "星座符號", ja: "星座記号"}
-h1: {en: "Zodiac Sign Symbols ♈ ♉ ♊", zh-tw: "星座符號 ♈ ♉ ♊", ja: "星座の記号 ♈ ♉ ♊"}
-title: {en: "Zodiac Symbols ♈ ♉ ♊ ♋ ♌ Copy and Paste, Planet Symbols ☉ ☽ ♀ ♂ · maketext.io", zh-tw: "星座符號 ♈ ♉ ♊ ♋ ♌ 複製貼上, 行星符號 ☉ ☽ ♀ ♂ 與十二生肖 · maketext.io", ja: "星座記号 ♈ ♉ ♊ ♋ ♌ コピペ, 惑星記号 ☉ ☽ ♀ ♂ と十二支 · maketext.io"}
+h1: {en: "Zodiac Sign Symbols ♈ ♉ ♊ ♋ ♌", zh-tw: "星座符號 ♈ ♉ ♊ ♋ ♌", ja: "星座の記号 ♈ ♉ ♊ ♋ ♌"}
+title: {en: "Zodiac Symbols ♈ ♉ ♊ ♋ ♌ Copy and Paste (Text and Emoji), Planet Symbols ☉ ☽ ♀ ♂ · maketext.io", zh-tw: "星座符號 ♈ ♉ ♊ ♋ ♌ 複製貼上 ( 黑白 / 彩色 ), 行星符號 ☉ ☽ ♀ ♂ 與十二生肖 · maketext.io", ja: "星座記号 ♈ ♉ ♊ ♋ ♌ コピペ ( 白黒 / カラー ), 惑星記号 ☉ ☽ ♀ ♂ と十二支 · maketext.io"}
 desc: {en: "Copy and paste the 12 zodiac sign symbols ♈ to ♓ with their dates, in text and emoji style, astrology planet and aspect symbols ☉ ☿ ♀ ♂ ♃ ♄, and Chinese zodiac animals.", zh-tw: "點一下複製 12 星座符號 ♈ 到 ♓ ( 附日期, 有文字與表情兩種樣式 )、占星的行星與相位符號 ☉ ☿ ♀ ♂ ♃ ♄, 以及十二生肖.", ja: "12 星座の記号 ♈ 〜 ♓ ( 期間付き、文字と絵文字の 2 種類 )、占星術の惑星・アスペクト記号 ☉ ☿ ♀ ♂ ♃ ♄、十二支をワンクリックでコピー."}
 groups:
   - key: signs

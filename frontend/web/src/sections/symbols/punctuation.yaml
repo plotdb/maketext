@@ -4,8 +4,8 @@ order: 25
 cat: text
 word: {en: "Punctuation", zh-tw: "標點", ja: "句読点"}
 name: {en: "Punctuation Marks", zh-tw: "標點符號", ja: "句読点・括弧"}
-h1: {en: "Punctuation Marks and Brackets", zh-tw: "標點符號與括號", ja: "句読点・括弧・約物"}
-title: {en: "Punctuation Symbols Copy and Paste: Quotes “ ” Dashes — Brackets 【 】 · maketext.io", zh-tw: "標點符號複製貼上: 引號「」“ ”、破折號 ——、括號【】· maketext.io", ja: "約物コピペ: かぎ括弧「」・ダッシュ —・隅付き括弧【】· maketext.io"}
+h1: {en: "Punctuation Marks and Brackets “ ” 【 】 —", zh-tw: "標點符號與括號 【】「」『』", ja: "句読点・括弧 「」【】・約物"}
+title: {en: "Punctuation Symbols Copy and Paste: Quotes “ ” Dashes — Brackets 【 】 · maketext.io", zh-tw: "括號 【】「」『』《》 引號 “ ” 破折號 —— 標點符號複製 · maketext.io", ja: "括弧記号コピペ: かぎ括弧「」『』・隅付き括弧【】・ダッシュ — · maketext.io"}
 desc: {en: "Copy and paste punctuation: curly quotes “ ” ‘ ’, guillemets « », em and en dashes — –, ellipsis …, CJK brackets 「 」 【 】 《 》, and marks like § ¶ † ※ ‽ © ™.", zh-tw: "點一下複製標點符號: 彎引號 “ ” ‘ ’、書名號 《 》、引號 「 」 『 』、破折號 — –、刪節號 …、括號 【 】 〔 〕, 以及 § ¶ † ※ © ™ 等記號.", ja: "約物をワンクリックでコピー: かぎ括弧 「 」 『 』、隅付き括弧 【 】、引用符 “ ” ‘ ’、ダッシュ — –、三点リーダー …、§ ¶ † ※ © ™ などの記号."}
 groups:
   - key: quotes

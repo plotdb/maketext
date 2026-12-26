@@ -241,7 +241,7 @@ mixin symSeo()
       each x in S.paras(s.p)
         +symPara(x)
     if page.howto
-      h2= S.ui("howto").replace("%s", t(page.h1 || page.name))
+      h2= S.ui("howto").replace("%s", t(page.name))
       .sep
       each s in page.howto
         if s.h

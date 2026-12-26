@@ -4,6 +4,7 @@ order: 17
 cat: deco
 word: {en: "Hand", zh-tw: "手勢", ja: "手"}
 name: {en: "Hand and Finger Symbols", zh-tw: "手勢與手指符號", ja: "手・指の記号"}
+h1: {en: "Hand Symbols ☞ ✌ ✍ 👍", zh-tw: "手勢符號 ☞ ✌ ✍ 👍", ja: "手の記号 ☞ ✌ ✍ 👍"}
 title: {en: "Hand and Finger Symbols ☞ ✌ ✍ 👍 Copy and Paste · maketext.io", zh-tw: "手勢與手指符號 ☞ ✌ ✍ 👍 複製貼上 · maketext.io", ja: "手・指の記号 ☞ ✌ ✍ 👍 コピペ · maketext.io"}
 desc: {en: "Copy and paste pointing hands ☞ ☜ ☝ ☟, gestures ✌ ✍ and hand emoji 👍 👏 🙏 👋 🤞. Click a symbol to copy it.", zh-tw: "點一下就複製: 指向手勢 ☞ ☜ ☝ ☟、手勢 ✌ ✍ 與手的 emoji 👍 👏 🙏 👋 🤞.", ja: "ワンクリックでコピー: 指さし ☞ ☜ ☝ ☟・ジェスチャー ✌ ✍・手の絵文字 👍 👏 🙏 👋 🤞."}
 sample: "☞ ✌ ✍ 👍"

@@ -4,7 +4,8 @@ order: 12
 cat: shape
 word: {en: "Arrow", zh-tw: "箭頭", ja: "矢印"}
 name: {en: "Arrow Symbols", zh-tw: "箭頭符號", ja: "矢印記号"}
-title: {en: "Arrow Symbols → Copy and Paste Arrows ← ↑ ↓ ⇒ ➜ · maketext.io", zh-tw: "箭頭符號 → 複製貼上 ← ↑ ↓ ⇒ ➜ 各種箭頭 · maketext.io", ja: "矢印記号 → コピペ ← ↑ ↓ ⇒ ➜ いろいろな矢印 · maketext.io"}
+h1: {en: "Arrow Symbols → ← ↑ ↓ ⇒ ➜", zh-tw: "箭頭符號 → ← ↑ ↓ ⇒ ➜", ja: "矢印記号 → ← ↑ ↓ ⇒ ➜"}
+title: {en: "Arrow Symbols → ← ↑ ↓ Copy and Paste: Double ⇒ ⇔, Bold ➜ ➤ · maketext.io", zh-tw: "箭頭符號 → ← ↑ ↓ 複製貼上: 雙箭頭 ⇒ ⇔、粗箭頭 ➜ ➤ · maketext.io", ja: "矢印記号 → ← ↑ ↓ コピペ: 二重矢印 ⇒ ⇔・太い矢印 ➜ ➤ · maketext.io"}
 desc: {en: "Copy and paste arrow symbols: simple arrows ← → ↑ ↓, double arrows ⇐ ⇒ ⇔, curved and circular arrows ↩ ↻, bold dingbat arrows ➜ ➤ and triangle pointers ▶ ◀.", zh-tw: "點一下複製箭頭符號: 基本箭頭 ← → ↑ ↓、雙線箭頭 ⇐ ⇒ ⇔、彎曲與循環箭頭 ↩ ↻、粗箭頭 ➜ ➤ 和三角形 ▶ ◀.", ja: "矢印記号をワンクリックでコピー: 基本の矢印 ← → ↑ ↓、二重矢印 ⇐ ⇒ ⇔、曲がった矢印・回転矢印 ↩ ↻、太い矢印 ➜ ➤、三角 ▶ ◀."}
 groups:
   - key: basic

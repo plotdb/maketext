@@ -390,7 +390,7 @@ pug_mixins["symPara"](x);
 }).call(this);
 
 if (page.howto) {
-pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("howto").replace("%s", t(page.h1 || page.name))) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Ch2\u003E" + (pug_escape(null == (pug_interp = S.ui("howto").replace("%s", t(page.name))) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"sep\"\u003E\u003C\u002Fdiv\u003E";
 // iterate page.howto
 ;(function(){
   var $$obj = page.howto;
@@ -588,7 +588,7 @@ pug_html = pug_html + "\u003Csection" + (" class=\"mt-sym-group\""+pug_attr("id"
 if (g.desc) {
 pug_html = pug_html + "\u003Cp class=\"mt-sym-gdesc\"\u003E" + (null == (pug_interp = t(g.desc)) ? "" : pug_interp) + "\u003C\u002Fp\u003E";
 }
-pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["mt-sym-grid","mt-art-grid",g.layout == "art-fw" ? "is-fw" : null], [false,false,true]), false, true)) + "\u003E";
+pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["mt-sym-grid","mt-art-grid",g.layout == "art-fw" ? "is-fw" : g.layout == "art-br" ? "is-br" : null], [false,false,true]), false, true)) + "\u003E";
 // iterate g.items
 ;(function(){
   var $$obj = g.items;
@@ -1098,7 +1098,7 @@ pug_html = pug_html + "\u003Cp class=\"mt-art-note text-muted\"\u003E\u003Ci cla
   if ('number' == typeof $$obj.length) {
       for (var pug_index27 = 0, $$l = $$obj.length; pug_index27 < $$l; pug_index27++) {
         var g = $$obj[pug_index27];
-if (g.layout == "art" || g.layout == "art-fw") {
+if (["art", "art-fw", "art-br"].indexOf(g.layout) >= 0) {
 pug_mixins["artGroup"](g);
 }
 else {
@@ -1110,7 +1110,7 @@ pug_mixins["symGroup"](g, 2);
     for (var pug_index27 in $$obj) {
       $$l++;
       var g = $$obj[pug_index27];
-if (g.layout == "art" || g.layout == "art-fw") {
+if (["art", "art-fw", "art-br"].indexOf(g.layout) >= 0) {
 pug_mixins["artGroup"](g);
 }
 else {

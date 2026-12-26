@@ -4,6 +4,7 @@ order: 19
 cat: text
 word: {en: "Fancy", zh-tw: "花式字母", ja: "飾り文字"}
 name: {en: "Fancy Letters and Letterlike Symbols", zh-tw: "花式字母與類字母符號", ja: "飾り文字・文字様記号"}
+h1: {en: "Fancy Letters 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ", zh-tw: "花式字母 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ", ja: "飾り文字 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ"}
 title: {en: "Fancy Letters and Letterlike Symbols 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ Copy and Paste · maketext.io", zh-tw: "花式字母與類字母符號 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ 複製貼上 · maketext.io", ja: "飾り文字・文字様記号 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ コピペ · maketext.io"}
 desc: {en: "Copy and paste bold 𝐀, italic 𝘈, script 𝓐, gothic 𝔄 and double-struck 𝔸 letters, circled Ⓐ and squared 🅰 letters, full-width Ａ. Click a symbol to copy it.", zh-tw: "點一下就複製: 粗體 𝐀、斜體 𝘈、草寫 𝓐、哥德 𝔄、空心 𝔸 字母, 圈圈 Ⓐ 與框框 🅰 字母, 全形字 Ａ.", ja: "ワンクリックでコピー: 太字 𝐀・斜体 𝘈・筆記体 𝓐・ドイツ文字 𝔄・白抜き 𝔸 の英字、丸囲み Ⓐ・四角囲み 🅰、全角 Ａ."}
 sample: "𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ"

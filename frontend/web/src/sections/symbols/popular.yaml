@@ -5,6 +5,7 @@ order: 2
 cat: popular
 word: {en: "Popular", zh-tw: "熱門", ja: "人気"}
 name: {en: "Popular Symbols", zh-tw: "熱門符號", ja: "よく使う記号"}
+h1: {en: "Popular Symbols ★ ♥ ✓ → ©", zh-tw: "熱門符號 ★ ♥ ✓ → ©", ja: "人気の記号 ★ ♥ ✓ → ©"}
 title: {en: "Popular Symbols ★ ♥ ✓ → © Copy and Paste · maketext.io", zh-tw: "熱門符號 ★ ♥ ✓ → © 一鍵複製 · maketext.io", ja: "よく使う記号 ★ ♥ ✓ → © コピペ · maketext.io"}
 desc: {en: "The most used text symbols on one page: stars ★, hearts ♥, check marks ✓, arrows →, © ® ™, degrees °, math ±, currency €, circled numbers ① and shapes ●. Click to copy.", zh-tw: "最常用的符號一頁看完: 星星 ★、愛心 ♥、打勾 ✓、箭頭 →、© ® ™、度數 °、數學 ±、貨幣 €、圈圈數字 ① 與形狀 ●, 點一下就複製.", ja: "よく使う記号を 1 ページに: 星 ★、ハート ♥、チェック ✓、矢印 →、© ® ™、度 °、数学 ±、通貨 €、丸数字 ①、図形 ●. クリックでコピー."}
 sample: "★ ♥ ✓ → © ° ①"

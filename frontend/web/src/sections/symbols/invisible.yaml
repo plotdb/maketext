@@ -4,8 +4,8 @@ order: 40
 cat: text
 word: {en: "Blank", zh-tw: "空白", ja: "空白"}
 name: {en: "Blank and Invisible Characters", zh-tw: "空白與隱形字元", ja: "空白・透明文字"}
-h1: {en: "Invisible Characters and Blank Spaces", zh-tw: "隱形字元與空白字元", ja: "透明文字と空白文字"}
-title: {en: "Invisible Character Copy and Paste: Blank Text, Zero Width Space ㅤ · maketext.io", zh-tw: "隱形字元複製: 空白名字、零寬空格、全形空格 · maketext.io", ja: "透明文字コピペ: 空白の名前・ゼロ幅スペース・全角スペース · maketext.io"}
+h1: {en: "Invisible Characters ㅤ and Blank Spaces", zh-tw: "隱形字元 ㅤ 與空白字元", ja: "透明文字 ㅤ と空白文字"}
+title: {en: "Invisible Character “ㅤ” Copy and Paste: Blank Text, Blank Space, Zero Width Space · maketext.io", zh-tw: "隱形字元「ㅤ」複製: 空白文字、空白名字、零寬空格、全形空格 · maketext.io", ja: "透明文字「ㅤ」コピペ: 空白文字・空白の名前・ゼロ幅スペース・全角スペース · maketext.io"}
 desc: {en: "Copy invisible characters and special spaces with one click: zero width space, Hangul filler ㅤ and braille blank ⠀ for blank names and messages, plus em, thin and no-break spaces. Every character is labeled with its code point and width.", zh-tw: "點一下複製隱形字元與各種空白: 零寬空格、韓文填充字 ㅤ、空白點字 ⠀ 可以做空白名字與空白訊息, 還有全形、窄、不換行空格. 每個字元都標出碼位與寬度.", ja: "透明文字と特殊なスペースをワンクリックでコピー: 空白の名前やメッセージに使えるゼロ幅スペース・ハングルフィラー ㅤ・点字の空白 ⠀ のほか、全角・細い・改行しないスペースも. すべてコードと幅を表示."}
 groups:
   - key: blank

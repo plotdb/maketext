@@ -4,6 +4,7 @@ order: 66
 cat: lang
 word: {en: "CJK", zh-tw: "中日韓", ja: "漢字"}
 name: {en: "CJK Symbols", zh-tw: "中日韓符號", ja: "漢字・和文の記号"}
+h1: {en: "CJK Symbols ㊗ ㈱ ㍿ 〒", zh-tw: "中日韓符號 ㊗ ㈱ ㍿ 〒", ja: "日中韓の記号 ㊗ ㈱ ㍿ 〒"}
 title: {en: "CJK Symbols ㊗ ㈱ ㍿ 〒 ⿰ Copy and Paste · maketext.io", zh-tw: "中日韓符號 ㊗ ㈱ ㍿ 〒 ⿰ 複製貼上 · maketext.io", ja: "漢字・和文の記号 ㊗ ㈱ ㍿ 〒 ⿰ コピペ · maketext.io"}
 desc: {en: "Copy and paste circled ideographs ㊗ ㊙ ㊤, squared words and units ㈱ ㍿ ㎏, radicals and strokes ⺅ ㇀, CJK punctuation 「 」 〒. Click a symbol to copy it.", zh-tw: "點一下就複製: 圈圈漢字 ㊗ ㊙ ㊤、方框日文詞與單位 ㈱ ㍿ ㎏、部首與筆畫 ⺅ ㇀、中日韓標點 「 」 〒.", ja: "ワンクリックでコピー: 丸囲み漢字 ㊗ ㊙ ㊤・組文字と単位 ㈱ ㍿ ㎏・部首と筆画 ⺅ ㇀・和文の約物 「 」 〒."}
 sample: "㊗ ㈱ ㍿ 〒 ⿰"

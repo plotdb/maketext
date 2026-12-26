@@ -4,6 +4,7 @@ order: 31
 cat: topic
 word: {en: "Weather", zh-tw: "天氣", ja: "天気"}
 name: {en: "Weather Symbols", zh-tw: "天氣符號", ja: "天気の記号"}
+h1: {en: "Weather Symbols ☀ ☁ ☂ ❄ ⚡", zh-tw: "天氣符號 ☀ ☁ ☂ ❄ ⚡", ja: "天気の記号 ☀ ☁ ☂ ❄ ⚡"}
 title: {en: "Weather Symbols ☀ ☁ ☂ ❄ ⚡ Copy and Paste, Moon Phases 🌙 · maketext.io", zh-tw: "天氣符號 ☀ ☁ ☂ ❄ ⚡ 複製貼上, 月相 🌙 · maketext.io", ja: "天気記号 ☀ ☁ ☂ ❄ ⚡ コピペ, 月の満ち欠け 🌙 · maketext.io"}
 desc: {en: "Copy and paste weather symbols: sun ☀ ☼, clouds ☁, umbrella ☂ ☔, snow ❄ ☃, lightning ⚡, moon ☾ ☽ and moon phases 🌑 🌕, plus weather emoji 🌤️ 🌧️ 🌈 🌪️.", zh-tw: "點一下複製天氣符號: 太陽 ☀ ☼、雲 ☁、雨傘 ☂ ☔、雪 ❄ ☃、閃電 ⚡、月亮 ☾ ☽ 與月相 🌑 🌕, 以及天氣表情 🌤️ 🌧️ 🌈 🌪️.", ja: "天気の記号をワンクリックでコピー: 太陽 ☀ ☼、雲 ☁、傘 ☂ ☔、雪 ❄ ☃、雷 ⚡、月 ☾ ☽ と月の満ち欠け 🌑 🌕、天気の絵文字 🌤️ 🌧️ 🌈 🌪️."}
 groups:
