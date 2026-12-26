@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, BGS, JSON, Math, Object, String, TXT, X, alternates, asseturl, b64img, blockLoader, bsecs, bundleurl, c, cssLoader, debug, decache, defer, description, esc, escape, favicon, fsecs, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, picks, pit, pk, replies, scriptLoader, secPath, section, ssecs, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, BGS, JSON, Math, Object, String, TXT, X, alternates, asseturl, b64img, blockLoader, bsecs, bundleurl, c, cssLoader, debug, decache, defer, description, esc, escape, favicon, fsecs, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, picks, pit, pk, replies, rnames, scriptLoader, secPath, section, ssecs, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -88,7 +88,7 @@ if (!split) {
 pug_html = pug_html + "\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E";
 }
 if (page.hero_img) {
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-hero-img\" aria-hidden=\"true\"\u003E\u003Cimg" + (pug_attr("src", "/assets/symbols/" + page.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" fetchpriority=\"high\"") + "\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-hero-img\" aria-hidden=\"true\"\u003E\u003Cimg" + (pug_attr("src", "/assets/" + section + "/" + page.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" fetchpriority=\"high\"") + "\u003E\u003C\u002Fdiv\u003E";
 }
 if (promo) {
 var ph = t(promo.h1 || promo.name), pi = ph.indexOf(": ")
@@ -1066,7 +1066,7 @@ pug_html = pug_html + "\u003Clink rel=\"stylesheet\" href=\"\u002Fcss\u002Fmt\u0
 }
 pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
 if (nav) {
-var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, items: [{href: "/tools/", name: {en: "All Tools", "zh-tw": "所有工具", ja: "ツール一覧"}, lang: true}, {href: "/name-generator/", name: {en: "Name Generators", "zh-tw": "名字產生器", ja: "名前ジェネレーター"}, lang: true}]}]
 pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cbutton" + (" class=\"mt-nav-toggle\""+" type=\"button\" aria-controls=\"mt-nav-links\" aria-expanded=\"false\""+pug_attr("aria-label", t({en: "Menu", "zh-tw": "選單", ja: "メニュー", ko: "메뉴", th: "เมนู"}), true, true)) + "\u003E\u003Ci class=\"fa fa-bars\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"mt-nav-links\" id=\"mt-nav-links\"\u003E";
 var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0; }
 // iterate mtNav
@@ -1229,6 +1229,8 @@ var TXT = {
   preview: {en: "How it looks", "zh-tw": "顯示效果", ja: "表示イメージ"},
   copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
   insert: {en: "Symbols", "zh-tw": "插入符號", ja: "記号を入れる"},
+  rand: {en: "Random", "zh-tw": "隨機", ja: "ランダム"},
+  randT: {en: "Random name and frame", "zh-tw": "隨機產生名字與外框", ja: "名前と囲みをランダムに"},
   insertT: {en: "Insert a Symbol", "zh-tw": "插入符號", ja: "記号を入れる"},
   moreFrames: {en: "More frames", "zh-tw": "更多外框", ja: "ほかの囲み"},
   framesT: {en: "Name Frames", "zh-tw": "名字外框", ja: "名前の囲み"},
@@ -1261,12 +1263,13 @@ var BGS = [
   ["dark", {en: "Dark", "zh-tw": "深色", ja: "ダーク"}]
 ];
 var replies = (page.replies || {})[lng] || (page.replies || {}).en || [];
+var rnames = (page.names || {})[lng] || (page.names || {}).en || [];
 pug_mixins["symHero"]();
 pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info\"\u003E";
 pug_mixins["symBar"]();
 pug_mixins["s2Init"]();
 var X = locals.__s2
-pug_html = pug_html + "\u003Csection" + (" class=\"mt-ln-tool\""+pug_attr("data-decos", JSON.stringify(page.decos || []), true, true)+pug_attr("data-replies", JSON.stringify(replies), true, true)+pug_attr("data-read", t(TXT.read), true, true)) + "\u003E\u003Ch2 class=\"mt-ln-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.gen)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-ln-wrap\"\u003E\u003Cdiv class=\"mt-ln-ctrl\"\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.me)) ? "" : pug_interp)) + "\u003Cspan class=\"mt-ln-count\" data-for=\"me\"\u003E0\u002F20\u003C\u002Fspan\u003E\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-ln-inrow\"\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-me\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.meDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cbutton class=\"mt-ln-ins\" type=\"button\" data-target=\"mt-ln-me\"\u003E\u003Ci class=\"fa fa-plus\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.insert)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-pv\"\u003E\u003Csmall class=\"mt-ln-pvl\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.preview)) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003Cdiv class=\"mt-ln-pvn\"\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym mt-ln-cbtn\" type=\"button\" data-c=\"\" data-n=\"\" data-k=\"name\"\u003E\u003Ci class=\"fa fa-copy\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.copy)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-over\""+pug_attr("hidden", true, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(TXT.over)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-label\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.frame)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-frames\"\u003E\u003Cbutton class=\"mt-ln-frame on\" type=\"button\" data-d=\"%s\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.none)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-ln-tool\""+pug_attr("data-decos", JSON.stringify(page.decos || []), true, true)+pug_attr("data-replies", JSON.stringify(replies), true, true)+pug_attr("data-names", JSON.stringify(rnames), true, true)+pug_attr("data-read", t(TXT.read), true, true)) + "\u003E\u003Ch2 class=\"mt-ln-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.gen)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-ln-wrap\"\u003E\u003Cdiv class=\"mt-ln-ctrl\"\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.me)) ? "" : pug_interp)) + "\u003Cspan class=\"mt-ln-count\" data-for=\"me\"\u003E0\u002F20\u003C\u002Fspan\u003E\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-ln-inrow\"\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-me\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.meDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cbutton" + (" class=\"mt-ln-ins mt-ln-rand\""+" type=\"button\""+pug_attr("title", t(TXT.randT), true, true)) + "\u003E🎲 " + (pug_escape(null == (pug_interp = t(TXT.rand)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-ins\" type=\"button\" data-target=\"mt-ln-me\"\u003E\u003Ci class=\"fa fa-plus\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.insert)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-pv\"\u003E\u003Csmall class=\"mt-ln-pvl\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.preview)) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003Cdiv class=\"mt-ln-pvn\"\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym mt-ln-cbtn\" type=\"button\" data-c=\"\" data-n=\"\" data-k=\"name\"\u003E\u003Ci class=\"fa fa-copy\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.copy)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-over\""+pug_attr("hidden", true, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(TXT.over)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-label\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.frame)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-frames\"\u003E\u003Cbutton class=\"mt-ln-frame on\" type=\"button\" data-d=\"%s\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.none)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
 // iterate (page.decos || [])
 ;(function(){
   var $$obj = (page.decos || []);
@@ -1561,7 +1564,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.pk :
         typeof pk !== 'undefined' ? pk : undefined, "replies" in locals_for_with ?
         locals_for_with.replies :
-        typeof replies !== 'undefined' ? replies : undefined, "scriptLoader" in locals_for_with ?
+        typeof replies !== 'undefined' ? replies : undefined, "rnames" in locals_for_with ?
+        locals_for_with.rnames :
+        typeof rnames !== 'undefined' ? rnames : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "secPath" in locals_for_with ?
         locals_for_with.secPath :

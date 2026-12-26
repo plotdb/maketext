@@ -39,6 +39,8 @@ block body
       preview: {en: "How it looks", "zh-tw": "顯示效果", ja: "表示イメージ"},
       copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
       insert: {en: "Symbols", "zh-tw": "插入符號", ja: "記号を入れる"},
+      rand: {en: "Random", "zh-tw": "隨機", ja: "ランダム"},
+      randT: {en: "Random name and frame", "zh-tw": "隨機產生名字與外框", ja: "名前と囲みをランダムに"},
       insertT: {en: "Insert a Symbol", "zh-tw": "插入符號", ja: "記号を入れる"},
       moreFrames: {en: "More frames", "zh-tw": "更多外框", ja: "ほかの囲み"},
       framesT: {en: "Name Frames", "zh-tw": "名字外框", ja: "名前の囲み"},
@@ -71,12 +73,13 @@ block body
       ["dark", {en: "Dark", "zh-tw": "深色", ja: "ダーク"}]
     ];
     var replies = (page.replies || {})[lng] || (page.replies || {}).en || [];
+    var rnames = (page.names || {})[lng] || (page.names || {}).en || [];
   +symHero()
   #info: .inner.mt-sym-info
     +symBar()
     +s2Init()
     - var X = locals.__s2
-    section.mt-ln-tool(data-decos=JSON.stringify(page.decos || []),data-replies=JSON.stringify(replies),data-read=t(TXT.read))
+    section.mt-ln-tool(data-decos=JSON.stringify(page.decos || []),data-replies=JSON.stringify(replies),data-names=JSON.stringify(rnames),data-read=t(TXT.read))
       h2.mt-ln-h= t(TXT.gen)
       .mt-ln-wrap
         .mt-ln-ctrl
@@ -85,6 +88,7 @@ block body
             span.mt-ln-count(data-for="me") 0/20
           .mt-ln-inrow
             input#mt-ln-me.form-control(type="text",maxlength="40",value=t(TXT.meDef),autocomplete="off")
+            button.mt-ln-ins.mt-ln-rand(type="button",title=t(TXT.randT)) 🎲 #{t(TXT.rand)}
             button.mt-ln-ins(type="button",data-target="mt-ln-me")
               i.fa.fa-plus(aria-hidden="true")
               span= " " + t(TXT.insert)

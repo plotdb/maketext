@@ -14,7 +14,7 @@
 #
 # 效果頁的分享圖由 build-thumbs.ls 產生. 頁面引用的方式見 src/pug/modules/mt/base.pug ( thumbnail ).
 #
-#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|font-maker|font-fun ...]   # 不給就全部重產
+#   lsc tool/maketext/build-og.ls [prompts|templates|symbols|tools|fortune|name-generator|font-maker|font-fun ...]   # 不給就全部重產
 #   ONLY=hands,kaomoji lsc tool/maketext/build-og.ls symbols                                 # 只產生部分頁面
 #
 # 依賴放在 tool/maketext/package.json ( 先在此目錄 npm install ); js-yaml 用根目錄的.
@@ -331,6 +331,12 @@ build-section = (section) ->
         else if p.key == \diacritics => items.slice(0, 5)
         else sym-chars(p, p.key).filter(-> typeof it == \string and Array.from(it).length <= 3).slice(0, 5)
         add {out, lng, type: \symp, items, wide: p.key in sym-plane.WIDE, chars, title, color: SYM-CATS[p.cat] or \#7c3aed, sub: t(SYM-COPY, lng)}
+      else if section == \name-generator
+        # 名字產生器: 鋪滿各頁的範例名字 ( yaml 的 sample, 三語都用, 以 · 分開 ), 前面是頁面的 icon; 入口頁用所有頁的
+        ps = if p.key == \index => pages.filter(-> it.key != \index) else [p]
+        items = ps.flatMap (q) -> <[en zh-tw ja]>.flatMap((l) -> (t(q.sample, l) or '').split(/\s*·\s*/)).filter(-> it)
+        chars = if p.key == \index => ps.map(-> it.icon).filter(-> it).slice(0, 5) else [p.icon or \✦]
+        add {out, lng, type: \symp, items, wide: true, chars, title, color: \#6c5ce7, sub: sec-name}
       else
         if p.key == \index => index-jobs.push {p, lng, out, title, sec-name}
         else if p.key == \tarot
@@ -375,7 +381,7 @@ build-font-fun = ->
     tiles = [{slug: all[i % all.length].slug, text: FF-WORDS[i % FF-WORDS.length]} for i from 0 til 40]
     add {out: "font-fun/index.#lng.jpg", lng, type: \ff, slugs: all.map(-> it.slug), tiles, title: t(FF-INDEX.title, lng), sub: t(FF-INDEX.sub, lng).replace('%s', all.length)}
 
-builders = prompts: build-prompts, 'font-maker': build-font-maker, 'font-fun': build-font-fun, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune)
+builders = prompts: build-prompts, 'font-maker': build-font-maker, 'font-fun': build-font-fun, templates: build-templates, symbols: (-> build-section \symbols), tools: (-> build-section \tools), fortune: (-> build-section \fortune), 'name-generator': (-> build-section \name-generator)
 
 main = ->>
   # lsc 執行時 argv 含 script 本身

@@ -1,5 +1,5 @@
 (function(){
-  var tool, cfg, ui, $, list, btnAll, selCountry, selEra, selCount, chkMiddle, cache, names, seg, i$, ref$, len$, g, val, country, load, pick, fillEras, fillOpts, one, render, msg, generate, copy, toast, timer, notify, doCopy, s;
+  var tool, cfg, ui, $, res, selCountry, selEra, selCount, chkMiddle, cache, names, seg, i$, ref$, len$, g, val, country, load, pick, fillEras, fillOpts, one, render, msg, generate, copy, toast, timer, notify, doCopy, view, s;
   tool = document.querySelector('.mt-ng-tool');
   if (!tool) {
     return;
@@ -9,8 +9,7 @@
   $ = function(s){
     return tool.querySelector(s);
   };
-  list = $('.mt-ng-list');
-  btnAll = $('.mt-ng-all');
+  res = $('.mt-ng2-res');
   selCountry = $('select[name=country]');
   selEra = $('select[name=era]');
   selCount = $('select[name=count]');
@@ -18,7 +17,7 @@
   cache = {};
   names = [];
   seg = {};
-  for (i$ = 0, len$ = (ref$ = tool.querySelectorAll('.mt-ng-seg')).length; i$ < len$; ++i$) {
+  for (i$ = 0, len$ = (ref$ = tool.querySelectorAll('.mt-ng-seg[data-name]')).length; i$ < len$; ++i$) {
     g = ref$[i$];
     (fn$.call(this, g));
   }
@@ -131,31 +130,28 @@
     }
     return {
       name: parts.join(' '),
-      sex: sex
+      sex: sex,
+      first: first
     };
   };
-  render = function(it){
-    var i$, ref$, len$, i, row, b;
-    list.innerHTML = '';
-    for (i$ = 0, len$ = (ref$ = names).length; i$ < len$; ++i$) {
-      i = i$;
-      it = ref$[i$];
-      row = document.createElement('div');
-      row.className = "mt-ng-row is-" + it.sex;
-      row.innerHTML = '<i class="fa"></i><span class="mt-ng-name"></span><button type="button" class="btn btn-sm btn-link mt-ng-copy"><i class="fa fa-copy"></i></button>';
-      row.querySelector('.fa').classList.add(it.sex === 'f' ? 'fa-venus' : 'fa-mars');
-      row.querySelector('.mt-ng-name').textContent = it.name;
-      b = row.querySelector('.mt-ng-copy');
-      b.title = ui.copy;
-      b.setAttribute('aria-label', ui.copy + " " + it.name);
-      row.dataset.i = i;
-      list.appendChild(row);
-    }
-    return btnAll.disabled = !names.length;
+  render = function(){
+    var sex;
+    sex = {
+      f: ui.female,
+      m: ui.male
+    };
+    return view.set(names.map(function(it){
+      return {
+        text: it.name,
+        note: sex[it.sex],
+        face: [it.sex + ":" + it.first],
+        cls: " is-" + it.sex
+      };
+    }));
   };
   msg = function(text){
-    list.innerHTML = '<p class="mt-ng-msg text-muted"></p>';
-    return list.firstChild.textContent = text;
+    res.innerHTML = '<p class="mt-ng-msg text-muted"></p>';
+    return res.firstChild.textContent = text;
   };
   generate = function(){
     var c;
@@ -182,7 +178,7 @@
         seen[x.name] = true;
         names.push(x);
       }
-      return render();
+      return view.load("country-" + c).then(render);
     })['catch'](function(){
       return msg(ui["load-failed"]);
     });
@@ -236,27 +232,19 @@
       return notify(ui.failed);
     });
   };
-  list.addEventListener('click', function(e){
-    var row, it;
-    row = e.target.closest('.mt-ng-row');
-    if (!row) {
-      return;
-    }
-    it = names[+row.dataset.i];
-    if (!it) {
-      return;
-    }
-    row.classList.add('is-copied');
-    setTimeout(function(){
-      return row.classList.remove('is-copied');
-    }, 800);
-    return doCopy(it.name, it.name);
-  });
-  btnAll.addEventListener('click', function(){
-    if (names.length) {
-      return doCopy(names.map(function(it){
-        return it.name;
-      }).join('\n'), names.length + "");
+  view = ngFace({
+    el: res,
+    menu: tool.querySelector('.mt-ng2-allw'),
+    view: tool.querySelector('.mt-ng2-view'),
+    viewBox: tool.querySelector('.mt-ng2-viewbox'),
+    copy: function(s, label){
+      return doCopy(s, label) || s;
+    },
+    label: function(n){
+      return n + "";
+    },
+    meta: function(){
+      return (cfg.countries[country()] || {}).name;
     }
   });
   $('.mt-ng-go').addEventListener('click', generate);

@@ -34,7 +34,7 @@
 .mt-ng-opts
   display: flex
   flex-wrap: wrap
-  gap: 12px 20px
+  gap: 10px 14px
   align-items: flex-end
 .mt-ng-field
   display: flex
@@ -44,7 +44,8 @@
   > span
     font-size: 13px
     color: #888
-  select.form-control
+  // 要蓋過 bootstrap 的 select.form-control:not([size]):not([multiple]) 高度, 與分段按鈕同高
+  select.form-control:not([size]):not([multiple])
     width: auto
     min-width: 96px
     height: 34px
@@ -57,6 +58,8 @@
     border-radius: 0
     margin-left: -1px
     height: 34px
+    padding: 0 10px
+    font-size: 14px
     &:first-child
       border-radius: 6px 0 0 6px
       margin-left: 0
@@ -75,7 +78,7 @@
   display: flex
   flex-wrap: wrap
   gap: 10px
-  margin: 18px 0 14px
+  margin: 14px 0 12px
   .btn .fa
     margin-right: 4px
 

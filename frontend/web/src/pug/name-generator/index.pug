@@ -1,0 +1,77 @@
+//- view
+//- 名字產生器的入口 /name-generator/ ( backend/maketext/sections.ls ): 依 index.yaml 的 groups 分段列出各主題頁 ( 與各國 ) 的卡片 ( 各頁 yaml 的 word ( 圖上的強調字 ) / icon / name / sample / desc, 依 order ),
+//- 頁尾是 index.yaml 的 about / faq ( +symSeo ). 主題頁的版面見 default.pug
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  -
+    var visible = (pages || []).filter(function(p) { return lng == "en" || (p.langs || []).indexOf(lng) >= 0; });
+    var byKey = {}; visible.forEach(function(p) { byKey[p.key] = p; });
+    var groups = page.groups || [{pages: []}];
+    // 沒列在 groups 的頁放在第一段最後
+    var listed = {};
+    groups.forEach(function(g) { (g.subs || [g]).forEach(function(x) { (x.pages || []).forEach(function(k) { listed[k] = 1; }); }); });
+    var rest = visible.filter(function(p) { return !listed[p.key]; }).map(function(p) { return p.key; });
+    var country = byKey.country;
+    var short = function(s) { return s.replace(/\s*[（(].*$/, ""); };
+  //- 卡片: 圖 ( static/assets/name-generator/thumb/<page>.<lng>.webp, 各國是 country-<sub>, tool/maketext/build-name-thumbs.ls 產生 ) 上壓強調字
+  mixin ngCard(href, img, word, cls, icon, name, sample, desc)
+    a.mt-ng2-hcard(href=href,class=cls)
+      span.mt-ng2-himg
+        img(src="/assets/name-generator/thumb/" + img + "." + lng + ".webp",width="360",height="200",alt="",loading="lazy",decoding="async")
+        b.mt-ng2-hw= word
+      span.mt-ng2-hn #{icon || "✦"} #{name}
+      if sample
+        span.mt-ng2-hs= sample
+      if desc
+        small= desc
+  mixin ngCards(keys, countries)
+    .mt-ng2-hub
+      each k in keys
+        - var p = byKey[k]
+        if p
+          +ngCard(lurl("/name-generator/" + p.key + "/"), p.key, t(p.word || p.name), "is-" + p.key, p.icon, t(p.name), t(p.sample), t(p.lead || p.desc))
+      if countries && country
+        each sub in (country.subs || [])
+          - var C = country.countries[sub]
+          +ngCard(lurl("/name-generator/country/" + sub + "/"), "country-" + sub, short(t(C.name)), "is-country", C.icon || C.code, t(C.h1), C.sample, t(C.desc))
+  -
+    var NGT = {
+      toc: {en: "Sections", "zh-tw": "目錄", ja: "目次"},
+      top: {en: "Back to top", "zh-tw": "回到上面", ja: "ページの先頭へ"},
+      about: {en: "About", "zh-tw": "說明", ja: "説明"}
+    };
+  +symHero()
+  #info: .inner.mt-sym-info
+    //- 目錄 ( 段落與小分組, 樣式同符號頁的分類選單 .mt-sym-spy: 桌機在左側, 手機是上方橫向一列 ), 目前捲到的由 /js/name-generator/hub.js 標示
+    .mt-sym-bar
+      nav.mt-sym-spy.mt-ng2-toc(aria-label=t(NGT.toc))
+        a.mt-sym-spy-x(href="#landing") &uarr; #{t(NGT.top)}
+        each g, gi in groups
+          if g.h
+            a(href="#ng-" + gi)= t(g.h)
+          each x, xi in (g.subs || [])
+            if x.h
+              a.mt-ng2-toc-sub(href="#ng-" + gi + "-" + xi)= t(x.h)
+        a.mt-sym-spy-x(href="#sym-about") &darr; #{t(NGT.about)}
+    each g, gi in groups
+      section.mt-ng2-sec(id="ng-" + gi)
+        if g.h
+          h2= t(g.h)
+          .sep
+        if g.p
+          p.mt-ng2-sec-p= t(g.p)
+        if g.subs
+          //- 小分組只放短標題 ( 說明 x.p 不顯示 )
+          each x, xi in g.subs
+            .mt-ng2-sub(id="ng-" + gi + "-" + xi)
+              if x.h
+                h3= t(x.h)
+              +ngCards(x.pages || [], x.countries)
+        else
+          +ngCards((g.pages || []).concat(gi == 0 ? rest : []))
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +script("/js/name-generator/hub.js")

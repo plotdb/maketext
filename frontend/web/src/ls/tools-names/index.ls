@@ -1,16 +1,16 @@
-# 姓名產生器的互動 ( 頁面見 src/pug/tools/name-generator.pug, 設定見 #ng-cfg: ui 介面文字, countries 各國有沒有姓 / 中間名 )
+# 姓名產生器的互動 ( 頁面見 src/pug/name-generator/country.pug, 設定見 #ng-cfg: ui 介面文字, countries 各國有沒有姓 / 中間名 )
 #  - 資料: /js/names/<country>.json ( tool/maketext/build-names.ls ), 第一次用到才載入
 #  - 名字依人數加權抽選: 常見 ( 人數 ), 混合 ( 人數的平方根 ), 少見 ( 每個名字相同 )
 #  - 姓: single 一個, spanish 父姓 + 母姓 ( 兩個不同的姓 ); 芬蘭可加中間名 ( 不同於名字 )
-#  - 同一批不重複; 點名字或複製鈕複製單個, 全部複製以換行分隔
+#  - 同一批不重複; 結果區 ( 點名字複製, 清單 / 圖牆, AI 人像 ) 與全部複製 ( 選格式 ) 用 src/ls/name-generator/faces.ls
+#  - 人像: 各國一份對照表 country-<國家>, 鍵是 <性別>:<名> ( tool/maketext/build-name-faces.ls )
 (->
   tool = document.querySelector \.mt-ng-tool
   if !tool => return
   cfg = JSON.parse document.getElementById(\ng-cfg).textContent
   ui = cfg.ui
   $ = (s) -> tool.querySelector s
-  list = $ \.mt-ng-list
-  btn-all = $ \.mt-ng-all
+  res = $ \.mt-ng2-res
   sel-country = $ 'select[name=country]'
   sel-era = $ 'select[name=era]'
   sel-count = $ 'select[name=count]'
@@ -20,7 +20,7 @@
 
   # 單選按鈕組 ( .mt-ng-seg[data-name] ): 目前的值存在 data-value
   seg = {}
-  for g in tool.querySelectorAll \.mt-ng-seg
+  for g in tool.querySelectorAll '.mt-ng-seg[data-name]'
     let g = g
       seg[g.dataset.name] = g
       g.dataset.value = (g.querySelector(\.btn-dark) or g.querySelector(\button)).dataset.v
@@ -93,24 +93,13 @@
       if conf.surname == \spanish
         for i from 0 til 10 => if (b = pick d.last, style) != a => break
         parts.push b
-    {name: parts.join(' '), sex}
+    {name: parts.join(' '), sex, first}
 
   render = ->
-    list.innerHTML = ''
-    for it, i in names
-      row = document.createElement \div
-      row.className = "mt-ng-row is-#{it.sex}"
-      row.innerHTML = '<i class="fa"></i><span class="mt-ng-name"></span><button type="button" class="btn btn-sm btn-link mt-ng-copy"><i class="fa fa-copy"></i></button>'
-      row.querySelector(\.fa).classList.add(if it.sex == \f => \fa-venus else \fa-mars)
-      row.querySelector(\.mt-ng-name).textContent = it.name
-      b = row.querySelector \.mt-ng-copy
-      b.title = ui.copy
-      b.setAttribute \aria-label, "#{ui.copy} #{it.name}"
-      row.dataset.i = i
-      list.appendChild row
-    btn-all.disabled = !names.length
+    sex = {f: ui.female, m: ui.male}
+    view.set names.map (it) -> {text: it.name, note: sex[it.sex], face: ["#{it.sex}:#{it.first}"], cls: " is-#{it.sex}"}
 
-  msg = (text) -> list.innerHTML = '<p class="mt-ng-msg text-muted"></p>'; list.firstChild.textContent = text
+  msg = (text) -> res.innerHTML = '<p class="mt-ng-msg text-muted"></p>'; res.firstChild.textContent = text
 
   generate = ->
     c = country!
@@ -130,7 +119,7 @@
           if seen[x.name] => continue
           seen[x.name] = true
           names.push x
-        render!
+        view.load("country-#c").then render
       .catch -> msg ui["load-failed"]
 
   # 複製 ( 不支援 clipboard API 或非 https 時改用 execCommand )
@@ -161,15 +150,14 @@
       .then -> notify "#{ui.copied}: #label"
       .catch -> notify ui.failed
 
-  list.addEventListener \click, (e) ->
-    row = e.target.closest \.mt-ng-row
-    if !row => return
-    it = names[+row.dataset.i]
-    if !it => return
-    row.classList.add \is-copied
-    setTimeout (-> row.classList.remove \is-copied), 800
-    do-copy it.name, it.name
-  btn-all.addEventListener \click, -> if names.length => do-copy names.map((.name)).join('\n'), "#{names.length}"
+  view = ng-face do
+    el: res
+    menu: tool.querySelector \.mt-ng2-allw
+    view: tool.querySelector \.mt-ng2-view
+    view-box: tool.querySelector \.mt-ng2-viewbox
+    copy: (s, label) -> do-copy s, label or s
+    label: (n) -> "#n"
+    meta: -> (cfg.countries[country!] or {}).name
 
   $(\.mt-ng-go).addEventListener \click, generate
   for s in [sel-era, sel-count, chk-middle] => s.addEventListener \change, generate

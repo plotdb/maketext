@@ -1,0 +1,47 @@
+//- 名字產生器共用的介面 ( 主題頁 default.pug 與各國名字 country.pug, 在 block body 裡 include ), 互動見 src/ls/name-generator/faces.ls
+//-   +ngView(): 清單 / 圖牆切換 ( 有 AI 人像時才顯示 ), +ngCopyAll(): 全部複製與格式選單, +ngRes(): 結果區 ( data-ui 給 script 的文字 )
+-
+  var NGF = {
+    copyAll: {en: "Copy all", "zh-tw": "全部複製", ja: "すべてコピー"},
+    fmt: {en: "Copy format", "zh-tw": "複製格式", ja: "コピー形式"},
+    fmts: [
+      ["space", {en: "Separated by spaces", "zh-tw": "空白分隔", ja: "スペース区切り"}],
+      ["comma", {en: "Separated by commas", "zh-tw": "逗號分隔", ja: "カンマ区切り"}],
+      ["line", {en: "One per line", "zh-tw": "一行一個", ja: "1行に1つ"}],
+      ["tsv", {en: "TSV (for spreadsheets, one name per row)", "zh-tw": "TSV ( 貼到試算表, 一個名字一列 )", ja: "TSV（表計算用、1行に1つ）"}],
+      ["csv", {en: "CSV (one name per row)", "zh-tw": "CSV ( 一個名字一列 )", ja: "CSV（1行に1つ）"}],
+      ["json", {en: "JSON", "zh-tw": "JSON", ja: "JSON"}],
+      ["idk", {en: "Not sure? Use spaces", "zh-tw": "不知道選哪個? 用空白分隔", ja: "わからない（スペース区切り）"}]
+    ],
+    view: {en: "View", "zh-tw": "顯示", ja: "表示"},
+    list: {en: "List", "zh-tw": "清單", ja: "リスト"},
+    wall: {en: "Gallery", "zh-tw": "圖牆", ja: "ギャラリー"},
+    ui: {
+      copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
+      info: {en: "About this name", "zh-tw": "名字說明", ja: "名前の説明"},
+      zoom: {en: "View larger", "zh-tw": "看大圖", ja: "大きく表示"},
+      close: {en: "Close", "zh-tw": "關閉", ja: "閉じる"},
+      ai: {en: "Portraits are imagined by AI from the name. They are not real people.", "zh-tw": "人像是 AI 依名字想像的模樣, 不是真實人物.", ja: "似顔絵は AI が名前から想像したもので、実在の人物ではありません。"},
+      alt: {en: "AI-imagined portrait for %s", "zh-tw": "AI 想像的 %s", ja: "AI が想像した %s"}
+    }
+  };
+mixin ngView()
+  .mt-ng2-opt.mt-ng2-viewbox(hidden)
+    span.mt-ng2-ol= t(NGF.view)
+    .mt-ng2-seg.mt-ng2-view(role="group")
+      button(type="button",data-v="list",aria-pressed="false") #[i.fa.fa-th-list] #{t(NGF.list)}
+      button(type="button",data-v="wall",aria-pressed="false") #[i.fa.fa-th-large] #{t(NGF.wall)}
+mixin ngCopyAll()
+  .mt-ng2-allw
+    button.btn.mt-ng2-all(type="button") #[i.fa.fa-copy] #{t(NGF.copyAll)}
+    button.btn.mt-ng2-allc(type="button",aria-haspopup="true",aria-expanded="false",aria-label=t(NGF.fmt),title=t(NGF.fmt)) #[i.fa.fa-caret-down]
+    .mt-ng2-allm(role="menu",hidden)
+      .mt-ng2-allh= t(NGF.fmt)
+      each f in NGF.fmts
+        button(type="button",role="menuitemradio",aria-checked="false",data-f=f[0])= t(f[1])
+mixin ngRes()
+  -
+    var ngfUi = {};
+    Object.keys(NGF.ui).forEach(function(k) { ngfUi[k] = t(NGF.ui[k]); });
+  .mt-ng2-res(aria-live="polite",data-ui=JSON.stringify(ngfUi))
+    block

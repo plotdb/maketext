@@ -1,5 +1,5 @@
 (function(){
-  var tool, input, list, decos, e, sample, abc, cp, math, chars, range, FONTS, conv, font, cards, render;
+  var tool, input, list, decos, e, sample, abc, cp, math, chars, range, FONTS, conv, font, cards, render, q;
   if (!(tool = document.querySelector('.mt-nm-tool'))) {
     return;
   }
@@ -138,6 +138,9 @@
       return s;
     }
   };
+  if (q = new URLSearchParams(location.search).get('name')) {
+    input.value = q.slice(0, 40);
+  }
   input.addEventListener('input', render);
   tool.querySelector('.mt-nm-fonts').addEventListener('click', function(e){
     var b, i$, ref$, len$, x;

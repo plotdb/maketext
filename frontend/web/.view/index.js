@@ -358,7 +358,7 @@ pug_html = pug_html + "\u003Clink rel=\"stylesheet\" href=\"\u002Fcss\u002Fmt\u0
 }
 pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
 if (nav) {
-var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, items: [{href: "/tools/", name: {en: "All Tools", "zh-tw": "所有工具", ja: "ツール一覧"}, lang: true}, {href: "/name-generator/", name: {en: "Name Generators", "zh-tw": "名字產生器", ja: "名前ジェネレーター"}, lang: true}]}]
 pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cbutton" + (" class=\"mt-nav-toggle\""+" type=\"button\" aria-controls=\"mt-nav-links\" aria-expanded=\"false\""+pug_attr("aria-label", t({en: "Menu", "zh-tw": "選單", ja: "メニュー", ko: "메뉴", th: "เมนู"}), true, true)) + "\u003E\u003Ci class=\"fa fa-bars\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"mt-nav-links\" id=\"mt-nav-links\"\u003E";
 var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0; }
 // iterate mtNav
@@ -769,7 +769,26 @@ pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/prompts/" + k + ".
   }
 }).call(this);
 
-pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EAI Text Effect Prompts \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EPrompts to generate 3D, fire, neon and candy text with any AI image generator.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function () {\n  var abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\", cp = String.fromCodePoint;\n  \u002F\u002F 對照表: 數學字母 ( 大寫起點, 數字起點, 例外 ) \u002F 連續碼位 \u002F 字串 ( 只給大寫則小寫同一組 )\n  var math = function (up, digit, holes) {\n    var m = {}, i;\n    for (i = 0; i \u003C 52; i++) m[abc[i]] = cp(up + i);\n    if (digit) for (i = 0; i \u003C 10; i++) m[abc[52 + i]] = cp(digit + i);\n    for (i in holes || {}) m[i] = holes[i];\n    return m;\n  };\n  var range = function (up) { var m = {}; for (var i = 0; i \u003C 26; i++) m[abc[i]] = m[abc[26 + i]] = cp(up + i); return m; };\n  var chars = function (s) { var m = {}; Array.from(s).forEach(function (c, i) { m[abc[i]] = m[abc[26 + i]] = c; }); return m; };\n  var map = function (m) { return function (t) { return Array.from(t).map(function (c) { return m[c] || c; }).join(\"\"); }; };\n  var each = function (l, r) { return function (t) { return Array.from(t).map(function (c) { return \u002F\\s\u002F.test(c) ? c : l + c + r; }).join(\"\"); }; };\n  var mark = function (code) { return each(\"\", cp(code)); };\n  var wrap = function (l, r) { return function (t) { return l + t + r; }; };\n  var between = function (s) { return function (t) { return t.split(\" \").map(function (w) { return Array.from(w).join(s); }).join(\" \"); }; };\n  var pipe = function (f, g) { return function (t) { return g(f(t)); }; };\n  var zalgo = function (t) {\n    var pick = function (a, b) { var s = \"\"; for (var n = 1 + Math.floor(Math.random() * 3); n \u003E 0; n--) s += cp(a + Math.floor(Math.random() * (b - a))); return s; };\n    return Array.from(t).map(function (c) { return \u002F\\s\u002F.test(c) ? c : c + pick(0x0300, 0x0315) + pick(0x0316, 0x0333); }).join(\"\");\n  };\n  var royal = wrap(\"꧁༺ \", \" ༻꧂\");\n  var styles = {\n    \"fancy-wings\": royal, bold: map(math(0x1D400, 0x1D7CE)), \"squared-dark\": map(range(0x1F170)), squared: map(range(0x1F130)),\n    \"strike-mono\": pipe(map(math(0x1D670, 0x1D7F6)), mark(0x0336)), armenian: map(chars(\"ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ\")),\n    \"stars-between\": between(\"☆\"), canadian2: map(chars(\"ᗅᗷᑕᗞᗴᖴᏀᕼᏆᒍᏦᏞᗰᑎᝪᑭᑫᖇᔑᎢᑌᐯᗯ᙭ᎩᏃ\")),\n    fraktur: map(math(0x1D504, null, {C: \"ℭ\", H: \"ℌ\", I: \"ℑ\", R: \"ℜ\", Z: \"ℨ\"})), \"tai-viet\": map(chars(\"ꪖ᥇ᥴᦔꫀᠻᧁꫝ꠸꠹ᛕꪶꪑꪀꪮρꪇ᥅𝘴𝓽ꪊꪜ᭙᥊ꪗɀ\")),\n    guillemets: wrap(\"« \", \" »\"), \"dots-below\": mark(0x0324), sparkle: wrap(\"✧･ﾟ: *✧･ﾟ:* \", \" *:･ﾟ✧*:･ﾟ✧\"),\n    \"wave-line\": wrap(\"¸„.-•~¹°”ˆ˜¨ \", \" ¨˜ˆ”°¹~•-.„¸\"), zalgo: zalgo, \"royal-script\": pipe(map(math(0x1D4D0)), royal),\n    bridge: mark(0x0346), shell: each(\"〔\", \"〕\"), brackets: each(\"【\", \"】\")\n  };\n  var conv = function (t, k) { return styles[k] ? styles[k](t) : t; };\n  var input = document.querySelector(\"#landing .widget input\");\n  var rows = Array.from(document.querySelectorAll(\".mt-landing-fancy [data-fancy]\"));\n  var update = function () {\n    var t = (input.value.trim() || \"Cool Text\").slice(0, 20);\n    rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });\n  };\n  input.addEventListener(\"input\", update);\n  update();\n})();\u003C\u002Fscript\u003E";
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EAI Text Effect Prompts \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EPrompts to generate 3D, fire, neon and candy text with any AI image generator.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Ca class=\"mt-landing-card mt-landing-names\" href=\"\u002Fname-generator\u002F\"\u003E\u003Cdiv class=\"mt-landing-show\"\u003E";
+// iterate ["gamer", "username", "fantasy", "chuuni"]
+;(function(){
+  var $$obj = ["gamer", "username", "fantasy", "chuuni"];
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index19 = 0, $$l = $$obj.length; pug_index19 < $$l; pug_index19++) {
+        var k = $$obj[pug_index19];
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/name-generator/thumb/" + k + ".en.webp", true, true)+" alt=\"\" width=\"360\" height=\"200\" loading=\"lazy\"") + "\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index19 in $$obj) {
+      $$l++;
+      var k = $$obj[pug_index19];
+pug_html = pug_html + "\u003Cimg" + (pug_attr("src", "/assets/name-generator/thumb/" + k + ".en.webp", true, true)+" alt=\"\" width=\"360\" height=\"200\" loading=\"lazy\"") + "\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003Cb\u003EName Generators \u003Ci class=\"fa fa-angle-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fb\u003E\u003Cspan\u003EGamer tags, usernames, fantasy and Japanese names, ready to copy.\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E\u003Cscript\u003E(function () {\n  var abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789\", cp = String.fromCodePoint;\n  \u002F\u002F 對照表: 數學字母 ( 大寫起點, 數字起點, 例外 ) \u002F 連續碼位 \u002F 字串 ( 只給大寫則小寫同一組 )\n  var math = function (up, digit, holes) {\n    var m = {}, i;\n    for (i = 0; i \u003C 52; i++) m[abc[i]] = cp(up + i);\n    if (digit) for (i = 0; i \u003C 10; i++) m[abc[52 + i]] = cp(digit + i);\n    for (i in holes || {}) m[i] = holes[i];\n    return m;\n  };\n  var range = function (up) { var m = {}; for (var i = 0; i \u003C 26; i++) m[abc[i]] = m[abc[26 + i]] = cp(up + i); return m; };\n  var chars = function (s) { var m = {}; Array.from(s).forEach(function (c, i) { m[abc[i]] = m[abc[26 + i]] = c; }); return m; };\n  var map = function (m) { return function (t) { return Array.from(t).map(function (c) { return m[c] || c; }).join(\"\"); }; };\n  var each = function (l, r) { return function (t) { return Array.from(t).map(function (c) { return \u002F\\s\u002F.test(c) ? c : l + c + r; }).join(\"\"); }; };\n  var mark = function (code) { return each(\"\", cp(code)); };\n  var wrap = function (l, r) { return function (t) { return l + t + r; }; };\n  var between = function (s) { return function (t) { return t.split(\" \").map(function (w) { return Array.from(w).join(s); }).join(\" \"); }; };\n  var pipe = function (f, g) { return function (t) { return g(f(t)); }; };\n  var zalgo = function (t) {\n    var pick = function (a, b) { var s = \"\"; for (var n = 1 + Math.floor(Math.random() * 3); n \u003E 0; n--) s += cp(a + Math.floor(Math.random() * (b - a))); return s; };\n    return Array.from(t).map(function (c) { return \u002F\\s\u002F.test(c) ? c : c + pick(0x0300, 0x0315) + pick(0x0316, 0x0333); }).join(\"\");\n  };\n  var royal = wrap(\"꧁༺ \", \" ༻꧂\");\n  var styles = {\n    \"fancy-wings\": royal, bold: map(math(0x1D400, 0x1D7CE)), \"squared-dark\": map(range(0x1F170)), squared: map(range(0x1F130)),\n    \"strike-mono\": pipe(map(math(0x1D670, 0x1D7F6)), mark(0x0336)), armenian: map(chars(\"ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ\")),\n    \"stars-between\": between(\"☆\"), canadian2: map(chars(\"ᗅᗷᑕᗞᗴᖴᏀᕼᏆᒍᏦᏞᗰᑎᝪᑭᑫᖇᔑᎢᑌᐯᗯ᙭ᎩᏃ\")),\n    fraktur: map(math(0x1D504, null, {C: \"ℭ\", H: \"ℌ\", I: \"ℑ\", R: \"ℜ\", Z: \"ℨ\"})), \"tai-viet\": map(chars(\"ꪖ᥇ᥴᦔꫀᠻᧁꫝ꠸꠹ᛕꪶꪑꪀꪮρꪇ᥅𝘴𝓽ꪊꪜ᭙᥊ꪗɀ\")),\n    guillemets: wrap(\"« \", \" »\"), \"dots-below\": mark(0x0324), sparkle: wrap(\"✧･ﾟ: *✧･ﾟ:* \", \" *:･ﾟ✧*:･ﾟ✧\"),\n    \"wave-line\": wrap(\"¸„.-•~¹°”ˆ˜¨ \", \" ¨˜ˆ”°¹~•-.„¸\"), zalgo: zalgo, \"royal-script\": pipe(map(math(0x1D4D0)), royal),\n    bridge: mark(0x0346), shell: each(\"〔\", \"〕\"), brackets: each(\"【\", \"】\")\n  };\n  var conv = function (t, k) { return styles[k] ? styles[k](t) : t; };\n  var input = document.querySelector(\"#landing .widget input\");\n  var rows = Array.from(document.querySelectorAll(\".mt-landing-fancy [data-fancy]\"));\n  var update = function () {\n    var t = (input.value.trim() || \"Cool Text\").slice(0, 20);\n    rows.forEach(function (r) { r.textContent = conv(t, r.dataset.fancy); });\n  };\n  input.addEventListener(\"input\", update);\n  update();\n})();\u003C\u002Fscript\u003E";
 }
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 }
@@ -794,15 +813,15 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-resources\"\u003E\u003Ch2\u003EMore 
 ;(function(){
   var $$obj = mtResources;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index19 = 0, $$l = $$obj.length; pug_index19 < $$l; pug_index19++) {
-        var r = $$obj[pug_index19];
+      for (var pug_index20 = 0, $$l = $$obj.length; pug_index20 < $$l; pug_index20++) {
+        var r = $$obj[pug_index20];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
-    for (var pug_index19 in $$obj) {
+    for (var pug_index20 in $$obj) {
       $$l++;
-      var r = $$obj[pug_index19];
+      var r = $$obj[pug_index20];
 pug_html = pug_html + "\u003Ca" + (" class=\"mt-resource\""+pug_attr("href", r.url, true, true)) + "\u003E\u003Cimg" + (pug_attr("src", r.img, true, true)+pug_attr("alt", r.name, true, true)+" loading=\"lazy\" width=\"160\" height=\"100\"") + "\u003E\u003Cdiv\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = r.name) ? "" : pug_interp)) + "\u003C\u002Fb\u003E\u003Cdiv class=\"text-muted\"\u003E" + (pug_escape(null == (pug_interp = r.desc) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fa\u003E";
     }
   }
@@ -816,44 +835,8 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-effect-index d-none\" id=\"all-effec
 ;(function(){
   var $$obj = mtEffectList;
   if ('number' == typeof $$obj.length) {
-      for (var pug_index20 = 0, $$l = $$obj.length; pug_index20 < $$l; pug_index20++) {
-        var d = $$obj[pug_index20];
-pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
-if (effect && d.key == effect.key) {
-pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
-}
-else {
-pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)+pug_attr("title", d.desc, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
-}
-if (d.tags && d.tags.length) {
-pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
-// iterate d.tags
-;(function(){
-  var $$obj = d.tags;
-  if ('number' == typeof $$obj.length) {
       for (var pug_index21 = 0, $$l = $$obj.length; pug_index21 < $$l; pug_index21++) {
-        var t = $$obj[pug_index21];
-pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index21 in $$obj) {
-      $$l++;
-      var t = $$obj[pug_index21];
-pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
-    }
-  }
-}).call(this);
-
-pug_html = pug_html + "\u003C\u002Fspan\u003E";
-}
-pug_html = pug_html + "\u003C\u002Fli\u003E";
-      }
-  } else {
-    var $$l = 0;
-    for (var pug_index20 in $$obj) {
-      $$l++;
-      var d = $$obj[pug_index20];
+        var d = $$obj[pug_index21];
 pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
 if (effect && d.key == effect.key) {
 pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
@@ -876,6 +859,42 @@ pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) 
     for (var pug_index22 in $$obj) {
       $$l++;
       var t = $$obj[pug_index22];
+pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+    }
+  }
+}).call(this);
+
+pug_html = pug_html + "\u003C\u002Fspan\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fli\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index21 in $$obj) {
+      $$l++;
+      var d = $$obj[pug_index21];
+pug_html = pug_html + "\u003Cli" + (pug_attr("data-search", (d.label + " " + (d.tags || []).join(" ") + " " + (d.desc || "")).toLowerCase(), true, true)) + "\u003E";
+if (effect && d.key == effect.key) {
+pug_html = pug_html + "\u003Cb\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
+}
+else {
+pug_html = pug_html + "\u003Ca" + (pug_attr("href", d.page || "/effect/" + d.key + "/", true, true)+pug_attr("title", d.desc, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = d.label) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+}
+if (d.tags && d.tags.length) {
+pug_html = pug_html + "\u003Cspan class=\"mt-effect-tags\"\u003E";
+// iterate d.tags
+;(function(){
+  var $$obj = d.tags;
+  if ('number' == typeof $$obj.length) {
+      for (var pug_index23 = 0, $$l = $$obj.length; pug_index23 < $$l; pug_index23++) {
+        var t = $$obj[pug_index23];
+pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
+      }
+  } else {
+    var $$l = 0;
+    for (var pug_index23 in $$obj) {
+      $$l++;
+      var t = $$obj[pug_index23];
 pug_html = pug_html + "\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E";
     }
   }

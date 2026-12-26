@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>LINE 符號顯示對照</title>
+<!-- 各符號在 LINE 聊天室的顯示結果 ( 資料: /assets/symbols/line-render.json, 測試方式見 /dev/linetest.html ). 依結果分組, 可篩選、搜尋, 切換平台 -->
+<style>
+:root{--p:#06c755;--ink:#222;--mut:#777;--line:#e5e7eb;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:14px}
+.lead a{color:#0a7d3e}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--p);border-radius:16px;overflow:hidden}
+.seg button{border:0;background:#fff;color:#0a7d3e;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--p)}
+.seg button.on{background:var(--p);color:#fff}
+.seg button:disabled{color:#aaa;cursor:not-allowed}
+.seg small{font-size:10px;margin-left:4px;background:#eee;color:#888;border-radius:6px;padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer;color:#444}
+.chips button.on{border-color:#222;background:#222;color:#fff}
+.chips b{font-weight:600;margin-left:3px;opacity:.7}
+input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px}
+.meta{font-size:12px;color:var(--mut);margin:8px 0 0}
+section{margin-top:26px}
+section h2{font-size:18px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+section h2 span{font-size:13px;color:var(--mut);font-weight:400}
+section h2 button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:#0a7d3e}
+section>p{margin:0 0 10px;color:#555;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:4px 10px;border-bottom:1px solid #f0f1f3;text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600;background:#fafafa}
+td.n{color:#999;font-size:12px;width:52px;font-variant-numeric:tabular-nums}
+td.u{font-family:ui-monospace,Menlo,monospace;font-size:13px;width:96px}
+td.g{width:64px;text-align:center}
+td.c{width:64px;text-align:center}
+td.nm{font-size:12px;color:#666;word-break:break-word}
+/* 在 LINE 的樣子 ( 模擬 ): 一般字用文字樣式, emoji 用彩色, 看不到的畫成方框問號 */
+.look{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 4px;border-radius:8px;background:#8de08d;font-size:22px;line-height:1;font-family:-apple-system,"Hiragino Sans","PingFang TC",sans-serif}
+.look.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.look.tofu:after{content:"?";display:inline-flex;align-items:center;justify-content:center;width:18px;height:24px;border:2px solid #222;border-radius:3px;font-size:15px;font-weight:700;color:#222}
+.look.space{font-size:11px;color:#555;background:#ffe9a8}
+.look.untested{background:#eee;color:#555}
+.ch{border:1px solid var(--line);background:#fff;border-radius:8px;min-width:40px;height:34px;font-size:20px;cursor:pointer;padding:0 6px}
+.ch:hover{border-color:var(--p)}
+.ch.space{font-size:11px;color:#888}
+.empty{color:var(--mut);font-size:14px;padding:20px 0}
+#ok{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:6px 14px;border-radius:14px;font-size:13px;display:none;z-index:9}
+@media(max-width:600px){td.nm{display:none}th.nm{display:none}td.u{width:auto}}
+</style></head><body><div class="wrap">
+<h1>LINE 符號顯示對照</h1>
+<p class="lead">名字、狀態消息或聊天裡用的符號, 在 LINE 會長怎樣: 照一般文字顯示、變成彩色 emoji, 或是看不到 ( 顯示成方框問號 ). 測試方式是把 <a href="/dev/linetest.html">測試頁</a> 的字貼到 LINE 截圖判讀; 資料檔 <a href="/assets/symbols/line-render.json">/assets/symbols/line-render.json</a> 可以給其它頁面或程式查.</p>
+<div class="bar">
+  <div class="seg" id="plat"><button data-p="ios" class="on">iOS</button><button data-p="android" disabled>Android<small>Coming soon</small></button></div>
+  <div class="chips" id="st"></div>
+  <div class="chips" id="kd"></div>
+  <input type="search" id="q" placeholder="搜尋: 字、U+2661、名稱或序號">
+</div>
+<p class="meta" id="meta"></p>
+<div id="out"><p class="empty">載入中…</p></div>
+</div><div id="ok">已複製</div>
+<script>
+// 狀態分組的順序與說明; kind: char 一般字 / mark 組合用附加符號 / space 空白或隱形字元
+var ST = [
+  ["tofu", "看不到", "LINE 沒有這個字的字型, 會顯示成方框問號. 別用在名字或訊息裡."],
+  ["emoji", "變成彩色 emoji", "會換成彩色圖示, 大小和顏色跟旁邊的字不一樣. 想要一致的黑白線條就避開, 想要可愛的彩色圖示就可以用."],
+  ["ok", "照一般文字顯示", "跟其它文字一樣是單色線條, 樣子會依手機的字型稍有不同."],
+  ["untested", "還沒測", "還沒在這個平台上確認過."]
+];
+var KD = [["char", "一般字"], ["mark", "組合符號"], ["space", "空白 / 隱形"]];
+var data = null, plat = "ios", st = "", kd = "", q = "";
+var $ = function(s) { return document.querySelector(s); };
+var esc = function(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+var pad = function(n) { return ("000" + n).slice(-4); };
+
+// 在 LINE 的樣子 ( 模擬 ) 與可以按的字
+function look(x, s) {
+  if (s == "tofu") return '<span class="look tofu" title="顯示成方框問號"></span>';
+  if (x.kind == "space") return '<span class="look space">空白</span>';
+  var c = x.kind == "mark" ? "◌" + x.c : x.c;
+  if (s == "emoji") return '<span class="look emoji">' + esc(c + "️") + "</span>";
+  return '<span class="look' + (s == "untested" ? " untested" : "") + '">' + esc(c + (s == "ok" ? "︎" : "")) + "</span>";
+}
+function cell(x) {
+  if (x.kind == "space") return '<button class="ch space" data-c="' + x.i + '">複製</button>';
+  return '<button class="ch" data-c="' + x.i + '">' + esc(x.kind == "mark" ? "◌" + x.c : x.c) + "</button>";
+}
+function match(x) {
+  if (kd && x.kind != kd) return false;
+  if (!q) return true;
+  var k = q.toLowerCase().replace(/^u\+?/, "");
+  return x.c == q || x.u.toLowerCase().replace("u+", "") == k || String(x.i) == q.replace(/^0+(?=\d)/, "") || x.name.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+}
+function render() {
+  var all = data.chars, P = data.platforms[plat];
+  $("#meta").textContent = P.name + (P.tested ? " · 測試日期 " + P.tested + " · 已測 " + pad(P.range[0]) + "–" + pad(P.range[1]) : "") + (P.note ? " · " + P.note : "");
+  // 篩選鈕: 依目前平台與其它條件算數量
+  var cnt = {}, base = all.filter(match);
+  base.forEach(function(x) { cnt[x[plat]] = (cnt[x[plat]] || 0) + 1; });
+  $("#st").innerHTML = '<button data-s=""' + (st ? "" : ' class="on"') + ">全部<b>" + base.length + "</b></button>" + ST.map(function(s) {
+    return '<button data-s="' + s[0] + '"' + (st == s[0] ? ' class="on"' : "") + ">" + s[1] + "<b>" + (cnt[s[0]] || 0) + "</b></button>";
+  }).join("");
+  $("#kd").innerHTML = '<button data-k=""' + (kd ? "" : ' class="on"') + ">所有種類</button>" + KD.map(function(k) {
+    return '<button data-k="' + k[0] + '"' + (kd == k[0] ? ' class="on"' : "") + ">" + k[1] + "</button>";
+  }).join("");
+  var html = ST.filter(function(s) { return !st || st == s[0]; }).map(function(s) {
+    var xs = base.filter(function(x) { return x[plat] == s[0]; });
+    if (!xs.length) return "";
+    return '<section><h2>' + s[1] + " <span>" + xs.length + ' 個</span><button data-g="' + s[0] + '">複製這組</button></h2><p>' + s[2] + "</p>" +
+      '<table><thead><tr><th>序號</th><th>碼位</th><th>在 LINE</th><th>字</th><th class="nm">名稱</th></tr></thead><tbody>' +
+      xs.map(function(x) { return '<tr><td class="n">' + pad(x.i) + '</td><td class="u">' + x.u + '</td><td class="g">' + look(x, s[0]) + '</td><td class="c">' + cell(x) + '</td><td class="nm">' + esc(x.name.toLowerCase()) + (x.kind == "mark" ? " ( 組合符號, 接在前一個字上 )" : "") + "</td></tr>"; }).join("") +
+      "</tbody></table></section>";
+  }).join("");
+  $("#out").innerHTML = html || '<p class="empty">沒有符合的字</p>';
+}
+function copy(s) {
+  navigator.clipboard.writeText(s).then(function() { var o = $("#ok"); o.style.display = "block"; clearTimeout(o._t); o._t = setTimeout(function() { o.style.display = "none"; }, 1200); });
+}
+document.addEventListener("click", function(e) {
+  var b = e.target.closest("button");
+  if (!b || !data) return;
+  if (b.dataset.s != null) { st = b.dataset.s; render(); }
+  else if (b.dataset.k != null) { kd = b.dataset.k; render(); }
+  else if (b.dataset.c != null) copy(data.chars[+b.dataset.c].c);
+  else if (b.dataset.g) copy(data.chars.filter(function(x) { return x[plat] == b.dataset.g && match(x) && x.kind != "space"; }).map(function(x) { return x.c; }).join(" "));
+  else if (b.dataset.p && !b.disabled) { plat = b.dataset.p; render(); }
+});
+$("#q").addEventListener("input", function() { q = this.value.trim(); render(); });
+fetch("/assets/symbols/line-render.json").then(function(r) { return r.json(); }).then(function(d) { data = d; render(); })
+  .catch(function() { $("#out").innerHTML = '<p class="empty">資料載入失敗</p>'; });
+</script>
+</body></html>

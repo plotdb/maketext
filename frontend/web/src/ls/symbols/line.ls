@@ -9,6 +9,7 @@
   $ = -> tool.querySelector it
   $$ = -> Array.from tool.querySelectorAll it
   replies = try JSON.parse(tool.dataset.replies) catch e => []
+  names = try JSON.parse(tool.dataset.names) catch e => []
   read-label = tool.dataset.read or \Read
   [me-in, st-in, other-in, group-in] = <[#mt-ln-me #mt-ln-status #mt-ln-other #mt-ln-group]>.map $
   phone = $ \.mt-ln-phone
@@ -213,6 +214,11 @@
     if last-focus => last-focus.focus!
 
   tool.addEventListener \click, (e) ->
+    # 隨機名字: 名字清單挑一個, 外框從快速列與更多外框裡挑一個
+    if e.target.closest \.mt-ln-rand =>
+      me-in.value = names[Math.floor(Math.random! * names.length)] or me-in.value
+      ds = Array.from(tool.querySelectorAll '.mt-ln-frame[data-d], .mt-ln-dlg[data-key=frames] button[data-v]').map(-> it.dataset.d or it.dataset.v)
+      return set-deco(ds[Math.floor(Math.random! * ds.length)] or \%s)
     if (b = e.target.closest \.mt-ln-ins) =>
       target := document.getElementById b.dataset.target
       sel := [target.selectionStart ? target.value.length, target.selectionEnd ? target.value.length]

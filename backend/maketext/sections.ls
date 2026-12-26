@@ -1,5 +1,5 @@
 require! <[fs path js-yaml]>
-# 符號 ( /symbols/ ), 工具 ( /tools/ ), 占卜 ( /fortune/ ) 三區的頁面, 以及各頁的多語版本 ( /<lng>/<section>/... )
+# 符號 ( /symbols/ ), 工具 ( /tools/ ), 占卜 ( /fortune/ ), 名字產生器 ( /name-generator/ ) 四區的頁面, 以及各頁的多語版本 ( /<lng>/<section>/... )
 #
 # 每一頁是 frontend/web/src/sections/<section>/<page>.yaml ( 區首頁的 page 是 index ), 欄位:
 #   langs: 有哪些語言版本 ( en 以外, 例: [zh-tw, ja] ). en 一定有 ( 網址不加語言 )
@@ -12,7 +12,7 @@ require! <[fs path js-yaml]>
 #   區首頁的 pages 另外加上 MERGE 指定的其它區的頁面 ( 各頁有 section 欄位, 網址不變 ), 例: 占卜各頁也列在 /tools/
 # 翻譯以 t() 取 ( base.pug ), 網址以 lurl() 加語言前綴
 LNGS = <[zh-tw ja ko th]>
-SECTIONS = <[symbols tools fortune]>
+SECTIONS = <[symbols tools fortune name-generator]>
 MERGE = tools: <[fortune]>
 
 (backend) <- (->module.exports = it) _
@@ -61,6 +61,12 @@ view-of = (section, page) ->
 # 頁面網址 ( 不含語言 )
 url-of = (section, page, sub) ->
   "/#section/" + (if page == \index => '' else "#page/") + (if sub => "#sub/" else '')
+
+# 舊網址: 外國名字產生器原本在 /tools/name-generator/<country>/, 搬到 /name-generator/country/<country>/
+old-ng = new RegExp "^(?:/(#{LNGS.join '|'}))?/tools/name-generator(?:/([a-z0-9-]+))?/?$"
+app.get old-ng, (req, res) ->
+  [_, lng, sub] = old-ng.exec req.path
+  res.redirect 301, (if lng => "/#lng" else '') + "/name-generator/country/" + (if sub => "#sub/" else '')
 
 re = new RegExp "^(?:/(#{LNGS.join '|'}))?/(#{SECTIONS.join '|'})(?:/([a-z0-9-]+))?(?:/([a-z0-9-]+))?/?$"
 app.get re, (req, res, next) ->

@@ -1,0 +1,118 @@
+# 遊戲名字 / ID 產生器 /name-generator/gamer/ ( view: src/pug/name-generator/default.pug, gen 的格式見該檔開頭 )
+langs: [zh-tw, ja]
+order: 10
+icon: "🎮"
+name: {en: "Gamer Tag Generator", zh-tw: "遊戲名字產生器", ja: "ゲーム名前ジェネレーター"}
+word: {en: "Gamer", zh-tw: "遊戲", ja: "ゲーム"}
+hero_img: true
+sample: {en: "ShadowFang · NeonRaven77 · PixelPanda", zh-tw: "暗夜孤狼 · 奶茶小熊 · 吳敵是多麼寂寞", ja: "漆黒ノ牙 · もちうさぎ · ねむねむ勇者"}
+h1: {en: "Gamer Tag Generator: Cool, Cute and Funny Names with Symbols", zh-tw: "遊戲名字產生器: 帥氣、可愛、諧音梗 ID, 還能加特殊符號", ja: "ゲーム名前ジェネレーター: かっこいい・かわいい・おもしろい名前を記号つきで"}
+title: {en: "Gamer Tag Generator - Cool, Cute & Funny Gaming Names with Symbols · maketext.io", zh-tw: "遊戲名字產生器 - 帥氣、可愛、諧音梗遊戲 ID, 一鍵加特殊符號 ꧁꧂ · maketext.io", ja: "ゲーム 名前 ジェネレーター - かっこいい・かわいい名前と特殊文字 ꧁꧂ · maketext.io"}
+desc: {en: "Generate gamer tags in seconds: cool, cute, funny or dark styles, with optional fancy letters like 𝓢𝓱𝓪𝓭𝓸𝔀 and symbol frames like ꧁ ꧂. Length check for Xbox, PSN, Steam and Discord. Lock the names you like and tap to copy.", zh-tw: "一秒產生遊戲名字: 帥氣、可愛、諧音梗、暗黑風, 英文字母可以換成 𝓢𝓱𝓪𝓭𝓸𝔀 這種花式字, 再加上 ꧁ ꧂ 等符號外框. 會依 Xbox、PSN、Steam、LINE 的字數限制標出太長的, 喜歡的鎖住, 點一下就複製.", ja: "ゲームの名前をすぐに作成. かっこいい・かわいい・おもしろ・ダーク系から選べ、英字は 𝓢𝓱𝓪𝓭𝓸𝔀 のような飾り文字に、꧁ ꧂ などの記号で囲むこともできます. Xbox・PSN・Steam の文字数チェックつき. 気に入った名前はロックしてタップでコピー."}
+lead: {en: "Cool, cute, funny or dark gamer tags, with fancy letters and symbol frames.", zh-tw: "帥氣、可愛、諧音梗、暗黑風的遊戲 ID, 還能加花式字和符號外框.", ja: "かっこいい・かわいい・おもしろ・ダーク系のゲーム名を、飾り文字や記号つきで."}
+gen:
+  count: 30
+  deco: true
+  limits:
+    - {name: "Xbox", n: 12}
+    - {name: "PSN", n: 16}
+    - {name: "Garena", n: 12}
+    - {name: "LINE", n: 20}
+    - {name: "Steam / Discord", n: 32}
+  opts:
+    - key: style
+      name: {en: "Style", zh-tw: "風格", ja: "スタイル"}
+      items:
+        - {key: cool, name: {en: "Cool", zh-tw: "帥氣", ja: "かっこいい"}}
+        - {key: cute, name: {en: "Cute", zh-tw: "可愛", ja: "かわいい"}}
+        - {key: funny, name: {en: "Funny", zh-tw: "搞笑諧音", ja: "おもしろ"}}
+        - {key: dark, name: {en: "Dark", zh-tw: "暗黑", ja: "ダーク"}}
+  rules:
+    en:
+      - {p: "{Adj}{Noun}", w: 4, when: {style: cool}}
+      - {p: "{Adj}{Noun}{num}", w: 2, when: {style: cool}}
+      - {p: "{Noun}{Suffix}", w: 2, when: {style: cool}}
+      - {p: "x{Noun}x", w: 1, when: {style: cool}}
+      - {p: "{Cuteadj}{Cutenoun}", w: 4, when: {style: cute}}
+      - {p: "Lil{Cutenoun}", w: 1, when: {style: cute}}
+      - {p: "{Cutenoun}{Cutenoun}", w: 1, when: {style: cute}}
+      - {p: "{Funny}", w: 3, when: {style: funny}}
+      - {p: "{Funnyadj}{Funnynoun}", w: 3, when: {style: funny}}
+      - {p: "{Darkadj}{Darknoun}", w: 4, when: {style: dark}}
+      - {p: "{Darknoun}Of{Darkplace}", w: 2, when: {style: dark}}
+      - {p: "{Darkadj}_{Darknoun}", w: 1, when: {style: dark}}
+    zh-tw:
+      - {p: "{adj}{noun}", w: 4, when: {style: cool}}
+      - {p: "{adj}之{noun}", w: 2, when: {style: cool}}
+      - {p: "{noun}{num}", w: 1, when: {style: cool}}
+      - {p: "{cuteadj}{cutenoun}", w: 4, when: {style: cute}}
+      - {p: "小{cutenoun}", w: 1, when: {style: cute}}
+      - {p: "{cutenoun}{cutenoun}", w: 1, when: {style: cute}}
+      - {p: "{cutenoun}不想{verb}", w: 1, when: {style: cute}}
+      - {p: "{funny}", w: 4, when: {style: funny}}
+      - {p: "{funnypre}{noun}", w: 2, when: {style: funny}}
+      - {p: "{darkadj}{darknoun}", w: 4, when: {style: dark}}
+      - {p: "{darkplace}的{darknoun}", w: 2, when: {style: dark}}
+    ja:
+      - {p: "{adj}ノ{noun}", w: 3, when: {style: cool}}
+      - {p: "{adj}{noun}", w: 3, when: {style: cool}}
+      - {p: "{Kata}", w: 2, when: {style: cool}}
+      - {p: "{cuteadj}{cutenoun}", w: 4, when: {style: cute}}
+      - {p: "{cutenoun}{cutenoun}", w: 1, when: {style: cute}}
+      - {p: "{funny}", w: 3, when: {style: funny}}
+      - {p: "{funnyadj}{funnynoun}", w: 3, when: {style: funny}}
+      - {p: "{darkadj}ノ{darknoun}", w: 3, when: {style: dark}}
+      - {p: "{darkplace}ノ{darknoun}", w: 2, when: {style: dark}}
+  lists:
+    en:
+      adj: [shadow, neon, silent, frost, iron, crimson, storm, lunar, solar, rapid, ghost, savage, cyber, golden, wild, toxic, phantom, blazing, hyper, nova, stealth, venom, turbo, arctic, rogue, omega, alpha, quantum, sonic, mystic, thunder, steel, void, ember, apex, primal, lucky, electric, atomic, cosmic]
+      noun: [fang, raven, wolf, blade, viper, hawk, sniper, knight, falcon, reaper, hunter, tiger, phoenix, dragon, ninja, samurai, rider, striker, ranger, titan, comet, bullet, cobra, panther, wraith, saber, warden, specter, nomad, outlaw, legend, pilot, ace, spark, pulse, rebel, ronin, golem, kraken, mantis]
+      suffix: [X, Pro, GG, TV, Prime, Zero, One, "99", "404", HD, Ace, Max]
+      cuteadj: [fluffy, tiny, sleepy, sugar, bubble, honey, cozy, sweet, mochi, peachy, sunny, cloudy, bouncy, pastel, snuggly, cherry, jelly, berry, moon, starry]
+      cutenoun: [panda, bunny, kitty, pudding, muffin, donut, puppy, cupcake, penguin, hamster, otter, duckling, cookie, latte, boba, marshmallow, kitten, bear, cloud, star]
+      funny: [NoScopeGrandma, LagIsMyExcuse, ProbablyAFK, CampingInTheBush, OopsAllHeadshots, NotTheImposter, RespawnPlease, WiFiWarrior, PotatoAim, SnackBreak, TeamKillTim, SirLagsAlot, CtrlAltDefeat, AFKChampion, NinjaInPajamas, HideAndPeek, BotOrNot, GGEasyNot, FriendlyFire, ReloadingLife]
+      funnyadj: [sneaky, salty, cranky, chunky, wobbly, soggy, spicy, lazy, grumpy, clumsy, noodle, cheesy, wonky, crispy, dizzy]
+      funnynoun: [potato, toaster, pickle, noob, nugget, taco, waffle, burrito, sandwich, goose, llama, banana, meatball, pancake, sock]
+      darkadj: [cursed, fallen, hollow, wicked, grim, blood, dread, abyssal, forsaken, nocturnal, shattered, silent, eternal, obsidian, ashen, unholy, vengeful, frozen]
+      darknoun: [reaper, wraith, revenant, shade, lich, raven, specter, demon, nightmare, harbinger, executioner, phantom, crow, serpent, hex, omen, sorrow, oblivion]
+      darkplace: [TheVoid, Ashes, TheAbyss, Shadows, Ruin, TheDeep, Night, Thorns, Silence, TheGrave]
+    zh-tw:
+      adj: [暗夜, 星辰, 孤傲, 疾風, 烈焰, 冰封, 雷霆, 無影, 銀月, 赤焰, 蒼穹, 狂嵐, 幻影, 極光, 破曉, 鋼鐵, 墨染, 天際, 流光, 千刃, 霸氣, 不敗, 絕影, 飛雪, 逆風, 浪跡, 永夜, 淺夏, 雲端, 九天]
+      noun: [孤狼, 獵人, 劍客, 刺客, 遊俠, 神射手, 騎士, 戰神, 飛鷹, 夜鴉, 霸主, 狙擊手, 浪人, 修羅, 劍聖, 狂戰士, 鬥士, 守望者, 旅人, 王者, 少年, 槍手, 獵豹, 白虎, 蒼龍, 鳳凰, 黑豹, 戰狼]
+      cuteadj: [奶茶, 軟糖, 棉花糖, 草莓, 布丁, 小雞, 蜜桃, 芋圓, 珍珠, 雲朵, 抹茶, 牛奶, 小熊, 甜甜, 毛毛, 胖胖, 圓圓, 呆呆, 糖霜, 星星]
+      cutenoun: [小熊, 兔兔, 貓咪, 柴柴, 企鵝, 倉鼠, 小雞, 鴨鴨, 狐狸, 熊貓, 麻糬, 湯圓, 餅乾, 果凍, 喵喵, 汪汪, 丸子, 豆花, 奶昔, 鬆餅]
+      verb: [起床, 上班, 練功, 讀書, 打怪, 出門, 排位, 長大]
+      funny: [吳敵是多麼寂寞, 很難搞的王, 邊緣人上線, 菜到流淚, 隊友不要罵我, 我只是路過, 掛機大師, 送頭小天使, 一刀999, 阿嬤叫我回家吃飯, 讓我先吃個飯, 輸了都是隊友的錯, 網路很卡, 等等我還沒好, 雞排加大辣, 珍奶去冰半糖, 我媽叫我寫作業, 這波我的, 救我我在草叢, 不要靠北]
+      funnypre: [邊緣, 鹹魚, 佛系, 躺平, 摸魚, 擺爛, 社恐, 熬夜, 吃土, 迷路]
+      darkadj: [血色, 墮落, 深淵, 冥夜, 腐朽, 孤寂, 詛咒, 暗影, 寂滅, 殘月, 黑曜, 噬魂, 虛無, 凋零]
+      darknoun: [死神, 惡魔, 亡靈, 夜叉, 魔王, 幽魂, 血鴉, 邪神, 墮天使, 獵魂者, 審判者, 噩夢]
+      darkplace: [深淵, 地獄, 黑夜, 荒野, 廢墟, 冥界, 血月, 虛空]
+    ja:
+      adj: [漆黒, 蒼, 紅蓮, 疾風, 雷鳴, 氷結, 白銀, 月影, 天翔, 黄金, 迅雷, 星屑, 無双, 孤高, 夜明, 烈火, 群青, 鋼, 幻影, 暁]
+      noun: [牙, 剣士, 狩人, 侍, 忍, 騎士, 狼, 鷹, 龍, 鴉, 射手, 旅人, 覇王, 刃, 影, 隼, 獅子, 弓兵, 守護者, 流星]
+      kata: [ゼロ, ノヴァ, クロウ, レイヴン, シャドウ, ブレイズ, ファング, ヴァイパー, ストーム, オメガ, ライガー, フェニックス, カイザー, ルナ, ソル]
+      cuteadj: [もち, ふわふわ, ねむねむ, ぽかぽか, ころころ, いちご, ぷりん, みるく, ほわほわ, にこにこ, しろ, まる, ぴよ, はちみつ, くも]
+      cutenoun: [うさぎ, ねこ, くま, ぺんぎん, ひよこ, こいぬ, はむすたー, たぬき, らっこ, もぐら, だんご, わたあめ, くっきー, まんじゅう, ぱんだ]
+      funny: [ねむねむ勇者, 回線よわよわ, 草むら住人, 課金は正義, 寝落ち常習犯, ガチャ爆死中, 一般通過おじさん, 今日も負けた, お腹すいた, 布団から出られない, ラグのせいです, 味方を信じない, おにぎり大将, 帰宅部エース, 二度寝の達人]
+      funnyadj: [ポンコツ, ゆるふわ, 腹ペコ, 迷子の, 眠たい, がんばる, へっぽこ, のんびり, 三日坊主, 自称]
+      funnynoun: [勇者, 魔王, 忍者, 店長, 博士, 将軍, 名人, 社長, 剣豪, 番長]
+      darkadj: [冥府, 深淵, 堕天, 呪縛, 血塗れ, 虚無, 黄昏, 終焉, 闇, 絶望]
+      darknoun: [死神, 亡霊, 魔王, 堕天使, 夜叉, 処刑人, 鴉, 悪魔, 黒騎士, 魔女]
+      darkplace: [奈落, 冥界, 黄泉, 廃墟, 常闇, 血月]
+about:
+  - h: {en: "How to Make a Good Gamer Tag", zh-tw: "怎麼取一個好的遊戲名字", ja: "いいゲーム名のつけ方"}
+    p:
+      en: "Short names are easier to remember and fit on scoreboards: Xbox allows 12 characters, PSN 16. Pick a style that matches how you play, then add a number or a symbol if the name is taken.\n\nFancy letters like 𝓝𝓪𝓶𝓮 and symbols like ꧁ ꧂ are real Unicode characters, but some games only allow plain letters and numbers. If a name is rejected, switch the letter style back to Normal."
+      zh-tw: "名字短一點比較好記, 排行榜上也放得下: Xbox 最多 12 個字元, PSN 16 個. 先選一個符合你玩法的風格, 被用走了就加個數字或符號.\n\n𝓝𝓪𝓶𝓮 這種花式字和 ꧁ ꧂ 這類符號都是真正的 Unicode 字元, 但有些遊戲只接受英文字母和數字. 名字被拒絕的話, 把英數字體改回「原樣」再試試."
+      ja: "短い名前は覚えやすく、ランキングにも収まります. Xbox は 12 文字、PSN は 16 文字まで. 自分のプレイスタイルに合う雰囲気を選び、使われていたら数字や記号を足しましょう.\n\n𝓝𝓪𝓶𝓮 のような飾り文字や ꧁ ꧂ などの記号は Unicode の文字ですが、英数字しか使えないゲームもあります. 登録できないときは書体を「そのまま」に戻してください."
+faq:
+  - q: {en: "Can I use symbols in my game name?", zh-tw: "遊戲名字可以用特殊符號嗎?", ja: "ゲームの名前に記号は使えますか?"}
+    a:
+      en: "Many mobile games and Discord accept them; console networks like Xbox and PSN usually allow only letters, numbers and a few marks. Try it in the game's name field before you settle on one."
+      zh-tw: "很多手遊和 Discord 都可以, Xbox、PSN 這類主機平台通常只收英文字母、數字和少數符號. 決定前先在遊戲的改名欄位試試看."
+      ja: "多くのスマホゲームや Discord では使えますが、Xbox や PSN などは英数字と一部の記号のみのことが多いです. 決める前にゲームの名前欄で試してください."
+  - q: {en: "What if the name is already taken?", zh-tw: "名字被別人用走了怎麼辦?", ja: "名前が使われていたら?"}
+    a:
+      en: "Lock the names you like, then add a number, swap one letter, or add a frame like ꧁ ꧂. You can also press Generate again for a fresh batch."
+      zh-tw: "先把喜歡的鎖住, 再加個數字、換一個字, 或套上 ꧁ ꧂ 這類外框. 也可以按「換一批」再找."
+      ja: "気に入った名前をロックして、数字を足したり、一文字変えたり、꧁ ꧂ などで囲んだりしてみてください. 「もう一度」で新しい候補も出せます."

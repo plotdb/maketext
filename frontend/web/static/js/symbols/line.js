@@ -1,5 +1,5 @@
 (function(){
-  var tool, $, $$, replies, e, readLabel, ref$, meIn, stIn, otherIn, groupIn, phone, msgsEl, len, LETTER, deco, who, msgs, used, pick, now, myName, nameOf, initial, avatar, renderChat, renderFriends, render, replyTimer, send, moreBtn, moreLabel, setDeco, bgMore, setBg, advBtn, dlg, target, lastFocus, sel, showCur, filter, openDlg, closeDlg;
+  var tool, $, $$, replies, e, names, readLabel, ref$, meIn, stIn, otherIn, groupIn, phone, msgsEl, len, LETTER, deco, who, msgs, used, pick, now, myName, nameOf, initial, avatar, renderChat, renderFriends, render, replyTimer, send, moreBtn, moreLabel, setDeco, bgMore, setBg, advBtn, dlg, target, lastFocus, sel, showCur, filter, openDlg, closeDlg;
   if (!(tool = document.querySelector('.mt-ln-tool'))) {
     return;
   }
@@ -12,6 +12,14 @@
   replies = (function(){
     try {
       return JSON.parse(tool.dataset.replies);
+    } catch (e$) {
+      e = e$;
+      return [];
+    }
+  }());
+  names = (function(){
+    try {
+      return JSON.parse(tool.dataset.names);
     } catch (e$) {
       e = e$;
       return [];
@@ -349,7 +357,14 @@
     }
   };
   tool.addEventListener('click', function(e){
-    var b, ref$, s, body, v, t;
+    var ds, b, ref$, s, body, v, t;
+    if (e.target.closest('.mt-ln-rand')) {
+      meIn.value = names[Math.floor(Math.random() * names.length)] || meIn.value;
+      ds = Array.from(tool.querySelectorAll('.mt-ln-frame[data-d], .mt-ln-dlg[data-key=frames] button[data-v]')).map(function(it){
+        return it.dataset.d || it.dataset.v;
+      });
+      return setDeco(ds[Math.floor(Math.random() * ds.length)] || '%s');
+    }
     if (b = e.target.closest('.mt-ln-ins')) {
       target = document.getElementById(b.dataset.target);
       sel = [

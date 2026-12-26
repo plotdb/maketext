@@ -1,0 +1,248 @@
+# 奇幻名字產生器 /name-generator/fantasy/ ( view: src/pug/name-generator/default.pug, gen 的格式見該檔開頭 )
+#  - 各種族用「字首 + ( 中段 ) + 字尾」的音節組合, 依性別分字尾; 部份加上姓氏、氏族名或稱號
+#  - gender any 時男女規則都會用到 ( when 用 [female, any] / [male, any] )
+langs: [zh-tw, ja]
+order: 70
+icon: "🐉"
+name: {en: "Fantasy Name Generator", zh-tw: "奇幻名字產生器", ja: "ファンタジー名前ジェネレーター"}
+word: {en: "Fantasy", zh-tw: "奇幻", ja: "ファンタジー"}
+hero_img: true
+sample: {en: "Sylariel Moonwhisper · Thorin Ironbeard · Vorax the Black", zh-tw: "艾拉瑞爾 · 索林·鐵鬚 · 莫格拉斯", ja: "エラリエル · シルヴィア · トーリン・鉄髭"}
+h1: {en: "Fantasy Name Generator: Elf, Dwarf, Orc, Demon and Dragon Names", zh-tw: "奇幻名字產生器: 精靈、矮人、獸人、惡魔、龍的名字", ja: "ファンタジー名前ジェネレーター: エルフ・ドワーフ・オーク・悪魔・竜の名前"}
+title: {en: "Fantasy Name Generator - Elf, Dwarf, Orc, Demon & Dragon Names for D&D · maketext.io", zh-tw: "奇幻名字產生器 - 精靈、矮人、惡魔、龍的名字與稱號, 跑團小說都適用 · maketext.io", ja: "ファンタジー 名前 ジェネレーター - エルフ・ドワーフ・悪魔・竜の名前と二つ名 · maketext.io"}
+desc: {en: "Generate fantasy names for D&D characters, novels and games: elves, dwarves, humans, orcs, demons, dragons and fairies, female or male, with surnames, clan names and epithets like Ironbeard or the Black. Lock the names you like and tap to copy.", zh-tw: "替跑團 ( D&D ) 角色、小說和遊戲取奇幻名字: 精靈、矮人、人類、獸人、惡魔、龍、妖精, 可選男女, 還能加上「星語者」「鐵鬚」這類稱號. 喜歡的鎖住, 點一下就複製.", ja: "TRPG ( D&D ) のキャラクターや小説、ゲーム向けのファンタジーな名前を作成. エルフ・ドワーフ・人間・オーク・悪魔・竜・妖精、男女を選べて、「星詠み」「鉄髭」のような二つ名もつけられます. 気に入った名前はロックしてタップでコピー."}
+lead: {en: "Elf, dwarf, human, orc, demon, dragon and fairy names, with surnames and epithets.", zh-tw: "精靈、矮人、人類、獸人、惡魔、龍、妖精的名字, 還能加上稱號.", ja: "エルフ・ドワーフ・人間・オーク・悪魔・竜・妖精の名前を、二つ名つきで."}
+gen:
+  count: 30
+  opts:
+    - key: race
+      name: {en: "Race", zh-tw: "種族", ja: "種族"}
+      items:
+        - {key: elf, name: {en: "Elf", zh-tw: "精靈", ja: "エルフ"}}
+        - {key: dwarf, name: {en: "Dwarf", zh-tw: "矮人", ja: "ドワーフ"}}
+        - {key: human, name: {en: "Human", zh-tw: "人類", ja: "人間"}}
+        - {key: orc, name: {en: "Orc", zh-tw: "獸人", ja: "オーク"}}
+        - {key: demon, name: {en: "Demon", zh-tw: "惡魔", ja: "悪魔"}}
+        - {key: dragon, name: {en: "Dragon", zh-tw: "龍", ja: "竜"}}
+        - {key: fairy, name: {en: "Fairy", zh-tw: "妖精", ja: "妖精"}}
+    - key: gender
+      name: {en: "Gender", zh-tw: "性別", ja: "性別"}
+      items:
+        - {key: any, name: {en: "Any", zh-tw: "不限", ja: "どちらでも"}}
+        - {key: female, name: {en: "Female", zh-tw: "女性", ja: "女性"}}
+        - {key: male, name: {en: "Male", zh-tw: "男性", ja: "男性"}}
+  rules:
+    en:
+      - {p: "{Elffpre}{elfmid}{elffsuf}", w: 2, when: {race: elf, gender: [female, any]}}
+      - {p: "{Elffpre}{elffsuf}", w: 2, when: {race: elf, gender: [female, any]}}
+      - {p: "{Elffpre}{elffsuf} {Elfsur}{elfsur2}", w: 2, when: {race: elf, gender: [female, any]}}
+      - {p: "{Elfmpre}{elfmid}{elfmsuf}", w: 2, when: {race: elf, gender: [male, any]}}
+      - {p: "{Elfmpre}{elfmsuf}", w: 2, when: {race: elf, gender: [male, any]}}
+      - {p: "{Elfmpre}{elfmsuf} {Elfsur}{elfsur2}", w: 2, when: {race: elf, gender: [male, any]}}
+      - {p: "{Dwarfpre}{dwarffsuf}", w: 2, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{Dwarfpre}{dwarffsuf} {Dwarfclan}{dwarfclan2}", w: 3, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{Dwarfpre}{dwarfmsuf}", w: 2, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{Dwarfpre}{dwarfmsuf} {Dwarfclan}{dwarfclan2}", w: 3, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{Humanfpre}{humanfsuf}", w: 2, when: {race: human, gender: [female, any]}}
+      - {p: "{Humanfpre}{humanfsuf} {Humansur}{humansur2}", w: 3, when: {race: human, gender: [female, any]}}
+      - {p: "{Humanmpre}{humanmsuf}", w: 2, when: {race: human, gender: [male, any]}}
+      - {p: "{Humanmpre}{humanmsuf} {Humansur}{humansur2}", w: 3, when: {race: human, gender: [male, any]}}
+      - {p: "{Orcpre}{orcfsuf}", w: 3, when: {race: orc, gender: [female, any]}}
+      - {p: "{Orcpre}{orcfsuf} {orcep}", w: 2, when: {race: orc, gender: [female, any]}}
+      - {p: "{Orcpre}{orcmsuf}", w: 3, when: {race: orc, gender: [male, any]}}
+      - {p: "{Orcpre}{orcmsuf} {orcep}", w: 2, when: {race: orc, gender: [male, any]}}
+      - {p: "{Demonpre}{demonmid}{demonfsuf}", w: 2, when: {race: demon, gender: [female, any]}}
+      - {p: "{Demonpre}{demonfsuf}", w: 1, when: {race: demon, gender: [female, any]}}
+      - {p: "{Demonpre}{demonmid}{demonfsuf}, {demonep}", w: 2, when: {race: demon, gender: [female, any]}}
+      - {p: "{Demonpre}{demonmid}{demonmsuf}", w: 2, when: {race: demon, gender: [male, any]}}
+      - {p: "{Demonpre}{demonmsuf}", w: 1, when: {race: demon, gender: [male, any]}}
+      - {p: "{Demonpre}{demonmid}{demonmsuf}, {demonep}", w: 2, when: {race: demon, gender: [male, any]}}
+      - {p: "{Dragonpre}{dragonmid}{dragonfsuf}", w: 2, when: {race: dragon, gender: [female, any]}}
+      - {p: "{Dragonpre}{dragonfsuf} {dragonep}", w: 2, when: {race: dragon, gender: [female, any]}}
+      - {p: "{Dragonpre}{dragonmid}{dragonmsuf}", w: 2, when: {race: dragon, gender: [male, any]}}
+      - {p: "{Dragonpre}{dragonmsuf} {dragonep}", w: 2, when: {race: dragon, gender: [male, any]}}
+      - {p: "{Fairypre}{fairyfsuf}", w: 2, when: {race: fairy, gender: [female, any]}}
+      - {p: "{Fairypre}{fairyfsuf} {Fairysur}{fairysur2}", w: 3, when: {race: fairy, gender: [female, any]}}
+      - {p: "{Fairypre}{fairymsuf}", w: 2, when: {race: fairy, gender: [male, any]}}
+      - {p: "{Fairypre}{fairymsuf} {Fairysur}{fairysur2}", w: 3, when: {race: fairy, gender: [male, any]}}
+    zh-tw:
+      - {p: "{elffpre}{elffsuf}", w: 3, when: {race: elf, gender: [female, any]}}
+      - {p: "{elffpre}{elffsuf}·{elfep}", w: 2, when: {race: elf, gender: [female, any]}}
+      - {p: "{elfmpre}{elfmsuf}", w: 3, when: {race: elf, gender: [male, any]}}
+      - {p: "{elfmpre}{elfmsuf}·{elfep}", w: 2, when: {race: elf, gender: [male, any]}}
+      - {p: "{dwarfpre}{dwarffsuf}", w: 2, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{dwarfpre}{dwarffsuf}·{dwarfep}", w: 3, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{dwarfpre}{dwarfmsuf}", w: 2, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{dwarfpre}{dwarfmsuf}·{dwarfep}", w: 3, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{humanfpre}{humanfsuf}", w: 2, when: {race: human, gender: [female, any]}}
+      - {p: "{humanfpre}{humanfsuf}·{humansur}", w: 3, when: {race: human, gender: [female, any]}}
+      - {p: "{humanmpre}{humanmsuf}", w: 2, when: {race: human, gender: [male, any]}}
+      - {p: "{humanmpre}{humanmsuf}·{humansur}", w: 3, when: {race: human, gender: [male, any]}}
+      - {p: "{orcpre}{orcfsuf}", w: 3, when: {race: orc, gender: [female, any]}}
+      - {p: "「{orcep}」{orcpre}{orcfsuf}", w: 2, when: {race: orc, gender: [female, any]}}
+      - {p: "{orcpre}{orcmsuf}", w: 3, when: {race: orc, gender: [male, any]}}
+      - {p: "「{orcep}」{orcpre}{orcmsuf}", w: 2, when: {race: orc, gender: [male, any]}}
+      - {p: "{demonpre}{demonfsuf}", w: 3, when: {race: demon, gender: [female, any]}}
+      - {p: "{demonep}·{demonpre}{demonfsuf}", w: 2, when: {race: demon, gender: [female, any]}}
+      - {p: "{demonpre}{demonmsuf}", w: 3, when: {race: demon, gender: [male, any]}}
+      - {p: "{demonep}·{demonpre}{demonmsuf}", w: 2, when: {race: demon, gender: [male, any]}}
+      - {p: "{dragonpre}{dragonfsuf}", w: 3, when: {race: dragon, gender: [female, any]}}
+      - {p: "「{dragonep}」{dragonpre}{dragonfsuf}", w: 2, when: {race: dragon, gender: [female, any]}}
+      - {p: "{dragonpre}{dragonmsuf}", w: 3, when: {race: dragon, gender: [male, any]}}
+      - {p: "「{dragonep}」{dragonpre}{dragonmsuf}", w: 2, when: {race: dragon, gender: [male, any]}}
+      - {p: "{fairypre}{fairyfsuf}", w: 3, when: {race: fairy, gender: [female, any]}}
+      - {p: "{fairyep}{fairypre}{fairyfsuf}", w: 2, when: {race: fairy, gender: [female, any]}}
+      - {p: "{fairypre}{fairymsuf}", w: 3, when: {race: fairy, gender: [male, any]}}
+      - {p: "{fairyep}{fairypre}{fairymsuf}", w: 2, when: {race: fairy, gender: [male, any]}}
+    ja:
+      - {p: "{elffpre}{elffsuf}", w: 3, when: {race: elf, gender: [female, any]}}
+      - {p: "{elfep}の{elffpre}{elffsuf}", w: 2, when: {race: elf, gender: [female, any]}}
+      - {p: "{elfmpre}{elfmsuf}", w: 3, when: {race: elf, gender: [male, any]}}
+      - {p: "{elfep}の{elfmpre}{elfmsuf}", w: 2, when: {race: elf, gender: [male, any]}}
+      - {p: "{dwarfpre}{dwarffsuf}", w: 2, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{dwarfpre}{dwarffsuf}・{dwarfep}", w: 3, when: {race: dwarf, gender: [female, any]}}
+      - {p: "{dwarfpre}{dwarfmsuf}", w: 2, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{dwarfpre}{dwarfmsuf}・{dwarfep}", w: 3, when: {race: dwarf, gender: [male, any]}}
+      - {p: "{humanfpre}{humanfsuf}", w: 2, when: {race: human, gender: [female, any]}}
+      - {p: "{humanfpre}{humanfsuf}・{humansur}", w: 3, when: {race: human, gender: [female, any]}}
+      - {p: "{humanmpre}{humanmsuf}", w: 2, when: {race: human, gender: [male, any]}}
+      - {p: "{humanmpre}{humanmsuf}・{humansur}", w: 3, when: {race: human, gender: [male, any]}}
+      - {p: "{orcpre}{orcfsuf}", w: 3, when: {race: orc, gender: [female, any]}}
+      - {p: "「{orcep}」{orcpre}{orcfsuf}", w: 2, when: {race: orc, gender: [female, any]}}
+      - {p: "{orcpre}{orcmsuf}", w: 3, when: {race: orc, gender: [male, any]}}
+      - {p: "「{orcep}」{orcpre}{orcmsuf}", w: 2, when: {race: orc, gender: [male, any]}}
+      - {p: "{demonpre}{demonfsuf}", w: 3, when: {race: demon, gender: [female, any]}}
+      - {p: "「{demonep}」{demonpre}{demonfsuf}", w: 2, when: {race: demon, gender: [female, any]}}
+      - {p: "{demonpre}{demonmsuf}", w: 3, when: {race: demon, gender: [male, any]}}
+      - {p: "「{demonep}」{demonpre}{demonmsuf}", w: 2, when: {race: demon, gender: [male, any]}}
+      - {p: "{dragonpre}{dragonfsuf}", w: 3, when: {race: dragon, gender: [female, any]}}
+      - {p: "「{dragonep}」{dragonpre}{dragonfsuf}", w: 2, when: {race: dragon, gender: [female, any]}}
+      - {p: "{dragonpre}{dragonmsuf}", w: 3, when: {race: dragon, gender: [male, any]}}
+      - {p: "「{dragonep}」{dragonpre}{dragonmsuf}", w: 2, when: {race: dragon, gender: [male, any]}}
+      - {p: "{fairypre}{fairyfsuf}", w: 3, when: {race: fairy, gender: [female, any]}}
+      - {p: "{fairyep}の{fairypre}{fairyfsuf}", w: 2, when: {race: fairy, gender: [female, any]}}
+      - {p: "{fairypre}{fairymsuf}", w: 3, when: {race: fairy, gender: [male, any]}}
+      - {p: "{fairyep}の{fairypre}{fairymsuf}", w: 2, when: {race: fairy, gender: [male, any]}}
+  lists:
+    en:
+      elffpre: [Syl, Lir, El, Ael, Gal, Thal, Ner, Cal, Mir, Ar, Shal, Vael, Ith, Lor, Nim, Tir, Ys, Al, Fen, Cael]
+      elfmpre: [Gal, Leg, Thran, Fin, El, Cel, Aer, Sil, Ruv, Ear, Hal, Mal, Thal, Ior, Ves, Ael, Lin, Ar, Tham, Er]
+      elfmid: [a, e, i, o, ae, ara, ele, ith]
+      elffsuf: [wen, riel, thiel, lys, wyn, dra, iel, eth, ara, ith, nor, ien, essa, ira, anna, lia, rien, eniel]
+      elfmsuf: [dor, las, rond, dil, ion, thor, an, ian, ior, uil, ath, ndil, mir, orn, ar, en, ril, adan]
+      elfsur: [Moon, Star, Silver, Leaf, Dawn, Wind, Mist, Sun, Night, Willow, Elm, Dusk, River, Frost, Amber, Rain]
+      elfsur2: [whisper, song, shade, bloom, breeze, weaver, walker, glade, brook, fall, petal, light, singer, bough, gleam]
+      dwarfpre: [Thor, Bal, Dur, Gim, Bom, Kil, Thra, Dwa, Grim, Bor, Nor, Har, Dag, Brun, Mor, Ul, Ran, Tor, Gar, Bif]
+      dwarfmsuf: [in, ar, ur, li, rin, dak, grim, nor, dun, ic, ek, rak, gar, im, "on", ri]
+      dwarffsuf: [a, ra, hild, dis, wyn, ni, la, rid, gret, ella, ga, na, ris, dra, run]
+      dwarfclan: [Iron, Stone, Oak, Gold, Bronze, Granite, Deep, Fire, Anvil, Hammer, Coal, Copper, Flint, Rock, Silver, Ember]
+      dwarfclan2: [beard, forge, fist, helm, shield, hammer, delver, brow, mantle, axe, heart, mug, braid, born, foot]
+      humanfpre: [Ar, El, Ros, Mar, Is, Lyn, Bri, Cath, Ev, Sel, Gwen, Mir, Al, Ser, Ver, Lis]
+      humanfsuf: [a, ia, wen, elle, ira, anne, ina, ora, issa, ette, ara, yn, ella, ith]
+      humanmpre: [Al, Bran, Cor, Ed, Gar, Ro, Wil, Ald, Tor, Cael, Der, Ger, Os, Her, Lu, Mar]
+      humanmsuf: [ric, an, mund, win, ard, en, ius, "on", ald, bert, ek, iel, ias, wyn]
+      humansur: [Black, Ash, Raven, Thorn, Wolf, Stone, Hawk, Gold, Brook, Oak, Winter, Grey, Red, Hart, Storm, Fair]
+      humansur2: [wood, ford, well, crest, more, wick, vale, mont, hart, field, ridge, ley, worth, hollow, gate]
+      orcpre: [Gor, Grom, Ug, Mog, Thrak, Krug, Zug, Gash, Ruk, Durz, Grish, Naz, Shag, Bol, Ur, Drog, Gul, Az, Snag, Lug]
+      orcmsuf: [ash, nak, gul, rok, gar, dush, buk, mog, thak, zug, rath, ug, ak, rim, ok]
+      orcfsuf: [a, ra, gra, sha, ka, ul, eth, ga, ika, zha, ash, uka, ena, ruk]
+      orcep: [Skullsplitter, Bonecrusher, Ironhide, Bloodfist, the Unbroken, Tuskbreaker, Wolfslayer, the Red, Blackhand, Stormhowl, Gutripper, Ashblade, the Mad, Earthshaker, Thunderhoof, One-Eye]
+      demonpre: [Az, Bel, Mal, Zar, Xar, Mor, Ast, Baal, Vel, Abra, Leth, Bar, Naz, Shax, Kor, Lil, Ur, Bael, Zeph, Gor]
+      demonmid: [a, o, i, e, ae, u, ra, ze]
+      demonmsuf: [oth, iel, gon, ax, eus, rath, mon, zar, ael, eth, ul, oz, ras, ezar]
+      demonfsuf: [ith, ira, essa, ys, ara, ia, ix, ael, ina, ora, eth, a, ra, iss]
+      demonep: [the Unbound, the Whisperer, Eater of Stars, the Hollow, Herald of Ruin, the Ninth Flame, Keeper of Chains, the Pale, Bringer of Plagues, the Thousand-Eyed, Voice of the Abyss, the Bloodbound, Sovereign of Ash, the Corruptor, Devourer of Souls]
+      dragonpre: [Vor, Kyr, Draz, Sar, Ith, Rha, Zyr, Aur, Thar, Vex, Neth, Ign, Skar, Ul, Kal, Fal, Mor, Ser, Ver, Pyr]
+      dragonmid: [a, i, o, ar, or, ae, e]
+      dragonmsuf: [rax, thor, gon, xis, mir, drath, vyr, ion, ryth, zhar, nax, ros, gar]
+      dragonfsuf: [ys, ira, essa, thys, yra, iss, a, ia, ith, ena, ryss]
+      dragonep: [the Black, the Ancient, Ashwing, Stormscale, the Flame, Frostbreath, the Sky Tyrant, the Hoardkeeper, Goldscale, Sunderer of Kings, the Sleeper Beneath the Mountain, Thunderwing, Shadowbreath, the Azure, Redscale, the Eternal]
+      fairypre: [Pip, Fae, Lil, Twin, Bel, Pix, Wil, Dew, Thim, Ari, Fen, Bry, Cin, Sil, Nym, Tan, Flit, Ros, Bri, Lum]
+      fairyfsuf: [ie, a, wyn, ette, ella, lia, ly, belle, ra, sy, wen, ri]
+      fairymsuf: [kin, by, wick, ro, lin, ian, en, ix, o, el, ble, ton]
+      fairysur: [Dew, Thistle, Moss, Petal, Honey, Bramble, Clover, Fern, Glimmer, Silver, Acorn, Willow, Bluebell, Hazel, Sparkle]
+      fairysur2: [drop, down, wing, bell, leaf, glow, seed, dust, shine, whistle, bloom, flicker, cap, dance]
+    zh-tw:
+      elffpre: [艾拉, 希爾, 莉雅, 伊蘭, 瑟琳, 菲歐, 雅芮, 艾琳, 塔莉, 奈拉, 米莉, 歐蕾, 賽菈, 卡菈, 薇拉, 艾薇, 露希, 伊絲]
+      elffsuf: [爾, 薇, 恩, 絲, 雅, 妮, 兒, 娜, 黛爾, 瑞爾, 希爾, 溫, 瑞恩, 蒂爾, 莉絲]
+      elfmpre: [加拉, 艾隆, 瑟, 林, 費, 伊, 塔, 凱, 雷, 米斯, 艾爾, 薩, 萊格, 瑟蘭, 芬]
+      elfmsuf: [多, 隆, 林, 斯, 迪爾, 瑞安, 索, 洛斯, 文, 恩, 達, 菲爾, 拉斯, 都爾, 里昂]
+      elfep: [星語者, 月影, 林歌者, 銀葉, 曉風, 霜弦, 夜鶯, 晨星, 綠蔭守望者, 白霧, 星辰之子, 風行者, 月光歌者, 林間遊俠, 靜水]
+      dwarfpre: [索, 巴, 杜, 金, 波, 奇, 格, 布, 鐸, 德, 哈, 諾, 莫, 托, 葛]
+      dwarfmsuf: [林, 林恩, 爾, 拉姆, 丁, 克, 姆, 魯, 恩, 達克, 隆, 瑞克, 林姆, 拉克]
+      dwarffsuf: [拉, 希爾德, 迪絲, 妮, 娜, 琳, 葛瑞, 爾達, 莉, 溫, 瑞達, 朵拉]
+      dwarfep: [鐵鬚, 石爐, 鍛錘, 銅盔, 金斧, 深掘者, 岩心, 炭火, 磐石, 鐵拳, 熔爐之子, 山之心, 碎岩, 紅鬚, 寶石匠]
+      humanfpre: [艾, 伊, 羅, 瑪, 凱, 莉, 薇, 賽, 葛, 布, 愛, 蘿, 艾蓮, 瑟]
+      humanfsuf: [莉亞, 莎貝拉, 琳, 蓮娜, 薇亞, 蕾, 妮絲, 瑟琳, 安娜, 拉, 黛兒, 雅, 溫, 諾拉]
+      humanmpre: [亞, 艾, 布, 卡, 愛, 加, 羅, 威, 托, 達, 塞, 雷, 歐, 洛]
+      humanmsuf: [瑞克, 德溫, 蘭, 爾德, 文, 倫, 修斯, 蒙德, 恩, 伯特, 格, 諾, 里安, 索]
+      humansur: [布萊克伍德, 艾許福德, 雷文克雷斯特, 索恩, 史東, 霍克, 溫特, 葛雷, 莫蘭, 哈特, 費爾德, 瓦倫汀, 斯托姆, 克勞福, 布魯克, 奧克蘭]
+      orcpre: [格, 莫, 烏, 薩, 克, 祖, 葛, 魯, 杜, 納, 沙, 波, 戈, 卓, 札]
+      orcmsuf: [洛姆, 格拉斯, 魯克, 加爾, 什, 拉克, 托克, 姆, 古爾, 達克, 薩爾, 戈斯, 格什, 魯格]
+      orcfsuf: [拉, 格菈, 莎, 卡, 娜, 嘉, 爾卡, 希卡, 莎拉, 珂, 格拉, 鄔卡]
+      orcep: [碎顱者, 血拳, 斷牙, 鐵皮, 骨刃, 戰吼, 黑手, 狂怒, 裂地者, 屠狼者, 獠牙, 不屈者, 灰燼之刃, 雷蹄, 嗜血者, 獨眼]
+      demonpre: [阿茲, 貝, 瑪, 薩, 莫, 巴, 維, 阿斯, 莉, 納, 卡, 伊, 札, 路, 阿巴]
+      demonmsuf: [加斯, 洛斯, 蒙, 西斯, 拉斯, 佐, 菲爾, 哥斯, 德, 歐斯, 瑟, 巴斯, 列斯, 澤爾]
+      demonfsuf: [莉絲, 拉, 絲, 莎, 薇婭, 妮, 菈, 希絲, 瑟拉, 卡, 莉莎, 伊拉]
+      demonep: [深淵之主, 墮落者, 噬魂者, 七罪化身, 灰燼君主, 低語者, 永夜領主, 血契者, 業火公爵, 虛空主宰, 詛咒之源, 黑焰, 吞星者, 混沌使徒, 地獄侯爵]
+      dragonpre: [瓦, 凱, 薩, 伊, 拉, 澤, 奧, 塔, 維, 奈, 伊格, 斯卡, 烏, 卡, 德]
+      dragonmsuf: [拉克斯, 索爾, 貢, 克西斯, 米爾, 德拉斯, 維爾, 里昂, 利斯, 札爾, 瑟斯, 多爾, 爾拉克斯, 洛斯]
+      dragonfsuf: [希絲, 菈, 拉, 瑟莉, 伊絲, 薇菈, 緹絲, 妮雅, 瑞莎, 爾希絲]
+      dragonep: [黑龍, 遠古之龍, 灰燼之翼, 風暴之鱗, 熾焰之龍, 霜息, 天空暴君, 守寶者, 金鱗, 吞日者, 山脈沉睡者, 雷鳴之翼, 暗影之息, 蒼穹之龍, 紅鱗]
+      fairypre: [皮, 菲, 莉, 緹, 貝, 威, 杜, 奈, 希, 芙, 妮, 蒂, 艾, 波, 琪]
+      fairyfsuf: [琪, 拉, 溫, 莉, 艾拉, 貝兒, 莉亞, 兒, 菈, 西, 蕾, 朵]
+      fairymsuf: [金, 比, 克, 洛, 林, 恩, 皮, 斯, 奧, 歐, 威克, 頓]
+      fairyep: [露珠, 薊花絨, 苔蘚, 花瓣, 蜂蜜, 荊棘, 三葉草, 蕨葉, 微光, 銀鈴, 月光露, 星塵, 晨曦, 蒲公英, 鈴蘭]
+    ja:
+      elffpre: [エラ, シル, リ, アリ, セレ, フィ, ティ, ナエ, イル, ミリ, アル, ルー, エル, ヴェ, ユー, ガラ]
+      elffsuf: [リエル, ヴィア, ウェン, リス, ティエル, ネア, ラ, シア, ディル, リン, エラ, ナ, ドリエル, ウィン]
+      elfmpre: [ガラ, エル, ファ, セル, タリ, レゴ, カエ, リン, アエ, イリ, ソル, ミス, ヴァ, ハル, スラン]
+      elfmsuf: [ドール, ロン, リン, ラス, ディル, ラン, リオン, サール, ウィン, ノール, ファン, エル, ドゥイル, ロンド]
+      elfep: [星詠み, 月影, 森の歌い手, 銀葉, 暁風, 霜弦, 夜鳴き鳥, 明けの星, 白霧, 風渡り, 月光, 翠の守り手, 星の子, 静水, 木漏れ日]
+      dwarfpre: [トー, バル, ドゥ, ギム, ボ, キ, グリム, ブル, ドワ, ダグ, ハル, ノル, モル, トラ, ゴル]
+      dwarfmsuf: [リン, ガー, ドゥル, ラム, ダク, ノール, ブル, ディン, ック, リ, ドゥン, ラク]
+      dwarffsuf: [ラ, ヒルド, ディス, ニ, ナ, リン, グレタ, ルダ, ウィン, リーダ, ラン, ドラ]
+      dwarfep: [鉄髭, 石炉, 鍛鎚, 銅兜, 金斧, 深掘り, 岩心, 炭火, 盤石, 鉄拳, 炉の子, 山の心臓, 岩砕き, 赤髭, 宝石工]
+      humanfpre: [エリ, イザ, ロ, マリ, カ, リ, ヴィ, セ, グ, ブリ, ア, ル, エヴァ, ロザ]
+      humanfsuf: [ナ, ベラ, リン, レナ, ヴィア, レーネ, ニス, セリア, ンナ, ラ, ディア, シア, リーン, ノラ]
+      humanmpre: [アル, エド, ブラ, カー, ガ, ロ, ウィ, ト, ダ, セ, レ, ジェ, オズ, ルー]
+      humanmsuf: [リック, ウィン, ンド, ルド, ヴァン, レン, ウス, モンド, バート, ック, ノ, リアン, ラン]
+      humansur: [ブラックウッド, アッシュフォード, レイヴンクレスト, ソーン, ストーン, ホーク, ウィンター, グレイ, モーラン, ハート, フィールド, ヴァレンタイン, ストーム, クロフォード, ブルック]
+      orcpre: [グ, モ, ウ, サ, ク, ズ, ガ, ル, ド, ナ, シャ, ボ, ゴ, ドロ, ザ]
+      orcmsuf: [ロム, グラス, ルク, ガル, ッシュ, ラク, トク, グ, グール, ダク, サル, ゴス, ログ, ガッシュ]
+      orcfsuf: [ラ, グラ, シャ, カ, ナ, ガ, ルカ, シカ, ザラ, コ, ゴラ, ウカ]
+      orcep: [頭蓋砕き, 血の拳, 折れ牙, 鉄皮, 骨刃, 雄叫び, 黒き手, 怒れる者, 大地割り, 狼殺し, 牙, 不屈, 灰の刃, 雷蹄, 血に飢えし者, 隻眼]
+      demonpre: [アズ, ベル, マル, ザル, モル, バ, ヴェル, アス, リリ, ナ, カ, イ, ザ, ル, アバ]
+      demonmsuf: [ガス, ロス, モン, シス, ラス, ゾ, フェル, ゴス, デ, オス, ゼル, バス, ゼバブ, ドン]
+      demonfsuf: [リス, ラ, ス, サ, ヴィア, ニ, ティス, シス, セラ, カ, リサ, イラ]
+      demonep: [深淵の主, 堕ちたる者, 魂喰らい, 七罪の化身, 灰燼の君, 囁く者, 常夜の領主, 血の契約者, 業火の公爵, 虚無の支配者, 呪いの源, 黒炎, 星喰らい, 混沌の使徒, 地獄の侯爵]
+      dragonpre: [ヴォル, カイ, サル, イス, ラ, ゼ, オー, タ, ヴィ, ネ, イグ, スカ, ウル, カル, ドラ]
+      dragonmsuf: [ラクス, ソール, ゴン, クシス, ミール, ドラス, ヴィル, リオン, リス, ザール, セス, ドール, ナクス, ロス]
+      dragonfsuf: [シス, ラ, リア, セリ, イス, ヴェラ, ティス, ニア, リーサ, ミラ]
+      dragonep: [黒竜, 太古の竜, 灰の翼, 嵐の鱗, 熾炎竜, 霜の吐息, 天空の暴君, 宝守り, 金鱗, 陽喰らい, 山に眠る者, 雷の翼, 影の吐息, 蒼穹竜, 紅鱗]
+      fairypre: [ピ, フェ, リ, ティ, ベ, ウィ, デュ, ナ, シ, フ, ミ, ポ, キ, ル, エ]
+      fairyfsuf: [ッピ, ラ, ウィン, リー, エラ, ベル, リア, ニー, ルル, シー, ミア, ネット]
+      fairymsuf: [キン, ビー, ック, ロ, リン, ップ, ス, オ, ノ, ウィック, トン, クス]
+      fairyep: [朝露, あざみ綿毛, 苔, 花びら, 蜂蜜, 茨, 四つ葉, 羊歯, 微光, 銀の鈴, 月の雫, 星屑, 朝焼け, たんぽぽ, すずらん]
+about:
+  - h: {en: "Sound Patterns for Each Race", zh-tw: "各種族名字的聲音特色", ja: "種族ごとの名前の響き"}
+    p:
+      en: "Elf names flow: soft consonants like l, s, th and r, many vowels and endings such as -iel, -wen or -las. Dwarf names are short and hard, with b, d, g, k and r (Thorin, Dagdis), and a clan name built from metal, stone or a body part like Ironbeard. Orc names are harsh and blunt: g, k, z, sh and closed syllables like Grom or Mograth. Demon names borrow old, scriptural sounds (Az-, Bel-, -oth, -ael) and often carry a title. Dragon names are long and rumbling, ending in -rax, -thor or -xis. Fairy names are light and tiny, with -ie, -wyn or -kin and a nature surname like Thistledown.\n\nIf you need a matching set, keep one race's prefixes or endings for the whole family or tribe."
+      zh-tw: "精靈的名字要流暢, 多用 l、s、th、r 這類柔和的音和母音, 結尾常是 -iel、-wen、-las, 中文多譯成「爾」「薇」「斯」. 矮人名字短而硬, 用 b、d、g、k、r ( 索林、杜林 ), 再加上「鐵鬚」「石爐」這類跟金屬、岩石有關的氏族名. 獸人名字粗獷, 多 g、k、z、sh 的音, 像「格羅姆」「莫格拉斯」. 惡魔的名字帶點古老經文的味道 ( 阿茲、貝、-斯 ), 常配上一個稱號. 龍的名字長而低沉, 結尾像「拉克斯」「索爾」. 妖精則輕巧可愛, 用疊字或「琪」「兒」.\n\n需要一家人或同一個部族的名字時, 固定用同一種族的字首或字尾, 聽起來就會像一組."
+      ja: "エルフの名前は流れるように、ル・ス・リなど柔らかい音と母音を多く使い、語尾は -リエル・-ウェン・-ラス など. ドワーフは短く硬い響き ( トーリン、ダグディス ) で、「鉄髭」「石炉」のような金属や岩にちなんだ氏族名が似合います. オークはグ・ク・ズ・シュの濁った音で、グロム・モグラスのように力強く. 悪魔は古い経典を思わせる響き ( アズ・ベル・-ゴス ) に二つ名を添えて. 竜は長く重々しい名前で、-ラクス・-ソール・-クシス で終わるものが定番. 妖精は軽く小さな響きで、-ッピ・-ベル などが合います.\n\n家族や部族で名前をそろえたいときは、同じ種族の語頭や語尾を使い回すと統一感が出ます."
+  - h: {en: "Using the Names in D&D, Novels and Games", zh-tw: "在跑團、小說和遊戲裡使用", ja: "TRPG・小説・ゲームでの使い方"}
+    p:
+      en: "For a D&D or Pathfinder character, pick a name the table can say out loud: two or three syllables work best. Keep the epithet for later and let the character earn it in play. In a novel, give each culture its own sounds so readers can tell where a character comes from just by the name, and avoid main characters whose names start with the same letter. Lock a few favorites, then press Generate again to fill out the rest of the party or the villain's court."
+      zh-tw: "跑團 ( D&D、克蘇魯、Pathfinder ) 的角色名字最好唸得出來, 兩三個音節最剛好; 稱號可以先留著, 讓角色在冒險中掙得. 寫小說時, 每個種族或國家用一套固定的聲音, 讀者光看名字就知道角色來自哪裡; 主角群的名字也盡量別用同一個字開頭. 先鎖住幾個喜歡的, 再按「換一批」補齊整個隊伍或反派陣營."
+      ja: "TRPG ( D&D、Pathfinder など ) のキャラクター名は、卓で呼びやすい 2〜3 音節がおすすめ. 二つ名はあとに取っておき、冒険の中で手に入れるのも楽しい使い方です. 小説では種族や国ごとに響きをそろえると、名前だけで出身が伝わります. 主要キャラの頭文字がかぶらないようにするのもコツ. 気に入った名前をロックして「もう一度」を押せば、パーティーや敵勢力の名前もまとめて決められます."
+faq:
+  - q: {en: "Are these names from Tolkien or D&D books?", zh-tw: "這些名字是從魔戒或 D&D 裡拿來的嗎?", ja: "名前は指輪物語や D&D からとったものですか?"}
+    a:
+      en: "No. Names are assembled from syllables in the style of each race, so most results are new. A few short ones may match existing characters by chance; if you publish a story, search the name first."
+      zh-tw: "不是. 名字是依各種族的風格用音節拼出來的, 大部份都是新名字. 少數短名字可能剛好和既有角色重複, 要出版作品的話先搜尋一下."
+      ja: "いいえ. 種族ごとの響きに合わせて音節を組み合わせているので、ほとんどが新しい名前です. 短い名前はまれに既存のキャラクターと重なることがあるので、作品を発表する前に検索してみてください."
+  - q: {en: "What does the Any gender option do?", zh-tw: "性別選「不限」會怎樣?", ja: "性別「どちらでも」はどうなりますか?"}
+    a:
+      en: "It mixes female and male endings in the same batch. Fantasy names are not tied to real-world gender, so feel free to use any result for any character."
+      zh-tw: "會把女性和男性的字尾混在同一批. 奇幻名字本來就不受現實性別限制, 任何結果都可以給任何角色用."
+      ja: "女性と男性の語尾を混ぜて表示します. ファンタジーの名前は現実の性別に縛られないので、どの名前をどのキャラクターに使っても構いません."

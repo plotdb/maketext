@@ -1,0 +1,203 @@
+# 中文名字產生器 ( 古風、武俠、仙俠、現代 ) /name-generator/chinese/ ( view: src/pug/name-generator/default.pug, gen 的格式見該檔開頭 )
+# 名字: 整理好的兩字名 ( f_/m_<風格> ) 為主, 加上單字組合 ( f1 + f2 / m1 + m2, 兩表不重複 ) 增加變化; 單名用 fs / ms; 複姓 csurname 只用在武俠、仙俠
+# 說明: en 是拼音與意思, zh-tw 只寫意思, ja 寫日文的意思
+langs: [zh-tw, ja]
+order: 50
+icon: "🏮"
+name: {en: "Chinese Name Generator", zh-tw: "中文名字產生器 ( 古風、小說角色 )", ja: "中国風の名前ジェネレーター"}
+word: {en: "Chinese", zh-tw: "古風", ja: "中華風"}
+hero_img: true
+# 名字有 AI 人像 ( 對照表 static/assets/name-generator/face/chinese.json )
+faces: true
+sample: {en: "Shàngguān Qīnggē · Lín Jǐngxíng · Mùróng Xuě", zh-tw: "上官清歌 · 林景行 · 慕容雪", ja: "上官清歌 · 林景行 · 慕容雪"}
+h1: {en: "Chinese Name Generator: Classical, Wuxia, Xianxia and Modern Names with Meanings", zh-tw: "中文名字產生器: 古風、武俠、仙俠、現代名字, 附名字的意思", ja: "中国風の名前ジェネレーター: 古風・武侠・仙侠・現代の中華風の名前を意味つきで"}
+title: {en: "Chinese Name Generator - Classical, Wuxia & Xianxia Names with Pinyin and Meanings · maketext.io", zh-tw: "古風名字產生器 - 小說角色名字、武俠仙俠複姓、兩個字名字, 附意思 · maketext.io", ja: "中国風 名前 ジェネレーター - 中華風の古風・武侠・仙侠キャラ名を意味つきで · maketext.io"}
+desc: {en: "Generate Chinese names in Traditional characters with pinyin and meanings: classical poetic names, wuxia heroes with compound surnames like Ōuyáng and Mùróng, xianxia immortals, and modern names. Pick gender, style and one- or two-character given names, then tap to copy.", zh-tw: "一鍵產生中文名字: 古風詩意的名字、武俠小說的俠客、仙俠修仙角色和現代名字, 還有歐陽、上官、慕容等複姓. 可選男女、風格、兩個字或單名, 每個名字都附上意思, 寫小說取角色名字很方便, 點一下就複製.", ja: "中華風の名前をすぐに作成. 詩的な古風の名前、欧陽・上官・慕容など複姓の武侠キャラ、仙侠の仙人、現代の名前から選べます. 性別・スタイル・一字名か二字名かを選べて、名前の意味つき. 小説やゲームのキャラ名に、タップでコピー."}
+lead: {en: "Classical, wuxia, xianxia and modern Chinese names, with pinyin and meanings.", zh-tw: "古風、武俠、仙俠、現代的中文名字, 每個都附上意思.", ja: "古風・武侠・仙侠・現代の中華風の名前を、意味つきで."}
+gen:
+  count: 30
+  opts:
+    - key: gender
+      name: {en: "Gender", zh-tw: "性別", ja: "性別"}
+      items:
+        - {key: female, name: {en: "Female", zh-tw: "女", ja: "女性"}}
+        - {key: male, name: {en: "Male", zh-tw: "男", ja: "男性"}}
+    - key: style
+      name: {en: "Style", zh-tw: "風格", ja: "スタイル"}
+      items:
+        - {key: classical, name: {en: "Classical", zh-tw: "古風", ja: "古風"}}
+        - {key: wuxia, name: {en: "Wuxia", zh-tw: "武俠", ja: "武侠"}}
+        - {key: xianxia, name: {en: "Xianxia", zh-tw: "仙俠", ja: "仙侠"}}
+        - {key: modern, name: {en: "Modern", zh-tw: "現代", ja: "現代"}}
+    - key: length
+      name: {en: "Given name", zh-tw: "名字", ja: "名"}
+      items:
+        - {key: two, name: {en: "Two characters", zh-tw: "兩個字", ja: "二字"}}
+        - {key: one, name: {en: "One character", zh-tw: "單名", ja: "一字"}}
+  rules:
+    en:
+      - {p: "{surname}{f_classical}", w: 5, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 3, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f_wuxia}", w: 4, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f_wuxia}", w: 3, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f_xianxia}", w: 4, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f_xianxia}", w: 3, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f_modern}", w: 1, when: {gender: female, style: modern, length: two}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [classical, modern], length: one}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{surname}{m_classical}", w: 5, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 3, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m_wuxia}", w: 4, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m_wuxia}", w: 3, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m_xianxia}", w: 4, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m_xianxia}", w: 3, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m_modern}", w: 1, when: {gender: male, style: modern, length: two}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [classical, modern], length: one}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+    zh-tw:
+      - {p: "{surname}{f_classical}", w: 5, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 3, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f_wuxia}", w: 4, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f_wuxia}", w: 3, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f_xianxia}", w: 4, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f_xianxia}", w: 3, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f_modern}", w: 1, when: {gender: female, style: modern, length: two}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [classical, modern], length: one}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{surname}{m_classical}", w: 5, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 3, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m_wuxia}", w: 4, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m_wuxia}", w: 3, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m_xianxia}", w: 4, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m_xianxia}", w: 3, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m_modern}", w: 1, when: {gender: male, style: modern, length: two}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [classical, modern], length: one}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+    ja:
+      - {p: "{surname}{f_classical}", w: 5, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 3, when: {gender: female, style: classical, length: two}}
+      - {p: "{surname}{f_wuxia}", w: 4, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f_wuxia}", w: 3, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: wuxia, length: two}}
+      - {p: "{surname}{f_xianxia}", w: 4, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f_xianxia}", w: 3, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{csurname}{f1}{f2}", w: 1, when: {gender: female, style: xianxia, length: two}}
+      - {p: "{surname}{f_modern}", w: 1, when: {gender: female, style: modern, length: two}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [classical, modern], length: one}}
+      - {p: "{surname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{fs}", w: 1, when: {gender: female, style: [wuxia, xianxia], length: one}}
+      - {p: "{surname}{m_classical}", w: 5, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 3, when: {gender: male, style: classical, length: two}}
+      - {p: "{surname}{m_wuxia}", w: 4, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m_wuxia}", w: 3, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: wuxia, length: two}}
+      - {p: "{surname}{m_xianxia}", w: 4, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m_xianxia}", w: 3, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{csurname}{m1}{m2}", w: 1, when: {gender: male, style: xianxia, length: two}}
+      - {p: "{surname}{m_modern}", w: 1, when: {gender: male, style: modern, length: two}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [classical, modern], length: one}}
+      - {p: "{surname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+      - {p: "{csurname}{ms}", w: 1, when: {gender: male, style: [wuxia, xianxia], length: one}}
+  lists:
+    en:
+      surname: ["李|Lǐ", "王|Wáng", "張|Zhāng", "劉|Liú", "陳|Chén", "楊|Yáng", "黃|Huáng", "趙|Zhào", "周|Zhōu", "吳|Wú", "徐|Xú", "孫|Sūn", "林|Lín", "何|Hé", "高|Gāo", "郭|Guō", "馬|Mǎ", "羅|Luó", "梁|Liáng", "宋|Sòng", "鄭|Zhèng", "謝|Xiè", "韓|Hán", "唐|Táng", "馮|Féng", "許|Xǔ", "鄧|Dèng", "蕭|Xiāo", "沈|Shěn", "蘇|Sū", "葉|Yè", "程|Chéng", "江|Jiāng", "顧|Gù", "柳|Liǔ", "白|Bái", "秦|Qín", "陸|Lù", "姜|Jiāng", "沐|Mù", "雲|Yún", "夏|Xià", "溫|Wēn", "方|Fāng", "魏|Wèi", "季|Jì", "傅|Fù", "段|Duàn", "薛|Xuē", "崔|Cuī", "盧|Lú", "喬|Qiáo", "凌|Líng", "蔣|Jiǎng", "易|Yì", "姚|Yáo", "嚴|Yán", "齊|Qí", "霍|Huò", "楚|Chǔ", "燕|Yān", "洛|Luò", "莫|Mò", "寧|Níng", "花|Huā", "鍾|Zhōng", "孟|Mèng", "袁|Yuán", "邱|Qiū", "潘|Pān", "簡|Jiǎn", "蔡|Cài", "洪|Hóng", "游|Yóu", "曹|Cáo", "賀|Hè"]
+      csurname: ["歐陽|Ōuyáng", "上官|Shàngguān", "慕容|Mùróng", "司馬|Sīmǎ", "諸葛|Zhūgě", "東方|Dōngfāng", "南宮|Nángōng", "西門|Xīmén", "令狐|Línghú", "獨孤|Dúgū", "皇甫|Huángfǔ", "夏侯|Xiàhóu", "公孫|Gōngsūn", "長孫|Zhǎngsūn", "宇文|Yǔwén", "軒轅|Xuānyuán", "端木|Duānmù", "尉遲|Yùchí", "司徒|Sītú", "司空|Sīkōng", "百里|Bǎilǐ", "呼延|Hūyán", "納蘭|Nàlán", "鍾離|Zhōnglí", "澹臺|Tántái", "聞人|Wénrén", "拓跋|Tuòbá", "赫連|Hèlián", "太史|Tàishǐ", "東郭|Dōngguō", "公冶|Gōngyě", "申屠|Shēntú"]
+      f_classical: ["清歌|Qīnggē, clear song", "婉清|Wǎnqīng, gentle and pure", "沐晴|Mùqíng, bathed in sunshine", "若雪|Ruòxuě, like snow", "語嫣|Yǔyān, sweet words, lovely smile", "靜姝|Jìngshū, serene and graceful", "婉兮|Wǎnxī, graceful (Book of Songs)", "疏影|Shūyǐng, sparse shadows of plum", "詩韻|Shīyùn, rhythm of poetry", "映月|Yìngyuè, reflecting the moon", "芷若|Zhǐruò, two fragrant herbs", "蘭心|Lánxīn, heart like an orchid", "采薇|Cǎiwēi, gathering ferns (Book of Songs)", "晚吟|Wǎnyín, evening chant", "漪蘭|Yīlán, ripples and orchid", "書瑤|Shūyáo, books and jade", "瑾瑜|Jǐnyú, fine jade, virtue", "知意|Zhīyì, one who understands", "念慈|Niàncí, mindful of kindness", "月嬋|Yuèchán, moon maiden", "雲裳|Yúncháng, gown of clouds", "如煙|Rúyān, like drifting mist", "素心|Sùxīn, pure heart", "清漪|Qīngyī, clear ripples", "南枝|Nánzhī, south-facing plum branch", "聽雨|Tīngyǔ, listening to the rain", "暮雪|Mùxuě, evening snow", "初晴|Chūqíng, first clear sky after rain", "錦瑟|Jǐnsè, ornate zither (Li Shangyin)", "挽月|Wǎnyuè, holding back the moon", "綺羅|Qǐluó, fine silk", "菡萏|Hàndàn, lotus bud", "凝香|Níngxiāng, lingering fragrance"]
+      m_classical: ["景行|Jǐngxíng, noble conduct (Book of Songs)", "子衿|Zǐjīn, scholar's collar (Book of Songs)", "懷瑾|Huáijǐn, holding jade, virtuous", "修遠|Xiūyuǎn, the long road (Qu Yuan)", "明軒|Míngxuān, bright and dignified", "承澤|Chéngzé, carrying on grace", "文淵|Wényuān, deep learning", "思齊|Sīqí, striving to equal the wise", "致遠|Zhìyuǎn, reaching afar", "君澤|Jūnzé, a gentleman's grace", "雲起|Yúnqǐ, rising clouds (Wang Wei)", "硯舟|Yànzhōu, inkstone and boat", "墨白|Mòbái, ink and white", "臨淵|Línyuān, standing at the deep, prudent", "慕白|Mùbái, admirer of Li Bai", "淮安|Huái'ān, peaceful river Huai", "鶴軒|Hèxuān, crane and pavilion", "景明|Jǐngmíng, bright spring scenery", "弘毅|Hóngyì, broad-minded and resolute (Analects)", "知行|Zhīxíng, knowing and doing", "逸塵|Yìchén, beyond the dust of the world", "清晏|Qīngyàn, clear and peaceful", "懷遠|Huáiyuǎn, far-reaching ambition", "彥博|Yànbó, learned gentleman", "子瞻|Zǐzhān, looking afar (Su Shi's name)", "遠山|Yuǎnshān, distant mountains", "松年|Sōngnián, evergreen as pine", "蘊之|Yùnzhī, inner depth", "長卿|Chángqīng, lasting honor", "謹言|Jǐnyán, careful in speech", "少陵|Shàolíng, (Du Fu's sobriquet)"]
+      f_wuxia: ["飛燕|Fēiyàn, flying swallow", "紅綃|Hóngxiāo, red silk", "霜華|Shuānghuá, frost glow", "冷月|Lěngyuè, cold moon", "寒煙|Hányān, cold mist", "青鸞|Qīngluán, azure phoenix", "落英|Luòyīng, falling petals", "驚鴻|Jīnghóng, graceful as a startled swan", "素衣|Sùyī, white robe", "映雪|Yìngxuě, snow-lit", "飛霜|Fēishuāng, flying frost", "紫鳶|Zǐyuān, purple kite bird", "凌波|Língbō, treading on waves", "曉霜|Xiǎoshuāng, morning frost", "翠羽|Cuìyǔ, kingfisher feather", "秋水|Qiūshuǐ, autumn water, also a sword", "弄影|Nòngyǐng, playing with shadows", "雪鴻|Xuěhóng, swan in the snow", "飄絮|Piāoxù, drifting willow catkins", "綠蘿|Lǜluó, green vine", "紅拂|Hóngfú, red whisk (Tang heroine)", "晚晴|Wǎnqíng, clear evening", "蘅蕪|Héngwú, fragrant herb", "暗香|Ànxiāng, hidden fragrance", "霓裳|Nícháng, rainbow gown", "白蘋|Báipíng, white water flower", "清霜|Qīngshuāng, clear frost", "無瑕|Wúxiá, flawless", "寒梅|Hánméi, winter plum", "琴心|Qínxīn, heart of the zither", "絳雪|Jiàngxuě, crimson snow"]
+      m_wuxia: ["破軍|Pòjūn, army breaker (a star)", "長風|Chángfēng, long wind", "天行|Tiānxíng, course of heaven", "無忌|Wújì, fearless", "孤鴻|Gūhóng, lone swan", "劍鳴|Jiànmíng, ringing sword", "寒山|Hánshān, cold mountain", "滄海|Cānghǎi, vast sea", "嘯天|Xiàotiān, roaring at the sky", "凌霄|Língxiāo, soaring the clouds", "飛白|Fēibái, flying white (brush style)", "問天|Wèntiān, asking heaven", "逍遙|Xiāoyáo, carefree", "千山|Qiānshān, a thousand mountains", "鐵衣|Tiěyī, iron armor", "朔風|Shuòfēng, north wind", "蒼瀾|Cānglán, azure waves", "御風|Yùfēng, riding the wind", "劍心|Jiànxīn, heart of the sword", "雲天|Yúntiān, cloudy sky", "行舟|Xíngzhōu, sailing boat", "不悔|Bùhuǐ, no regrets", "殘陽|Cányáng, setting sun", "少白|Shàobái, young man in white", "傲天|Àotiān, proud before heaven", "聽濤|Tīngtāo, listening to waves", "沉舟|Chénzhōu, sunken boats, no retreat", "秋白|Qiūbái, autumn white", "北辰|Běichén, North Star", "獨行|Dúxíng, walking alone", "驚濤|Jīngtāo, raging waves", "飲冰|Yǐnbīng, drinking ice, steadfast"]
+      f_xianxia: ["扶搖|Fúyáo, soaring whirlwind (Zhuangzi)", "清歡|Qīnghuān, simple joy", "瑤光|Yáoguāng, jade light (a star)", "雲汐|Yúnxī, cloud tide", "星闌|Xīnglán, last stars of night", "紫萱|Zǐxuān, purple daylily", "靈犀|Língxī, hearts in tune", "九歌|Jiǔgē, Nine Songs (Qu Yuan)", "碧落|Bìluò, the blue heavens", "若曦|Ruòxī, like dawn light", "夢璃|Mènglí, glass of dreams", "星河|Xīnghé, river of stars", "雲霓|Yúnní, clouds and rainbow", "青璃|Qīnglí, azure glass", "月華|Yuèhuá, moonlight", "霜序|Shuāngxù, frost season, autumn", "鏡花|Jìnghuā, flower in the mirror", "千雪|Qiānxuě, a thousand snows", "飛瓊|Fēiqióng, flying jade (a fairy)", "綾華|Línghuá, silk splendor", "沐雲|Mùyún, bathed in clouds", "婉凝|Wǎnníng, gentle and still", "昭華|Zhāohuá, bright years", "落霞|Luòxiá, sunset clouds", "天璇|Tiānxuán, (a Big Dipper star)", "雲舒|Yúnshū, unfurling clouds", "姝月|Shūyuè, lovely moon", "望舒|Wàngshū, goddess who drives the moon", "青黛|Qīngdài, dark-blue brow paint", "洛笙|Luòshēng, reed pipe by the Luo", "弦月|Xiányuè, crescent moon"]
+      m_xianxia: ["長生|Chángshēng, eternal life", "無塵|Wúchén, untouched by dust", "玄策|Xuáncè, mystic strategy", "太初|Tàichū, primordial beginning", "雲霄|Yúnxiāo, the high heavens", "清玄|Qīngxuán, pure mystery", "臨風|Línfēng, facing the wind", "星淵|Xīngyuān, abyss of stars", "九霄|Jiǔxiāo, ninth heaven", "問道|Wèndào, seeking the Dao", "昊天|Hàotiān, vast heaven", "凌雲|Língyún, above the clouds", "玄夜|Xuányè, deep night", "天樞|Tiānshū, (first star of the Big Dipper)", "紫宸|Zǐchén, purple palace of heaven", "蒼梧|Cāngwú, mythical mountain", "歸墟|Guīxū, where all waters return (myth)", "景淵|Jǐngyuān, bright depths", "寒川|Hánchuān, cold river", "青冥|Qīngmíng, azure sky", "星辰|Xīngchén, the stars", "道玄|Dàoxuán, mystery of the Dao", "鶴歸|Hèguī, returning crane", "千秋|Qiānqiū, a thousand autumns", "離淵|Líyuān, rising from the abyss", "滄溟|Cāngmíng, boundless sea", "玄霄|Xuánxiāo, mystic heaven", "夜白|Yèbái, white in the night", "若塵|Ruòchén, humble as dust", "雲崖|Yúnyá, cloud cliff", "扶蘇|Fúsū, flourishing trees"]
+      f_modern: ["雅婷|Yǎtíng, elegant and graceful", "怡君|Yíjūn, cheerful lady", "詩涵|Shīhán, poetic and cultured", "欣妤|Xīnyú, joyful and fair", "子晴|Zǐqíng, sunny", "宜蓁|Yízhēn, lush and fitting", "品妍|Pǐnyán, refined beauty", "語彤|Yǔtóng, warm words", "芊芊|Qiānqiān, lush and green", "筱涵|Xiǎohán, small yet deep", "思妤|Sīyú, thoughtful and fair", "靜宜|Jìngyí, calm and gentle", "佳穎|Jiāyǐng, bright and talented", "心悅|Xīnyuè, joyful heart", "以晴|Yǐqíng, clear skies", "亦菲|Yìfēi, fragrant", "可欣|Kěxīn, delightful", "安琪|Ānqí, peaceful jade", "柔安|Róu'ān, gentle and peaceful", "沛妤|Pèiyú, abundant beauty", "芷晴|Zhǐqíng, herb and sunshine", "羽彤|Yǔtóng, feather and rosy glow", "采潔|Cǎijié, radiant and pure", "宥臻|Yòuzhēn, kind and excellent", "馨予|Xīnyǔ, giving fragrance", "允柔|Yǔnróu, gentle", "恩綺|Ēnqǐ, grace and beauty", "昕妍|Xīnyán, beautiful as dawn", "語恩|Yǔ'ēn, gracious words", "映彤|Yìngtóng, rosy glow", "芮安|Ruì'ān, small and peaceful", "姿穎|Zīyǐng, graceful and clever"]
+      m_modern: ["冠宇|Guànyǔ, best under heaven", "承恩|Chéng'ēn, receiving grace", "宇軒|Yǔxuān, grand and dignified", "柏翰|Bóhàn, cypress and writing brush", "品睿|Pǐnruì, refined and wise", "子豪|Zǐháo, bold and heroic", "宥廷|Yòutíng, tolerant and upright", "彥廷|Yàntíng, talented gentleman", "家豪|Jiāháo, hero of the family", "俊傑|Jùnjié, outstanding", "睿恩|Ruì'ēn, wise and gracious", "立恆|Lìhéng, steadfast", "冠廷|Guàntíng, standing out", "明哲|Míngzhé, wise and sensible", "昱辰|Yùchén, bright morning", "浩然|Hàorán, noble spirit", "博文|Bówén, widely learned", "柏宇|Bóyǔ, cypress and universe", "宸睿|Chénruì, noble wisdom", "定謙|Dìngqiān, steady and humble", "俊宏|Jùnhóng, talented and broad-minded", "建宏|Jiànhóng, building great things", "奕辰|Yìchén, radiant times", "哲瑋|Zhéwěi, wise and precious", "承翰|Chénghàn, heir to letters", "皓宇|Hàoyǔ, bright universe", "睿澤|Ruìzé, wisdom and grace", "彥均|Yànjūn, talented and fair", "思遠|Sīyuǎn, far-sighted", "安澤|Ānzé, peace and grace", "柏睿|Bóruì, steadfast and wise"]
+      f1: ["婉|Wǎn, gentle", "清|Qīng, clear", "若|Ruò, as if", "素|Sù, plain, pure", "疏|Shū, sparse, airy", "映|Yìng, reflecting", "沐|Mù, bathed", "晚|Wǎn, evening", "初|Chū, first", "凝|Níng, still", "靜|Jìng, serene", "書|Shū, books", "詩|Shī, poetry", "語|Yǔ, words", "念|Niàn, remembering", "知|Zhī, knowing", "采|Cǎi, gathering", "綺|Qǐ, silk, lovely", "錦|Jǐn, brocade", "瑤|Yáo, jade", "星|Xīng, star", "惜|Xī, cherishing", "微|Wēi, subtle", "芷|Zhǐ, angelica herb", "聽|Tīng, listening", "暮|Mù, dusk", "挽|Wǎn, holding", "南|Nán, south", "晴|Qíng, clear sky", "如|Rú, like", "憶|Yì, memory"]
+      f2: ["歌|gē, song", "雪|xuě, snow", "煙|yān, mist", "霜|shuāng, frost", "月|yuè, moon", "寧|níng, peace", "漪|yī, ripples", "蘭|lán, orchid", "薇|wēi, fern, rose", "音|yīn, sound", "菱|líng, water chestnut", "竹|zhú, bamboo", "嵐|lán, mountain mist", "霞|xiá, rosy clouds", "柔|róu, soft", "華|huá, splendor", "卿|qīng, dear one", "衣|yī, robe", "舒|shū, at ease", "茵|yīn, green grass", "瑾|jǐn, fine jade", "汐|xī, evening tide", "棠|táng, crabapple", "鳶|yuān, kite bird", "琴|qín, zither", "鈴|líng, bell", "心|xīn, heart", "顏|yán, face", "蓮|lián, lotus", "璃|lí, glass", "簫|xiāo, flute", "鸞|luán, phoenix"]
+      m1: ["景|Jǐng, bright view", "子|Zǐ, master", "懷|Huái, embracing", "修|Xiū, cultivating", "明|Míng, bright", "承|Chéng, inheriting", "文|Wén, letters", "長|Cháng, long", "思|Sī, thinking", "致|Zhì, reaching", "君|Jūn, gentleman", "墨|Mò, ink", "臨|Lín, facing", "慕|Mù, admiring", "鶴|Hè, crane", "弘|Hóng, broad", "逸|Yì, free, unbound", "天|Tiān, heaven", "松|Sōng, pine", "少|Shào, young", "硯|Yàn, inkstone", "玄|Xuán, mystic", "凌|Líng, soaring", "北|Běi, north", "青|Qīng, azure", "劍|Jiàn, sword", "雲|Yún, cloud", "沉|Chén, calm, deep", "聞|Wén, hearing", "蒼|Cāng, deep blue", "問|Wèn, asking", "御|Yù, commanding"]
+      m2: ["行|xíng, walking", "衡|héng, balance", "遠|yuǎn, far", "軒|xuān, lofty", "澤|zé, grace", "淵|yuān, deep waters", "齊|qí, equal", "舟|zhōu, boat", "白|bái, white", "川|chuān, river", "風|fēng, wind", "塵|chén, dust", "安|ān, peace", "辰|chén, stars, time", "岳|yuè, mountain", "霄|xiāo, sky", "庭|tíng, court", "珩|héng, jade pendant", "野|yě, wilds", "策|cè, strategy", "衍|yǎn, flowing", "宸|chén, palace", "毅|yì, resolute", "臣|chén, minister", "嶼|yǔ, islet", "鈞|jūn, weighty", "言|yán, words", "寒|hán, cold", "瀾|lán, great waves", "曜|yào, radiance", "桓|huán, stately", "戈|gē, halberd"]
+      fs: ["雪|Xuě, snow", "晴|Qíng, clear sky", "瑤|Yáo, jade", "嫣|Yān, lovely smile", "薇|Wēi, rose", "漪|Yī, ripples", "婉|Wǎn, gentle", "寧|Níng, peace", "霜|Shuāng, frost", "綾|Líng, silk", "蓉|Róng, hibiscus", "嵐|Lán, mountain mist", "霓|Ní, rainbow", "瑾|Jǐn, fine jade", "琴|Qín, zither", "鳶|Yuān, kite bird", "蘭|Lán, orchid", "棠|Táng, crabapple", "汐|Xī, evening tide", "茵|Yīn, green grass", "箏|Zhēng, zither", "蓮|Lián, lotus", "月|Yuè, moon", "菱|Líng, water chestnut", "筠|Yún, bamboo", "嬋|Chán, moon maiden", "歌|Gē, song", "柔|Róu, soft", "璃|Lí, glass", "霞|Xiá, rosy clouds", "黛|Dài, brow ink", "萱|Xuān, daylily"]
+      ms: ["昊|Hào, vast sky", "衍|Yǎn, flowing", "珩|Héng, jade pendant", "淵|Yuān, deep waters", "辰|Chén, stars", "澈|Chè, clear", "驍|Xiāo, valiant", "翊|Yì, wings, to aid", "霄|Xiāo, sky", "赫|Hè, illustrious", "謙|Qiān, humble", "塵|Chén, dust", "瀾|Lán, great waves", "硯|Yàn, inkstone", "逸|Yì, free", "錚|Zhēng, clanging metal", "鈞|Jūn, weighty", "恆|Héng, constant", "岳|Yuè, mountain", "嶼|Yǔ, islet", "曜|Yào, radiance", "墨|Mò, ink", "策|Cè, strategy", "遙|Yáo, distant", "煜|Yù, blazing", "晟|Shèng, bright", "川|Chuān, river", "楓|Fēng, maple", "弈|Yì, chess", "寒|Hán, cold", "燁|Yè, brilliant", "劍|Jiàn, sword"]
+    zh-tw:
+      surname: ["李", "王", "張", "劉", "陳", "楊", "黃", "趙", "周", "吳", "徐", "孫", "林", "何", "高", "郭", "馬", "羅", "梁", "宋", "鄭", "謝", "韓", "唐", "馮", "許", "鄧", "蕭", "沈", "蘇", "葉", "程", "江", "顧", "柳", "白", "秦", "陸", "姜", "沐", "雲", "夏", "溫", "方", "魏", "季", "傅", "段", "薛", "崔", "盧", "喬", "凌", "蔣", "易", "姚", "嚴", "齊", "霍", "楚", "燕", "洛", "莫", "寧", "花", "鍾", "孟", "袁", "邱", "潘", "簡", "蔡", "洪", "游", "曹", "賀"]
+      csurname: ["歐陽", "上官", "慕容", "司馬", "諸葛", "東方", "南宮", "西門", "令狐", "獨孤", "皇甫", "夏侯", "公孫", "長孫", "宇文", "軒轅", "端木", "尉遲", "司徒", "司空", "百里", "呼延", "納蘭", "鍾離", "澹臺", "聞人", "拓跋", "赫連", "太史", "東郭", "公冶", "申屠"]
+      f_classical: ["清歌|清亮的歌聲", "婉清|溫婉清雅", "沐晴|沐浴在晴光裡", "若雪|如雪般潔白", "語嫣|言語溫柔、笑容美好", "靜姝|嫻靜美好的女子", "婉兮|出自《詩經》, 溫柔美好", "疏影|梅花疏淡的枝影", "詩韻|詩的韻律", "映月|映照明月", "芷若|白芷與杜若兩種香草", "蘭心|蕙質蘭心, 心地高雅", "采薇|出自《詩經》〈采薇〉", "晚吟|傍晚低聲吟詠", "漪蘭|水波與蘭花", "書瑤|書香如美玉", "瑾瑜|美玉, 比喻美德", "知意|懂得心意", "念慈|心懷慈愛", "月嬋|月中仙子", "雲裳|以雲為衣裳", "如煙|如輕煙般飄渺", "素心|純淨樸素的心", "清漪|清澈的水波", "南枝|向陽先開的梅枝", "聽雨|靜聽雨聲", "暮雪|黃昏時的雪", "初晴|雨後初晴", "錦瑟|出自李商隱〈錦瑟〉", "挽月|挽住明月", "綺羅|華美的絲織品", "菡萏|含苞的荷花", "凝香|香氣凝聚不散"]
+      m_classical: ["景行|出自《詩經》「景行行止」, 德行高尚", "子衿|出自《詩經》「青青子衿」", "懷瑾|懷瑾握瑜, 品德高潔", "修遠|出自屈原「路漫漫其修遠兮」", "明軒|光明軒昂", "承澤|承受恩澤", "文淵|學問淵博", "思齊|見賢思齊", "致遠|寧靜致遠", "君澤|君子的恩澤", "雲起|出自王維「坐看雲起時」", "硯舟|硯台與小舟, 文人氣息", "墨白|黑白分明", "臨淵|如臨深淵, 處事謹慎", "慕白|仰慕李白", "淮安|淮水安寧", "鶴軒|仙鶴與軒亭", "景明|出自〈岳陽樓記〉「春和景明」", "弘毅|出自《論語》「士不可以不弘毅」", "知行|知行合一", "逸塵|超脫塵世", "清晏|海清河晏, 天下太平", "懷遠|胸懷遠大", "彥博|博學的賢士", "子瞻|蘇軾的字, 有遠望之意", "遠山|遠方的青山", "松年|如松長青", "蘊之|內蘊深厚", "長卿|長久的賢卿", "謹言|謹慎言行", "少陵|杜甫自號少陵野老"]
+      f_wuxia: ["飛燕|輕盈如飛燕", "紅綃|紅色薄綢", "霜華|霜的光華", "冷月|清冷的月亮", "寒煙|寒冷的煙霧", "青鸞|傳說中的青色神鳥", "落英|飄落的花瓣", "驚鴻|翩若驚鴻, 身姿輕盈", "素衣|一身素衣", "映雪|雪光映照", "飛霜|飛揚的霜", "紫鳶|紫色的鳶鳥", "凌波|凌波微步, 步履輕盈", "曉霜|清晨的霜", "翠羽|翠鳥的羽毛", "秋水|秋水般明澈, 也指寶劍", "弄影|花影搖曳", "雪鴻|雪中飛鴻", "飄絮|柳絮飄飛", "綠蘿|綠色藤蘿", "紅拂|唐傳奇女俠紅拂女", "晚晴|傍晚放晴", "蘅蕪|香草名", "暗香|梅花的幽香", "霓裳|彩虹般的衣裳", "白蘋|水中的白色小花", "清霜|清冷的霜", "無瑕|白璧無瑕", "寒梅|寒冬的梅花", "琴心|琴音般的心", "絳雪|紅色的雪"]
+      m_wuxia: ["破軍|星名, 破敵之軍", "長風|長風破浪", "天行|天行健, 自強不息", "無忌|無所畏忌", "孤鴻|獨飛的鴻雁", "劍鳴|寶劍長鳴", "寒山|寒冷的山", "滄海|蒼茫大海", "嘯天|長嘯於天", "凌霄|直上雲霄", "飛白|書法的飛白筆法", "問天|仰天而問", "逍遙|逍遙自在", "千山|千重山嶺", "鐵衣|鐵甲戰衣", "朔風|北方的寒風", "蒼瀾|蒼色的波瀾", "御風|駕馭長風", "劍心|劍客之心", "雲天|雲霄天際", "行舟|前行的小舟", "不悔|無怨無悔", "殘陽|夕陽餘暉", "少白|白衣少年", "傲天|傲視蒼天", "聽濤|聆聽濤聲", "沉舟|破釜沉舟的決心", "秋白|秋天般潔白", "北辰|北極星", "獨行|獨自前行", "驚濤|驚人的巨浪", "飲冰|出自《莊子》, 內心堅定"]
+      f_xianxia: ["扶搖|出自《莊子》「扶搖直上」", "清歡|出自蘇軾「人間有味是清歡」", "瑤光|北斗第七星", "雲汐|雲與潮汐", "星闌|星辰將盡的夜", "紫萱|紫色萱草", "靈犀|心有靈犀一點通", "九歌|屈原〈九歌〉", "碧落|天上, 青天", "若曦|如晨曦般明亮", "夢璃|夢中的琉璃", "星河|銀河", "雲霓|雲彩與虹霓", "青璃|青色琉璃", "月華|月亮的光華", "霜序|秋天的雅稱", "鏡花|鏡中之花", "千雪|千重白雪", "飛瓊|仙女許飛瓊之名", "綾華|綾羅的光華", "沐雲|沐浴雲間", "婉凝|溫婉凝靜", "昭華|美好的年華", "落霞|落日的彩霞", "天璇|北斗第二星", "雲舒|雲卷雲舒, 從容自在", "姝月|美麗的月", "望舒|神話中為月亮駕車的女神", "青黛|青黑色的眉黛", "洛笙|洛水畔的笙樂", "弦月|弦月, 上弦下弦"]
+      m_xianxia: ["長生|長生不老", "無塵|不染塵埃", "玄策|玄妙的謀略", "太初|天地之始", "雲霄|高空", "清玄|清靜玄妙", "臨風|玉樹臨風", "星淵|星辰深淵", "九霄|九重天", "問道|求問大道", "昊天|廣大的天", "凌雲|凌雲壯志", "玄夜|幽深之夜", "天樞|北斗第一星", "紫宸|帝王居所, 紫微星", "蒼梧|傳說中的仙山", "歸墟|傳說中眾水歸處", "景淵|光明而深遠", "寒川|寒冷的河川", "青冥|青天", "星辰|星星", "道玄|大道玄妙", "鶴歸|仙鶴歸來", "千秋|千秋萬世", "離淵|躍出深淵", "滄溟|蒼茫大海", "玄霄|玄妙高天", "夜白|夜色中的一抹白", "若塵|如塵般淡泊", "雲崖|雲間的山崖", "扶蘇|出自《詩經》, 枝葉茂盛"]
+      f_modern: ["雅婷|優雅亭亭", "怡君|和悅的女子", "詩涵|富有詩意與涵養", "欣妤|欣喜美好", "子晴|晴朗開朗", "宜蓁|草木茂盛, 和順", "品妍|有品味又美麗", "語彤|言語溫暖如彤霞", "芊芊|草木茂盛", "筱涵|小巧而有涵養", "思妤|心思美好", "靜宜|嫻靜合宜", "佳穎|美好且聰穎", "心悅|心中喜悅", "以晴|以晴朗為名", "亦菲|芬芳美好", "可欣|令人欣喜", "安琪|平安美玉", "柔安|溫柔平安", "沛妤|充沛美好", "芷晴|香草與晴天", "羽彤|羽毛與彤霞", "采潔|光采純潔", "宥臻|寬容又臻於美好", "馨予|給予馨香", "允柔|允和溫柔", "恩綺|恩典與綺麗", "昕妍|黎明般美麗", "語恩|溫暖的話語", "映彤|映照彤霞", "芮安|小巧平安", "姿穎|姿態優雅又聰穎"]
+      m_modern: ["冠宇|冠絕寰宇", "承恩|承受恩典", "宇軒|器宇軒昂", "柏翰|松柏與翰墨", "品睿|品格與睿智", "子豪|豪氣干雲", "宥廷|寬厚正直", "彥廷|才德兼備之士", "家豪|家中豪傑", "俊傑|才智出眾", "睿恩|睿智與恩典", "立恆|立志恆久", "冠廷|出類拔萃", "明哲|明智通達", "昱辰|光明的時辰", "浩然|浩然正氣", "博文|博學多文", "柏宇|松柏與宇宙", "宸睿|高貴的睿智", "定謙|沉穩謙和", "俊宏|才俊宏大", "建宏|建立宏業", "奕辰|神采奕奕", "哲瑋|睿智如美玉", "承翰|承接翰墨", "皓宇|光明的寰宇", "睿澤|睿智與恩澤", "彥均|才俊又公允", "思遠|思慮深遠", "安澤|平安恩澤", "柏睿|如松柏堅毅、睿智"]
+      f1: ["婉|溫婉", "清|清澈", "若|如同", "素|素淨", "疏|疏朗", "映|映照", "沐|沐浴", "晚|傍晚", "初|初始", "凝|凝定", "靜|安靜", "書|書香", "詩|詩意", "語|話語", "念|思念", "知|知曉", "采|採擷", "綺|綺麗", "錦|錦繡", "瑤|美玉", "星|星辰", "惜|珍惜", "微|細微", "芷|白芷香草", "聽|聆聽", "暮|暮色", "挽|挽留", "南|南方", "晴|晴天", "如|如同", "憶|回憶"]
+      f2: ["歌|歌聲", "雪|白雪", "煙|輕煙", "霜|清霜", "月|明月", "寧|安寧", "漪|漣漪", "蘭|蘭花", "薇|薔薇", "音|樂音", "菱|菱花", "竹|翠竹", "嵐|山嵐", "霞|彩霞", "柔|溫柔", "華|光華", "卿|卿卿", "衣|衣裳", "舒|舒展", "茵|綠茵", "瑾|美玉", "汐|潮汐", "棠|海棠", "鳶|紙鳶", "琴|古琴", "鈴|鈴音", "心|心意", "顏|容顏", "蓮|蓮花", "璃|琉璃", "簫|洞簫", "鸞|青鸞"]
+      m1: ["景|景色光明", "子|君子", "懷|胸懷", "修|修身", "明|光明", "承|承接", "文|文采", "長|長久", "思|思慮", "致|達致", "君|君子", "墨|翰墨", "臨|面臨", "慕|仰慕", "鶴|仙鶴", "弘|弘大", "逸|飄逸", "天|天空", "松|青松", "少|少年", "硯|硯台", "玄|玄妙", "凌|凌駕", "北|北方", "青|青色", "劍|寶劍", "雲|雲霄", "沉|沉穩", "聞|博聞", "蒼|蒼穹", "問|問道", "御|駕御"]
+      m2: ["行|行走", "衡|權衡", "遠|遠方", "軒|軒昂", "澤|恩澤", "淵|深淵", "齊|見賢思齊", "舟|扁舟", "白|潔白", "川|山川", "風|長風", "塵|紅塵", "安|平安", "辰|星辰", "岳|山岳", "霄|雲霄", "庭|庭院", "珩|佩玉", "野|原野", "策|謀策", "衍|繁衍", "宸|紫宸", "毅|堅毅", "臣|良臣", "嶼|島嶼", "鈞|千鈞", "言|言語", "寒|清寒", "瀾|波瀾", "曜|光曜", "桓|桓桓威武", "戈|干戈"]
+      fs: ["雪|白雪", "晴|晴天", "瑤|美玉", "嫣|嫣然一笑", "薇|薔薇", "漪|漣漪", "婉|溫婉", "寧|安寧", "霜|清霜", "綾|綾羅", "蓉|芙蓉", "嵐|山嵐", "霓|虹霓", "瑾|美玉", "琴|古琴", "鳶|紙鳶", "蘭|蘭花", "棠|海棠", "汐|潮汐", "茵|綠茵", "箏|古箏", "蓮|蓮花", "月|明月", "菱|菱花", "筠|青竹", "嬋|嬋娟", "歌|歌聲", "柔|溫柔", "璃|琉璃", "霞|彩霞", "黛|眉黛", "萱|萱草"]
+      ms: ["昊|昊天", "衍|繁衍", "珩|佩玉", "淵|深淵", "辰|星辰", "澈|清澈", "驍|驍勇", "翊|輔翊", "霄|雲霄", "赫|顯赫", "謙|謙和", "塵|紅塵", "瀾|波瀾", "硯|硯台", "逸|飄逸", "錚|錚錚鐵骨", "鈞|千鈞", "恆|恆久", "岳|山岳", "嶼|島嶼", "曜|光曜", "墨|翰墨", "策|謀策", "遙|遙遠", "煜|煜煜生輝", "晟|光明興盛", "川|山川", "楓|楓樹", "弈|對弈", "寒|清寒", "燁|光燁", "劍|寶劍"]
+    ja:
+      surname: ["李", "王", "張", "劉", "陳", "楊", "黃", "趙", "周", "吳", "徐", "孫", "林", "何", "高", "郭", "馬", "羅", "梁", "宋", "鄭", "謝", "韓", "唐", "馮", "許", "鄧", "蕭", "沈", "蘇", "葉", "程", "江", "顧", "柳", "白", "秦", "陸", "姜", "沐", "雲", "夏", "溫", "方", "魏", "季", "傅", "段", "薛", "崔", "盧", "喬", "凌", "蔣", "易", "姚", "嚴", "齊", "霍", "楚", "燕", "洛", "莫", "寧", "花", "鍾", "孟", "袁", "邱", "潘", "簡", "蔡", "洪", "游", "曹", "賀"]
+      csurname: ["歐陽", "上官", "慕容", "司馬", "諸葛", "東方", "南宮", "西門", "令狐", "獨孤", "皇甫", "夏侯", "公孫", "長孫", "宇文", "軒轅", "端木", "尉遲", "司徒", "司空", "百里", "呼延", "納蘭", "鍾離", "澹臺", "聞人", "拓跋", "赫連", "太史", "東郭", "公冶", "申屠"]
+      f_classical: ["清歌|澄んだ歌声", "婉清|穏やかで清らか", "沐晴|晴れの光を浴びる", "若雪|雪のように白い", "語嫣|言葉やさしく笑顔が美しい", "靜姝|しとやかな美人", "婉兮|『詩経』より、しとやか", "疏影|梅のまばらな影", "詩韻|詩の響き", "映月|月を映す", "芷若|二つの香草", "蘭心|蘭のように気高い心", "采薇|『詩経』「采薇」より", "晚吟|夕べの吟詠", "漪蘭|さざ波と蘭", "書瑤|書と美しい玉", "瑾瑜|美しい玉、美徳のたとえ", "知意|心を知る人", "念慈|慈しみを思う", "月嬋|月の仙女", "雲裳|雲の衣", "如煙|霞のように淡い", "素心|素直で清らかな心", "清漪|澄んださざ波", "南枝|南向きの梅の枝", "聽雨|雨音を聴く", "暮雪|夕暮れの雪", "初晴|雨上がりの晴れ", "錦瑟|李商隠「錦瑟」より", "挽月|月を引き留める", "綺羅|美しい絹", "菡萏|蓮のつぼみ", "凝香|香りがとどまる"]
+      m_classical: ["景行|『詩経』より、立派な行い", "子衿|『詩経』「青青たる子が衿」より", "懷瑾|美徳を胸に抱く", "修遠|屈原の詩より、遥かな道", "明軒|明るく堂々とした", "承澤|恵みを受け継ぐ", "文淵|学識が深い", "思齊|賢人を見習う", "致遠|遠くに至る", "君澤|君子の恵み", "雲起|王維の詩より、雲の湧く時", "硯舟|硯と舟、文人の趣", "墨白|墨と白", "臨淵|深い淵に臨むように慎重", "慕白|李白を慕う", "淮安|淮河の安らぎ", "鶴軒|鶴と楼閣", "景明|范仲淹「春和景明」より", "弘毅|『論語』より、度量が広く意志が強い", "知行|知と行いの一致", "逸塵|俗世を超える", "清晏|天下泰平", "懷遠|遠大な志", "彥博|博学な賢士", "子瞻|蘇軾の字、遠くを望む", "遠山|遠くの山", "松年|松のように長寿", "蘊之|内に秘めた深み", "長卿|長く栄える賢臣", "謹言|言葉を慎む", "少陵|杜甫の号より"]
+      f_wuxia: ["飛燕|飛ぶツバメ", "紅綃|紅の薄絹", "霜華|霜の輝き", "冷月|冷たい月", "寒煙|冷たい霞", "青鸞|青い霊鳥", "落英|散る花びら", "驚鴻|驚いた白鳥のように軽やか", "素衣|白い衣", "映雪|雪に映える", "飛霜|舞う霜", "紫鳶|紫の鳶", "凌波|波の上を歩く", "曉霜|朝の霜", "翠羽|カワセミの羽", "秋水|秋の水のように澄む、名剣の意も", "弄影|影と戯れる", "雪鴻|雪の中の雁", "飄絮|舞う柳絮", "綠蘿|緑のつる", "紅拂|唐代伝奇の女侠", "晚晴|夕晴れ", "蘅蕪|香草の名", "暗香|梅のほのかな香り", "霓裳|虹の衣", "白蘋|水辺の白い花", "清霜|清らかな霜", "無瑕|傷ひとつない", "寒梅|寒梅", "琴心|琴の心", "絳雪|紅の雪"]
+      m_wuxia: ["破軍|破軍星", "長風|遥かに吹く風", "天行|天の運行", "無忌|恐れを知らない", "孤鴻|孤独な雁", "劍鳴|剣が鳴る", "寒山|寒い山", "滄海|大海原", "嘯天|天に吠える", "凌霄|天空を凌ぐ", "飛白|書道の飛白", "問天|天に問う", "逍遙|自由気まま", "千山|千の山", "鐵衣|鉄のよろい", "朔風|北風", "蒼瀾|青い大波", "御風|風に乗る", "劍心|剣の心", "雲天|雲の空", "行舟|進む舟", "不悔|悔いなし", "殘陽|夕日", "少白|白衣の若者", "傲天|天をも恐れぬ", "聽濤|波音を聴く", "沉舟|背水の陣の覚悟", "秋白|秋の白", "北辰|北極星", "獨行|独りゆく", "驚濤|荒れ狂う波", "飲冰|『荘子』より、志を守る"]
+      f_xianxia: ["扶搖|『荘子』より、つむじ風に乗って昇る", "清歡|蘇軾の詩より、ささやかな喜び", "瑤光|北斗七星の第七星", "雲汐|雲と潮", "星闌|星の残る夜明け前", "紫萱|紫のカンゾウ", "靈犀|心が通じ合う", "九歌|屈原「九歌」より", "碧落|天上界", "若曦|朝の光のよう", "夢璃|夢の瑠璃", "星河|天の川", "雲霓|雲と虹", "青璃|青い瑠璃", "月華|月の光", "霜序|秋の雅称", "鏡花|鏡の花", "千雪|千の雪", "飛瓊|仙女の名", "綾華|綾絹の輝き", "沐雲|雲を浴びる", "婉凝|しとやかで静か", "昭華|輝く年月", "落霞|夕焼け雲", "天璇|北斗七星の第二星", "雲舒|雲がのびやかに広がる", "姝月|美しい月", "望舒|月の御者の女神", "青黛|青い眉墨", "洛笙|洛水の笙の音", "弦月|弓張月"]
+      m_xianxia: ["長生|不老長生", "無塵|塵ひとつない", "玄策|玄妙なる策", "太初|天地の始まり", "雲霄|高い空", "清玄|清らかで玄妙", "臨風|風に臨む", "星淵|星の淵", "九霄|九重の天", "問道|道を問う", "昊天|広大な天", "凌雲|雲を凌ぐ", "玄夜|深い夜", "天樞|北斗七星の第一星", "紫宸|天帝の宮", "蒼梧|伝説の山", "歸墟|伝説の海の果て", "景淵|明るく深い", "寒川|冷たい川", "青冥|青空", "星辰|星々", "道玄|道の玄妙", "鶴歸|鶴が帰る", "千秋|千年", "離淵|淵を離れる", "滄溟|果てしない海", "玄霄|玄妙なる天", "夜白|夜の白", "若塵|塵のように淡い", "雲崖|雲の崖", "扶蘇|『詩経』より、茂る木"]
+      f_modern: ["雅婷|上品でしなやか", "怡君|和やかな人", "詩涵|詩情と教養", "欣妤|喜びに満ちて美しい", "子晴|晴れやか", "宜蓁|草木が茂る", "品妍|品があって美しい", "語彤|言葉が温かい", "芊芊|草が茂る", "筱涵|小さくても奥深い", "思妤|思いやりがあって美しい", "靜宜|落ち着いて穏やか", "佳穎|優れて聡明", "心悅|喜びの心", "以晴|晴れやかに", "亦菲|香り高い", "可欣|喜ばしい", "安琪|安らかな玉", "柔安|やさしく安らか", "沛妤|豊かで美しい", "芷晴|香草と晴れ", "羽彤|羽と紅", "采潔|輝いて清らか", "宥臻|寛容で優れている", "馨予|香りを贈る", "允柔|穏やかでやさしい", "恩綺|恵みと美しさ", "昕妍|夜明けのように美しい", "語恩|恵みの言葉", "映彤|紅の映え", "芮安|小さく安らか", "姿穎|優雅で聡明"]
+      m_modern: ["冠宇|天下一", "承恩|恵みを受ける", "宇軒|堂々としている", "柏翰|柏と筆", "品睿|品格と叡智", "子豪|豪快", "宥廷|寛大で正直", "彥廷|才徳ある人", "家豪|家の英傑", "俊傑|傑出した人", "睿恩|叡智と恵み", "立恆|志を貫く", "冠廷|抜きん出る", "明哲|賢明", "昱辰|明るい朝", "浩然|浩然の気", "博文|博学", "柏宇|柏と宇宙", "宸睿|気高い叡智", "定謙|落ち着いて謙虚", "俊宏|才知に富み度量が広い", "建宏|大業を築く", "奕辰|輝く時", "哲瑋|賢く玉のように", "承翰|文を受け継ぐ", "皓宇|明るい宇宙", "睿澤|叡智と恵み", "彥均|才があり公正", "思遠|遠くを思う", "安澤|安らかな恵み", "柏睿|柏のように強く賢い"]
+      f1: ["婉|しとやか", "清|清らか", "若|〜のような", "素|素朴で清い", "疏|まばらで軽やか", "映|映す", "沐|浴びる", "晚|夕べ", "初|はじめ", "凝|凝る、静か", "靜|静か", "書|書", "詩|詩", "語|言葉", "念|思う", "知|知る", "采|摘む", "綺|美しい絹", "錦|錦", "瑤|美しい玉", "星|星", "惜|いつくしむ", "微|かすか", "芷|香草", "聽|聴く", "暮|夕暮れ", "挽|引き留める", "南|南", "晴|晴れ", "如|〜のごとく", "憶|思い出"]
+      f2: ["歌|歌", "雪|雪", "煙|霞", "霜|霜", "月|月", "寧|安らぎ", "漪|さざ波", "蘭|蘭", "薇|バラ", "音|音", "菱|菱", "竹|竹", "嵐|山の霞", "霞|朝焼け雲", "柔|やわらか", "華|輝き", "卿|いとしい人", "衣|衣", "舒|のびやか", "茵|緑の草", "瑾|美しい玉", "汐|夕潮", "棠|海棠", "鳶|鳶", "琴|琴", "鈴|鈴", "心|心", "顏|顔", "蓮|蓮", "璃|瑠璃", "簫|簫の笛", "鸞|霊鳥"]
+      m1: ["景|明るい景色", "子|君子", "懷|抱く", "修|修める", "明|明るい", "承|受け継ぐ", "文|文", "長|長い", "思|思う", "致|至る", "君|君子", "墨|墨", "臨|臨む", "慕|慕う", "鶴|鶴", "弘|広い", "逸|自由", "天|天", "松|松", "少|若い", "硯|硯", "玄|玄妙", "凌|凌ぐ", "北|北", "青|青", "劍|剣", "雲|雲", "沉|落ち着いた", "聞|聞く", "蒼|蒼", "問|問う", "御|御する"]
+      m2: ["行|行く", "衡|はかり", "遠|遥か", "軒|気高い", "澤|恵み", "淵|淵", "齊|ととのう", "舟|舟", "白|白", "川|川", "風|風", "塵|塵", "安|安らぎ", "辰|星", "岳|山", "霄|空", "庭|庭", "珩|佩玉", "野|野", "策|策", "衍|広がる", "宸|宮殿", "毅|強い意志", "臣|臣", "嶼|小島", "鈞|重み", "言|言葉", "寒|寒さ", "瀾|大波", "曜|輝き", "桓|威厳", "戈|矛"]
+      fs: ["雪|雪", "晴|晴れ", "瑤|美しい玉", "嫣|あでやかな笑み", "薇|バラ", "漪|さざ波", "婉|しとやか", "寧|安らぎ", "霜|霜", "綾|綾絹", "蓉|芙蓉", "嵐|山の霞", "霓|虹", "瑾|美しい玉", "琴|琴", "鳶|鳶", "蘭|蘭", "棠|海棠", "汐|夕潮", "茵|緑の草", "箏|箏", "蓮|蓮", "月|月", "菱|菱", "筠|竹", "嬋|月の仙女", "歌|歌", "柔|やわらか", "璃|瑠璃", "霞|朝焼け雲", "黛|眉墨", "萱|カンゾウ"]
+      ms: ["昊|広い空", "衍|広がる", "珩|佩玉", "淵|淵", "辰|星", "澈|澄んだ", "驍|勇猛", "翊|翼", "霄|空", "赫|輝かしい", "謙|謙虚", "塵|塵", "瀾|大波", "硯|硯", "逸|自由", "錚|金属の響き", "鈞|重み", "恆|恒久", "岳|山", "嶼|小島", "曜|輝き", "墨|墨", "策|策", "遙|遥か", "煜|輝く", "晟|明るく盛ん", "川|川", "楓|楓", "弈|碁", "寒|寒さ", "燁|まばゆい", "劍|剣"]
+about:
+  - h: {en: "How Chinese Given Names Are Chosen", zh-tw: "中文名字怎麼取", ja: "中国の名前のつけ方"}
+    p:
+      en: "A Chinese name puts the surname first, usually one character (Lǐ, Wáng, Lín) and occasionally two (Ōuyáng, Shàngguān), followed by a given name of one or two characters. Parents pick characters for their meaning, often a virtue, a natural image or a line from classical poetry such as the Book of Songs or Qu Yuan, and they also listen to the sound: a mix of tones reads more smoothly than three syllables in the same tone, and characters that sound like unlucky words are avoided.\n\nClassical (古風) names lean on soft imagery like rain, snow, the moon, orchids and jade. Wuxia names sound sharper, with wind, swords, frost and lone swans, and often carry compound surnames like Mùróng or Dúgū. Xianxia names reach for the sky: stars, clouds, the Dao and the nine heavens. Modern names are simpler and are what you would meet in an office in Taipei today."
+      zh-tw: "中文名字是姓在前, 多半是一個字 ( 李、王、林 ), 少數是複姓 ( 歐陽、上官 ), 後面接一到兩個字的名. 取名時先看字義, 常用品德、自然景物, 或出自《詩經》、《楚辭》、唐詩宋詞的句子; 再聽讀音, 平仄錯開比三個字同一聲調好唸, 也要避開諧音不好的組合.\n\n古風名字常用雨、雪、月、蘭、玉這類柔和的意象; 武俠名字比較俐落, 多用風、劍、霜、孤鴻, 也常搭配慕容、獨孤等複姓; 仙俠名字則往天上走: 星辰、雲霄、大道、九天. 現代名字就是今天在台灣常見的名字, 像雅婷、冠宇."
+      ja: "中国の名前は姓が先で、多くは一字 ( 李・王・林 )、まれに二字の複姓 ( 欧陽・上官 ) です. その後に一字か二字の名が続きます. 名前の字は意味で選ばれ、徳目や自然の景色、『詩経』や屈原などの古典の一節から取ることもよくあります. 音の響きも大切で、声調が同じ字ばかりにならないようにし、縁起の悪い言葉に聞こえる組み合わせは避けます.\n\n古風の名前は雨・雪・月・蘭・玉などのやわらかなイメージ、武侠は風・剣・霜・孤高の鳥などの鋭い響きで、慕容や独孤といった複姓もよく使われます. 仙侠は星・雲・道・九天など天上のイメージ. 現代の名前は今の台湾でよく見かける名前です."
+  - h: {en: "Using These Names for Novel and Game Characters", zh-tw: "幫小說角色取名字", ja: "小説やゲームのキャラ名に使うには"}
+    p:
+      en: "Pick the style that matches your story, then generate a few batches and lock the names that feel right. Give the hero and the rival different sounds and imagery so readers can tell them apart at a glance: a soft 婉 or 雪 for one, a hard 劍 or 霜 for the other. Compound surnames instantly suggest an old noble or martial family.\n\nEach name shows its meaning underneath, so you can match it to the character's personality or fate, or switch to single-character given names for a terse, old-fashioned feel."
+      zh-tw: "先選符合故事背景的風格, 多換幾批, 把有感覺的名字鎖住. 主角和對手的名字最好讀音、意象都不一樣, 讀者一看就分得出來: 一個用婉、雪這種柔和的字, 另一個用劍、霜這類冷硬的字. 複姓很適合世家大族或武林門派.\n\n每個名字下面都有意思, 可以配合角色的個性或命運來挑; 想要簡潔、古老一點的感覺, 就改成單名."
+      ja: "物語に合うスタイルを選び、何度か作り直して気に入った名前をロックしましょう. 主人公とライバルは音もイメージも違う名前にすると読者が区別しやすくなります. たとえば一方は婉・雪のようなやわらかい字、もう一方は剣・霜のような硬い字. 複姓は名門の一族や武門の家柄を感じさせます.\n\n名前の下に意味が出るので、キャラの性格や運命に合わせて選べます. 簡潔で古めかしい雰囲気にしたいときは一字名に切り替えてください."
+faq:
+  - q: {en: "Are these real Chinese names?", zh-tw: "這些是真的會用的名字嗎?", ja: "これは実際にある名前ですか?"}
+    a:
+      en: "The surnames are real, and the modern names are common in Taiwan today. Classical, wuxia and xianxia names are built from characters and phrases with good meanings, so they suit stories and games; some would be unusual for a real child, just as fantasy names are in English."
+      zh-tw: "姓氏都是真的, 現代名字也是台灣常見的名字. 古風、武俠、仙俠名字是用字義好的字和詞組成的, 很適合小說和遊戲, 但有些拿來當真實的名字會有點特別, 就像小說人物的名字一樣."
+      ja: "姓はすべて実在のもので、現代の名前は今の台湾でよく使われる名前です. 古風・武侠・仙侠の名前は良い意味の字や言葉から作っているので、小説やゲームに向いていますが、実際の人名としては珍しいものもあります."
+  - q: {en: "Can I use one as my own Chinese name?", zh-tw: "可以拿來當自己的中文名字嗎?", ja: "自分の中国語名にしてもいいですか?"}
+    a:
+      en: "You can use the generator for ideas, but for a name you will carry for years, ask a native speaker to check how it sounds with your surname and in your local dialect, since a few combinations can form unlucky homophones. Choosing a surname close to the sound of your family name is a common approach."
+      zh-tw: "可以先拿來找靈感, 但要長期使用的名字, 最好請身邊的人唸唸看, 確認和姓氏連起來沒有不好的諧音, 台語、粵語唸起來也沒問題. 正式取名還可以再考慮筆畫和家族的字輩."
+      ja: "アイデア探しに使えますが、長く使う名前にするなら、中国語のネイティブに姓とつなげた響きを確認してもらいましょう. 組み合わせによっては縁起の悪い言葉に聞こえることがあります."
+  - q: {en: "What is the difference between wuxia and xianxia?", zh-tw: "武俠和仙俠有什麼不同?", ja: "武侠と仙侠の違いは?"}
+    a:
+      en: "Wuxia stories follow martial artists in a human world of sects, swords and honor, like Jin Yong's novels. Xianxia adds cultivation and immortality: characters train to become immortals, fly on swords and live for centuries, so their names reach for stars, clouds and the Dao."
+      zh-tw: "武俠是人間的江湖, 講門派、劍法和俠義, 像金庸的小說; 仙俠則加入修煉成仙, 角色御劍飛行、活上千年, 所以名字多半帶著星辰、雲霄、大道這類意象."
+      ja: "武侠は人の世の江湖を舞台に、門派や剣術、義侠心を描く物語で、金庸の小説が代表です. 仙侠は修行して仙人になる要素が加わり、剣に乗って空を飛び、何百年も生きるキャラが登場するので、名前も星・雲・道などのイメージが多くなります."

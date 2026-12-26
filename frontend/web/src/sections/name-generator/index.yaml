@@ -1,0 +1,40 @@
+# 名字產生器的入口 /name-generator/ ( view: src/pug/name-generator/index.pug ). 各主題頁是同目錄的 <page>.yaml ( 格式見 src/pug/name-generator/default.pug )
+# groups: 入口頁的段落 [{h, p, pages}] 或段落內再分組 [{h, p, subs: [{h, p, pages, countries}]}] ( 小分組的 p 目前不顯示 ). pages 是頁面 key ( 依此順序 ),
+#   段落與小分組也列在左側目錄 ( 手機是上方橫向一列 ),
+#   countries: true 時列出外國名字頁 ( country.yaml ) 的每個國家 ( 連到 /name-generator/country/<sub>/ ). 沒列到的頁放在第一段最後
+langs: [zh-tw, ja]
+name: {en: "Name Generators", zh-tw: "名字產生器", ja: "名前ジェネレーター"}
+h1: {en: "Name Generators: Gamer Tags, Usernames, Japanese, Fantasy and More", zh-tw: "名字產生器: 遊戲 ID、暱稱、日文名、中二稱號與更多", ja: "名前ジェネレーター: ゲーム名・ハンドルネーム・中二病・ファンタジーほか"}
+title: {en: "Name Generator - Gamer Tags, Usernames, Japanese, Fantasy & Couple Names · maketext.io", zh-tw: "名字產生器 - 遊戲名字、暱稱、英文名、日文名、古風名字、中二稱號 · maketext.io", ja: "名前ジェネレーター - ゲーム名・ハンドルネーム・和風・中二病・ファンタジー · maketext.io"}
+desc: {en: "Free name generators with no sign-up: gamer tags with symbols, usernames, Japanese and Chinese names with meanings, fantasy names, chuunibyou titles, couple names and real names by country. Lock the ones you like and copy with one tap.", zh-tw: "免註冊的名字產生器: 附特殊符號的遊戲 ID、暱稱、英文名字、附讀音與意思的日文名和古風名字、中二稱號、奇幻名字、情侶 CP 名和各國真實姓名. 喜歡的鎖住, 點一下就複製.", ja: "登録不要の名前ジェネレーター. 記号つきのゲーム名、ハンドルネーム、読みと意味つきの和風・中国風の名前、中二病の二つ名、ファンタジーの名前、カップル名、各国の実在する名前. 気に入った名前はロックしてワンタップでコピー."}
+groups:
+  - h: {en: "Names by Theme", zh-tw: "主題名字", ja: "テーマ別の名前"}
+    p: {en: "For games, social media, characters and couples: names built from word lists and simple rules, with fancy letters and symbol frames.", zh-tw: "遊戲、社群、角色和情侶用的名字, 依整理好的字表和規則組合, 還能加花式字體與符號外框.", ja: "ゲームや SNS、キャラクター、カップル向け. 単語リストとルールで名前を組み合わせ、おしゃれな英字や記号の飾りもつけられます."}
+    pages: [gamer, username, chuuni, fantasy, couple]
+  - h: {en: "Names by Culture", zh-tw: "各國名字", ja: "国・文化別の名前"}
+    p: {en: "Real names people actually use, by language and by country.", zh-tw: "各個語言、各個國家真的會用的名字.", ja: "各言語・各国で実際に使われている名前."}
+    subs:
+      - h: {en: "With Meanings", zh-tw: "附讀音與意思", ja: "読みと意味つき"}
+        p: {en: "Common, good-sounding names sorted by style, with readings and meanings. Good for choosing an English or Japanese name, or naming a character.", zh-tw: "依風格整理的常見好聽名字, 附中文諧音、讀音或意思, 適合取英文名、日文名或角色名.", ja: "スタイル別に集めた、よく使われる響きのよい名前. 読みや意味つきで、英語名・和風の名前やキャラクター名選びに."}
+        pages: [english, japanese, chinese]
+      - h: {en: "From Statistics", zh-tw: "來自官方統計", ja: "公式統計から"}
+        p: {en: "Drawn from birth and surname statistics published as open data by each government. Common names come up more often, just like in real life.", zh-tw: "取自各國政府開放資料的出生名字與姓氏統計, 越常見的名字越容易出現, 跟現實生活一樣.", ja: "各国の政府がオープンデータとして公開している出生名と姓の統計から作成. よくある名前ほど出やすく、実際の分布に近い結果になります."}
+        pages: [country]
+        countries: true
+about:
+  - h: {en: "How These Name Generators Work", zh-tw: "這些名字產生器怎麼運作", ja: "名前ジェネレーターのしくみ"}
+    p:
+      en: "Each generator combines hand-picked word lists with simple rules, so results appear instantly and nothing is sent to a server or an AI. Press Generate as often as you like: lock the names you like and only the rest are replaced. Tap a name to copy it.\n\nGamer tags and usernames can also be turned into fancy Unicode letters or wrapped in symbol frames, with a length check for each platform."
+      zh-tw: "每個產生器都是用整理好的字表加上簡單的組合規則, 所以按下去馬上就有結果, 也不會把資料送到伺服器或 AI. 想按幾次都可以: 喜歡的名字先鎖住, 換一批時只換其它的. 點名字就會複製.\n\n遊戲 ID 和暱稱還能換成花式英文字母、加上符號外框, 並依各平台的字數限制標出太長的名字."
+      ja: "どのジェネレーターも、選び抜いた単語リストとシンプルなルールを組み合わせて名前を作ります. 結果はすぐに表示され、サーバーや AI にデータを送ることもありません. 何度でも作り直せて、気に入った名前はロックすれば残ります. 名前をタップするとコピーされます.\n\nゲーム名やハンドルネームは、おしゃれな英字や記号の飾りをつけたり、各サービスの文字数制限をチェックしたりもできます."
+faq:
+  - q: {en: "Are the names free to use?", zh-tw: "產生的名字可以自由使用嗎?", ja: "作った名前は自由に使えますか?"}
+    a:
+      en: "Yes. Use them for games, social media, stories or characters. For a business or brand name, check trademarks and domain availability first."
+      zh-tw: "可以, 遊戲、社群、小說角色都能用. 如果要當公司或品牌名稱, 請先查商標和網域有沒有被註冊."
+      ja: "はい、ゲームや SNS、小説のキャラクターなどに自由に使えます. 会社名やブランド名にする場合は、先に商標やドメインを確認してください."
+  - q: {en: "Can I get the same name again?", zh-tw: "可以再出現同一個名字嗎?", ja: "同じ名前をもう一度出せますか?"}
+    a:
+      en: "Names are random, so lock any name you like before generating again, or copy it right away."
+      zh-tw: "名字是隨機組合的, 喜歡的話先鎖住再換一批, 或直接複製起來."
+      ja: "名前はランダムに作られるので、気に入ったらロックしてから作り直すか、すぐにコピーしてください."

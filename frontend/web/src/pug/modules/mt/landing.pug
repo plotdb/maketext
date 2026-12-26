@@ -66,7 +66,7 @@ else
           br
           a(href="/fancy/") or, show me more copyable 𝕗𝕒𝕟𝕔𝕪 𝕥𝕖𝕩𝕥!!
         else
-          //- 導到 fancy text 與 AI 提詞庫. fancy 的範例隨上面輸入的文字改變 ( 見 landing.ls )
+          //- 導到 fancy text、AI 提詞庫與名字產生器. fancy 的範例隨上面輸入的文字改變 ( 見 landing.ls )
           .mt-landing-more
             a.mt-landing-card.mt-landing-fancy(href="/fancy/")
               //- 各種樣式斜排成一片 ( 用 /tmp/fancy-layout.html 拼的 ): [樣式, x, y, 字級, 顏色, 旋轉, z, 字距]. (x, y) 是文字中心,
@@ -82,6 +82,13 @@ else
                   img(src="/assets/prompts/" + k + ".sm.webp",alt="",width="480",height="270",loading="lazy")
               b AI Text Effect Prompts #[i.fa.fa-angle-right]
               span Prompts to generate 3D, fire, neon and candy text with any AI image generator.
+            //- 名字產生器: 2x2 各主題的卡片圖 ( /name-generator/ 入口頁同一組圖 )
+            a.mt-landing-card.mt-landing-names(href="/name-generator/")
+              .mt-landing-show
+                each k in ["gamer", "username", "fantasy", "chuuni"]
+                  img(src="/assets/name-generator/thumb/" + k + ".en.webp",alt="",width="360",height="200",loading="lazy")
+              b Name Generators #[i.fa.fa-angle-right]
+              span Gamer tags, usernames, fantasy and Japanese names, ready to copy.
           //- 上面用到的樣式 ( 與 /fancy/ 的同名樣式相同, 見 src/ls/fancy/index.ls )
           script.
             (function () {
