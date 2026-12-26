@@ -2536,7 +2536,7 @@ body:has(.mt-dv-tool) .mt-sym-toast small {
 }
 @font-face {
   font-family: "mt-braille";
-  src: url("/assets/fonts/noto-braille.woff2") format("woff2");
+  src: url("/assets/symbols/noto-braille.woff2") format("woff2");
   unicode-range: U+2800-28FF;
 }
 .mt-art-note {
