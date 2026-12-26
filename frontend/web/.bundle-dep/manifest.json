@@ -940,12 +940,12 @@
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=82d4448de372",
+    "url": "/css/mt/sections.css?v=331f06d1bbfa",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=560712a8f513",
+    "url": "/css/mt/sections.min.css?v=79c7fdc7e2cb",
     "refs": [],
     "generations": []
   },
@@ -1563,14 +1563,14 @@
     "generations": []
   },
   "/js/symbols/line.js": {
-    "url": "/js/symbols/line.js?v=ecaf13bf2da0",
+    "url": "/js/symbols/line.js?v=74b5b4bd864b",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug"
     ],
     "generations": []
   },
   "/js/symbols/line.min.js": {
-    "url": "/js/symbols/line.min.js?v=d5f1fd1d284d",
+    "url": "/js/symbols/line.min.js?v=9069402fd6a8",
     "refs": [],
     "generations": []
   },

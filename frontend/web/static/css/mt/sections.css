@@ -3589,6 +3589,36 @@ html.mt-ln-noscroll {
 .mt-ln-sw.is-more {
   background: conic-gradient(#ffb3c7, #ffd27f, #8fd3c1, #8babd8, #c7b8f5, #ffb3c7);
 }
+.mt-ln-emo {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.mt-ln-emo-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: conic-gradient(#ff5f6d, #ffc371, #47e891, #4aa8ff, #b46bff, #ff5f6d);
+  vertical-align: 1px;
+}
+.is-ln-emo {
+  position: relative;
+}
+.is-ln-emo:after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: conic-gradient(#ff5f6d, #ffc371, #47e891, #4aa8ff, #b46bff, #ff5f6d);
+  pointer-events: none;
+}
+.mt-sym-info > .mt-ln-emo-note {
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 13px;
+}
 @font-face {
   font-family: "mt-braille";
   src: url("/assets/symbols/noto-braille.woff2") format("woff2");
