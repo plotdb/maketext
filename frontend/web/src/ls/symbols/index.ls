@@ -201,9 +201,13 @@
         if i >= 0 => set-active i
       , {rootMargin: '-120px 0px -60% 0px'}
       targets.map -> io.observe it
-      # 分類區整個捲出畫面 ( 頁尾說明 ) 時, 桌機左側的選單淡出, 不疊到頁尾
+      # 分類區整個捲過頭 ( 到了頁尾說明 ) 時, 桌機左側的選單淡出, 不疊到頁尾.
+      # 分類區還在下面 ( 上面有產生器等 ) 時照常顯示
       if (box = targets.0.closest \.mt-sym-groups) or (box = targets.0.parentNode)
-        new IntersectionObserver((es) -> spy.classList.toggle \is-off, !es[* - 1].isIntersecting).observe box
+        new IntersectionObserver((es) ->
+          e = es[* - 1]
+          spy.classList.toggle \is-off, (!e.isIntersecting and e.boundingClientRect.top < 0)
+        ).observe box
     window.addEventListener \scrollend, unlock
     spy.addEventListener \click, (e) ->
       if !(a = e.target.closest \a) => return
@@ -322,6 +326,13 @@
   # 區首頁: 大分類篩選與搜尋 ( 比對卡片的 data-q, 以空白分開的每個字都要有 )
   if (search = document.querySelector \.mt-sym-search)
     cards = Array.from document.querySelectorAll '.mt-sym-cards .mt-sym-card'
+    # 頁首下方的大分類圖卡: 點了選下面的大分類, 並捲到分類列表
+    for a in document.querySelectorAll \.mt-sym-feat-c
+      a.addEventListener \click, (e) ->
+        if !(b = document.querySelector ".mt-sym-cats button[data-cat=\"#{@dataset.cat}\"]") => return
+        e.preventDefault!
+        b.click!
+        if (h = document.getElementById \browse) => window.scrollTo {top: h.getBoundingClientRect!top + window.pageYOffset - 16, behavior: \smooth}
     cat-box = document.querySelector \.mt-sym-cats
     nores = document.querySelector \.mt-sym-nores
     cat = ''

@@ -42,8 +42,19 @@ block body
     var keys = KEYS.map(function(k) { var p = visible.filter(function(x) { return x.key == k[1]; })[0]; return p && {s: k[0], w: t(p.word || p.name)}; }).filter(function(k) { return k; });
   +symHero()
   #info: .inner.mt-sym-info.mt-sym-home
+    //- 大分類圖卡 ( index.yaml 的 cats 有 desc 的 ): 讓人一眼看到有哪些大類, 點了篩選下面的分類列表並捲過去 ( symbols/index.ls )
+    - var feats = cats.filter(function(c) { return c.desc; })
+    if feats.length
+      .mt-sym-feat
+        each c in feats
+          - var ps = visible.filter(function(p) { return p.cat == c.key; })
+          a.mt-sym-feat-c(href="#browse",data-cat=c.key,class="is-" + c.key)
+            span.mt-sym-feat-i(aria-hidden="true")= c.icon
+            b= t(c.name)
+            small= t(c.desc)
+            span.mt-sym-feat-p= ps.map(function(p) { return t(p.word || p.name); }).join(" · ")
     +symBar()
-    h2.mt-sym-browse= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})
+    h2.mt-sym-browse#browse= t({en: "Browse Symbols", "zh-tw": "符號分類", ja: "記号のカテゴリ", ko: "기호 분류", th: "หมวดหมู่สัญลักษณ์"})
     //- 篩選列只在卡片列表範圍內固定在上方
     .mt-sym-browse-box
       .mt-sym-filter

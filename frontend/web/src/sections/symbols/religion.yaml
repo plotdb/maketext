@@ -1,7 +1,7 @@
 # 宗教與文化符號 /symbols/religion/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/religion.json ( tool/maketext/build-symbols-unicode.ls 產生 )
 langs: [zh-tw, ja]
 order: 34
-cat: topic
+cat: culture
 word: {en: "Culture", zh-tw: "宗教文化", ja: "宗教"}
 name: {en: "Religious and Cultural Symbols", zh-tw: "宗教與文化符號", ja: "宗教・文化の記号"}
 h1: {en: "Religious and Cultural Symbols ✝ ☪ ☯ ☮ ✡", zh-tw: "宗教與文化符號 ✝ ☪ ☯ ☮ ✡", ja: "宗教・文化の記号 ✝ ☪ ☯ ☮ ✡"}

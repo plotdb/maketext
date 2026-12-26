@@ -361,7 +361,9 @@
       });
       if ((box = targets[0].closest('.mt-sym-groups')) || (box = targets[0].parentNode)) {
         new IntersectionObserver(function(es){
-          return spy.classList.toggle('is-off', !es[es.length - 1].isIntersecting);
+          var e;
+          e = es[es.length - 1];
+          return spy.classList.toggle('is-off', !e.isIntersecting && e.boundingClientRect.top < 0);
         }).observe(box);
       }
     }
@@ -590,6 +592,10 @@
   }
   if (search = document.querySelector('.mt-sym-search')) {
     cards = Array.from(document.querySelectorAll('.mt-sym-cards .mt-sym-card'));
+    for (i$ = 0, len$ = (ref1$ = document.querySelectorAll('.mt-sym-feat-c')).length; i$ < len$; ++i$) {
+      a = ref1$[i$];
+      a.addEventListener('click', fn1$);
+    }
     catBox = document.querySelector('.mt-sym-cats');
     nores = document.querySelector('.mt-sym-nores');
     cat = '';
@@ -652,7 +658,7 @@
   if (window.IntersectionObserver) {
     for (i$ = 0, len$ = (ref3$ = document.querySelectorAll('.mt-sym-bar, .mt-sym-filter')).length; i$ < len$; ++i$) {
       n = ref3$[i$];
-      new IntersectionObserver(fn1$, {
+      new IntersectionObserver(fn2$, {
         threshold: [1]
       }).observe(n);
     }
@@ -743,7 +749,21 @@
       behavior: 'smooth'
     });
   }
-  function fn1$(es){
+  function fn1$(e){
+    var b, h;
+    if (!(b = document.querySelector(".mt-sym-cats button[data-cat=\"" + this.dataset.cat + "\"]"))) {
+      return;
+    }
+    e.preventDefault();
+    b.click();
+    if (h = document.getElementById('browse')) {
+      return window.scrollTo({
+        top: h.getBoundingClientRect().top + window.pageYOffset - 16,
+        behavior: 'smooth'
+      });
+    }
+  }
+  function fn2$(es){
     var i$, len$, e, results$ = [];
     for (i$ = 0, len$ = es.length; i$ < len$; ++i$) {
       e = es[i$];

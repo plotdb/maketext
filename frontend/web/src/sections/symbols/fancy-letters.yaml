@@ -1,7 +1,7 @@
 # 花式字母與類字母符號 /symbols/fancy-letters/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/fancy-letters.json ( tool/maketext/build-symbols-unicode.ls 產生 )
 langs: [zh-tw, ja]
 order: 19
-cat: text
+cat: name
 word: {en: "Fancy", zh-tw: "花式字母", ja: "飾り文字"}
 name: {en: "Fancy Letters and Letterlike Symbols", zh-tw: "花式字母與類字母符號", ja: "飾り文字・文字様記号"}
 h1: {en: "Fancy Letters 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ", zh-tw: "花式字母 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ", ja: "飾り文字 𝓐 𝔄 𝔸 Ⓐ 🅰 ℂ"}

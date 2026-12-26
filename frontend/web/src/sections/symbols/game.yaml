@@ -1,7 +1,7 @@
 # 遊戲符號 /symbols/game/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 30
-cat: topic
+cat: name
 word: {en: "Game", zh-tw: "遊戲", ja: "ゲーム"}
 name: {en: "Game Symbols", zh-tw: "遊戲符號", ja: "ゲームの記号"}
 h1: {en: "Card, Chess and Game Symbols", zh-tw: "撲克牌、西洋棋與遊戲符號", ja: "トランプ・チェス・ゲームの記号"}

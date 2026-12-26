@@ -5,15 +5,20 @@ h1: {en: "Copy and Paste Symbols", zh-tw: "特殊符號複製", ja: "記号コ�
 title: {en: "Copy and Paste Symbols - Text Symbols, Kaomoji & Emoji · maketext.io", zh-tw: "特殊符號複製 - 顏文字、表情符號、分隔線 · maketext.io", ja: "記号コピー - 顔文字・特殊記号・絵文字 · maketext.io"}
 desc: {en: "Copy and paste text symbols with one click: hearts, stars, arrows, kaomoji, emoji, dividers, music notes and more.", zh-tw: "點一下就複製的特殊符號: 愛心、星星、箭頭、顏文字、表情符號、分隔線、音樂符號等.", ja: "ワンクリックでコピーできる記号: ハート、星、矢印、顔文字、絵文字、区切り線、音楽記号など."}
 # 大分類 ( 首頁卡片的篩選, 各頁 yaml 的 cat ). 依這個順序排, 同一類裡照各頁的 order
+# 頁首右邊的圖卡, 連到這一頁 ( symbols/_mixins.pug 的 symHero )
+promo: line
 cats:
-  - {key: popular, name: {en: "Popular", zh-tw: "熱門", ja: "人気"}}
-  - {key: face, name: {en: "Emoji & Faces", zh-tw: "表情與顏文字", ja: "絵文字・顔文字"}}
-  - {key: deco, name: {en: "Decorative", zh-tw: "裝飾與自介", ja: "飾り・プロフ"}}
-  - {key: shape, name: {en: "Shapes & Arrows", zh-tw: "圖形與箭頭", ja: "図形・矢印"}}
-  - {key: text, name: {en: "Letters & Punctuation", zh-tw: "文字與標點", ja: "文字・句読点"}}
-  - {key: math, name: {en: "Math, Money & Tech", zh-tw: "數學、貨幣與技術", ja: "数学・通貨・技術"}}
-  - {key: topic, name: {en: "Topics", zh-tw: "主題圖示", ja: "テーマ別"}}
-  - {key: lang, name: {en: "Languages", zh-tw: "各國文字", ja: "各国の文字"}}
+  - {key: popular, icon: "★ ♥ ✓ →", name: {en: "Popular", zh-tw: "熱門", ja: "人気"}}
+  - {key: name, icon: "꒰ა ໒꒱ 𝓐 ꧁꧂", name: {en: "Names & Profiles", zh-tw: "名字與自介", ja: "名前・プロフ"}, desc: {en: "Decorate your name for LINE, games and bios", zh-tw: "LINE、遊戲暱稱、IG 自介的名字裝飾", ja: "LINE・ゲーム・プロフの名前を飾る"}}
+  - {key: face, icon: "(◕‿◕) 😀 ㄟ(￣▽￣ㄟ)", name: {en: "Emoji & Faces", zh-tw: "表情與顏文字", ja: "絵文字・顔文字"}, desc: {en: "Kaomoji, emoji and text faces", zh-tw: "顏文字、emoji、台灣網路表情", ja: "顔文字・絵文字・アスキーアート"}}
+  - {key: deco, icon: "♡ ✿ ⋆ ──", name: {en: "Decorative", zh-tw: "裝飾符號", ja: "飾り記号"}, desc: {en: "Hearts, stars, flowers and dividers", zh-tw: "愛心、星星、花朵、分隔線", ja: "ハート・星・花・区切り線"}}
+  - {key: shape, icon: "→ ■ ● ✓", name: {en: "Shapes & Arrows", zh-tw: "圖形與箭頭", ja: "図形・矢印"}}
+  - {key: text, icon: "“ ” ① ½", name: {en: "Letters & Punctuation", zh-tw: "文字與標點", ja: "文字・句読点"}}
+  - {key: math, icon: "∑ € ⌘ ℃", name: {en: "Math, Money & Tech", zh-tw: "數學、貨幣與技術", ja: "数学・通貨・技術"}}
+  - {key: culture, icon: "☯ ♈ ✝ ䷀", name: {en: "Religion & Culture", zh-tw: "宗教與文化", ja: "宗教・文化"}, desc: {en: "Religious symbols, I Ching, zodiac and ancient scripts", zh-tw: "宗教符號、易經八卦、星座、古代文字", ja: "宗教記号・易・星座・古代文字"}}
+  - {key: topic, icon: "♪ ☀ ♀ ⚠", name: {en: "Topics", zh-tw: "主題圖示", ja: "テーマ別"}}
+  - {key: lang, icon: "ㄅ ア 한 ก", name: {en: "Languages", zh-tw: "各國文字", ja: "各国の文字"}}
+# feature: 頁首下方的大分類圖卡 ( 有 desc 的才列, 依這個順序 )
 # 頁尾說明 ( +symSeo )
 about:
   - h: {en: "Every Unicode Symbol, Sorted by What You Need", zh-tw: "Unicode 的符號, 依用途整理好", ja: "Unicode の記号を用途別に"}

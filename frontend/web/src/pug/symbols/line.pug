@@ -1,0 +1,225 @@
+//- view
+//- LINE 名字符號 /symbols/line/ ( S2, 資料: src/sections/symbols/line.yaml ). 模擬器在 src/ls/symbols/line.ls:
+//- 左邊設定 ( 我的名字 + 外框, 狀態消息, 對方名字, 群組名稱, 背景, 我的 / 對方的畫面 ), 右邊仿 LINE 的手機畫面 ( 聊天 / 好友列表 ).
+//- 送出訊息後對方從 yaml 的 replies 隨機回一句. 複製鈕是 .mt-sym[data-c] ( 複製與最近複製由 symbols/index.ls 處理 ), data-c 由 script 更新
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+include /symbols/_s2.pug
+block body
+  -
+    var TXT = {
+      gen: {en: "LINE Name and Chat Preview", "zh-tw": "LINE 名字與聊天室預覽", ja: "LINE 名前・トーク画面プレビュー"},
+      me: {en: "My name", "zh-tw": "我的名字", ja: "自分の名前"},
+      meDef: {en: "Mia", "zh-tw": "小米", ja: "みお"},
+      frame: {en: "Frame", "zh-tw": "外框", ja: "囲み"},
+      none: {en: "None", "zh-tw": "不加", ja: "なし"},
+      status: {en: "Status message", "zh-tw": "狀態消息", ja: "ステータスメッセージ"},
+      statusDef: {en: "⋆｡˚ ☁︎ sleepy all day ˚｡⋆", "zh-tw": "⋆｡˚ ☁︎ 今天也想睡覺 ˚｡⋆", ja: "⋆｡˚ ☁︎ 今日もねむい ˚｡⋆"},
+      other: {en: "Friend's name", "zh-tw": "對方的名字", ja: "相手の名前"},
+      otherDef: {en: "Ken", "zh-tw": "阿凱", ja: "けんた"},
+      group: {en: "Group name (optional)", "zh-tw": "群組名稱 ( 選填 )", ja: "グループ名 (任意)"},
+      groupPh: {en: "Leave empty for a one-on-one chat", "zh-tw": "空白就是一對一聊天", ja: "空欄なら 1 対 1 のトーク"},
+      bg: {en: "Background", "zh-tw": "背景", ja: "背景"},
+      view: {en: "Screen", "zh-tw": "畫面", ja: "画面"},
+      mine: {en: "Mine", "zh-tw": "我的畫面", ja: "自分の画面"},
+      theirs: {en: "Friend's", "zh-tw": "對方的畫面", ja: "相手の画面"},
+      chat: {en: "Chat", "zh-tw": "聊天", ja: "トーク"},
+      friends: {en: "Friends", "zh-tw": "好友", ja: "友だち"},
+      type: {en: "Type a message", "zh-tw": "輸入訊息", ja: "メッセージを入力"},
+      send: {en: "Send", "zh-tw": "傳送", ja: "送信"},
+      read: {en: "Read", "zh-tw": "已讀", ja: "既読"},
+      copyName: {en: "Copy name", "zh-tw": "複製名字", ja: "名前をコピー"},
+      copyStatus: {en: "Copy status", "zh-tw": "複製狀態消息", ja: "ステメをコピー"},
+      blank: {en: "Blank name ㅤ", "zh-tw": "空白名字 ㅤ", ja: "空白の名前 ㅤ"},
+      over: {en: "Over 20 characters: LINE will not save this name", "zh-tw": "超過 20 字, LINE 存不了這個名字", ja: "20 文字を超えると LINE で保存できません"},
+      profile: {en: "My profile", "zh-tw": "我的個人檔案", ja: "マイプロフィール"},
+      list: {en: "Friends", "zh-tw": "好友", ja: "友だち"},
+      dummy: {en: ["Sam ⋆", "Lily ✿", "Mom"], "zh-tw": ["小芸 ✿", "Andy", "媽媽"], ja: ["さき ✿", "ゆうと", "母"]},
+      dummyStatus: {en: ["", "gym ✓", ""], "zh-tw": ["", "考試加油 ✎", ""], ja: ["", "部活がんばる ✎", ""]},
+      preview: {en: "How it looks", "zh-tw": "顯示效果", ja: "表示イメージ"},
+      copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
+      insert: {en: "Symbols", "zh-tw": "插入符號", ja: "記号を入れる"},
+      insertT: {en: "Insert a Symbol", "zh-tw": "插入符號", ja: "記号を入れる"},
+      moreFrames: {en: "More frames", "zh-tw": "更多外框", ja: "ほかの囲み"},
+      framesT: {en: "Name Frames", "zh-tw": "名字外框", ja: "名前の囲み"},
+      more: {en: "More", "zh-tw": "更多", ja: "ほか"},
+      bgT: {en: "Background", "zh-tw": "聊天室背景", ja: "トーク背景"},
+      adv: {en: "More settings", "zh-tw": "進階設定", ja: "詳細設定"},
+      find: {en: "Search", "zh-tw": "搜尋", ja: "検索"},
+      close: {en: "Close", "zh-tw": "關閉", ja: "閉じる"},
+      none2: {en: "Nothing found", "zh-tw": "找不到符合的項目", ja: "見つかりません"},
+      tapIns: {en: "Tap to insert at the cursor", "zh-tw": "點一下插入到游標位置", ja: "タップでカーソル位置に入ります"},
+      hint: {en: "Names and messages use your device's fonts, as LINE does on this phone.", "zh-tw": "名字和訊息用的是你這台裝置的字型, 跟這支手機上的 LINE 一樣.", ja: "名前とメッセージはこの端末のフォントで表示されます ( この端末の LINE と同じ )."}
+    };
+    // 前兩個顯示在設定裡, 其它在「更多」對話框 ( 樣式: symbols-extra.styl 的 .is-<key> )
+    var BGS = [
+      ["blue", {en: "Classic", "zh-tw": "經典藍", ja: "定番ブルー"}],
+      ["grid", {en: "Grid", "zh-tw": "格子", ja: "チェック"}],
+      ["white", {en: "White", "zh-tw": "白色", ja: "ホワイト"}],
+      ["pink", {en: "Pink", "zh-tw": "粉紅", ja: "ピンク"}],
+      ["mint", {en: "Mint", "zh-tw": "薄荷", ja: "ミント"}],
+      ["lavender", {en: "Lavender", "zh-tw": "薰衣草", ja: "ラベンダー"}],
+      ["cream", {en: "Cream", "zh-tw": "奶油", ja: "クリーム"}],
+      ["milktea", {en: "Milk tea", "zh-tw": "奶茶", ja: "ミルクティー"}],
+      ["dots", {en: "Pink dots", "zh-tw": "粉紅點點", ja: "ピンクドット"}],
+      ["bluedots", {en: "Blue dots", "zh-tw": "藍點點", ja: "ブルードット"}],
+      ["stripe", {en: "Stripes", "zh-tw": "條紋", ja: "ストライプ"}],
+      ["gingham", {en: "Gingham", "zh-tw": "格紋", ja: "ギンガム"}],
+      ["sky", {en: "Sky", "zh-tw": "天空", ja: "そら"}],
+      ["sunset", {en: "Sunset", "zh-tw": "夕陽", ja: "夕焼け"}],
+      ["night", {en: "Night", "zh-tw": "夜空", ja: "夜空"}],
+      ["dark", {en: "Dark", "zh-tw": "深色", ja: "ダーク"}]
+    ];
+    var replies = (page.replies || {})[lng] || (page.replies || {}).en || [];
+  +symHero()
+  #info: .inner.mt-sym-info
+    +symBar()
+    +s2Init()
+    - var X = locals.__s2
+    section.mt-ln-tool(data-decos=JSON.stringify(page.decos || []),data-replies=JSON.stringify(replies),data-read=t(TXT.read))
+      h2.mt-ln-h= t(TXT.gen)
+      .mt-ln-wrap
+        .mt-ln-ctrl
+          //- 我的名字: 輸入框 + 插入符號, 下面是套上外框的預覽 ( 右下角複製 )
+          label.mt-ln-label(for="mt-ln-me")= t(TXT.me)
+            span.mt-ln-count(data-for="me") 0/20
+          .mt-ln-inrow
+            input#mt-ln-me.form-control(type="text",maxlength="40",value=t(TXT.meDef),autocomplete="off")
+            button.mt-ln-ins(type="button",data-target="mt-ln-me")
+              i.fa.fa-plus(aria-hidden="true")
+              span= " " + t(TXT.insert)
+          .mt-ln-pv
+            small.mt-ln-pvl= t(TXT.preview)
+            .mt-ln-pvn
+            button.mt-sym.mt-ln-cbtn(type="button",data-c="",data-n="",data-k="name")
+              i.fa.fa-copy(aria-hidden="true")
+              span= t(TXT.copy)
+          .mt-ln-over(hidden)= t(TXT.over)
+          .mt-ln-label= t(TXT.frame)
+          .mt-ln-frames
+            button.mt-ln-frame.on(type="button",data-d="%s")= t(TXT.none)
+            each d in (page.decos || [])
+              button.mt-ln-frame(type="button",data-d=d)= d.replace("%s", "·")
+            button.mt-ln-frame.mt-ln-blank(type="button",data-blank="1")= t(TXT.blank)
+            button.mt-ln-more(type="button",data-dlg="frames")
+              span= t(TXT.moreFrames)
+              |  ›
+          //- 狀態消息: 右下角複製
+          label.mt-ln-label(for="mt-ln-status")= t(TXT.status)
+            span.mt-ln-lr
+              button.mt-ln-ins.is-sm(type="button",data-target="mt-ln-status")
+                i.fa.fa-plus(aria-hidden="true")
+                span= " " + t(TXT.insert)
+              span.mt-ln-count(data-for="status") 0/500
+          .mt-ln-ta
+            textarea#mt-ln-status.form-control(rows="3",maxlength="500")= t(TXT.statusDef)
+            button.mt-sym.mt-ln-cbtn(type="button",data-c="",data-n="",data-k="status")
+              i.fa.fa-copy(aria-hidden="true")
+              span= t(TXT.copy)
+          //- 背景 ( 兩個 + 更多 ) 與進階設定在同一行
+          .mt-ln-row3
+            .mt-ln-bgs
+              span.mt-ln-label.is-in= t(TXT.bg)
+              each b in BGS.slice(0, 2)
+                button.mt-ln-bg(type="button",data-bg=b[0],class=b[0] == "blue" ? "on" : null)
+                  i(class="mt-ln-sw is-" + b[0])
+                  span= t(b[1])
+              button.mt-ln-bg.mt-ln-bgmore(type="button",data-dlg="bgs")
+                i.mt-ln-sw.is-more
+                span= t(TXT.more)
+            button.mt-ln-advb(type="button",aria-expanded="false",aria-controls="mt-ln-adv")
+              i.fa.fa-sliders(aria-hidden="true")
+              span= " " + t(TXT.adv)
+              |  ▾
+          #mt-ln-adv.mt-ln-adv(hidden)
+            .mt-ln-row2
+              div
+                label.mt-ln-label(for="mt-ln-other")= t(TXT.other)
+                input#mt-ln-other.form-control(type="text",maxlength="40",value=t(TXT.otherDef),autocomplete="off")
+              div
+                label.mt-ln-label(for="mt-ln-group")= t(TXT.group)
+                input#mt-ln-group.form-control(type="text",maxlength="50",placeholder=t(TXT.groupPh),autocomplete="off")
+          p.mt-ln-hint= t(TXT.hint)
+        //- 手機畫面: 上方兩組按鈕 ( 聊天 / 好友, 我的 / 對方的畫面 ). 預設看對方的畫面 ( 才看得到自己的名字 )
+        .mt-ln-side
+          .mt-ln-views
+            .mt-ln-seg(role="group")
+              button.mt-ln-tab.on(type="button",data-tab="chat")= t(TXT.chat)
+              button.mt-ln-tab(type="button",data-tab="friends")= t(TXT.friends)
+            .mt-ln-seg(role="group")
+              button.mt-ln-who(type="button",data-who="me")= t(TXT.mine)
+              button.mt-ln-who.on(type="button",data-who="other")= t(TXT.theirs)
+          .mt-ln-phone.is-blue
+            .mt-ln-chat
+              .mt-ln-top
+                span.mt-ln-back ‹
+                span.mt-ln-title
+                span.mt-ln-icons ⌕ ☰
+              .mt-ln-msgs(aria-live="polite")
+              form.mt-ln-input
+                input(type="text",placeholder=t(TXT.type),maxlength="300",autocomplete="off",aria-label=t(TXT.type))
+                button(type="submit")= t(TXT.send)
+            .mt-ln-friends(hidden)
+              .mt-ln-fh= t(TXT.profile)
+              .mt-ln-fr.is-me
+                i.mt-ln-av
+                .mt-ln-ft
+                  b.mt-ln-fn
+                  small.mt-ln-fs
+              .mt-ln-fh= t(TXT.list)
+              .mt-ln-fr.is-other
+                i.mt-ln-av
+                .mt-ln-ft
+                  b.mt-ln-fn
+                  small.mt-ln-fs
+              each n, i in t(TXT.dummy)
+                .mt-ln-fr.is-dummy
+                  i.mt-ln-av(data-i=i)= Array.from(n)[0]
+                  .mt-ln-ft
+                    b.mt-ln-fn= n
+                    small.mt-ln-fs= t(TXT.dummyStatus)[i]
+      //- 對話框: 更多外框 / 插入符號 / 背景. 上面是搜尋與分類跳轉, 下面依分類列出 ( data-s 是搜尋用的文字 )
+      mixin lnDlg(key, title, secs, opt)
+        .mt-ln-dlg(hidden,data-key=key,role="dialog",aria-modal="true",aria-label=title)
+          .mt-ln-dlg-box
+            .mt-ln-dlg-hd
+              b= title
+              button.mt-ln-dlg-x(type="button",aria-label=t(TXT.close)) &times;
+            if opt.find
+              .mt-ln-dlg-tools
+                input.form-control.form-control-sm.mt-ln-dlg-find(type="search",placeholder=t(TXT.find),autocomplete="off")
+                if opt.target
+                  .mt-ln-dlg-cur(aria-live="polite")
+              nav.mt-ln-dlg-nav
+                each sec in secs
+                  button(type="button",data-sec=key + "-" + sec.key)= sec.name
+            .mt-ln-dlg-body
+              if opt.hint
+                p.mt-ln-dlg-hint= opt.hint
+              each sec in secs
+                section.mt-ln-dlg-sec(id="dlg-" + key + "-" + sec.key)
+                  h4= sec.name
+                  .mt-ln-dlg-grid(class=opt.cls)
+                    each it in sec.items
+                      button(type="button",class=it.cls,data-v=it.v,data-s=(it.v + " " + sec.name + " " + (it.s || "")).toLowerCase())!= it.html
+              p.mt-ln-dlg-none(hidden)= t(TXT.none2)
+      -
+        var esc = function(x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+        var fsecs = (page.frames || []).map(function(f) { return {key: f.key, name: t(f.name), items: f.items.map(function(d) { return {v: d, html: esc(d.replace("%s", t(TXT.meDef)))}; })}; });
+        // 插入符號: 頁面上的分組, 加上 picks ( 同 key 的併進去, 其它接在後面; picks 的 items 是一個一個的字串, 不再切開 )
+        var picks = page.picks || [], pk = {};
+        picks.forEach(function(p) { pk[p.key] = p; });
+        var pit = function(p) { return (p ? p.items : []).map(function(c) { return {v: c, html: esc(c)}; }); };
+        var ssecs = (page.groups || []).filter(function(g) { return g.key != "blank"; }).map(function(g) { return {key: g.key, name: t(g.name), items: X.items(g).map(function(it) { return {v: it.c, s: t(it.n) || "", html: esc(it.c)}; }).concat(pit(pk[g.key]))}; });
+        picks.forEach(function(p) { if (p.name) ssecs.push({key: p.key, name: t(p.name), items: pit(p)}); });
+        var bsecs = [{key: "all", name: t(TXT.bgT), items: BGS.map(function(b) { return {v: b[0], cls: "mt-ln-bgo", html: '<i class="mt-ln-sw is-' + b[0] + '"></i><span>' + esc(t(b[1])) + '</span>'}; })}];
+      +lnDlg("frames", t(TXT.framesT), fsecs, {find: true, cls: "is-wide"})
+      +lnDlg("symbols", t(TXT.insertT), ssecs, {find: true, target: true, hint: t(TXT.tapIns)})
+      +lnDlg("bgs", t(TXT.bgT), bsecs, {cls: "is-bg"})
+    +s2Groups()
+    +symSeo()
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +symScript()
+  +script("/js/symbols/line.js")

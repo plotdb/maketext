@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, opts, page, pageUrl, scriptLoader, secPath, section, sub, thumb, thumbnail, title, ui, url, version, webapp) {
+    (function (Array, JSON, Math, Object, String, alternates, asseturl, b64img, blockLoader, bundleurl, c, cssLoader, debug, decache, defer, description, escape, favicon, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, opts, page, pageUrl, pages, scriptLoader, secPath, section, sub, thumb, thumbnail, title, ui, url, version, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -81,7 +81,24 @@ pug_mixins["symHero"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 pug_mixins["symInit"]();
 var S = locals.__sym
-pug_html = pug_html + "\u003Cdiv class=\"text-center mt-effect-hero mt-prompt-hero mt-sym-hero mt-cbad-mini\" id=\"landing\"\u003E\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"inner\"\u003E";
+var promo = page.promo && (pages || []).filter(function(p) { return p.key == page.promo; })[0];
+var split = page.hero_img || promo;
+pug_html = pug_html + "\u003Cdiv" + (pug_attr("class", pug_classes(["text-center","mt-effect-hero","mt-prompt-hero","mt-sym-hero","mt-cbad-mini",[split ? "is-split" : null, promo ? "has-promo" : null]], [false,false,false,false,false,true]), false, true)+" id=\"landing\"") + "\u003E";
+if (!split) {
+pug_html = pug_html + "\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E";
+}
+if (page.hero_img) {
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-hero-img\" aria-hidden=\"true\"\u003E\u003Cimg" + (pug_attr("src", "/assets/symbols/" + page.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" fetchpriority=\"high\"") + "\u003E\u003C\u002Fdiv\u003E";
+}
+if (promo) {
+var ph = t(promo.h1 || promo.name), pi = ph.indexOf(": ")
+pug_html = pug_html + "\u003Ca" + (" class=\"mt-sym-promo\""+pug_attr("href", lurl("/symbols/" + promo.key + "/"), true, true)) + "\u003E\u003Cspan class=\"mt-sym-promo-img\"\u003E\u003Cimg" + (pug_attr("src", "/assets/symbols/" + promo.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" loading=\"lazy\"") + "\u003E\u003Cspan class=\"mt-sym-promo-new\"\u003ENEW\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-promo-t\"\u003E\u003Cb\u003E" + (pug_escape(null == (pug_interp = pi > 0 ? ph.slice(0, pi) : ph) ? "" : pug_interp)) + "\u003C\u002Fb\u003E";
+if (pi > 0) {
+pug_html = pug_html + "\u003Csmall\u003E" + (pug_escape(null == (pug_interp = ph.slice(pi + 2)) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E";
+}
+pug_html = pug_html + "\u003C\u002Fspan\u003E\u003Cspan class=\"mt-sym-promo-go\"\u003E\u003Ci class=\"fa fa-arrow-right\"\u003E\u003C\u002Fi\u003E\u003C\u002Fspan\u003E\u003C\u002Fa\u003E";
+}
+pug_html = pug_html + "\u003Cdiv class=\"inner\"\u003E";
 if (locals.symUp) {
 pug_html = pug_html + "\u003Cdiv class=\"subtitle\"\u003E\u003Ca" + (pug_attr("href", locals.symUp.href, true, true)) + "\u003E\u003Ci class=\"fa fa-th-large\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = locals.symUp.name) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003C\u002Fdiv\u003E";
 }
@@ -99,6 +116,9 @@ pug_html = pug_html + "\u003Ch1\u003E" + (pug_escape(null == (pug_interp = h1t) 
 pug_html = pug_html + "\u003Cdiv class=\"mt-effect-desc\"\u003E" + (pug_escape(null == (pug_interp = t(page.desc)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E";
 if (block) {
 block && block();
+}
+if (split) {
+pug_html = pug_html + "\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E";
 }
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 };
@@ -184,8 +204,8 @@ pug_html = pug_html + "\u003Cdiv class=\"mt-sym-grid mt-sym-list\"\u003E";
   if ('number' == typeof $$obj.length) {
       for (var pug_index1 = 0, $$l = $$obj.length; pug_index1 < $$l; pug_index1++) {
         var it = $$obj[pug_index1];
-var n = t(it.n)
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
+var n = t(it.n), len = Array.from(it.c).length
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",[it.inv ? "is-inv" : null, !it.inv && len >= 5 ? "is-w2" : null, !it.inv && len >= 10 ? "is-sm" : null]], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
@@ -199,8 +219,8 @@ pug_html = pug_html + "\u003Cspan class=\"mt-sym-n\"\u003E" + (pug_escape(null =
     for (var pug_index1 in $$obj) {
       $$l++;
       var it = $$obj[pug_index1];
-var n = t(it.n)
-pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",it.inv ? "is-inv" : null], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
+var n = t(it.n), len = Array.from(it.c).length
+pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-sym",[it.inv ? "is-inv" : null, !it.inv && len >= 5 ? "is-w2" : null, !it.inv && len >= 10 ? "is-sm" : null]], [false,true]), false, true)+" type=\"button\""+pug_attr("data-c", it.c, true, true)+pug_attr("data-n", n, true, true)+pug_attr("data-u", it.c.codePointAt(0), true, true)+pug_attr("title", S.tip(it, n), true, true)) + "\u003E";
 if (it.inv) {
 pug_html = pug_html + "\u003Cspan class=\"mt-sym-c\"\u003E\u003Cspan class=\"mt-sym-w\"\u003E" + (pug_escape(null == (pug_interp = it.c) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fspan\u003E";
 }
@@ -1196,7 +1216,9 @@ pug_html = pug_html + "\u003Cscript\u003E(function () {\n  var c = document.getE
         locals_for_with.page :
         typeof page !== 'undefined' ? page : undefined, "pageUrl" in locals_for_with ?
         locals_for_with.pageUrl :
-        typeof pageUrl !== 'undefined' ? pageUrl : undefined, "scriptLoader" in locals_for_with ?
+        typeof pageUrl !== 'undefined' ? pageUrl : undefined, "pages" in locals_for_with ?
+        locals_for_with.pages :
+        typeof pages !== 'undefined' ? pages : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "secPath" in locals_for_with ?
         locals_for_with.secPath :

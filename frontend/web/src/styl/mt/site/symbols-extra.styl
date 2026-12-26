@@ -1152,3 +1152,585 @@ body:has(.mt-s2-grid) .mt-sym-toast, body:has(.mt-nm-list) .mt-sym-toast, body:h
       left: auto
       right: unquote("max(16px, calc((100% - 1280px) / 2))")
       top: 8px
+
+// LINE 名字與聊天室預覽 ( pug/symbols/line.pug, ls/symbols/line.ls ): 左邊設定, 右邊仿 LINE 的手機畫面
+.mt-ln-tool
+  // 左右與上方的控制列 ( .mt-sym-bar, margin -12px ) 對齊
+  margin: 8px -12px 32px
+  padding: 20px 22px
+  background: #fff
+  border-radius: 16px
+  box-shadow: 0 6px 24px rgba(20,24,40,.10)
+  font-size: 15px
+  .mt-ln-h
+    margin: 0 0 14px
+    font-size: 1.3rem !important
+  .mt-ln-wrap
+    display: flex
+    gap: 24px
+    align-items: flex-start
+  .mt-ln-ctrl
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+  .mt-ln-label
+    display: flex
+    justify-content: space-between
+    margin: 12px 0 5px
+    color: #555
+    font-size: 14px
+    font-weight: 600
+  .mt-ln-count
+    color: #999
+    font-weight: 400
+    &.is-over
+      color: #e0245e
+      font-weight: 700
+  .mt-ln-over
+    margin-top: 4px
+    color: #e0245e
+    font-size: 13px
+  .mt-ln-frames, .mt-ln-bgs
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+  .mt-ln-frame, .mt-ln-bg, .mt-ln-more, .mt-ln-advb, .mt-ln-ins
+    padding: 4px 10px
+    border: 1px solid #ddd
+    border-radius: 16px
+    background: #fff
+    color: #333
+    font-size: 14px
+    cursor: pointer
+    white-space: nowrap
+    &.on
+      border-color: #06c755
+      background: #e8f9ee
+      color: #05a548
+  .mt-ln-bg
+    display: inline-flex
+    align-items: center
+    gap: 5px
+  .mt-ln-sw
+    display: inline-block
+    width: 14px
+    height: 14px
+    border-radius: 50%
+    border: 1px solid rgba(0,0,0,.15)
+  .mt-ln-row2
+    display: flex
+    gap: 12px
+    > div
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+  .mt-ln-hint
+    margin: 10px 0 0
+    color: #888
+    font-size: 13px
+  .mt-ln-side
+    flex-grow: 0
+    flex-shrink: 0
+    flex-basis: 360px
+    width: 360px
+  .mt-ln-views
+    display: flex
+    justify-content: space-between
+    gap: 8px
+    margin-bottom: 10px
+  // 兩組相連的按鈕 ( 聊天 / 好友, 我的 / 對方的畫面 )
+  .mt-ln-seg
+    display: inline-flex
+    border: 1px solid #06c755
+    border-radius: 18px
+    overflow: hidden
+    button
+      padding: 5px 14px
+      border: 0
+      border-radius: 0
+      background: #fff
+      color: #05a548
+      font-size: 14px
+      white-space: nowrap
+      cursor: pointer
+      & + button
+        border-left: 1px solid #06c755
+      &.on
+        background: #06c755
+        color: #fff
+// 手機畫面
+.mt-ln-phone
+  position: relative
+  height: 600px
+  overflow: hidden
+  border: 8px solid #1c1c1e
+  border-radius: 34px
+  background: #8babd8
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Noto Sans", sans-serif
+  &.is-white
+    background: #fff
+  &.is-dots
+    background: #ffeef3 radial-gradient(#ffc2d4 18%, transparent 20%) 0 0 / 22px 22px
+  // 多層背景的底色要放在最後一層
+  &.is-grid
+    background: linear-gradient(rgba(170,140,90,.18) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgba(170,140,90,.18) 1px, transparent 1px) 0 0 / 20px 20px, #f6f1e7
+  &.is-sky
+    background: linear-gradient(180deg, #9fd3ff 0%, #d9efff 60%, #fff3f8 100%)
+  &.is-dark
+    background: #22262e
+    .mt-ln-top, .mt-ln-input
+      background: #2c313a
+      color: #eee
+    .mt-ln-input input
+      background: #3a404b
+      color: #eee
+    .mt-ln-mn, .mt-ln-meta
+      color: #aab
+    .mt-ln-friends
+      background: #1f232a
+      color: #eee
+  .mt-ln-chat
+    display: flex
+    flex-direction: column
+    height: 100%
+  .mt-ln-top
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 12px 14px
+    background: rgba(255,255,255,.85)
+    font-size: 16px
+    font-weight: 700
+  .mt-ln-back
+    font-size: 26px
+    line-height: 16px
+  .mt-ln-title
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+  .mt-ln-icons
+    color: #555
+    font-weight: 400
+    letter-spacing: 6px
+  .mt-ln-msgs
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    overflow-y: auto
+    padding: 12px 10px
+  .mt-ln-m
+    display: flex
+    gap: 7px
+    margin-bottom: 10px
+    &.is-r
+      justify-content: flex-end
+  .mt-ln-mb
+    max-width: 78%
+  .mt-ln-mn
+    margin: 0 0 3px 2px
+    color: #333
+    font-size: 12px
+  .mt-ln-ml
+    display: flex
+    align-items: flex-end
+    gap: 4px
+  .mt-ln-bub
+    padding: 8px 12px
+    border-radius: 18px
+    background: #fff
+    color: #111
+    font-size: 15px
+    line-height: 1.4
+    word-break: break-word
+    white-space: pre-wrap
+    &.is-typing
+      color: #999
+      letter-spacing: 2px
+  .is-r .mt-ln-bub
+    background: #85e249
+  .mt-ln-meta
+    flex: none
+    color: #4b5a70
+    font-size: 10px
+    line-height: 1.2
+    white-space: pre
+    text-align: right
+  .is-l .mt-ln-meta
+    text-align: left
+  .mt-ln-input
+    display: flex
+    gap: 6px
+    padding: 8px 10px 12px
+    background: #fff
+    margin: 0
+    input
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+      padding: 7px 12px
+      border: 0
+      border-radius: 18px
+      background: #f0f1f4
+      font-size: 15px
+      outline: none
+    button
+      padding: 0 12px
+      border: 0
+      border-radius: 18px
+      background: #06c755
+      color: #fff
+      font-size: 14px
+  .mt-ln-friends
+    height: 100%
+    overflow-y: auto
+    padding: 10px 0
+    background: #fff
+  .mt-ln-fh
+    padding: 10px 16px 4px
+    color: #888
+    font-size: 12px
+  .mt-ln-fr
+    display: flex
+    align-items: center
+    gap: 12px
+    padding: 8px 16px
+    &.is-me .mt-ln-av
+      width: 52px
+      height: 52px
+      font-size: 20px
+  .mt-ln-ft
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+    b, small
+      display: block
+      overflow: hidden
+      text-overflow: ellipsis
+      white-space: nowrap
+    b
+      font-size: 15px
+    small
+      color: #888
+      font-size: 12px
+  // 頭像: 名字的第一個字
+  .mt-ln-av
+    flex: none
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 36px
+    height: 36px
+    border-radius: 50%
+    background: #c7b8f5
+    color: #fff
+    font-size: 15px
+    font-style: normal
+    font-weight: 700
+    &.is-me
+      background: #ffb3c7
+    &.is-other, &[data-i="1"]
+      background: #8fd3c1
+    &[data-i="0"]
+      background: #ffd27f
+.mt-ln-sw
+  &.is-blue
+    background: #8babd8
+  &.is-white
+    background: #fff
+  &.is-dots
+    background: #ffc2d4
+  &.is-grid
+    background: #f6f1e7
+  &.is-sky
+    background: linear-gradient(#9fd3ff, #fff3f8)
+  &.is-dark
+    background: #22262e
+@media(max-width: 767px)
+  .mt-ln-tool
+    padding: 14px 12px
+    .mt-ln-wrap
+      flex-direction: column-reverse
+    .mt-ln-side
+      flex: none
+      width: 100%
+  .mt-ln-phone
+    height: 520px
+    border-width: 6px
+    border-radius: 26px
+
+// LINE 預覽: 名字輸入列, 預覽框, 複製鈕, 背景與進階設定那一行
+.mt-ln-tool
+  .mt-ln-inrow
+    display: flex
+    gap: 8px
+    input
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+      min-width: 0
+  .mt-ln-ins
+    flex: none
+    color: #05a548
+    &.is-sm
+      padding: 0 8px
+      font-size: 12px
+      font-weight: 400
+  .mt-ln-lr
+    display: inline-flex
+    align-items: center
+    gap: 10px
+  .mt-ln-pv
+    position: relative
+    margin-top: 8px
+    padding: 10px 14px 12px
+    border-radius: 10px
+    background: #f2f5fa
+    .mt-ln-pvl
+      display: block
+      color: #888
+      font-size: 12px
+    .mt-ln-pvn
+      min-height: 1.4em
+      padding-right: 84px
+      color: #111
+      font-size: 22px
+      font-weight: 700
+      line-height: 1.4
+      word-break: break-all
+  // 複製鈕: 預覽框 / 狀態消息框的右下角
+  .mt-ln-cbtn.mt-sym
+    position: absolute
+    right: 8px
+    bottom: 8px
+    display: inline-flex
+    flex-direction: row
+    align-items: center
+    gap: 5px
+    width: auto
+    height: auto
+    min-height: 0
+    padding: 4px 12px
+    border: 0
+    border-radius: 16px
+    background: #06c755
+    color: #fff
+    font-size: 13px
+    line-height: 1.4
+    box-shadow: none
+    &:hover
+      background: #05a548
+  .mt-ln-ta
+    position: relative
+    textarea
+      padding-bottom: 36px
+      resize: vertical
+  .mt-ln-more
+    color: #05a548
+    &.on
+      color: #05a548
+  .mt-ln-row3
+    display: flex
+    flex-wrap: wrap
+    justify-content: space-between
+    align-items: center
+    gap: 8px
+    margin-top: 14px
+  .mt-ln-label.is-in
+    display: inline
+    margin: 0 4px 0 0
+  .mt-ln-bgs
+    align-items: center
+  .mt-ln-advb
+    color: #555
+  .mt-ln-adv
+    margin-top: 4px
+    padding: 2px 12px 12px
+    border-radius: 10px
+    background: #f7f8fa
+  .mt-ln-hint
+    margin-top: 14px
+html.mt-ln-noscroll
+  overflow: hidden
+// 對話框 ( 更多外框 / 插入符號 / 背景 )
+.mt-ln-dlg
+  position: fixed
+  inset: 0
+  z-index: 1500
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 16px
+  background: rgba(20,24,32,.45)
+  .mt-ln-dlg-box
+    display: flex
+    flex-direction: column
+    width: 100%
+    max-width: 680px
+    max-height: 86vh
+    overflow: hidden
+    border-radius: 16px
+    background: #fff
+    box-shadow: 0 12px 40px rgba(0,0,0,.25)
+  .mt-ln-dlg-hd
+    flex-shrink: 0
+    display: flex
+    justify-content: space-between
+    align-items: center
+    padding: 12px 16px
+    border-bottom: 1px solid #eee
+    font-size: 17px
+  .mt-ln-dlg-x
+    border: 0
+    background: none
+    color: #888
+    font-size: 26px
+    line-height: 1
+    cursor: pointer
+  .mt-ln-dlg-tools
+    flex-shrink: 0
+    display: flex
+    gap: 10px
+    align-items: center
+    padding: 10px 16px 0
+    .mt-ln-dlg-find
+      flex-grow: 0
+      flex-shrink: 0
+      flex-basis: 180px
+  .mt-ln-dlg-cur
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: 0
+    min-width: 0
+    overflow: hidden
+    padding: 4px 10px
+    border-radius: 8px
+    background: #f2f5fa
+    font-size: 16px
+    white-space: nowrap
+    text-overflow: ellipsis
+    &:empty
+      display: none
+  .mt-ln-dlg-nav
+    flex-shrink: 0
+    display: flex
+    gap: 6px
+    padding: 10px 16px
+    overflow-x: auto
+    scrollbar-width: none
+    border-bottom: 1px solid #eee
+    &::-webkit-scrollbar
+      display: none
+    button
+      flex: none
+      padding: 3px 12px
+      border: 1px solid #ddd
+      border-radius: 14px
+      background: #fff
+      color: #333
+      font-size: 13px
+      white-space: nowrap
+      cursor: pointer
+      &:hover
+        border-color: #06c755
+        color: #05a548
+  .mt-ln-dlg-body
+    position: relative
+    flex-grow: 1
+    flex-shrink: 1
+    flex-basis: auto
+    overflow-y: auto
+    padding: 4px 16px 16px
+  .mt-ln-dlg-hint
+    margin: 8px 0 0
+    color: #888
+    font-size: 13px
+  .mt-ln-dlg-sec h4
+    margin: 14px 0 8px
+    color: #555
+    font-size: 14px
+    font-weight: 700
+  .mt-ln-dlg-grid
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+    button
+      min-width: 44px
+      padding: 6px 10px
+      border: 1px solid #e2e5ea
+      border-radius: 10px
+      background: #fff
+      color: #111
+      font-size: 17px
+      line-height: 1.3
+      cursor: pointer
+      transition: background .2s
+      &:hover
+        border-color: #06c755
+        background: #f2fbf5
+      &.is-hit
+        background: #c9f2d6
+    &.is-wide button
+      font-size: 15px
+    &.is-bg
+      display: grid
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))
+      button
+        display: flex
+        align-items: center
+        gap: 8px
+        font-size: 14px
+      .mt-ln-sw
+        width: 28px
+        height: 28px
+        border-radius: 8px
+  .mt-ln-dlg-none
+    margin: 20px 0
+    color: #888
+    text-align: center
+@media(max-width: 767px)
+  .mt-ln-dlg
+    align-items: flex-end
+    padding: 0
+    .mt-ln-dlg-box
+      max-height: 88vh
+      border-radius: 16px 16px 0 0
+    .mt-ln-dlg-tools .mt-ln-dlg-find
+      flex-grow: 1
+      flex-shrink: 1
+      flex-basis: 0
+  .mt-ln-tool .mt-ln-views .mt-ln-seg button
+    padding: 5px 10px
+// 背景 ( 手機畫面與色票 )
+bgdefs = {
+  pink: #ffe4ec,
+  mint: #dff5ec,
+  lavender: #e9e3fb,
+  cream: #fff6dc,
+  milktea: #eadccb
+}
+for k, v in bgdefs
+  .mt-ln-phone.is-{k}, .mt-ln-sw.is-{k}
+    background: v
+.mt-ln-phone.is-bluedots, .mt-ln-sw.is-bluedots
+  background: #e8f1ff radial-gradient(#a9c8f5 18%, transparent 20%) 0 0 / 22px 22px
+.mt-ln-phone.is-stripe, .mt-ln-sw.is-stripe
+  background: repeating-linear-gradient(45deg, #fff4f7 0 12px, #ffe0ea 12px 24px)
+.mt-ln-phone.is-gingham, .mt-ln-sw.is-gingham
+  background: linear-gradient(rgba(120,170,230,.35) 50%, transparent 50%) 0 0 / 24px 24px, linear-gradient(90deg, rgba(120,170,230,.35) 50%, transparent 50%) 0 0 / 24px 24px, #fff
+.mt-ln-phone.is-sunset, .mt-ln-sw.is-sunset
+  background: linear-gradient(180deg, #ffb88c 0%, #ffd6c2 45%, #f3e1ff 100%)
+.mt-ln-phone.is-night, .mt-ln-sw.is-night
+  background: #1d2b53 radial-gradient(rgba(255,255,255,.7) 1px, transparent 1.5px) 0 0 / 28px 28px
+.mt-ln-phone.is-night, .mt-ln-phone.is-dark
+  .mt-ln-mn, .mt-ln-meta
+    color: #c3c9da
+.mt-ln-sw.is-more
+  background: conic-gradient(#ffb3c7, #ffd27f, #8fd3c1, #8babd8, #c7b8f5, #ffb3c7)

@@ -1,7 +1,7 @@
 # 易經卦象符號 /symbols/yijing/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/yijing.json ( tool/maketext/build-symbols-unicode.ls 產生 )
 langs: [zh-tw, ja]
 order: 36
-cat: topic
+cat: culture
 word: {en: "I Ching", zh-tw: "易經", ja: "易経"}
 name: {en: "I Ching Symbols", zh-tw: "易經卦象符號", ja: "易経の記号"}
 h1: {en: "I Ching Symbols ☰ ☷ ䷀ ䷁", zh-tw: "易經卦象符號 ☰ ☷ ䷀ ䷁", ja: "易経の卦 ☰ ☷ ䷀ ䷁"}

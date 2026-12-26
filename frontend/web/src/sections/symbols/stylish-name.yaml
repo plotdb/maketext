@@ -3,13 +3,15 @@
 # groups: 下方的裝飾符號 ( 一般符號頁格式, 見 src/pug/symbols/_mixins.pug )
 langs: [zh-tw, ja]
 order: 15
-cat: deco
+cat: name
 word: {en: "Name", zh-tw: "名字", ja: "名前"}
 name: {en: "Stylish Name Generator", zh-tw: "名字裝飾產生器", ja: "名前デコ"}
 h1: {en: "Stylish Name Generator: Fancy Name Symbols", zh-tw: "名字裝飾產生器: 遊戲暱稱花式符號", ja: "名前デコ ジェネレーター: おしゃれな名前の記号"}
 title: {en: "Stylish Name Generator ꧁༺ Fancy Name Symbols for Games ༻꧂ · maketext.io", zh-tw: "名字裝飾產生器 ꧁༺ 遊戲暱稱花式符號複製 ༻꧂ · maketext.io", ja: "名前 装飾 記号ジェネレーター ꧁꧂ おしゃれなニックネーム作成 · maketext.io"}
 desc: {en: "Type your name and get dozens of stylish versions: ꧁ Name ꧂, ★彡 Name 彡★, 『 Name 』 with fancy letters like 𝓝𝓪𝓶𝓮 and 𝐍𝐚𝐦𝐞. For game nicknames, Free Fire, PUBG, Discord and Instagram. Click to copy.", zh-tw: "輸入名字, 馬上產生幾十種花式暱稱: ꧁ 名字 ꧂、★彡 名字 彡★、『 名字 』, 英文還能換成 𝓝𝓪𝓶𝓮、𝐍𝐚𝐦𝐞 等字體. 適合遊戲暱稱、Discord、IG, 點一下就複製.", ja: "名前を入力すると ꧁ 名前 ꧂、★彡 名前 彡★、『 名前 』 などのおしゃれな飾り付きの名前がたくさんできます. 英字は 𝓝𝓪𝓶𝓮 や 𝐍𝐚𝐦𝐞 などの書体にも. ゲームのニックネームや Discord、Instagram に. クリックでコピー."}
 sample: "꧁ ꧂ ★彡 『 』 ༺ ༻"
+# 頁首右邊的圖卡, 連到這一頁 ( symbols/_mixins.pug 的 symHero )
+promo: line
 decos:
   - "꧁ %s ꧂"
   - "꧁༺ %s ༻꧂"

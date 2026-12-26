@@ -3,7 +3,7 @@
 # 其它 groups: 一般符號格子或 lines ( 一行一個 )
 langs: [zh-tw, ja]
 order: 25
-cat: deco
+cat: name
 word: {en: "Bio", zh-tw: "自介", ja: "プロフ"}
 name: {en: "Bio Symbols", zh-tw: "IG 自介符號", ja: "プロフィール記号"}
 h1: {en: "Instagram Bio Symbols and Templates", zh-tw: "IG 自介符號與排版模板", ja: "インスタのプロフィール記号とテンプレート"}

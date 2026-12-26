@@ -1,7 +1,7 @@
 # 古典與專門學科符號 /symbols/ancient/ ( 格式見 src/pug/symbols/_mixins.pug ). 符號全部來自 unicode/ancient.json ( tool/maketext/build-symbols-unicode.ls 產生 )
 langs: [zh-tw, ja]
 order: 37
-cat: topic
+cat: culture
 word: {en: "Ancient", zh-tw: "古典", ja: "古典"}
 name: {en: "Ancient and Specialist Symbols", zh-tw: "古典與專門學科符號", ja: "古典・専門分野の記号"}
 h1: {en: "Ancient and Specialist Symbols 🜁 🜂 🜃 🜄", zh-tw: "古典與專門學科符號 🜁 🜂 🜃 🜄", ja: "古典・専門分野の記号 🜁 🜂 🜃 🜄"}

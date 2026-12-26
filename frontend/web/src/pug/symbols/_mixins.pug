@@ -108,8 +108,29 @@ mixin symInit()
 mixin symHero()
   +symInit()
   - var S = locals.__sym
-  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-sym-hero.mt-cbad-mini
-    include /modules/mt/carbon.pug
+  //- yaml 的 hero_img: true 時, 文字靠左, 右邊是整個 hero 高度的圖 ( /assets/symbols/<page>-hero-<lng>.webp )
+  //- 有圖時廣告放在說明下面 ( 左上角會蓋到標題 )
+  //- yaml 的 promo: <page key> 時, 右邊是連到那一頁的圖卡 ( 圖用那頁的 hero 圖 ), 文字一樣靠左
+  -
+    var promo = page.promo && (pages || []).filter(function(p) { return p.key == page.promo; })[0];
+    var split = page.hero_img || promo;
+  #landing.text-center.mt-effect-hero.mt-prompt-hero.mt-sym-hero.mt-cbad-mini(class=[split ? "is-split" : null, promo ? "has-promo" : null])
+    if !split
+      include /modules/mt/carbon.pug
+    if page.hero_img
+      .mt-sym-hero-img(aria-hidden="true")
+        img(src="/assets/symbols/" + page.key + "-hero-" + lng + ".webp",alt="",width="960",height="720",fetchpriority="high")
+    if promo
+      - var ph = t(promo.h1 || promo.name), pi = ph.indexOf(": ")
+      a.mt-sym-promo(href=lurl("/symbols/" + promo.key + "/"))
+        span.mt-sym-promo-img
+          img(src="/assets/symbols/" + promo.key + "-hero-" + lng + ".webp",alt="",width="960",height="720",loading="lazy")
+          span.mt-sym-promo-new NEW
+        span.mt-sym-promo-t
+          b= pi > 0 ? ph.slice(0, pi) : ph
+          if pi > 0
+            small= ph.slice(pi + 2)
+        span.mt-sym-promo-go #[i.fa.fa-arrow-right]
     .inner
       //- 子頁 ( 例: 顏文字的子分類 ) 由 view 設 locals.symUp = {href, name}, 連回所屬頁面
       if locals.symUp
@@ -125,6 +146,8 @@ mixin symHero()
       .mt-effect-desc= t(page.desc)
       if block
         block
+      if split
+        include /modules/mt/carbon.pug
 
 //- 固定在畫面上方的一列: 排序控制 ( 有符號卡片時 script 才顯示 ), 與分類選單 ( 分類三個以上才有 ). 分類選單桌機寬度時放在內容左側 ( 跟著這列固定 ), 手機是這列下方橫向捲動的一列
 //- 目前捲到的分類由 script 標示 ( IntersectionObserver ). 連結從 yaml 的 groups ( 有 key 與 name 的 ) 或總表的 from 產生, 頁面上沒有的錨點 script 會拿掉
@@ -196,8 +219,9 @@ mixin symGroup(g, level, prefix)
     //- 符號一律是卡片: 符號, 名稱, 碼位. data-u: 第一個碼位 ( 依 Unicode 排序用 )
     .mt-sym-grid.mt-sym-list
       each it in list
-        - var n = t(it.n)
-        button.mt-sym(type="button",data-c=it.c,data-n=n,data-u=it.c.codePointAt(0),title=S.tip(it, n),class=it.inv ? "is-inv" : null)
+        //- 長的 ( 顏文字等, 5 個字以上 ) 橫跨兩格; 10 個字以上再縮小字
+        - var n = t(it.n), len = Array.from(it.c).length
+        button.mt-sym(type="button",data-c=it.c,data-n=n,data-u=it.c.codePointAt(0),title=S.tip(it, n),class=[it.inv ? "is-inv" : null, !it.inv && len >= 5 ? "is-w2" : null, !it.inv && len >= 10 ? "is-sm" : null])
           if it.inv
             span.mt-sym-c: span.mt-sym-w= it.c
           else

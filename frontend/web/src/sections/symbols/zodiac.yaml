@@ -1,7 +1,7 @@
 # 星座符號 /symbols/zodiac/ ( 格式見 src/pug/symbols/_mixins.pug; 由 S1 的產生器初建, 之後直接改這個檔 )
 langs: [zh-tw, ja]
 order: 32
-cat: topic
+cat: culture
 word: {en: "Zodiac", zh-tw: "星座", ja: "星座"}
 name: {en: "Zodiac Symbols", zh-tw: "星座符號", ja: "星座記号"}
 h1: {en: "Zodiac Sign Symbols ♈ ♉ ♊ ♋ ♌", zh-tw: "星座符號 ♈ ♉ ♊ ♋ ♌", ja: "星座の記号 ♈ ♉ ♊ ♋ ♌"}
