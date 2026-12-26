@@ -134,22 +134,6 @@ groups:
       - {c: "⭣", n: {en: "Downwards Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
       - {c: "⭤", n: {en: "Left Right Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
       - {c: "⭥", n: {en: "Up Down Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "⭦", n: {en: "North West Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "⭧", n: {en: "North East Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "⭨", n: {en: "South East Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "⭩", n: {en: "South West Triangle-Headed Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡐", n: {en: "Leftwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡒", n: {en: "Rightwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡑", n: {en: "Upwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡓", n: {en: "Downwards Sans-Serif Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡨", n: {en: "Wide-Headed Leftwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡪", n: {en: "Wide-Headed Rightwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡩", n: {en: "Wide-Headed Upwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡫", n: {en: "Wide-Headed Downwards Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡸", n: {en: "Wide-Headed Leftwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡺", n: {en: "Wide-Headed Rightwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡹", n: {en: "Wide-Headed Upwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
-      - {c: "🡻", n: {en: "Wide-Headed Downwards Heavy Barb Arrow", zh-tw: "箭頭", ja: "矢印"}}
   - key: triangles
     name: {en: "Triangle Pointers", zh-tw: "三角形箭頭", ja: "三角の矢印"}
     items:
@@ -231,7 +215,7 @@ howto:
       en: "The emoji keyboard has ⬅️ ➡️ ⬆️ ⬇️ in its symbols section. For text arrows, copy them here or set up a text replacement such as <code>-></code> → →."
       zh-tw: "表情鍵盤的符號類有 ⬅️ ➡️ ⬆️ ⬇️. 想要文字箭頭可以從這裡複製, 或設定替代文字, 例如打 <code>-></code> 自動換成 →."
       ja: "絵文字キーボードの記号に ⬅️ ➡️ ⬆️ ⬇️ があります. 日本語キーボードでは「やじるし」で → などに変換できます."
-compat: {en: "The basic and double arrows (← → ⇒ ⇔) are in almost every font. Dingbat arrows (➜ ➤) are well supported; the newer arrows starting at ⭠ and 🡐 may show as boxes on older Windows and Android systems.", zh-tw: "基本與雙線箭頭 (← → ⇒ ⇔) 幾乎所有字型都有. ➜ ➤ 這類裝飾箭頭支援度也很好; ⭠ 與 🡐 開頭的較新箭頭在舊版 Windows 與 Android 上可能顯示成方框.", ja: "基本の矢印と二重矢印 (← → ⇒ ⇔) はほぼすべてのフォントにあります. ➜ ➤ などの装飾矢印もよく対応していますが、⭠ や 🡐 などの新しい矢印は古い Windows や Android で四角になることがあります."}
+compat: {en: "The basic and double arrows (← → ⇒ ⇔) are in almost every font. Dingbat arrows (➜ ➤) are well supported; newer arrows such as ⭠ ⭢ may show as boxes on older Windows and Android systems.", zh-tw: "基本與雙線箭頭 (← → ⇒ ⇔) 幾乎所有字型都有. ➜ ➤ 這類裝飾箭頭支援度也很好; ⭠ ⭢ 這類較新的箭頭在舊版 Windows 與 Android 上可能顯示成方框.", ja: "基本の矢印と二重矢印 (← → ⇒ ⇔) はほぼすべてのフォントにあります. ➜ ➤ などの装飾矢印もよく対応していますが、⭠ ⭢ などの新しい矢印は古い Windows や Android で四角になることがあります."}
 faq:
   - q:
       en: "Why does ➡ turn into a blue emoji on my phone?"

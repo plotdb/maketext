@@ -573,6 +573,10 @@ body:has(.mt-sym-recent) {
 .mt-sym-block {
   scroll-margin-top: 130px;
 }
+.mt-sym-group.is-missing,
+.mt-sym-spy a.is-missing {
+  display: none;
+}
 .mt-sym-group {
   margin-bottom: 28px;
 }
@@ -650,6 +654,9 @@ body:has(.mt-sym-recent) {
 .mt-sym.copied {
   background: #e8f7ee;
   border-color: #28a745;
+}
+.mt-sym.is-missing {
+  display: none;
 }
 .mt-sym .mt-sym-c {
   font-size: 28px;

@@ -14,12 +14,10 @@ groups:
     items:
       - {c: "✓", n: {en: "Check Mark", zh-tw: "打勾", ja: "チェックマーク"}, tags: ["tick", "勾", "チェック", "yes"]}
       - {c: "✔", n: {en: "Heavy Check Mark", zh-tw: "粗打勾", ja: "太いチェックマーク"}, tags: ["tick", "勾", "チェック"]}
-      - {c: "🗸", n: {en: "Light Check Mark", zh-tw: "細打勾", ja: "細いチェックマーク"}, tags: ["tick"]}
       - {c: "√", n: {en: "Square Root", zh-tw: "根號 ( 常當打勾用 )", ja: "ルート ( チェック代わり )"}, tags: ["tick", "勾"]}
       - {c: "✅", n: {en: "Check Mark Button", zh-tw: "綠底打勾", ja: "緑のチェックマーク"}, tags: ["done", "完成", "完了"]}
       - {c: "✔️", n: {en: "Check Mark", zh-tw: "打勾表情", ja: "チェックマーク ( 絵文字 )"}}
       - {c: "☑", n: {en: "Ballot Box with Check", zh-tw: "方框打勾", ja: "チェック付きボックス"}, tags: ["checkbox", "checked", "核取方塊"]}
-      - {c: "🗹", n: {en: "Ballot Box with Bold Check", zh-tw: "方框粗打勾", ja: "太いチェック付きボックス"}, tags: ["checkbox"]}
       - {c: "☑️", n: {en: "Check Box with Check", zh-tw: "方框打勾表情", ja: "チェック付きボックス ( 絵文字 )"}}
       - {c: "⍻", n: {en: "Not Check Mark", zh-tw: "不打勾", ja: "否定のチェック"}}
   - key: crosses
@@ -31,10 +29,7 @@ groups:
       - {c: "✖", n: {en: "Heavy Multiplication X", zh-tw: "粗乘號叉", ja: "太い乗算記号のバツ"}, tags: ["x", "close"]}
       - {c: "×", n: {en: "Multiplication Sign", zh-tw: "乘號", ja: "乗算記号"}, tags: ["times", "乘", "かける"]}
       - {c: "⨯", n: {en: "Vector or Cross Product", zh-tw: "向量積", ja: "ベクトル積"}}
-      - {c: "🗴", n: {en: "Ballot Script X", zh-tw: "斜叉", ja: "斜めのバツ"}}
-      - {c: "🗶", n: {en: "Ballot Bold Script X", zh-tw: "粗斜叉", ja: "太い斜めのバツ"}}
       - {c: "☒", n: {en: "Ballot Box with X", zh-tw: "方框叉叉", ja: "バツ付きボックス"}, tags: ["checkbox"]}
-      - {c: "🗷", n: {en: "Ballot Box with Bold Script X", zh-tw: "方框粗叉", ja: "太いバツ付きボックス"}}
       - {c: "⊠", n: {en: "Squared Times", zh-tw: "方框乘號", ja: "四角に斜めのバツ"}}
       - {c: "⊗", n: {en: "Circled Times", zh-tw: "圓圈乘號", ja: "丸に斜めのバツ"}}
       - {c: "╳", n: {en: "Box Drawings Light Diagonal Cross", zh-tw: "斜對角叉", ja: "斜めの十字"}}
@@ -107,7 +102,7 @@ howto:
       en: "✅ ❌ ✔️ ✖️ are on the emoji keyboard. In Excel or Google Sheets, paste ✓ into a cell, or use a formula such as <code>=IF(A1, \"✓\", \"✗\")</code>."
       zh-tw: "✅ ❌ ✔️ ✖️ 在表情鍵盤裡. Excel 或 Google 試算表可以直接貼上 ✓, 或用公式 <code>=IF(A1, \"✓\", \"✗\")</code>."
       ja: "✅ ❌ ✔️ ✖️ は絵文字キーボードにあります. Excel や Google スプレッドシートでは ✓ をセルに貼り付けるか、<code>=IF(A1, \"✓\", \"✗\")</code> のような式が使えます."
-compat: {en: "✓ ✔ ✗ ✘ ☐ ☑ ☒ display on all current phones and computers. 🗸 🗴 🗶 🗹 come from a newer block and are missing from many fonts, so use them only where you have checked they show.", zh-tw: "✓ ✔ ✗ ✘ ☐ ☑ ☒ 在目前的手機與電腦都能顯示. 🗸 🗴 🗶 🗹 屬於較新的區塊, 很多字型沒有, 先確認對方看得到再用.", ja: "✓ ✔ ✗ ✘ ☐ ☑ ☒ は現在のスマホやパソコンで表示できます. 🗸 🗴 🗶 🗹 は新しいブロックの文字で、多くのフォントにないため、表示を確認してから使ってください."}
+compat: {en: "✓ ✔ ✗ ✘ ☐ ☑ ☒ display on all current phones and computers. Some lookalikes from newer Unicode blocks (such as U+1F5F8 Light Check Mark) are missing from Apple fonts, so they are not listed here.", zh-tw: "✓ ✔ ✗ ✘ ☐ ☑ ☒ 在目前的手機與電腦都能顯示. 較新區塊的類似符號 ( 例如 U+1F5F8 細打勾 ) Apple 裝置的字型沒有, 這裡就不列出.", ja: "✓ ✔ ✗ ✘ ☐ ☑ ☒ は現在のスマホやパソコンで表示できます. 新しいブロックの似た記号 ( U+1F5F8 など ) は Apple のフォントにないため、ここには載せていません."}
 faq:
   - q:
       en: "How do I add a check mark in Word or Google Docs?"

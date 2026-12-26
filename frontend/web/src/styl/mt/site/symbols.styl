@@ -480,6 +480,9 @@ body:has(.mt-sym-recent)
 // 分類與符號格子
 .mt-sym-group, .mt-sym-block
   scroll-margin-top: 130px
+// 整組缺字的分類與它在分類選單的連結 ( symbols/index.ls )
+.mt-sym-group.is-missing, .mt-sym-spy a.is-missing
+  display: none
 .mt-sym-group
   margin-bottom: 28px
   // 分類標題: 比頁面的 h2 小, 與下方符號隔 .5em
@@ -537,6 +540,9 @@ body:has(.mt-sym-recent)
   &.copied
     background: #e8f7ee
     border-color: #28a745
+  // 系統字型缺字 ( symbols/index.ls 偵測 ) 的格子不顯示
+  &.is-missing
+    display: none
   .mt-sym-c
     font-size: 28px
     // 組合字 / 很寬的符號不要撐開格子

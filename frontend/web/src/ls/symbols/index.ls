@@ -384,6 +384,37 @@
         if f <= 13 => s.parentNode.classList.add \is-wrap; continue
         s.style.fontSize = "#{Math.max 13, Math.floor(f * k * 0.95)}px"
     for [s] in over when s.scrollWidth > s.clientWidth + 1 => s.parentNode.classList.add \is-wrap
+  # 系統字型缺字的格子藏起來 ( 加 .is-missing ): 以 canvas 用同樣的字型畫出該字, 沒有任何像素 ( macOS 缺字時畫空白 ),
+  # 或與一定缺字的字 ( U+10FFFD ) 畫得一樣 ( 方框 tofu ) 就是缺字. 只檢查單一字元 ( 可帶變體選擇符 ) 的格子, 看不見的字元不檢查.
+  # Unicode 補充資料 ( unicode/<page>.json ) 整區收錄, 較新的區塊 ( 例: Supplemental Arrows-C ) 很多裝置沒有, 靠這裡藏掉
+  hide-missing = ->
+    cv = document.createElement \canvas
+    cv.width = cv.height = 40
+    if !(ctx = cv.getContext \2d, {willReadFrequently: true}) => return
+    ctx.textBaseline = \middle
+    draw = (c, font) ->
+      ctx.clearRect 0, 0, 40, 40
+      ctx.font = "28px #font"
+      ctx.fillText c, 4, 20
+      d = ctx.getImageData(0, 0, 40, 40).data
+      [n, h] = [0, 0]
+      for i from 3 til d.length by 4 when d[i] => n++; h = (h * 31 + i + d[i]) .|. 0
+      if n => "#n:#h" else ''
+    refs = {}
+    for b in root.querySelectorAll '.mt-sym-groups .mt-sym[data-c]:not(.is-inv)'
+      c = b.dataset.c.replace /[︎️]/g, ''
+      if Array.from(c).length != 1 or !(s = b.querySelector \.mt-sym-c) => continue
+      font = getComputedStyle(s).fontFamily
+      if !(font of refs) => refs[font] = draw String.fromCodePoint(0x10FFFD), font
+      p = draw c, font
+      if !p or p == refs[font] => b.classList.add \is-missing
+    # 整組都缺字的分類 ( 與分類選單的連結 ) 也藏起來
+    for sec in root.querySelectorAll '.mt-sym-groups .mt-sym-group'
+      bs = Array.from sec.querySelectorAll \.mt-sym
+      if !bs.length or !bs.every(-> it.classList.contains \is-missing) => continue
+      sec.classList.add \is-missing
+      if sec.id and (a = document.querySelector ".mt-sym-spy a[href=\"##{sec.id}\"]") => a.classList.add \is-missing
+  try hide-missing! catch e
   fit!
   if document.fonts and document.fonts.ready => document.fonts.ready.then fit
   vw = window.innerWidth

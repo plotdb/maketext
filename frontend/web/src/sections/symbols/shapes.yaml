@@ -100,7 +100,6 @@ groups:
       - {c: "⬢", n: {en: "Black Hexagon", zh-tw: "實心六邊形", ja: "黒い六角形"}, tags: ["hexagon"]}
       - {c: "⬡", n: {en: "White Hexagon", zh-tw: "空心六邊形", ja: "白い六角形"}, tags: ["hexagon"]}
       - {c: "⬣", n: {en: "Horizontal Black Hexagon", zh-tw: "橫向實心六邊形", ja: "横向きの黒い六角形"}}
-      - {c: "⯃", n: {en: "Horizontal Black Octagon", zh-tw: "實心八邊形", ja: "黒い八角形"}, tags: ["octagon"]}
       - {c: "🔶", n: {en: "Large Orange Diamond", zh-tw: "橘色大菱形", ja: "オレンジの大きなひし形"}}
       - {c: "🔷", n: {en: "Large Blue Diamond", zh-tw: "藍色大菱形", ja: "青い大きなひし形"}}
       - {c: "🔸", n: {en: "Small Orange Diamond", zh-tw: "橘色小菱形", ja: "オレンジの小さなひし形"}}
@@ -201,7 +200,7 @@ howto:
       en: "Colored squares and circles (🟥 🔴 🔷) are on the emoji keyboard; the plain shapes are easiest to copy from this page."
       zh-tw: "彩色方塊與圓形 (🟥 🔴 🔷) 在表情鍵盤裡; 單色的圖形從這頁複製最方便."
       ja: "色付きの四角や丸 (🟥 🔴 🔷) は絵文字キーボードにあります. 日本語キーボードなら「しかく」「まる」でも変換できます."
-compat: {en: "All shapes on this page except the octagon ⯃ are in standard system fonts. On iPhone and Android a few shapes (◼ ◻ ◾ ◽ ▪ ▫) may be drawn as small emoji instead of plain text.", zh-tw: "本頁除了八邊形 ⯃ 以外, 都在系統內建字型裡. iPhone 與 Android 上 ◼ ◻ ◾ ◽ ▪ ▫ 可能會顯示成小表情, 而不是單色文字.", ja: "八角形 ⯃ 以外はすべて標準のシステムフォントにあります. iPhone や Android では ◼ ◻ ◾ ◽ ▪ ▫ が文字ではなく小さな絵文字になることがあります."}
+compat: {en: "All shapes on this page are in standard system fonts. On iPhone and Android a few shapes (◼ ◻ ◾ ◽ ▪ ▫) may be drawn as small emoji instead of plain text.", zh-tw: "本頁的圖形都在系統內建字型裡. iPhone 與 Android 上 ◼ ◻ ◾ ◽ ▪ ▫ 可能會顯示成小表情, 而不是單色文字.", ja: "このページの図形はすべて標準のシステムフォントにあります. iPhone や Android では ◼ ◻ ◾ ◽ ▪ ▫ が文字ではなく小さな絵文字になることがあります."}
 faq:
   - q:
       en: "Why is my text box crooked?"

@@ -1,5 +1,5 @@
 (function(){
-  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, setDock, spy, i$, ref1$, len$, a, links, targets, cur, setActive, seen, lock, unlock, io, box, ctrl, groupsBox, GRID, grids, orig, gname, g, list, gn, j$, len1$, b, flat, state, byCode, lang, collator, e, byName, sorter, apply, sw, input, nores, find, search, cards, catBox, cat, filter, setQ, ref2$, ref3$, n, fit, vw, fitHandle;
+  var recent, bar, KEY, MAX, INV, root, copy, hex, isMl, brief, FW, shrink, toast, handle, showToast, esc, mem, load, save, renderRecent, addRecent, ref$, setDock, spy, i$, ref1$, len$, a, links, targets, cur, setActive, seen, lock, unlock, io, box, ctrl, groupsBox, GRID, grids, orig, gname, g, list, gn, j$, len1$, b, flat, state, byCode, lang, collator, e, byName, sorter, apply, sw, input, nores, find, search, cards, catBox, cat, filter, setQ, ref2$, ref3$, n, fit, hideMissing, vw, fitHandle;
   recent = document.querySelector('.mt-sym-recent[data-copied]');
   if (!recent) {
     return;
@@ -721,6 +721,73 @@
       return [it, it.clientWidth / it.scrollWidth, parseFloat(getComputedStyle(it).fontSize)];
     }
   };
+  hideMissing = function(){
+    var cv, ctx, draw, refs, i$, ref$, len$, b, c, s, font, p, sec, bs, a, results$ = [];
+    cv = document.createElement('canvas');
+    cv.width = cv.height = 40;
+    if (!(ctx = cv.getContext('2d', {
+      willReadFrequently: true
+    }))) {
+      return;
+    }
+    ctx.textBaseline = 'middle';
+    draw = function(c, font){
+      var d, ref$, n, h, i$, to$, i;
+      ctx.clearRect(0, 0, 40, 40);
+      ctx.font = "28px " + font;
+      ctx.fillText(c, 4, 20);
+      d = ctx.getImageData(0, 0, 40, 40).data;
+      ref$ = [0, 0], n = ref$[0], h = ref$[1];
+      for (i$ = 3, to$ = d.length; i$ < to$; i$ += 4) {
+        i = i$;
+        if (d[i]) {
+          n++;
+          h = h * 31 + i + d[i] | 0;
+        }
+      }
+      if (n) {
+        return n + ":" + h;
+      } else {
+        return '';
+      }
+    };
+    refs = {};
+    for (i$ = 0, len$ = (ref$ = root.querySelectorAll('.mt-sym-groups .mt-sym[data-c]:not(.is-inv)')).length; i$ < len$; ++i$) {
+      b = ref$[i$];
+      c = b.dataset.c.replace(/[︎️]/g, '');
+      if (Array.from(c).length !== 1 || !(s = b.querySelector('.mt-sym-c'))) {
+        continue;
+      }
+      font = getComputedStyle(s).fontFamily;
+      if (!(font in refs)) {
+        refs[font] = draw(String.fromCodePoint(0x10FFFD), font);
+      }
+      p = draw(c, font);
+      if (!p || p === refs[font]) {
+        b.classList.add('is-missing');
+      }
+    }
+    for (i$ = 0, len$ = (ref$ = root.querySelectorAll('.mt-sym-groups .mt-sym-group')).length; i$ < len$; ++i$) {
+      sec = ref$[i$];
+      bs = Array.from(sec.querySelectorAll('.mt-sym'));
+      if (!bs.length || !bs.every(fn$)) {
+        continue;
+      }
+      sec.classList.add('is-missing');
+      if (sec.id && (a = document.querySelector(".mt-sym-spy a[href=\"#" + sec.id + "\"]"))) {
+        results$.push(a.classList.add('is-missing'));
+      }
+    }
+    return results$;
+    function fn$(it){
+      return it.classList.contains('is-missing');
+    }
+  };
+  try {
+    hideMissing();
+  } catch (e$) {
+    e = e$;
+  }
   fit();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(fit);
