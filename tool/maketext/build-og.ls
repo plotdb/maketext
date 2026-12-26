@@ -128,7 +128,7 @@ body { position: relative; font-family: -apple-system, "Helvetica Neue", "PingFa
 .fm-center .site b { color: \#e0405e; }
 /* ff ( 趣味字型 ): 同頁面試打區的深藍底 ( styl/mt/font-fun.styl ), 原字用「顯示原文」的黃色 */
 .ff { position: absolute; inset: 0; overflow: hidden; background: \#0f2440; background-image: radial-gradient(circle at 15% 0%, \#1b3d66 0, transparent 60%); color: \#fff; }
-.ff-row { position: absolute; left: 40px; right: 40px; top: 50px; height: 380px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.ff-row { position: absolute; left: 40px; right: 40px; top: 50px; height: 380px; display: flex; align-items: center; justify-content: safe center; gap: 22px; }
 .ff-row span { display: flex; flex-direction: column; align-items: center; }
 .ff-row b { font-weight: normal; font-size: 150px; line-height: 1.15; }
 .ff-row i { font-style: normal; font-size: 40px; color: \#ffd166; margin-top: 8px; }
@@ -219,6 +219,11 @@ document.querySelectorAll('.fit').forEach(function (el) {
   var box = el.parentNode, w = box.clientWidth * .8, h = box.clientHeight * .9;
   var k = Math.min(1, w / el.offsetWidth, h / el.offsetHeight);
   if (k < 1) el.style.fontSize = (parseFloat(getComputedStyle(box).fontSize) * k) + 'px';
+});
+// 趣味字型單款頁: 一排字太寬 ( 例: 注音草寫一個字 1.5 到 3 個字寬 ) 就整排縮小
+document.querySelectorAll('.ff-row').forEach(function (r) {
+  var k = r.clientWidth / r.scrollWidth;
+  if (k < 1) r.querySelectorAll('b').forEach(function (b) { b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * k * .96) + 'px'; });
 });
 """
 
@@ -358,12 +363,14 @@ FF-INDEX =
   title: en: 'Fun Fonts', 'zh-tw': '趣味字型', ja: 'おもしろフォント'
   sub: en: '%s rune, cipher & QR code fonts · free', 'zh-tw': '%s 款符文、密碼、QR code 字型 · 免費', ja: 'ルーン・暗号・QR コードの %s 書体 · 無料'
 FF-WORDS = <[今天天氣 我們 森林散步 明天見 密碼 符文 解謎 你好 好朋友 寶藏 祕密 遊戲]>
+# 單款頁大字寫的句子 ( 預設「今天天氣很好」); 字很寬的字型用短一點的, 免得縮得太小
+FF-CHARS = cursive: '天氣很好'
 build-font-fun = ->
   series = <[cipher]>.map (k) -> {key: k} <<< JSON.parse(fs.read-file-sync(path.join(web, "src/font-fun/#k.json"), \utf8))
   all = [f for s in series for f in s.fonts]
   for lng in <[en zh-tw ja]>
     for s in series => for f in s.fonts
-      add {out: "font-fun/#{f.slug}.#lng.jpg", lng, type: \ff, slugs: [f.slug], chars: '今天天氣很好', title: t(f.name, lng), sub: t(FF-SERIES[s.key], lng) + ' · ' + t(FF-FREE, lng)}
+      add {out: "font-fun/#{f.slug}.#lng.jpg", lng, type: \ff, slugs: [f.slug], chars: (FF-CHARS[f.key] or '今天天氣很好'), title: t(f.name, lng), sub: t(FF-SERIES[s.key], lng) + ' · ' + t(FF-FREE, lng)}
     # 列表: 4 欄斜排, 每格一款字型 ( 不夠排滿時從頭重複 ) 寫一個詞
     tiles = [{slug: all[i % all.length].slug, text: FF-WORDS[i % FF-WORDS.length]} for i from 0 til 40]
     add {out: "font-fun/index.#lng.jpg", lng, type: \ff, slugs: all.map(-> it.slug), tiles, title: t(FF-INDEX.title, lng), sub: t(FF-INDEX.sub, lng).replace('%s', all.length)}

@@ -103,6 +103,41 @@
       "slug": "selfont-bopo"
     },
     {
+      "key": "cursive",
+      "fam": "bopo",
+      "family": "Selfont Cursive",
+      "name": {
+        "en": "Zhuyin Cursive",
+        "zh-tw": "注音草寫",
+        "ja": "注音筆記体"
+      },
+      "desc": {
+        "en": "Each character is written as its Zhuyin reading in joined-up cursive, like handwritten English, with the tone mark above the end of the word. The letterforms were drawn by an image model and traced to pen strokes.",
+        "zh-tw": "每個字寫成它的注音，像英文草寫一樣一筆連下來，聲調標在字尾上方。字母形狀由生圖模型畫出，再描成筆畫。",
+        "ja": "各漢字を注音の読みで、英語の筆記体のようにつなげて書く。声調記号は語末の上に付く。字形は画像生成モデルで描き、ペンの線としてトレースした。"
+      },
+      "decode": {
+        "en": "Each word is one character. Split it into cursive Zhuyin letters (initial, medial, final), read the syllable and tone, then guess the character from context; homophones look the same.",
+        "zh-tw": "一個連寫的詞就是一個字。拆成草寫的注音字母 ( 聲母、介音、韻母 )，讀出音和聲調，再依上下文猜字；同音字長得一樣。",
+        "ja": "つながった一語が一文字。筆記体の注音字母（声母・介音・韻母）に分けて音節と声調を読み、文脈から漢字を推測する。同音字は同じ形になる。"
+      },
+      "sample": "今天天氣很好，我們去森林散步吧？明天見！Hello 2026",
+      "examples": "媽麻馬罵嗎你好",
+      "chars": 44513,
+      "glyphs": 1525,
+      "derivedFrom": null,
+      "files": {
+        "zip": {
+          "path": "selfont-cursive/selfont-cursive.zip",
+          "bytes": 497173
+        },
+        "xl": {
+          "path": "selfont-cursive"
+        }
+      },
+      "slug": "selfont-cursive"
+    },
+    {
       "key": "rune",
       "fam": "rune",
       "family": "Selfont Rune",
