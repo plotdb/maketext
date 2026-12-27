@@ -8,7 +8,7 @@
 #   lsc tool/maketext/build-name-thumbs.ls --hero [page ...]   # 改產主題頁 hero 右邊的圖 ( yaml 的 hero_img )
 #
 # hero 圖: 同樣的場景放大放在偏右 ( 左邊會被頁面淡出 ), 周圍飄幾個套了外框的名字標籤, 輸出
-#   frontend/web/static/assets/name-generator/<page>-hero-<lng>.webp ( 480 x 360, 2 倍解析度 = 960 x 720 )
+#   frontend/web/static/assets/name-generator/<page>-hero-<lng>.webp ( 480 x 360, 2 倍解析度; 插畫版 560 x 315 )
 #
 # 輸出 frontend/web/static/assets/name-generator/thumb/<page>.<lng>.webp ( 360 x 200, 2 倍解析度 ). 字型用本機系統字型 ( 在 macOS 上產生 ).
 # 有插畫底圖 ( tool/maketext/out/name-art/<page>.png, gen-name-art.py 產生, 不進 git ) 的頁改用插畫版面 ( art ): 插畫鋪滿, 上半飄幾個名字標籤.
@@ -21,6 +21,8 @@ des = path.join web, 'static/assets/name-generator/thumb'
 art-dir = path.resolve __dirname, 'out/name-art'
 [W, H, SCALE] = [360, 200, 2]
 [HW, HH] = [480, 360]
+# 插畫版 hero 用寬版 ( 頁面上 hero 區約 16:9, 4:3 會被切掉上下 )
+[AW, AH] = [560, 315]
 LNGS = <[en zh-tw ja]>
 # 各頁的底色 ( 漸層兩色 ) 與字色
 THEME =
@@ -285,7 +287,74 @@ avatars = (names, theme) ->
   .av.on b { font-size: 12px; font-weight: 800; color: \#1d2140; }
   </style><div class="row">#cards</div>"""
 
+# hero 插畫版 ( 有插畫的頁 ): 插畫鋪滿, 右半放一份名單 ( 左邊會被頁面淡出, 手機會切掉上下, 所以名單放右側中段 )
+#   奇幻: 直立的史詩捲軸名單 / 情侶: 聊天視窗, 兩人的名字與幾個 CP 名 / 遊戲: 4 x 2 角色選擇格 / 各國: 半透明名單卡
+hero-art = (names, theme, key, l) ->
+  ns = names.filter(-> Array.from(it).length <= 14)
+  ns = if ns.length >= 8 => ns else names
+  if key == \gamer
+    sheet = data-url \gamer-avatars.png
+    ns = names.filter(-> Array.from(it).length <= 10)
+    ns = if ns.length >= 8 => ns else names
+    cards = [0 til 8].map((c) ->
+      "<div class=\"av#{if c == 5 => ' on' else ''}\"><i style=\"background-position:#{(c % 4) * 100 / 3}% #{Math.floor(c / 4) * 100}%\"></i><b>#{esc ns[c]}</b></div>").join('')
+    return """<style>
+    \#box { background: radial-gradient(110% 90% at 65% 20%, \#454aa3, \#171a3d); }
+    \#box:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 24px), repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 24px); }
+    .grid { position: absolute; right: 18px; top: 50%; display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; transform: translateY(-50%) perspective(900px) rotateY(-10deg); }
+    .av { border-radius: 10px; background: \#fff; padding: 3px 3px 0; box-shadow: 0 10px 18px -6px rgba(0,0,0,.6); }
+    .av i { display: block; height: 84px; border-radius: 7px; background: url(#sheet) 0 0 / 400% 200%; }
+    .av b { display: block; padding: 4px 2px 5px; font-size: 10px; font-weight: 700; text-align: center; color: \#2b3a8f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .av.on { transform: scale(1.12); box-shadow: 0 0 0 3px \#ffd76a, 0 0 26px 6px rgba(255,215,106,.65); position: relative; z-index: 2; }
+    .av.on b { color: \#1d2140; font-size: 11px; }
+    </style><div class="grid">#cards</div>"""
+  bg = """<style>\#art { position: absolute; inset: 0; background: url(#{data-url "#key.png"}) 40% 40% / cover; }</style><div id="art"></div>"""
+  if key == \fantasy
+    short = ns.filter(-> Array.from(it).length <= 10)
+    if short.length >= 7 => ns = short
+    rows = ns.slice(0, 6).map((n, i) -> "<li class=\"s#i\">#{esc n}</li>").join('')
+    return bg + """<style>
+    .scroll { position: absolute; right: 26px; top: 50%; width: 190px; transform: translateY(-50%) rotate(3deg); filter: drop-shadow(0 14px 18px rgba(40,20,0,.5)); }
+    .scroll:before, .scroll:after { content: ""; display: block; height: 16px; margin: 0 -10px; border-radius: 8px; background: linear-gradient(\#8a5a2b, \#d9a766 45%, \#7a4a1f); }
+    .scroll ul { margin: 0; padding: 12px 14px 14px; list-style: none; text-align: center; background: linear-gradient(90deg, \#e9d3a3, \#f8ebc8 20%, \#f8ebc8 80%, \#e4c98f);
+      font-family: #SERIF; color: \#4a2a10; }
+    .scroll li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5; font-size: 14px; opacity: .82; }
+    .scroll li.s0 { font-size: 21px; font-weight: 700; opacity: 1; color: \#7a1f10; }
+    .scroll li.s0:after { content: "✦"; display: block; font-size: 10px; line-height: 1.4; opacity: .5; }
+    .scroll li.s1 { font-size: 17px; opacity: .95; }
+    </style><div class="scroll"><ul>#rows</ul></div>"""
+  if key == \couple
+    [a, b] = pick(PAIRS[l] or PAIRS.en)
+    en = /^[A-Za-z]+$/.test a
+    [x, y] = [Array.from(a), Array.from(b)]
+    mix = if en => [a.slice(0, Math.ceil(a.length / 2)) + b.slice(Math.floor(b.length / 2)), b.slice(0, Math.ceil(b.length / 2)) + a.slice(Math.floor(a.length / 2))]
+    else [x[0] + y[* - 1], y[0] + x[* - 1]]
+    msgs = [[\l, a], [\r, b], [\l, "#{mix.0} ♡"], [\r, mix.1], [\l, "#a × #b"]]
+    rows = msgs.map(([s, t], i) -> "<p class=\"m #s#{if i == 2 => ' big' else ''}\">#{esc t}</p>").join('')
+    return bg + """<style>
+    .chat { position: absolute; right: 18px; top: 50%; width: 190px; transform: translateY(-50%); }
+    .m { position: relative; width: fit-content; max-width: 170px; margin: 0 0 8px; padding: 6px 12px; border-radius: 16px; font-size: 14px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 8px 16px -6px rgba(0,0,0,.4); }
+    .m.l { background: \#fff; color: \#444; border-bottom-left-radius: 4px; }
+    .m.r { margin-left: auto; background: \#ff7fae; color: \#fff; border-bottom-right-radius: 4px; }
+    .m.big { font-size: 20px; color: #{theme.2}; }
+    </style><div class="chat">#rows</div>"""
+  # 各國: 半透明的名單卡, 第一個大
+  rows = ns.slice(0, 6).map((n, i) -> "<li class=\"s#i\"><i></i>#{esc n}</li>").join('')
+  bg + """<style>
+  .card { position: absolute; right: 22px; top: 50%; width: 190px; padding: 12px 16px; transform: translateY(-50%) rotate(-2deg); border-radius: 16px;
+    background: rgba(255,255,255,.82); backdrop-filter: blur(6px); box-shadow: 0 18px 34px -10px rgba(0,0,0,.4); border-top: 6px solid #{theme.2}; }
+  .card ul { margin: 0; padding: 0; list-style: none; color: #{theme.2}; }
+  .card li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; border-bottom: 1px dashed rgba(0,0,0,.12); }
+  .card li:last-child { border: 0; }
+  .card li i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #{theme.2}; opacity: .45; }
+  .card li.s0 { font-size: 19px; font-weight: 800; }
+  .card li.s0 i { opacity: 1; }
+  </style><div class="card"><ul>#rows</ul></div>"""
+
 page-html = (names, theme, l, key, hero) ->
+  if hero and (key == \gamer or fs.exists-sync(path.join art-dir, "#key.png"))
+    return """<!doctype html><html><head><meta charset="utf-8"><style>#{base-css theme}\#box { width: #{AW}px; height: #{AH}px; }</style></head><body><div id="box">#{hero-art names, theme, key, l}</div></body></html>"""
   body = switch (if !hero and fs.exists-sync(path.join art-dir, "#key.png") => \art else LAYOUT[key] or \cloud)
   | \art => art names, theme, key, l
   | \avatars => avatars names, theme
@@ -310,7 +379,7 @@ do ->>
   fs.mkdir-sync des, {recursive: true}
   browser = await puppeteer.launch!
   page = await browser.new-page!
-  await page.set-viewport {width: (if hero => HW else W), height: (if hero => HH else H), device-scale-factor: SCALE}
+  await page.set-viewport {width: (if hero => AW else W), height: (if hero => HH else H), device-scale-factor: SCALE}
   # 外國名字另外為每個國家各產一張 ( country-<sub>, 只用該國的姓名資料, 版面輪流用 )
   if \country in keys
     cy = js-yaml.load fs.read-file-sync(path.join(sec, "country.yaml"), \utf8)
