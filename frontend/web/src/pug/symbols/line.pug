@@ -39,6 +39,8 @@ block body
       preview: {en: "How it looks", "zh-tw": "顯示效果", ja: "表示イメージ"},
       copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
       insert: {en: "Symbols", "zh-tw": "插入符號", ja: "記号を入れる"},
+      rand: {en: "Random", "zh-tw": "隨機", ja: "ランダム"},
+      randT: {en: "Random name and frame", "zh-tw": "隨機產生名字與外框", ja: "名前と囲みをランダムに"},
       insertT: {en: "Insert a Symbol", "zh-tw": "插入符號", ja: "記号を入れる"},
       moreFrames: {en: "More frames", "zh-tw": "更多外框", ja: "ほかの囲み"},
       framesT: {en: "Name Frames", "zh-tw": "名字外框", ja: "名前の囲み"},
@@ -49,6 +51,7 @@ block body
       close: {en: "Close", "zh-tw": "關閉", ja: "閉じる"},
       none2: {en: "Nothing found", "zh-tw": "找不到符合的項目", ja: "見つかりません"},
       tapIns: {en: "Tap to insert at the cursor", "zh-tw": "點一下插入到游標位置", ja: "タップでカーソル位置に入ります"},
+      emo: {en: "Symbols marked with a colored dot turn into color emoji in LINE (tested on iOS; Android not tested yet). The preview and the symbol list show them the way LINE does.", "zh-tw": "有彩色圓點標記的符號, 在 LINE 會變成彩色圖示 ( iOS 實測, Android 還沒測 ). 預覽和下面的符號都照 LINE 的樣子顯示.", ja: "カラーの点がついた記号は、LINE ではカラー絵文字に変わります（iOS で確認、Android は未確認）。プレビューと記号一覧は LINE での見え方で表示しています。"},
       hint: {en: "Names and messages use your device's fonts, as LINE does on this phone.", "zh-tw": "名字和訊息用的是你這台裝置的字型, 跟這支手機上的 LINE 一樣.", ja: "名前とメッセージはこの端末のフォントで表示されます ( この端末の LINE と同じ )."}
     };
     // 前兩個顯示在設定裡, 其它在「更多」對話框 ( 樣式: symbols-extra.styl 的 .is-<key> )
@@ -71,12 +74,13 @@ block body
       ["dark", {en: "Dark", "zh-tw": "深色", ja: "ダーク"}]
     ];
     var replies = (page.replies || {})[lng] || (page.replies || {}).en || [];
+    var rnames = (page.names || {})[lng] || (page.names || {}).en || [];
   +symHero()
   #info: .inner.mt-sym-info
     +symBar()
     +s2Init()
     - var X = locals.__s2
-    section.mt-ln-tool(data-decos=JSON.stringify(page.decos || []),data-replies=JSON.stringify(replies),data-read=t(TXT.read))
+    section.mt-ln-tool(data-decos=JSON.stringify(page.decos || []),data-replies=JSON.stringify(replies),data-names=JSON.stringify(rnames),data-read=t(TXT.read))
       h2.mt-ln-h= t(TXT.gen)
       .mt-ln-wrap
         .mt-ln-ctrl
@@ -85,6 +89,7 @@ block body
             span.mt-ln-count(data-for="me") 0/20
           .mt-ln-inrow
             input#mt-ln-me.form-control(type="text",maxlength="40",value=t(TXT.meDef),autocomplete="off")
+            button.mt-ln-ins.mt-ln-rand(type="button",title=t(TXT.randT)) 🎲 #{t(TXT.rand)}
             button.mt-ln-ins(type="button",data-target="mt-ln-me")
               i.fa.fa-plus(aria-hidden="true")
               span= " " + t(TXT.insert)
@@ -140,6 +145,8 @@ block body
                 label.mt-ln-label(for="mt-ln-group")= t(TXT.group)
                 input#mt-ln-group.form-control(type="text",maxlength="50",placeholder=t(TXT.groupPh),autocomplete="off")
           p.mt-ln-hint= t(TXT.hint)
+          //- LINE 會變成彩色 emoji 的符號 ( line.ls 讀 /assets/symbols/line-render.json 後標記並顯示這段 )
+          p.mt-ln-hint.mt-ln-emo-note(hidden) #[i.mt-ln-emo-dot] #{t(TXT.emo)}
         //- 手機畫面: 上方兩組按鈕 ( 聊天 / 好友, 我的 / 對方的畫面 ). 預設看對方的畫面 ( 才看得到自己的名字 )
         .mt-ln-side
           .mt-ln-views
@@ -216,6 +223,7 @@ block body
       +lnDlg("frames", t(TXT.framesT), fsecs, {find: true, cls: "is-wide"})
       +lnDlg("symbols", t(TXT.insertT), ssecs, {find: true, target: true, hint: t(TXT.tapIns)})
       +lnDlg("bgs", t(TXT.bgT), bsecs, {cls: "is-bg"})
+    p.mt-ln-hint.mt-ln-emo-note(hidden) #[i.mt-ln-emo-dot] #{t(TXT.emo)}
     +s2Groups()
     +symSeo()
   +nbr(5)

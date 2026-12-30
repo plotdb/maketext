@@ -61,6 +61,8 @@
       c = d.replace '%s', -> s
       b.dataset.c = c
       b.querySelector(\.mt-s2-c).textContent = c
+  # 從名字產生器帶過來的名字 ( ?name= )
+  if (q = new URLSearchParams(location.search).get(\name)) => input.value = q.slice(0, 40)
   input.addEventListener \input, render
   tool.querySelector(\.mt-nm-fonts).addEventListener \click, (e) ->
     if !(b = e.target.closest \.mt-nm-font) => return

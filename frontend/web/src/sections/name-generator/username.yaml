@@ -1,0 +1,251 @@
+# 暱稱 / ID 產生器 /name-generator/username/ ( view: src/pug/name-generator/default.pug, gen 的格式見該檔開頭 )
+#  - style 選風格, base: random 隨機 / mine 用輸入框的名字 ( {in} 的規則只放在 base: mine )
+#  - 英文清單以 &anchor 定義, 中日文的羅馬拼音帳號以 *anchor 共用
+langs: [zh-tw, ja]
+order: 20
+icon: "👤"
+name: {en: "Username Generator", zh-tw: "暱稱 / ID 產生器", ja: "ハンドルネームメーカー"}
+word: {en: "Username", zh-tw: "暱稱", ja: "ハンドル"}
+hero_img: true
+sample: {en: "moon.latte · pixel_fern · softcloud.99", zh-tw: "晚風日記 · 珍奶續命中 · boba.diary", ja: "月灯りの手紙 · もちうさぎ · tsuki.tape"}
+h1: {en: "Username Generator: Aesthetic, Cute and Cool Username Ideas", zh-tw: "暱稱 / ID 產生器: 文青、可愛、帥氣的 IG 帳號名稱與 LINE 暱稱", ja: "ハンドルネームメーカー: おしゃれ・かわいい・かっこいいユーザー名を自動生成"}
+title: {en: "Username Generator - Aesthetic, Cute & Random Username Ideas for Instagram, TikTok · maketext.io", zh-tw: "暱稱產生器 / ID 產生器 - IG 帳號名稱、LINE 暱稱靈感, 一鍵加特殊符號 · maketext.io", ja: "ハンドルネームメーカー - ユーザー名 自動生成 かわいい・おしゃれ, インスタの名前にも · maketext.io"}
+desc: {en: "Random username generator with aesthetic, cute, cool, simple and funny styles. Add your own name to get handles like the.name or name_studio, check the length for Instagram, TikTok, X, Discord and Threads, and tap to copy.", zh-tw: "暱稱產生器: 文青、可愛、帥氣、簡單、搞笑五種風格, 中文暱稱和英文 IG 帳號都有. 輸入自己的名字還能做出專屬 ID, 依 Instagram、TikTok、X、LINE 的字數限制標出太長的, 點一下就複製.", ja: "ハンドルネームを自動生成. エモい・かわいい・かっこいい・シンプル・おもしろの5つの雰囲気で、ひらがな・カタカナ・漢字の名前とローマ字のユーザー名を作れます. 自分の名前を入れればオリジナルの ID に. インスタ・TikTok・X の文字数チェックつき."}
+lead: {en: "Username ideas for Instagram, TikTok, Discord and more, random or based on your name.", zh-tw: "IG 帳號名稱、LINE 暱稱、遊戲 ID 的靈感, 可以隨機, 也能用自己的名字.", ja: "インスタや TikTok、LINE で使えるハンドルネームを、ランダムでも自分の名前からでも."}
+gen:
+  count: 30
+  deco: true
+  input:
+    label: {en: "Your name or a word you like ( optional )", zh-tw: "你的名字或喜歡的字 ( 選填 )", ja: "名前や好きな言葉 ( 任意 )"}
+    ph: {en: "e.g. mia", zh-tw: "例: 小美 或 mia", ja: "例: ゆい / yui"}
+  limits:
+    - {name: "Instagram / Threads", n: 30}
+    - {name: "TikTok", n: 24}
+    - {name: "X / Twitter", n: 15}
+    - {name: "Discord", n: 32}
+    - {name: "LINE", n: 20}
+  opts:
+    - key: style
+      name: {en: "Style", zh-tw: "風格", ja: "スタイル"}
+      items:
+        - {key: aesthetic, name: {en: "Aesthetic", zh-tw: "文青", ja: "エモい"}}
+        - {key: cute, name: {en: "Cute", zh-tw: "可愛", ja: "かわいい"}}
+        - {key: cool, name: {en: "Cool", zh-tw: "帥氣", ja: "かっこいい"}}
+        - {key: simple, name: {en: "Simple", zh-tw: "簡單", ja: "シンプル"}}
+        - {key: funny, name: {en: "Funny", zh-tw: "搞笑", ja: "おもしろ"}}
+    - key: base
+      name: {en: "Based on", zh-tw: "來源", ja: "もとにする"}
+      items:
+        - {key: random, name: {en: "Random", zh-tw: "隨機", ja: "ランダム"}}
+        - {key: mine, name: {en: "My name", zh-tw: "用我的名字", ja: "自分の名前"}}
+  rules:
+    en:
+      - {p: "{aes}.{aes2}", w: 4, when: {style: aesthetic, base: random}}
+      - {p: "{aes}_{aes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "the.{aes}.{aes2}", w: 1, when: {style: aesthetic, base: random}}
+      - {p: "{aes}{aes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "{aes}.{num}", w: 1, when: {style: aesthetic, base: random}}
+      - {p: "{cuteadj}{cutenoun}", w: 3, when: {style: cute, base: random}}
+      - {p: "{cuteadj}.{cutenoun}", w: 2, when: {style: cute, base: random}}
+      - {p: "lil.{cutenoun}", w: 1, when: {style: cute, base: random}}
+      - {p: "{cutenoun}_{cutenoun}", w: 1, when: {style: cute, base: random}}
+      - {p: "x{cuteadj}{cutenoun}x", w: 1, when: {style: cute, base: random}}
+      - {p: "{cooladj}{coolnoun}", w: 3, when: {style: cool, base: random}}
+      - {p: "{cooladj}_{coolnoun}", w: 2, when: {style: cool, base: random}}
+      - {p: "{coolnoun}.{num3}", w: 1, when: {style: cool, base: random}}
+      - {p: "xo.{coolnoun}", w: 1, when: {style: cool, base: random}}
+      - {p: "{cooladj}.{coolnoun}", w: 1, when: {style: cool, base: random}}
+      - {p: "{simple}{num}", w: 2, when: {style: simple, base: random}}
+      - {p: "{simple}.{simple}", w: 2, when: {style: simple, base: random}}
+      - {p: "{letter}{simple}", w: 2, when: {style: simple, base: random}}
+      - {p: "its{simple}", w: 1, when: {style: simple, base: random}}
+      - {p: "{simple}_{letter}", w: 1, when: {style: simple, base: random}}
+      - {p: "{funny}", w: 3, when: {style: funny, base: random}}
+      - {p: "{funadj}{funnoun}", w: 3, when: {style: funny, base: random}}
+      - {p: "certified.{funnoun}", w: 1, when: {style: funny, base: random}}
+      - {p: "{funadj}_{funnoun}{num}", w: 1, when: {style: funny, base: random}}
+      - {p: "{in}.{aes2}", w: 3, when: {style: aesthetic, base: mine}}
+      - {p: "the.{in}", w: 1, when: {style: aesthetic, base: mine}}
+      - {p: "{aes}.{in}", w: 2, when: {style: aesthetic, base: mine}}
+      - {p: "{in}_{aes}", w: 2, when: {style: aesthetic, base: mine}}
+      - {p: "lil.{in}", w: 1, when: {style: cute, base: mine}}
+      - {p: "{in}{cutenoun}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{cuteadj}.{in}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{in}.{cutenoun}{num}", w: 1, when: {style: cute, base: mine}}
+      - {p: "{in}_{coolnoun}", w: 2, when: {style: cool, base: mine}}
+      - {p: "x{in}x", w: 1, when: {style: cool, base: mine}}
+      - {p: "{cooladj}{in}", w: 2, when: {style: cool, base: mine}}
+      - {p: "{in}.{num3}", w: 1, when: {style: cool, base: mine}}
+      - {p: "{in}{num}", w: 2, when: {style: simple, base: mine}}
+      - {p: "its{in}", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}.{simple}", w: 2, when: {style: simple, base: mine}}
+      - {p: "{letter}.{in}", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}_{tag}", w: 2, when: {style: simple, base: mine}}
+      - {p: "not{in}", w: 1, when: {style: funny, base: mine}}
+      - {p: "{funadj}{in}", w: 2, when: {style: funny, base: mine}}
+      - {p: "{in}.exe", w: 1, when: {style: funny, base: mine}}
+      - {p: "{in}the{funnoun}", w: 2, when: {style: funny, base: mine}}
+    zh-tw:
+      - {p: "{zaes}{zaes2}", w: 3, when: {style: aesthetic, base: random}}
+      - {p: "{zaes}的{zaes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "{eaes}.{eaes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "{tw}.{eaes2}", w: 1, when: {style: aesthetic, base: random}}
+      - {p: "{zcuteadj}{zcutenoun}", w: 3, when: {style: cute, base: random}}
+      - {p: "小{zcutenoun}{zcutenoun}", w: 1, when: {style: cute, base: random}}
+      - {p: "{zcutenoun}不想{zverb}", w: 1, when: {style: cute, base: random}}
+      - {p: "{tw}.{ecutenoun}", w: 2, when: {style: cute, base: random}}
+      - {p: "{ecuteadj}{tw}", w: 1, when: {style: cute, base: random}}
+      - {p: "{zcooladj}{zcoolnoun}", w: 3, when: {style: cool, base: random}}
+      - {p: "不回訊息的{zcoolnoun}", w: 1, when: {style: cool, base: random}}
+      - {p: "{ecooladj}_{ecoolnoun}", w: 2, when: {style: cool, base: random}}
+      - {p: "{ecoolnoun}.{num3}", w: 1, when: {style: cool, base: random}}
+      - {p: "小{zone}", w: 2, when: {style: simple, base: random}}
+      - {p: "阿{zone}", w: 1, when: {style: simple, base: random}}
+      - {p: "{zone}{zone}", w: 2, when: {style: simple, base: random}}
+      - {p: "{tw}{num}", w: 2, when: {style: simple, base: random}}
+      - {p: "{esimple}.{esimple}", w: 1, when: {style: simple, base: random}}
+      - {p: "{zfunny}", w: 4, when: {style: funny, base: random}}
+      - {p: "{zfunnypre}{zfunnynoun}", w: 3, when: {style: funny, base: random}}
+      - {p: "{efunny}", w: 1, when: {style: funny, base: random}}
+      - {p: "{in}的{zaes2}", w: 3, when: {style: aesthetic, base: mine}}
+      - {p: "{zaes}裡的{in}", w: 1, when: {style: aesthetic, base: mine}}
+      - {p: "{in}.{eaes2}", w: 2, when: {style: aesthetic, base: mine}}
+      - {p: "the.{in}", w: 1, when: {style: aesthetic, base: mine}}
+      - {p: "{in}醬", w: 1, when: {style: cute, base: mine}}
+      - {p: "{zcuteadj}{in}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{in}的{zcutenoun}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{in}.{ecutenoun}", w: 1, when: {style: cute, base: mine}}
+      - {p: "{zcooladj}{in}", w: 2, when: {style: cool, base: mine}}
+      - {p: "{in}_{ecoolnoun}", w: 2, when: {style: cool, base: mine}}
+      - {p: "x{in}x", w: 1, when: {style: cool, base: mine}}
+      - {p: "{in}{num}", w: 2, when: {style: simple, base: mine}}
+      - {p: "{in}本人", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}_{etag}", w: 2, when: {style: simple, base: mine}}
+      - {p: "its.{in}", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}{zfunnytail}", w: 3, when: {style: funny, base: mine}}
+      - {p: "{zfunnypre}{in}", w: 2, when: {style: funny, base: mine}}
+      - {p: "{in}.exe", w: 1, when: {style: funny, base: mine}}
+    ja:
+      - {p: "{jaes}の{jaes2}", w: 3, when: {style: aesthetic, base: random}}
+      - {p: "{jaes}{jaes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "{raes}.{eaes2}", w: 2, when: {style: aesthetic, base: random}}
+      - {p: "{raes}_{raes}", w: 1, when: {style: aesthetic, base: random}}
+      - {p: "{jcuteadj}{jcutenoun}", w: 3, when: {style: cute, base: random}}
+      - {p: "{jcutenoun}ちゃん", w: 1, when: {style: cute, base: random}}
+      - {p: "{rcute}.{rcute}", w: 2, when: {style: cute, base: random}}
+      - {p: "{rcute}_chan", w: 1, when: {style: cute, base: random}}
+      - {p: "{jcool}{jcoolnoun}", w: 3, when: {style: cool, base: random}}
+      - {p: "{jkata}", w: 2, when: {style: cool, base: random}}
+      - {p: "{ecooladj}_{ecoolnoun}", w: 2, when: {style: cool, base: random}}
+      - {p: "{rcool}.{num3}", w: 1, when: {style: cool, base: random}}
+      - {p: "{jsimple}", w: 2, when: {style: simple, base: random}}
+      - {p: "{jsimple}{num}", w: 1, when: {style: simple, base: random}}
+      - {p: "{rsimple}{num}", w: 2, when: {style: simple, base: random}}
+      - {p: "{rsimple}.{rsimple}", w: 1, when: {style: simple, base: random}}
+      - {p: "{jfunny}", w: 4, when: {style: funny, base: random}}
+      - {p: "{jfunnyadj}{jfunnynoun}", w: 3, when: {style: funny, base: random}}
+      - {p: "{efunny}", w: 1, when: {style: funny, base: random}}
+      - {p: "{in}の{jaes2}", w: 3, when: {style: aesthetic, base: mine}}
+      - {p: "{jaes}と{in}", w: 1, when: {style: aesthetic, base: mine}}
+      - {p: "{in}.{eaes2}", w: 2, when: {style: aesthetic, base: mine}}
+      - {p: "{raes}.{in}", w: 1, when: {style: aesthetic, base: mine}}
+      - {p: "{in}ちゃん", w: 1, when: {style: cute, base: mine}}
+      - {p: "{jcuteadj}{in}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{in}と{jcutenoun}", w: 2, when: {style: cute, base: mine}}
+      - {p: "{in}_{rcute}", w: 1, when: {style: cute, base: mine}}
+      - {p: "{jcool}の{in}", w: 2, when: {style: cool, base: mine}}
+      - {p: "{in}_{ecoolnoun}", w: 2, when: {style: cool, base: mine}}
+      - {p: "x{in}x", w: 1, when: {style: cool, base: mine}}
+      - {p: "{in}{num}", w: 2, when: {style: simple, base: mine}}
+      - {p: "{in}です", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}_{etag}", w: 2, when: {style: simple, base: mine}}
+      - {p: "its.{in}", w: 1, when: {style: simple, base: mine}}
+      - {p: "{in}{jfunnytail}", w: 3, when: {style: funny, base: mine}}
+      - {p: "{jfunnyadj}{in}", w: 2, when: {style: funny, base: mine}}
+      - {p: "{in}.exe", w: 1, when: {style: funny, base: mine}}
+  lists:
+    en:
+      aes: &aes [moon, velvet, lavender, honey, petal, dusk, ether, haze, sage, ivory, linen, cloud, mist, aura, lilac, amber, willow, fern, bloom, saturn, luna, opal, pearl, dew, ocean, cosmos, echo, vanilla, peach, coral, juniper, marigold, dove, cherry, ember, sunday, april, autumn, golden, silk, moss, seafoam, nectar, rosy, stardust]
+      aes2: &aes2 [latte, garden, diary, tape, film, archive, studio, waves, hours, letters, daydream, club, room, journal, notes, sky, glow, rain, season, poems, muse, avenue, motel, radio, polaroid, cafe, haven, shore, meadow, petals, lane, picnic, reverie, sundays, pages]
+      cuteadj: &cuteadj [fluffy, tiny, sleepy, sugar, bubble, honey, cozy, mochi, peachy, sunny, cloudy, bouncy, pastel, snuggly, cherry, jelly, berry, milky, puffy, minty, sprinkle, button, cocoa, toffee, strawberry, candy, waffle, softie, dreamy, sparkly]
+      cutenoun: &cutenoun [panda, bunny, kitty, pudding, muffin, donut, puppy, cupcake, penguin, hamster, otter, duckling, cookie, boba, marshmallow, kitten, bear, cloud, star, bean, peach, froggy, chick, mochi, dumpling, lamb, fawn, koala, bubbles, cub]
+      cooladj: &cooladj [neon, void, static, chrome, midnight, lunar, ghost, nova, onyx, cyber, frost, raven, vanta, echo, rogue, nocturne, phantom, eclipse, glitch, signal, solar, steel, ash, zero, wild, lowkey, after, silent, black, storm]
+      coolnoun: &coolnoun [wolf, hex, rider, pulse, fox, comet, blade, drift, cipher, nomad, rebel, orbit, vibe, wave, saint, kid, crow, ace, flux, ghost, haze, spark, flare, tide, prism, shade, vandal, motion, apex, code]
+      simple: &simple [kai, nova, jun, mika, leo, ari, sky, zoe, max, eli, ren, ivy, noa, rio, ash, mae, lou, kit, sol, jade, finn, ella, rae, nico, june, lia, theo, cleo, milo, remi, sage, wren, ollie, nora, ezra]
+      letter: [a, b, c, d, e, j, k, l, m, n, r, s, t, x, y, z, i, o, the, im, hi, mr, ms, its, just]
+      tag: &tag [official, daily, studio, journal, life, world, here, xo, irl, diary, online, archive, club, things, loves, eats, snaps, draws, reads, plays, codes, sings, travels, writes, makes]
+      funny: &funny [probably.napping, notacat, error404.name, snack.dealer, chaos.coordinator, lowbattery.human, certified.overthinker, wifi.thief, couch.potato.ceo, professional.napper, sir.snacks.alot, accidental.adult, loading.please.wait, mostly.harmless, buffering.brain, sleepy.goblin, nachoaverage.user, unpaid.intern.of.life, toast.enthusiast, cereal.killer.ish, the.real.imposter, pasta.la.vista, tired.but.trying, nap.queen, meme.librarian]
+      funadj: &funadj [soggy, chunky, wobbly, salty, sleepy, spicy, grumpy, clumsy, crispy, sneaky, cheesy, wonky, dizzy, cranky, lazy, confused, feral, haunted, unemployed, tiny, angry, sassy, dramatic, slightly, deeply]
+      funnoun: &funnoun [potato, pickle, noodle, nugget, toaster, goose, llama, waffle, burrito, taco, meatball, pancake, sock, raccoon, pigeon, possum, gremlin, croissant, dumpling, turnip, walrus, banana, crouton, platypus, muffin]
+    zh-tw:
+      zaes: [晚風, 月光, 海鹽, 霧氣, 汽水, 夏夜, 星河, 雨天, 舊書, 薄荷, 微光, 夕陽, 雲朵, 初雪, 午後, 青苔, 鯨落, 南風, 白日夢, 檸檬, 黃昏, 海邊, 花火, 晨曦, 島嶼, 慢慢, 木質調, 底片, 咖啡, 北極星]
+      zaes2: [日記, 信箋, 小站, 筆記, 電台, 書房, 收藏, 碎片, 旅行, 情書, 便利店, 宇宙, 森林, 漫遊, 詩集, 小鎮, 樂園, 角落, 備忘錄, 練習曲, 車站, 唱片行, 明信片, 練習生, 研究所, 慢遞, 博物館, 散步, 夢遊, 海岸線]
+      zcuteadj: [奶茶, 軟糖, 棉花糖, 草莓, 布丁, 蜜桃, 芋圓, 珍珠, 雲朵, 抹茶, 牛奶, 甜甜, 毛毛, 胖胖, 圓圓, 呆呆, 糖霜, 星星, 小小, 軟軟, 黏黏, 香香, 豆漿, 蛋塔, 地瓜, 鳳梨, 鹹酥, 花生, 芝麻, 泡泡]
+      zcutenoun: [小熊, 兔兔, 貓咪, 柴柴, 企鵝, 倉鼠, 小雞, 鴨鴨, 狐狸, 熊貓, 麻糬, 湯圓, 餅乾, 果凍, 喵喵, 汪汪, 丸子, 豆花, 奶昔, 鬆餅, 水獺, 海豹, 小羊, 刺蝟, 松鼠, 青蛙, 包子, 糰子, 雪球, 柯基]
+      zverb: [起床, 上班, 上學, 讀書, 出門, 洗澡, 減肥, 長大, 運動, 回訊息, 早起, 開會, 寫作業, 洗碗, 加班, 考試, 打掃, 排隊, 做家事, 動, 社交, 說話, 打報告, 晨跑, 出差]
+      zcooladj: [深夜, 黑白, 冷淡, 霧面, 無聲, 低調, 午夜, 失眠, 逆光, 灰階, 極簡, 野生, 孤島, 末班車, 凌晨, 靜音, 黑色, 冰美式, 獨行, 叛逆, 邊境, 地下, 側臉, 雨夜, 鋼鐵]
+      zcoolnoun: [旅人, 少年, 少女, 貓, 鯨魚, 狐狸, 搖滾, 電台, 計畫, 公路, 浪人, 騎士, 烏鴉, 狼, 信號, 頻率, 檔案, 玩家, 觀察者, 幽靈, 獵人, 鼓手, 詩人, 遊俠, 引擎]
+      zone: [安, 柚, 橘, 禾, 晴, 宇, 青, 夏, 初, 澄, 栗, 芯, 霖, 芊, 恩, 彤, 宸, 朵, 妮, 喬, 糖, 魚, 米, 豆, 寶, 樂, 甜, 熙, 悠, 楓]
+      zfunny: [今天也不想上班, 減肥明天開始, 已讀不回本人, 珍奶續命中, 薪水小偷, 下班勿擾, 我只是路過, 錢包在減肥, 早睡失敗者, 假日限定社交, 愛吃又怕胖, 正在充電中, 不要叫我起床, 月底吃土中, 職業躺平家, 腦袋放假中, 佛系回訊息, 宵夜研究員, 冰箱守護者, 打工人日常, 準時下班協會, 社畜一號, 拖延症末期, 迷路專家, 想吃雞排]
+      zfunnypre: [邊緣, 鹹魚, 佛系, 躺平, 摸魚, 擺爛, 社恐, 熬夜, 吃土, 迷路, 厭世, 健忘, 嘴饞, 路痴, 懶惰, 爆肝, 無業, 認真, 假掰, 宅宅]
+      zfunnynoun: [店長, 工程師, 大學生, 社畜, 研究員, 小編, 少女, 大叔, 阿姨, 星人, 王者, 選手, 部長, 主任, 小天使, 本人, 專家, 協會會長, 實習生, 冠軍]
+      zfunnytail: [今天也很努力, 不想上班, 正在減肥, 已讀不回, 在睡覺, 吃飽了沒, 又迷路了, 的錢包好瘦, 沒有在追劇, 準時下班, 不要吵, 需要奶茶, 先睡了, 今天放假, 想吃宵夜, 沒在聽, 在充電, 本人沒錯, 在摸魚, 好餓]
+      tw: [boba, taro, mochi, tofu, mango, oolong, matcha, yuzu, peanut, sesame, douhua, xiaolong, guava, lychee, pineapple, tangyuan, mantou, bao, xiaomei, ahbao, meimei, doudou, tangtang, xiaoyu, nini, lele, mimi, coco, lulu, qiqi]
+      eaes: *aes
+      eaes2: *aes2
+      ecuteadj: *cuteadj
+      ecutenoun: *cutenoun
+      ecooladj: *cooladj
+      ecoolnoun: *coolnoun
+      esimple: *simple
+      etag: *tag
+      efunny: *funny
+    ja:
+      jaes: [月灯り, 夜空, 透明, 檸檬, 硝子, 夏風, 星屑, 珈琲, 雨音, 夕凪, 青い春, 花曇り, 金木犀, 群青, 宵, 白昼夢, 紫陽花, 午前二時, 海月, 木漏れ日, 朝凪, 薄明, ソーダ, 水色, 夏の終わり, 灯台, 微熱, 秋桜, 春雷, 銀河]
+      jaes2: [手紙, 日記, 栞, 記憶, 欠片, 音色, 帰り道, 物語, 午後, 休日, 図書館, 喫茶店, 標本, 余白, 残像, 約束, 旅, 窓辺, 夢, 散歩, 屋上, 列車, 写真, 予報, 交差点, 箱庭, 灯, 海辺, 部屋, 便り]
+      jcuteadj: [もち, ふわふわ, ねむねむ, ぽかぽか, ころころ, いちご, ぷりん, みるく, ほわほわ, にこにこ, しろ, まる, ぴよ, はちみつ, くも, もこもこ, ぷにぷに, さくら, もも, わたあめ, きなこ, あんこ, ちょこ, めろん, らむね]
+      jcutenoun: [うさぎ, ねこ, くま, ぺんぎん, ひよこ, こいぬ, はむすたー, たぬき, らっこ, もぐら, だんご, くっきー, まんじゅう, ぱんだ, りす, こあら, しまえなが, あざらし, ひつじ, かえる, ことり, おもち, ぷりん, まかろん, すずめ]
+      jcool: [漆黒, 蒼, 紅, 白銀, 月影, 黒猫, 夜, 雷, 氷, 刹那, 零, 灰, 群青, 黄昏, 深海, 鋼, 宵闇, 孤高, 無音, 残響, 朧, 暁, 隼, 夜明け, 黒]
+      jcoolnoun: [狼, 鴉, 刃, 影, 月, 龍, 獅子, 旅人, 騎士, 侍, 牙, 焔, 嵐, 星, 翼, 鷹, 鬼, 剣, 幻, 空, 雫, 灯, 弾丸, 少年, 蝶]
+      jkata: [ノワール, ルシエル, クロウ, レイヴン, シャドウ, ゼロ, ノヴァ, ヴァイス, アッシュ, ルナ, ソル, エクリプス, ファントム, シエル, カルマ, ノクス, ヴォイド, グリッチ, ブレイズ, オルカ, ネオン, ジン, レイ, リオン, ゼノ]
+      jsimple: [ゆい, りん, みお, はる, そら, あおい, なぎ, ひなた, こはる, めい, ゆず, さき, れん, かい, ゆう, みく, あや, なな, ちひろ, ゆき, つむぎ, しずく, ひかり, いろは, まこと]
+      jfunny: [二度寝したい, 定時で帰る人, 布団から出られない, 給料日まだ, ダイエットは明日から, 既読スルー職人, お腹すいた, 寝落ち常習犯, 今日もがんばらない, 推しが尊い, 有給ほしい, 方向音痴です, 三日坊主, 月曜日がこわい, 夜更かし委員会, 甘いもの係, おやつ担当, 一般通過人, 帰りたい, ねむいの民, 充電中, 生きてるだけでえらい, カフェイン依存, 週末だけ元気, 今日も寝坊]
+      jfunnyadj: [ポンコツ, ゆるふわ, 腹ペコ, 迷子の, 眠たい, へっぽこ, のんびり, 自称, 社畜, 限界, 万年, 寝不足, 自由な, 元気だけ, 気まぐれ, 根暗, 陽気な, ぼっち, 甘党, おひとりさま]
+      jfunnynoun: [勇者, 魔王, 忍者, 店長, 博士, 将軍, 名人, 社長, 剣豪, 番長, 会社員, 大学生, 主婦, 研究員, 部長, 係長, 王子, 姫, 先輩, 職人]
+      jfunnytail: [は眠い, はお腹すいた, は二度寝中, は定時で帰る, は今日も迷子, は充電中, は推し活中, はダイエット中, はおやすみ, は甘いもの係, は寝落ち中, は旅に出た, は有給中, は布団の中, は帰りたい, はがんばらない, は留守です, はカフェ巡り中, は散歩中, は考え中]
+      raes: [tsuki, hoshi, sora, yume, hana, umi, kaze, yuki, kumo, ame, niji, hikari, yoru, asa, natsu, haru, aki, fuyu, sakura, tsubaki, nagi, akari, shizuku, hotaru, mizu, yoi, kotoha, iroha, minamo, sumire]
+      rcute: [mochi, momo, usagi, neko, kuma, piyo, purin, ichigo, dango, kinako, anko, mofu, fuwa, nyan, hachi, maru, choco, mikan, yuzu, kuro, shiro, ponyo, chibi, kawa, poyo]
+      rcool: [kage, kuro, ryu, kaze, raiden, zero, rei, jin, ren, sora, kiba, yami, homura, shin, kai, akatsuki, hayate, tsurugi, ookami, karasu, kaito, ryo, sei, rin, yaiba]
+      rsimple: [yui, rin, mio, haru, sora, aoi, nagi, hina, koharu, mei, yuzu, saki, ren, kai, yuu, miku, aya, nana, chihiro, yuki, tsumugi, shizuku, hikari, iroha, makoto]
+      eaes2: *aes2
+      ecooladj: *cooladj
+      ecoolnoun: *coolnoun
+      etag: *tag
+      efunny: *funny
+about:
+  - h: {en: "How to Pick a Good Username", zh-tw: "怎麼取一個好記的暱稱 / ID", ja: "覚えてもらえるハンドルネームのコツ"}
+    p:
+      en: "A good username is short, easy to spell out loud, and still makes sense a few years from now. Two simple words joined by a dot or underscore ( like moon.latte ) are easier to read than a long string of letters and numbers.\n\nUse the same handle on every platform if you can, so friends can find you anywhere. If it is taken, add a short word like .studio or .daily, or a number you like, instead of piling up underscores."
+      zh-tw: "好的暱稱短短的、唸出來別人就拼得出來, 過幾年也不會覺得尷尬. 兩個簡單的英文字用點或底線接起來 ( 像 moon.latte ), 比一長串英文加數字好讀很多.\n\n各平台盡量用同一個 ID, 朋友比較好找到你. 被用走了可以加 .studio、.daily 這類短字, 或是你喜歡的數字, 不要一直疊底線."
+      ja: "いいハンドルネームは、短くて、口で伝えてもつづりが分かり、数年後も恥ずかしくないもの. 短い単語2つをドットやアンダーバーでつなぐ ( 例: moon.latte ) と、英数字を長く並べるより読みやすくなります.\n\nできればどの SNS でも同じ ID にすると、友だちに見つけてもらいやすくなります. 使われていたら .studio や .daily などの短い言葉や、好きな数字を足してみてください."
+  - h: {en: "Which Characters Each Platform Allows", zh-tw: "各平台的帳號規則", ja: "SNS ごとに使える文字"}
+    p:
+      en: "Instagram and Threads: letters, numbers, periods and underscores, up to 30 characters, no period at the end or two periods in a row. TikTok: the same characters, up to 24. X / Twitter: letters, numbers and underscores only ( no periods ), up to 15. Discord: lowercase letters, numbers, periods and underscores, 2 to 32 characters.\n\nFancy letters and symbol frames only work in display names and nicknames ( and LINE names, up to 20 characters ), not in the @username itself."
+      zh-tw: "Instagram、Threads: 英文字母、數字、句點和底線, 最多 30 個字, 不能用句點結尾, 也不能連續兩個句點. TikTok: 同樣的字元, 最多 24 個. X / Twitter: 只能用英文字母、數字和底線 ( 不能有句點 ), 最多 15 個. Discord: 小寫字母、數字、句點和底線, 2 到 32 個字.\n\n花式字和符號外框只能用在顯示名稱、暱稱 ( 和 LINE 名稱, 最多 20 個字 ), @帳號本身不能用. 中文暱稱也一樣只能放在顯示名稱."
+      ja: "Instagram・Threads: 英字、数字、ピリオド、アンダーバーで 30 文字まで. 最後にピリオドを置いたり、ピリオドを2つ続けたりはできません. TikTok: 同じ文字で 24 文字まで. X ( Twitter ): 英字、数字、アンダーバーのみ ( ピリオド不可 ) で 15 文字まで. Discord: 小文字の英字、数字、ピリオド、アンダーバーで 2〜32 文字.\n\n飾り文字や記号、ひらがな・漢字の名前は、表示名やニックネーム ( LINE の名前は 20 文字まで ) に使えますが、@ユーザー名には使えません."
+faq:
+  - q: {en: "Can I use my own name?", zh-tw: "可以用自己的名字產生嗎?", ja: "自分の名前から作れますか?"}
+    a:
+      en: "Yes. Choose \"My name\" and type your name or any word you like, and you will get handles like the.mia, mia.studio or lil.mia. Use letters without spaces if it is for an @username."
+      zh-tw: "可以. 來源選「用我的名字」, 輸入名字或喜歡的字, 就會出現 小美的日記、the.mia、mia.studio 這類組合. 要當 @帳號的話, 請輸入英文、不要有空格."
+      ja: "できます. 「自分の名前」を選んで名前や好きな言葉を入れると、ゆいの手紙、the.yui、yui.studio のような候補が出ます. @ユーザー名に使うならローマ字で、スペースなしで入力してください."
+  - q: {en: "The username I like is taken. What now?", zh-tw: "喜歡的 ID 被別人用走了怎麼辦?", ja: "気に入った ID がもう使われていたら?"}
+    a:
+      en: "Lock the ones you like, then try a version with a period instead of an underscore, add a short word like .daily or .xo, or add a number. Press Generate for more ideas."
+      zh-tw: "先把喜歡的鎖住, 再試試把底線換成句點、加上 .daily、.xo 這類短字, 或加個數字. 按「換一批」可以再找新的."
+      ja: "気に入ったものをロックしてから、アンダーバーをピリオドに変えたり、.daily や .xo を足したり、数字をつけたりしてみてください. 「もう一度」で新しい候補も出せます."
+  - q: {en: "Why does a fancy username show as boxes?", zh-tw: "為什麼花式字在朋友手機上變成方框?", ja: "飾り文字が四角く表示されるのはなぜ?"}
+    a:
+      en: "Fancy letters are special Unicode characters, and some older phones or fonts cannot draw them. Plain letters always work, so keep fancy styles for your display name."
+      zh-tw: "花式字是特殊的 Unicode 字元, 有些舊手機或字型顯示不出來. 一般英文字母一定看得到, 花式字建議只用在顯示名稱."
+      ja: "飾り文字は特殊な Unicode 文字なので、古いスマホやフォントでは表示できないことがあります. 普通の英字なら必ず表示されるので、飾り文字は表示名だけに使うのがおすすめです."

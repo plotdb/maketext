@@ -169,9 +169,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
     ],
     "generations": []
   },
@@ -186,12 +186,12 @@
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=04743a031c88",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.js?v=719bf6e39503",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js": {
-    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=cd94109d04b0",
+    "url": "/assets/bundle/05fb609a5db39af74ae795033fe86c4a.min.js?v=95ee3be949c0",
     "refs": [
       "frontend/web/src/pug/api/editor/0.1/index.pug",
       "frontend/web/src/pug/fancy/index.pug",
@@ -247,9 +247,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
     ],
     "generations": []
   },
@@ -334,9 +334,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
     ],
     "generations": []
   },
@@ -784,9 +784,9 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/cipher.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/font/fun.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/fortune/tarot.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/tools/default.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/index.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
     ],
     "generations": []
   },
@@ -842,7 +842,7 @@
     "generations": []
   },
   "/js/symbols/index.js": {
-    "url": "/js/symbols/index.js?v=4d492e96f426",
+    "url": "/js/symbols/index.js?v=82516b148d7a",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/thai.pug",
@@ -859,25 +859,24 @@
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/ptt.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/taiwan-emoticons.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/bopomofo.pug",
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug",
-      "/Users/tkirby/workspace/plotdb/services/maketext.io/server/frontend/web/src/pug/symbols/default.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug"
     ],
     "generations": []
   },
   "/js/symbols/index.min.js": {
-    "url": "/js/symbols/index.min.js?v=a74649617bb5",
+    "url": "/js/symbols/index.min.js?v=0131ff2ed79e",
     "refs": [],
     "generations": []
   },
   "/js/symbols/stylish-name.js": {
-    "url": "/js/symbols/stylish-name.js?v=d83506d49a38",
+    "url": "/js/symbols/stylish-name.js?v=211aa7f3f482",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/stylish-name.pug"
     ],
     "generations": []
   },
   "/js/symbols/stylish-name.min.js": {
-    "url": "/js/symbols/stylish-name.min.js?v=1db71463d7bc",
+    "url": "/js/symbols/stylish-name.min.js?v=016964661084",
     "refs": [],
     "generations": []
   },
@@ -928,24 +927,25 @@
     "generations": []
   },
   "/js/tools-names/index.js": {
-    "url": "/js/tools-names/index.js?v=6c46c3443c94",
+    "url": "/js/tools-names/index.js?v=600a57dd1d59",
     "refs": [
-      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/tools/name-generator.pug"
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/tools/name-generator.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
     ],
     "generations": []
   },
   "/js/tools-names/index.min.js": {
-    "url": "/js/tools-names/index.min.js?v=038d67ac7e04",
+    "url": "/js/tools-names/index.min.js?v=1eb9ed2722ab",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.css": {
-    "url": "/css/mt/sections.css?v=157d4a7465b3",
+    "url": "/css/mt/sections.css?v=331f06d1bbfa",
     "refs": [],
     "generations": []
   },
   "/css/mt/sections.min.css": {
-    "url": "/css/mt/sections.min.css?v=5dd76800b640",
+    "url": "/css/mt/sections.min.css?v=79c7fdc7e2cb",
     "refs": [],
     "generations": []
   },
@@ -1563,14 +1563,61 @@
     "generations": []
   },
   "/js/symbols/line.js": {
-    "url": "/js/symbols/line.js?v=b80e07d995cc",
+    "url": "/js/symbols/line.js?v=74b5b4bd864b",
     "refs": [
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/symbols/line.pug"
     ],
     "generations": []
   },
   "/js/symbols/line.min.js": {
-    "url": "/js/symbols/line.min.js?v=f99df45bcbc1",
+    "url": "/js/symbols/line.min.js?v=9069402fd6a8",
+    "refs": [],
+    "generations": []
+  },
+  "/js/name-generator/index.js": {
+    "url": "/js/name-generator/index.js?v=2ffd4467bed6",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug"
+    ],
+    "generations": []
+  },
+  "/js/name-generator/index.min.js": {
+    "url": "/js/name-generator/index.min.js?v=4cd2cf3d0ca0",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/site/names-gen.css": {
+    "url": "/css/mt/site/names-gen.css?v=6d025b87ae02",
+    "refs": [],
+    "generations": []
+  },
+  "/css/mt/site/names-gen.min.css": {
+    "url": "/css/mt/site/names-gen.min.css?v=94e4d0d87684",
+    "refs": [],
+    "generations": []
+  },
+  "/js/name-generator/faces.js": {
+    "url": "/js/name-generator/faces.js?v=6e8a89613ada",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/default.pug",
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/country.pug"
+    ],
+    "generations": []
+  },
+  "/js/name-generator/faces.min.js": {
+    "url": "/js/name-generator/faces.min.js?v=edd61e7bb3af",
+    "refs": [],
+    "generations": []
+  },
+  "/js/name-generator/hub.js": {
+    "url": "/js/name-generator/hub.js?v=16299f47a897",
+    "refs": [
+      "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/name-generator/index.pug"
+    ],
+    "generations": []
+  },
+  "/js/name-generator/hub.min.js": {
+    "url": "/js/name-generator/hub.min.js?v=e05552517f8a",
     "refs": [],
     "generations": []
   }

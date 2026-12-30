@@ -1,0 +1,502 @@
+# 中二名字 / 稱號產生器 /name-generator/chuuni/ ( view: src/pug/name-generator/default.pug, gen 的格式見該檔開頭 )
+#  - rules 依 type ( 稱號 / 招式 / 真名 ) × elem ( 屬性 ) × base ( 隨機 / 用輸入的名字 ) 展開, 屬性相關的清單是 <elem>a ( 修飾 ) / <elem>n ( 對象 ) / <elem>k ( 真名用的姓 )
+#  - ja 的二つ名把片假名讀音直接寫在括號裡 ( 漆黒の堕天使（ルシフェル） ), zh-tw 的英文對照放在說明
+langs: [zh-tw, ja]
+order: 60
+icon: "🔥"
+name: {en: "Chuuni Name Generator", zh-tw: "中二名字產生器", ja: "中二病 名前ジェネレーター"}
+word: {en: "Chuuni", zh-tw: "中二", ja: "中二病"}
+hero_img: true
+sample: {en: "The Crimson Eye That Devours Twilight · Forbidden Art: Abyssal Requiem", zh-tw: "「吞噬黃昏的漆黑之魔眼」 · 禁術・深淵鎮魂曲", ja: "漆黒の堕天使（ルシフェル） · 奥義・紅蓮の鎮魂歌（レクイエム）"}
+h1: {en: "Chuuni Name Generator: Edgy Anime Titles, Skill Names and True Names", zh-tw: "中二名字 / 稱號產生器: 二つ名、招式名、真名一鍵產生", ja: "中二病 名前ジェネレーター: かっこいい二つ名・技名・真名メーカー"}
+title: {en: "Chuuni Name Generator - Edgy Anime Titles, Epithets & Skill Names · maketext.io", zh-tw: "中二名字產生器 - 中二稱號、招式名、真名, 闇炎冰雷光時空六屬性 · maketext.io", ja: "二つ名ジェネレーター - 中二病の名前・かっこいい二つ名・技名メーカー · maketext.io"}
+desc: {en: "Generate chuunibyou names in one tap: edgy anime epithets like The Crimson Eye That Devours Twilight, forbidden skill names and dramatic true names. Pick dark, fire, ice, lightning, light or time-space, or build a title around your own name.", zh-tw: "一鍵產生中二名字: 「吞噬黃昏的漆黑之魔眼」這種中二稱號、禁術招式名和帥到不行的真名. 可選闇、炎、冰、雷、光、時空六種屬性, 也能把自己的名字放進稱號裡. 喜歡的鎖住, 點一下就複製.", ja: "中二病全開の名前をワンタップで. 「漆黒の堕天使（ルシフェル）」のようなルビつき二つ名、禁術の技名、かっこいい真名を作れます. 闇・炎・氷・雷・光・時空の属性を選べて、自分の名前を入れた二つ名も. 気に入ったらロックしてタップでコピー."}
+lead: {en: "Edgy epithets, forbidden skill names and true names, in six elements.", zh-tw: "中二稱號、禁術招式、真名, 六種屬性任你選.", ja: "ルビつきの二つ名・技名・真名を、六つの属性から."}
+gen:
+  count: 30
+  deco: true
+  input:
+    label: {en: "Your name (optional)", zh-tw: "你的名字 ( 選填 )", ja: "あなたの名前 ( 任意 )"}
+    ph: {en: "e.g. Kai", zh-tw: "例: 小明", ja: "例: 翔"}
+  opts:
+    - key: type
+      name: {en: "Type", zh-tw: "類型", ja: "種類"}
+      items:
+        - {key: title, name: {en: "Epithet", zh-tw: "稱號", ja: "二つ名"}}
+        - {key: skill, name: {en: "Skill name", zh-tw: "招式名", ja: "技名"}}
+        - {key: truename, name: {en: "True name", zh-tw: "真名", ja: "真名"}}
+    - key: elem
+      name: {en: "Element", zh-tw: "屬性", ja: "属性"}
+      items:
+        - {key: dark, name: {en: "Dark", zh-tw: "闇", ja: "闇"}}
+        - {key: fire, name: {en: "Fire", zh-tw: "炎", ja: "炎"}}
+        - {key: ice, name: {en: "Ice", zh-tw: "冰", ja: "氷"}}
+        - {key: thunder, name: {en: "Lightning", zh-tw: "雷", ja: "雷"}}
+        - {key: light, name: {en: "Light", zh-tw: "光", ja: "光"}}
+        - {key: space, name: {en: "Time & Space", zh-tw: "時空", ja: "時空"}}
+    - key: base
+      name: {en: "Name", zh-tw: "名字", ja: "名前"}
+      items:
+        - {key: random, name: {en: "Random", zh-tw: "隨機", ja: "おまかせ"}}
+        - {key: mine, name: {en: "Use my name", zh-tw: "用我的名字", ja: "自分の名前で"}}
+  rules:
+    en:
+      - {p: "The {darka} {being}", w: 3, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "The {firea} {being}", w: 3, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "The {icea} {being}", w: 3, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "The {thundera} {being}", w: 3, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "The {lighta} {being}", w: 3, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "The {spacea} {being}", w: 3, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "The {darka} {being} That {verb} {darkn}", w: 4, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "The {firea} {being} That {verb} {firen}", w: 4, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "The {icea} {being} That {verb} {icen}", w: 4, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "The {thundera} {being} That {verb} {thundern}", w: 4, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "The {lighta} {being} That {verb} {lightn}", w: 4, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "The {spacea} {being} That {verb} {spacen}", w: 4, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{darka} {being} of {darkn}", w: 3, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firea} {being} of {firen}", w: 3, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icea} {being} of {icen}", w: 3, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundera} {being} of {thundern}", w: 3, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lighta} {being} of {lightn}", w: 3, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacea} {being} of {spacen}", w: 3, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "The {numw} {darka} {being}", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "The {numw} {firea} {being}", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "The {numw} {icea} {being}", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "The {numw} {thundera} {being}", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "The {numw} {lighta} {being}", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "The {numw} {spacea} {being}", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "The {being} Who {verb} {darkn}", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "The {being} Who {verb} {firen}", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "The {being} Who {verb} {icen}", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "The {being} Who {verb} {thundern}", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "The {being} Who {verb} {lightn}", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "The {being} Who {verb} {spacen}", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "The Last {being} of {darkn}", w: 1, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "The Last {being} of {firen}", w: 1, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "The Last {being} of {icen}", w: 1, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "The Last {being} of {thundern}", w: 1, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "The Last {being} of {lightn}", w: 1, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "The Last {being} of {spacen}", w: 1, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{art}: {darka} {form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}: {firea} {form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}: {icea} {form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}: {thundera} {form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}: {lighta} {form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}: {spacea} {form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{darka} {form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{firea} {form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{icea} {form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{thundera} {form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{lighta} {form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{spacea} {form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{form} of {darkn}", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{form} of {firen}", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{form} of {icen}", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{form} of {thundern}", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{form} of {lightn}", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{form} of {spacen}", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{art}: {form} of {darkn}", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}: {form} of {firen}", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}: {form} of {icen}", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}: {form} of {thundern}", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}: {form} of {lightn}", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}: {form} of {spacen}", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{numw} {darka} {form}", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{numw} {firea} {form}", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{numw} {icea} {form}", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{numw} {thundera} {form}", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{numw} {lighta} {form}", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{numw} {spacea} {form}", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{tname} {darkk}", w: 3, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname} {firek}", w: 3, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname} {icek}", w: 3, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname} {thunderk}", w: 3, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname} {lightk}", w: 3, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname} {spacek}", w: 3, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{tname} von {darkk}", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname} von {firek}", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname} von {icek}", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname} von {thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname} von {lightk}", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname} von {spacek}", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{tname} {darkk}, the {darka} {being}", w: 2, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname} {firek}, the {firea} {being}", w: 2, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname} {icek}, the {icea} {being}", w: 2, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname} {thunderk}, the {thundera} {being}", w: 2, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname} {lightk}, the {lighta} {being}", w: 2, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname} {spacek}, the {spacea} {being}", w: 2, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{tname} the {darka}", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname} the {firea}", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname} the {icea}", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname} the {thundera}", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname} the {lighta}", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname} the {spacea}", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{in} the {darka} {being}", w: 3, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{in} the {firea} {being}", w: 3, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{in} the {icea} {being}", w: 3, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{in} the {thundera} {being}", w: 3, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{in} the {lighta} {being}", w: 3, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{in} the {spacea} {being}", w: 3, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}, {darka} {being} of {darkn}", w: 2, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{in}, {firea} {being} of {firen}", w: 2, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{in}, {icea} {being} of {icen}", w: 2, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{in}, {thundera} {being} of {thundern}", w: 2, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{in}, {lighta} {being} of {lightn}", w: 2, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{in}, {spacea} {being} of {spacen}", w: 2, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {darkn}", w: 2, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {firen}", w: 2, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {icen}", w: 2, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {thundern}", w: 2, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {lightn}", w: 2, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{in}, the {being} Who {verb} {spacen}", w: 2, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}'s {darka} {form}", w: 2, when: {type: "skill", elem: "dark", base: "mine"}}
+      - {p: "{in}'s {firea} {form}", w: 2, when: {type: "skill", elem: "fire", base: "mine"}}
+      - {p: "{in}'s {icea} {form}", w: 2, when: {type: "skill", elem: "ice", base: "mine"}}
+      - {p: "{in}'s {thundera} {form}", w: 2, when: {type: "skill", elem: "thunder", base: "mine"}}
+      - {p: "{in}'s {lighta} {form}", w: 2, when: {type: "skill", elem: "light", base: "mine"}}
+      - {p: "{in}'s {spacea} {form}", w: 2, when: {type: "skill", elem: "space", base: "mine"}}
+      - {p: "{art}: {in} {darka} {form}", w: 2, when: {type: "skill", elem: "dark", base: "mine"}}
+      - {p: "{art}: {in} {firea} {form}", w: 2, when: {type: "skill", elem: "fire", base: "mine"}}
+      - {p: "{art}: {in} {icea} {form}", w: 2, when: {type: "skill", elem: "ice", base: "mine"}}
+      - {p: "{art}: {in} {thundera} {form}", w: 2, when: {type: "skill", elem: "thunder", base: "mine"}}
+      - {p: "{art}: {in} {lighta} {form}", w: 2, when: {type: "skill", elem: "light", base: "mine"}}
+      - {p: "{art}: {in} {spacea} {form}", w: 2, when: {type: "skill", elem: "space", base: "mine"}}
+      - {p: "{in} {darkk}", w: 2, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{in} {firek}", w: 2, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{in} {icek}", w: 2, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{in} {thunderk}", w: 2, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{in} {lightk}", w: 2, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{in} {spacek}", w: 2, when: {type: "truename", elem: "space", base: "mine"}}
+      - {p: "{in} von {darkk}", w: 1, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{in} von {firek}", w: 1, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{in} von {icek}", w: 1, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{in} von {thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{in} von {lightk}", w: 1, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{in} von {spacek}", w: 1, when: {type: "truename", elem: "space", base: "mine"}}
+      - {p: "{tname} {in} {darkk}", w: 1, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{tname} {in} {firek}", w: 1, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{tname} {in} {icek}", w: 1, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{tname} {in} {thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{tname} {in} {lightk}", w: 1, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{tname} {in} {spacek}", w: 1, when: {type: "truename", elem: "space", base: "mine"}}
+    zh-tw:
+      - {p: "「{darka}的{being}」", w: 3, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "「{firea}的{being}」", w: 3, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "「{icea}的{being}」", w: 3, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "「{thundera}的{being}」", w: 3, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "「{lighta}的{being}」", w: 3, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "「{spacea}的{being}」", w: 3, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "「{verb}{darkn}的{darka}之{being}」", w: 4, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "「{verb}{firen}的{firea}之{being}」", w: 4, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "「{verb}{icen}的{icea}之{being}」", w: 4, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "「{verb}{thundern}的{thundera}之{being}」", w: 4, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "「{verb}{lightn}的{lighta}之{being}」", w: 4, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "「{verb}{spacen}的{spacea}之{being}」", w: 4, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "「{darka}{being}」", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "「{firea}{being}」", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "「{icea}{being}」", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "「{thundera}{being}」", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "「{lighta}{being}」", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "「{spacea}{being}」", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "「{darkn}之{being}」", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "「{firen}之{being}」", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "「{icen}之{being}」", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "「{thundern}之{being}」", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "「{lightn}之{being}」", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "「{spacen}之{being}」", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "「{numw}{darka}{being}」", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "「{numw}{firea}{being}」", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "「{numw}{icea}{being}」", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "「{numw}{thundera}{being}」", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "「{numw}{lighta}{being}」", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "「{numw}{spacea}{being}」", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{art}・{darka}{form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}・{firea}{form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}・{icea}{form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}・{thundera}{form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}・{lighta}{form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}・{spacea}{form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{darka}{form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{firea}{form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{icea}{form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{thundera}{form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{lighta}{form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{spacea}{form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{art}「{darkn}{form}」", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}「{firen}{form}」", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}「{icen}{form}」", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}「{thundern}{form}」", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}「{lightn}{form}」", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}「{spacen}{form}」", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{numw}{darka}{form}", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{numw}{firea}{form}", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{numw}{icea}{form}", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{numw}{thundera}{form}", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{numw}{lighta}{form}", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{numw}{spacea}{form}", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{darka}{form}——{darkn}", w: 1, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{firea}{form}——{firen}", w: 1, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{icea}{form}——{icen}", w: 1, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{thundera}{form}——{thundern}", w: 1, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{lighta}{form}——{lightn}", w: 1, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{spacea}{form}——{spacen}", w: 1, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{sname}{darkk}", w: 3, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{sname}{firek}", w: 3, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{sname}{icek}", w: 3, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{sname}{thunderk}", w: 3, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{sname}{lightk}", w: 3, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{sname}{spacek}", w: 3, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{xname}·{sname}{darkk}", w: 2, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{xname}·{sname}{firek}", w: 2, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{xname}·{sname}{icek}", w: 2, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{xname}·{sname}{thunderk}", w: 2, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{xname}·{sname}{lightk}", w: 2, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{xname}·{sname}{spacek}", w: 2, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{xname}·{darkk}", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{xname}·{firek}", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{xname}·{icek}", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{xname}·{thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{xname}·{lightk}", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{xname}·{spacek}", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{sname}{darkk}·「{darka}{being}」", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{sname}{firek}·「{firea}{being}」", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{sname}{icek}·「{icea}{being}」", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{sname}{thunderk}·「{thundera}{being}」", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{sname}{lightk}·「{lighta}{being}」", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{sname}{spacek}·「{spacea}{being}」", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "「{darka}的{being}」{in}", w: 3, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "「{firea}的{being}」{in}", w: 3, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "「{icea}的{being}」{in}", w: 3, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "「{thundera}的{being}」{in}", w: 3, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "「{lighta}的{being}」{in}", w: 3, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "「{spacea}的{being}」{in}", w: 3, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{verb}{darkn}之人・{in}", w: 1, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{verb}{firen}之人・{in}", w: 1, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{verb}{icen}之人・{in}", w: 1, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{verb}{thundern}之人・{in}", w: 1, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{verb}{lightn}之人・{in}", w: 1, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{verb}{spacen}之人・{in}", w: 1, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}·「{darkn}之{being}」", w: 2, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{in}·「{firen}之{being}」", w: 2, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{in}·「{icen}之{being}」", w: 2, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{in}·「{thundern}之{being}」", w: 2, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{in}·「{lightn}之{being}」", w: 2, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{in}·「{spacen}之{being}」", w: 2, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}流・{darka}{form}", w: 2, when: {type: "skill", elem: "dark", base: "mine"}}
+      - {p: "{in}流・{firea}{form}", w: 2, when: {type: "skill", elem: "fire", base: "mine"}}
+      - {p: "{in}流・{icea}{form}", w: 2, when: {type: "skill", elem: "ice", base: "mine"}}
+      - {p: "{in}流・{thundera}{form}", w: 2, when: {type: "skill", elem: "thunder", base: "mine"}}
+      - {p: "{in}流・{lighta}{form}", w: 2, when: {type: "skill", elem: "light", base: "mine"}}
+      - {p: "{in}流・{spacea}{form}", w: 2, when: {type: "skill", elem: "space", base: "mine"}}
+      - {p: "{art}・{in}之{form}", w: 1, when: {type: "skill", base: "mine"}}
+      - {p: "{xname}·{in}", w: 2, when: {type: "truename", base: "mine"}}
+      - {p: "{in}·{darkk}", w: 1, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{in}·{firek}", w: 1, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{in}·{icek}", w: 1, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{in}·{thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{in}·{lightk}", w: 1, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{in}·{spacek}", w: 1, when: {type: "truename", elem: "space", base: "mine"}}
+      - {p: "{in}·{sname}{darkk}", w: 1, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{in}·{sname}{firek}", w: 1, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{in}·{sname}{icek}", w: 1, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{in}·{sname}{thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{in}·{sname}{lightk}", w: 1, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{in}·{sname}{spacek}", w: 1, when: {type: "truename", elem: "space", base: "mine"}}
+    ja:
+      - {p: "{darka}の{being}", w: 3, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firea}の{being}", w: 3, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icea}の{being}", w: 3, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundera}の{being}", w: 3, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lighta}の{being}", w: 3, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacea}の{being}", w: 3, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{darkn}を{verb}{darka}の{being}", w: 4, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firen}を{verb}{firea}の{being}", w: 4, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icen}を{verb}{icea}の{being}", w: 4, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundern}を{verb}{thundera}の{being}", w: 4, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lightn}を{verb}{lighta}の{being}", w: 4, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacen}を{verb}{spacea}の{being}", w: 4, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{darkn}の{being}", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firen}の{being}", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icen}の{being}", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundern}の{being}", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lightn}の{being}", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacen}の{being}", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{darka}なる{numw}の{being}", w: 2, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firea}なる{numw}の{being}", w: 2, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icea}なる{numw}の{being}", w: 2, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundera}なる{numw}の{being}", w: 2, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lighta}なる{numw}の{being}", w: 2, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacea}なる{numw}の{being}", w: 2, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{darkn}を{verb}者", w: 1, when: {type: "title", elem: "dark", base: "random"}}
+      - {p: "{firen}を{verb}者", w: 1, when: {type: "title", elem: "fire", base: "random"}}
+      - {p: "{icen}を{verb}者", w: 1, when: {type: "title", elem: "ice", base: "random"}}
+      - {p: "{thundern}を{verb}者", w: 1, when: {type: "title", elem: "thunder", base: "random"}}
+      - {p: "{lightn}を{verb}者", w: 1, when: {type: "title", elem: "light", base: "random"}}
+      - {p: "{spacen}を{verb}者", w: 1, when: {type: "title", elem: "space", base: "random"}}
+      - {p: "{art}・{darka}の{form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}・{firea}の{form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}・{icea}の{form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}・{thundera}の{form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}・{lighta}の{form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}・{spacea}の{form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{darka}{form}", w: 3, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{firea}{form}", w: 3, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{icea}{form}", w: 3, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{thundera}{form}", w: 3, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{lighta}{form}", w: 3, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{spacea}{form}", w: 3, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{art}「{darkn}の{form}」", w: 2, when: {type: "skill", elem: "dark", base: "random"}}
+      - {p: "{art}「{firen}の{form}」", w: 2, when: {type: "skill", elem: "fire", base: "random"}}
+      - {p: "{art}「{icen}の{form}」", w: 2, when: {type: "skill", elem: "ice", base: "random"}}
+      - {p: "{art}「{thundern}の{form}」", w: 2, when: {type: "skill", elem: "thunder", base: "random"}}
+      - {p: "{art}「{lightn}の{form}」", w: 2, when: {type: "skill", elem: "light", base: "random"}}
+      - {p: "{art}「{spacen}の{form}」", w: 2, when: {type: "skill", elem: "space", base: "random"}}
+      - {p: "{art}・{numw}{form}", w: 1, when: {type: "skill", base: "random"}}
+      - {p: "{tname}・{darkk}", w: 3, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname}・{firek}", w: 3, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname}・{icek}", w: 3, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname}・{thunderk}", w: 3, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname}・{lightk}", w: 3, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname}・{spacek}", w: 3, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{kfam}{kgiv}", w: 2, when: {type: "truename", base: "random"}}
+      - {p: "{tname}＝{darkk}", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname}＝{firek}", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname}＝{icek}", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname}＝{thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname}＝{lightk}", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname}＝{spacek}", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "{kfam}{kgiv}（{tname}）", w: 1, when: {type: "truename", base: "random"}}
+      - {p: "{tname}・フォン・{darkk}", w: 1, when: {type: "truename", elem: "dark", base: "random"}}
+      - {p: "{tname}・フォン・{firek}", w: 1, when: {type: "truename", elem: "fire", base: "random"}}
+      - {p: "{tname}・フォン・{icek}", w: 1, when: {type: "truename", elem: "ice", base: "random"}}
+      - {p: "{tname}・フォン・{thunderk}", w: 1, when: {type: "truename", elem: "thunder", base: "random"}}
+      - {p: "{tname}・フォン・{lightk}", w: 1, when: {type: "truename", elem: "light", base: "random"}}
+      - {p: "{tname}・フォン・{spacek}", w: 1, when: {type: "truename", elem: "space", base: "random"}}
+      - {p: "「{darka}の{being}」{in}", w: 3, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "「{firea}の{being}」{in}", w: 3, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "「{icea}の{being}」{in}", w: 3, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "「{thundera}の{being}」{in}", w: 3, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "「{lighta}の{being}」{in}", w: 3, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "「{spacea}の{being}」{in}", w: 3, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{darkn}を{verb}者、{in}", w: 2, when: {type: "title", elem: "dark", base: "mine"}}
+      - {p: "{firen}を{verb}者、{in}", w: 2, when: {type: "title", elem: "fire", base: "mine"}}
+      - {p: "{icen}を{verb}者、{in}", w: 2, when: {type: "title", elem: "ice", base: "mine"}}
+      - {p: "{thundern}を{verb}者、{in}", w: 2, when: {type: "title", elem: "thunder", base: "mine"}}
+      - {p: "{lightn}を{verb}者、{in}", w: 2, when: {type: "title", elem: "light", base: "mine"}}
+      - {p: "{spacen}を{verb}者、{in}", w: 2, when: {type: "title", elem: "space", base: "mine"}}
+      - {p: "{in}流{art}・{darka}の{form}", w: 2, when: {type: "skill", elem: "dark", base: "mine"}}
+      - {p: "{in}流{art}・{firea}の{form}", w: 2, when: {type: "skill", elem: "fire", base: "mine"}}
+      - {p: "{in}流{art}・{icea}の{form}", w: 2, when: {type: "skill", elem: "ice", base: "mine"}}
+      - {p: "{in}流{art}・{thundera}の{form}", w: 2, when: {type: "skill", elem: "thunder", base: "mine"}}
+      - {p: "{in}流{art}・{lighta}の{form}", w: 2, when: {type: "skill", elem: "light", base: "mine"}}
+      - {p: "{in}流{art}・{spacea}の{form}", w: 2, when: {type: "skill", elem: "space", base: "mine"}}
+      - {p: "{in}式・{form}", w: 1, when: {type: "skill", base: "mine"}}
+      - {p: "{in}・{darkk}", w: 2, when: {type: "truename", elem: "dark", base: "mine"}}
+      - {p: "{in}・{firek}", w: 2, when: {type: "truename", elem: "fire", base: "mine"}}
+      - {p: "{in}・{icek}", w: 2, when: {type: "truename", elem: "ice", base: "mine"}}
+      - {p: "{in}・{thunderk}", w: 2, when: {type: "truename", elem: "thunder", base: "mine"}}
+      - {p: "{in}・{lightk}", w: 2, when: {type: "truename", elem: "light", base: "mine"}}
+      - {p: "{in}・{spacek}", w: 2, when: {type: "truename", elem: "space", base: "mine"}}
+      - {p: "{tname}・{in}", w: 1, when: {type: "truename", base: "mine"}}
+      - {p: "{in}（{tname}）", w: 1, when: {type: "truename", base: "mine"}}
+  lists:
+    en:
+      darka: ["Abyssal", "Obsidian", "Pitch-Black", "Jet-Black", "Eclipse", "Midnight", "Shadow", "Umbral", "Nocturnal", "Cursed", "Fallen", "Forsaken", "Void-Born", "Sable", "Raven-Winged", "Dusk", "Hollow", "Sinful", "Accursed", "Netherworld", "Blackened", "Gloom", "Starless", "Moonless", "Silent"]
+      darkn: ["Twilight", "the Abyss", "Eternal Night", "the Void", "Shadows", "the Darkness", "the Black Moon", "Oblivion", "the Netherworld", "Silence", "the Fallen Stars", "Nightmares", "Despair", "the Crimson Moon", "Sin", "the Underworld", "the Last Light", "Forgotten Souls", "the Dusk", "Ruin", "the Hollow Sky", "the Ninth Circle", "Sorrow", "the Black Sun", "the Endless Night"]
+      darkk: ["Nightshade", "Blackthorn", "Ravenhollow", "Duskbane", "Shadowmere", "Nocturne", "Umbravelle", "Darkholme", "Nightfall", "Voidwalker", "Grimshaw", "Deathwhisper", "Abyssia", "Mourningstar", "Sablecrest", "Hollowmoon", "Gravesend", "Blackwood", "Crowley", "Eclipsia", "Darkmoor", "Duskwalker", "Shadowfang", "Noctyra", "Vesperine"]
+      firea: ["Crimson", "Infernal", "Scarlet", "Blazing", "Ember", "Hellfire", "Molten", "Searing", "Phoenix", "Ashen", "Burning", "Vermilion", "Flame-Born", "Pyre", "Smoldering", "Cinder", "Scorching", "Purgatory", "Magma", "Solar Flare", "Kindled", "Firebrand", "Rekindled", "Lava-Blooded", "Wildfire"]
+      firen: ["the Flames", "Hellfire", "the Burning Sky", "Ashes", "Purgatory", "the Scarlet Sun", "the Inferno", "Embers", "the Phoenix", "Cinders", "the Crimson Flame", "the Pyre", "Magma", "the Furnace", "Wildfire", "the Red Dawn", "the Sun", "Brimstone", "the Burning World", "the Last Ember", "Ten Thousand Flames", "the Smoldering Earth", "the Fire Dragon", "Blazing Souls", "the Eternal Flame"]
+      firek: ["Ashborne", "Pyrewood", "Emberheart", "Flamberge", "Blazewing", "Cinderfall", "Ignis", "Scarletbane", "Firebrand", "Hellstorm", "Infernia", "Phoenixfall", "Embercrest", "Ashvale", "Redmane", "Flareheart", "Brimstone", "Vulcanis", "Pyralis", "Kindleblade", "Magmara", "Sunscorch", "Salamander", "Volcanus", "Crimsonfield"]
+      icea: ["Frozen", "Glacial", "Frostbound", "Azure", "Crystal", "Winter", "Rime", "Permafrost", "Snow-Veiled", "Icebound", "Hoarfrost", "Polar", "Cerulean", "Silver Frost", "Blizzard", "Diamond Dust", "Pale", "Frigid", "Absolute Zero", "Northern", "Shivering", "Sleet", "Icicle", "Arctic", "Everwinter"]
+      icen: ["Eternal Winter", "the Frozen Sea", "Glaciers", "the Silver Snow", "the North", "the Crystal Moon", "Frost", "Blizzards", "the Frozen Throne", "the Pale Moon", "Absolute Zero", "the White Silence", "Icebound Souls", "the Winter Stars", "Snowfall", "the Polar Night", "Frozen Tears", "the Glacier", "Rime", "Endless Snow", "the Ice Age", "Shattered Ice", "the Frozen Heart", "the Last Winter", "Diamond Dust"]
+      icek: ["Frostbane", "Wintermere", "Glacius", "Snowveil", "Icewind", "Rimeheart", "Frostfang", "Crystalis", "Silverfrost", "Coldharbour", "Hailstorm", "Blizzara", "Northwind", "Glaciel", "Whitethorn", "Frostholm", "Snowfall", "Icemoor", "Wintercrest", "Paleblade", "Cryos", "Frostweaver", "Everfrost", "Shiverstone", "Nivalis"]
+      thundera: ["Thunderous", "Lightning", "Storm", "Thunderclap", "Voltaic", "Tempest", "Static", "Plasma", "Stormborn", "Electric", "Thunder God", "Skybreaker", "Fulgurite", "Raijin", "Storm-Crowned", "Crackling", "Galvanic", "Indigo Lightning", "Flash", "Bolt", "Ozone", "Shockwave", "Hurricane", "Rolling Thunder", "Violet"]
+      thundern: ["the Storm", "Thunder", "the Heavens", "Lightning", "the Tempest", "the Storm Clouds", "the Sky", "the Thunder God", "Ten Thousand Bolts", "the Raging Sky", "the Thunderhead", "Hurricanes", "the Violet Sky", "the Shattered Sky", "Static", "the Storm's Eye", "Plasma", "Rolling Thunder", "the Black Clouds", "the Thunderbird", "Sparks", "the Sky Dragon", "the Last Storm", "the Raging Seas", "Celestial Lightning"]
+      thunderk: ["Stormrider", "Thunderheart", "Voltaire", "Stormcaller", "Boltstrike", "Tempestia", "Skybreaker", "Fulgur", "Thundermere", "Galvanis", "Stormwing", "Stormcrest", "Thunderfall", "Voltblade", "Arclight", "Stormhaven", "Lightningborn", "Blitzen", "Tempestine", "Thunderclaw", "Zeraph", "Stormvale", "Shockwell", "Thundra", "Stratos"]
+      lighta: ["Radiant", "Holy", "Celestial", "Divine", "Sacred", "Gilded", "Dawn", "Seraphic", "Luminous", "Aurora", "Solar", "Hallowed", "Argent", "Starlit", "Prismatic", "Heavenly", "Golden", "Blessed", "Shining", "Pure White", "Angelic", "Sunlit", "Glorious", "Halo", "Empyrean"]
+      lightn: ["the Dawn", "the Heavens", "Starlight", "the Sun", "Sanctuary", "the First Light", "Paradise", "the Holy Grail", "the Aurora", "Salvation", "the Morning Star", "Daybreak", "Heaven's Gate", "the Seraphim", "Eternal Light", "the Silver Moon", "Glory", "the Halo", "Hope", "the Seventh Heaven", "Miracles", "the Radiant Sky", "the Golden Dawn", "the Promised Land", "the Last Prayer"]
+      lightk: ["Lightbringer", "Dawnstar", "Solaris", "Seraphis", "Goldcrest", "Brightblade", "Sunward", "Halloway", "Celestia", "Aurelius", "Luminaire", "Morningstar", "Haloran", "Sanctus", "Whitewing", "Glorian", "Radiance", "Daybreaker", "Starwell", "Lucentia", "Gildheart", "Sunspear", "Angelis", "Elysion", "Holyfield"]
+      spacea: ["Chrono", "Eternal", "Temporal", "Astral", "Cosmic", "Dimensional", "Infinite", "Stellar", "Galactic", "Void", "Quantum", "Paradox", "Timeless", "Event Horizon", "Nebula", "Ouroboros", "Starborn", "Rift", "Interstellar", "Twelfth Hour", "Distorted", "Phantasmal", "Primordial", "Singularity", "Omega"]
+      spacen: ["Time", "Eternity", "the Stars", "the Cosmos", "the Shattered Moon", "Infinity", "the Galaxy", "Dimensions", "the Twelfth Hour", "the Past", "Fate", "the Event Horizon", "the Nebula", "a Thousand Years", "the Multiverse", "Causality", "the Black Hole", "the Last Second", "Destiny", "the Stopped Clock", "Parallel Worlds", "the Astral Sea", "the End of Time", "Tomorrow", "the Void Between Stars"]
+      spacek: ["Chronos", "Eternis", "Infinitas", "Astralis", "Starfall", "Timekeeper", "Voidheart", "Zenith", "Nebulos", "Paradoxa", "Eon", "Kosmos", "Galaxia", "Riftwalker", "Horizon", "Aeon", "Quasar", "Orbitus", "Clockwork", "Starweaver", "Endtime", "Moonfall", "Equinox", "Polaris", "Singular"]
+      being: ["Reaper", "Fallen Angel", "Sovereign", "Witch", "Knight", "Executioner", "Herald", "Dragon", "Eye", "Wings", "Emperor", "Prophet", "Wanderer", "Saint", "Demon Lord", "Seraph", "Monarch", "Sage", "Phantom", "Avenger", "Oracle", "Blade", "Beast", "Archon", "Wraith", "Swordsman", "Princess", "King", "Messiah", "Heretic"]
+      verb: ["Devours", "Shatters", "Rends", "Consumes", "Silences", "Commands", "Defies", "Severs", "Swallows", "Judges", "Binds", "Pierces", "Erases", "Rules", "Outlives", "Mocks", "Betrays", "Seals", "Awakens", "Forsakes", "Haunts", "Breaks", "Crowns", "Embraces", "Hunts"]
+      numw: ["Ninefold", "Sevenfold", "Thousandfold", "Twelve-Winged", "Hundred-Eyed", "Thrice-Born", "Six-Winged", "Zeroth", "Thirteenth", "Last", "First", "Twin-Headed", "Undying", "Nameless", "Ten-Thousand-Year", "Seventh", "Ninth", "Thousand-Year", "Eight-Headed", "Immortal", "Lone", "Unchained", "Sealed", "Exiled", "One-Eyed"]
+      form: ["Requiem", "Overdrive", "Annihilation", "Judgment", "Burst", "Nova", "Cataclysm", "Apocalypse", "Genesis", "Execution", "Rondo", "Symphony", "Spiral", "Drive", "Strike", "Breaker", "Blade Dance", "Finale", "Ragnarok", "Zero", "Trigger", "Impact", "Liberation", "Rebellion", "Calamity", "Sanctuary", "Rhapsody", "Exodus"]
+      art: ["Forbidden Art", "Secret Art", "Ultimate Technique", "Final Arcanum", "Lost Magic", "Sealed Spell", "Ancient Rite", "Hidden Technique", "Forbidden Spell", "Ultimate Arcana", "Grand Spell", "Final Form", "Mystic Art", "Sacred Technique", "True Art", "Zero Form", "Ultimate Skill", "Lost Art", "Supreme Art", "Origin Spell", "Taboo Magic", "Divine Art", "Ninth Seal", "Secret Sword Art", "Last Resort"]
+      tname: ["Azrael", "Lucifer", "Noctis", "Zephyr", "Raziel", "Lucius", "Kael", "Seraphina", "Lilith", "Ragna", "Zero", "Alastor", "Vesper", "Rex", "Asmodeus", "Elysia", "Ezekiel", "Lux", "Nyx", "Sariel", "Valkyria", "Cain", "Abel", "Leon", "Ophelia", "Astaroth", "Silvia", "Morgana", "Ixion"]
+    zh-tw:
+      darka: ["漆黑", "深淵", "闇夜", "冥府", "墮落", "永夜", "虛無", "暗影", "黑曜", "幽冥", "詛咒", "罪孽", "無月", "寂滅", "黑翼", "魔眼", "噬魂", "冥獄", "黃昏", "夜魘", "邪王", "黑炎", "孤寂", "殘月", "修羅", "夜鴉"]
+      darkn: ["黃昏", "永夜", "深淵", "黑暗", "虛無", "冥界", "罪惡", "絕望", "暗月", "幽魂", "噩夢", "星辰之死", "末日", "地獄", "黑夜", "墮落之魂", "無盡長夜", "最後的光", "魔界", "黑日", "亡者", "寂靜", "宿命之影", "第九層地獄", "世界的盡頭"]
+      darkk: ["冥夜", "無月", "夜瞳", "墨淵", "幽影", "夜羽", "寂玄", "闇月", "夜殤", "冥羽", "黑鴉", "夜魂", "淵默", "殘影", "墨痕", "夜冥", "幽玄", "魅影", "夜焰", "冥瞳", "夜行", "影殤", "闇羽", "孤夜", "噬影"]
+      firea: ["赤焰", "煉獄", "紅蓮", "業火", "烈焰", "焚天", "炎龍", "灼熱", "火鳳", "熾天", "爆炎", "焦土", "血焰", "不滅", "緋紅", "炎獄", "燎原", "赫炎", "熔岩", "天火", "狂焰", "朱雀", "灰燼", "焰心", "浴火"]
+      firen: ["烈焰", "煉獄", "灰燼", "業火", "赤陽", "焦土", "千萬火海", "不死鳥", "炎龍", "熔岩", "天火", "火山", "紅蓮之海", "燃燒的天空", "永恆之火", "最後的火種", "太陽", "焚世之火", "血色黎明", "炎之王座", "硫磺", "火之精靈", "炎獄", "戰火", "赤紅大地"]
+      firek: ["炎羽", "焰心", "赤霄", "紅蓮", "烈陽", "焚天", "炎夜", "灼華", "火鳳", "赫焰", "熾羽", "燼歌", "焰瞳", "緋夜", "炎煌", "燎原", "煉心", "赤羽", "焰舞", "朱焰", "炎魂", "灰燼", "炎月", "焚心", "熾陽"]
+      icea: ["冰封", "霜華", "寒冰", "永凍", "絕對零度", "冰晶", "雪月", "凜冬", "蒼雪", "霜月", "冰魄", "寒霜", "冰獄", "極寒", "銀雪", "冰鏡", "碎冰", "冰河", "冰蓮", "玄冰", "白夜", "霜翼", "冰凰", "寒月", "冰心"]
+      icen: ["永冬", "冰原", "霜雪", "極北", "冰封王座", "寒月", "碎冰", "雪原", "冰河", "白色寂靜", "凍結的時間", "冰之淚", "千年寒冰", "暴風雪", "冰晶之月", "永凍之地", "銀白世界", "最後的冬天", "冰心", "冰海", "雪花", "霜天", "絕對零度", "冰之女王", "冬之星辰"]
+      icek: ["霜華", "冰魄", "雪凜", "寒月", "凜冬", "霜羽", "冰瞳", "雪殤", "寒星", "冰璃", "霜夜", "雪歌", "冰心", "寒煙", "霜影", "凝雪", "冰凰", "雪痕", "寒羽", "冰河", "霜月", "雪瞳", "冷月", "冰淵", "白霜"]
+      thundera: ["雷霆", "紫電", "天雷", "驚雷", "雷鳴", "閃電", "狂雷", "雷光", "九霄", "神雷", "迅雷", "暴風", "雷龍", "滅世雷", "蒼雷", "霹靂", "電光", "雷獄", "雷翼", "天譴", "風暴", "奔雷", "雷帝", "黑雷", "雷殛"]
+      thundern: ["雷霆", "蒼穹", "天空", "風暴", "九天", "雷雲", "閃電", "天罰", "萬雷", "狂風", "驚雷", "雷神", "紫色天空", "碎裂的天空", "風暴之眼", "電光", "天際", "雷鳥", "最後的風暴", "黑雲", "雷之王座", "天之怒", "雷海", "天穹之巔", "萬鈞雷霆"]
+      thunderk: ["雷霆", "紫電", "驚鴻", "霄雷", "雷羽", "電光", "雷鳴", "鳴雷", "雷瞳", "霹靂", "雷煌", "奔雷", "迅雷", "雷魂", "雷殤", "天雷", "蒼雷", "雷歌", "閃華", "雷夜", "雷影", "雷翼", "紫霄", "雷心", "雷鈞"]
+      lighta: ["聖光", "神聖", "天使", "熾白", "黎明", "曙光", "光輝", "金色", "聖輝", "天穹", "星輝", "純白", "救贖", "神諭", "光翼", "極光", "晨星", "煌天", "聖潔", "天啟", "輝耀", "白銀", "日輪", "聖域", "破曉"]
+      lightn: ["黎明", "天堂", "星光", "太陽", "聖域", "第一道光", "樂園", "聖杯", "極光", "救贖", "晨星", "破曉", "天國之門", "熾天使", "永恆之光", "銀月", "榮耀", "光環", "希望", "第七天堂", "奇蹟", "神諭", "金色黎明", "應許之地", "最後的祈禱"]
+      lightk: ["曦光", "晨曦", "星輝", "聖羽", "光耀", "天輝", "明曜", "煌夜", "光翼", "白羽", "晨星", "輝夜", "聖音", "天音", "曜日", "光華", "熾羽", "黎明", "皓月", "天啟", "聖歌", "光瞳", "澄光", "昊天", "輝月"]
+      spacea: ["時空", "永恆", "星界", "虛空", "次元", "宇宙", "無限", "時輪", "星辰", "銀河", "混沌", "輪迴", "命運", "因果", "終焉", "異界", "星海", "幻界", "刹那", "千年", "奇點", "界外", "天命", "逆時", "創世", "星隕"]
+      spacen: ["時間", "永恆", "星辰", "宇宙", "碎月", "無限", "銀河", "次元", "第十三時", "過去", "命運", "事件視界", "星雲", "千年", "多重宇宙", "因果", "黑洞", "最後一秒", "宿命", "停止的時鐘", "平行世界", "星海", "時間的盡頭", "明日", "星與星之間的虛空"]
+      spacek: ["星辰", "千秋", "永恆", "刹那", "星河", "時影", "星隕", "無極", "太虛", "星瞳", "時羽", "歸墟", "星海", "千年", "虛空", "時淵", "星殤", "輪迴", "天樞", "星魂", "萬象", "命輪", "時瞳", "鴻蒙", "玄宇"]
+      being: ["墮天使|Fallen Angel", "死神|Reaper", "魔王|Demon Lord", "魔眼|Evil Eye", "騎士|Knight", "魔女|Witch", "執行者|Executioner", "帝王|Emperor", "先知|Prophet", "旅人|Wanderer", "聖者|Saint", "熾天使|Seraph", "君主|Monarch", "賢者|Sage", "幻影|Phantom", "復仇者|Avenger", "神諭者|Oracle", "劍聖|Sword Saint", "魔獸|Beast", "亡靈|Wraith", "劍士|Swordsman", "公主|Princess", "王|King", "救世主|Messiah", "異端者|Heretic", "龍|Dragon", "使徒|Apostle", "守護者|Guardian", "獵人|Hunter", "支配者|Ruler"]
+      verb: ["吞噬", "斬斷", "撕裂", "支配", "終結", "凌駕", "背叛", "封印", "審判", "貫穿", "抹消", "君臨", "統御", "粉碎", "守望", "葬送", "喚醒", "遺忘", "狩獵", "擁抱", "嘲笑", "違抗", "焚盡", "凍結", "改寫"]
+      numw: ["九重", "第零", "十三", "千夜", "萬古", "六翼", "雙生", "唯一", "最終", "不死", "無名", "千眼", "九頭", "七罪", "第七", "永劫", "孤高", "禁忌", "被封印的", "被詛咒的", "終末", "原初", "百鬼", "獨眼", "第九"]
+      form: ["鎮魂曲|Requiem", "審判|Judgment", "滅殺|Annihilation", "斬|Slash", "破|Break", "爆裂|Burst", "天墜|Fall", "輪迴|Samsara", "終焉|Finale", "創世|Genesis", "啟示錄|Apocalypse", "葬送|Funeral", "螺旋|Spiral", "新星|Nova", "狂想曲|Rhapsody", "交響曲|Symphony", "斷罪|Conviction", "解放|Liberation", "降臨|Advent", "衝擊|Impact", "結界|Barrier", "牢獄|Prison", "劍舞|Blade Dance", "咆哮|Roar", "滅世|Cataclysm", "零式|Zero", "天啟|Revelation"]
+      art: ["禁術", "奧義", "秘技", "終極奧義", "絕技", "禁咒", "古代魔法", "失落魔法", "封印術", "必殺技", "秘劍", "神技", "魔導", "真・奧義", "邪眼術", "裏奧義", "究極魔法", "最終奧義", "秘術", "咒術", "第七階魔法", "天技", "零之型", "終之型", "神滅技"]
+      sname: ["南宮", "上官", "司徒", "獨孤", "軒轅", "東方", "歐陽", "慕容", "夏侯", "諸葛", "皇甫", "令狐", "西門", "公孫", "端木", "夜", "冥", "墨", "凌", "君", "葉", "白", "月", "蕭", "楚"]
+      xname: ["路西法|Lucifer", "阿撒茲勒|Azazel", "莉莉絲|Lilith", "拉斐爾|Raphael", "米迦勒|Michael", "該隱|Cain", "亞伯|Abel", "諾克提斯|Noctis", "艾斯|Ace", "雷恩|Rain", "薩麥爾|Samael", "阿斯莫德|Asmodeus", "奧菲莉亞|Ophelia", "維斯珀|Vesper", "澤菲爾|Zephyr", "零|Zero", "尼克斯|Nyx", "拉格納|Ragna", "克洛諾斯|Chronos", "伊卡洛斯|Icarus", "阿斯塔羅特|Astaroth", "塞拉菲娜|Seraphina", "盧克斯|Lux", "亞瑟|Arthur", "摩根娜|Morgana"]
+    ja:
+      darka: ["漆黒", "深淵", "常闇", "冥府", "堕天", "虚無", "暗黒", "黒曜", "幽冥", "呪縛", "宵闇", "黄昏", "終焉", "魔眼", "夜叉", "黒翼", "無月", "混沌", "奈落", "闇夜", "邪王", "黒炎", "冥王", "罪業", "魔界"]
+      darkn: ["黄昏", "常闇", "深淵", "闇", "虚無", "冥界", "罪", "絶望", "黒き月", "亡者", "悪夢", "星々の死", "終末", "地獄", "夜", "堕ちた魂", "果てなき夜", "最後の光", "魔界", "黒い太陽", "静寂", "宿命の影", "第九の獄", "世界の果て", "光"]
+      darkk: ["ノクターン", "ナイトシェイド", "ブラックソーン", "レイヴンホロウ", "ダスクベイン", "シャドウミア", "ヴォイドウォーカー", "アビス", "エクリプス", "ナイトフォール", "グリムショウ", "ダークムーア", "ヴェスペリア", "ネメシス", "ゲヘナ", "ルナティック", "シュヴァルツ", "ナハト", "ファントム", "クロウリー", "ダークネス", "ブラッドムーン", "ヘルヘイム", "ノワール", "モルス"]
+      firea: ["紅蓮", "煉獄", "業火", "灼熱", "烈火", "獄炎", "焔", "緋色", "爆炎", "不死鳥", "炎帝", "劫火", "真紅", "灰燼", "熾天", "天焦", "炎龍", "朱雀", "焦熱", "火焔", "蒼炎", "鳳凰", "炎獄", "赫灼", "熔岩"]
+      firen: ["炎", "煉獄", "灰", "業火", "紅き太陽", "焦土", "炎の海", "不死鳥", "炎龍", "溶岩", "天の火", "火山", "紅蓮の海", "燃ゆる空", "永遠の炎", "最後の火種", "太陽", "世界", "血の夜明け", "炎の玉座", "硫黄", "火の精霊", "戦火", "赤き大地", "千の炎"]
+      firek: ["フランベルジュ", "イグニス", "ブレイズ", "フレイムハート", "スカーレット", "インフェルノ", "サラマンダー", "ヴォルケーノ", "フェニックス", "アッシュボーン", "エンバー", "ヘルファイア", "プロミネンス", "カグツチ", "ムスペル", "ヴァーミリオン", "クリムゾン", "バーンハルト", "フレア", "レーヴァテイン", "ヴルカン", "ブランド", "マグマ", "ソルフレア", "ロート"]
+      icea: ["氷結", "絶対零度", "白銀", "蒼氷", "氷雪", "永久凍土", "銀雪", "霜華", "氷華", "氷晶", "雪月", "極寒", "氷獄", "玲瓏", "氷河", "細雪", "凍結", "氷刃", "白夜", "銀世界", "氷海", "蒼雪", "吹雪", "霧氷", "寒月"]
+      icen: ["永遠の冬", "氷原", "霜", "北の果て", "氷の玉座", "寒月", "雪原", "氷河", "白き静寂", "凍れる時", "氷の涙", "千年氷", "吹雪", "氷の月", "永久凍土", "銀世界", "最後の冬", "凍てつく心", "氷海", "雪華", "冬の星", "絶対零度", "氷の女王", "白い闇", "雪"]
+      icek: ["フロスト", "グレイシア", "ブリザード", "ニヴルヘイム", "クリスタリア", "シルヴァフロスト", "ウィンターミア", "スノウヴェール", "ヘイル", "アブソリュート", "コキュートス", "セルシウス", "フリージア", "グラキエス", "ノースウィンド", "ダイヤモンドダスト", "アイシクル", "シュネー", "ホワイトソーン", "フリーズ", "クリスタル", "ヴィンター", "エーデルワイス", "ネーヴェ", "アークティカ"]
+      thundera: ["雷鳴", "紫電", "迅雷", "雷光", "天雷", "轟雷", "雷神", "霹靂", "雷帝", "蒼雷", "稲妻", "雷撃", "雷霆", "嵐", "暴風", "雷獄", "黒雷", "天鼓", "雷龍", "神鳴", "雷刃", "鳴神", "疾風迅雷", "電光石火", "雷雲"]
+      thundern: ["雷", "蒼穹", "天", "嵐", "九天", "雷雲", "稲妻", "天罰", "万雷", "暴風", "雷神", "紫の空", "砕けた空", "嵐の目", "雷鳥", "最後の嵐", "黒雲", "雷の玉座", "天の怒り", "空", "天空", "神鳴り", "雷霆", "千の雷", "星空"]
+      thunderk: ["ストームライダー", "ヴォルテール", "テンペスト", "ライトニング", "サンダーハート", "ブリッツ", "トール", "ミョルニル", "ボルト", "プラズマ", "スパーク", "ストラトス", "アークライト", "ガルヴァ", "ドンナー", "フルグル", "エレクトラ", "ケラウノス", "インドラ", "ライジン", "ストームコール", "ヴォルト", "ゼウス", "サイクロン", "ハリケーン"]
+      lighta: ["聖光", "神聖", "天光", "黎明", "曙光", "光輝", "黄金", "純白", "熾天", "天使", "救済", "神託", "光翼", "極光", "明星", "天啓", "聖域", "日輪", "輝夜", "星光", "天上", "煌", "白光", "神威", "栄光"]
+      lightn: ["夜明け", "天国", "星の光", "太陽", "聖域", "始まりの光", "楽園", "聖杯", "極光", "救い", "明けの明星", "暁", "天国の門", "熾天使", "永遠の光", "銀の月", "栄光", "光輪", "希望", "第七天国", "奇跡", "神託", "黄金の夜明け", "約束の地", "最後の祈り"]
+      lightk: ["ルミナス", "セラフィム", "ソラリス", "オーロラ", "ライトブリンガー", "ドーンスター", "モーニングスター", "セレスティア", "アウレリウス", "サンクトゥス", "グロリア", "エリュシオン", "ヘリオス", "アポロ", "ルーメン", "ハイリヒ", "エンジェラ", "シャイン", "レイディアント", "リヒト", "ヴァルハラ", "アルカディア", "ステラ", "ハロー", "エル"]
+      spacea: ["時空", "永劫", "星界", "虚空", "次元", "宇宙", "無限", "刻", "星辰", "銀河", "輪廻", "運命", "因果", "異界", "星海", "刹那", "千年", "特異点", "天命", "逆行", "創世", "星屑", "時の狭間", "終末", "幻想"]
+      spacen: ["時", "永遠", "星々", "宇宙", "砕けた月", "無限", "銀河", "次元", "十三番目の刻", "過去", "運命", "事象の地平", "星雲", "千年", "多元宇宙", "因果律", "ブラックホール", "最後の一秒", "宿命", "止まった時計", "並行世界", "星の海", "時の果て", "明日", "星と星の狭間"]
+      spacek: ["クロノス", "エタニティ", "インフィニティ", "アストラル", "ディメンション", "パラドクス", "ゼニス", "ネビュラ", "ギャラクシア", "エオン", "コスモス", "クエーサー", "ホライゾン", "オメガ", "アルファ", "シンギュラリティ", "ウロボロス", "エンドレス", "タイムキーパー", "スターフォール", "ヴォイド", "リフト", "エクイノクス", "ポラリス", "ゾディアック"]
+      being: ["堕天使（ルシフェル）", "死神（リーパー）", "魔王（サタン）", "魔眼（イビルアイ）", "騎士（ナイト）", "魔女（ウィッチ）", "処刑人（エクスキューショナー）", "皇帝（カイザー）", "預言者（プロフェット）", "放浪者（ワンダラー）", "聖者（セイント）", "熾天使（セラフ）", "君主（モナーク）", "賢者（セージ）", "幻影（ファントム）", "復讐者（アヴェンジャー）", "神託者（オラクル）", "剣聖（ソードマスター）", "魔獣（ビースト）", "亡霊（レイス）", "剣士（ブレイダー）", "姫（プリンセス）", "王（キング）", "救世主（メサイア）", "異端者（ヘレティック）", "龍（ドラゴン）", "使徒（アポストル）", "守護者（ガーディアン）", "狩人（ハンター）", "支配者（ルーラー）"]
+      verb: ["喰らう", "断つ", "裂く", "統べる", "終わらせる", "超える", "裏切る", "封じる", "裁く", "穿つ", "消し去る", "君臨する", "砕く", "見守る", "葬る", "呼び覚ます", "狩る", "抱く", "嘲笑う", "拒む", "焼き尽くす", "凍らせる", "書き換える", "背負う", "閉ざす"]
+      numw: ["六翼", "九頭", "十三番目", "千眼", "双頭", "七罪", "第零", "第七", "万古", "不死", "唯一", "最後", "原初", "禁断", "孤高", "永劫", "千年", "百鬼", "終末", "三千世界", "第九", "双生", "隻眼", "片翼", "八咫"]
+      form: ["鎮魂歌（レクイエム）", "終焉（ラグナロク）", "螺旋斬（スパイラル・ブレイド）", "裁き（ジャッジメント）", "破壊（デストラクション）", "神殺し（ゴッドスレイヤー）", "零式（ゼロ）", "崩壊（コラプス）", "天墜（フォールダウン）", "連撃（ラッシュ）", "絶唱（アリア）", "創世（ジェネシス）", "黙示録（アポカリプス）", "爆砕（バースト）", "解放（リベレイション）", "輪舞（ロンド）", "葬送曲（フューネラル）", "断罪（コンビクション）", "抹消（イレイズ）", "覚醒（アウェイクン）", "封印解除（アンシール）", "幻想曲（ファンタジア）", "交響曲（シンフォニー）", "牙（ファング）", "新星（ノヴァ）"]
+      art: ["奥義", "秘技", "禁術", "極意", "秘奥義", "終の型", "零の型", "古代魔法", "禁呪", "失われし魔法", "封印術", "必殺", "秘剣", "神技", "魔導", "真・奥義", "邪眼術", "裏奥義", "絶技", "究極魔法", "最終奥義", "秘術", "呪術", "第七階梯魔法", "天技"]
+      tname: ["ルシフェル", "アザゼル", "リリス", "ラファエル", "ミカエル", "カイン", "アベル", "ノクティス", "ゼフィール", "ゼロ", "ニュクス", "ラグナ", "クロノス", "イカロス", "アスタロト", "セラフィナ", "ルクス", "アーサー", "モルガナ", "ヴェスパー", "サマエル", "アスモデウス", "オフィーリア", "レイ", "ジーク"]
+      kfam: ["黒崎|くろさき", "神崎|かんざき", "鳳凰院|ほうおういん", "月詠|つくよみ", "天城|あまぎ", "九条|くじょう", "夜神|やがみ", "不知火|しらぬい", "紅月|こうづき", "氷室|ひむろ", "雷堂|らいどう", "白鷺|しらさぎ", "時任|ときとう", "星宮|ほしみや", "朱雀院|すざくいん", "皇|すめらぎ", "御影|みかげ", "天宮|あまみや", "一条|いちじょう", "東雲|しののめ", "霧島|きりしま", "宵宮|よいみや", "黒羽|くろば", "斑鳩|いかるが", "綾小路|あやのこうじ"]
+      kgiv: ["冥夜|めいや", "刹那|せつな", "零|れい", "蒼真|そうま", "煉|れん", "黎人|れいと", "紅|くれない", "氷雨|ひさめ", "雷牙|らいが", "光輝|こうき", "永久|とわ", "夜叉丸|やしゃまる", "白夜|びゃくや", "焔|ほむら", "月影|つきかげ", "時雨|しぐれ", "天音|あまね", "黒曜|こくよう", "星羅|せいら", "久遠|くおん", "翔|かける", "迅|じん", "凛|りん", "朔夜|さくや", "魁|さきがけ"]
+about:
+  - h: {en: "What Is Chuunibyou?", zh-tw: "什麼是中二病?", ja: "中二病とは?"}
+    p:
+      en: "Chuunibyou (中二病, \"eighth-grader syndrome\") is the Japanese name for that phase when you are sure a sealed dark power sleeps in your right arm, your left eye sees what others cannot, and you need a secret title to match. Anime like Love, Chunibyo & Other Delusions made it famous, and today people use chuuni names for game characters, stories, cosplay and just for fun.\n\nThe classic chuuni title is written in kanji with a dramatic katakana reading in parentheses, like 漆黒の堕天使（ルシフェル） \"Jet-Black Fallen Angel (Lucifer)\". The reading does not have to match the kanji; that gap is part of the charm."
+      zh-tw: "中二病來自日文「中二病」, 指國中二年級左右那種「我的右手封印著黑暗之力」「左眼看得見你們看不見的東西」的自我設定時期. 動畫《中二病也想談戀愛!》讓這個詞紅遍各地, 現在大家會用中二名字當遊戲角色、小說人物、Cosplay 或單純好玩.\n\n經典的日式中二稱號是漢字加上片假名讀音, 例如「漆黒の堕天使（ルシフェル）」, 漢字寫墮天使、唸法卻是 Lucifer. 讀音跟字面對不上, 正是中二的精髓."
+      ja: "中二病は、中学二年生のころにありがちな「右腕に闇の力が封印されている」「この左目には見えてはいけないものが見える」といった、背伸びした自分設定のこと. アニメ『中二病でも恋がしたい!』などで広まり、今ではゲームのキャラ名や小説、コスプレ、ネタとして楽しまれています.\n\n定番は「漆黒の堕天使（ルシフェル）」のように、漢字の二つ名にカタカナのルビをふるスタイル. 字面と読みが合っていないのが、むしろかっこいいのです."
+  - h: {en: "How to Build a Chuuni Title", zh-tw: "中二稱號怎麼組", ja: "二つ名の作り方"}
+    p:
+      en: "Most chuuni titles follow a simple formula: a dark or elemental adjective + a grand noun, then an optional clause. Jet-Black + Fallen Angel, or Crimson + Eye + That Devours Twilight. Numbers make it sound ancient (Ninefold, Twelve-Winged), and \"of the ...\" adds a realm you rule over.\n\nSkill names add a prefix like Forbidden Art: or Ultimate Technique:, and true names pair a foreign-sounding first name with a surname that hints at your element. Pick an element above, lock the ones you like and mix parts by hand."
+      zh-tw: "中二稱號大多是固定公式: 屬性形容詞 + 威風的名詞, 再加一段修飾. 例如「漆黑」+「墮天使」, 或「吞噬黃昏的」+「漆黑之」+「魔眼」. 加上數字會更有古老感 ( 九重、六翼、第零 ), 「…之王」則代表你統治的領域.\n\n招式名前面加「禁術・」「奧義・」, 真名則是西洋名字配上複姓或帶屬性的名字, 例如「路西法·南宮冥夜」. 先選屬性, 喜歡的鎖住, 再自己混搭也很好玩."
+      ja: "二つ名の基本は「属性っぽい形容 + 大げさな名詞」. 漆黒 + 堕天使、黄昏を喰らう + 漆黒の + 魔眼、といった組み合わせです. 「六翼」「第零」など数字を入れると古い伝説っぽさが出て、カタカナのルビで決定的にかっこよくなります.\n\n技名は「奥義・」「禁術・」を頭につけ、真名は外国風の名前にカタカナの姓を「・」でつなぐのが定番. 属性を選んで、気に入ったものをロックして組み合わせてみてください."
+faq:
+  - q: {en: "Can I put my own name in the title?", zh-tw: "可以把自己的名字放進稱號嗎?", ja: "自分の名前を二つ名に入れられますか?"}
+    a:
+      en: "Yes. Type your name in the box and choose Use my name, and you get titles like \"Kai the Abyssal Reaper\" or skill names in your own style."
+      zh-tw: "可以. 在輸入框打上名字, 再選「用我的名字」, 就會出現「「漆黑的墮天使」小明」或「小明流・紅蓮鎮魂曲」這類結果."
+      ja: "はい. 名前を入力して「自分の名前で」を選ぶと、「「漆黒の堕天使（ルシフェル）」翔」や「翔流奥義・紅蓮の鎮魂歌（レクイエム）」のような名前が出てきます."
+  - q: {en: "Are the readings in the Japanese names correct?", zh-tw: "日文二つ名的讀音是對的嗎?", ja: "ルビの読みは正しいですか?"}
+    a:
+      en: "On purpose, no. Chuuni style gives kanji a cool foreign reading instead of the real one, like 堕天使 read as Lucifer. If you want a natural Japanese name with real readings, try the Japanese name generator."
+      zh-tw: "故意不是. 中二風格就是給漢字配上帥氣的外來語讀音, 例如墮天使唸成 Lucifer. 想要正常讀音的日文名字, 可以用日文名字產生器."
+      ja: "わざと本来の読みではありません. 堕天使を「ルシフェル」と読ませるように、かっこいいカタカナを当てるのが中二流です. 真名の漢字の名前には実際の読みを下に表示しています."

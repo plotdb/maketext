@@ -1734,3 +1734,31 @@ for k, v in bgdefs
     color: #c3c9da
 .mt-ln-sw.is-more
   background: conic-gradient(#ffb3c7, #ffd27f, #8fd3c1, #8babd8, #c7b8f5, #ffb3c7)
+
+// LINE 會變成彩色 emoji 的字 ( src/ls/symbols/line.ls ): 照 LINE 的樣子用 emoji 字型, 符號 / 外框 / 對話框按鈕右上角加彩色圓點
+.mt-ln-emo
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
+.mt-ln-emo-dot
+  display: inline-block
+  width: 8px
+  height: 8px
+  border-radius: 50%
+  background: conic-gradient(#ff5f6d, #ffc371, #47e891, #4aa8ff, #b46bff, #ff5f6d)
+  vertical-align: 1px
+.is-ln-emo
+  position: relative
+  &:after
+    content: ""
+    position: absolute
+    top: 4px
+    right: 4px
+    width: 7px
+    height: 7px
+    border-radius: 50%
+    background: conic-gradient(#ff5f6d, #ffc371, #47e891, #4aa8ff, #b46bff, #ff5f6d)
+    pointer-events: none
+// 符號列表上方的說明 ( 模擬器裡的那段沿用 .mt-ln-hint )
+.mt-sym-info > .mt-ln-emo-note
+  margin: 0 0 16px
+  color: #888
+  font-size: 13px

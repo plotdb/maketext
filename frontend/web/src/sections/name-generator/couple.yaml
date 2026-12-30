@@ -1,0 +1,38 @@
+# 情侶 / CP 名字合併 /name-generator/couple/ ( view: src/pug/name-generator/default.pug ). mode: merge, 輸入兩個名字由 script 合併
+# ( 拉丁字母在母音後切開, 前一個的前半接後一個的後半; 中日文逐字組合; 另外附「A × B」等寫法 )
+langs: [zh-tw, ja]
+order: 80
+icon: "💞"
+name: {en: "Couple Name Generator", zh-tw: "情侶 / CP 名字產生器", ja: "カップル名ジェネレーター"}
+word: {en: "Couple", zh-tw: "情侶", ja: "カップル"}
+hero_img: true
+sample: {en: "Brangelina · Jemma · Liam × Ava", zh-tw: "明華 · 小美 × 阿明 · 美明", ja: "ゆうさく · ゆう × さくら"}
+h1: {en: "Couple Name Generator: Blend Two Names into a Ship Name", zh-tw: "情侶 / CP 名字產生器: 把兩個名字合成一個", ja: "カップル名ジェネレーター: 2人の名前をひとつに"}
+title: {en: "Couple Name Generator - Ship Names & Name Combiner · maketext.io", zh-tw: "情侶名字產生器 - CP 名、名字合併、情侶暱稱 · maketext.io", ja: "カップル名 ジェネレーター - 2人の名前を合体・カップリング名 · maketext.io"}
+desc: {en: "Type two names and get ship names and couple names instantly: blends like Brangelina, plus styles like Liam × Ava and Liam ♡ Ava. Works with English, Chinese and Japanese names. Tap to copy.", zh-tw: "輸入兩個名字, 馬上合成情侶名和 CP 名: 英文名會像 Brangelina 一樣前後拼接, 中文名逐字組合, 另外附「A × B」「A ♡ B」等寫法. 點一下就複製.", ja: "2人の名前を入れると、カップル名やカップリング名をすぐに作成. 英語名は Brangelina のように前後をつなぎ、日本語・中国語の名前は文字を組み合わせます.「A × B」「A ♡ B」の形も. タップでコピー."}
+lead: {en: "Blend two names into one: ship names, couple nicknames and A × B styles.", zh-tw: "把兩個名字合成一個: CP 名、情侶暱稱和 A × B 寫法.", ja: "2人の名前をひとつに. カップリング名やカップルのニックネームに."}
+gen:
+  mode: merge
+  merge:
+    a: {en: "Name 1", zh-tw: "名字 1", ja: "名前 1"}
+    b: {en: "Name 2", zh-tw: "名字 2", ja: "名前 2"}
+    da: {en: "Liam", zh-tw: "小明", ja: "ゆうと"}
+    db: {en: "Ava", zh-tw: "美華", ja: "さくら"}
+  deco: true
+about:
+  - h: {en: "How Names Are Combined", zh-tw: "名字是怎麼合併的", ja: "名前の組み合わせ方"}
+    p:
+      en: "For names in English letters, each name is cut after a vowel sound and the first part of one is joined to the end of the other, both ways round: Liam + Ava gives Lava, Avam and more. Chinese and Japanese names are combined character by character. You also get the common fan styles A × B, A ♡ B and A & B.\n\nPress Generate to shuffle the results, lock the ones you like, and add a symbol frame if you want something to put in a profile."
+      zh-tw: "英文名字會在母音之後切開, 把一個名字的前半接上另一個的後半, 前後對調再做一次, 例如 Liam + Ava 可以得到 Lava、Avam 等. 中文和日文名字則是逐字組合. 另外也會附上粉絲常用的「A × B」「A ♡ B」「A & B」寫法.\n\n按「換一批」可以打亂順序, 喜歡的先鎖住; 想放在個人檔案上的話, 還能加上符號外框."
+      ja: "英語の名前は母音のあとで区切り、片方の前半ともう片方の後半をつなげます (逆の順番も). 例えば Liam + Ava なら Lava や Avam など. 日本語や中国語の名前は文字ごとに組み合わせます. ファンの間でよく使われる「A × B」「A ♡ B」「A & B」も一緒に表示します.\n\n「もう一度」で並びを変えられ、気に入ったものはロックできます. プロフィールに使うなら記号の飾りもつけられます."
+faq:
+  - q: {en: "What is a ship name?", zh-tw: "CP 名是什麼?", ja: "カップリング名とは?"}
+    a:
+      en: "Fans blend the names of two characters or people they like to see together, like Brangelina. It is also a fun nickname for a real couple."
+      zh-tw: "CP 是 couple 的縮寫, 粉絲會把喜歡湊成一對的兩個角色或人的名字合在一起當稱呼. 情侶之間也常拿來當可愛的暱稱."
+      ja: "応援している2人のキャラクターや人物の名前を組み合わせた呼び方です. 実際のカップルのニックネームにも使われます."
+  - q: {en: "Does the order of the names matter?", zh-tw: "兩個名字的順序有差嗎?", ja: "名前の順番は関係ありますか?"}
+    a:
+      en: "Both orders are tried, so you get blends starting with either name. In fan culture A × B and B × A can mean different things, so pick the one you mean."
+      zh-tw: "兩種順序都會組合, 開頭是誰的名字都有. 不過在同人圈裡「A × B」和「B × A」意思不一樣, 記得挑你要的那個."
+      ja: "両方の順番で組み合わせます. ただし二次創作では「A × B」と「B × A」で意味が変わるので、使いたい方を選んでください."

@@ -1,5 +1,5 @@
 (function(){
-  var tool, $, $$, replies, e, readLabel, ref$, meIn, stIn, otherIn, groupIn, phone, msgsEl, len, LETTER, deco, who, msgs, used, pick, now, myName, nameOf, initial, avatar, renderChat, renderFriends, render, replyTimer, send, moreBtn, moreLabel, setDeco, bgMore, setBg, advBtn, dlg, target, lastFocus, sel, showCur, filter, openDlg, closeDlg;
+  var tool, $, $$, replies, e, names, readLabel, ref$, meIn, stIn, otherIn, groupIn, phone, msgsEl, len, LETTER, EMO, esc, paint, put, deco, who, msgs, used, pick, now, myName, nameOf, initial, avatar, renderChat, renderFriends, render, replyTimer, send, moreBtn, moreLabel, setDeco, bgMore, setBg, advBtn, dlg, target, lastFocus, sel, showCur, filter, openDlg, closeDlg;
   if (!(tool = document.querySelector('.mt-ln-tool'))) {
     return;
   }
@@ -17,6 +17,14 @@
       return [];
     }
   }());
+  names = (function(){
+    try {
+      return JSON.parse(tool.dataset.names);
+    } catch (e$) {
+      e = e$;
+      return [];
+    }
+  }());
   readLabel = tool.dataset.read || 'Read';
   ref$ = ['#mt-ln-me', '#mt-ln-status', '#mt-ln-other', '#mt-ln-group'].map($), meIn = ref$[0], stIn = ref$[1], otherIn = ref$[2], groupIn = ref$[3];
   phone = $('.mt-ln-phone');
@@ -25,6 +33,42 @@
     return Array.from(it).length;
   };
   LETTER = new RegExp('[\\p{L}\\p{N}]', 'u');
+  EMO = null;
+  esc = function(it){
+    return String(it).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  paint = function(el){
+    var hit, walk, nodes, n, i$, len$, box;
+    if (!EMO) {
+      return false;
+    }
+    hit = false;
+    walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    nodes = [];
+    while (n = walk.nextNode()) {
+      if (EMO.test(n.data)) {
+        nodes.push(n);
+      }
+    }
+    for (i$ = 0, len$ = nodes.length; i$ < len$; ++i$) {
+      n = nodes[i$];
+      hit = true;
+      box = document.createElement('span');
+      box.innerHTML = esc(n.data).replace(new RegExp(EMO.source, 'gu'), fn$);
+      while (box.firstChild) {
+        n.parentNode.insertBefore(box.firstChild, n);
+      }
+      n.remove();
+    }
+    return hit;
+    function fn$(c){
+      return "<span class=\"mt-ln-emo\">" + c.replace(/\uFE0F$/, '') + "\uFE0F</span>";
+    }
+  };
+  put = function(el, s){
+    el.textContent = s;
+    return paint(el);
+  };
   deco = '%s';
   who = 'other';
   msgs = [];
@@ -74,9 +118,9 @@
   renderChat = function(){
     var group, i$, ref$, len$, m, mine, row, av, body, nm, line, bub, meta;
     group = groupIn.value.trim();
-    $('.mt-ln-title').textContent = group
+    put($('.mt-ln-title'), group
       ? group + " (2)"
-      : nameOf(who === 'me' ? 'other' : 'me');
+      : nameOf(who === 'me' ? 'other' : 'me'));
     msgsEl.innerHTML = '';
     for (i$ = 0, len$ = (ref$ = msgs).length; i$ < len$; ++i$) {
       m = ref$[i$];
@@ -93,16 +137,16 @@
       if (!mine && group) {
         nm = document.createElement('div');
         nm.className = 'mt-ln-mn';
-        nm.textContent = nameOf(m.from);
+        put(nm, nameOf(m.from));
         body.appendChild(nm);
       }
       line = document.createElement('div');
       line.className = 'mt-ln-ml';
       bub = document.createElement('div');
       bub.className = 'mt-ln-bub' + (m.typing ? ' is-typing' : '');
-      bub.textContent = m.typing
+      put(bub, m.typing
         ? '•••'
-        : m.text;
+        : m.text);
       meta = document.createElement('small');
       meta.className = 'mt-ln-meta';
       if (!m.typing) {
@@ -130,8 +174,8 @@
       ref1$ = ref$[i$], sel = ref1$[0], side = ref1$[1];
       r = $(".mt-ln-fr" + sel);
       avatar(r.querySelector('.mt-ln-av'), side);
-      r.querySelector('.mt-ln-fn').textContent = nameOf(side);
-      results$.push(r.querySelector('.mt-ln-fs').textContent = side === 'me' ? stIn.value : '');
+      put(r.querySelector('.mt-ln-fn'), nameOf(side));
+      results$.push(put(r.querySelector('.mt-ln-fs'), side === 'me' ? stIn.value : ''));
     }
     return results$;
   };
@@ -142,7 +186,7 @@
     c.textContent = len(n) + "/20";
     c.classList.toggle('is-over', len(n) > 20);
     $('.mt-ln-over').hidden = len(n) <= 20;
-    $('.mt-ln-pvn').textContent = n;
+    put($('.mt-ln-pvn'), n);
     $('.mt-ln-count[data-for=status]').textContent = len(stIn.value) + "/500";
     $('.mt-ln-cbtn[data-k=name]').dataset.c = n;
     $('.mt-ln-cbtn[data-k=status]').dataset.c = stIn.value;
@@ -281,9 +325,9 @@
     if (!(dlg && (c = dlg.querySelector('.mt-ln-dlg-cur')))) {
       return;
     }
-    return c.textContent = target ? target === meIn
+    return put(c, target ? target === meIn
       ? myName()
-      : target.value : '';
+      : target.value : '');
   };
   filter = function(q){
     var qs, n, i$, ref$, len$, sec, k, j$, ref1$, len1$, b, show;
@@ -323,7 +367,7 @@
     if (key === 'frames' && (n = meIn.value.trim())) {
       for (i$ = 0, len$ = (ref$ = dlg.querySelectorAll('button[data-v]')).length; i$ < len$; ++i$) {
         b = ref$[i$];
-        b.textContent = b.dataset.v.replace('%s', fn$);
+        put(b, b.dataset.v.replace('%s', fn$));
       }
     }
     showCur();
@@ -349,7 +393,14 @@
     }
   };
   tool.addEventListener('click', function(e){
-    var b, ref$, s, body, v, t;
+    var ds, b, ref$, s, body, v, t;
+    if (e.target.closest('.mt-ln-rand')) {
+      meIn.value = names[Math.floor(Math.random() * names.length)] || meIn.value;
+      ds = Array.from(tool.querySelectorAll('.mt-ln-frame[data-d], .mt-ln-dlg[data-key=frames] button[data-v]')).map(function(it){
+        return it.dataset.d || it.dataset.v;
+      });
+      return setDeco(ds[Math.floor(Math.random() * ds.length)] || '%s');
+    }
     if (b = e.target.closest('.mt-ln-ins')) {
       target = document.getElementById(b.dataset.target);
       sel = [
@@ -430,7 +481,37 @@
       t: now()
     }
   ];
-  return render();
+  render();
+  return fetch('/assets/symbols/line-render.json').then(function(r){
+    return r.json();
+  }).then(function(d){
+    var cs, n, i$, ref$, len$, b, p, results$ = [];
+    cs = d.chars.filter(function(it){
+      return it.ios === 'emoji';
+    }).map(function(it){
+      return it.c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    });
+    if (!cs.length) {
+      return;
+    }
+    EMO = new RegExp("(?:" + cs.join('|') + ")\uFE0F?(?!\uFE0E)", 'u');
+    render();
+    n = 0;
+    for (i$ = 0, len$ = (ref$ = document.querySelectorAll('.mt-sym[data-c]:not(.mt-ln-cbtn), .mt-ln-frame, .mt-ln-dlg button[data-v]')).length; i$ < len$; ++i$) {
+      b = ref$[i$];
+      if (paint(b)) {
+        b.classList.add('is-ln-emo');
+        n++;
+      }
+    }
+    if (n) {
+      for (i$ = 0, len$ = (ref$ = document.querySelectorAll('.mt-ln-emo-note')).length; i$ < len$; ++i$) {
+        p = ref$[i$];
+        results$.push(p.hidden = false);
+      }
+      return results$;
+    }
+  })['catch'](function(){});
 })();
 function in$(x, xs){
   var i = -1, l = xs.length >>> 0;

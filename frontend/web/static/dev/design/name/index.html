@@ -1,0 +1,338 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名字人像顯示試作</title>
+<!-- 名字產生器加上 AI 人像的六種顯示方式試作 ( 圖: mssh 試作的 flat 30 張, img/ ). 只給討論用, 不連到網站 -->
+<style>
+:root{--p:#6c5ce7;--p2:#a29bfe;--ink:#222;--mut:#777;--line:#e4e1f5;--bg:#f7f6fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang TC","Hiragino Sans","Noto Sans TC",sans-serif}
+button{font:inherit;cursor:pointer}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--p);padding:4px 10px;border-radius:14px;font-size:14px}
+nav a:hover{background:#efedfd}
+header{max-width:1100px;margin:0 auto;padding:28px 16px 8px}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;color:var(--mut)}
+section.d{max-width:1100px;margin:0 auto;padding:28px 16px 8px;scroll-margin-top:40px}
+section.d>h2{font-size:20px;margin:0 0 4px}
+section.d>h2 small{font-size:13px;color:var(--p);font-weight:600;margin-left:6px}
+section.d>p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.var{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.var>h3{margin:0 0 12px;font-size:14px;color:var(--mut);font-weight:600}
+.ai{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-top:10px}
+.ai:before{content:"AI";font-size:10px;font-weight:700;color:#fff;background:var(--p2);border-radius:4px;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.2s;background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.cp{opacity:.4;font-size:13px}
+.note{display:block;font-size:12px;color:var(--mut);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 1. 頭像在名字格左邊 */
+.l1{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.l1 .it{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px;background:#fff;text-align:left;width:100%;min-width:0}
+.l1 .it:hover{border-color:var(--p2);background:#faf9ff}
+.l1 .it img{width:40px;height:40px;border-radius:50%;flex:none;background:#eee}
+.l1 .it .t{flex:1;min-width:0}
+.l1 .it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l1.big .it{padding:8px 12px 8px 8px}
+.l1.big .it img{width:64px;height:64px;border-radius:12px}
+.l1.big .it b{font-size:16px}
+
+/* 2. 人物卡 */
+.l2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.l2 .it{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;padding:0;text-align:left;transition:.15s}
+.l2 .it:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(108,92,231,.15)}
+.l2 .it img{display:block;width:100%;aspect-ratio:1;background:#eee}
+.l2 .it .t{padding:8px 10px 10px}
+.l2 .it b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2.pola{gap:22px 18px;padding:8px}
+.l2.pola .it{border:none;border-radius:2px;padding:8px 8px 0;box-shadow:0 3px 10px rgba(0,0,0,.14);transform:rotate(var(--r))}
+.l2.pola .it:hover{transform:rotate(0) scale(1.04);z-index:2}
+.l2.pola .it .t{padding:8px 2px 10px;text-align:center}
+.l2.pola .it b{font-family:"Bradley Hand","Segoe Print","Klee One",cursive;font-size:17px}
+
+/* 3. 清單不放圖, 移上去 / 點了才看 */
+.l3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.l3 .it{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 32px 10px 12px;background:#fff;text-align:left;min-width:0}
+.l3 .it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l3 .it .face{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;border:none;padding:0;background:#efedfd;color:var(--p);font-size:12px}
+.pop{position:fixed;z-index:50;width:190px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:8px;pointer-events:none;opacity:0;transition:opacity .12s}
+.pop.on{opacity:1}
+.pop img{display:block;width:100%;border-radius:8px}
+.pop b{display:block;margin-top:6px;font-size:14px}
+.pop .ai{margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.split .l3 .it.on{border-color:var(--p);background:#f4f2ff}
+.detail{position:sticky;top:60px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:center}
+.detail img{width:100%;border-radius:10px;background:#eee}
+.detail b{display:block;font-size:20px;margin-top:10px;word-break:break-word}
+.detail .note{white-space:normal}
+.detail .act{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.detail .act button{border:1px solid var(--p);color:var(--p);background:#fff;border-radius:16px;padding:4px 14px;font-size:13px}
+@media(max-width:700px){.split{grid-template-columns:1fr}.detail{position:static;order:-1}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,16,40,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb .box{background:#fff;border-radius:16px;padding:16px;width:min(360px,100%);text-align:center}
+.lb img{width:100%;border-radius:10px}
+.lb b{display:block;font-size:20px;margin-top:10px}
+
+/* 4. 放進情境: 遊戲好友名單 / 身分證件 */
+.lobby{background:linear-gradient(160deg,#1d1b3a,#2c2357);border-radius:12px;padding:14px;color:#e8e6ff;max-width:520px}
+.lobby .hd{display:flex;justify-content:space-between;font-size:13px;color:#9d97d6;margin-bottom:8px;letter-spacing:.05em}
+.lobby .it{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:inherit;border-radius:8px;padding:6px 10px 6px 6px;margin-bottom:6px;text-align:left}
+.lobby .it:hover{background:rgba(255,255,255,.12)}
+.lobby .av{position:relative;flex:none}
+.lobby .av img{width:44px;height:44px;border-radius:8px;display:block}
+.lobby .av:after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:var(--st);border:2px solid #25204a}
+.lobby .t{flex:1;min-width:0}
+.lobby b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lobby small{font-size:12px;color:#9d97d6}
+.lobby .lv{font-size:12px;font-weight:700;color:#ffd166}
+.lobby .ai{color:#9d97d6}
+.ids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.idc{position:relative;display:flex;gap:12px;text-align:left;border:none;border-radius:12px;padding:14px;background:linear-gradient(135deg,#fdfcf6,#efe9d8);box-shadow:0 2px 8px rgba(0,0,0,.12),inset 0 0 0 1px rgba(0,0,0,.06);overflow:hidden}
+.idc:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(160,130,60,.05) 10px 11px)}
+.idc img{position:relative;width:84px;height:104px;object-fit:cover;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.idc .t{position:relative;flex:1;min-width:0;font-size:12px;color:#6b5f45}
+.idc .t i{font-style:normal;display:block;font-size:10px;letter-spacing:.12em;color:#a8996f;margin-top:4px}
+.idc .t b{display:block;font-size:17px;color:#2a2416;word-break:break-word}
+.idc .mrz{position:relative;grid-column:1/-1;font:11px/1.3 ui-monospace,Menlo,monospace;color:#8a7d5c;letter-spacing:.08em;margin-top:6px;white-space:nowrap;overflow:hidden}
+
+/* 5. 大圖牆 / 翻牌 */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-flow:dense;gap:6px}
+.wall .it{position:relative;border:none;padding:0;border-radius:6px;overflow:hidden;background:#ddd}
+.wall .it.w2{grid-column:span 2;grid-row:span 2}
+.wall .it img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .3s}
+.wall .it:hover img{transform:scale(1.05)}
+.wall .it .t{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;text-align:left}
+.wall .it b{display:block;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.5);word-break:break-word}
+.wall .it.w2 b{font-size:22px}
+.wall .it .note{color:rgba(255,255,255,.8)}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.flip .it{border:none;padding:0;background:none;perspective:800px;aspect-ratio:3/4}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip .it.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.flip .f{background:linear-gradient(160deg,#fff,#f1efff);border:1px solid var(--line)}
+.flip .f b{font-size:17px;text-align:center;word-break:break-word}
+.flip .f .note{white-space:normal;text-align:center;margin-top:4px}
+.flip .f em{font-style:normal;font-size:11px;color:var(--p);margin-top:12px}
+.flip .b{transform:rotateY(180deg);padding:0;overflow:hidden;background:#ddd}
+.flip .b img{width:100%;height:100%;object-fit:cover}
+.flip .b span{position:absolute;left:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:1px 6px}
+
+/* 6. 主打一位 + 縮圖列 / 一張一張滑 */
+.stage{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center}
+.stage .big img{width:100%;border-radius:16px;display:block;box-shadow:0 10px 30px rgba(108,92,231,.2)}
+.stage .info b{display:block;font-size:30px;line-height:1.2;word-break:break-word}
+.stage .info .note{white-space:normal;font-size:14px;margin-top:6px}
+.stage .info .act{display:flex;gap:8px;margin-top:14px}
+.stage .info .act button{border:none;background:var(--p);color:#fff;border-radius:18px;padding:6px 16px}
+.stage .info .act button+button{background:#efedfd;color:var(--p)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scroll-snap-type:x mandatory}
+.strip button{flex:none;border:2px solid transparent;border-radius:50%;padding:0;background:none;scroll-snap-align:start}
+.strip button.on{border-color:var(--p)}
+.strip img{width:56px;height:56px;border-radius:50%;display:block}
+@media(max-width:640px){.stage{grid-template-columns:1fr}.stage .big{max-width:280px}}
+.deck{position:relative;width:300px;max-width:100%;height:420px;margin:0 auto}
+.deck .cd{position:absolute;inset:0;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden;transition:transform .35s,opacity .35s;display:flex;flex-direction:column}
+.deck .cd img{width:100%;aspect-ratio:1;display:block}
+.deck .cd .t{padding:12px 16px;flex:1}
+.deck .cd b{font-size:22px;display:block;word-break:break-word}
+.deck .cd.out-l{transform:translateX(-130%) rotate(-18deg);opacity:0}
+.deck .cd.out-r{transform:translateX(130%) rotate(18deg);opacity:0}
+.deck-act{display:flex;justify-content:center;gap:16px;margin-top:14px}
+.deck-act button{width:54px;height:54px;border-radius:50%;border:none;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15);font-size:22px}
+.kept{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;font-size:13px;min-height:24px}
+.kept span{background:#efedfd;color:var(--p);border-radius:12px;padding:2px 10px}
+</style></head><body>
+<nav>
+  <a href="#d1">1 名字格頭像</a><a href="#d2">2 人物卡</a><a href="#d3">3 需要時才看</a><a href="#d4">4 放進情境</a><a href="#d5">5 大圖牆</a><a href="#d6">6 主打一位</a>
+</nav>
+<header>
+  <h1>名字人像：六種顯示方式</h1>
+  <p>圖是 mssh 試作的扁平風 30 張。點名字會複製 ( 跟現在的產生器一樣 ), 每種方式都附「AI 模擬」的說明. 按「換一批」可以重新排列.</p>
+  <p style="margin-top:8px"><button id="shuffle" style="border:none;background:var(--p);color:#fff;border-radius:18px;padding:6px 16px">換一批</button></p>
+</header>
+
+<section class="d" id="d1">
+  <h2>1. 名字格左邊放頭像 <small>改動最小</small></h2>
+  <p>保留現在的名字清單, 每格左邊加一張小頭像. 名字還是主角, 頭像只是讓清單比較有個性.</p>
+  <div class="var"><h3>A. 40px 圓形頭像</h3><div class="l1" data-r="l1"></div><div class="ai"></div></div>
+  <div class="var"><h3>B. 64px 圓角方形, 格子大一點</h3><div class="l1 big" data-r="l1"></div><div class="ai"></div></div>
+</section>
+
+<section class="d" id="d2">
+  <h2>2. 人物卡 <small>圖變主角</small></h2>
+  <p>每個名字一張卡, 上圖下名. 適合「幫角色取名」的情境 ( 奇幻、中二、遊戲 ), 但一頁能看到的名字變少.</p>
+  <div class="var"><h3>A. 方卡格子</h3><div class="l2" data-r="l2"></div><div class="ai"></div></div>
+  <div class="var"><h3>B. 拍立得, 稍微歪斜</h3><div class="l2 pola" data-r="l2"></div><div class="ai"></div></div>
+</section>
+
+<section class="d" id="d3">
+  <h2>3. 清單不變, 需要時才看 <small>不干擾找名字</small></h2>
+  <p>名字清單跟現在一樣緊湊, 圖只在使用者想看的時候出現.</p>
+  <div class="var"><h3>A. 滑鼠移到 ☺ 上浮出小圖, 點了放大 ( 手機直接點 )</h3><div class="l3" data-r="l3"></div><div class="ai"></div></div>
+  <div class="var"><h3>B. 左邊清單, 右邊固定一塊顯示選到的人 ( 手機時在上面 )</h3>
+    <div class="split"><div class="l3" data-r="l3s"></div><div class="detail" id="detail"></div></div></div>
+</section>
+
+<section class="d" id="d4">
+  <h2>4. 放進使用情境 <small>依主題換外觀</small></h2>
+  <p>把名字放進它會被用到的地方: 遊戲名放在好友名單, 各國名字做成證件. 每個主題的外觀可以不同.</p>
+  <div class="var"><h3>A. 遊戲好友名單 ( 遊戲名 / 中二 / 暱稱 )</h3><div class="lobby" data-r="lobby"></div></div>
+  <div class="var"><h3>B. 身分證件 ( 英文 / 日文 / 各國名字 )</h3><div class="ids" data-r="ids"></div><div class="ai"></div></div>
+</section>
+
+<section class="d" id="d5">
+  <h2>5. 大圖牆 <small>最吸睛</small></h2>
+  <p>圖片佔滿版面, 名字壓在圖上. 很適合當頁首或分享圖, 但名字比較難一眼掃過.</p>
+  <div class="var"><h3>A. 拼貼牆, 部分放大</h3><div class="wall" data-r="wall"></div><div class="ai"></div></div>
+  <div class="var"><h3>B. 翻牌: 先看名字猜長相, 點了翻面 ( 再點複製 )</h3><div class="flip" data-r="flip"></div><div class="ai"></div></div>
+</section>
+
+<section class="d" id="d6">
+  <h2>6. 一次主打一位 <small>像在認識一個角色</small></h2>
+  <p>一次只看一個人, 圖和名字都放大. 互動性最高, 但不適合想一次挑很多名字的使用者.</p>
+  <div class="var"><h3>A. 大圖 + 下方頭像列</h3><div id="stage"></div><div class="ai"></div></div>
+  <div class="var"><h3>B. 一張一張滑: ✕ 下一個, ♥ 收藏 ( 收藏的列在下面, 點了複製 )</h3>
+    <div class="deck" id="deck"></div>
+    <div class="deck-act"><button id="nope" aria-label="下一個">✕</button><button id="like" aria-label="收藏" style="color:#e84393">♥</button></div>
+    <div class="kept" id="kept"></div><div class="ai" style="justify-content:center"></div></div>
+</section>
+<div style="height:60px"></div>
+
+<div class="pop" id="pop"></div>
+<div class="lb" id="lb"><div class="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 試作的 30 個名字 ( 檔名對應 img/ ), note 是名字下方的說明
+var N = [
+  ["01-english","Emily","Latin: industrious, eager","english"],["02-english","Poppy","English: poppy flower","english"],
+  ["03-english","Jasmine","Persian: jasmine flower","english"],["04-english","Erica","Norse: eternal ruler","english"],
+  ["05-english","Liam","Irish: resolute protector","english"],["06-english","Julian","Latin: youthful","english"],
+  ["07-english","Derek","Germanic: ruler of the people","english"],["08-english","Louie","Germanic: famous warrior","english"],
+  ["09-english","Quinn","Irish: wise, chief","english"],["10-english","Sage","Latin: wise","english"],
+  ["11-japanese","結愛","ゆあ · 結 + 愛","japanese"],["12-japanese","菊","きく · 菊花","japanese"],
+  ["13-japanese","光","ひかる · 光","japanese"],["14-japanese","茜","あかね · 茜草紅","japanese"],
+  ["15-japanese","瑛太","えいた · 水晶 + 大","japanese"],["16-japanese","誠","まこと · 真誠","japanese"],
+  ["17-japanese","奏多","かなた · 演奏 + 多","japanese"],["18-japanese","空","そら · 天空","japanese"],
+  ["19-gamer","NovaMantis","","gamer"],["20-gamer","PhantomOfTheGrave","","gamer"],
+  ["21-gamer","餅乾不想練功","","gamer"],["22-gamer","一般通過おじさん","","gamer"],
+  ["23-chuuni","Pitch-Black Archon of Twilight","","chuuni"],["24-chuuni","Nyx Thunderfall","","chuuni"],
+  ["25-chuuni","「業火的旅人」","","chuuni"],["26-chuuni","聖域なる孤高の預言者（プロフェット）","","chuuni"],
+  ["27-fantasy","Feneth","精靈","fantasy"],["28-fantasy","Durli","矮人","fantasy"],
+  ["29-fantasy","Drogthak","獸人","fantasy"],["30-fantasy","蒂艾拉","精靈","fantasy"]
+].map(function(a){ return {img:"img/"+a[0]+".webp", name:a[1], note:a[2], theme:a[3]}; });
+var AI = "人像是 AI 依名字想像的模樣, 不是真實人物";
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var esc = function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); };
+var note = function(x){ return x.note ? '<span class="note">'+esc(x.note)+'</span>' : ''; };
+var img = function(x, alt){ return '<img src="'+x.img+'" alt="'+(alt ? esc(x.name)+' 的 AI 人像' : '')+'" loading="lazy" decoding="async">'; };
+var shuffled = function(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+var list = N.slice();
+
+var toastT;
+function copy(s){
+  if (navigator.clipboard) navigator.clipboard.writeText(s).catch(function(){});
+  var t = $("#toast"); t.textContent = "已複製  " + s; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 1400);
+}
+
+var R = {
+  l1: function(a){ return a.map(function(x, i){ return '<button class="it" data-i="'+i+'">'+img(x, 1)+'<span class="t"><b>'+esc(x.name)+'</b>'+note(x)+'</span><span class="cp">⧉</span></button>'; }).join(""); },
+  l2: function(a){ return a.map(function(x, i){ return '<button class="it" data-i="'+i+'" style="--r:'+((i * 37 % 7) - 3)+'deg">'+img(x, 1)+'<span class="t"><b>'+esc(x.name)+'</b>'+note(x)+'</span></button>'; }).join(""); },
+  l3: function(a){ return a.map(function(x, i){ return '<div class="it" data-i="'+i+'" role="button" tabindex="0"><b>'+esc(x.name)+'</b>'+note(x)+'<button class="face" data-i="'+i+'" aria-label="看 AI 人像">☺</button></div>'; }).join(""); },
+  l3s: function(a){ return R.l3(a); },
+  lobby: function(a){
+    var st = ["#2ecc71","#2ecc71","#f1c40f","#95a5a6"], s = ["線上","線上","閒置","離線"];
+    var g = a.filter(function(x){ return /gamer|chuuni/.test(x.theme); });
+    return '<div class="hd"><span>好友 '+g.length+'</span><span>線上 '+Math.ceil(g.length / 2)+'</span></div>' + g.map(function(x){
+      var k = N.indexOf(x) % 4;
+      return '<button class="it" data-i="'+a.indexOf(x)+'"><span class="av" style="--st:'+st[k]+'">'+img(x, 1)+'</span><span class="t"><b>'+esc(x.name)+'</b><small>'+s[k]+'</small></span><span class="lv">Lv.'+(12 + N.indexOf(x) * 7 % 88)+'</span></button>';
+    }).join("") + '<div class="ai"></div>';
+  },
+  ids: function(a){
+    return a.filter(function(x){ return /english|japanese/.test(x.theme); }).slice(0, 6).map(function(x){
+      var n = N.indexOf(x), jp = x.theme == "japanese";
+      var mrz = ("ID<" + (jp ? "JPN" : "GBR") + "<" + x.name.toUpperCase() + "<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0, 34);
+      return '<button class="idc" data-i="'+a.indexOf(x)+'">'+img(x, 1)+'<span class="t"><i>'+(jp ? "氏名 / NAME" : "GIVEN NAME")+'</i><b>'+esc(x.name)+'</b>'+(x.note ? '<i>'+(jp ? "読み・意味" : "MEANING")+'</i>'+esc(x.note) : '')+'<i>No.</i>'+(jp ? "JP" : "UK")+(4100 + n * 263)+'<span class="mrz">'+esc(mrz)+'</span></span></button>';
+    }).join("");
+  },
+  wall: function(a){ return a.map(function(x, i){ return '<button class="it'+(i % 7 == 0 ? ' w2' : '')+'" data-i="'+i+'">'+img(x, 1)+'<span class="t"><b>'+esc(x.name)+'</b>'+note(x)+'</span></button>'; }).join(""); },
+  flip: function(a){ return a.slice(0, 12).map(function(x, i){ return '<button class="it" data-i="'+i+'"><span class="in"><span class="f"><b>'+esc(x.name)+'</b>'+note(x)+'<em>點一下看長相</em></span><span class="b">'+img(x, 1)+'<span>AI 想像 · 再點複製</span></span></span></button>'; }).join(""); }
+};
+
+function detail(x){
+  $("#detail").innerHTML = img(x, 1) + '<b>'+esc(x.name)+'</b>' + note(x) + '<div class="act"><button data-c>⧉ 複製</button><button data-l>🔒 鎖住</button></div><div class="ai" style="justify-content:center">'+AI+'</div>';
+  $("#detail [data-c]").onclick = function(){ copy(x.name); };
+}
+var cur = 0;
+function stage(i){
+  cur = i; var x = list[i];
+  $("#stage").innerHTML = '<div class="stage"><div class="big">'+img(x, 1)+'</div><div class="info"><b>'+esc(x.name)+'</b>'+note(x)+'<div class="act"><button data-c>⧉ 複製名字</button><button data-n>下一位 →</button></div></div></div><div class="strip">' + list.map(function(y, j){ return '<button data-j="'+j+'" class="'+(j == i ? 'on' : '')+'" aria-label="'+esc(y.name)+'">'+img(y)+'</button>'; }).join("") + '</div>';
+  $("#stage [data-c]").onclick = function(){ copy(x.name); };
+  $("#stage [data-n]").onclick = function(){ stage((cur + 1) % list.length); };
+  $$("#stage .strip button").forEach(function(b){ b.onclick = function(){ var s = $("#stage .strip").scrollLeft; stage(+b.dataset.j); $("#stage .strip").scrollLeft = s; }; });
+}
+var di = 0, kept = [];
+function deck(){
+  var el = $("#deck"); el.innerHTML = "";
+  for (var k = Math.min(di + 2, list.length - 1); k >= di; k--) {
+    var x = list[k], c = document.createElement("div");
+    c.className = "cd"; c.style.transform = "translateY(" + (k - di) * 8 + "px) scale(" + (1 - (k - di) * .04) + ")";
+    c.innerHTML = img(x, 1) + '<div class="t"><b>'+esc(x.name)+'</b>'+note(x)+'</div>';
+    el.appendChild(c);
+  }
+}
+function swipe(like){
+  var c = $("#deck .cd:last-child"); if (!c) return;
+  if (like) { kept.push(list[di].name); $("#kept").innerHTML = kept.map(function(s){ return '<span>'+esc(s)+'</span>'; }).join(""); }
+  c.style.transform = ""; c.classList.add(like ? "out-r" : "out-l");
+  setTimeout(function(){ di = (di + 1) % list.length; deck(); }, 300);
+}
+
+function render(){
+  $$("[data-r]").forEach(function(el){ el.innerHTML = R[el.dataset.r](list); });
+  $$(".ai").forEach(function(el){ el.textContent = AI; });
+  detail(list[0]); $$('[data-r="l3s"] .it')[0].classList.add("on");
+  stage(0); di = 0; deck();
+}
+
+// 點擊: 各種方式共用 ( 依所在區塊決定行為 )
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-i]"); if (!el) return;
+  var box = el.closest("[data-r]"); if (!box) return;
+  var x = list[+el.dataset.i], r = box.dataset.r;
+  if (r == "l3") { if (e.target.closest(".face")) return lightbox(x); return copy(x.name); }
+  if (r == "l3s") { $$(".it", box).forEach(function(y){ y.classList.toggle("on", y == el.closest(".it")); }); detail(x); if (!e.target.closest(".face") && el.classList.contains("it")) copy(x.name); return; }
+  if (r == "flip") { if (!el.classList.contains("on")) return el.classList.add("on"); return copy(x.name); }
+  copy(x.name);
+});
+// 3A 移上去浮出小圖 ( 只在有滑鼠時 )
+var pop = $("#pop");
+if (matchMedia("(hover:hover)").matches) {
+  document.addEventListener("mouseover", function(e){
+    var f = e.target.closest('[data-r="l3"] .face');
+    if (!f) return pop.classList.remove("on");
+    var x = list[+f.dataset.i], r = f.getBoundingClientRect();
+    pop.innerHTML = img(x, 1) + '<b>'+esc(x.name)+'</b><div class="ai">AI 想像 · 點了放大</div>';
+    pop.style.left = Math.min(innerWidth - 200, r.right + 8) + "px";
+    pop.style.top = Math.max(8, Math.min(innerHeight - 260, r.top - 90)) + "px";
+    pop.classList.add("on");
+  });
+}
+function lightbox(x){
+  pop.classList.remove("on");
+  var lb = $("#lb"); $(".box", lb).innerHTML = img(x, 1) + '<b>'+esc(x.name)+'</b>' + note(x) + '<div class="ai" style="justify-content:center">'+AI+'</div>';
+  lb.classList.add("on");
+}
+$("#lb").onclick = function(){ this.classList.remove("on"); };
+$("#nope").onclick = function(){ swipe(false); };
+$("#like").onclick = function(){ swipe(true); };
+$("#kept").onclick = function(e){ if (e.target.tagName == "SPAN") copy(e.target.textContent); };
+$("#shuffle").onclick = function(){ list = shuffled(N); kept = []; $("#kept").innerHTML = ""; render(); };
+render();
+</script>
+</body></html>

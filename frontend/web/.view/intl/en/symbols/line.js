@@ -10,7 +10,7 @@ function pug_merge(e,r){if(1===arguments.length){for(var t=e[0],g=1;g<e.length;g
 function pug_style(r){if(!r)return"";if("object"==typeof r){var t="";for(var e in r)pug_has_own_property.call(r,e)&&(t=t+e+":"+r[e]+";");return t}return r+""}function template(locals) {var pug_html = "", pug_mixins = {}, pug_interp;;
     var locals_for_with = (locals || {});
     
-    (function (Array, BGS, JSON, Math, Object, String, TXT, X, alternates, asseturl, b64img, blockLoader, bsecs, bundleurl, c, cssLoader, debug, decache, defer, description, esc, escape, favicon, fsecs, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, picks, pit, pk, replies, scriptLoader, secPath, section, ssecs, sub, thumb, thumbnail, title, url, version, webapp) {
+    (function (Array, BGS, JSON, Math, Object, String, TXT, X, alternates, asseturl, b64img, blockLoader, bsecs, bundleurl, c, cssLoader, debug, decache, defer, description, esc, escape, favicon, fsecs, gaIds, hashfile, libLoader, lng, lngName, lngShort, lngTag, md5, mtNav, nav, navActive, noindex, ogLng, ogLocale, page, pageUrl, pages, picks, pit, pk, replies, rnames, scriptLoader, secPath, section, ssecs, sub, thumb, thumbnail, title, url, version, webapp) {
       pug_mixins["symInit"] = pug_interp = function(){
 var block = (this && this.block), attributes = (this && this.attributes) || {};
 if (!locals.__sym) locals.__sym = (function() {
@@ -88,7 +88,7 @@ if (!split) {
 pug_html = pug_html + "\u003Cdiv class=\"cbad\"\u003E\u003Cscript" + (" id=\"_carbonads_js\""+pug_attr("async", true, true, true)+" type=\"text\u002Fjavascript\" src=\"\u002F\u002Fcdn.carbonads.com\u002Fcarbon.js?serve=CK7I453J&amp;placement=maketextio\"") + "\u003E\u003C\u002Fscript\u003E\u003C\u002Fdiv\u003E";
 }
 if (page.hero_img) {
-pug_html = pug_html + "\u003Cdiv class=\"mt-sym-hero-img\" aria-hidden=\"true\"\u003E\u003Cimg" + (pug_attr("src", "/assets/symbols/" + page.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" fetchpriority=\"high\"") + "\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cdiv class=\"mt-sym-hero-img\" aria-hidden=\"true\"\u003E\u003Cimg" + (pug_attr("src", "/assets/" + section + "/" + page.key + "-hero-" + lng + ".webp", true, true)+" alt=\"\" width=\"960\" height=\"720\" fetchpriority=\"high\"") + "\u003E\u003C\u002Fdiv\u003E";
 }
 if (promo) {
 var ph = t(promo.h1 || promo.name), pi = ph.indexOf(": ")
@@ -1066,7 +1066,7 @@ pug_html = pug_html + "\u003Clink rel=\"stylesheet\" href=\"\u002Fcss\u002Fmt\u0
 }
 pug_html = pug_html + "\u003Cstyle type=\"text\u002Fcss\"\u003E@font-face {\n  font-family: 'ldi';\n  src: url('\u002Fassets\u002Flib\u002Fldiconfont\u002Fmain\u002Fldif.ttf') format('truetype');\n}\u003C\u002Fstyle\u003E\u003C\u002Fhead\u003E\u003Cbody\u003E";
 if (nav) {
-var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/tools/", name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, lang: true}]
+var mtNav = [{href: "/fancy/", name: "Fancy Text"}, {href: "/symbols/", name: {en: "Symbols", "zh-tw": "符號", ja: "記号", ko: "기호", th: "สัญลักษณ์"}, lang: true}, {name: "Fonts", items: [{href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font/", name: "Free Fonts"}, {href: "/font-maker/", name: "Font Maker"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}]}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {name: {en: "Tools", "zh-tw": "工具", ja: "ツール", ko: "도구", th: "เครื่องมือ"}, items: [{href: "/tools/", name: {en: "All Tools", "zh-tw": "所有工具", ja: "ツール一覧"}, lang: true, also: ["/fortune/"]}, {href: "/name-generator/", name: {en: "Name Generators", "zh-tw": "名字產生器", ja: "名前ジェネレーター"}, lang: true}]}]
 pug_html = pug_html + "\u003Cnav class=\"mt-nav\"\u003E\u003Ca class=\"mt-nav-logo\" href=\"\u002F\" title=\"maketext.io - cool text generator\"\u003E\u003Cimg src=\"\u002Fassets\u002Fimg\u002Ffavicon.png\" width=\"28\" height=\"28\" alt=\"\"\u003E\u003Cspan\u003Emaketext.io\u003C\u002Fspan\u003E\u003C\u002Fa\u003E\u003Cbutton" + (" class=\"mt-nav-toggle\""+" type=\"button\" aria-controls=\"mt-nav-links\" aria-expanded=\"false\""+pug_attr("aria-label", t({en: "Menu", "zh-tw": "選單", ja: "メニュー", ko: "메뉴", th: "เมนู"}), true, true)) + "\u003E\u003Ci class=\"fa fa-bars\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003C\u002Fbutton\u003E\u003Cdiv class=\"mt-nav-links\" id=\"mt-nav-links\"\u003E";
 var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io" + href) >= 0; }
 // iterate mtNav
@@ -1077,7 +1077,8 @@ var navActive = function(href) { return pageUrl && pageUrl.indexOf("maketext.io"
         var n = $$obj[pug_index24];
 if (n.items) {
 var navHref = function(i) { return i.lang ? lurl(i.href) : i.href; };
-var navOn = n.items.map(navHref).filter(navActive).sort(function(a, b) { return b.length - a.length; })[0];
+var navHit = function(i) { return [i.href].concat(i.also || []).map(function(u) { return i.lang ? lurl(u) : u; }).filter(navActive).sort(function(a, b) { return b.length - a.length; })[0]; };
+var navOn = n.items.filter(navHit).sort(function(a, b) { return navHit(b).length - navHit(a).length; })[0];
 pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-group\"\u003E\u003Ca" + (pug_attr("class", pug_classes(["dropdown-toggle",navOn ? "active" : ""], [false,true]), false, true)+" href=\"#\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\"") + "\u003E" + (pug_escape(null == (pug_interp = t(n.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu\"\u003E";
 // iterate n.items
 ;(function(){
@@ -1085,14 +1086,14 @@ pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-group\"\u003E\u003Ca" +
   if ('number' == typeof $$obj.length) {
       for (var pug_index25 = 0, $$l = $$obj.length; pug_index25 < $$l; pug_index25++) {
         var i = $$obj[pug_index25];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",navHref(i) == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",i == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index25 in $$obj) {
       $$l++;
       var i = $$obj[pug_index25];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",navHref(i) == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",i == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
@@ -1111,7 +1112,8 @@ pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes([navActive(href
       var n = $$obj[pug_index24];
 if (n.items) {
 var navHref = function(i) { return i.lang ? lurl(i.href) : i.href; };
-var navOn = n.items.map(navHref).filter(navActive).sort(function(a, b) { return b.length - a.length; })[0];
+var navHit = function(i) { return [i.href].concat(i.also || []).map(function(u) { return i.lang ? lurl(u) : u; }).filter(navActive).sort(function(a, b) { return b.length - a.length; })[0]; };
+var navOn = n.items.filter(navHit).sort(function(a, b) { return navHit(b).length - navHit(a).length; })[0];
 pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-group\"\u003E\u003Ca" + (pug_attr("class", pug_classes(["dropdown-toggle",navOn ? "active" : ""], [false,true]), false, true)+" href=\"#\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\"") + "\u003E" + (pug_escape(null == (pug_interp = t(n.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E\u003Cdiv class=\"dropdown-menu\"\u003E";
 // iterate n.items
 ;(function(){
@@ -1119,14 +1121,14 @@ pug_html = pug_html + "\u003Cdiv class=\"dropdown mt-nav-group\"\u003E\u003Ca" +
   if ('number' == typeof $$obj.length) {
       for (var pug_index26 = 0, $$l = $$obj.length; pug_index26 < $$l; pug_index26++) {
         var i = $$obj[pug_index26];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",navHref(i) == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",i == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
       }
   } else {
     var $$l = 0;
     for (var pug_index26 in $$obj) {
       $$l++;
       var i = $$obj[pug_index26];
-pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",navHref(i) == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
+pug_html = pug_html + "\u003Ca" + (pug_attr("class", pug_classes(["dropdown-item",i == navOn ? "active" : ""], [false,true]), false, true)+pug_attr("href", navHref(i), true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(i.name)) ? "" : pug_interp)) + "\u003C\u002Fa\u003E";
     }
   }
 }).call(this);
@@ -1229,6 +1231,8 @@ var TXT = {
   preview: {en: "How it looks", "zh-tw": "顯示效果", ja: "表示イメージ"},
   copy: {en: "Copy", "zh-tw": "複製", ja: "コピー"},
   insert: {en: "Symbols", "zh-tw": "插入符號", ja: "記号を入れる"},
+  rand: {en: "Random", "zh-tw": "隨機", ja: "ランダム"},
+  randT: {en: "Random name and frame", "zh-tw": "隨機產生名字與外框", ja: "名前と囲みをランダムに"},
   insertT: {en: "Insert a Symbol", "zh-tw": "插入符號", ja: "記号を入れる"},
   moreFrames: {en: "More frames", "zh-tw": "更多外框", ja: "ほかの囲み"},
   framesT: {en: "Name Frames", "zh-tw": "名字外框", ja: "名前の囲み"},
@@ -1239,6 +1243,7 @@ var TXT = {
   close: {en: "Close", "zh-tw": "關閉", ja: "閉じる"},
   none2: {en: "Nothing found", "zh-tw": "找不到符合的項目", ja: "見つかりません"},
   tapIns: {en: "Tap to insert at the cursor", "zh-tw": "點一下插入到游標位置", ja: "タップでカーソル位置に入ります"},
+  emo: {en: "Symbols marked with a colored dot turn into color emoji in LINE (tested on iOS; Android not tested yet). The preview and the symbol list show them the way LINE does.", "zh-tw": "有彩色圓點標記的符號, 在 LINE 會變成彩色圖示 ( iOS 實測, Android 還沒測 ). 預覽和下面的符號都照 LINE 的樣子顯示.", ja: "カラーの点がついた記号は、LINE ではカラー絵文字に変わります（iOS で確認、Android は未確認）。プレビューと記号一覧は LINE での見え方で表示しています。"},
   hint: {en: "Names and messages use your device's fonts, as LINE does on this phone.", "zh-tw": "名字和訊息用的是你這台裝置的字型, 跟這支手機上的 LINE 一樣.", ja: "名前とメッセージはこの端末のフォントで表示されます ( この端末の LINE と同じ )."}
 };
 // 前兩個顯示在設定裡, 其它在「更多」對話框 ( 樣式: symbols-extra.styl 的 .is-<key> )
@@ -1261,12 +1266,13 @@ var BGS = [
   ["dark", {en: "Dark", "zh-tw": "深色", ja: "ダーク"}]
 ];
 var replies = (page.replies || {})[lng] || (page.replies || {}).en || [];
+var rnames = (page.names || {})[lng] || (page.names || {}).en || [];
 pug_mixins["symHero"]();
 pug_html = pug_html + "\u003Cdiv id=\"info\"\u003E\u003Cdiv class=\"inner mt-sym-info\"\u003E";
 pug_mixins["symBar"]();
 pug_mixins["s2Init"]();
 var X = locals.__s2
-pug_html = pug_html + "\u003Csection" + (" class=\"mt-ln-tool\""+pug_attr("data-decos", JSON.stringify(page.decos || []), true, true)+pug_attr("data-replies", JSON.stringify(replies), true, true)+pug_attr("data-read", t(TXT.read), true, true)) + "\u003E\u003Ch2 class=\"mt-ln-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.gen)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-ln-wrap\"\u003E\u003Cdiv class=\"mt-ln-ctrl\"\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.me)) ? "" : pug_interp)) + "\u003Cspan class=\"mt-ln-count\" data-for=\"me\"\u003E0\u002F20\u003C\u002Fspan\u003E\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-ln-inrow\"\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-me\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.meDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cbutton class=\"mt-ln-ins\" type=\"button\" data-target=\"mt-ln-me\"\u003E\u003Ci class=\"fa fa-plus\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.insert)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-pv\"\u003E\u003Csmall class=\"mt-ln-pvl\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.preview)) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003Cdiv class=\"mt-ln-pvn\"\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym mt-ln-cbtn\" type=\"button\" data-c=\"\" data-n=\"\" data-k=\"name\"\u003E\u003Ci class=\"fa fa-copy\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.copy)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-over\""+pug_attr("hidden", true, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(TXT.over)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-label\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.frame)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-frames\"\u003E\u003Cbutton class=\"mt-ln-frame on\" type=\"button\" data-d=\"%s\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.none)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
+pug_html = pug_html + "\u003Csection" + (" class=\"mt-ln-tool\""+pug_attr("data-decos", JSON.stringify(page.decos || []), true, true)+pug_attr("data-replies", JSON.stringify(replies), true, true)+pug_attr("data-names", JSON.stringify(rnames), true, true)+pug_attr("data-read", t(TXT.read), true, true)) + "\u003E\u003Ch2 class=\"mt-ln-h\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.gen)) ? "" : pug_interp)) + "\u003C\u002Fh2\u003E\u003Cdiv class=\"mt-ln-wrap\"\u003E\u003Cdiv class=\"mt-ln-ctrl\"\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.me)) ? "" : pug_interp)) + "\u003Cspan class=\"mt-ln-count\" data-for=\"me\"\u003E0\u002F20\u003C\u002Fspan\u003E\u003C\u002Flabel\u003E\u003Cdiv class=\"mt-ln-inrow\"\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-me\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.meDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003Cbutton" + (" class=\"mt-ln-ins mt-ln-rand\""+" type=\"button\""+pug_attr("title", t(TXT.randT), true, true)) + "\u003E🎲 " + (pug_escape(null == (pug_interp = t(TXT.rand)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-ins\" type=\"button\" data-target=\"mt-ln-me\"\u003E\u003Ci class=\"fa fa-plus\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.insert)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-pv\"\u003E\u003Csmall class=\"mt-ln-pvl\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.preview)) ? "" : pug_interp)) + "\u003C\u002Fsmall\u003E\u003Cdiv class=\"mt-ln-pvn\"\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-sym mt-ln-cbtn\" type=\"button\" data-c=\"\" data-n=\"\" data-k=\"name\"\u003E\u003Ci class=\"fa fa-copy\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.copy)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-over\""+pug_attr("hidden", true, true, true)) + "\u003E" + (pug_escape(null == (pug_interp = t(TXT.over)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-label\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.frame)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-frames\"\u003E\u003Cbutton class=\"mt-ln-frame on\" type=\"button\" data-d=\"%s\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.none)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E";
 // iterate (page.decos || [])
 ;(function(){
   var $$obj = (page.decos || []);
@@ -1304,7 +1310,7 @@ pug_html = pug_html + "\u003Cbutton" + (pug_attr("class", pug_classes(["mt-ln-bg
   }
 }).call(this);
 
-pug_html = pug_html + "\u003Cbutton class=\"mt-ln-bg mt-ln-bgmore\" type=\"button\" data-dlg=\"bgs\"\u003E\u003Ci class=\"mt-ln-sw is-more\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.more)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-ln-advb\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mt-ln-adv\"\u003E\u003Ci class=\"fa fa-sliders\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.adv)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E ▾\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-adv\""+" id=\"mt-ln-adv\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Cdiv class=\"mt-ln-row2\"\u003E\u003Cdiv\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-other\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.other)) ? "" : pug_interp)) + "\u003C\u002Flabel\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-other\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.otherDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-group\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.group)) ? "" : pug_interp)) + "\u003C\u002Flabel\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-group\" type=\"text\" maxlength=\"50\""+pug_attr("placeholder", t(TXT.groupPh), true, true)+" autocomplete=\"off\"") + "\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cp class=\"mt-ln-hint\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.hint)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-side\"\u003E\u003Cdiv class=\"mt-ln-views\"\u003E\u003Cdiv class=\"mt-ln-seg\" role=\"group\"\u003E\u003Cbutton class=\"mt-ln-tab on\" type=\"button\" data-tab=\"chat\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.chat)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-tab\" type=\"button\" data-tab=\"friends\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.friends)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-seg\" role=\"group\"\u003E\u003Cbutton class=\"mt-ln-who\" type=\"button\" data-who=\"me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.mine)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-who on\" type=\"button\" data-who=\"other\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.theirs)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-phone is-blue\"\u003E\u003Cdiv class=\"mt-ln-chat\"\u003E\u003Cdiv class=\"mt-ln-top\"\u003E\u003Cspan class=\"mt-ln-back\"\u003E‹\u003C\u002Fspan\u003E\u003Cspan class=\"mt-ln-title\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"mt-ln-icons\"\u003E⌕ ☰\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-msgs\" aria-live=\"polite\"\u003E\u003C\u002Fdiv\u003E\u003Cform class=\"mt-ln-input\"\u003E\u003Cinput" + (" type=\"text\""+pug_attr("placeholder", t(TXT.type), true, true)+" maxlength=\"300\" autocomplete=\"off\""+pug_attr("aria-label", t(TXT.type), true, true)) + "\u003E\u003Cbutton type=\"submit\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.send)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fform\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-friends\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Cdiv class=\"mt-ln-fh\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.profile)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fr is-me\"\u003E\u003Ci class=\"mt-ln-av\"\u003E\u003C\u002Fi\u003E\u003Cdiv class=\"mt-ln-ft\"\u003E\u003Cb class=\"mt-ln-fn\"\u003E\u003C\u002Fb\u003E\u003Csmall class=\"mt-ln-fs\"\u003E\u003C\u002Fsmall\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fh\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.list)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fr is-other\"\u003E\u003Ci class=\"mt-ln-av\"\u003E\u003C\u002Fi\u003E\u003Cdiv class=\"mt-ln-ft\"\u003E\u003Cb class=\"mt-ln-fn\"\u003E\u003C\u002Fb\u003E\u003Csmall class=\"mt-ln-fs\"\u003E\u003C\u002Fsmall\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
+pug_html = pug_html + "\u003Cbutton class=\"mt-ln-bg mt-ln-bgmore\" type=\"button\" data-dlg=\"bgs\"\u003E\u003Ci class=\"mt-ln-sw is-more\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = t(TXT.more)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cbutton class=\"mt-ln-advb\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mt-ln-adv\"\u003E\u003Ci class=\"fa fa-sliders\" aria-hidden=\"true\"\u003E\u003C\u002Fi\u003E\u003Cspan\u003E" + (pug_escape(null == (pug_interp = " " + t(TXT.adv)) ? "" : pug_interp)) + "\u003C\u002Fspan\u003E ▾\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-adv\""+" id=\"mt-ln-adv\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Cdiv class=\"mt-ln-row2\"\u003E\u003Cdiv\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-other\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.other)) ? "" : pug_interp)) + "\u003C\u002Flabel\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-other\" type=\"text\" maxlength=\"40\""+pug_attr("value", t(TXT.otherDef), true, true)+" autocomplete=\"off\"") + "\u003E\u003C\u002Fdiv\u003E\u003Cdiv\u003E\u003Clabel class=\"mt-ln-label\" for=\"mt-ln-group\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.group)) ? "" : pug_interp)) + "\u003C\u002Flabel\u003E\u003Cinput" + (" class=\"form-control\""+" id=\"mt-ln-group\" type=\"text\" maxlength=\"50\""+pug_attr("placeholder", t(TXT.groupPh), true, true)+" autocomplete=\"off\"") + "\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cp class=\"mt-ln-hint\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.hint)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003Cp" + (" class=\"mt-ln-hint mt-ln-emo-note\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Ci class=\"mt-ln-emo-dot\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(TXT.emo)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-side\"\u003E\u003Cdiv class=\"mt-ln-views\"\u003E\u003Cdiv class=\"mt-ln-seg\" role=\"group\"\u003E\u003Cbutton class=\"mt-ln-tab on\" type=\"button\" data-tab=\"chat\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.chat)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-tab\" type=\"button\" data-tab=\"friends\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.friends)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-seg\" role=\"group\"\u003E\u003Cbutton class=\"mt-ln-who\" type=\"button\" data-who=\"me\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.mine)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003Cbutton class=\"mt-ln-who on\" type=\"button\" data-who=\"other\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.theirs)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-phone is-blue\"\u003E\u003Cdiv class=\"mt-ln-chat\"\u003E\u003Cdiv class=\"mt-ln-top\"\u003E\u003Cspan class=\"mt-ln-back\"\u003E‹\u003C\u002Fspan\u003E\u003Cspan class=\"mt-ln-title\"\u003E\u003C\u002Fspan\u003E\u003Cspan class=\"mt-ln-icons\"\u003E⌕ ☰\u003C\u002Fspan\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-msgs\" aria-live=\"polite\"\u003E\u003C\u002Fdiv\u003E\u003Cform class=\"mt-ln-input\"\u003E\u003Cinput" + (" type=\"text\""+pug_attr("placeholder", t(TXT.type), true, true)+" maxlength=\"300\" autocomplete=\"off\""+pug_attr("aria-label", t(TXT.type), true, true)) + "\u003E\u003Cbutton type=\"submit\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.send)) ? "" : pug_interp)) + "\u003C\u002Fbutton\u003E\u003C\u002Fform\u003E\u003C\u002Fdiv\u003E\u003Cdiv" + (" class=\"mt-ln-friends\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Cdiv class=\"mt-ln-fh\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.profile)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fr is-me\"\u003E\u003Ci class=\"mt-ln-av\"\u003E\u003C\u002Fi\u003E\u003Cdiv class=\"mt-ln-ft\"\u003E\u003Cb class=\"mt-ln-fn\"\u003E\u003C\u002Fb\u003E\u003Csmall class=\"mt-ln-fs\"\u003E\u003C\u002Fsmall\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fh\"\u003E" + (pug_escape(null == (pug_interp = t(TXT.list)) ? "" : pug_interp)) + "\u003C\u002Fdiv\u003E\u003Cdiv class=\"mt-ln-fr is-other\"\u003E\u003Ci class=\"mt-ln-av\"\u003E\u003C\u002Fi\u003E\u003Cdiv class=\"mt-ln-ft\"\u003E\u003Cb class=\"mt-ln-fn\"\u003E\u003C\u002Fb\u003E\u003Csmall class=\"mt-ln-fs\"\u003E\u003C\u002Fsmall\u003E\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
 // iterate t(TXT.dummy)
 ;(function(){
   var $$obj = t(TXT.dummy);
@@ -1427,7 +1433,7 @@ var bsecs = [{key: "all", name: t(TXT.bgT), items: BGS.map(function(b) { return 
 pug_mixins["lnDlg"]("frames", t(TXT.framesT), fsecs, {find: true, cls: "is-wide"});
 pug_mixins["lnDlg"]("symbols", t(TXT.insertT), ssecs, {find: true, target: true, hint: t(TXT.tapIns)});
 pug_mixins["lnDlg"]("bgs", t(TXT.bgT), bsecs, {cls: "is-bg"});
-pug_html = pug_html + "\u003C\u002Fsection\u003E";
+pug_html = pug_html + "\u003C\u002Fsection\u003E\u003Cp" + (" class=\"mt-ln-hint mt-ln-emo-note\""+pug_attr("hidden", true, true, true)) + "\u003E\u003Ci class=\"mt-ln-emo-dot\"\u003E\u003C\u002Fi\u003E " + (pug_escape(null == (pug_interp = t(TXT.emo)) ? "" : pug_interp)) + "\u003C\u002Fp\u003E";
 pug_mixins["s2Groups"]();
 pug_mixins["symSeo"]();
 pug_html = pug_html + "\u003C\u002Fdiv\u003E\u003C\u002Fdiv\u003E";
@@ -1561,7 +1567,9 @@ pug_html = pug_html + "\u003C\u002Fbody\u003E\u003C\u002Fhtml\u003E";
         locals_for_with.pk :
         typeof pk !== 'undefined' ? pk : undefined, "replies" in locals_for_with ?
         locals_for_with.replies :
-        typeof replies !== 'undefined' ? replies : undefined, "scriptLoader" in locals_for_with ?
+        typeof replies !== 'undefined' ? replies : undefined, "rnames" in locals_for_with ?
+        locals_for_with.rnames :
+        typeof rnames !== 'undefined' ? rnames : undefined, "scriptLoader" in locals_for_with ?
         locals_for_with.scriptLoader :
         typeof scriptLoader !== 'undefined' ? scriptLoader : undefined, "secPath" in locals_for_with ?
         locals_for_with.secPath :

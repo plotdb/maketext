@@ -53,7 +53,7 @@
       &:focus
         box-shadow: none!important
 
-// 首頁: 輸入框下方導到 fancy text 與 AI 提詞庫的兩張卡片 ( landing.pug ), 內容較高
+// 首頁: 輸入框下方導到 fancy text、AI 提詞庫與名字產生器的三張卡片 ( landing.pug ), 內容較高
 #landing
   // 下方有卡片, 整體重心偏下: 往上移 ( 置中區塊的下緣抬高 ), 上方留白少一點
   .inner.mt-landing-inner
@@ -68,10 +68,10 @@
     display: flex
     justify-content: center
     gap: 14px
-    max-width: 600px
+    max-width: 880px
     margin: 28px auto 0
   .mt-landing-card
-    width: 50%
+    width: 33.33%
     min-width: 0
     padding: 10px 10px 12px
     background: #fff
@@ -109,8 +109,8 @@
       position: absolute
       white-space: nowrap
       color: #4c3a8a
-  // 提詞: 2x2 範例圖
-  .mt-landing-prompts .mt-landing-show
+  // 提詞 / 名字產生器: 2x2 範例圖
+  .mt-landing-prompts .mt-landing-show, .mt-landing-names .mt-landing-show
     display: grid
     grid-template-columns: 1fr 1fr
     grid-template-rows: repeat(2, minmax(0, 1fr))

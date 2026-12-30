@@ -1,0 +1,107 @@
+//- view
+//- 名字產生器的主題頁 /name-generator/<page>/ ( backend/maketext/sections.ls ), 資料: src/sections/name-generator/<page>.yaml, 互動: src/ls/name-generator/index.ls
+//- yaml 的 gen ( 整個交給 script, 以 #ng2-cfg 的 JSON 傳入 ):
+//-   count: 一次產生幾個 ( 預設 30 )
+//-   mode: list ( 預設, 依 rules 組合 ) / merge ( 輸入兩個名字, 合併成新名字, 例: 情侶名 )
+//-   input: {label, ph} 選填的輸入框, rules 裡以 {in} 取用 ( 例: 用自己的名字做 ID )
+//-   opts: 選項 ( 一到兩組, 每組第一個是預設 ): [{key, name, items: [{key, name}]}]
+//-   deco: true 時可套花式英數字與名字外框 ( 對照表在 script ); limits: [{name, n}] 平台字數提示 ( 超過的標紅 )
+//-   rules.<lng>: [{p, w, when}] 組合規則. p 是樣板, {清單名} 換成 lists.<lng>.<清單名> 裡隨機一個, {Name} 首字大寫,
+//-     {num} 1-99, {num3} 100-999, {in} 輸入框的字; w 權重 ( 預設 1 ); when: {選項 key: 值 或 [值...]} 只在選到時使用
+//-   lists.<lng>.<name>: 字串陣列, "字|說明" 的說明顯示在名字下方 ( 例: 讀音、意思 ). 沒有該語言的 rules / lists 時用 en
+//- faces: true 時名字有 AI 人像 ( 清單 / 圖牆, src/ls/name-generator/faces.ls ), 人像對應抽到的清單項目 ( tool/maketext/build-name-faces.ls )
+//- 頁面其它欄位同符號頁 ( name / h1 / title / desc / about / faq ), word ( 卡片圖上的強調字 ) / icon / sample 給卡片
+extends /modules/mt/base.pug
+include /symbols/_mixins.pug
+block body
+  include /name-generator/_face.pug
+  -
+    var TXT = {
+      hub: {en: "Name Generators", "zh-tw": "名字產生器", ja: "名前ジェネレーター"},
+      again: {en: "Regenerate", "zh-tw": "換一批", ja: "再生成"},
+      lock: {en: "Lock", "zh-tw": "鎖住", ja: "ロック"},
+      style: {en: "Letters", "zh-tw": "英數字體", ja: "英数字の書体"},
+      frame: {en: "Frame", "zh-tw": "外框", ja: "飾り"},
+      limit: {en: "Length limit", "zh-tw": "字數限制", ja: "文字数制限"},
+      nolimit: {en: "None", "zh-tw": "不限", ja: "なし"},
+      none: {en: "None", "zh-tw": "不加", ja: "なし"},
+      plain: {en: "Normal", "zh-tw": "原樣", ja: "そのまま"},
+      copied: {en: "Copied", "zh-tw": "已複製", ja: "コピーしました"},
+      locked: {en: "Locked", "zh-tw": "已鎖住", ja: "ロック中"},
+      more: {en: "More Name Generators", "zh-tw": "其它名字產生器", ja: "ほかの名前ジェネレーター"},
+      randFrame: {en: "Random", "zh-tw": "隨機", ja: "ランダム"},
+      decoMore: {en: "Opens the Stylish Name Generator in a new tab to add more symbols", "zh-tw": "以新分頁開啟名字裝飾產生器, 加上更多符號", ja: "新しいタブで名前デコジェネレーターを開いて、記号をもっと追加"},
+      fonts: [["plain"], ["bold-script", {en: "Script", "zh-tw": "草寫", ja: "筆記体"}], ["bold", {en: "Bold", "zh-tw": "粗體", ja: "太字"}], ["fraktur", {en: "Gothic", "zh-tw": "哥德", ja: "ドイツ文字"}], ["double", {en: "Outline", "zh-tw": "空心", ja: "白抜き"}], ["small-caps", {en: "Small Caps", "zh-tw": "小型大寫", ja: "スモールキャップ"}], ["mono", {en: "Typewriter", "zh-tw": "打字機", ja: "タイプライター"}], ["wide", {en: "Wide", "zh-tw": "全形", ja: "全角"}], ["circled", {en: "Bubbles", "zh-tw": "圓圈", ja: "丸囲み"}]]
+    };
+    var gen = page.gen || {};
+    // 名字外框 ( 外框選單與「隨機」用; %s 是名字 )
+    var FRAMES = ["꧁ %s ꧂", "★彡 %s 彡★", "『 %s 』", "【 %s 】", "亗 %s 亗", "乂 %s 乂", "%s ツ", "ʚ %s ɞ", "꒰ა %s ໒꒱", "ꕥ %s ꕥ", "☆ %s ☆", "࿐ %s", "%s ♡", "⚔ %s ⚔", "◥ %s ◤", "%s 亗", "⋆｡˚ %s ˚｡⋆", "✿ %s ✿", "꧁༺ %s ༻꧂", "♔ %s ♔"];
+    locals.symUp = {href: lurl("/name-generator/"), name: t(TXT.hub)};
+    var others = (pages || []).filter(function(p) { return p.key != page.key && (lng == "en" || (p.langs || []).indexOf(lng) >= 0); });
+    // face: 有 AI 人像的頁 ( yaml 的 faces: true ), 對照表為 /assets/name-generator/face/<page>.json
+    // deco: 每個名字旁的 ✨ 連到名字裝飾產生器 ( 帶 ?name= )
+    var cfg = {gen: gen, lng: lng, face: page.faces ? page.key : null, frames: FRAMES, deco: lurl("/symbols/stylish-name/"), ui: {copied: t(TXT.copied), lock: t(TXT.lock), locked: t(TXT.locked), deco: t(TXT.decoMore)}};
+  +symHero()
+  #info: .inner.mt-sym-info
+    section.mt-ng2-tool
+      .mt-ng2-opts
+        if gen.input
+          label.mt-ng2-in
+            span= t(gen.input.label)
+            input.form-control(type="text",maxlength="30",placeholder=t(gen.input.ph),autocomplete="off",data-k="in")
+        if gen.mode == "merge"
+          label.mt-ng2-in
+            span= t(gen.merge && gen.merge.a || {en: "Name 1", "zh-tw": "名字 1", ja: "名前 1"})
+            input.form-control(type="text",maxlength="20",value=t(gen.merge && gen.merge.da || ""),autocomplete="off",data-k="a")
+          label.mt-ng2-in
+            span= t(gen.merge && gen.merge.b || {en: "Name 2", "zh-tw": "名字 2", ja: "名前 2"})
+            input.form-control(type="text",maxlength="20",value=t(gen.merge && gen.merge.db || ""),autocomplete="off",data-k="b")
+        each o in (gen.opts || [])
+          .mt-ng2-opt
+            span.mt-ng2-ol= t(o.name)
+            .mt-ng2-seg(role="group",data-opt=o.key)
+              each it, i in o.items
+                button(type="button",data-v=it.key,class=i == 0 ? "on" : null,aria-pressed=i == 0 ? "true" : "false")= t(it.name)
+        //- 英數字體只在 gen.deco 的頁 ( 遊戲名、暱稱等 ); 外框每頁都有 ( 不加 / 隨機 / 20 種之一 )
+        if gen.deco
+          .mt-ng2-opt
+            span.mt-ng2-ol= t(TXT.style)
+            select.form-control.form-control-sm(data-k="font")
+              each f in TXT.fonts
+                option(value=f[0])= f[1] ? t(f[1]) : t(TXT.plain)
+        .mt-ng2-opt
+          span.mt-ng2-ol= t(TXT.frame)
+          select.form-control.form-control-sm(data-k="frame")
+            option(value="")= t(TXT.none)
+            option(value="*")= "🎲 " + t(TXT.randFrame)
+            each d in FRAMES
+              option(value=d)= d.replace("%s", "·")
+        if gen.limits
+          .mt-ng2-opt
+            span.mt-ng2-ol= t(TXT.limit)
+            select.form-control.form-control-sm(data-k="limit")
+              option(value="0")= t(TXT.nolimit)
+              each l in gen.limits
+                option(value=l.n) #{t(l.name)} ( #{l.n} )
+        //- 清單 / 圖牆 ( 有人像時才出現 ), 換一批接在選項後面, 全部複製靠控制列最右邊 ( 無外框, 高度同其它元件 )
+        +ngView()
+        button.btn.mt-ng2-go(type="button") #[i.fa.fa-refresh] #{t(TXT.again)}
+        +ngCopyAll()
+      +ngRes()
+      script#ng2-cfg(type="application/json")!= JSON.stringify(cfg).replace(/</g, "\\u003c")
+    +symSeo()
+    if others.length
+      h2.mt-ng2-more-h= t(TXT.more)
+      .mt-ng2-cards
+        each p in others
+          a.mt-ng2-card(href=lurl("/name-generator/" + p.key + "/"),class="is-" + p.key)
+            span.mt-ng2-himg
+              img(src="/assets/name-generator/thumb/" + p.key + "." + lng + ".webp",width="360",height="200",alt="",loading="lazy",decoding="async")
+              b.mt-ng2-hw= t(p.word || p.name)
+            span.mt-ng2-hn #{p.icon || "✦"} #{t(p.name)}
+            small= t(p.sample) || ""
+  +nbr(5)
+  include /modules/mt/footer.pug
+block script
+  +script("/js/name-generator/faces.js")
+  +script("/js/name-generator/index.js")
