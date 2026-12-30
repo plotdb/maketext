@@ -18,6 +18,10 @@
      ( `./start --noloop`, `Restart=always` ); fails if nothing starts it again. `tool/base/deploy --restart`
      uses it unless `deploy.restart` is set. infrastructure.md -> Restarting has the start / stop / restart
      / status / log commands for both.
+   - `@servebase/auth` `gen-password` ( backend ): generated passwords for admin-created accounts and password
+     resets. `require('@servebase/auth').genPassword` without backend init, or `backend.auth.genPassword`.
+     `'GEN-'` + 12 chars from 48 alphanumerics without look-alikes ( about 67 bits ), `{prefix, length, charset}`
+     overridable, `crypto.randomInt`. see `module/base/auth/README.md` -> Generated Password.
    - config loading ( the config, `config/private/<config>.local`, `config/dev/<config>` ) moved from
      the engine into `backend/engine/config-loader.ls`, shared with tools.
    - `tool/base/cloudflare/update-realip` + cron: host-wide nginx realip config generated from Cloudflare's

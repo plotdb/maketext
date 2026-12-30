@@ -2,10 +2,20 @@ require! <[lderror jsonwebtoken @plotdb/express-session passport passport-local]
 require! <[passport-facebook]>
 require! <[passport-google-oauth20]>
 require! <[passport-line-auth]>
-require! <[@servebase/backend/aux @servebase/backend/throttle ./passwd ./mail ./activate]>
+require! <[crypto @servebase/backend/aux @servebase/backend/throttle ./passwd ./mail ./activate]>
 make-log = require \./log
 
-(backend) <- ((f) -> module.exports = -> f.call {}, it) _
+# 產生密碼 ( 管理員建帳號 / 重設密碼用 ): 'GEN-' + 12 碼, 去掉易混淆字元的 48 種英數 ( 約 67 bits ). 不需初始化 backend
+gen-password = (opt = {}) ->
+  prefix = if opt.prefix? => "#{opt.prefix}" else 'GEN-'
+  length = if opt.length? => +opt.length else 12
+  chars = if opt.charset? => "#{opt.charset}" else gen-password.charset
+  if !(length >= 0 and Number.isInteger(length)) => throw new Error("[@servebase/auth] gen-password: invalid length")
+  if chars.length < 2 => throw new Error("[@servebase/auth] gen-password: charset needs at least 2 characters")
+  prefix + [chars[crypto.randomInt chars.length] for i from 0 til length].join('')
+gen-password.charset = 'ABCDEFGHJKLMNPQRSTUVWXYacdefghjkmnprstuvwxy34578'
+
+(backend) <- ((f) -> module.exports = (-> f.call {}, it) <<< {gen-password}) _
 {db,app,config,route,session} = backend
 log = make-log backend
 
@@ -423,6 +433,7 @@ app.post \/api/auth/reset, (req, res) ->
   <-! req.logout _
   res.send!
 
+@gen-password = gen-password
 @activate = activate backend
 @passwd = passwd backend, {activate: @activate}
 @mail = mail backend

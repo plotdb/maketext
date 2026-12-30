@@ -341,6 +341,23 @@ Notes:
    and failure counting stay as they are; `mfa.target` is there for the phone number / address.
 
 
+## Generated Password
+
+For passwords given to someone else ( admin creating an account or resetting a password ). Backend only:
+
+    # no backend initialization needed
+    gen-password = require(\@servebase/auth).gen-password   # also `backend.auth.gen-password` after init
+    gen-password!                    # 'GEN-' + 12 chars, e.g. 'GEN-xK7hTtw3aQmR'
+    gen-password {prefix: '', length: 16}
+
+ - options: `prefix` ( default `'GEN-'` ), `length` ( default `12`, not counting prefix ), `charset` ( default `gen-password.charset` ).
+ - `charset` is used as is: repeated characters are drawn more often, so don't repeat any.
+ - `gen-password.charset`: alphanumerics without the easily confused `0 O o 1 I i l 2 Z z 6 b 9 q`, 48 characters; 12 of them are about 67 bits.
+ - the prefix is public and only marks a password as generated; it adds no strength. Don't tell by the prefix whether a user must change the password - use `system.renewpw`.
+ - uniform: `crypto.randomInt` ( no modulo bias ).
+ - compare passwords as they are ( case sensitive ); don't normalize them.
+
+
 ## Additional Notes
 
 `/me/settings/` is used as the link to users' setting pages. This should be configurable (TODO)
