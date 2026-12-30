@@ -1,4 +1,4 @@
-require! <[fs yargs express @plotdb/colors path pino lderror pino-http body-parser cookie-parser csurf chokidar]>
+require! <[fs yargs express @plotdb/colors path pino lderror pino-http body-parser cookie-parser @plotdb/csurf chokidar]>
 require! <[i18next-http-middleware accepts]>
 # the view engine, needed before `listen`. the builder's own dependencies
 # ( @plotdb/srcbuild, @plotdb/block, jsdom ) are not here - see `watch` below.
@@ -8,7 +8,7 @@ require! <[@plotdb/srcbuild/dist/view/pug]>
 # srcbuild's ext/pug ); required here so that moving those requires around
 # cannot silently break loading the config.
 require! <[livescript]>
-require! <[./error-handler ./redis-node ./mail-queue ./i18n ./aux ./session ./db/postgresql ./localctl ./cf-challenge-mock ./ipguard]>
+require! <[./error-handler ./redis-node ./mail-queue ./i18n ./aux ./session ./db/postgresql ./localctl ./cf-challenge-mock ./ipguard ./config-loader]>
 require! <[@servebase/auth @servebase/consent @servebase/captcha @servebase/config]>
 
 libdir = path.dirname fs.realpathSync(__filename.replace(/\(js\)$/,''))
@@ -31,50 +31,28 @@ argv = yargs
   .option \home, do
     description: "project home directory. identity hint for ps / process.title"
     type: \string
+  .option \build, do
+    description: "build the frontend once and exit, without starting the server. exits nonzero if anything failed"
+    type: \boolean
   .help \help
   .alias \help, \h
   .check (argv, options) -> return true
   .argv
 cfg-name = argv.c
 process.title = "servebase:#{path.basename(argv.home or process.cwd!)}"
+# the config and its overrides ( `config/private/<config>.local`, `config/dev/<config>` ), see
+# ./config-loader. each override applied is announced so a forgotten one can't pass unnoticed.
 try
-  # requiring a livescript file is only possible if `livescript` is imported,
-  # which is what the explicit require at the top of this file is for.
-  secret = config.from "private/#{cfg-name or \secret}"
+  {config: secret, applied, skipped} = config-loader.load(cfg-name or \secret)
 catch e
-  console.log "failed to load config file `config/private/#{cfg-name or 'secret'}`.".red
-  console.log "if this file doesn't exist, you should add one. check config/private/demo.ls for reference"
-  console.log "error message: ", e.toString!
+  if e.file == "config/private/#{cfg-name or 'secret'}" =>
+    console.log "failed to load config file `#{e.file}`.".red
+    console.log "if this file doesn't exist, you should add one. check config/private/demo.ls for reference"
+    console.log "error message: ", e.toString!
+  else console.log "failed to load config override `#{e.file}`: #{e.toString!}".red
   process.exit -1
-
-# config overrides, deep merged over the config above in this order. objects merge key by key;
-# anything else ( arrays included ) replaces. both are gitignored, and each one applied is
-# announced on start so a forgotten override can't pass unnoticed.
-#  - `config/private/<config>.local.ls`: a person's own override. may hold secrets, like
-#    the config itself.
-#  - `config/dev/<config>.ls`: development / testing override, e.g. `captcha: enabled: false`.
-#    no secrets here: unlike `private`, this is where coding agents may read and write.
-#    never applied in production.
-override = do
-  merge: (a, b) ->
-    for k,v of b =>
-      a[k] = if v and typeof(v) == \object and !Array.isArray(v) and
-      a[k] and typeof(a[k]) == \object and !Array.isArray(a[k]) => override.merge(a[k], v) else v
-    a
-  exists: (n) -> <[.ls .js]>.some -> fs.exists-sync path.join(rootdir, \config, "#n#it")
-  apply: (n) ->
-    try
-      secret := override.merge secret, config.from(n)
-    catch e
-      console.log "failed to load config override `config/#n`: #{e.toString!}".red
-      process.exit -1
-    console.log "[config] override applied: config/#n".yellow
-override-name = cfg-name or \secret
-if override.exists("private/#override-name.local") => override.apply "private/#override-name.local"
-if override.exists("dev/#override-name") =>
-  if process.env.NODE_ENV == \production =>
-    console.log "[config] override skipped in production: config/dev/#override-name".yellow
-  else override.apply "dev/#override-name"
+for n in applied => console.log "[config] override applied: #n".yellow
+for n in skipped => console.log "[config] override skipped in production: #n".yellow
 if secret.sitename => process.title += ":#{secret.sitename}"
 
 with-default = (cfg = {}, defcfg = {}) ->
@@ -121,9 +99,10 @@ backend = (opt = {}) ->
   @
 
 backend <<< do
-  create: (opt = {}) -> 
+  create: (opt = {}) ->
     b = new backend opt
     b.start!then -> return b
+  build: (opt = {}) -> (new backend opt).build-once!
 
 backend.prototype = Object.create(Object.prototype) <<< do
   listen: ->
@@ -188,9 +167,23 @@ backend.prototype = Object.create(Object.prototype) <<< do
       # when a bundled block uses it ( e.g. @servebase/consent in the auth block ).
       block = require "@plotdb/block"
       jsdom = require "jsdom"
-      dom = new jsdom.JSDOM "<!DOCTYPE html><html><body></body></html>", {url: "http://localhost/"}
+      # `runScripts: 'outside-only'` makes `window.eval` run inside the window - rescope uses it to
+      # run libraries while bundling. without it the code runs in node's global, where `window` is
+      # undefined ( e.g. ldcolor's `window.ldcolor = ...` ) and rescope sees no exports. scripts in
+      # the page itself still don't run.
+      dom = new jsdom.JSDOM "<!DOCTYPE html><html><body></body></html>", {url: "http://localhost/", run-scripts: \outside-only}
       win = dom.window
+      # jsdom has no ResizeObserver, which @plotdb/chart uses on load. bundling observes nothing,
+      # so every window ( including rescope's iframes ) gets an empty one.
+      stub = "window.ResizeObserver = class { observe () {} unobserve () {} disconnect () {} }"
+      win.eval stub
+      cw = Object.getOwnPropertyDescriptor win.HTMLIFrameElement.prototype, \contentWindow
+      Object.defineProperty win.HTMLIFrameElement.prototype, \contentWindow, {} <<< cw <<< get: ->
+        w = cw.get.call @
+        if w and !w.ResizeObserver => w.eval stub
+        w
       block.env win
+      fallback = {}
       mgr = ({base}) ->
         new block.manager registry: (d) ->
           path = d.path or if d.type == \block => \index.html
@@ -198,7 +191,15 @@ backend.prototype = Object.create(Object.prototype) <<< do
           else \index.min.css
           # project-local blocks, see backend/base/manager.ls
           if d.ns == \local => return base + "/static/modules/block/#{d.name}/#path"
-          return base + "/static/assets/lib/#{d.name}/#{d.version or \main}/#path"
+          # fedep installs only `<version>` and `main`. a version range ( e.g. `^0.2.2` extended by
+          # a makechart chart ) or a version not installed has no folder; use `main`, the installed one.
+          v = d.version or \main
+          if !fs.exists-sync(base + "/static/assets/lib/#{d.name}/#v") =>
+            if !fallback["#{d.name}@#v"] =>
+              fallback["#{d.name}@#v"] = true
+              logger.warn "[build] #{d.name}@#v not found in static/assets/lib, use main instead"
+            v = \main
+          return base + "/static/assets/lib/#{d.name}/#v/#path"
 
     @srcbuild = srcbuild.lsp((@config.build or {}) <<< {
       logger, i18n,
@@ -217,6 +218,43 @@ backend.prototype = Object.create(Object.prototype) <<< do
       bundle: {configFile: 'bundle.json', relative-path: true, manager: mgr}
       asset: ({srcdir: 'src/pug', desdir: 'static'} <<< if @config.build.asset?ext => {ext: that} else {})
     })
+
+  init-i18n: ->
+    i18n-enabled = @config.i18n and (@config.i18n.enabled or !(@config.i18n.enabled?))
+    @config.{}i18n.enabled = i18n-enabled
+    i18n.apply @, [@config.i18n] .then ~> @i18n = it
+
+  # `--build`: what `watch` builds on start, built once, then exit - for a deploy that
+  # builds locally and ships `static` / `.view` / `manifest.json` ( see tool/base/deploy ).
+  # same config and same builder setup as the server, so the result matches what a running
+  # dev server would have produced. builds regardless of `config.build.enabled`: asking
+  # for it is the point. srcbuild only logs a failed build and carries on, so failures are
+  # counted off the logger and turned into a nonzero exit.
+  build-once: ->
+    failed = 0
+    log = @log.child {module: \build}
+    counted = Object.create log
+    counted <<< error: (...args) -> failed++; log.error.apply log, args
+    @log-i18n = @log.child {module: \i18n}
+    t1 = Date.now!
+    @init-i18n!
+      .then ~>
+        @config.{}build.enabled = true
+        @watch {logger: counted, i18n: @i18n}
+        @srcbuild.ready
+      .then ~>
+        for a in @srcbuild.adapters => for f in Array.from(a.failed or []) =>
+          failed++
+          log.error "#f failed to build"
+        t = ((Date.now! - t1) / 1000).toFixed(1)
+        if failed =>
+          log.error "build finished with #failed error(s) in #{t}s".red
+          process.exit 1
+        log.info "build finished in #{t}s".green
+        process.exit 0
+      .catch (err) ->
+        log.error {err}, "build failed".red
+        process.exit 1
 
   prepare: (opt={}) ->
     Promise.resolve!
@@ -237,10 +275,7 @@ backend.prototype = Object.create(Object.prototype) <<< do
           @log-server.error "terminate process to reset server status".red
           process.exit -1
 
-        i18n-enabled = @config.i18n and (@config.i18n.enabled or !(@config.i18n.enabled?))
-        @config.{}i18n.enabled = i18n-enabled
-        i18n.apply @, [@config.i18n]
-      .then ~> @i18n = it
+        @init-i18n!
       .then ~>
         if @config.mail =>
           @mail-queue = new mail-queue({
@@ -360,7 +395,15 @@ backend.prototype = Object.create(Object.prototype) <<< do
         @auth = auth @  # Authenticate. must before any router ( e.g., /api )
 
         # CSRF Protection. must after session
-        app.use @middleware.csrf = csurf!
+        # @plotdb/csurf ( fork of the archived csurf ) creates the secret only when req.csrfToken!
+        # is first called ( e.g. /api/auth/info ), so requests that never ask for a token don't
+        # write the session and `saveUninitialized: false` holds ( see @servebase/auth ).
+        # an unsafe method without a secret fails with EBADCSRFTOKEN -> lderror 1005 ( error-handler ).
+        # token is read only from body `_csrf` ( forms, sendBeacon ) and the X-CSRF-Token header -
+        # not the query string, where it would leak into logs, history and Referer. so body-parser
+        # must stay before this.
+        app.use @middleware.csrf = csurf value: (req) ->
+          (req.body and req.body._csrf) or req.headers['x-csrf-token']
 
         # request context ( 目前是給 ipguard 取 ip 用 ). 放在 session / body-parser 之後:
         # 它們的 callback 來自更早建立的 socket, 在那之前掛會讓 context 在途中斷掉.
@@ -417,6 +460,7 @@ backend.prototype = Object.create(Object.prototype) <<< do
 backend.prototype.lng = backend.prototype.lngs
 
 if require.main == module =>
-  backend.create {config: secret, cfg-name: cfg-name or \secret}
+  if argv.build => backend.build {config: secret, cfg-name: cfg-name or \secret}
+  else backend.create {config: secret, cfg-name: cfg-name or \secret}
 
 module.exports = backend

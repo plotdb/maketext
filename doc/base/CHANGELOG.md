@@ -1,6 +1,65 @@
 ## master
 
  - features:
+   - engine `--build` ( `./node_modules/.bin/lsc backend/engine/index --build [-c <config>]` ): build the
+     frontend once and exit, with the same config and builder setup as the server, regardless of
+     `config.build.enabled`. exits nonzero if any file failed to build. for deploys that build locally
+     instead of committing `static` ( see `context/servebase/tasks/todo/20261216-static-release-deploy.md` );
+     `.gitignore` ignores `**/.release/` for the release directories that deploy will use.
+   - `tool/base/deploy`: deploy a frontend built locally instead of committed - checks HEAD is
+     pushed and `static` untracked, `npm ci` + `fedep`, `--build`, rsync into
+     `<feroot>/.release/<id>/` on the server, pull, then switch the `static` / `.view` /
+     `manifest.json` symlinks to it. `--list`, `--rollback`, `--dry-run`, `--restart`, `--init` for
+     the first deploy. config in `deploy` ( `config/private/<config>.ls` or `config/dev/<config>.ls` ).
+     refuses projects that still commit `static`, which keep deploying with `git pull`. see
+     `doc/base/infrastructure.md` -> Deploying Build Artifacts.
+   - `npm run restart` ( `tool/base/restart` ): SIGTERM to the server alone ( a gentle stop, as `npm stop` ),
+     then waits for a new pid to answer `ping`. the same command under a screen loop and under systemd
+     ( `./start --noloop`, `Restart=always` ); fails if nothing starts it again. `tool/base/deploy --restart`
+     uses it unless `deploy.restart` is set. infrastructure.md -> Restarting has the start / stop / restart
+     / status / log commands for both.
+   - `@servebase/auth` `gen-password` ( backend ): generated passwords for admin-created accounts and password
+     resets. `require('@servebase/auth').genPassword` without backend init, or `backend.auth.genPassword`.
+     `'GEN-'` + 12 chars from 48 alphanumerics without look-alikes ( about 67 bits ), `{prefix, length, charset}`
+     overridable, `crypto.randomInt`. see `module/base/auth/README.md` -> Generated Password.
+   - config loading ( the config, `config/private/<config>.local`, `config/dev/<config>` ) moved from
+     the engine into `backend/engine/config-loader.ls`, shared with tools.
+   - `tool/base/cloudflare/update-realip` + cron: host-wide nginx realip config generated from Cloudflare's
+     current ranges, refreshed weekly, kept unchanged on any failure. see `doc/base/cloudflare-realip.md`.
+   - `@servebase/auth` account security ( see `module/base/auth/README.md` -> config ):
+     - `policy.login.logging` now logs structured security events ( login, login-fail, logout,
+       signup, password change / reset, activate, user-delete ) with ip and user key, and the error
+       handler logs access denials ( 401 / 403 / 1000 / 1012 / 1021 / 1024 / 1049 / 1051 / 1054 ).
+     - `policy.login.fail-reason: false` returns lderror `1053` for both unknown user and wrong
+       password, and forgot-password no longer reveals unknown emails. authpanel shows
+       "account or password incorrect".
+     - `policy.password.min-length` ( default 8 ) via `user-store.checkPassword`, now applied to every
+       path that sets a user chosen password: signup, change, forgot-password reset ( wasn't checked ),
+       activation, admin create / set password.
+     - forgot-password reset also checks `policy.password.check-unused` ( `renew` or `all` ).
+     - `system.renewpw` is enforced on the server: `/api` outside `/api/auth` returns `1054` until the
+       password is changed, and the global payload carries `passwordShouldRenew` so reloading opens
+       `passwd-renew` again ( `auth.renewPassword()` ). changing the password clears it in the session too.
+     - session cookie: `secure: 'auto'` and `sameSite: 'lax'` by default ( `config.session.secure`,
+       `config.session.same-site` ).
+     - needs lderror ^2.4.10 for the messages of `1053` / `1054` ( ids work without it ).
+   - `tool/security/sonar-report.ls`: security report ( html + pdf ) from a running SonarQube server -
+     ratings, history, security issues / hotspots, issues by rule, top files, duplication and rule
+     exceptions - with `npm audit` and `trivy` ( local binary or `aquasec/trivy` docker image ) run
+     at report time, since SonarQube Community has no dependency scanning. pdf via headless Chrome
+     ( `CHROME` ), no new dependency. the project key and exceptions come from the first
+     `tool/security/*.properties` and `doc/*/security/sonarqube-exceptions.md` ( override with
+     `SONAR_PROPS` / `SONAR_EXCEPTIONS` / `SONAR_KEY` ). usage:
+     `./node_modules/.bin/lsc tool/security/sonar-report.ls <token> [output name] [--full] [--no-deps]`
+     dependency vulnerabilities evaluated and not fixed are read from
+     `doc/*/security/dependency-exceptions.md` ( table rows `| pkg, pkg | level | source | note |`,
+     or `SONAR_DEP_EXCEPTIONS` ): marked in the npm audit table, listed in their own section, and the
+     conclusion counts high or above and lists packages not yet evaluated.
+   - `npm run nginx-build -- <env> [base] [cfg] [out]` ( `config/tool/build` ) generates a nginx
+     config from `config/<base>/nginx/<cfg>.ngx` + `<env>.yaml` into `config/gen/nginx/<out>`
+     ( default `<cfg>.ngx` ), from any working directory. `config/base/build` is deprecated
+     ( it still works, with a warning ), and the broken `npm run config` ( pointed to a
+     `config/build` that does not exist ) is replaced by `nginx-build`.
    - `@servebase/auth`: the authpanel can load from the `block.auth` bundle in one request
      instead of about 7 levels of serial requests ( panel -> base -> ldview / ldnotify /
      ldform / curegex -> css ). Set corecfg `auth.bundle` ( e.g.
@@ -12,8 +71,77 @@
      `backend/engine/index.ls` ) resolve `ns: local` to `static/modules/block/<name>/<path>`,
      same as the frontend, so `bundle.json` can list a project's own blocks such as an
      authpanel override. The demo bundles its local authpanel and sets `auth.bundle`.
+   - `@servebase/auth`: `prompt` / `ensure` take `username` to prefill the username ( email )
+     field, e.g. `prompt({tab: 'signup', username: email})` for an invitation link. Focus
+     then goes to the next field ( `displayname` in signup if empty, otherwise `password` ).
 
  - fixes:
+   - `@plotdb/srcbuild` ^0.1.14 -> ^0.1.15: the view engine keyed loaded views by the symlinked path, and
+     Node caches what a path resolves to, so after `tool/base/deploy` switched `.view` it kept rendering
+     the previous release's views until a restart. now keyed by the real path; a rollback finds the old
+     ones still loaded. 0.1.15 declares `engines.node >= 22`.
+   - `@plotdb/srcbuild` ^0.1.13 -> ^0.1.14: a cold start ( empty `static` / `.view` ) built only the
+     default language, the `intl/<lng>/` pages were left out until each page changed. projects with
+     a lockfile need `npm update @plotdb/srcbuild`.
+   - block bundling ( `backend/base/manager.ls` and the fallback in `backend/engine/index.ls` ):
+     - the jsdom window now has `runScripts: 'outside-only'`. without it `window.eval`, which
+       rescope uses to run libraries, ran in node's global, so a library setting `window.xxx`
+       failed or its exports were missed ( e.g. the `block.auth` bundle had empty props ).
+       scripts in the page itself still don't run.
+     - an empty `ResizeObserver` is added to the window and rescope's iframes, since
+       `@plotdb/chart` uses it on load and jsdom has none ( makechart charts failed to bundle ).
+     - a block version with no folder in `static/assets/lib` ( a range such as `^0.2.2` from a
+       makechart chart's `extend`, or a version not installed ) falls back to `main` with a
+       warning, instead of failing with `ENOENT`.
+     projects with block bundles ( e.g. `assets/bundle/auth.html` ) should rebuild them.
+   - `@plotdb/srcbuild` ^0.1.12 -> ^0.1.13: the view engine's first render after recompiling a `.pug`
+     newer than its `.view` lacked the pug helpers ( `md5`, `i18n`, `intlbase` ... ), so after a deploy
+     ( `git pull` may write a `.pug` after its `.view` ) the first request to such a page failed with
+     `md5 is not a function` ( lderror 1033, 490 page ). projects with a lockfile need to update it
+     ( `npm update @plotdb/srcbuild` ).
+   - throttle keys ( `throttle.key.ip` / `ip-user`, used by the signup / login kits ) used `aux.ip`,
+     which trusts client-supplied headers such as `cf-connecting-ip`: hitting the origin directly with a
+     different header each time bypassed the limits. now `aux.client-ip`. the auth security log records
+     `aux.client-ip` as `ip` too ( `ip-hint` keeps `aux.ip` when it differs ). behind Cloudflare this
+     needs nginx realip first, see migration-note.
+   - `tool/security/sonar-report.ls`: `**bold**` in exception / dependency notes.
+   - logrotate template: `size 20M` overrode `daily` ( the later one wins ), so logs rotated only
+     past 20M and quiet sites never rotated. now `maxsize 20M`: daily, or earlier when over 20M.
+   - logrotate template: rotated files are moved to `datedir`, out of reach of `rotate`, so archives
+     were never deleted. new required parameter `keepdays`: archives older than that are deleted
+     after each rotation.
+   - signup without a password threw instead of returning an error.
+   - sonarqube: `backend/base/sample.ls` generates test tokens / ids with `crypto.randomBytes`
+     instead of `Math.random` ( S2245 ); `backend/engine/localctl.ls` drops the `catch e` +
+     bare `null` blocks ( S905 ); `@servebase/consent` tos footer `justify-content: cneter` typo.
+   - a11y ( sonarqube `Web:InputWithoutLabelCheck` ): form fields in `@servebase/auth` ( authpanel and
+     blocks ) and `@servebase/discuss` get a static english `aria-label`, so screen readers can name
+     them. projects bundling `@servebase/auth` ( e.g. `assets/bundle/base.html` ) should rebuild the bundle.
+   - nginx template: the `/intl/<lng>/` rewrite in `@apiserver` captured `lng` with a greedy `.*`,
+     so `/intl/en/m/3/` became `lng = en/m/3` and path `/`: a request under `/intl/<lng>/` with more
+     than one segment after `lng` that falls through to the backend got the wrong path and an
+     unknown locale ( so the fallback language ). `lng` is now
+     `[^/]+`. Projects keep their own copy of the template - see migration-note.md.
+   - session: anonymous requests no longer create a session. `saveUninitialized: false` had no
+     effect because csurf wrote a secret into every session that lacked one, so each cookieless
+     visitor ( mostly crawlers ) cost a session row. csurf is replaced by `@plotdb/csurf` ^1.12.0
+     ( fork of the archived csurf, same API ), which creates the secret only when
+     `req.csrfToken()` is first called ( e.g. `/api/auth/info` ); it also moves `cookie` to ^0.7.2
+     ( GHSA-pxg6-pf52-xh8x ). Note for projects:
+     - `req.sessionID` of an anonymous request changes every request until something is written
+       to `req.session` ( login, `req.csrfToken()`, or your own `req.session.x = ...` ). Avoid
+       writing the session on pages crawlers can reach, e.g. `+register-global()` in a layout
+       embeds a csrfToken and so creates a session on every render.
+     - an unsafe request ( POST etc. ) without a session secret fails with lderror 1005, as before.
+     - `require('csurf')` in project code: switch to `@plotdb/csurf`.
+     - the csrf token is read only from the body ( `_csrf` ) and the `X-CSRF-Token` header. The
+       query string ( `?_csrf=` ) and the `csrf-token` / `xsrf-token` / `x-xsrf-token` headers
+       that csurf accepts by default now fail with 1005, so a token in a url can't leak into
+       logs, history or Referer.
+   - deps, for `npm audit`: `@plotdb/express-session` ^1.19.1 ( upstream 1.19, `cookie` ~0.7.2, `on-headers`
+     ~1.1.0 ), `express` ^4.22.3 ( `qs` ), `@plotdb/suuid` ^0.6.2 ( no more `uuid` ). New suuid
+     ids are 31 alphanumeric characters, without `.` or `_`; old ids are unaffected. Check
+     project code that splits or validates ids by those characters or by length.
    - `tool/base/database/init.ls` only ran `config/base/db/init.sql`, so a new database had
      no `consent` ( `/api/consent` failed with relation "consent" does not exist ) or sharedb
      tables. It now runs every `.sql` in `config/base/db`, then in the project's
@@ -76,6 +204,14 @@
      "login now" after account activation never redirected ). Cookie consent is now a
      locked cover ( local block `consent-cookie` ), asked only once per user
      ( recorded via `@servebase/consent` ).
+
+ - tweaks:
+   - volta: pin node 20.20.2 -> 22.23.4 ( bundles OpenSSL 3.5.9, so outgoing TLS can use the
+     post-quantum hybrid key exchange X25519MLKEM768 ). `engines` still says `>=20.0.0`.
+ - docs:
+   - `context/servebase`: password hashing is argon2id ( not bcrypt ); the RS256 JWT example in
+     `config.md` is marked as an example only, with a note to prefer HS256 when the same server
+     signs and verifies.
 
  - features:
    - `@servebase/auth`: account activation - admin creates an account for someone

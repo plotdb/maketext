@@ -75,6 +75,7 @@ APIs of the auth object:
        - without `authedOnly`, a `global` object for anonymous user will be returned.
      - `tab`: see `prompt(opt)` below.
      - `lock`: see `prompt(opt)` below.
+     - `username`: see `prompt(opt)` below.
      - `redirect`: see `prompt(opt)` below.
    - difference between `get` and `fetch`:
      - `get` returns local stored global object.
@@ -89,6 +90,9 @@ APIs of the auth object:
  - `prompt(opt)`: shorthand for `ui.authpanel(true, opt)` / toggle authpanel on, with options:
    - `tab`: either `login` or `signup`, indicating tab to show. previous state (or `login`) if omitted.
    - `lock`: if true, force user to not dismiss this panel unless authenticated.
+   - `username`: prefill the username ( email ) field, e.g. with an invited email. optional.
+     - focus then goes to the next field ( `displayname` in signup if empty, otherwise `password` ).
+     - e.g. `prompt({tab: 'signup', username: email})` for an invitation link.
    - `redirect`: indicating that this panel is triggered by redireting, instead of a explicit action of login.
  - `preload()`: build the authpanel without showing it, so a later `prompt` opens at once.
    - no loader is shown. skipped if the user is logged in.
@@ -256,8 +260,13 @@ engine/auth.ls. API endpoints:
 ### Common Errors
 
  - 1015 - bad parameters
- - 1012 - permission denied
+ - 1012 - permission denied ( wrong password at login )
+ - 1030 - password mismatched ( wrong old password when changing it )
+ - 1031 - password too short ( see `policy.password.min-length` )
  - 1034 - user not found
+ - 1036 - recently used password ( see `policy.password.check-unused` )
+ - 1053 - username or password incorrect, without telling which ( `policy.login.fail-reason: false` )
+ - 1054 - password renewal required ( `system.renewpw` ): any `/api` outside `/api/auth` until the password is changed
  - 500 - internal server error
 
 
@@ -332,16 +341,60 @@ Notes:
    and failure counting stay as they are; `mfa.target` is there for the phone number / address.
 
 
+## Generated Password
+
+For passwords given to someone else ( admin creating an account or resetting a password ). Backend only:
+
+    # no backend initialization needed
+    gen-password = require(\@servebase/auth).gen-password   # also `backend.auth.gen-password` after init
+    gen-password!                    # 'GEN-' + 12 chars, e.g. 'GEN-xK7hTtw3aQmR'
+    gen-password {prefix: '', length: 16}
+
+ - options: `prefix` ( default `'GEN-'` ), `length` ( default `12`, not counting prefix ), `charset` ( default `gen-password.charset` ).
+ - `charset` is used as is: repeated characters are drawn more often, so don't repeat any.
+ - `gen-password.charset`: alphanumerics without the easily confused `0 O o 1 I i l 2 Z z 6 b 9 q`, 48 characters; 12 of them are about 67 bits.
+ - the prefix is public and only marks a password as generated; it adds no strength. Don't tell by the prefix whether a user must change the password - use `system.renewpw`.
+ - uniform: `crypto.randomInt` ( no modulo bias ).
+ - compare passwords as they are ( case sensitive ); don't normalize them.
+
+
 ## Additional Notes
 
 `/me/settings/` is used as the link to users' setting pages. This should be configurable (TODO)
 
 
-## config (TBD)
+## config
 
- - session cookie age
- - username pattern ( email? )
- - password pattern
+`config.session`:
+
+ - `max-age`: session cookie age.
+ - `secure`: `Secure` flag of the session cookie. default `auto`: set when the request is https
+   ( behind nginx, from `X-Forwarded-Proto` ), so plain http in development still works.
+ - `same-site`: default `lax`, so cross-site POSTs don't carry the session. oauth callbacks are
+   top-level GET redirects and payment callbacks go to `/ext` ( no session ), so neither is affected.
+
+`config.policy.login`:
+
+ - `logging`: write account security events to the security log ( `backend.log-security` ), each
+   with `event`, `ip` and `user` ( user key ): `login`, `login-fail` ( with `method`, `username`, `eid` ),
+   `logout`, `signup`, `passwd-change`, `passwd-change-fail`, `passwd-reset-request`, `passwd-reset`,
+   `activate`, `user-delete`, and `denied` ( 401 / 403 / 1000 / 1012 / 1021 / 1024 / 1049 / 1051 / 1054,
+   from the error handler, with `eid`, `method`, `url` ).
+ - `fail-reason`: default true. `false` hides whether an account exists: wrong password and unknown
+   user both return `1053` at login, and forgot-password on an unknown email replies as if the mail
+   was sent. signup still returns `1014` for an existing account.
+
+`config.policy.password`:
+
+ - `min-length`: default 8. checked at signup, password change, reset, activation and admin
+   create / set password. the frontend hints still say 8, update them if you raise it.
+ - `check-unused`: `all` checks every change against recent passwords ( see `track` ); `renew` only
+   renewals ( `renew` flag from `passwd-renew` ) and forgot-password resets.
+ - `track`, `renew`: see `user-store`.
+
+`system.renewpw` ( admin created the account or reset the password ): login returns
+`passwordShouldRenew: 'force'`, and so does the global payload, so a reload opens `passwd-renew`
+again ( `auth.renewPassword` ). Until the password is changed, `/api` outside `/api/auth` returns `1054`.
 
 
 ## Authpanel Construction

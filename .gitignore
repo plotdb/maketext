@@ -27,6 +27,10 @@ frontend/auth/.view
 # to be generated at request time. Never committed, unlike the rest of `.view/`
 # in an app that commits its build artifacts - see the note at the bottom.
 **/.view/.@root/
+# deploy releases ( static / .view / manifest.json per release ), see tool/base/deploy.
+# on a server deployed this way, `static`, `.view` and `.bundle-dep/manifest.json` are
+# symlinks into one of these.
+**/.release/
 package-lock.json
 .version
 module/version/index.pug
@@ -67,3 +71,11 @@ frontend/web/static/js/prompts/.progress.json
 tool/maketext/out
 # 趣味字型 ( /font/fun/ ) 開發用: 連到 tool/maketext/out/fun ( build-font-fun.py 的產出 ), 正式站用 xlfont.maketext.io/fun/
 frontend/web/static/assets/fun
+
+# local secrets ( e.g. temporary API tokens )
+.env
+
+# security reports ( tool/security/sonar-report.ls, npm run trivy )
+sonar-report-*.html
+sonar-report-*.pdf
+trivy-report.html

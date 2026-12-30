@@ -25,7 +25,12 @@ baseImp = {
           });
           ldcv.authpanel.on('toggle.on', function(){
             return setTimeout(function(){
-              return view.get('username').focus();
+              var f, n;
+              f = this$.form.fields;
+              n = !this$._prefilled
+                ? 'username'
+                : this$._tab === 'signup' && !f.displayname.value ? 'displayname' : 'password';
+              return f[n].focus();
             }, 100);
           });
           this$._tab = 'login';
@@ -198,6 +203,13 @@ baseImp = {
       if (opt.tab) {
         this$.mod.tab(opt.tab);
       }
+      if (this$.mod._prefilled = !!opt.username) {
+        this$.mod.form.fields.username.value = opt.username;
+        this$.mod.form.check({
+          n: 'username',
+          now: true
+        });
+      }
       if (opt.lock) {
         this$.mod.ldcv.authpanel.lock();
       }
@@ -352,12 +364,7 @@ baseImp = {
             if (!(type = ret.passwordShouldRenew)) {
               return g;
             }
-            return core.ldcvmgr.get({
-              name: "@servebase/auth",
-              path: "passwd-renew"
-            }, {
-              type: type
-            }).then(function(){
+            return this$._auth.renewPassword(type).then(function(){
               return g;
             });
           });
@@ -403,11 +410,15 @@ baseImp = {
             ? t("Account exists. try login")
             : id === 1012 || id === 1030
               ? t("Password mismatched")
-              : id === 1009 || id === 1010
-                ? t("Captcha failed")
-                : id === 1041
-                  ? t("Resource issue")
-                  : t(this$._tab + " failed");
+              : id === 1053
+                ? t("Account or password incorrect")
+                : id === 1031
+                  ? t("Password too weak")
+                  : id === 1009 || id === 1010
+                    ? t("Captcha failed")
+                    : id === 1041
+                      ? t("Resource issue")
+                      : t(this$._tab + " failed");
           this$.info(this$._tab + "-failed");
           this$._failedHint = true;
           this$.view.render();

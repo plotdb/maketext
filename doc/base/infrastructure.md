@@ -17,6 +17,7 @@ Node server should run as a Daemon with auto-restart mechanism. This can be done
 
          [Service]
          Type=simple
+         User=web
          WorkingDirectory=/path/to/project
          Environment=NODE_ENV=production
          ExecStart=/path/to/project/start --noloop
@@ -33,6 +34,8 @@ Node server should run as a Daemon with auto-restart mechanism. This can be done
      date-range options - see `doc/base/index.md` -> Log ).
  - as a process, through `screen` - not reboot-proof but it's acceptable.
    - auto restart when process crashed with bash while loop.
+   - start it detached as the project's owner: `screen -dmS <project> npm start`
+     ( `npm start` sets `NODE_ENV=production` ); `screen -r <project>` to look at it.
    - identify process by `ps` ( argv carries `start:<dirname>` / `--home <pwd>` );
      stop with `npm stop` ( see Stopping below ).
 
@@ -136,6 +139,38 @@ everything is gone, so a `start` right after it finds the port free.
 
    ( `backend/base/sharedb.ls` does this for the `/editing/` demo. )
  - non-request work ( a job queue ) is the project's to wind down before `npm stop`.
+
+### Restarting
+
+The same commands work whichever way the server runs, so a deploy script, a person or an
+agent never has to know which:
+
+| | screen loop ( `./start` ) | systemd ( `./start --noloop` ) |
+|---|---|---|
+| start | `screen -dmS <project> npm start` | `systemctl start <unit>` |
+| restart | `npm run restart` | `npm run restart` ( or `systemctl restart <unit>` ) |
+| status | `npm run ping` | `npm run ping` ( `systemctl status <unit>` for the unit ) |
+| log | `npm run log` | `npm run log`, `journalctl -u <unit> -f` |
+| stop for good | `npm stop` | `systemctl stop <unit>` |
+| after reboot | start it again | started by systemd |
+
+`npm run restart` ( `tool/base/restart` ) sends SIGTERM to the server alone, which stops as
+with `npm stop`, and leaves the starting to what runs it: the loop in `start`, or `start`
+exiting and systemd's `Restart=always`. It needs no root, and returns once a server with a
+new pid answers `ping` ( 60s, `--wait <s>` ). If none does it fails, saying whether the old
+one is still stopping or nothing started a new one - `./start --noloop` with no supervisor,
+which it can only stop.
+
+`npm stop` is the other way round: it stops `start` itself, loop included. Under systemd use
+`systemctl stop` instead, or `Restart=always` starts the server again.
+
+What needs a restart:
+
+ - backend code ( `backend/`, `module/` ), config, `node_modules`: yes. `tool/base/deploy
+   --restart` runs `npm run restart` on the server after the switch.
+ - `static/`, the manifest and views from a release switch: no ( see Deploying Build
+   Artifacts ).
+ - a new cachestamp alone: no, `npm run cachestamp`.
 
 ## Note
 
@@ -431,7 +466,8 @@ indefinitely. See `context/servebase/tasks/todo/20260919-view-atroot-stale.md`.
 
 ## Deploying Build Artifacts
 
-Two shapes, and the base project and its derived projects land on different ones.
+Three shapes. The base project and its derived projects land on the first two; the third is
+for a derived project that stops committing `static/`.
 
 **Build on the server.** Nothing is committed; `git pull` leaves the generated
 directories alone because they are ignored, so a restart is warm and there is nothing to
@@ -467,6 +503,49 @@ record the source commit it was built from - makes `filename` mode viable again,
 flow ( production does a `git pull` of the project itself ) and nothing here changes
 that yet; it is written down because the choice only opens up once `static/` is fully
 derived, which is the point of the `src/raw` migration above.
+
+
+**Build locally, deploy releases** ( `tool/base/deploy` ). `static/` is not committed;
+what reaches the server is a build, as a release directory next to the symlinks that select
+it:
+
+    <feroot>/.release/<YYYYMMDD-HHMMSS>-<commit>/{static, .view, manifest.json}
+    <feroot>/static                     -> .release/<id>/static
+    <feroot>/.view                      -> .release/<id>/.view
+    <feroot>/.bundle-dep/manifest.json  -> ../.release/<id>/manifest.json
+
+The tool checks that HEAD is pushed and `static/` untracked, runs `npm ci` and `fedep`, builds
+once ( `lsc backend/engine/index --build`, the server's own config and builder setup ), rsyncs
+the three into a new release, then on the server pulls, checks it reached the built commit and
+switches the symlinks, each in one rename. Older releases beyond `deploy.keep` are removed;
+`--rollback` points the symlinks back. Its header has the details and the `deploy` config.
+
+What makes the switch safe while the server runs, and what does not:
+
+ - nginx and `express.static` open files per request, and the view engine stats the manifest
+   per lookup and rereads it when its mtime changes - all follow a switched symlink at once.
+ - the view engine keeps loaded views by their real path ( `@plotdb/srcbuild` >= 0.1.15 ), so
+   a switched `.view` loads the new release's views, and a rollback finds the old ones still
+   loaded. before 0.1.15 it kept them by the symlinked path, and since Node caches what a path
+   resolves to, a switch kept serving the old release's views until a restart.
+ - a `git pull` leaves a changed `.pug` newer than a view built before it, and the view
+   engine would recompile it on the server, into the release, against the server's
+   node_modules. the tool touches the release's views after the pull for that reason.
+ - `.view/.@root/` is runtime state and is not in a release; it is compiled again on demand
+   after a switch.
+ - backend code still needs a restart ( `--restart`, see Restarting ).
+
+Which config the build uses matters as much as it does for a committed `static/`: a local
+config whose `i18n` or `build` differs from production's builds something production would
+not. `deploy.build-config` names the config to build with.
+
+Switching a project over: hand-written files out of `static/` first ( see Generated and
+Hand-Written Files - the tool cannot tell a hand-written file from a generated one ), then
+stop tracking `static/`, `.view/` and `manifest.json` and ignore them again in the
+app-level part of `.gitignore`, then the first deploy with `--init`, which moves the
+server's existing directories aside to `<name>.pre-release` rather than deleting them.
+A project that keeps committing `static/` keeps deploying with `git pull`; the tool refuses
+to run on it.
 
 
 ## Database
