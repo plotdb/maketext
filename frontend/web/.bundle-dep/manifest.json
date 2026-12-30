@@ -254,12 +254,12 @@
     "generations": []
   },
   "/assets/bundle/core.js": {
-    "url": "/assets/bundle/core.js?v=ecac708788a3",
+    "url": "/assets/bundle/core.js?v=40ae37c16236",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/core.min.js": {
-    "url": "/assets/bundle/core.min.js?v=fa589b7e9440",
+    "url": "/assets/bundle/core.min.js?v=7b6497651acc",
     "refs": [],
     "generations": []
   },
@@ -274,12 +274,12 @@
     "generations": []
   },
   "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.js": {
-    "url": "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.js?v=cec0c44c0ebc",
+    "url": "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.js?v=b102587045b1",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.min.js": {
-    "url": "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.min.js?v=65feaf5c784c",
+    "url": "/assets/bundle/9fb504458c56ef5cd5bad3d90546e74d.min.js?v=8d0173a75796",
     "refs": [
       "frontend/web/src/pug/index.pug",
       "/Users/tkirby/workspace/maketext/server/frontend/web/src/pug/effect/index.pug",
@@ -696,12 +696,12 @@
     "generations": []
   },
   "/assets/bundle/auth.html": {
-    "url": "/assets/bundle/auth.html?v=72f891239c48",
+    "url": "/assets/bundle/auth.html?v=e70205a2576d",
     "refs": [],
     "generations": []
   },
   "/assets/bundle/auth.min.html": {
-    "url": "/assets/bundle/auth.min.html?v=72f891239c48",
+    "url": "/assets/bundle/auth.min.html?v=e70205a2576d",
     "refs": [],
     "generations": []
   },
