@@ -2405,11 +2405,11 @@ h6.tag {
   display: flex;
   justify-content: center;
   gap: 14px;
-  max-width: 600px;
+  max-width: 880px;
   margin: 28px auto 0;
 }
 #landing .mt-landing-card {
-  width: 50%;
+  width: 33.33%;
   min-width: 0;
   padding: 10px 10px 12px;
   background: #fff;
@@ -2462,13 +2462,15 @@ h6.tag {
   white-space: nowrap;
   color: #4c3a8a;
 }
-#landing .mt-landing-prompts .mt-landing-show {
+#landing .mt-landing-prompts .mt-landing-show,
+#landing .mt-landing-names .mt-landing-show {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 3px;
 }
-#landing .mt-landing-prompts .mt-landing-show img {
+#landing .mt-landing-prompts .mt-landing-show img,
+#landing .mt-landing-names .mt-landing-show img {
   display: block;
   width: 100%;
   height: 100%;
@@ -5846,6 +5848,120 @@ text {
 #footer .mt-x-icon {
   display: inline-block;
   vertical-align: -1px;
+}
+#footer .mt-foot {
+  max-width: 1100px;
+  width: 92%;
+  margin: auto;
+}
+#footer .mt-foot-top {
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 32px 48px;
+}
+#footer .mt-foot-brand {
+  -webkit-flex: 0;
+  flex: 0;
+}
+#footer .mt-foot-brand p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+#footer .mt-foot-logo {
+  font: 700 2rem Abeezee, sans-serif;
+  margin-bottom: 8px;
+}
+#footer .mt-foot-share {
+  display: flex;
+  gap: 8px;
+}
+#footer .mt-foot-cols {
+  -webkit-flex: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+#footer .mt-foot-h {
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+#footer .mt-foot-col a {
+  display: block;
+  padding: 3px 0;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+#footer .mt-foot-col a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+#footer .mt-foot-partners {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+#footer .mt-foot-plist {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+}
+#footer .mt-foot-p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+#footer .mt-foot-p img {
+  -webkit-flex: none;
+  flex: none;
+}
+#footer .mt-foot-p img.is-round {
+  border-radius: 7px;
+}
+#footer .mt-foot-p span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+#footer .mt-foot-p small {
+  opacity: 0.7;
+}
+#footer .mt-foot-p:hover b {
+  text-decoration: underline;
+}
+#footer .mt-foot-bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+#footer .mt-foot-links {
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+@media (max-width: 767px) {
+  #footer .mt-foot-brand {
+    flex-basis: 100%;
+  }
+  #footer .mt-foot-cols,
+  #footer .mt-foot-plist {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 #landing.mt-fancy-hero {
   height: auto;

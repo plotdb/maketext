@@ -64,4 +64,89 @@
   .mt-x-icon
     display: inline-block
     vertical-align: -1px
+  // 頁尾分區 ( footer.pug ): 上面站名 + 站內頁面分欄, 中間姊妹站, 最底版權
+  .mt-foot
+    max-width: 1100px
+    width: 92%
+    margin: auto
+  .mt-foot-top
+    display: flex
+    flex-wrap: wrap
+    gap: 32px 48px
+  .mt-foot-brand
+    flex: 0 0 260px
+    p
+      font-size: .9rem
+      opacity: .85
+      line-height: 1.5
+  .mt-foot-logo
+    font: 700 2rem Abeezee, sans-serif
+    margin-bottom: 8px
+  .mt-foot-share
+    display: flex
+    gap: 8px
+  .mt-foot-cols
+    flex: 1 1 500px
+    display: grid
+    grid-template-columns: repeat(4, 1fr)
+    gap: 24px
+  .mt-foot-h
+    font-size: .8rem
+    font-weight: bold
+    letter-spacing: .08em
+    text-transform: uppercase
+    opacity: .6
+    margin-bottom: 10px
+  .mt-foot-col a
+    display: block
+    padding: 3px 0
+    font-size: .92rem
+    opacity: .9
+    &:hover
+      opacity: 1
+      text-decoration: underline
+  .mt-foot-partners
+    margin-top: 36px
+    padding-top: 24px
+    border-top: 1px solid rgba(255,255,255,.15)
+  .mt-foot-plist
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 12px 24px
+  .mt-foot-p
+    display: flex
+    align-items: center
+    gap: 10px
+    text-decoration: none
+    img
+      flex: none
+      &.is-round
+        border-radius: 7px
+    span
+      display: flex
+      flex-direction: column
+      line-height: 1.25
+    small
+      opacity: .7
+    &:hover b
+      text-decoration: underline
+  .mt-foot-bottom
+    margin-top: 28px
+    padding-top: 16px
+    border-top: 1px solid rgba(255,255,255,.15)
+    display: flex
+    flex-wrap: wrap
+    justify-content: space-between
+    gap: 8px 24px
+    font-size: .85rem
+    opacity: .75
+  .mt-foot-links
+    display: flex
+    flex-wrap: wrap
+    gap: 4px 20px
+  @media (max-width: 767px)
+    .mt-foot-brand
+      flex-basis: 100%
+    .mt-foot-cols, .mt-foot-plist
+      grid-template-columns: repeat(2, 1fr)
 @import 'fancy.styl'

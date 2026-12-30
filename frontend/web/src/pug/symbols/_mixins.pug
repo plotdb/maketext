@@ -296,14 +296,15 @@ mixin symSeo()
 
 //- 符號頁的卡片 ( 區首頁列表與各頁下方的相關符號 ): 圖 ( static/assets/symbols/thumb/<page>.webp, tool/maketext/build-symbol-thumbs.ls 產生 )
 //- 上壓強調字 ( yaml 的 word ), 下面是頁面名稱與說明, 外框顏色依大分類 ( yaml 的 cat ). attrs 給外層 ( 區首頁加 data-cat / data-q 供篩選 )
+//- 卡片的字加 data-nosnippet: 不然 Google 會拿別頁的卡片說明當這頁的搜尋摘要 ( 例: /symbols/ 與名字符號頁的摘要變成可愛符號的說明 )
 mixin symCard(p, attrs)
   //- 外框顏色依大分類 ( .is-<cat>, 顏色在 styl/mt/site/symbols.styl )
   a.mt-sym-card(href=lurl("/" + section + "/" + p.key + "/"),class=p.cat ? "is-" + p.cat : null)&attributes(attrs || {})
-    span.mt-sym-card-img
+    span.mt-sym-card-img(data-nosnippet)
       img(src="/assets/symbols/thumb/" + p.key + ".webp",width="360",height="200",alt="",loading="lazy",decoding="async")
       b.mt-sym-card-w= t(p.word || p.name)
-    span.mt-sym-card-n= t(p.name)
-    span.mt-sym-card-d= t(p.desc)
+    span.mt-sym-card-n(data-nosnippet)= t(p.name)
+    span.mt-sym-card-d(data-nosnippet)= t(p.desc)
 
 //- 整頁 ( 頂部到頁尾 ). 傳入的 block 放在 groups 之後
 mixin symPage()

@@ -1,42 +1,40 @@
 //- module
+//- 頁尾: 左邊是站名 / 簡介 / 分享, 右邊依類別列出站內主要頁面 ( 方便找工具, 也讓各頁互相連結 ), 下面一列是姊妹站, 最底是版權與條款
+//- 名稱可為 {en, zh-tw, ja} ( base.pug 的 t ); lang: true 的頁面有多語版本, 連到目前語言的網址 ( lurl )
+//- 新增主要頁面時記得也加在這裡 ( 與 nav.pug 的 mtNav 大致對應, 這裡多列幾個熱門的子頁 )
+- var footCols = [{name: {en: "Text", "zh-tw": "文字", ja: "テキスト"}, items: [{href: "/", name: "Cool Text Generator"}, {href: "/fancy/", name: "Fancy Text"}, {href: "/templates/", name: "Text Templates"}, {href: "/prompts/", name: "AI Prompts"}, {href: "/emoji/", name: "Emoji GIF Maker"}]}, {name: {en: "Symbols", "zh-tw": "符號", ja: "記号"}, items: [{href: "/symbols/", name: {en: "All Symbols", "zh-tw": "所有符號", ja: "記号一覧"}, lang: true}, {href: "/symbols/cute/", name: {en: "Cute Symbols", "zh-tw": "可愛符號", ja: "かわいい記号"}, lang: true}, {href: "/symbols/kaomoji/", name: {en: "Kaomoji", "zh-tw": "顏文字", ja: "顔文字"}, lang: true}, {href: "/symbols/stylish-name/", name: {en: "Stylish Name", "zh-tw": "名字裝飾", ja: "名前デコ"}, lang: true}, {href: "/symbols/dividers/", name: {en: "Text Dividers", "zh-tw": "分隔線符號", ja: "区切り線"}, lang: true}, {href: "/symbols/invisible/", name: {en: "Invisible Characters", "zh-tw": "隱形字元", ja: "透明文字"}, lang: true}]}, {name: {en: "Fonts", "zh-tw": "字型", ja: "フォント"}, items: [{href: "/font/", name: "Free Fonts"}, {href: "/font/fun/", name: {en: "Fun Fonts", "zh-tw": "趣味字型", ja: "おもしろフォント"}, lang: true}, {href: "/font-to-svg/", name: "Font to SVG"}, {href: "/font-maker/", name: "Font Maker"}]}, {name: {en: "Tools & Fun", "zh-tw": "工具與占卜", ja: "ツール・占い"}, items: [{href: "/tools/", name: {en: "All Tools", "zh-tw": "所有工具", ja: "ツール一覧"}, lang: true}, {href: "/name-generator/", name: {en: "Name Generators", "zh-tw": "名字產生器", ja: "名前ジェネレーター"}, lang: true}, {href: "/tools/qr-code-generator/", name: {en: "QR Code Generator", "zh-tw": "QR Code 產生器", ja: "QRコード作成"}, lang: true}, {href: "/tools/barcode-generator/", name: {en: "Barcode Generator", "zh-tw": "條碼產生器", ja: "バーコード作成"}, lang: true}, {href: "/fortune/tarot/", name: {en: "Tarot Reading", "zh-tw": "塔羅牌占卜", ja: "タロット占い"}, lang: true}, {href: "/fortune/omikuji/", name: {en: "Omikuji", "zh-tw": "日本御神籤", ja: "おみくじ"}, lang: true}]}]
+- var footPartners = [{href: "https://loading.io", name: "loading.io", img: "loadingio.png", desc: "animated icons and spinners", round: true}, {href: "https://makeweb.io", name: "makeweb.io", img: "makeweb.svg", desc: "pick a style, make a web page"}, {href: "https://makechart.io", name: "makechart.io", img: "makechart.png", desc: "make charts online for free", round: true}, {href: "https://makecolor.cc", name: "makecolor.cc", img: "makecolor.svg", desc: "3000+ free color palettes"}, {href: "https://memelab.cc", name: "memelab.cc", img: "memelab.svg", desc: "meme generator, 200+ templates"}, {href: "https://funapp.io", name: "funapp.io", img: "funapp.svg", desc: "free web tools and mini games"}]
 #footer
-  .row
-    .col-sm.mb-4
-      //- 年份由下方 script 更新為今年 ( 頁面是預先 build 的靜態檔 )
-      h1 Maketext.io#[span(style="vertical-align:top;font-size:14px") &copy; 2018 ~ #[span.mt-year 2026]]
-      .sep
-      p Super fast, vector-based cool text generator powered by modern web technologies.
-      p.small #[a.mt-footer-link(href="/tos") Term of Use] #[span.mx-1 /] #[a.mt-footer-link(href="/privacy") Privacy Policy] #[span.mx-1 /] #[a.mt-footer-link(href="/templates/") Templates] #[span.mx-1 /] #[a.mt-footer-link(href="/font/") Fonts] #[span.mx-1 /] #[a.mt-footer-link(href="/articles/awesome-text-makers/") Awesome Text Makers] #[span.mx-1 /] #[a.mt-footer-link(href="mailto:contact@maketext.io") Contact]
-      .row
-        .col-sm
-          a.btn.btn-block.btn-outline-light.mr-2.mb-2(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io",target="_blank") share with facebook #[i.fa.fa-facebook]
-        .col-sm
-          a.btn.btn-block.btn-outline-light.text-nowrap(href="https://x.com/intent/post?url=https://maketext.io&text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG",target="_blank") share with #[+x-icon]
-        .col-sm
-
-    .col-sm
-      h1: small Partner Sites
-      .sep
-      .mb-2
-        a(href="https://loading.io") #[i.fa.fa-external-link] loading.io #[img(src="/assets/img/loader/cloudy.gif")]
-        .ml-3 animated icons and spinner service
-      //- makeweb.io 已停止服務, 先隱藏
-      .mb-2.d-none
-        a(href="https://makeweb.io") #[i.fa.fa-external-link] makeweb.io #[img(src="/assets/img/landing/makeweb.png")]
-        .ml-3 real-time collaborative web design service
-      .mb-2
-        a(href="https://makechart.io") #[i.fa.fa-external-link] makechart.io #[img(src="/assets/img/landing/rose.png")]
-        .ml-3 make chart online for free
-      .mb-2
-        a(href="https://makecolor.cc") #[i.fa.fa-external-link] makecolor.cc #[img(src="/assets/img/landing/makecolor.svg",width="24",height="24",alt="")]
-        .ml-3 color palette generator with 3000+ free palettes
-      .mb-2
-        a(href="https://memelab.cc") #[i.fa.fa-external-link] memelab.cc #[img(src="/assets/img/landing/memelab.svg",width="24",height="24",alt="")]
-        .ml-3 meme generator with 200+ popular templates
-      .mb-2
-        a(href="https://funapp.io") #[i.fa.fa-external-link] funapp.io #[img(src="/assets/img/landing/funapp.svg",width="24",height="24",alt="")]
-        .ml-3 free web tools, mini games and AI apps, no download needed
-
-  +nbr(2)
+  .mt-foot
+    .mt-foot-top
+      .mt-foot-brand
+        .mt-foot-logo Maketext.io
+        p Super fast, vector-based cool text generator powered by modern web technologies.
+        .mt-foot-share
+          a.btn.btn-sm.btn-outline-light(href="https://www.facebook.com/sharer/sharer.php?u=https://maketext.io",target="_blank",rel="noopener") share #[i.fa.fa-facebook]
+          a.btn.btn-sm.btn-outline-light(href="https://x.com/intent/post?url=https://maketext.io&text=quick-browse%20cool%20text%20generator%3A%2090%2B%20effects%2C%20free%20PNG%20%2F%20SVG",target="_blank",rel="noopener") share #[+x-icon]
+      nav.mt-foot-cols(aria-label="site")
+        each c in footCols
+          .mt-foot-col
+            .mt-foot-h= t(c.name)
+            each i in c.items
+              a(href=i.lang ? lurl(i.href) : i.href)= t(i.name)
+    .mt-foot-partners
+      .mt-foot-h Partner Sites
+      .mt-foot-plist
+        each p in footPartners
+          a.mt-foot-p(href=p.href,target="_blank",rel="noopener")
+            img(src="/assets/img/landing/" + p.img,width="28",height="28",alt="",class=p.round ? "is-round" : "")
+            span
+              b= p.name
+              small= p.desc
+    //- 年份由下方 script 更新為今年 ( 頁面是預先 build 的靜態檔 )
+    .mt-foot-bottom
+      span &copy; 2018 ~ #[span.mt-year 2026] Maketext.io
+      span.mt-foot-links
+        a(href="/tos") Terms of Use
+        a(href="/privacy") Privacy Policy
+        a(href="/articles/awesome-text-makers/") Awesome Text Makers
+        a(href="mailto:contact@maketext.io") Contact
 script.
   Array.from(document.querySelectorAll('.mt-year')).map(function(n) { n.textContent = new Date().getFullYear(); });

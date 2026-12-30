@@ -1,6 +1,10 @@
 extends /modules/mt/base.pug
 block vars
   - webapp = "maketext.io Cool Text Generator"
+  //- 分享圖 / 搜尋結果縮圖: 中間字效加 text generator, 周圍是符號 / 字型 / 名字標籤 ( tool/maketext/build-landing-thumbs.ls 的 C, 備案 B 在 /dev/thumbnail/landing/ )
+  - thumbnail = "https://maketext.io/assets/og/landing/16x9.jpg"
+  - thumb = {type: "image/jpeg", width: "1200", height: "676"}
+  - images = ["16x9", "4x3", "1x1"].map(function(r) { return "https://maketext.io/assets/og/landing/" + r + ".jpg"; })
 block body
   - var isApi = false
   include /modules/mt/landing.pug

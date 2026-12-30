@@ -5,6 +5,8 @@ doctype html
 - var debug = false
 - var thumbnail = "https://maketext.io/assets/img/thumbnail.png"
 - var thumb = {type: "image/png", width: "1200", height: "630"}
+//- 結構化資料 ( WebApplication ) 的圖, 可給多個比例 ( 16:9 / 4:3 / 1:1, Google 搜尋結果的縮圖就不用自己裁 ). 沒給就用 thumbnail
+- var images = null
 - var favicon = "/assets/img/favicon.png"
 //- 首頁的 title / description. 主要的搜尋字是 text png generator / text png maker / font png generator 這類,
 //- 重要的字放前面 ( 搜尋結果約只顯示前 60 字元 )
@@ -76,7 +78,7 @@ html(lang=lngTag[lng] || "en")
     meta(name="twitter:image", content=thumbnail)
     link(rel="icon", type="image/x-icon", href=favicon)
     if webapp && !noindex
-      script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")
+      script(type="application/ld+json")!= JSON.stringify({"@context": "https://schema.org", "@type": "WebApplication", name: webapp, url: url, description: description, image: images || thumbnail, applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: {"@type": "Offer", price: "0", priceCurrency: "USD"}, publisher: {"@type": "Organization", name: "maketext.io", url: "https://maketext.io/"}}).replace(/</g, "\\u003c")
     link(rel="preconnect", href="https://xlfont.maketext.io")
     +css([
       "/assets/vendor/bootstrap/4.0.0/css/bootstrap.min.css",

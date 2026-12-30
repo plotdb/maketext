@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>首頁分享圖試做</title>
+<!-- 首頁 og:image 的三種構圖試做 ( tool/maketext/build-landing-thumbs.ls 產生 png ). 每種有 16:9 / 4:3 / 1:1, 下方模擬 Google 搜尋結果右邊的小縮圖 ( 約 92px, 裁成正方形 ) -->
+<style>
+:root{--ink:#222;--mut:#777;--line:#e5e7eb;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 20px;font-size:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:22px}
+h2{font-size:18px;margin:0 0 2px}
+section>p{margin:0 0 12px;color:#555;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+figure{margin:0}
+figure img{display:block;height:200px;width:auto;border-radius:8px;border:1px solid var(--line)}
+figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.serp{display:flex;gap:18px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fafafa;max-width:640px}
+.serp .t{flex:1;min-width:0}
+.serp .u{font-size:12px;color:#4d5156}
+.serp .h{font-size:18px;color:#1a0dab;line-height:1.3;margin:2px 0}
+.serp .d{font-size:13px;color:#4d5156}
+.serp .th{flex:none;width:92px;height:92px;border-radius:8px;overflow:hidden;background:#e8e8e8}
+.serp .th img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){figure img{height:auto;width:100%}}
+</style></head><body><div class="wrap">
+<h1>首頁分享圖試做</h1>
+<p class="lead">三種構圖, 每種有 16:9 / 4:3 / 1:1 三個比例 ( 寬 1200 ). 下方灰色那列模擬 Google 搜尋結果右邊的小縮圖. 文字效果都是網站本身的效果.</p>
+<div id="out"></div>
+</div>
+<script>
+var C = [
+  ["a", "A. 打字變 PNG", "輸入框打字, 下面是透明底格紋上的字效與 PNG 下載標籤. 對應首頁最多人搜的 text png maker."],
+  ["b", "B. 同一個字四種效果", "Cool 做成霓虹 / 金色 / 泡泡 / 火焰. 看得出效果很多, 裁成正方形也完整."],
+  ["c", "C. 全站綜合", "中間字效, 周圍是可愛符號、字型樣本、名字標籤. 比較像網站現在的方向, 但縮小後元素多."]
+];
+document.getElementById("out").innerHTML = C.map(function(c) {
+  return "<section><h2>" + c[1] + "</h2><p>" + c[2] + "</p><div class=\"row\">" +
+    ["16x9", "4x3", "1x1"].map(function(r) { return "<figure><img src=\"" + c[0] + "-" + r + ".png\" alt=\"\"><figcaption>" + r.replace("x", ":") + "</figcaption></figure>"; }).join("") +
+    "</div><div class=\"serp\"><div class=\"t\"><div class=\"u\">https://maketext.io</div><div class=\"h\">Cool Text &amp; Font PNG Maker, 90+ Effects · maketext.io</div><div class=\"d\">Free text PNG generator: type your words, pick one of 90+ cool text effects and 800+ fonts…</div></div>" +
+    "<div class=\"th\"><img src=\"" + c[0] + "-1x1.png\" alt=\"\"></div></div></section>";
+}).join("");
+</script>
+</body></html>
